@@ -59,7 +59,14 @@ namespace nbm
     std::function<void (double)> onRateChanged;
     std::function<void (int code, int detail)> onHealth;
     virtual bool stopped () const {return false;}
+    // IC8TEM-Claude (22/12, voce 565): un motore che puo' metterci secondi ad aprirsi (ExtIO) torna subito da open con
+    // opening () vero, e com'e' andata lo dice onOpened, nel thread della sorgente: vuoto = aperto, e solo adesso campionamento,
+    // centro ed etichetta sono quelli veri; se no il motivo, gia' tradotto, e il motore va chiuso. In quel thread ci sono anche
+    // l'audio della radio e la trasmissione: aspettando una DLL si fermavano con lei
+    std::function<void (QString const& error)> onOpened;
+    virtual bool opening () const {return false;}
     virtual void setTransmitting (bool) {}                              // in TX il motore non giudica il flusso
+    virtual void showWindow (bool) {}                                   // voce 565: finestra della DLL (ExtIO), mentre va
     // IC8TEM-Claude (16/12, voce 44b S7, KiwiSDR): ritardo (ms) fra l'ora vera dei campioni e il loro arrivo (sorgenti
     // in rete via Internet, 0,5-1,5 s): la sorgente lo toglie dall'ora dei campioni, cosi' il DT resta giusto.
     // onWarning: avviso per l'operatore (gia' tradotto), nella barra di stato senza popup (server pieno, password...)
@@ -90,12 +97,15 @@ namespace nbm
     // voce 392: ppm (correzione del quarzo dell'SDR), txPause (bool, di serie acceso: niente banda larga ne' secondo
     // canale mentre si trasmette);
     // voce 565, uscita I/Q per MAP65 e QMAP: iqOut (bool), iqOutCenterHz (RF), iqOutHost (indirizzo IP), iqOutPort,
-    // iqOutPort2 (seconda porta, 0 = nessuna: MAP65 e QMAP aperti insieme), iqOutHold (livello fermo, misure di rumore)
+    // iqOutPort2 (seconda porta, 0 = nessuna: MAP65 e QMAP aperti insieme), iqOutHold (livello fermo, misure di rumore),
+    // iqOutLoHz (oscillatore del transverter dell'uscita; senza, loOffsetHz);
+    // voce 565, DLL ExtIO: extioShowGui (finestra della DLL aperta), extioSetRate (campionamento piu' basso della DLL che basti
+    // per rate; se no la DLL tiene il suo), extioOpenMs (30000) ed extioCloseMs (2500), attese massime
     Q_SLOT void setConfig (QVariantMap config);
     Q_SLOT void setDial (double rfHz);
     Q_SLOT void setTransmitting (bool on);             // voce 13: la radio trasmette (solo per i motori che si correggono)
-    // voce 565: di quanto la radio e' spostata dalla sintonia (correzione Doppler via CAT). L'I/Q dell'IC-7610 e' centrato
-    // sulla frequenza vera della radio: senza questo MAP65 e QMAP mostravano tutto spostato della correzione
+    // voce 565: frequenza vera della radio meno quella mostrata (transverter delle Impostazioni e correzione Doppler).
+    // L'I/Q dell'IC-7610 e' centrato sulla frequenza vera: senza questo MAP65 e QMAP mostravano tutto spostato
     Q_SLOT void setRadioShift (double hz);
     Q_SLOT void startSecondOnly ();                    // popup 7 con audio TCI: solo il secondo canale dall'SDR                 // frequenza della radio (RF)
     bool sdrActive () const {return sdrMain_;}
@@ -151,6 +161,8 @@ namespace nbm
   private:
     void startSdr (AudioDevice * sink, bool main);   // main: l'SDR e' la ricezione principale
     void stopSdr ();
+    void openFailed (QString const& name, QString const& why);
+    bool iqGoesOn () const;                            // voce 565: l'SDR che va da solo sta ricevendo, non si riapre
     void pump ();
     void applyDial ();
     void applyNoiseBlanker ();                         // voce 50: accende/spegne/regola il blanker (con mutex_)
@@ -167,6 +179,9 @@ namespace nbm
     int iqOutState () const;
     void reportIqOut (int state);
     double ifOf (double rfHz) const;                   // FI del canale per una frequenza RF, con LO e ppm
+    double iqLo () const;                              // voce 565: lo stesso per l'uscita I/Q, che ha il suo oscillatore
+    double iqIfOf (double rfHz) const;
+    double iqCenterHz () const;                        // centro vero del ricevitore (FI) per l'uscita I/Q
     void qo100Measure ();                              // spettro e beacon (dal timer, ogni ~250 ms)
     void rebuildForRate ();                            // voce 13: il motore ha cambiato frequenza di campionamento
     void reportStats ();                               // voce 381: sdrStats ogni 2 s (dal timer statsTimer_)
@@ -253,6 +268,8 @@ namespace nbm
     qint64 iqLogMs_ {0};
     qint64 iqLoggedMs_ {0};
     qint64 failMs_ {0};                                // voce 13: ultima apertura non riuscita (niente doppio errore)
+    quint64 openings_ {0};                             // voce 565: aperture provate
+    qint64 iqSeenMs_ {0};                              // voce 565: apertura, o ultimi campioni visti da reportStats
     // voce 381: spia del flusso nel riquadro Stato
     QTimer * statsTimer_ {nullptr};
     qint64 iqTotal_ {0};                               // campioni I/Q dall'apertura (protetto da mutex_)
@@ -290,7 +307,7 @@ namespace nbm
     std::vector<IqDest> iqDests_;
     QString iqDestKey_;
     double iqOutTuned_ {0};                            // centro chiesto all'SDR per la sola uscita I/Q
-    double radioShift_ {0};                            // correzione Doppler della radio (setRadioShift)
+    double radioShift_ {0};                            // radio meno frequenza mostrata (setRadioShift)
     qint64 iqPackets_ {0}, iqStatusMs_ {0};            // pacchetti spediti dall'ultimo iqOutStatus, e quando
     int iqOutSent_ {0};                                // ultimo stato mandato
     // IC8TEM-Claude (9/12, QO-100)

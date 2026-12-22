@@ -199,6 +199,7 @@ set (wsjtx_CXXSRCS
   Audio/NbmSdrInput.cpp
   Audio/NbmSmartBlanker.cpp
   Audio/NbmSdrExtIo.cpp
+  Audio/NbmSdrExtIoBridge.cpp
   Audio/NbmSdrPlay.cpp
   Audio/NbmSdrTci.cpp
   Audio/NbmTciIq.cpp

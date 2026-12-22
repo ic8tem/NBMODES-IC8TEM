@@ -1,0 +1,550 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): l'ospite di una DLL ExtIO.
+// La carica, la avvia, fa girare il ciclo dei messaggi di Windows (le DLL hanno finestre loro) ed esegue i comandi.
+// Un codice solo per i due casi: dentro il ponte a 32 bit (nbm-extio32.c, C senza libreria) e dentro NBMODES quando la DLL
+// ha la stessa architettura (NbmSdrExtIo.cpp). Percio' e' C che si compila anche come C++, usa solo kernel32 e user32, non
+// divide interi a 64 bit e non mette vettori grandi sulla pila. A 32 bit va compilato con le opzioni della pila di
+// CMake/NbmExtIoBridge.cmake: le DLL fatte con gcc la vogliono allineata a 16 byte, come la da' HDSDR.
+//
+// Le chiamate alla DLL partono tutte dal thread di nbmExtIoHostRun; la callback arriva da un thread qualsiasi. L'ordine delle
+// chiamate, le varianti preferite (dbl, 64, long), il numero di coppie per blocco (quello di StartHW, vedi nbmExtIoData) e
+// StopHW piu' StartHW a un campionamento nuovo sono quelli di HDSDR 2.81a, con cui le DLL sono provate.
+#ifndef NBM_EXTIO_HOST_H
+#define NBM_EXTIO_HOST_H
+
+#include <windows.h>
+#include "../NbmExtIoBridge.h"
+
+// Le funzioni della DLL sono __stdcall, la callback no (voce 461). Quelle che danno bool valgono solo nel byte basso.
+typedef unsigned char (__stdcall * NbmExtIoInitHW) (char * name, char * model, int * type);
+typedef unsigned char (__stdcall * NbmExtIoBool) (void);
+typedef void (__stdcall * NbmExtIoVoid) (void);
+typedef int (__stdcall * NbmExtIoInt) (void);
+typedef long (__stdcall * NbmExtIoLong) (void);
+typedef int64_t (__stdcall * NbmExtIoInt64) (void);
+typedef double (__stdcall * NbmExtIoDouble) (void);
+typedef int (__stdcall * NbmExtIoStartHW) (long);
+typedef int (__stdcall * NbmExtIoStartHW64) (int64_t);
+typedef int (__stdcall * NbmExtIoStartHWdbl) (double);
+typedef int (__stdcall * NbmExtIoSetHWLO) (long);
+typedef int64_t (__stdcall * NbmExtIoSetHWLO64) (int64_t);
+typedef double (__stdcall * NbmExtIoSetHWLOdbl) (double);
+typedef int (__cdecl * NbmExtIoCallback) (int cnt, int status, float offs, void * data);
+typedef void (__stdcall * NbmExtIoSetCallback) (NbmExtIoCallback);
+typedef void (__stdcall * NbmExtIoVersionInfo) (char const * program, int major, int minor);
+typedef int (__stdcall * NbmExtIoGetSrates) (int index, double * rate);
+typedef int (__stdcall * NbmExtIoSetSrate) (int index);
+
+typedef struct NbmExtIoHost
+{
+  // li riempie chi usa l'ospite, prima di nbmExtIoHostRun; il resto a zero
+  WCHAR * dll;                         // percorso assoluto con le barre inverse
+  uint32_t flags;                      // NbmExtIoOpen…
+  double center, wantRate;             // Hz
+  // i messaggi del protocollo: dal thread dell'ospite, i dati anche da quelli della DLL; 0 = dati scartati (coda piena)
+  int (* deliver) (struct NbmExtIoHost * host, NbmExtIoHeader const * head, void const * data);
+  void * user;
+  CRITICAL_SECTION lock;               // gia' inizializzato: todo, wantCenter, wantSeq
+
+  // interni
+  uint32_t todo, wantSeq;
+  double wantCenter;
+  HWND volatile window;                // solo messaggi: i comandi passano anche dentro le finestre modali della DLL
+  HMODULE lib;
+  NbmExtIoInitHW initHW;
+  NbmExtIoBool openHW;
+  NbmExtIoStartHW startHW;
+  NbmExtIoStartHW64 startHW64;
+  NbmExtIoStartHWdbl startHWdbl;
+  NbmExtIoVoid stopHW, closeHW, showGUI, hideGUI;
+  NbmExtIoSetHWLO setHWLO;
+  NbmExtIoSetHWLO64 setHWLO64;
+  NbmExtIoSetHWLOdbl setHWLOdbl;
+  NbmExtIoLong getHWLO, getHWSR;
+  NbmExtIoInt64 getHWLO64;
+  NbmExtIoDouble getHWLOdbl, getHWSRdbl;
+  NbmExtIoSetCallback setCallback;
+  NbmExtIoVersionInfo versionInfo;
+  NbmExtIoGetSrates getSrates;
+  NbmExtIoInt getSrateIdx;
+  NbmExtIoSetSrate setSrate;
+  double rate;                         // quello detto a NBMODES (0 = la DLL non lo dice)
+  uint32_t seq;                        // ultimo comando Center eseguito
+  int working, opened, running, closed;
+  // li tocca la callback
+  int volatile live;                   // saluto partito: i blocchi passano
+  int volatile hold;                   // campionamento in cambio: i blocchi si saltano finche' non si sa quello nuovo
+  int volatile pairs, format, swapped, reversed;
+  int volatile exact;                  // cnt della callback sono davvero le coppie
+  uint32_t volatile skipped;           // coppie saltate dall'ultimo blocco passato
+  char name[1024], model[1024];        // le DLL scrivono qui; di norma 16 caratteri, ma nessuno le controlla
+} NbmExtIoHost;
+
+enum                                   // NbmExtIoHost::todo
+{
+  NbmExtIoTodoCenter = 1,
+  NbmExtIoTodoShow = 2,
+  NbmExtIoTodoHide = 4,
+  NbmExtIoTodoClose = 8,
+  NbmExtIoTodoRate = 16,
+  NbmExtIoTodoLo = 32,
+  NbmExtIoTodoStop = 64,
+  NbmExtIoTodoStart = 128
+};
+
+// l'API ExtIO ha una callback sola, senza un dato di chi la installa: un ospite per processo
+static NbmExtIoHost * volatile nbmExtIoActive;
+static LONG volatile nbmExtIoInside;   // callback in corso
+
+// da qualsiasi thread, senza aspettare la DLL
+static void nbmExtIoAsk (NbmExtIoHost * h, uint32_t clear, uint32_t set)
+{
+  HWND window;
+  EnterCriticalSection (&h->lock);
+  h->todo = (h->todo & ~clear) | set;
+  LeaveCriticalSection (&h->lock);
+  window = h->window;
+  if (window) PostMessageW (window, WM_APP, 0, 0);
+}
+
+static void nbmExtIoHostPost (NbmExtIoHost * h, int type, uint32_t value, double hz)
+{
+  switch (type)
+    {
+    case NbmExtIoCmdCenter:            // vale l'ultimo: girando la manopola non si accodano sintonie superate
+      EnterCriticalSection (&h->lock);
+      h->wantCenter = hz;
+      h->wantSeq = value;
+      LeaveCriticalSection (&h->lock);
+      nbmExtIoAsk (h, 0, NbmExtIoTodoCenter);
+      break;
+    case NbmExtIoCmdShow:
+      nbmExtIoAsk (h, NbmExtIoTodoShow | NbmExtIoTodoHide, value ? NbmExtIoTodoShow : NbmExtIoTodoHide);
+      break;
+    case NbmExtIoCmdClose:
+      nbmExtIoAsk (h, 0, NbmExtIoTodoClose);
+      break;
+    }
+}
+
+static int nbmExtIoSay (NbmExtIoHost * h, int type, uint32_t value, uint32_t detail, void const * data, uint32_t size)
+{
+  NbmExtIoHeader m;
+  m.magic = NBM_EXTIO_MAGIC;
+  m.type = (uint8_t) type;
+  m.format = 0;
+  m.size = size;
+  m.value = value;
+  m.detail = detail;
+  return h->deliver (h, &m, data);
+}
+
+// ---- callback ----
+
+static void nbmExtIoData (NbmExtIoHost * h, int cnt, void const * data)
+{
+  int const format = h->format;
+  NbmExtIoHeader m;
+  int n;
+  if (!h->live) return;
+  // Le coppie sono quelle promesse da StartHW, come in HDSDR: certe DLL vecchie in cnt mettono altro (i byte, 0). Se pero' le due
+  // cose sono state uguali anche una volta sola, cnt e' giusto e vale lui: le DLL SDRplay allungano i blocchi mentre vanno
+  // («Buffer Size» nella loro finestra) senza ripartire, e il di piu' andava perso
+  if (cnt == h->pairs) h->exact = 1;
+  n = cnt > 0 && (h->exact || cnt < h->pairs) ? cnt : h->pairs;
+  if (h->hold)
+    {
+      h->skipped += (uint32_t) n;
+      return;
+    }
+  m.magic = NBM_EXTIO_MAGIC;
+  m.type = NbmExtIoMsgData;
+  m.format = (uint8_t) (format | (h->swapped != h->reversed ? NbmExtIoSwapIq : 0));
+  m.size = (uint32_t) n * nbmExtIoPairBytes (format);
+  m.value = h->skipped;
+  m.detail = 0;
+  if (h->deliver (h, &m, data)) h->skipped = 0;
+  else h->skipped += (uint32_t) n;
+}
+
+// 0 = stato gestito, 1 = no (come HDSDR)
+static int nbmExtIoStatus (NbmExtIoHost * h, int status)
+{
+  switch (status)
+    {
+    case 100: h->hold = 1; nbmExtIoAsk (h, 0, NbmExtIoTodoRate); return 0;      // campionamento cambiato
+    case 101: nbmExtIoAsk (h, 0, NbmExtIoTodoLo); return 0;                     // centro cambiato
+    case 107: nbmExtIoAsk (h, NbmExtIoTodoStop, NbmExtIoTodoStart); return 0;   // Start e Stop nella finestra della DLL
+    case 108: nbmExtIoAsk (h, NbmExtIoTodoStart, NbmExtIoTodoStop); return 0;
+    case 116: h->swapped = 1; return 0;                                         // I e Q scambiati, in due modi che si sommano
+    case 117: h->swapped = 0; return 0;
+    case 134: h->reversed = 0; return 0;
+    case 135: h->reversed = 1; return 0;
+    case 126: h->format = NbmExtIoPcmU8; return 0;                              // tipo dei campioni cambiato
+    case 127: h->format = NbmExtIoPcm16; return 0;
+    case 128: h->format = NbmExtIoPcm24; return 0;
+    case 129: h->format = NbmExtIoPcm24in32; return 0;
+    case 130: h->format = NbmExtIoFloat32; return 0;
+    case 146: h->format = NbmExtIoPcmS8; return 0;
+    case 147: h->format = NbmExtIoPcm32; return 0;
+    default: return 1;
+    }
+}
+
+static int __cdecl nbmExtIoCallback (int cnt, int status, float offs, void * data)
+{
+  NbmExtIoHost * h;
+  int done = 0;
+  (void) offs;
+  InterlockedIncrement (&nbmExtIoInside);
+  h = nbmExtIoActive;
+  if (h)
+    {
+      if (cnt < 0) done = nbmExtIoStatus (h, status);
+      else if (data) nbmExtIoData (h, cnt, data);
+    }
+  InterlockedDecrement (&nbmExtIoInside);
+  return done;
+}
+
+// ---- thread dell'ospite ----
+
+// nome semplice (quello che cerca HDSDR) o, a 32 bit, con la decorazione di __stdcall: _Nome@N, Nome@N
+static FARPROC nbmExtIoSymbol (HMODULE lib, char const * name, int argBytes)
+{
+  FARPROC f = GetProcAddress (lib, name);
+#if defined (__i386__) || defined (_M_IX86)
+  if (!f)
+    {
+      char s[40];
+      int i = 0;
+      s[i++] = '_';
+      while (*name && i < 32) s[i++] = *name++;
+      s[i++] = '@';
+      if (argBytes > 9) s[i++] = (char) ('0' + argBytes / 10);
+      s[i++] = (char) ('0' + argBytes % 10);
+      s[i] = 0;
+      f = GetProcAddress (lib, s);
+      if (!f) f = GetProcAddress (lib, s + 1);
+    }
+#else
+  (void) argBytes;
+#endif
+  return f;
+}
+
+#define NBM_EXTIO_SYMBOL(type, name, argBytes) ((type) (void (*) (void)) nbmExtIoSymbol (h->lib, name, argBytes))
+
+static double nbmExtIoReadRate (NbmExtIoHost * h)
+{
+  return h->getHWSRdbl ? h->getHWSRdbl () : h->getHWSR ? (double) h->getHWSR () : 0;
+}
+
+// centro vero dell'SDR; 0 = la DLL non lo dice
+static double nbmExtIoReadCenter (NbmExtIoHost * h)
+{
+  double hz = 0;
+  if (h->getHWLOdbl) hz = h->getHWLOdbl ();
+  else if (h->getHWLO64) hz = (double) h->getHWLO64 ();
+  else if (h->getHWLO)
+    {
+      hz = (double) h->getHWLO ();
+      if (hz < 0 && h->center > 2147483647.0) hz += 4294967296.0;   // oltre 2,1 GHz un long a 32 bit diventa negativo
+    }
+  return hz > 0 ? hz : 0;
+}
+
+static int nbmExtIoStart (NbmExtIoHost * h)
+{
+  double const hz = h->center;
+  int const n = h->startHWdbl ? h->startHWdbl (hz)
+    : h->startHW64 ? h->startHW64 ((int64_t) hz) : h->startHW ((long) (int64_t) hz);
+  h->running = n > 0;
+  if (n > 0) h->pairs = n;
+  return n;
+}
+
+static void nbmExtIoStop (NbmExtIoHost * h)
+{
+  if (!h->running) return;
+  h->stopHW ();
+  h->running = 0;
+}
+
+static void nbmExtIoTune (NbmExtIoHost * h, double hz, uint32_t seq)
+{
+  int refused = 1;                     // diverso da 0: fuori dai limiti della DLL, che resta dov'era
+  double real;
+  if (h->setHWLOdbl) refused = h->setHWLOdbl (hz) != 0;
+  else if (h->setHWLO64) refused = h->setHWLO64 ((int64_t) hz) != 0;
+  else if (h->setHWLO) refused = h->setHWLO ((long) (int64_t) hz) != 0;
+  real = nbmExtIoReadCenter (h);
+  if (real > 0) h->center = real;
+  else if (!refused) h->center = hz;
+  h->seq = seq;
+  real = h->center;
+  nbmExtIoSay (h, NbmExtIoMsgCenter, seq, 0, &real, sizeof real);
+}
+
+static void nbmExtIoNewRate (NbmExtIoHost * h)
+{
+  double rate = nbmExtIoReadRate (h);
+  if (rate > 0 && rate != h->rate)
+    {
+      if (h->running)                  // come HDSDR: la DLL si ferma e riparte, e il blocco puo' cambiare di lunghezza
+        {
+          nbmExtIoStop (h);
+          if (nbmExtIoStart (h) <= 0) nbmExtIoSay (h, NbmExtIoMsgRun, 0, 0, 0, 0);
+          else if (nbmExtIoReadRate (h) > 0) rate = nbmExtIoReadRate (h);
+        }
+      h->rate = rate;
+      h->skipped = 0;
+      nbmExtIoSay (h, NbmExtIoMsgRate, 0, 0, &rate, sizeof rate);
+    }
+  h->hold = 0;
+}
+
+// Esegue i comandi in attesa. Se la DLL gira un ciclo di messaggi suo dentro una nostra chiamata (una finestra di errore in
+// SetHWLO) non si rientra: li riprende il ciclo che e' gia' in corso.
+static void nbmExtIoHostWork (NbmExtIoHost * h)
+{
+  if (h->working) return;
+  h->working = 1;
+  while (!h->closed)
+    {
+      uint32_t todo, seq;
+      double hz;
+      EnterCriticalSection (&h->lock);
+      todo = h->todo;
+      hz = h->wantCenter;
+      seq = h->wantSeq;
+      h->todo = 0;
+      LeaveCriticalSection (&h->lock);
+      if (!todo) break;
+      if (todo & NbmExtIoTodoClose)
+        {
+          h->live = 0;
+          nbmExtIoStop (h);
+          h->closeHW ();
+          h->opened = 0;
+          h->closed = 1;
+          PostQuitMessage (0);         // chiude anche una finestra modale della DLL rimasta aperta
+          break;
+        }
+      if ((todo & NbmExtIoTodoStop) && h->running)
+        {
+          nbmExtIoStop (h);
+          nbmExtIoSay (h, NbmExtIoMsgRun, 0, 0, 0, 0);
+        }
+      if ((todo & NbmExtIoTodoStart) && !h->running && nbmExtIoStart (h) > 0)
+        {
+          nbmExtIoSay (h, NbmExtIoMsgRun, 1, 0, 0, 0);
+          todo |= NbmExtIoTodoRate;
+        }
+      if (todo & NbmExtIoTodoRate)
+        {
+          nbmExtIoNewRate (h);
+          todo |= NbmExtIoTodoLo;      // ripartendo la DLL puo' aver scelto un altro centro, e non tutte lo dicono
+        }
+      if (todo & NbmExtIoTodoCenter) nbmExtIoTune (h, hz, seq);
+      else if (todo & NbmExtIoTodoLo)
+        {
+          double const real = nbmExtIoReadCenter (h);
+          if (real > 0 && real != h->center)
+            {
+              h->center = real;
+              nbmExtIoSay (h, NbmExtIoMsgCenter, h->seq, 0, &real, sizeof real);
+            }
+        }
+      if ((todo & NbmExtIoTodoShow) && h->showGUI) h->showGUI ();
+      if ((todo & NbmExtIoTodoHide) && h->hideGUI) h->hideGUI ();
+    }
+  h->working = 0;
+}
+
+static LRESULT CALLBACK nbmExtIoWindowProc (HWND window, UINT message, WPARAM wParam, LPARAM lParam)
+{
+  NbmExtIoHost * h = nbmExtIoActive;
+  if (message != WM_APP) return DefWindowProcW (window, message, wParam, lParam);
+  if (h) nbmExtIoHostWork (h);
+  return 0;
+}
+
+// il campionamento piu' basso della DLL che basti
+static void nbmExtIoPickRate (NbmExtIoHost * h)
+{
+  double best = 0;
+  int i, at = -1;
+  if (!h->getSrates || !h->setSrate || !(h->wantRate > 0)) return;
+  for (i = 0; i < 256; ++i)
+    {
+      double rate = 0;
+      if (h->getSrates (i, &rate) != 0) break;
+      if (rate >= h->wantRate - 0.5 && (at < 0 || rate < best))
+        {
+          best = rate;
+          at = i;
+        }
+    }
+  if (at >= 0 && !(h->getSrateIdx && h->getSrateIdx () == at)) h->setSrate (at);
+}
+
+// 0 = la DLL e' partita; altrimenti NbmExtIoErr…. Se intanto arriva Close si va avanti: lo esegue il ciclo dei comandi
+static uint32_t nbmExtIoOpen (NbmExtIoHost * h, uint32_t * detail)
+{
+  int type = 0, n;
+  nbmExtIoSay (h, NbmExtIoMsgStep, NbmExtIoStepLoad, 0, 0, 0);
+  h->lib = LoadLibraryExW (h->dll, 0, LOAD_WITH_ALTERED_SEARCH_PATH);   // le DLL da cui dipende stanno accanto a lei
+  if (!h->lib)
+    {
+      *detail = GetLastError ();
+      return NbmExtIoErrLoad;
+    }
+  h->initHW = NBM_EXTIO_SYMBOL (NbmExtIoInitHW, "InitHW", 12);
+  h->openHW = NBM_EXTIO_SYMBOL (NbmExtIoBool, "OpenHW", 0);
+  h->startHW = NBM_EXTIO_SYMBOL (NbmExtIoStartHW, "StartHW", 4);
+  h->startHW64 = NBM_EXTIO_SYMBOL (NbmExtIoStartHW64, "StartHW64", 8);
+  h->startHWdbl = NBM_EXTIO_SYMBOL (NbmExtIoStartHWdbl, "StartHWdbl", 8);
+  h->stopHW = NBM_EXTIO_SYMBOL (NbmExtIoVoid, "StopHW", 0);
+  h->closeHW = NBM_EXTIO_SYMBOL (NbmExtIoVoid, "CloseHW", 0);
+  h->setCallback = NBM_EXTIO_SYMBOL (NbmExtIoSetCallback, "SetCallback", 4);
+  h->setHWLO = NBM_EXTIO_SYMBOL (NbmExtIoSetHWLO, "SetHWLO", 4);
+  h->setHWLO64 = NBM_EXTIO_SYMBOL (NbmExtIoSetHWLO64, "SetHWLO64", 8);
+  h->setHWLOdbl = NBM_EXTIO_SYMBOL (NbmExtIoSetHWLOdbl, "SetHWLOdbl", 8);
+  h->getHWLO = NBM_EXTIO_SYMBOL (NbmExtIoLong, "GetHWLO", 0);
+  h->getHWLO64 = NBM_EXTIO_SYMBOL (NbmExtIoInt64, "GetHWLO64", 0);
+  h->getHWLOdbl = NBM_EXTIO_SYMBOL (NbmExtIoDouble, "GetHWLOdbl", 0);
+  h->getHWSR = NBM_EXTIO_SYMBOL (NbmExtIoLong, "GetHWSR", 0);
+  h->getHWSRdbl = NBM_EXTIO_SYMBOL (NbmExtIoDouble, "GetHWSRdbl", 0);
+  h->showGUI = NBM_EXTIO_SYMBOL (NbmExtIoVoid, "ShowGUI", 0);
+  h->hideGUI = NBM_EXTIO_SYMBOL (NbmExtIoVoid, "HideGUI", 0);
+  h->versionInfo = NBM_EXTIO_SYMBOL (NbmExtIoVersionInfo, "VersionInfo", 12);
+  h->getSrates = NBM_EXTIO_SYMBOL (NbmExtIoGetSrates, "ExtIoGetSrates", 8);
+  h->getSrateIdx = NBM_EXTIO_SYMBOL (NbmExtIoInt, "ExtIoGetActualSrateIdx", 0);
+  h->setSrate = NBM_EXTIO_SYMBOL (NbmExtIoSetSrate, "ExtIoSetSrate", 4);
+  if (!h->initHW || !h->openHW || !(h->startHW || h->startHW64 || h->startHWdbl) || !h->stopHW || !h->closeHW
+      || !h->setCallback)
+    return NbmExtIoErrApi;
+
+  nbmExtIoSay (h, NbmExtIoMsgStep, NbmExtIoStepInit, 0, 0, 0);
+  if (!h->initHW (h->name, h->model, &type)) return NbmExtIoErrInit;
+  h->format = type == NbmExtIoHpsdr ? NbmExtIoPcm24 : type;
+  if (!nbmExtIoPairBytes (h->format))
+    {
+      *detail = (uint32_t) type;
+      return NbmExtIoErrFormat;
+    }
+  h->setCallback (nbmExtIoCallback);
+  if (h->versionInfo) h->versionInfo ("NBMODES", 1, 0);
+
+  nbmExtIoSay (h, NbmExtIoMsgStep, NbmExtIoStepOpen, 0, 0, 0);
+  if (!h->openHW ()) return NbmExtIoErrOpen;
+  h->opened = 1;
+  if (h->flags & NbmExtIoOpenSetRate) nbmExtIoPickRate (h);
+  if ((h->flags & NbmExtIoOpenShow) && h->showGUI) h->showGUI ();
+
+  nbmExtIoSay (h, NbmExtIoMsgStep, NbmExtIoStepStart, 0, 0, 0);
+  n = nbmExtIoStart (h);
+  if (n <= 0)
+    {
+      *detail = (uint32_t) n;
+      return NbmExtIoErrStart;
+    }
+  h->rate = nbmExtIoReadRate (h);
+  {
+    double const real = nbmExtIoReadCenter (h);
+    NbmExtIoHello hello;
+    unsigned i;
+    if (real > 0) h->center = real;
+    hello.rate = h->rate;
+    hello.center = h->center;
+    hello.type = (uint32_t) type;
+    hello.pairs = (uint32_t) n;
+    for (i = 0; i < sizeof hello.name; ++i)
+      {
+        hello.name[i] = i + 1 < sizeof hello.name ? h->name[i] : 0;
+        hello.model[i] = i + 1 < sizeof hello.model ? h->model[i] : 0;
+      }
+    nbmExtIoSay (h, NbmExtIoMsgHello, 0, 0, &hello, sizeof hello);
+  }
+  h->live = 1;
+  return 0;
+}
+
+// Gira nel suo thread, che dopo e' libero: torna quando la DLL e' chiusa (NbmExtIoCmdClose) o non si e' aperta, e allora
+// l'errore e' gia' partito. In NBMODES un ospite solo per volta: lo controlla chi lo usa.
+static void nbmExtIoHostRun (NbmExtIoHost * h)
+{
+  static WCHAR const className[] = L"NbmExtIoHost";
+  HINSTANCE const self = GetModuleHandleW (0);
+  HMODULE const ole = LoadLibraryW (L"ole32.dll");
+  uint32_t code, detail = 0;
+  WCHAR * slash = 0, * p;
+  WNDCLASSW wc;
+  unsigned i;
+
+  // le DLL trovano COM gia' acceso nel thread principale di HDSDR: qui lo stesso
+  if (ole)
+    {
+      typedef HRESULT (__stdcall * OleInit) (void *);
+      OleInit const init = (OleInit) (void (*) (void)) GetProcAddress (ole, "OleInitialize");
+      if (init) init (0);
+    }
+  for (i = 0; i < sizeof wc; ++i) ((char *) &wc)[i] = 0;
+  wc.lpfnWndProc = nbmExtIoWindowProc;
+  wc.hInstance = self;
+  wc.lpszClassName = className;
+  RegisterClassW (&wc);                // la seconda volta c'e' gia': va bene lo stesso
+  h->working = 1;                      // niente comandi durante l'apertura
+  nbmExtIoActive = h;
+  h->window = CreateWindowExW (0, className, 0, 0, 0, 0, 0, 0, HWND_MESSAGE, 0, self, 0);
+
+  // molte DLL ne caricano altre per nome in InitHW e OpenHW: la loro cartella entra nella ricerca finche' non sono partite
+  for (p = h->dll; *p; ++p) if (*p == L'\\') slash = p;
+  if (slash)
+    {
+      *slash = 0;
+      SetDllDirectoryW (h->dll);
+      *slash = L'\\';
+    }
+  code = nbmExtIoOpen (h, &detail);
+  SetDllDirectoryW (0);
+
+  if (code)
+    {
+      if (h->opened) h->closeHW ();
+      nbmExtIoSay (h, NbmExtIoMsgError, code, detail, 0, 0);
+    }
+  else
+    {
+      MSG m;
+      h->working = 0;
+      nbmExtIoHostWork (h);
+      while (!h->closed)
+        {
+          if (GetMessageW (&m, 0, 0, 0) <= 0) continue;   // WM_QUIT mandato dalla DLL: chiude solo NBMODES
+          TranslateMessage (&m);
+          DispatchMessageW (&m);
+          nbmExtIoHostWork (h);        // comandi arrivati mentre la DLL girava un ciclo suo
+        }
+    }
+
+  nbmExtIoActive = 0;
+  for (i = 0; nbmExtIoInside > 0 && i < 100; ++i) Sleep (1);
+  {
+    HWND const window = h->window;
+    h->window = 0;
+    if (window) DestroyWindow (window);
+  }
+  // con una callback ancora in corso la DLL resta: serve al suo ritorno
+  if (h->lib && !nbmExtIoInside) FreeLibrary (h->lib);
+  if (ole)
+    {
+      typedef void (__stdcall * OleExit) (void);
+      OleExit const finish = (OleExit) (void (*) (void)) GetProcAddress (ole, "OleUninitialize");
+      if (finish) finish ();
+      FreeLibrary (ole);
+    }
+}
+
+#endif

@@ -208,6 +208,7 @@ namespace nbm
   {
   public:
     static constexpr double Target = 64.0;     // rumore nei 96 kHz (valore efficace): 36 dB in QMAP, 33 in MAP65
+    static constexpr double MaxGain = 1e9;     // rumore a -144 dB dal fondo scala: sotto non e' un ricevitore
     static constexpr int N = 256;              // righe da 375 Hz
     static constexpr int Need = 24;            // spettri per una misura
     static constexpr int Hop = 2048;           // uno spettro ogni 21 ms: una misura ogni mezzo secondo
@@ -300,7 +301,7 @@ namespace nbm
       std::fill (sum_.begin (), sum_.end (), 0.0);
       count_ = 0;
       if (!(noise_ > 0)) return;
-      double const want = Target / noise_;
+      double const want = std::min (Target / noise_, MaxGain);
       double const db = gain_ > 0 ? 20 * std::log10 (want / gain_) : 0;
       // guadagno fermo durante il minuto (i decoder confrontano pezzi lontani); si ritocca al cambio di minuto, o dopo
       // 2-3 s se il ricevitore ha cambiato davvero livello
@@ -329,6 +330,9 @@ namespace nbm
   // - MAP65 e QMAP contano i campioni dall'inizio del minuto: se la sorgente si ferma (la radio in trasmissione) o perde
   //   campioni, quello che manca diventa silenzio, e i campioni arrivati in ritardo dopo il silenzio si buttano. Prima
   //   tutto il resto del minuto era spostato e non usciva niente (Q65-30 dopo la propria trasmissione).
+  // - Certe DLL ExtIO mandano blocchi lunghi, anche di 2-3 s: aspettare il prossimo non e' un buco. Il silenzio parte solo
+  //   dopo il blocco piu' lungo di questo minuto e di quello prima, e resta indietro di altrettanto: il blocco che arriva ci
+  //   sta tutto.
   class LinradStream
   {
   public:
@@ -347,6 +351,7 @@ namespace nbm
       rest_.clear ();
       level_.reset ();
       running_ = stalled_ = false;
+      longest_ = longestBefore_ = lateUntilMs_ = 0;
     }
 
     // Da chiamare a ogni giro, anche senza campioni (n = 0). utcMs = adesso; mute = propria trasmissione, si mandano zeri.
@@ -361,19 +366,39 @@ namespace nbm
           return 0;
         }
       std::int64_t const minute = utcMs / 60000;
+      if (minute != minute_)
+        {
+          longestBefore_ = longest_;
+          longest_ = 0;
+        }
+      longest_ = std::max (longest_, std::int64_t (n));
+      // NBMODES fermo a cavallo del minuto, o un blocco lungo: i campioni del minuto prima sposterebbero tutto quello nuovo
+      std::size_t const inMinute = std::size_t (utcMs % 60000 * PerMs);
+      if (n > inMinute + 250 * PerMs)
+        {
+          x += n - inMinute;
+          n = inMinute;
+        }
       std::int64_t const have = std::int64_t (n);
       if (!running_ || minute != minute_ || utcMs < nowMs_ || utcMs - nowMs_ > 60000)
         {
-          // al cambio di minuto MAP65 e QMAP ripartono da zero, e il conto con loro (anche se si sposta l'orologio)
+          // al cambio di minuto MAP65 e QMAP ripartono da zero, e il conto con loro. Partendo a meta' di un minuto, o se si
+          // sposta l'orologio, si conta da questo blocco
+          bool const next = running_ && minute > minute_ && utcMs - nowMs_ <= 60000;
+          if (minute != minute_) rest_.clear ();   // un resto del minuto prima
           running_ = true;
           minute_ = minute;
-          anchorMs_ = utcMs;
-          count_ = -have;
+          anchorMs_ = next ? minute * 60000 : utcMs;
+          count_ = next ? 0 : -have;
         }
       nowMs_ = utcMs;
       std::int64_t miss = (utcMs - anchorMs_) * PerMs - count_ - have;
-      if (miss > Slack || (stalled_ && n == 0 && miss > 0))
+      std::int64_t const block = std::max (longest_, longestBefore_), wait = n > 0 ? 0 : block;
+      bool const late = utcMs < lateUntilMs_;
+      bool moved = true;
+      if (miss > wait + (stalled_ && n == 0 ? 0 : Slack))
         {
+          miss -= wait;
           count_ += miss;
           if (miss > std::int64_t (Keep))      // buco lungo: solo il numero di blocco, il silenzio lo mettono loro
             {
@@ -384,12 +409,15 @@ namespace nbm
           rest_.insert (rest_.end (), std::size_t (miss), std::complex<float> {0, 0});
           stalled_ = n == 0;
         }
-      else if (-miss > Slack && n > 0)
+      else if (n > 0 && -miss > (late ? Jitter : Slack))
         {
-          std::size_t const late = std::min (n, std::size_t (-miss));
-          x += late;
-          n -= late;
+          std::size_t const old = std::min (n, std::size_t (-miss));
+          x += old;
+          n -= old;
         }
+      else moved = false;
+      // dopo un buco la sorgente puo' mandare quello che aveva in memoria: finche' non e' in passo da un po', niente tolleranza
+      if (moved) lateUntilMs_ = utcMs + 1000 + block / PerMs;
       if (n > 0)
         {
           stalled_ = false;
@@ -398,10 +426,12 @@ namespace nbm
           else
             {
               level_.feed (x, n, minute);
-              rest_.insert (rest_.end (), x, x + n);
+              // un solo valore non finito cancellerebbe tutto il minuto nei due programmi
+              for (std::size_t i = 0; i < n; ++i)
+                rest_.push_back (std::isfinite (x[i].real ()) && std::isfinite (x[i].imag ()) ? x[i] : std::complex<float> {0, 0});
             }
         }
-      if (rest_.size () > 2 * Keep)
+      if (blocked_ && rest_.size () > 2 * Keep)
         {
           // la rete non sta al passo: via i pacchetti piu' vecchi, contati nel numero di blocco
           std::size_t const lost = (rest_.size () - Keep) / linrad::Pairs;
@@ -410,13 +440,18 @@ namespace nbm
         }
       int sent = 0;
       std::size_t pos = 0;
+      blocked_ = false;
       float const scale = float (gain ());
       int const msOfDay = int (utcMs % 86400000);
       for (; pos + linrad::Pairs <= rest_.size (); pos += linrad::Pairs)
         {
           char bytes[linrad::Bytes];
           linrad::pack (bytes, center_ / 1e6, msOfDay, block_, rest_.data () + pos, scale);
-          if (!send (static_cast<char const *> (bytes), int (linrad::Bytes))) break;
+          if (!send (static_cast<char const *> (bytes), int (linrad::Bytes)))
+            {
+              blocked_ = true;
+              break;
+            }
           ++block_;
           ++sent;
         }
@@ -427,6 +462,7 @@ namespace nbm
   private:
     static constexpr std::int64_t PerMs = 96;                        // campioni per millisecondo
     static constexpr std::int64_t Slack = 48000;                     // mezzo secondo di tolleranza sui tempi della sorgente
+    static constexpr std::int64_t Jitter = 9600;                     // un decimo, subito dopo un buco
     static constexpr std::int64_t Silence = 300000;                  // silenzio al posto della sorgente: al massimo 5 minuti
     static constexpr std::size_t Keep = 96000;                       // un secondo
 
@@ -435,7 +471,9 @@ namespace nbm
     double center_ {0};
     std::uint16_t block_ {0};
     std::int64_t anchorMs_ {0}, nowMs_ {0}, dataMs_ {0}, minute_ {-1}, count_ {0};
-    bool running_ {false}, stalled_ {false};
+    std::int64_t longest_ {0}, longestBefore_ {0};                   // blocco piu' lungo di questo minuto e di quello prima
+    std::int64_t lateUntilMs_ {0};
+    bool running_ {false}, stalled_ {false}, blocked_ {false};       // stalled_: non arriva niente, si va avanti col silenzio
   };
 
   // voce 565: dove mettere il centro del ricevitore perche' i 96 kHz attorno a outHz stiano nella sua banda, con la riga

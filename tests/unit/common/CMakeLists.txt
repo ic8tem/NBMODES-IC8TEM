@@ -907,7 +907,7 @@ set_tests_properties (test_nbm_tci_iq PROPERTIES TIMEOUT 120)
 # SdrAudioInput sta nell'eseguibile nbmodes, non in una libreria: qui i suoi sorgenti e quelli delle sorgenti I/Q
 set (NBM_SDR_INPUT_SOURCES
   ${CMAKE_SOURCE_DIR}/Audio/NbmSdrInput.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSmartBlanker.cpp
-  ${CMAKE_SOURCE_DIR}/Audio/NbmSdrExtIo.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSdrPlay.cpp
+  ${CMAKE_SOURCE_DIR}/Audio/NbmSdrExtIo.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSdrExtIoBridge.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSdrPlay.cpp
   ${CMAKE_SOURCE_DIR}/Audio/NbmSdrTci.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmTciIq.cpp
   ${CMAKE_SOURCE_DIR}/Audio/NbmSdrAngel.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSdrIcomD3xx.cpp
   ${CMAKE_SOURCE_DIR}/Audio/NbmSdrSoundIq.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSdrRtlTcp.cpp
@@ -922,6 +922,14 @@ target_include_directories (test_nbm_tci_wide PRIVATE ${CMAKE_SOURCE_DIR} ${CMAK
 target_link_libraries (test_nbm_tci_wide wsjt_qt wsjt_cxx wsjt_fort_common Qt5::Test Qt5::WebSockets Qt5::Network Qt5::Multimedia Boost::log_setup)
 add_test (NAME test_nbm_tci_wide COMMAND test_nbm_tci_wide)
 set_tests_properties (test_nbm_tci_wide PROPERTIES TIMEOUT 120)
+
+# IC8TEM-Claude (22/12, voce 565): uscita I/Q per MAP65 e QMAP con la sorgente SDR vera: TCI (finto server) e, su Windows,
+# IC-7610 (FTD3XX.dll finta) col transverter e DLL ExtIO finte; due programmi in ascolto, ricevitore fermo, stato per la finestra
+add_executable (test_nbm_iq_out_sdr test_nbm_iq_out_sdr.cpp ${NBM_SDR_INPUT_SOURCES})
+target_include_directories (test_nbm_iq_out_sdr PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries (test_nbm_iq_out_sdr wsjt_qt wsjt_cxx wsjt_fort_common Qt5::Test Qt5::WebSockets Qt5::Network Qt5::Multimedia Boost::log_setup)
+add_test (NAME test_nbm_iq_out_sdr COMMAND test_nbm_iq_out_sdr)
+set_tests_properties (test_nbm_iq_out_sdr PROPERTIES TIMEOUT 400)   # un minuto e mezzo; col PC al 100 % quasi tre
 
 # IC8TEM-Claude (22/12, voce 557, IK0NHT, IC-7610): comandi CI-V e campioni della porta [USB 2] (guida Icom A7380-10EX)
 add_executable (test_nbm_icom_iq test_nbm_icom_iq.cpp)
@@ -941,6 +949,38 @@ if (WIN32)
   target_link_libraries (test_nbm_icom_d3xx wsjt_qt wsjt_cxx wsjt_fort_common Qt5::Test Qt5::WebSockets Qt5::Network Qt5::Multimedia Boost::log_setup setupapi)
   add_test (NAME test_nbm_icom_d3xx COMMAND test_nbm_icom_d3xx)
   set_tests_properties (test_nbm_icom_d3xx PROPERTIES TIMEOUT 120)
+  add_dependencies (test_nbm_iq_out_sdr ftd3xx_finta)
+  target_compile_definitions (test_nbm_iq_out_sdr PRIVATE FAKE_D3XX_DLL="$<TARGET_FILE:ftd3xx_finta>")
+  target_link_libraries (test_nbm_iq_out_sdr setupapi)
+endif ()
+
+# IC8TEM-Claude (22/12, voce 565): il motore ExtIO con DLL finte (extio_finta32.c): a 32 bit col ponte nbm-extio32.exe (nomi
+# semplici, e nomi decorati con le sole funzioni obbligatorie) e a 64 bit dentro il programma. Niente radio
+if (TARGET nbm-extio32)
+  set (_nbm_finta "${CMAKE_CURRENT_BINARY_DIR}/extio_finta32.dll")
+  set (_nbm_povera "${CMAKE_CURRENT_BINARY_DIR}/extio_finta32_povera.dll")
+  nbm_extio32_build ("${_nbm_finta}" "${CMAKE_CURRENT_SOURCE_DIR}/extio_finta32.c"
+    LINK -shared -Wl,-e,_DllMain@12 "${CMAKE_CURRENT_SOURCE_DIR}/extio_finta32.def"
+    DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/extio_finta32.def")
+  nbm_extio32_build ("${_nbm_povera}" "${CMAKE_CURRENT_SOURCE_DIR}/extio_finta32.c" CFLAGS -DFINTA_POVERA
+    LINK -shared -Wl,-e,_DllMain@12 "${CMAKE_CURRENT_SOURCE_DIR}/extio_finta32_povera.def" "${_nbm_finta}"
+    DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/extio_finta32_povera.def" "${_nbm_finta}")
+  add_custom_target (extio_finte32 DEPENDS "${_nbm_finta}" "${_nbm_povera}")
+  add_dependencies (extio_finte32 nbm-extio32)
+  add_library (extio_finta64 SHARED extio_finta32.c)
+  set_target_properties (extio_finta64 PROPERTIES PREFIX "")
+  add_executable (test_nbm_extio_bridge test_nbm_extio_bridge.cpp
+    ${CMAKE_SOURCE_DIR}/Audio/NbmSdrExtIo.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSdrExtIoBridge.cpp)
+  add_dependencies (test_nbm_extio_bridge extio_finte32 extio_finta64)
+  target_compile_definitions (test_nbm_extio_bridge PRIVATE NBM_EXTIO32_EXE="${NBM_EXTIO32_EXE}"
+    FINTA32_DLL="${_nbm_finta}" FINTA32_POVERA_DLL="${_nbm_povera}" FINTA64_DLL="$<TARGET_FILE:extio_finta64>")
+  target_include_directories (test_nbm_extio_bridge PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR})
+  target_link_libraries (test_nbm_extio_bridge wsjt_qt wsjt_cxx Qt5::Test Boost::log_setup psapi)
+  add_test (NAME test_nbm_extio_bridge COMMAND test_nbm_extio_bridge)
+  set_tests_properties (test_nbm_extio_bridge PROPERTIES TIMEOUT 400)   # meno di un minuto; col PC al 100 % quasi quattro
+  add_dependencies (test_nbm_iq_out_sdr extio_finte32 extio_finta64)
+  target_compile_definitions (test_nbm_iq_out_sdr PRIVATE NBM_EXTIO32_EXE="${NBM_EXTIO32_EXE}"
+    FINTA32_DLL="${_nbm_finta}" FINTA64_DLL="$<TARGET_FILE:extio_finta64>")
 endif ()
 
 # IC8TEM-Claude (5/12, filtro a priori): marca AP, mittente, risposta PSKReporter in scatola e stati

@@ -321,6 +321,9 @@ endif ()
 
 include (GNUInstallDirs)
 
+# IC8TEM-Claude (22/12, voce 565): nbm-extio32.exe, il ponte per le DLL ExtIO a 32 bit (solo Windows a 64 bit)
+include (CMake/NbmExtIoBridge.cmake)
+
 set (WSJT_DATA_DESTINATION "${CMAKE_INSTALL_DATADIR}/${CMAKE_PROJECT_NAME}")
 
 set (PLUGIN_DESTINATION ${CMAKE_INSTALL_LIBDIR}/plugins)
