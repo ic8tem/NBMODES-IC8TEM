@@ -1239,6 +1239,14 @@ void MainWindow::on_pb432_clicked()
   requestBandButtonFrequency (432174000, 432177000, m_msk144_tr);
 }
 
+// IC8TEM-Claude (22/12, voce 660, IC8TEM: «introduci una nuova banda RS-44 FT4: in uplink siamo a 145993 LSB e downlink 435612
+// USB»): modo, coppia di frequenze, split e Doppler si mettono a posto da soli (mainwindow_satelliti.cpp, mainwindow_rs44.cpp)
+void MainWindow::on_pbRS44_clicked()
+{
+  nbmSatPrepare (nbm::satband::Band::Rs44);
+  requestBandButtonFrequency (435612000, 435612000, m_msk144_tr);
+}
+
 void MainWindow::on_pb902_clicked()
 {
   requestBandButtonFrequency (902174000, 902177000, m_msk144_tr);

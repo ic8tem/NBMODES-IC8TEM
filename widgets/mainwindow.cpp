@@ -15430,7 +15430,7 @@ void MainWindow::registerMainWindowFocusControls()
     ui->pb160, ui->pb80, ui->pb60, ui->pb40, ui->pb30, ui->pb20,
     ui->pb17, ui->pb15, ui->pb12, ui->pb10, ui->pb8, ui->pb6,
     ui->pb4, ui->pb2, ui->pb70, ui->pb50, ui->pb144, ui->pb220,
-    ui->pb432, ui->pb902, ui->pb23, ui->pb13, ui->pb9, ui->pb5G,
+    ui->pb432, ui->pbRS44, ui->pb902, ui->pb23, ui->pb13, ui->pb9, ui->pb5G,
     ui->pbQO100, ui->pb10G, ui->pb24G, ui->labDialFreq, ui->readFreq,
     ui->houndButton, ui->ft8Button, ui->ft4Button, ui->msk144Button,
     ui->q65Button, ui->jt65Button, ui->jttyButton, ui->dxCallEntry, ui->dxGridEntry,

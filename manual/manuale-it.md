@@ -1860,6 +1860,7 @@ colonna sul bordo destro con **Vista › Disposizione finestra › Bande e modi 
 - **QO-100** (dalla 1.13.0) è una banda come le altre, ma di serie è spenta. La accendi e la spegni con la sua pillola, con
   la casella **QO-100** di **Bande mostrate** o con **Usa QO-100** in *Impostazioni › QO-100*. La pillola e la casella
   mostrano solo il pulsante: le altre scelte di QO-100 non cambiano.
+- **RS-44** (dalla 1.13.0) sta accanto a 70 cm ed è già accesa. Se non lavori i satelliti la spegni come le altre bande.
 
 Nella vista normale il profilo si sceglie dalla **pillola del profilo** nella barra blu in alto, subito dopo il titolo
 (vedi «Profili di stazione»). Se la barra blu è stretta cede prima il sottotitolo, poi le etichette «Modo» e «Banda»

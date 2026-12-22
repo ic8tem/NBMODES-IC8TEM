@@ -566,6 +566,7 @@ private slots:
   void on_pb144_clicked();
   void on_pb220_clicked();
   void on_pb432_clicked();
+  void on_pbRS44_clicked();   // voce 660
   void on_pb902_clicked();
   void on_pb23_clicked();
   void on_pb13_clicked();

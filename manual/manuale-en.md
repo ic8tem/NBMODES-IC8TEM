@@ -1526,6 +1526,7 @@ a column on the right edge with **View › Main window arrangement › Bands and
 - **QO-100** (since 1.13.0) is a band like the others, but it is off by default. You turn it on and off with its pill, with
   the **QO-100** box in **Bands shown** or with **Use QO-100** in *Settings › QO-100*. The pill and the box only show the
   button: the other QO-100 choices do not change.
+- **RS-44** (since 1.13.0) is next to 70 cm and already on. If you do not work satellites, turn it off like the other bands.
 
 In the normal view the profile is chosen from the **profile pill** in the blue bar at the top, right after the title
 (see «Station profiles»). If the blue bar is narrow, first the subtitle gives way, then the «Mode» and «Band» labels in

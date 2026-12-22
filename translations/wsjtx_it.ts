@@ -17836,6 +17836,10 @@ Full duplex: si riceve e si decodifica anche mentre si trasmette</translation>
         <translation>Satellite RS-44…</translation>
     </message>
     <message>
+        <source>RS-44 satellite in FT4: receive on 435.612 MHz in USB, transmit on 145.993 MHz in LSB, with the Doppler correction</source>
+        <translation>Satellite RS-44 in FT4: riceve a 435,612 MHz in USB, trasmette a 145,993 MHz in LSB, con la correzione Doppler</translation>
+    </message>
+    <message>
         <source>Max elevation</source>
         <translation>Elevazione massima</translation>
     </message>

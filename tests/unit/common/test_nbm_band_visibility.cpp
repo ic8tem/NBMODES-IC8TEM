@@ -34,7 +34,7 @@ private Q_SLOTS:
   void bandsInOrderWithoutDuplicates ()
   {
     auto const bands = nbm::bandButtonBands ();
-    QCOMPARE (bands.size (), 24);   // IC8TEM-Claude (9/12): + QO-100
+    QCOMPARE (bands.size (), 25);   // IC8TEM-Claude (9/12): + QO-100; voce 660: + RS-44
     QCOMPARE (bands.first (), QStringLiteral ("160m"));
     QCOMPARE (bands.last (), QStringLiteral ("1.25cm"));
     QCOMPARE (bands.count (QStringLiteral ("6m")), 1);
@@ -88,6 +88,28 @@ private Q_SLOTS:
     QCOMPARE (nbm::hiddenBandsFromButtons ({"pbQO100"}), QStringList {"QO-100"});
   }
 
+  // voce 660, IC8TEM: «introduci una nuova banda RS-44», «tutto deve essere visibile in tutte le gui»: c'e' di serie coi pulsanti
+  // HF e con quelli VHF / UHF, vicino a 70 cm, e si toglie come le altre
+  void rs44IsThereFromTheStart ()
+  {
+    QTemporaryDir dir;
+    QSettings s {dir.filePath ("a.ini"), QSettings::IniFormat};
+    for (bool v : {false, true})
+      {
+        auto const now = onScreen (s, v);
+        QCOMPARE (now.count ("pbRS44"), 1);
+        QCOMPARE (now.indexOf ("pbRS44"), now.indexOf (v ? "pb432" : "pb70") + 1);
+      }
+    s.setValue ("NBM/Rs44/Enabled", true);   // prima o dopo il primo clic non cambia
+    QVERIFY (onScreen (s, false).contains ("pbRS44"));
+    choose (s, QStringLiteral ("RS-44"), false);
+    QCOMPARE (s.value ("NBM/HiddenBands").toStringList (), QStringList {"pbRS44"});
+    QVERIFY (!onScreen (s, false).contains ("pbRS44"));
+    QVERIFY (!onScreen (s, true).contains ("pbRS44"));
+    QVERIFY (onScreen (s, false).contains ("pb70"));   // 70 cm resta
+    QVERIFY (s.value ("NBM/Rs44/Enabled").toBool ());   // la scelta delle bande non spegne RS-44
+  }
+
   void tableIsWellFormed ()
   {
     auto const& all = nbm::bandButtons ();
@@ -112,13 +134,14 @@ private Q_SLOTS:
     QVERIFY (!nbm::nearestBandButton (QString {}));
   }
 
-  // chi non ha mai scelto niente vede le stesse pillole di prima, meno QO-100 coi pulsanti VHF / UHF
+  // chi non ha mai scelto niente vede le stesse pillole di prima, meno QO-100 coi pulsanti VHF / UHF, piu' RS-44 (voce 660)
   void untouchedSettings ()
   {
     QTemporaryDir dir;
     QSettings s {dir.filePath ("a.ini"), QSettings::IniFormat};
-    QStringList const hf {"pb160", "pb80", "pb60", "pb40", "pb30", "pb20", "pb17", "pb15", "pb12", "pb10", "pb8", "pb6", "pb4", "pb2", "pb70"};
-    QStringList const vhf {"pb8", "pb50", "pb4", "pb144", "pb220", "pb432", "pb902", "pb23", "pb13", "pb9", "pb5G", "pb10G", "pb24G"};
+    QStringList const hf {"pb160", "pb80", "pb60", "pb40", "pb30", "pb20", "pb17", "pb15", "pb12", "pb10", "pb8", "pb6", "pb4", "pb2", "pb70",
+      "pbRS44"};
+    QStringList const vhf {"pb8", "pb50", "pb4", "pb144", "pb220", "pb432", "pbRS44", "pb902", "pb23", "pb13", "pb9", "pb5G", "pb10G", "pb24G"};
     QCOMPARE (onScreen (s, false), hf);
     QCOMPARE (onScreen (s, true), vhf);
     for (bool v : {false, true})   // Vista › Pulsanti delle bande spento: niente, QO-100 compresa
