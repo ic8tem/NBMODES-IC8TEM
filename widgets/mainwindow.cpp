@@ -3654,7 +3654,7 @@ void MainWindow::updateMainWindowControlSizes()
       button->setFixedWidth (compactButtonSize (button).width ());
     }
 
-  for (auto * button : {ui->monitorButton, ui->autoButton})
+  for (QPushButton * button : std::initializer_list<QPushButton *> {ui->monitorButton, ui->autoButton})
     {
       button->setMinimumWidth (0);
       button->ensurePolished ();
@@ -3691,7 +3691,7 @@ void MainWindow::updateMainWindowControlSizes()
     {
       setActionHeight (button, compactActionHeight);
     }
-  for (auto * button : {ui->monitorButton, ui->autoButton})
+  for (QPushButton * button : std::initializer_list<QPushButton *> {ui->monitorButton, ui->autoButton})
     {
       setActionHeight (button, prominentActionHeight);
     }
@@ -10795,6 +10795,7 @@ void MainWindow::guiUpdate()
     if (nbmLateStart && m_config.radio_mode_ready () && can_start_transmit (m_mode, m_bTxTime, fTR, msgLength, m_tune))
       {
         qint64 const period = ms / qint64 (1000.0 * m_TRperiod);
+        nbmTxDeferLate (period);   // voce 521: se l'ha chiesta un doppio clic, conto alla rovescia su Abilita TX
         if (period != m_nbmLateTxPeriod)
           {
             m_nbmLateTxPeriod = period;
@@ -10832,6 +10833,7 @@ void MainWindow::guiUpdate()
       //### Allow late starts
       icw[0]=m_ncw;
       g_iptt = 1;
+      nbmTxDeferEnd ("TX partita");   // voce 521
       m_nbmTxStartedLate = nbmLateClick;   // voce 555
       m_nbmTxClickPeriod = -1;
       if (nbmLateClick)
@@ -11992,6 +11994,7 @@ void MainWindow::guiUpdate()
     if(!m_monitoring and !m_diskData) ui->signal_meter_widget->setValue(0,0);
     m_sec0=nsec;
     displayDialFrequency ();
+    nbmTxDeferTick ();      // IC8TEM-Claude (22/12, voce 521): «TX in N s» su Abilita TX
     nbmCqReturnUpdate ();   // IC8TEM-Claude (11/12, voce 350): pulsante «Rientro CQ» acceso/spento, fumetto
   }
   m_iptt0=g_iptt;
@@ -12776,6 +12779,7 @@ void MainWindow::doubleClickOnCall2(QString const& line, QString const& word,
                                     QString const& clicked_token)
 {
   Q_UNUSED (word);
+  if (nbmTxDeferRepeated (line, modifiers)) return;   // voce 521: la TX rimandata aspetta gia'
   nbmRepeatReset ();   // IC8TEM-Claude (5/12 notte): nuovo doppio clic, le ripetizioni ripartono da capo
   auto const dxBefore = ui->dxCallEntry->text ();   // IC8TEM-Claude (11/12, voce 229): avviso solo se il DX cambia
   handleDecodeSelection(line, modifiers,
@@ -12789,6 +12793,7 @@ void MainWindow::doubleClickOnCall(QString const& line, QString const& word,
                                    QString const& clicked_token)
 {
   Q_UNUSED (word);
+  if (nbmTxDeferRepeated (line, modifiers)) return;   // voce 521
   nbmRepeatReset ();
   auto const dxBefore = ui->dxCallEntry->text ();   // IC8TEM-Claude (11/12, voce 229): avviso solo se il DX cambia
   handleDecodeSelection(line, modifiers,
@@ -12982,7 +12987,12 @@ void MainWindow::handleDecodeSelection(
         // il piano non riprende il DX se e' gia' nel campo DX call: vale lo stesso come scelta dell'operatore
         && (m_nbmLastPlanDx || m_nbmLastPlanAuto
             || (m_auto && !hiscall.isEmpty () && Radio::base_callsign (hiscall) == Radio::base_callsign (m_hisCall))))
-      nbmTxNoteClick ("stazione");   // voce 555: a TX ferma, nel mio periodo, si parte subito
+      {
+        nbmTxNoteClick ("stazione");   // voce 555: a TX ferma, nel mio periodo, si parte subito
+        if (selection_origin == DecodedMessageReaction::SelectionOrigin::ManualLeftPane
+            || selection_origin == DecodedMessageReaction::SelectionOrigin::ManualRightPane)
+          nbmTxDeferClicked (line, modifiers);   // voce 521: troppo tardi per questo periodo?
+      }
     nbmTxSwitchNewStation (m_hisCall0, message);   // voce 555: cambio in corsa, i rapporti del QSO di prima non passano al nuovo
     // IC8TEM-Claude (11/12, IK0NHT: «Per avviare la chiamata deve prendere abilita tx (il doppio click non va)», 10/12
     // HC1MD/2 su 10 m, senza registro): nelle prove a programma avviato il doppio clic su ogni riga con <HC1MD/2> abilita

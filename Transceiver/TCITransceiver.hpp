@@ -227,6 +227,7 @@ private:
   static constexpr int kSplitWaitMs {500};
   static constexpr int kSplitPauseMs {210};
   static constexpr int kSplitAttempts {2};
+  QString startup_failure (QString const& text, bool closed_by_server);   // voce 521
   void send_split (bool on);     // voce 515: «split_enable:rx,true|false;», sempre col numero del ricevitore
   void mysleep6 (int ms = 1);
   void mysleep7 (int ms = 1);
@@ -351,6 +352,7 @@ private:
   int split_corrections_ {0};
   QElapsedTimer split_corrected_;
   static constexpr int kSplitQuietMs {2000};
+  bool startup_closed_ {false};     // voce 521: il server ha chiuso il collegamento durante l'avvio
   QElapsedTimer ptt_on_sent_;
   int ptt_off_resends_ {0};
   bool mox_warned_ {false};

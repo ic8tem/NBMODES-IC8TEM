@@ -228,6 +228,7 @@ bool MainWindow::installAutoTxEnabled (bool checked)
   // Conta solo il passaggio accesa -> spenta: un «spegni» a TX gia' spenta non blocca una pausa della Caccia.
   if (!checked && m_auto) m_nbmHuntTxBlocked = true;
   if (!checked) nbmRepeatReset ();   // IC8TEM-Claude (5/12 notte): Enable TX spento, le ripetizioni ripartono da capo
+  if (!checked) nbmTxDeferEnd ("Abilita TX spento");   // voce 521
   m_config.transceiver_tune (false);  // reset rig tuning
   if (checked) cancelWaitRetry (true);
   else invalidateWaitRetries ();
@@ -752,6 +753,7 @@ void MainWindow::requestTxStop (TxEvidence::TxStopReason reason)
   // Non in noteTxStopReason: li' passano anche gli errori audio solo segnalati, con la TX che continua.
   m_nbmHuntTxBlocked = m_nbmMaHalt = true;
   m_nbmTxClickPeriod = -1;   // voce 555: dopo uno stop serve un clic nuovo
+  nbmTxDeferEnd ("TX fermata");   // voce 521
   bool const pending_start = m_tx_when_ready || ptt1Timer.isActive ();
   m_tx_when_ready = false;
   ptt1Timer.stop ();

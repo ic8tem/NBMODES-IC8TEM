@@ -4,6 +4,7 @@
 #include "Transceiver/NbmRigPassband.hpp"   // IC8TEM-Claude (11/12, voce 253)
 #include "Transceiver/NbmTciOptions.hpp"   // IC8TEM-Claude (11/12, voce 254)
 #include "Transceiver/NbmTciPtt.hpp"   // IC8TEM-Claude (18/12, voce 508)
+#include "Transceiver/NbmTciStart.hpp"   // IC8TEM-Claude (22/12, voce 521)
 
 #include <QRegularExpression>
 #include <QElapsedTimer>
@@ -328,6 +329,7 @@ void TCITransceiver::onConnected()
 
 void TCITransceiver::onDisconnected()
 {
+  if (inConnected) startup_closed_ = true;   // voce 521: conta solo se siamo ancora all'avvio (startup_failure)
   inConnected = false;
   receive_discontinuity (JttyReceiveReason::InputError);
   msgBuffer_.clear ();
@@ -388,7 +390,23 @@ void TCITransceiver::onError(QAbstractSocket::SocketError err)
       CAT_WARNING ("TCI websocket: " << error_name);
       return;
     }
+  if (err == QAbstractSocket::RemoteHostClosedError) startup_closed_ = true;   // voce 521
   error_ = tr ("TCI websocket error: %1").arg (error_name);
+}
+
+// IC8TEM-Claude (22/12, voce 521): testo del guasto all'avvio. Al terzo collegamento di fila chiuso subito dal server si
+// dice dove guardare; gli altri testi restano
+QString TCITransceiver::startup_failure (QString const& text, bool closed_by_server)
+{
+  if (!closed_by_server)
+    {
+      nbm::tcistart::openings ().other ();
+      return text;
+    }
+  auto const address = QStringLiteral ("%1:%2").arg (url_.host ()).arg (url_.port ());
+  if (!nbm::tcistart::openings ().closed (address)) return text;
+  return tr ("The TCI server at %1 accepts the connection and closes it at once: check the TCI port in ExpertSDR/Thetis, "
+             "or whether another program is using it").arg (address);
 }
 
 // IC8TEM-Claude (22/12, voce 509): vedi nbm::tciptt::ForeignTx. Chiamata a ogni «trx» della radio, a ogni PTT di NBMODES e
@@ -558,6 +576,7 @@ int TCITransceiver::do_start ()
   HPSDR = false;
   stream_channels_supported_ = false;
   band_change = false;
+  startup_closed_ = false;   // voce 521
   split_corrections_ = 0;    // voce 515
   trxA = 0;
   trxB = 0;
@@ -609,6 +628,10 @@ int TCITransceiver::do_start ()
   commander_->open (url_);
   mysleep7(2000);
   send_split (false);   // voce 515: col numero del ricevitore (senza, ExpertSDR non lo riconosce)
+  // IC8TEM-Claude (22/12, voce 521, revisione): chiuso dal server quando aveva gia' detto «acceso»: la radio risultava
+  // collegata senza collegamento
+  if (error_.isEmpty () && !inConnected && startup_closed_)
+    throw error {startup_failure (tr ("TCI connection closed during startup"), true)};
   if (error_.isEmpty()) {
     tci_Ready = true;
     // voce 413: «Accendi la radio all'avvio» vale per il primo avvio di questo collegamento, non per le
@@ -631,14 +654,17 @@ int TCITransceiver::do_start ()
       if (!inConnected || !error_.isEmpty ()) {
         tci_Ready = false;
         throw error {error_.isEmpty ()
-          ? tr ("TCI connection closed during startup") : error_};
+          ? startup_failure (tr ("TCI connection closed during startup"), startup_closed_)
+          : startup_failure (error_, startup_closed_)};
       }
       if (!_power_) {
         tci_Ready = false;
         // IC8TEM-Claude (17/12, voce 460, verifica 451 R1-6): rig_power_ e' gia' stato azzerato sopra, quindi il
         // testo diceva sempre «non acceso» anche dopo un tentativo di accensione: conta power_now
-        throw error {power_now ? tr ("TCI SDR could not be switched on")
-                               : tr ("TCI SDR is not switched on")};
+        // IC8TEM-Claude (22/12, voce 521): la stessa frase di do_ptt, che dice che cosa premere
+        throw error {startup_failure (power_now
+          ? tr ("TCI: the SDR program could not be started (press Start/Power in ExpertSDR/Thetis)")
+          : tr ("TCI: the SDR program is not started (press Start/Power in ExpertSDR/Thetis)"), false)};
       }
     }
     tci_Ready = true;
@@ -655,6 +681,7 @@ int TCITransceiver::do_start ()
       mysleep7(500);
       if (!stream_audio_) {
         tci_Ready = false;
+        if (!inConnected) throw error {startup_failure (tr ("TCI connection closed during startup"), startup_closed_)};   // voce 521
         throw error {tr ("TCI Audio could not be switched on")};
       }
     }
@@ -666,6 +693,7 @@ int TCITransceiver::do_start ()
       sendTextMessage(cmd);
     }
     liveness_.connected (liveClock_.elapsed ());   // voce 485: da qui si controlla che il server sia vivo
+    if (inConnected) nbm::tcistart::openings ().other ();   // voce 521
     // IC8TEM-Claude (22/12, voce 515): split trovato acceso e non ancora spento dalla radio (Fake It e Nessuno non lo
     // chiedono mai: la TX uscirebbe sul VFO B)
     if (split_) rig_split ();
@@ -683,10 +711,7 @@ int TCITransceiver::do_start ()
   } else {
     CAT_TRACE("TCITransceiver not started with error " + error_ + '\n');
 
-    if (error_.isEmpty())
-      throw error {tr ("TCI could not be opened")};
-    else
-      throw error {error_};
+    throw error {startup_failure (error_, startup_closed_)};
   }
 }
 

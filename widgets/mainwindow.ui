@@ -1072,7 +1072,7 @@
           </widget>
          </item>
          <item>
-          <widget class="QPushButton" name="autoButton">
+          <widget class="nbm::WaitButton" name="autoButton">
            <property name="minimumSize">
             <size>
              <width>0</width>
@@ -6916,6 +6916,11 @@ QPushButton[state=&quot;ok&quot;] {
    <class>DoubleClickablePushButton</class>
    <extends>QPushButton</extends>
    <header>widgets/DoubleClickablePushButton.hpp</header>
+  </customwidget>
+  <customwidget>
+   <class>nbm::WaitButton</class>
+   <extends>QPushButton</extends>
+   <header>widgets/NbmWaitButton.hpp</header>
   </customwidget>
   <customwidget>
    <class>BandComboBox</class>

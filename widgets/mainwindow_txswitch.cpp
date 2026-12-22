@@ -29,6 +29,8 @@
 #include "widgets/NbmMaLogic.hpp"
 #include "widgets/NbmTxSwitch.hpp"
 
+extern qint32 g_iptt;   // widgets/mainwindow.cpp: PTT acceso
+
 extern "C" {
   void genft8_(char* msg, int* i3, int* n3, char* msgsent, char ft8msgbits[],
                int itone[], fortran_charlen_t, fortran_charlen_t);
@@ -282,6 +284,7 @@ void MainWindow::nbmTxSwitchNoteReport (QString const& call)
 // permesso vale solo per questo periodo: le partenze automatiche tengono il loro limite.
 void MainWindow::nbmTxNoteClick (char const * what)
 {
+  m_nbmTxDefer.operatorChose ();   // voce 521
   m_nbmTxClickPeriod = -1;
   if (m_mode != "FT8" || m_tune || m_transmitting || SpecOp::FOX == m_specOp || SpecOp::HOUND == m_specOp) return;
   qint64 const per = qint64 (m_TRperiod * 1000.0 + 0.5);
@@ -292,6 +295,78 @@ void MainWindow::nbmTxNoteClick (char const * what)
   if (nbmTxTooLate (double (ms % per) / per))
     LOG_INFO ("CLIC DELL'OPERATORE (" << what << ") a " << QString::number ((ms % per) / 1000.0, 'f', 1).toStdString ()
               << " s: se e' il mio periodo di TX parto subito");
+}
+
+// IC8TEM-Claude (22/12, voce 521): TX rimandata da un doppio clic tardivo (regole in NbmTxDefer.hpp). Niente qui decide
+// quando parte la TX: si mostra solo quanto manca, e lo stesso doppio clic ripetuto nell'attesa si ignora.
+nbm::txdefer::Context MainWindow::nbmTxDeferContext () const
+{
+  nbm::txdefer::Context now;
+  now.autoTx = m_auto;
+  now.transmitting = m_transmitting || g_iptt == 1;
+  now.tune = m_tune;
+  now.multiAnswer = m_nbmMaOn;
+  now.hunt = m_nbmHuntOn;
+  now.txFirst = m_txFirst;
+  now.mode = m_mode;
+  now.band = operatingBand ();
+  now.dx = Radio::base_callsign (ui->dxCallEntry->text ().trimmed ().toUpper ());
+  return now;
+}
+
+void MainWindow::nbmTxDeferClicked (QString const& line, Qt::KeyboardModifiers modifiers)
+{
+  nbmTxDeferEnd ("altro doppio clic");
+  qint64 const per = qint64 (m_TRperiod * 1000.0 + 0.5);
+  if ((m_mode != "FT8" && m_mode != "FT4") || per <= 0) return;
+  // stesso orologio e stesso conto di guiUpdate
+  qint64 const ms = nbm::clockfix::nowMs () % 86400000;
+  qint64 const period = ms / per;
+  auto const now = nbmTxDeferContext ();
+  m_nbmTxDefer.click (line, int (modifiers), now, period);
+  // si guarda gia' qui: guiUpdate non prova piu' a partire a fine messaggio (FT4 dopo circa 5,6 s, FT8 13,6 s)
+  if (!nbmTxTooLate (double (ms % per) / per)) return;
+  auto const start = nbm::txswitch::startDecision (m_mode, (ms % per) / 1000.0, nbmTxLateLimitS (), m_nbmTxClickPeriod == period,
+                                                   m_config.txDelay () + nbm::txswitch::latencyS ());
+  if (nbm::txdefer::deferred (nbm::txdefer::myPeriod (period, now.txFirst), start)) nbmTxDeferLate (period);
+}
+
+void MainWindow::nbmTxDeferLate (qint64 period)
+{
+  if (!m_nbmTxDefer.defer (period)) return;
+  LOG_INFO ("TX RIMANDATA dopo il doppio clic su " << ui->dxCallEntry->text ().toStdString () << ": parte fra "
+            << nbm::txdefer::secondsToStart (nbm::clockfix::nowMs () % 86400000, qint64 (m_TRperiod * 1000.0 + 0.5), m_txFirst)
+            << " s, conto alla rovescia su Abilita TX");
+  nbmTxDeferTick ();
+}
+
+bool MainWindow::nbmTxDeferRepeated (QString const& line, Qt::KeyboardModifiers modifiers)
+{
+  // dal menu («Chiama con il locatore / col rapporto») l'operatore sceglie il messaggio: vale sempre
+  if (!m_nbmTxDefer.waiting () || m_nbmFirstTxForce) return false;
+  qint64 const per = qint64 (m_TRperiod * 1000.0 + 0.5);
+  if (per <= 0 || !m_nbmTxDefer.repeated (line, int (modifiers), nbmTxDeferContext (), (nbm::clockfix::nowMs () % 86400000) / per)) return false;
+  LOG_INFO ("DOPPIO CLIC ripetuto sulla stessa riga mentre la TX rimandata aspetta: ignorato (\"" << line.trimmed ().left (61).toStdString () << "\")");
+  return true;
+}
+
+void MainWindow::nbmTxDeferTick ()
+{
+  if (!m_nbmTxDefer.waiting ()) return;
+  qint64 const per = qint64 (m_TRperiod * 1000.0 + 0.5);
+  if (per <= 0) {nbmTxDeferEnd ("periodo non valido"); return;}
+  qint64 const ms = nbm::clockfix::nowMs () % 86400000;
+  auto const end = m_nbmTxDefer.check (nbmTxDeferContext (), ms / per);
+  if (end != nbm::txdefer::End::None) {nbmTxDeferEnd (nbm::txdefer::text (end)); return;}
+  int const left = nbm::txdefer::secondsToStart (ms, per, m_txFirst);
+  ui->autoButton->setWaitText (tr ("TX in %1 s").arg (left), QStringLiteral ("TX %1 s").arg (left));
+}
+
+void MainWindow::nbmTxDeferEnd (char const * why)
+{
+  if (m_nbmTxDefer.waiting ()) LOG_INFO ("TX RIMANDATA: attesa finita, " << why);
+  m_nbmTxDefer.clear ();
+  ui->autoButton->clearWaitText ();
 }
 
 // Voce 555: clic dell'operatore in Multi Answer mentre va in aria il CQ e non c'e' nessun QSO in corso: la stazione si

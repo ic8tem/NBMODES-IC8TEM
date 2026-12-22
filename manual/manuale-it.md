@@ -1818,6 +1818,8 @@ Con il TCI nel riquadro **Controllo CAT** compaiono altre opzioni:
 
 **Se cade il collegamento TCI** (il programma SDR si chiude o cade la rete) NBMODES riprova da solo ogni 5 s, senza finestre, e alla ripresa rimette audio e frequenza. Se il collegamento cade mentre trasmetti, la trasmissione si ferma e resta ferma finché non riabiliti tu la TX.
 
+**Se il server TCI chiude subito il collegamento** (dalla 1.13). Al terzo tentativo di fila il riquadro rosso dice l'indirizzo e che cosa guardare: «Il server TCI su localhost:40001 accetta il collegamento e lo chiude subito: controlla la porta TCI in ExpertSDR/Thetis, o se un altro programma la sta usando». Se invece il programma SDR è aperto ma fermo, leggi «TCI: il programma SDR non è avviato (premi Start/Power in ExpertSDR/Thetis)». Con l'audio dal TCI, mentre il collegamento è giù non compare più un secondo riquadro «Nessun audio in ricezione»: in quello del guasto si aggiunge «Anche l'audio arriva dal TCI: torna da solo.».
+
 **Quando il collegamento TCI si ferma** (dalla 1.11.0). A volte il programma SDR resta appeso con il collegamento ancora aperto (programma bloccato, SunSDR che perde la rete, PC che si riprende dalla sospensione). Ora NBMODES se ne accorge:
 
 - dopo 5 secondi senza messaggi manda una prova al programma SDR;
@@ -2943,7 +2945,7 @@ normale e JTDX si vede sempre, nelle viste compatta e MSHV solo quando sono acce
 
 ## Errori comuni nei QSO
 
-- **La TX non parte dopo il doppio clic.** Guarda la barra di stato: se dice «TX non avviata», eri oltre gli 11 s circa (FT8) o 1,8 s (FT4); parte al periodo dopo. Se non dice niente, controlla **Doppio clic sul nominativo: abilita il TX**.
+- **La TX non parte dopo il doppio clic.** Guarda la barra di stato: se dice «TX non avviata», eri oltre gli 11 s circa (FT8) o 1,8 s (FT4); parte al periodo dopo. Dalla 1.13, dopo un doppio clic arrivato troppo tardi, **Abilita TX** mostra «TX tra … s»: la chiamata è già prenotata, e un secondo doppio clic sulla stessa riga non cambia niente. Se non dice niente, controlla **Doppio clic sul nominativo: abilita il TX**.
 - **Le voci Tx1/Tx2 del clic destro sono grigie.** Leggi il fumetto: nominativo non standard, Fox/Hound, contest o Multi Answer accesa.
 - **Il QSO non è nel log.** Se hai mandato 73 (non RR73) con **Avvisami di registrare il QSO** e **Registra automaticamente** spenti, il QSO non si registra: premi **Log QSO**.
 - **Un secondo QSO con la stessa stazione non si registra.** È la protezione dei 10 minuti: usa **Log QSO**.

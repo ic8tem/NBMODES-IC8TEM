@@ -1674,6 +1674,8 @@ With TCI, more options appear in the **CAT Control** box:
 
 **If the TCI link drops** (the SDR program closes or the network drops) NBMODES retries by itself every 5 s, with no dialogs, and when it is back it restores audio and frequency. If the link drops while you transmit, transmission stops and stays stopped until you enable TX again yourself.
 
+**If the TCI server closes the connection at once** (since 1.13). At the third attempt in a row the red box gives the address and says what to check: «The TCI server at localhost:40001 accepts the connection and closes it at once: check the TCI port in ExpertSDR/Thetis, or whether another program is using it». If the SDR program is open but stopped, you read «TCI: the SDR program is not started (press Start/Power in ExpertSDR/Thetis)». With the audio from TCI, while the link is down a second «No receive audio» box no longer appears: the fault box adds «The audio also comes from TCI: it will be back by itself.».
+
 **When the TCI connection stops** (since 1.11.0). Sometimes the SDR program stays stuck with the connection still open (program frozen, SunSDR losing the network, PC waking up from sleep). Now NBMODES notices it:
 
 - after 5 seconds without messages it sends a test to the SDR program;
@@ -2782,7 +2784,7 @@ is always visible, in the compact and MSHV views only when they are on.
 
 ## Common mistakes in QSOs
 
-- **TX does not start after the double-click.** Look at the status bar: if it says «Tx not started», you were past about 11 s (FT8) or 1.8 s (FT4); it starts in the next period. If it says nothing, check **Double-click on call sets Tx enable**.
+- **TX does not start after the double-click.** Look at the status bar: if it says «Tx not started», you were past about 11 s (FT8) or 1.8 s (FT4); it starts in the next period. Since 1.13, after a double-click that came too late, **Enable Tx** shows «TX in … s»: the call is already booked, and a second double-click on the same line changes nothing. If it says nothing, check **Double-click on call sets Tx enable**.
 - **The Tx1/Tx2 items of the right-click menu are grey.** Read the tooltip: nonstandard callsign, Fox/Hound, contest or Multi Answer on.
 - **The QSO is not in the log.** If you sent 73 (not RR73) with **Prompt me to log QSO** and **Log automatically** off, the QSO is not logged: press **Log QSO**.
 - **A second QSO with the same station is not logged.** This is the 10-minute protection: use **Log QSO**.

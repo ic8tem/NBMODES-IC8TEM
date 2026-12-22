@@ -18,6 +18,7 @@
 #include "TciSimScript.hpp"
 #include "TciSimServer.hpp"
 #include "Transceiver/TCITransceiver.hpp"
+#include "Transceiver/NbmTciStart.hpp"
 #include "Transceiver/EmulateSplitTransceiver.hpp"
 #include "widgets/itoneAndicw.h"
 
@@ -1010,7 +1011,7 @@ private slots:
     QElapsedTimer elapsed;
     elapsed.start ();
     QVERIFY (!harness.start ());
-    QVERIFY2 (harness.diagnostics ().contains ("failure=TCI SDR is not switched on"),
+    QVERIFY2 (harness.diagnostics ().contains ("failure=TCI: the SDR program is not started (press Start/Power"),
               qPrintable (harness.diagnostics ()));
     QVERIFY (!harness.state ().online ());
     QCOMPARE (harness.server ().count (Direction::ClientToServer, "start"), 0);
@@ -1057,7 +1058,7 @@ private slots:
       });
     QVERIFY (harness.listen ());
     QVERIFY (!harness.start ());
-    QVERIFY2 (harness.diagnostics ().contains ("failure=TCI SDR could not be switched on"),
+    QVERIFY2 (harness.diagnostics ().contains ("failure=TCI: the SDR program could not be started (press Start/Power"),
               qPrintable (harness.diagnostics ()));
     QVERIFY (!harness.state ().online ());
     QCOMPARE (harness.server ().count (Direction::ClientToServer, "start"), 1);
@@ -1099,6 +1100,28 @@ private slots:
     QVERIFY2 (diagnostics.contains ("failure=TCI connection closed during startup")
               || diagnostics.contains ("failure=TCI websocket error: RemoteHostClosed"),
               qPrintable (diagnostics));
+  }
+
+  // IC8TEM-Claude (22/12, voce 521): al terzo collegamento di fila chiuso subito dal server il testo dice dove guardare
+  void third_startup_closed_by_the_server_says_where_to_look ()
+  {
+    nbm::tcistart::openings ().other ();
+    RigHarness harness;
+    harness.set_startup_handler ([] (TciSimServer& server)
+      {
+        server.send_text (QStringLiteral ("protocol:Thetis,1.6;ready;"));
+        QTimer::singleShot (20, &server, [&server] {server.close_client ();});
+      });
+    QVERIFY (harness.listen ());
+    auto const address = QStringLiteral ("127.0.0.1:%1").arg (harness.server ().port ());
+    for (unsigned attempt = 1; attempt <= 3; ++attempt)
+      {
+        QVERIFY (!harness.start (attempt));
+        auto const text = harness.diagnostics ();
+        QCOMPARE (text.contains ("failure=The TCI server at " + address + " accepts the connection and closes it at once"),
+                  attempt == 3);
+      }
+    nbm::tcistart::openings ().other ();
   }
 
   void startup_adopts_greeting_and_preserves_framing ()

@@ -2061,6 +2061,13 @@ target_include_directories (test_nbm_monitor_no_rig PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_monitor_no_rig Qt5::Core Qt5::Test)
 add_test (NAME test_nbm_monitor_no_rig COMMAND test_nbm_monitor_no_rig)
 set_tests_properties (test_nbm_monitor_no_rig PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (22/12, voce 521): TX rimandata da un doppio clic tardivo (widgets/NbmTxDefer.hpp, NbmWaitButton.hpp) e audio dal
+# TCI con il TCI giu' (widgets/NbmTciAudioNote.hpp)
+add_executable (test_nbm_tx_defer test_nbm_tx_defer.cpp)
+target_include_directories (test_nbm_tx_defer PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_tx_defer Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_tx_defer COMMAND test_nbm_tx_defer)
+set_tests_properties (test_nbm_tx_defer PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 # IC8TEM-Claude (17/12, voce 489, IC8TEM: «non funziona il tickbox di eliminazione dal prossimo avvio»): casella della
 # schermata d'avvio (clic, finestra modale che la bloccava, scritta tradotta)
 add_executable (test_nbm_splash_checkbox test_nbm_splash_checkbox.cpp)

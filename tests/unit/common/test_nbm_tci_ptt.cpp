@@ -3,6 +3,7 @@
 // Prova le due decisioni pure di Transceiver/NbmTciPtt.hpp; la sequenza completa col websocket non e' simulata.
 #include <QtTest>
 #include "Transceiver/NbmTciPtt.hpp"
+#include "Transceiver/NbmTciStart.hpp"
 
 namespace tp = nbm::tciptt;
 
@@ -130,6 +131,19 @@ class TestNbmTciPtt : public QObject
 
   Q_SLOT void nothing_requested_is_foreign () {QVERIFY (!tp::ownTx ({}));}
 
+  // voce 521: il testo con l'indirizzo al terzo collegamento di fila chiuso dal server, sullo stesso indirizzo
+  Q_SLOT void third_closed_opening_in_a_row ()
+  {
+    nbm::tcistart::Openings o;
+    QVERIFY (!o.closed ("localhost:40001"));
+    QVERIFY (!o.closed ("localhost:40001"));
+    QVERIFY (o.closed ("localhost:40001"));
+    QVERIFY (o.closed ("localhost:40001"));
+    QVERIFY (!o.closed ("localhost:50001"));
+    QVERIFY (!o.closed ("localhost:50001"));
+    o.other ();
+    QVERIFY (!o.closed ("localhost:50001"));
+  }
 };
 
 QTEST_GUILESS_MAIN (TestNbmTciPtt)

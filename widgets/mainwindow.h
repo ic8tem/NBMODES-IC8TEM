@@ -84,6 +84,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "widgets/NbmWantedCall.hpp"   // IC8TEM-Claude (9/12, voce 6)
 #include "widgets/NbmMemGuard.hpp"     // IC8TEM-Claude (18/12, voce 497): memoria della x86
 #include "widgets/NbmTxSwitch.hpp"  // IC8TEM-Claude (22/12, voce 555): cambio della TX in corsa
+#include "widgets/NbmTxDefer.hpp"   // IC8TEM-Claude (22/12, voce 521): TX rimandata da un doppio clic tardivo
 #include "widgets/NbmMaLogic.hpp"   // IC8TEM-Claude (10/12, voce 182): andamento dell'SNR (nbm::ma::SnrTrend)
 #include "widgets/NbmSwrGuard.hpp"  // IC8TEM-Claude (10/12, voce 184): protezione SWR
 #include "widgets/NbmMshvSettings.hpp"   // IC8TEM-Claude (11/12, voce 224)
@@ -1617,6 +1618,8 @@ private:
   void nbmClearErrorBesideCat (char const * key);
   bool nbmCatErrorShown (QString const& html) const;
   void nbmAudioWarningAgain ();
+  void nbmTciAudioNote (QString const& txOff);   // voce 521: «anche l'audio arriva dal TCI» nel riquadro del guasto
+  bool nbmTciFaultShown () const;
   // IC8TEM-Claude (22/12, voce 579): m_freqNominalPeriod e m_dialFreqRxWSPR erano vere quando sono state prese?
   nbm::spotgate::PeriodWatch m_nbmSpotWatch;
   bool m_nbmWsprDialKnown {false};
@@ -1815,6 +1818,14 @@ private:
   qint64 m_nbmTxClickPeriod {-1};         // voce 555: periodo (FT8) in cui l'operatore ha cliccato: la TX parte anche oltre 4,5 s
   bool m_nbmTxStartedLate {false};        // voce 555: questa TX e' partita dal clic oltre il limite: non conta come trasmessa
   void nbmTxNoteClick (char const * what);
+  // IC8TEM-Claude (22/12, voce 521): TX rimandata da un doppio clic tardivo, «TX in N s» su Abilita TX (mainwindow_txswitch.cpp)
+  nbm::txdefer::Pending m_nbmTxDefer;
+  nbm::txdefer::Context nbmTxDeferContext () const;
+  void nbmTxDeferClicked (QString const& line, Qt::KeyboardModifiers modifiers);   // dopo un doppio clic accettato
+  bool nbmTxDeferRepeated (QString const& line, Qt::KeyboardModifiers modifiers);  // stesso doppio clic: da ignorare
+  void nbmTxDeferLate (qint64 period);         // guiUpdate: in questo periodo la TX non parte piu'
+  void nbmTxDeferTick ();                      // una volta al secondo
+  void nbmTxDeferEnd (char const * why);
   QsoLogData m_nbmTxSwitchData;           // voce 555: dati del QSO in attesa, presi quando il suo RR73/73 entra in aria
   std::shared_ptr<QsoCompletion> m_nbmTxSwitchContext;
   void nbmTxSwitchHoldLog (bool noDialog);   // mette in attesa la registrazione del QSO in corso

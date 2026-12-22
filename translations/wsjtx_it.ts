@@ -7407,6 +7407,16 @@ Errore (%2):%3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8406"/>
+        <source>The audio also comes from TCI: it will be back by itself.</source>
+        <translation>Anche l&apos;audio arriva dal TCI: torna da solo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="361"/>
+        <source>TX in %1 s</source>
+        <translation>TX tra %1 s</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp" line="1880"/>
         <source>The radio is transmitting but NBMODES is not</source>
         <translation>La radio è in TX ma NBMODES non trasmette</translation>
@@ -26426,14 +26436,14 @@ Esempio: radio a 144 MHz per mostrare 10368 MHz → offset −10224 MHz.</transl
         <translation>Errore websocket TCI: %1</translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="566"/>
-        <source>TCI SDR could not be switched on</source>
-        <translation>Non è stato possibile accendere TCI SDR</translation>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="392"/>
+        <source>The TCI server at %1 accepts the connection and closes it at once: check the TCI port in ExpertSDR/Thetis, or whether another program is using it</source>
+        <translation>Il server TCI su %1 accetta il collegamento e lo chiude subito: controlla la porta TCI in ExpertSDR/Thetis, o se un altro programma la sta usando</translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="567"/>
-        <source>TCI SDR is not switched on</source>
-        <translation>TCI SDR non è acceso</translation>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="566"/>
+        <source>TCI: the SDR program could not be started (press Start/Power in ExpertSDR/Thetis)</source>
+        <translation>TCI: non è stato possibile avviare il programma SDR (premi Start/Power in ExpertSDR/Thetis)</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="575"/>
