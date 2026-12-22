@@ -2274,6 +2274,14 @@ private:
   // IC8TEM-Claude (8/12, voce 60, G19): colonna destra, scheda Multi Answer, fascia in basso e colore dell'istanza
   void nbmApplyCompactSide (bool on);
   void nbmRefreshCompactMa ();
+  // IC8TEM-Claude (22/12, voce 583): vista compatta con la finestra bassa (conti in NbmCompactLow.hpp)
+  void nbmCompactLowFit ();
+  void nbmCompactLowFitSoon ();
+  void nbmCompactLowReset ();               // tutto com'era (uscita dalla vista, Vista 1024, finestra di nuovo alta)
+  int nbmCompactLowDx (bool one, bool apply);
+  int nbmCompactLowSnap (int room, int minH) const;
+  int nbmG19CommandsMin (int full) const;
+  void nbmCompactLowCheck (QString const& file);   // prova senza schermo (ctest test_wsjtx_compact_low_*)
   void nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const& borrow);   // voce 405, punto 5
   void nbmApplyInstanceLook (bool on);
   void nbmApplyInstanceMark ();   // voce 118: striscia sullo Spettro e icona colorata in tutte le viste (istanze con nome)

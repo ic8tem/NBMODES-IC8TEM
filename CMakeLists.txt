@@ -1445,6 +1445,28 @@ if (WSJT_ENABLE_TESTS)
       set_property (TEST test_wsjtx_view1024_${_nbm_1024_name} APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
     endif ()
   endforeach ()
+  # IC8TEM-Claude (22/12, voce 583): vista compatta con la finestra bassa, a 1024x705, 1024x768, 1280x720 e 1366x768, al 100% e
+  # al 125% (stesse finestre divise per 1,25), in italiano e in tedesco
+  foreach (_nbm_clow IN ITEMS "it;1;it" "de;1;de" "it125;1.25;it" "de125;1.25;de")
+    list (GET _nbm_clow 0 _nbm_clow_name)
+    list (GET _nbm_clow 1 _nbm_clow_scale)
+    list (GET _nbm_clow 2 _nbm_clow_lang)
+    if (_nbm_clow_scale EQUAL 1)
+      set (_nbm_clow_sizes "1024x705,1024x768,1280x720,1366x768")
+    else ()
+      set (_nbm_clow_sizes "819x564,819x614,1024x576,1093x614")
+    endif ()
+    add_test (NAME test_wsjtx_compact_low_${_nbm_clow_name}
+      COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-CLOW-${_nbm_clow_name} --language ${_nbm_clow_lang})
+    set_tests_properties (test_wsjtx_compact_low_${_nbm_clow_name} PROPERTIES
+      ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_SCALE_FACTOR=${_nbm_clow_scale};NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=1;NBM_CLOW_SIZES=${_nbm_clow_sizes};NBM_CLOW_CHECK=${CMAKE_BINARY_DIR}/compact-low-${_nbm_clow_name}.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_compact_low_${_nbm_clow_name}"
+      LABELS "gui;integration"
+      PROCESSORS 1
+      TIMEOUT 240)
+    if (WIN32)
+      set_property (TEST test_wsjtx_compact_low_${_nbm_clow_name} APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+    endif ()
+  endforeach ()
   add_test (NAME test_wsjtx_operating_band
     COMMAND $<TARGET_FILE:wsjtx> --operating-band-test --rig-name CTEST-OPERATING-BAND)
   set_tests_properties (test_wsjtx_operating_band PROPERTIES

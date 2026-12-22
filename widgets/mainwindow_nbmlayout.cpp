@@ -46,6 +46,7 @@
 #include "NbmButtonAudit.hpp"   // IC8TEM-Claude 19/12, voce 530: misura dei pulsanti nelle foto (NBM_GRAB_BUTTONS)
 #include "NbmJtdxFit.hpp"     // IC8TEM-Claude 16/12, voce 456: vista JTDX a tre colonne sugli schermi da 15"
 #include "NbmMaCardFit.hpp"   // IC8TEM-Claude (17/12, voce 475): scheda Multi Answer piu' piccola fino a 1366 px
+#include "NbmCompactLow.hpp"  // voce 583: vista compatta con la finestra bassa
 #include "NbmMaCardShow.hpp"  // IC8TEM-Claude (19/12, voce 524): scheda Multi Answer nascosta dall'operatore
 #include "NbmListenBlock.hpp"   // IC8TEM-Claude (19/12, voce 536, IK0NHT): blocco di ascolto a capo nella colonna Stato
 #include "NbmTimerGate.hpp"     // IC8TEM-Claude 9/12, voce 89: timer solo con la voce accesa
@@ -858,6 +859,14 @@ struct MainWindow::NbmMockup
   bool g19 {false};                        // colonna destra G19 applicata (compatta e non WSPR)
   QList<Borrowed> g19Borrowed;
   QPointer<QWidget> g19Side;               // DX Call/Locatore, Tx1-Tx6 su due colonne, 8 pulsanti
+  QPointer<QWidget> g19Dx;                 // riga di Nominativo DX e Locatore (nbmG19Dx)
+  // voce 583: finestra bassa (nbmCompactLowFit, ordine in NbmCompactLow.hpp)
+  int lowStep {0};                         // scalino di adesso (0 = niente ha ceduto)
+  bool lowTight {false};                   // altezze intere messe come minimo
+  int lowCmdH {-1};                        // altezza del riquadro Comandi (-1 = quella di g19CmdSync)
+  int lowHeardH {0}, lowMaH {0}, lowRxMin {0};
+  bool lowDxOne {false}, lowDxBelow {false}, lowBusy {false}, lowAsked {false}, lowHooked {false};
+  QString lowDxText;                       // scritta del pulsante «Nominativo DX» (su una riga: «DX»)
   QPointer<QPushButton> g19Auto;           // «Auto» = Auto Seq come pulsante
   QPointer<QWidget> g19Vit;                // voci 405 e 424: Vol RX, Vol TX e Blocca Freq TX sotto i pulsanti
   QPointer<QPushButton> g19Hold;           // interruttore Blocca Freq TX (specchio di cbHoldTxFreq)
@@ -10300,6 +10309,7 @@ void MainWindow::nbmMshvMsSide (bool on)
 void MainWindow::nbmApplyCompactSide (bool on)
 {
   if (!on) nbm1024BeforeCompactOff (false);   // voce 528 (es. WSPR: la colonna G19 se ne va)
+  if (!on) nbmCompactLowReset ();   // voce 583: i widget prestati tornano a casa com'erano
   if (!m_nbmMock || !m_nbmMock->rightLayout || !m_nbmMock->qsoCard || !m_nbmMock->rightCol) return;
   auto& mk = *m_nbmMock;
 
@@ -10486,7 +10496,7 @@ void MainWindow::nbmApplyCompactSide (bool on)
       ui->verticalLayout_6->addWidget (f, 0);
       mk.compactFoot = f;
     }
-  mk.compactFoot->setVisible (mk.compactView);
+  mk.compactFoot->setVisible (mk.compactView && mk.lowStep < 4);   // voce 583: nella finestra molto bassa cede il posto ai comandi
 
   if (mk.g19 == on)
     {
@@ -10559,6 +10569,7 @@ void MainWindow::nbmApplyCompactSide (bool on)
       // DX Call e Locatore (con Az/km sotto)
       auto * dxW = new QWidget {mk.g19Side};
       dxW->setObjectName ("nbmG19Dx");
+      mk.g19Dx = dxW;
       auto * dg = new QGridLayout {dxW};
       dg->setContentsMargins (0, 0, 0, 0);
       dg->setHorizontalSpacing (6);
@@ -10837,6 +10848,11 @@ void MainWindow::nbmApplyCompactSide (bool on)
           band->setMinimumWidth (150);
         }
       sp->setProperty ("nbmMshv", true);   // misure del divisore della vista: non si salvano (writeSettings)
+      if (!mk.lowHooked)   // voce 583: altezza (o larghezza) della colonna cambiata
+        {
+          mk.lowHooked = true;
+          mk.rightCol->installEventFilter (new NbmArrangeWatch {[this] {nbmCompactLowFitSoon ();}, mk.rightCol, true, 60});   // a bordo fermo (voce 538)
+        }
       LOG_INFO ("Vista compatta G19: colonna destra di " << mk.rightCol->minimumWidth () << " px, "
                 << mk.g19Borrowed.size () << " widget prestati, scelta dall'operatore " << mk.g19UserW << " px");
     }
@@ -11025,13 +11041,12 @@ void MainWindow::nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const
           if (want && m.g19CmdInner)
             {
               int const full = m.g19CmdInner->sizeHint ().height ();
-              // due righe almeno (finestra bassa: Win7 1366x768 a mezzo schermo), il resto scorre
-              int minH = std::min (full, 2 * (fontMetrics ().height () + 12));
-              // voce 410: il blocco di ascolto, in cima, si vede sempre intero
-              if (m.listenG19 && m.listenG19->parentWidget () == m.g19CmdInner) minH = std::max (minH, m.listenG19->sizeHint ().height () + 4);
+              // voce 583: nella finestra bassa l'altezza la decide nbmCompactLowFit
+              bool const lowH = m.lowCmdH >= 0 && !nbm1024On ();
+              int const minH = lowH ? m.lowCmdH : nbmG19CommandsMin (full);
               // voce 562: nella 1024 intero se ci sta, se no quanto resta sopra le righe minime di Frequenza RX. E' un massimo,
               // con lo stretch qui sotto, e non un minimo: un minimo faceva crescere la finestra (revisione)
-              int const maxH = nbm1024On () ? std::max (minH, nbm1024CommandsHeight (full)) : full;
+              int const maxH = nbm1024On () ? std::max (minH, nbm1024CommandsHeight (full)) : lowH ? m.lowCmdH : full;
               // IC8TEM-Claude (22/12, voce 562): il minimo dei pulsanti col foglio di stile e' quasi zero, quindi a corto di
               // posto il contenuto si schiacciava («Stop», «Ignora», «Caccia W&P+» a pochi pixel, anche dalla MSHV alla
               // compatta) invece di scorrere
@@ -11039,6 +11054,7 @@ void MainWindow::nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const
               if (m.g19Cmd->maximumHeight () != maxH) m.g19Cmd->setMaximumHeight (maxH);
               if (m.g19Cmd->minimumHeight () != minH) m.g19Cmd->setMinimumHeight (minH);
             }
+          nbmCompactLowFitSoon ();   // voce 583: caselle comparse o sparite, blocco d'ascolto spostato
         };
     }
   delete mk.g19Cmd->takeWidget ();
@@ -11241,13 +11257,252 @@ void MainWindow::nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const
   mk.g19CmdSync ();
 }
 
+// IC8TEM-Claude (22/12, voce 583, IC8TEM: «nessun pulsante e nessuna casella sotto la sua altezza leggibile»): vista compatta
+// con la finestra bassa (1024x705, 1280x657, 125%). Ordine e conti in widgets/NbmCompactLow.hpp. Se tutto ci sta alla sua altezza
+// non si tocca niente: nella finestra alta la colonna e' quella di prima. Se no ogni pezzo riceve come minimo la sua altezza
+// intera, cedono a scalini le cose meno usate, e il riquadro Comandi scorre finendo su una riga intera. Il minimo della
+// colonna e' quello dell'ultimo scalino: la finestra si puo' sempre abbassare e non cresce da sola.
+int MainWindow::nbmG19CommandsMin (int full) const
+{
+  auto const& m = *m_nbmMock;
+  // due righe almeno (finestra bassa: Win7 1366x768 a mezzo schermo), il resto scorre
+  int minH = std::min (full, 2 * (fontMetrics ().height () + 12));
+  // voce 410: il blocco di ascolto, in cima, si vede sempre intero
+  if (m.listenG19 && m.listenG19->parentWidget () == m.g19CmdInner) minH = std::max (minH, m.listenG19->sizeHint ().height () + 4);
+  return minH;
+}
+
+// Nominativo DX, Locatore e azimut: tre righe (di serie) o una sola; se su una riga l'azimut non ci sta (MSK144: anche A ed El)
+// va sotto. Rende l'altezza che serve; con apply sistema anche la griglia
+int MainWindow::nbmCompactLowDx (bool one, bool apply)
+{
+  auto& mk = *m_nbmMock;
+  auto * dg = mk.g19Dx ? qobject_cast<QGridLayout *> (mk.g19Dx->layout ()) : nullptr;
+  if (!dg) return 0;
+  auto h = [] (QWidget * w) {return std::max (w->sizeHint ().height (), w->minimumHeight ());};
+  int const vs = std::max (0, dg->verticalSpacing ()), hs = std::max (0, dg->horizontalSpacing ());
+  int const field = std::max (h (ui->dxCallEntry), h (ui->dxGridEntry)), az = h (ui->labAz);
+  QFontMetrics const fm {ui->dxCallEntry->font ()};
+  int const callW = fm.horizontalAdvance (QStringLiteral ("IK0NHT/PM")) + 12, gridW = fm.horizontalAdvance (QStringLiteral ("JN61AB")) + 12;
+  int const dxW = ui->DX_Call_Button->fontMetrics ().horizontalAdvance (tr ("DX")) + 24;
+  bool const below = one && !ui->labAz->text ().isEmpty ()
+    && dxW + callW + gridW + ui->labAz->sizeHint ().width () + 3 * hs > mk.g19Dx->width ();
+  if (apply && (one != mk.lowDxOne || below != mk.lowDxBelow))
+    {
+      if (one && !mk.lowDxOne) mk.lowDxText = ui->DX_Call_Button->text ();
+      QWidget * const all[] {ui->DX_Call_Button, ui->label_4, ui->dxCallEntry, ui->dxGridEntry, ui->labAz};
+      for (auto * w : all) dg->removeWidget (w);
+      if (one)
+        {
+          dg->addWidget (ui->DX_Call_Button, 0, 0);
+          dg->addWidget (ui->dxCallEntry, 0, 1);
+          dg->addWidget (ui->dxGridEntry, 0, 2);
+          if (below) dg->addWidget (ui->labAz, 1, 0, 1, 4);
+          else dg->addWidget (ui->labAz, 0, 3);
+        }
+      else
+        {
+          dg->addWidget (ui->DX_Call_Button, 0, 0);
+          dg->addWidget (ui->label_4, 0, 1);
+          dg->addWidget (ui->dxCallEntry, 1, 0);
+          dg->addWidget (ui->dxGridEntry, 1, 1);
+          dg->addWidget (ui->labAz, 2, 0, 1, 2);
+        }
+      for (int c = 0; c < 4; ++c) dg->setColumnStretch (c, one ? (c == 1 || c == 2 ? 1 : 0) : (c < 2 ? 1 : 0));
+      ui->label_4->setVisible (!one);   // il campo accanto a DX basta, come nella Vista 1024
+      ui->dxCallEntry->setMinimumWidth (one ? callW : 0);
+      ui->dxGridEntry->setMinimumWidth (one ? gridW : 0);
+      if (one) ui->DX_Call_Button->setText (tr ("DX"));
+      else if (!mk.lowDxText.isEmpty ()) ui->DX_Call_Button->setText (mk.lowDxText);
+      mk.lowDxOne = one;
+      mk.lowDxBelow = below;
+    }
+  int const btn = h (ui->DX_Call_Button);
+  if (!one) return std::max (btn, h (ui->label_4)) + vs + field + vs + az;
+  return below ? std::max (btn, field) + vs + az : std::max ({btn, field, az});
+}
+
+// altezza del riquadro Comandi che finisce su una riga intera (room = posto che c'e')
+int MainWindow::nbmCompactLowSnap (int room, int minH) const
+{
+  QList<QRect> rows;
+  for (auto * w : m_nbmMock->g19CmdInner->findChildren<QWidget *> (QString {}, Qt::FindDirectChildrenOnly))
+    if (!w->isHidden () && w->height () > 0) rows << w->geometry ();
+  int best = 0;
+  for (auto const& r : rows)
+    {
+      int const b = r.y () + r.height ();
+      if (b + 2 > room || b + 2 <= best) continue;
+      bool whole = true;
+      for (auto const& o : rows) if (o.y () < b - 3 && o.y () + o.height () > b + 1) whole = false;
+      if (whole) best = b + 2;
+    }
+  return best >= minH ? best : room;
+}
+
+void MainWindow::nbmCompactLowReset ()
+{
+  if (!m_nbmMock || m_nbmMock->lowBusy) return;
+  auto& mk = *m_nbmMock;
+  if (!mk.lowTight && !mk.lowStep) return;
+  mk.lowBusy = true;
+  int const was = mk.lowStep;
+  nbmCompactLowDx (false, true);
+  for (QWidget * w : {mk.g19Dx.data (), mk.g19Buttons.data (), mk.g19Vit.data (), mk.maBox.data (), mk.listenG19.data ()})
+    if (w) w->setMinimumHeight (0);
+  auto * stack = ui->controls_stack_widget;
+  if (stack->maximumHeight () < QWIDGETSIZE_MAX) stack->setMinimumHeight (stack->maximumHeight () - 6);
+  ui->rh_decodes_widget->setMinimumHeight (mk.lowRxMin);
+  if (mk.rightCol) mk.rightCol->setMinimumHeight (mk.g19RightMin.height ());
+  if (was >= 3 && mk.listenG19) mk.listenG19->show ();
+  if (was >= 4 && mk.compactFoot) mk.compactFoot->setVisible (mk.compactView);
+  mk.lowStep = 0;
+  mk.lowTight = false;
+  mk.lowCmdH = -1;
+  mk.lowBusy = false;
+}
+
+void MainWindow::nbmCompactLowFit ()
+{
+  namespace low = nbm::compactlow;
+  if (!m_nbmMock) return;
+  auto& mk = *m_nbmMock;
+  if (!mk.g19 || !mk.compactView || mk.lowBusy || nbm1024On () || !isVisible () || isMinimized ()) return;
+  auto * rh = ui->rh_decodes_widget;
+  auto * stack = ui->controls_stack_widget;
+  auto * side = mk.g19Side ? mk.g19Side->layout () : nullptr;
+  if (!side || !mk.rightLayout || !mk.rightCol || !mk.g19Dx || !mk.g19Buttons || !mk.g19Vit || !mk.maBox || !mk.maCard || !mk.compactFoot
+      || stack->maximumHeight () >= QWIDGETSIZE_MAX) return;
+  if (rh->isHidden ()) {nbmCompactLowReset (); return;}   // QO-100 a due liste, FreqCal: conti diversi, tutto com'era
+  int const rs = std::max (0, mk.rightLayout->spacing ()), ss = std::max (0, side->spacing ());
+
+  bool const fox = m_config.special_op_id () == SpecOp::FOX;
+  bool const pileup = m_mode == "Q65" && m_config.special_op_id () == SpecOp::Q65_PILEUP;
+  bool const ftx = m_mode == "FT8" || m_mode == "FT4";
+  bool const card = nbm::macardshow::compactCard (true, fox, pileup, ftx, m_nbmMaCardShown);
+  bool const commands = mk.g19Cmd && nbm::macardshow::compactCommands (true, mk.g19CmdInner, fox, pileup, ftx, m_nbmMaOn, m_nbmMaCardShown);
+
+  low::In in;
+  int const head = rh->height () - ui->decodedTextBrowser2->height ();
+  if (head > 0 && head <= 60) in.rxHead = head;
+  in.rowPx = QFontMetricsF {ui->decodedTextBrowser2->contentFont ()}.lineSpacing ();
+  in.maOn = card && m_nbmMaOn;
+  if (in.maOn) in.rxRows = in.rxMinRows;
+  auto const mg = mk.rightLayout->contentsMargins ();
+  in.foot = mk.compactFoot->sizeHint ().height () + std::max (0, ui->verticalLayout_6->spacing ());
+  in.colH = mk.rightCol->height () - mg.top () - mg.bottom () - (mk.compactFoot->isHidden () ? in.foot : 0);
+  int const btnH = mk.g19Buttons->sizeHint ().height (), vitH = mk.g19Vit->sizeHint ().height ();
+  in.fixed = rs + ss + stack->maximumHeight () + ss + btnH + rs + vitH;
+  // il resto della colonna (liste di Fox e Pile-up, «Attivi e non visibili qui»); listsMore = quanto le liste vorrebbero in piu'
+  int listsMore = 0;
+  QList<QWidget *> const known {rh, mk.g19Side, mk.g19Vit, mk.maBox, mk.g19Cmd, mk.g19Dx, stack, mk.g19Buttons, mk.listenG19};
+  for (auto * l : {static_cast<QLayout *> (mk.rightLayout), side})
+    for (int i = 0; i < l->count (); ++i)
+      if (auto * it = l->itemAt (i))
+        if (!it->isEmpty () && !known.contains (it->widget ()))
+          {
+            in.fixed += (l == side ? ss + it->sizeHint ().height () : rs + it->minimumSize ().height ());
+            if (l != side) listsMore += std::max (0, it->sizeHint ().height () - it->minimumSize ().height ());
+          }
+  in.dxTwo = nbmCompactLowDx (false, false);
+  in.dxOne = nbmCompactLowDx (true, false);
+  if (in.maOn) in.ma = rs + mk.maBox->minimumSizeHint ().height ();
+  else if (card)
+    {
+      // nascosti non si possono misurare: vale l'ultima misura vista. Prima si rifa' il layout della scheda: appena nascosto
+      // «Chi mi riceve» la misura vecchia lo contava ancora, e spariva anche la scheda (revisione)
+      if (mk.maCard->layout ()) mk.maCard->layout ()->activate ();
+      if (mk.maBox->layout ()) mk.maBox->layout ()->activate ();
+      bool const heardOn = mk.heardBox && !mk.heardBox->isHidden () && !mk.maCard->isHidden ();
+      if (heardOn) mk.lowHeardH = mk.heardBox->sizeHint ().height () + 3;
+      if (!mk.maCard->isHidden ()) mk.lowMaH = rs + mk.maBox->sizeHint ().height () - (heardOn ? mk.lowHeardH : 0);
+      in.heard = mk.lowHeardH;
+      in.ma = mk.lowMaH;
+    }
+  bool const listenHere = mk.listenG19 && mk.listenG19->parentWidget () == mk.g19Side;
+  if (listenHere) in.listen = ss + mk.listenG19->sizeHint ().height ();
+  int full = 0, minH = 0, areaH = 0;
+  if (commands)
+    {
+      full = mk.g19CmdInner->sizeHint ().height ();
+      minH = nbmG19CommandsMin (full);
+      areaH = std::min (full, mk.g19Cmd->sizeHint ().height ());
+      // comode altre tre righe; mai piu' di quello che la colonna gli dava gia': dove tutto ci stava non cede niente
+      int const rxMore = std::max (0, in.rxHead + low::rowsHeight (in.rxRows, in.rowPx) - rh->minimumSizeHint ().height ());
+      int const comfy = std::min ({full, minH + 3 * (fontMetrics ().height () + 8), areaH - rxMore});
+      in.cmd = rs + std::max (minH, comfy);
+      in.cmdMin = rs + minH;
+    }
+
+  int const step = low::plan (mk.lowStep, in);
+  // finestra alta: tutto alla sua altezza e il riquadro Comandi alto come prima, non si tocca niente
+  int const natural = low::needNoCommands (0, in) + listsMore + (commands ? rs + areaH : 0)
+    + (in.maOn ? std::max (0, rh->sizeHint ().height () - in.rxHead - low::rowsHeight (in.rxRows, in.rowPx)) : 0);
+  if (step == 0 && in.colH >= natural)
+    {
+      bool const was = mk.lowTight;
+      nbmCompactLowReset ();
+      if (was) nbmRefreshCompactMa ();   // tornano scheda, «Chi mi riceve» e altezza del riquadro Comandi
+      return;
+    }
+
+  mk.lowBusy = true;
+  bool const changed = step != mk.lowStep;
+  if (!mk.lowTight) mk.lowRxMin = rh->minimumHeight ();
+  mk.lowTight = true;
+  mk.lowStep = step;
+  nbmCompactLowDx (step >= 1, true);
+  if (listenHere && mk.listenG19->isHidden () != (step >= 3)) mk.listenG19->setVisible (step < 3);
+  if (mk.compactFoot->isHidden () != (step >= 4)) mk.compactFoot->setVisible (step < 4);
+  if (changed) nbmRefreshCompactMa ();   // scheda Multi Answer e «Chi mi riceve» secondo lo scalino
+  auto keep = [] (QWidget * w, int h) {if (w && w->minimumHeight () != h) w->setMinimumHeight (h);};
+  // mai piu' della colonna di adesso: la finestra non cresce da sola (es. passando al Fox)
+  keep (mk.rightCol, std::max (mk.g19RightMin.height (), std::min (mk.rightCol->height (), low::need (low::lastStep, in) - in.foot + mg.top () + mg.bottom ())));
+  keep (rh, std::max (mk.lowRxMin, in.rxHead + low::rowsHeight (step >= low::lastStep ? in.rxMinRows : in.rxRows, in.rowPx)));
+  keep (mk.g19Dx, step >= 1 ? in.dxOne : in.dxTwo);
+  keep (stack, stack->maximumHeight ());
+  keep (mk.g19Buttons, btnH);
+  keep (mk.g19Vit, vitH);
+  if (listenHere) keep (mk.listenG19, in.listen - ss);
+  keep (mk.maBox, card && !in.maOn && !mk.maCard->isHidden () ? mk.maBox->sizeHint ().height () : 0);
+  mk.lowCmdH = -1;
+  if (commands)
+    {
+      int const room = low::commandsRoom (step, in) - rs;
+      mk.lowCmdH = room >= full ? full : nbmCompactLowSnap (room, minH);
+      if (mk.g19Cmd->maximumHeight () != mk.lowCmdH) mk.g19Cmd->setMaximumHeight (mk.lowCmdH);
+      keep (mk.g19Cmd, mk.lowCmdH);
+    }
+  if (changed)
+    {
+      // la fascia in basso tolta o rimessa cambia subito l'altezza della colonna: il prossimo conto la trova gia' giusta
+      if (ui->centralWidget->layout ()) ui->centralWidget->layout ()->activate ();
+      LOG_INFO ("Vista compatta, finestra bassa " << width () << "x" << height () << ": colonna di " << in.colH << " px, scalino " << step
+                << " (1 DX su una riga, 2 senza «Chi mi riceve», 3 senza Multi Answer spenta o ascolto, 4 senza fascia in basso, 5 minimo), Comandi "
+                << mk.lowCmdH << " px");
+    }
+  mk.lowBusy = false;
+}
+
+// al giro dopo degli eventi, una volta sola
+void MainWindow::nbmCompactLowFitSoon ()
+{
+  if (!m_nbmMock || !m_nbmMock->g19 || m_nbmMock->lowAsked) return;
+  m_nbmMock->lowAsked = true;
+  QTimer::singleShot (0, this, [this] {
+      if (!m_nbmMock) return;
+      m_nbmMock->lowAsked = false;
+      nbmCompactLowFit ();
+    });
+}
+
 // scheda Multi Answer della vista compatta (G19): interruttore e stato; slot con barretta delle prove; coda con dB, Hz,
 // km ed etichette delle novita'; spenta, una riga di spiegazione. La testata di Frequenza RX dice «slot Multi Answer».
 void MainWindow::nbmRefreshCompactMa ()
 {
   // IC8TEM-Claude (19/12, voce 528): a fine aggiornamento (qualunque uscita) la vista 1024 rinasconde quello che la compatta
   // rimette (Multi Answer, riquadro Comandi, fascia in basso, W&P): solo confronti, niente lavoro se e' gia' a posto
-  struct Nbm1024Guard {MainWindow * w; ~Nbm1024Guard () {w->nbm1024Enforce ();}} const nbm1024Guard {this};
+  struct Nbm1024Guard {MainWindow * w; ~Nbm1024Guard () {w->nbm1024Enforce (); w->nbmCompactLowFitSoon ();}} const nbm1024Guard {this};   // voce 583
   // IC8TEM-Claude (19/12, voce 523): anche «Chi mi riceve» della colonna Stato (vista normale) vede i dati nuovi messi
   // senza segnale (ricezioni finte delle prove); esce subito se nulla e' cambiato o se la scheda non si vede
   if (m_nbmMock && m_nbmMock->heardCardSync) m_nbmMock->heardCardSync (false);
@@ -11256,7 +11511,8 @@ void MainWindow::nbmRefreshCompactMa ()
   bool const fox = m_config.special_op_id () == SpecOp::FOX;
   bool const pileup = m_mode == "Q65" && m_config.special_op_id () == SpecOp::Q65_PILEUP;
   bool const ftx = m_mode == "FT8" || m_mode == "FT4";
-  bool const show = nbm::macardshow::compactCard (mk.g19, fox, pileup, ftx, m_nbmMaCardShown);   // voce 524: o nascosta
+  bool const show = nbm::macardshow::compactCard (mk.g19, fox, pileup, ftx, m_nbmMaCardShown)   // voce 524: o nascosta
+    && (m_nbmMaOn || mk.lowStep < 3);   // voce 583: finestra bassa, la scheda spenta cede il posto ai comandi
   // voci 405 e 424: Blocca Freq TX solo nei modi che ce l'hanno, Vol TX diventa Pwr TX in WSPR
   if (mk.g19Hold) mk.g19Hold->setVisible (mk.g19 && !ui->cbHoldTxFreq->isHidden ());
   if (mk.g19TxLabel) mk.g19TxLabel->setText (ui->label->text ());
@@ -11405,7 +11661,7 @@ void MainWindow::nbmRefreshCompactHeard (bool want, bool force)
 {
   if (!m_nbmMock || !m_nbmMock->heardBox) return;
   auto& mk = *m_nbmMock;
-  want = want && mk.g19 && mk.maCard && !mk.maCard->isHidden ();
+  want = want && mk.g19 && mk.maCard && !mk.maCard->isHidden () && mk.lowStep < 2;   // voce 583: non nella finestra bassa
   if (mk.heardBox->isHidden () == want)
     {
       mk.heardBox->setVisible (want);
@@ -12453,6 +12709,7 @@ void MainWindow::nbmFitMainArrangement ()
               int const fit = std::max (w, std::min (std::max (w, user), tot - bandMin));
               if (s[1] != fit) sp->setSizes ({std::max (tot - fit, 100), fit});
             }
+          nbmCompactLowFitSoon ();   // voce 583: pulsanti su 3 o 4 colonne, azimut accanto o sotto
         }
       return;
     }
