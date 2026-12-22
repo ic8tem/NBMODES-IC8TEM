@@ -297,8 +297,11 @@ namespace nbm
     if (backend_->name () == "ic7610" && dialRf_ > 0)
       {
         // IC-7610: l'I/Q e' centrato sul Main, che e' la frequenza della radio
-        backend_->setCenterHz (ifHz);
-        if (channel_) channel_->setCenter (ifHz);
+        // voce 557: senza la deriva dell'LNB (QO-100), che non muove la radio: prima si spostavano insieme centro e canale
+        // e la correzione del beacon non correggeva niente
+        double const main = dialRf_ - config_.value ("loOffsetHz").toDouble ();
+        backend_->setRadioCenterHz (main);
+        if (channel_) channel_->setCenter (main);
       }
     // IC8TEM-Claude (16/12, voce 44b S7): KiwiSDR audio, il ricevitore demodula USB sulla frequenza chiesta: la portante
     // va sempre sulla sintonia (a 12 kHz il canale con 1 kHz di spostamento starebbe ancora «in banda», ma il KiwiSDR
@@ -852,7 +855,9 @@ namespace nbm
                   QMutexLocker chan {&chanMutex_};
                   QElapsedTimer t;
                   t.start ();
-                  if (channel2_) channel2_->process (x, n, loc2);
+                  // IC8TEM-Claude (22/12, voce 557): solo in banda, come i canali larghi e l'uscita I/Q. Prima il secondo
+                  // canale fuori banda si ripiegava dentro il campionamento e si decodificava un'altra frequenza
+                  if (channel2_ && channel2_->inBand ()) channel2_->process (x, n, loc2);
                   busy += t.nsecsElapsed ();
                 }
               }
@@ -870,7 +875,7 @@ namespace nbm
                 for (size_t w = 0; w < nWide && w < wide_.size () && w < pendingWide_.size (); ++w)
                   if (wide_[w]->inBand () && !wideBlocked_) put (pendingWide_[w], locWide[w], z12, 12000);
               if (iqOut_ && iqOut_->inBand ()) put (pendingIq_, locIq, z96, 96000);
-              if (channel2_) put (pending2_, loc2, z12, 12000);
+              if (channel2_ && channel2_->inBand ()) put (pending2_, loc2, z12, 12000);
               // voce 380, punto 5: l'ora dei canali secondari e' quella d'arrivo dell'ultimo blocco canalizzato
               iqArrivalMs_ = std::max (iqArrivalMs_, b.ms);
             }
