@@ -173,6 +173,7 @@ struct MainWindow::Nbm1024 final : QObject
   QPointer<QLabel> volValue;
   QPointer<QToolButton> more;               // «Altro…»
   QPointer<QAction> tuneAct, decodeAct, holdAct, commandsAct;
+  bool dxFitAsked {false};
   bool commandsOpen {false};                // voce 562: riquadro Comandi aperto (NBM/Layout/View1024Commands)
   int keepId {0};                           // voce 562: ultimo nbm1024KeepHeight chiesto (i precedenti non contano piu')
   QPointer<QWidget> rightCol;               // colonna destra (per il ricalcolo quando cambia altezza)
@@ -199,6 +200,12 @@ struct MainWindow::Nbm1024 final : QObject
     if (on && o == rightCol && e->type () == QEvent::Resize)
       if (static_cast<QResizeEvent *> (e)->oldSize ().height () != static_cast<QResizeEvent *> (e)->size ().height ())
         QTimer::singleShot (0, mw, [m = mw] {m->nbm1024Arrange (false);});
+    // voce 562: riga DX piu' stretta o azimut e km piu' lunghi (MSK144: anche B ed El)
+    if (on && o == dxW && !dxFitAsked && (e->type () == QEvent::LayoutRequest || e->type () == QEvent::Resize))
+      {
+        dxFitAsked = true;
+        QTimer::singleShot (0, mw, [this] {dxFitAsked = false; if (mw->nbm1024FitDx ()) mw->nbm1024Arrange (true);});
+      }
     return QObject::eventFilter (o, e);
   }
 };
@@ -525,6 +532,8 @@ void MainWindow::nbm1024Enter ()
     }
   s.rightCol = ui->rh_decodes_widget ? ui->rh_decodes_widget->parentWidget () : nullptr;
   if (s.rightCol && first) s.rightCol->installEventFilter (&s);
+  if (first) dxW->installEventFilter (&s);
+  nbm1024FitDx ();
   s.txColumn = true;
   nbmRefreshCompactMa ();   // voce 562: riquadro Comandi gia' aperto o chiuso prima dei conti dell'altezza (finisce con nbm1024Enforce)
   nbm1024Arrange (true);
@@ -665,6 +674,29 @@ int MainWindow::nbm1024RightWidth (int total)
   if (!nbm1024On () || !m_nbm1024->rightCol) return 0;
   QFontMetricsF const fm {ui->decodedTextBrowser2->contentFont ()};
   return nbm::v1024::rxColumnWidth (total, fm.horizontalAdvance (QString {40, QLatin1Char ('0')}) / 40., m_nbm1024->rightCol->minimumWidth ());
+}
+
+// IC8TEM-Claude (22/12, voce 562, foto al 125% in MSK144): «Az: 143 B: 164 El: 30 276 km» accanto a DX era tagliato dai due lati.
+// Se i pezzi della riga non ci stanno, azimut e km vanno sotto. Il conto non dipende da dove sta adesso: niente avanti e indietro
+bool MainWindow::nbm1024FitDx ()
+{
+  if (!nbm1024On () || !m_nbm1024->dxW) return false;
+  QWidget * const dxW = m_nbm1024->dxW;
+  auto * g = qobject_cast<QGridLayout *> (dxW->layout ());
+  int const at = g ? g->indexOf (ui->labAz) : -1;
+  if (at < 0 || dxW->width () <= 0) return false;
+  auto const m = g->contentsMargins ();
+  int need = m.left () + m.right () + ui->labAz->sizeHint ().width ();
+  for (QWidget * w : {static_cast<QWidget *> (ui->DX_Call_Button), static_cast<QWidget *> (ui->dxCallEntry), static_cast<QWidget *> (ui->dxGridEntry)})
+    need += std::max (w->minimumWidth (), w->minimumSizeHint ().width ()) + std::max (0, g->horizontalSpacing ());
+  bool const below = need > dxW->width () && !ui->labAz->text ().isEmpty ();
+  int r = 0, c = 0, rs = 0, cs = 0;
+  g->getItemPosition (at, &r, &c, &rs, &cs);
+  if ((r == 1) == below) return false;
+  g->removeWidget (ui->labAz);
+  if (below) g->addWidget (ui->labAz, 1, 0, 1, 5);
+  else g->addWidget (ui->labAz, 0, 4);
+  return true;
 }
 
 bool MainWindow::nbm1024CommandsOpen () const
@@ -817,6 +849,8 @@ void MainWindow::nbm1024Check (QString const& file)
   m_settings->setValue ("NBM/Layout/View1024Commands", false);   // una prova morta a meta' non cambia la successiva
   if (isMaximized ()) showNormal ();
   resize (w, h);
+  ui->dxCallEntry->setText (QStringLiteral ("IK0NHT"));
+  ui->dxGridEntry->setText (QStringLiteral ("JN61"));
   auto lines = std::make_shared<QStringList> ();
   auto errors = std::make_shared<int> (0);
   auto check = [lines, errors] (QString const& what, bool ok, QString const& detail) {
@@ -869,6 +903,10 @@ void MainWindow::nbm1024Check (QString const& file)
             if (o.second.intersects (r)) bad << x->objectName () + QStringLiteral (" sopra ") + o.first->objectName ();
           rects << qMakePair (x, r);
         }
+      // azimut e km interi (le scritte di un QLabel si tagliano senza avviso)
+      ui->labAz->ensurePolished ();
+      if (ui->labAz->text ().isEmpty () || ui->labAz->sizeHint ().width () > ui->labAz->width () || !ui->labAz->isVisible ())
+        bad << QStringLiteral ("azimut «%1» largo %2, posto %3").arg (ui->labAz->text ()).arg (ui->labAz->sizeHint ().width ()).arg (ui->labAz->width ());
       check (when + QStringLiteral (", comandi"), bad.isEmpty (), bad.isEmpty () ? QStringLiteral ("%1 interi").arg (must.size ()) : bad.join (QStringLiteral ("; ")));
       // righe
       double pitch = rowPitch (ui->decodedTextBrowser);
