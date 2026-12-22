@@ -36503,6 +36503,14 @@ Metti subito la radio in ricezione a mano (o spegnila).</translation>
         <translation>opzioni del registro verboso</translation>
     </message>
     <message>
+        <source>memory snapshot of a crash (what the program was doing at that moment); the only file that cannot be filtered</source>
+        <translation>copia della memoria di un crash (cosa stava facendo il programma in quel momento); è l'unico file che non si può filtrare</translation>
+    </message>
+    <message>
+        <source>crash report</source>
+        <translation>rapporto di crash</translation>
+    </message>
+    <message>
         <source>verbose log</source>
         <translation>registro verboso</translation>
     </message>

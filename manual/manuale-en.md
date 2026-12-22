@@ -4594,6 +4594,10 @@ The zip goes into the **Documents › NBMODES-segnalazioni** folder, with date a
 log, the settings **without passwords, API keys, tokens and e-mail addresses**, the log options and a description of the
 PC (version, Windows, RAM, CPU, screens, sound cards, radio and ports). Since 1.11.0 the file is always called `NBMODES-support-YYYYMMDD-hhmmssZ.zip`.
 
+Since 1.13 it also contains the **crash reports** of the last 7 days, at most 5 (on the Mac those of macOS too), and on
+Windows the memory snapshot of the last crash, if it is under 4 MB: it shows where the program closed. It is the only
+file that cannot be filtered: NBMODES only covers the name of your user folder in it.
+
 1. The **«Support package»** window lists what will go into the zip.
 2. With **Change folder…** choose where to save it.
 3. Press **Create package**.
@@ -5075,7 +5079,7 @@ place in the ☰ menu is the same: look for them with the help of this manual, o
 
 1. **Decoder stuck** (the «Decode» button stays lit and no more lines arrive): press **Alt+Z**, which restarts the stuck decoder.
 2. **The program closes or freezes**: when you open it again use **Help › Report a problem…** (or, in the normal view, the **⚑ Report a problem** button in the bottom strip). Write two lines on what happened; the zip contains the detailed log of the last 15 minutes, the last lines of ALL.TXT, a screenshot of each open window and a sheet with version, Windows, radio and mode. It is saved in Documents, folder `NBMODES-segnalazioni`. Nothing is sent by itself: you send it.
-3. **For a problem that has lasted for days** use **Help › Create support package…**. First it shows you what it will contain: detailed log (the current one and those of the last two days), settings without passwords, keys, tokens and e-mail addresses, and a description of the PC. It does not contain ADIF logs, WAV files or ALL.TXT. The zip goes on the Desktop (you can change folder). It can also be created without opening the program: `nbmodes.exe --support-bundle`.
+3. **For a problem that has lasted for days** use **Help › Create support package…**. First it shows you what it will contain: detailed log (the current one and those of the last two days), settings without passwords, keys, tokens and e-mail addresses, the crash reports of the last 7 days and a description of the PC. It does not contain ADIF logs, WAV files or ALL.TXT. The zip goes on the Desktop (you can change folder). It can also be created without opening the program: `nbmodes.exe --support-bundle`.
 4. The crash reports are found with **File › Log › Open the crash reports folder**.
 5. **«The decoder of the previous session is still running»** at start: NBMODES closed suddenly more than once and the old decoders have not ended yet. Wait a minute and open it again; if it still happens, restart the computer.
 
