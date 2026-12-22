@@ -63,7 +63,7 @@ namespace nbm
         out.reserve ((n + carry_) / 4);
         while (carry_ && n)
           {
-            rest_[carry_++] = *p++;
+            rest_[carry_++ & 3] = *p++;   // carry_ va da 0 a 3: la maschera lo dice anche a GCC (-Werror=stringop-overflow)
             --n;
             if (carry_ == 4)
               {
@@ -72,7 +72,7 @@ namespace nbm
               }
           }
         for (; n >= 4; p += 4, n -= 4) out.push_back (sample (p));
-        while (n--) rest_[carry_++] = *p++;
+        while (n--) rest_[carry_++ & 3] = *p++;
       }
 
     private:
