@@ -2434,6 +2434,14 @@ Resti di voci gia' fatte, con collaudo in aria: voce 55 (decodifica comunque con
 
 ### 43. R9 IC-7610 Main+Sub insieme
 - **Fonte**: «doppia decodifica in UNA sola finestra (due pannelli, due decoder)».
+- **Valutazione del 22/12 (voce 557)**: la radio manda un solo flusso I/Q per volta, Main **o** Sub (1A 0B 01 o 02, guida
+  Icom A7380-10EX): due flussi insieme non esistono.
+  - Stessa banda, entro ±830 kHz: c'è già, con il secondo canale o la banda larga. Niente da fare.
+  - Due bande diverse, strada consigliata (lavoro medio): Main dall'audio USB di sempre, I/Q sul Sub (1A 0B 02), centro
+    letto da 25 01, Dualwatch acceso solo se l'operatore lo chiede. Prima serve la prova di IK0NHT sull'I/Q del Main.
+  - Main e Sub da sinistra e destra dell'audio USB: lavoro medio, da verificare con la radio.
+  - Alternare Main e Sub a ogni periodo: sconsigliato, si perdono decodifiche.
+  - Due pannelli con due decoder: lungo, e pesante per i PC vecchi.
 - **Situazione**: `Audio/NbmSdrIcomD3xx.cpp` dà solo il Main. Il doppio ascolto esistente è riusabile:
   `nbmSecondChannel`, `m_nbmMshv2`, `m_nbmPing2`, `nbmDualSameFreqPopup` in `widgets/mainwindow_nbmlayout.cpp`;
   `startSecondOnly` in `Audio/NbmSdrInput.cpp`.
@@ -2704,7 +2712,8 @@ Non sono commit: restano da provare in aria, con hardware o a vista. Elencate pe
 | M1/M2/M4 Multi Answer | prova in aria (in lavorazione nell'altra sessione) |
 | N7, N8, R12, L7 | prova in aria / col rotore / con le credenziali |
 | S4 rtl_tcp | prova con una chiavetta vera |
-| S7 SDRangel, S8 IC-7610 D3XX | SDRangel vero, IC-7610 |
+| S7 SDRangel | SDRangel vero |
+| S8 IC-7610 D3XX (codice verificato il 22/12, voce 557) | prova guidata di IK0NHT con la radio vera: I/Q dalla [USB 2], percentuale di I/Q ricevuta, cavo staccato, banda Sub scelta (con «CAT nativo» e «Icom LAN» 03 e 05 forse seguono il Sub: se è così, usare 25 00 e 26 00), split, DATA MOD. Restano: leggere il centro dell'I/Q dalla radio invece che dal CAT, più letture USB in coda se l'I/Q perde campioni, AGC via CAT con «CAT nativo» e «Icom LAN», avviso a video del secondo canale fuori banda (oggi solo nel registro) |
 | F1 rotella | prova con rotella e touchpad |
 | L2a qtbase | prova a vista di OK/Annulla/Sì/No in it, de, zh, pt (i qtbase_*.qm ora sono in `translations/qtbase`, il pacchetto MSYS2 non serve più) |
 | X8 collaboratori | conferma GitHub di IC8TEM |

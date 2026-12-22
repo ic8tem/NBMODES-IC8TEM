@@ -1824,10 +1824,18 @@ Compare il riquadro **«Collegamento TCI perso»** con «Il programma SDR (Exper
 
 Con le Icom che hanno la presa di rete (IC-7300MK2, IC-705, IC-9700, IC-7610, IC-905) puoi scegliere la radio **Icom LAN**: CAT, PTT e audio a 48 kHz passano dal cavo di rete, senza cavo USB né scheda audio.
 
-1. Sulla radio accendi **Network Control** e imposta utente e password di rete.
+1. Sulla radio accendi **Network Control** e imposta utente e password di rete. Metti su **LAN** l'ingresso di
+   modulazione del modo DATA che usi: sull'IC-7610 è *SET › Connectors › MOD Input › DATA1 MOD*, di fabbrica su ACC. Se
+   resta così la radio va in trasmissione ma senza audio.
 2. In **Rig:** scegli «Icom LAN». In **Server di rete:** scrivi l'indirizzo della radio (per esempio `192.168.1.50`).
 3. Nel riquadro **Icom LAN** che compare scrivi **Utente:** e **Password:** (la password resta nel portachiavi del sistema, mai nel file delle impostazioni). **Porta CI-V:** e **Porta audio:** di solito restano 50002 e 50003.
 4. La casella **Audio RX e TX in rete (48 kHz)** è spuntata di serie: l'audio passa dal cavo di rete e il PTT va via CAT. Toglila se preferisci l'audio dalla scheda audio.
+
+Sull'IC-7610, in *SET › Connectors › LAN AF/IF Output*, lascia **Output Select** su AF e metti **AF SQL** su OFF (Open),
+se no a squelch chiuso l'audio può fermarsi. Tieni spento il **Dualwatch** e scelta la banda **Main**.
+
+Se accendi lo split sulla radio, NBMODES lo spegne prima di trasmettere. Il numero del DATA (D1, D2, D3) e il filtro che
+hai scelto sulla radio restano i tuoi.
 
 Il modello si riconosce da solo al collegamento. *Ancora da collaudare con tutte le radio.*
 
@@ -3305,7 +3313,9 @@ L'AGC comprime i ping e alza il rumore. L'avviso offre tre strade:
 
 - spegnerlo sulla radio (Icom: tieni premuto AGC e scegli OFF);
 - premere **«Spegni l'AGC via CAT (anche le prossime volte)»**: NBMODES manda il comando via Hamlib (IC-7300, IC-9700,
-  IC-7610 e le altre radio che lo accettano) e lo rifà da solo ogni volta che entri in un modo MS;
+  IC-7610 e le altre radio che lo accettano) e lo rifà da solo ogni volta che entri in un modo MS. L'IC-7610 lo spegne
+  mettendo a zero la costante di tempo: l'AGC resta spento anche dopo, finché non tieni premuto **AGC** sulla radio e la
+  rimetti. Con «CAT nativo» e «Icom LAN» il comando non c'è: spegnilo sulla radio;
 - spuntare **«Non mostrare più»** se lo gestisci tu.
 
 Poi regola **Vol RX** (o il volume della radio) finché il rumore sta sullo **0 dB della barretta** del livello.
@@ -4131,8 +4141,11 @@ provata con un SDR vero.
 fatto per HDSDR, che è a 32 bit: mette una FTD3XX.dll **a 32 bit** nella cartella di HDSDR. NBMODES a 64 bit non può
 usarla. Cosa fare con NBMODES a 64 bit:
 
-1. installa il driver FTDI D3XX (pacchetto Icom oppure sito FTDI, pagina **D3XX Drivers**) e collega la porta [USB 2]
-   dell'IC-7610 con un cavo USB 3;
+1. controlla che la radio abbia il **firmware 1.20 o successivo**. Spegnila e lascia **staccato** il cavo della porta
+   [USB 2]: Icom chiede di non collegarla prima di avere installato il driver. Poi avvia il pacchetto di Icom, che è nella
+   cartella `drivers\icom-ic7610-usb-iq` di NBMODES: `setup64.exe` se Windows è a 64 bit, `setup32.exe` se è a 32 bit.
+   Alla fine collega la [USB 2] a una porta USB 3 del PC, con un cavo USB 3 corto e senza hub, e accendi la radio. In
+   *Gestione dispositivi*, sotto i controller USB, deve comparire **IC-7610 I/Q OUT Port**. HDSDR a NBMODES non serve;
 2. dal sito FTDI, pagina **D3XX Drivers**, scarica il pacchetto per Windows e prendi la **FTD3XX.dll a 64 bit**
    (cartella x64 o amd64 del pacchetto);
 3. copiala nella cartella `bin` di NBMODES, quella di `nbmodes.exe` (il messaggio di NBMODES la scrive per intero);
@@ -4148,6 +4161,13 @@ questo NBMODES è a 64 bit e ha bisogno della FTD3XX.dll a 64 bit…». Nel regi
 una riga per ogni percorso provato, con l'esito: non trovata, 32 bit, 64 bit, caricata, non caricata (con l'errore di
 Windows), funzioni mancanti.
 
+**Uso dell'IC-7610 diretto.** L'I/Q è quello della banda **Main**, largo circa ±830 kHz attorno alla sua frequenza: il
+secondo canale e la banda larga ricevono solo lì dentro. Tieni scelta la banda Main sulla radio. HDSDR deve essere chiuso:
+la porta la usa un programma per volta. Se la radio è spenta o stacchi il cavo, NBMODES avvisa e riprova da solo ogni 5
+secondi. Se il messaggio dice che Windows non vede la radio, controlla cavo e porta; se dice che manca il driver, installa
+il pacchetto di Icom come sopra. Nel registro verboso, una volta al minuto, c'è quanta parte dell'I/Q è arrivata: deve
+essere vicina al 100 %. *Ancora da provare con la radio vera.*
+
 **Cosa c'è nell'installatore (1.12.0).** Accanto a `nbmodes.exe` c'è la **FTD3XXWU.dll** di FTDI (D3XX 1.4.0.6 per il
 driver **WinUSB** di Windows) della stessa larghezza di NBMODES; nella cartella `drivers` di NBMODES ci sono il
 pacchetto **USB I/Q di Icom** per l'IC-7610 (`icom-ic7610-usb-iq\setup64.exe` e `setup32.exe`), il driver **CP210x** della
@@ -4160,9 +4180,9 @@ porta seriale (CAT) delle radio Icom (`icom-cp210x\Win7_81_10` per Windows 7 e 8
 - la FTD3XXWU.dll non funziona su Windows 7 (le serve Windows 8.1 o successivo).
 
 Su **Linux** il pacchetto .deb, quello per Arch, l'AppImage e l'archivio tar.gz hanno la **libftd3xx.so** di FTDI (1.1.8)
-nella cartella `lib`; NBMODES usa prima una libftd3xx già installata nel sistema, poi questa. Per usare la radio senza
-essere root serve una regola udev: con il pacchetto .deb è in
-`/opt/nbmodes-ic8tem/share/doc/wsjtx/drivers/99-icom-ic7610-d3xx.rules`; altrimenti crea a mano il file
+nella cartella `lib`; NBMODES usa prima una libftd3xx già installata nel sistema, poi questa. Per Arch vale solo il
+pacchetto x86_64. Per usare la radio senza essere root serve una regola udev: il pacchetto .deb e quello per Arch la
+installano da soli, basta ricollegare il cavo. Con l'AppImage e l'archivio tar.gz crea a mano il file
 `/etc/udev/rules.d/99-icom-ic7610-d3xx.rules` con questa riga:
 
 ```
@@ -4171,6 +4191,9 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", MODE="0666"
 
 poi `sudo udevadm control --reload-rules` e ricollega il cavo. Senza la regola NBMODES dice «nessun dispositivo D3XX» e
 ricorda la regola udev.
+
+Su **macOS** la libreria di FTDI non è inclusa: scaricala dal sito FTDI, pagina **D3XX Drivers**, e copia
+`libftd3xx.dylib` in `/usr/local/lib`, oppure scrivi il suo percorso in **File o DLL**.
 
 Le licenze di FTDI e di Silicon Labs riservano la ridistribuzione a chi vende il dispositivo: IC8TEM ha scelto di
 includerli lo stesso per comodità di chi usa l'IC-7610 (`contrib/drivers/LEGGIMI.md` nel codice sorgente).

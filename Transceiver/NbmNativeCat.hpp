@@ -67,6 +67,10 @@ namespace nbm
       // si scopre solo a radio accesa). powerOff: dopo identify; eccezione Error se la radio rifiuta.
       virtual bool powerOn () {return false;}
       virtual void powerOff () = 0;
+      // IC8TEM-Claude (22/12, voce 557, IK0NHT, IC-7610): split acceso sulla radio (tasto SPLIT, altro programma). Con lo
+      // split la TX esce sull'altra banda o VFO. Solo Icom (0F); le altre famiglie rendono false. splitOff: false = rifiuto
+      virtual bool splitOn () {return false;}
+      virtual bool splitOff () {return true;}
 
       QString model () const {return model_;}
       Family family () const {return family_;}

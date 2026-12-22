@@ -28,7 +28,11 @@ namespace nbm
     setToolTip (tr ("Network connection to Icom radios with a LAN port (IC-7300MK2, IC-705, IC-9700, IC-7610, IC-905).\n"
                     "Write the address of the radio in Network Server (e.g. 192.168.1.50 or 192.168.1.50:50001).\n"
                     "On the radio: Network Control ON and the same user and password.\n"
-                    "The model is recognised from the radio when connecting."));
+                    "The model is recognised from the radio when connecting.")
+                // IC8TEM-Claude (22/12, voce 557, IK0NHT, IC-7610): di fabbrica DATA1 MOD = ACC, l'audio di rete non modula
+                + QLatin1Char ('\n')
+                + tr ("On the radio set the modulation input of the DATA mode in use to LAN (IC-7610: SET > Connectors > MOD Input > "
+                      "DATA1 MOD, factory setting ACC), otherwise it transmits without audio."));
     for (auto * box : {civPort_, audioPort_})
       {
         box->setRange (1, 65535);

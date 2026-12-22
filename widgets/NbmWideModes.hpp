@@ -237,10 +237,19 @@ namespace nbm
     // IC8TEM-Claude (13/12, voce 380, IC8TEM: «per trattare il discorso di tci a 96khz»): col TCI il centro dell'SDR
     // e' il DDS della radio e NBMODES non lo sposta (wideCenter non vale): l'operatore deve saperlo, se no a 96 kHz
     // mette canali a 60 kHz dal DDS e non capisce perche' non decodificano. tciCenter = sorgente TCI.
+    // IC8TEM-Claude (22/12, voce 557, IK0NHT, IC-7610): chi decide il centro. Con l'IC-7610 diretto e' il Main della
+    // radio e il campionamento e' fisso: «sposta il centro o alza il campionamento» non si poteva fare.
+    enum CentreBy {CentreByProgram = 0, CentreByTci = 1, CentreByIc7610 = 2};
+    inline int centreBy (QString const& backend)
+    {
+      return backend == QLatin1String ("tci") ? CentreByTci : backend == QLatin1String ("ic7610") ? CentreByIc7610 : CentreByProgram;
+    }
+
     inline QString outOfBandWarning (QList<double> const& dialsHz, QList<int> const& out, double loRfHz, double hiRfHz,
-                                     bool tciCenter = false)
+                                     int centre = CentreByProgram)
     {
       if (out.isEmpty ()) return {};
+      bool const tciCenter = centre == CentreByTci;
       // chiamate letterali (non una lambda): cosi' lupdate le trova nel contesto nbm::WideWatch
       QStringList names;
       for (int k = 0; k < out.size () && k < 6; ++k)
@@ -250,7 +259,10 @@ namespace nbm
                .arg (hiRfHz / 1e6, 0, 'f', 3).arg (names.join (QStringLiteral (", ")))
         + QLatin1Char (' ')
         // voce 380 (revisione): a 384000 S/s (il massimo del TCI) alzare il campionamento non serve piu'
-        + (tciCenter && hiRfHz - loRfHz >= 383000.0
+        + (centre == CentreByIc7610
+             ? QCoreApplication::translate ("nbm::WideWatch", "With the IC-7610 the centre is the Main band of the radio and the sample rate "
+                                            "is fixed: tune the radio near them, or remove them from the list.")
+           : tciCenter && hiRfHz - loRfHz >= 383000.0
              ? QCoreApplication::translate ("nbm::WideWatch", "With TCI the centre is the radio's DDS and NBMODES cannot move it: "
                                             "move the DDS on the radio, or remove them from the list.")
            : tciCenter

@@ -905,7 +905,7 @@ set_tests_properties (test_nbm_tci_iq PROPERTIES TIMEOUT 120)
 # banda larga con l'audio TCI: la sorgente SDR vera (SdrAudioInput) avviata con startSecondOnly, caduta del server,
 # chiusura del flusso a finestra chiusa
 # SdrAudioInput sta nell'eseguibile nbmodes, non in una libreria: qui i suoi sorgenti e quelli delle sorgenti I/Q
-add_executable (test_nbm_tci_wide test_nbm_tci_wide.cpp
+set (NBM_SDR_INPUT_SOURCES
   ${CMAKE_SOURCE_DIR}/Audio/NbmSdrInput.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSmartBlanker.cpp
   ${CMAKE_SOURCE_DIR}/Audio/NbmSdrExtIo.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmSdrPlay.cpp
   ${CMAKE_SOURCE_DIR}/Audio/NbmSdrTci.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmTciIq.cpp
@@ -917,10 +917,31 @@ add_executable (test_nbm_tci_wide test_nbm_tci_wide.cpp
   ${CMAKE_SOURCE_DIR}/Audio/NbmSdrKiwiAudio.cpp ${CMAKE_SOURCE_DIR}/Audio/NbmKiwiAudio.cpp
   ${CMAKE_SOURCE_DIR}/Audio/soundin.cpp ${CMAKE_SOURCE_DIR}/Audio/AudioInputSource.hpp
   ${CMAKE_SOURCE_DIR}/Audio/AudioStreamDescriptor.cpp)
+add_executable (test_nbm_tci_wide test_nbm_tci_wide.cpp ${NBM_SDR_INPUT_SOURCES})
 target_include_directories (test_nbm_tci_wide PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries (test_nbm_tci_wide wsjt_qt wsjt_cxx wsjt_fort_common Qt5::Test Qt5::WebSockets Qt5::Network Qt5::Multimedia Boost::log_setup)
 add_test (NAME test_nbm_tci_wide COMMAND test_nbm_tci_wide)
 set_tests_properties (test_nbm_tci_wide PROPERTIES TIMEOUT 120)
+
+# IC8TEM-Claude (22/12, voce 557, IK0NHT, IC-7610): comandi CI-V e campioni della porta [USB 2] (guida Icom A7380-10EX)
+add_executable (test_nbm_icom_iq test_nbm_icom_iq.cpp)
+target_include_directories (test_nbm_icom_iq PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_icom_iq Qt5::Test)
+add_test (NAME test_nbm_icom_iq COMMAND test_nbm_icom_iq)
+set_tests_properties (test_nbm_icom_iq PROPERTIES TIMEOUT 30)
+# la sorgente SDR vera con una FTD3XX.dll finta (I/Q sintetico, risposte CI-V, cavo staccato): niente radio
+if (WIN32)
+  target_link_libraries (test_nbm_tci_wide setupapi)
+  add_library (ftd3xx_finta SHARED nbm_fake_d3xx.cpp)
+  set_target_properties (ftd3xx_finta PROPERTIES PREFIX "" LINK_FLAGS "-Wl,--kill-at")
+  add_executable (test_nbm_icom_d3xx test_nbm_icom_d3xx.cpp ${NBM_SDR_INPUT_SOURCES})
+  add_dependencies (test_nbm_icom_d3xx ftd3xx_finta)
+  target_compile_definitions (test_nbm_icom_d3xx PRIVATE FAKE_D3XX_DLL="$<TARGET_FILE:ftd3xx_finta>")
+  target_include_directories (test_nbm_icom_d3xx PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR})
+  target_link_libraries (test_nbm_icom_d3xx wsjt_qt wsjt_cxx wsjt_fort_common Qt5::Test Qt5::WebSockets Qt5::Network Qt5::Multimedia Boost::log_setup setupapi)
+  add_test (NAME test_nbm_icom_d3xx COMMAND test_nbm_icom_d3xx)
+  set_tests_properties (test_nbm_icom_d3xx PROPERTIES TIMEOUT 120)
+endif ()
 
 # IC8TEM-Claude (5/12, filtro a priori): marca AP, mittente, risposta PSKReporter in scatola e stati
 # trattenuta/confermata/dubbia con orologio finto (niente rete ne' decoder)
@@ -1285,6 +1306,7 @@ add_executable (test_nbm_native_cat
   test_nbm_native_cat.cpp
   ${CMAKE_SOURCE_DIR}/Transceiver/NbmNativeCat.cpp
   ${CMAKE_SOURCE_DIR}/Transceiver/NbmNativeCatTransceiver.cpp
+  ${CMAKE_SOURCE_DIR}/Transceiver/EmulateSplitTransceiver.cpp   # voce 557: split della radio col Fake It
   ${CMAKE_SOURCE_DIR}/Transceiver/NbmRigCatalog.cpp
   ${CMAKE_SOURCE_DIR}/Transceiver/PollingTransceiver.cpp
   ${CMAKE_SOURCE_DIR}/Transceiver/TransceiverBase.cpp
