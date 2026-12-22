@@ -45,18 +45,30 @@ namespace nbm
         armed_ = true;
         lastMono_ = mono;
         lastWall_ = wall;
-        return gap && fire (mono);
+        return gap && !awaitingEvent_ && fire (mono);
       }
 
       // ultimo giro: ora di Windows spostata di questi ms (avanti > 0, indietro < 0) senza standby; 0 = niente
       qint64 clockJumpMs () const {return clockJump_;}
 
       // messaggio di risveglio del sistema (Windows). true = risveglio da gestire
-      bool event (qint64 mono) {return fire (mono);}
+      bool event (qint64 mono) {awaitingEvent_ = false; return fire (mono);}
 
       // revisione: avviso di standby. Il risveglio che segue conta sempre, anche a meno di kQuietMs dal precedente
       // (coperchio richiuso subito, risveglio automatico che Windows riaddormenta)
-      void suspending () {fired_ = false;}
+      // IC8TEM-Claude (22/12, voce 551, revisione avversaria): eventWillFollow = il sistema dira' lui quando il
+      // risveglio e' vero (Mac con IOKit). Fino ad allora il buco nel timer non conta: nei risvegli a schermo spento
+      // (Power Nap) riapriva radio e audio a coperchio chiuso, e il risveglio vero poteva sembrare un doppione
+      void suspending (bool eventWillFollow = false)
+      {
+        fired_ = false;
+        awaitingEvent_ = eventWillFollow;
+        if (eventWillFollow) ++announcedSleeps_;
+      }
+
+      // seconda revisione: quanti stop annunciati dal sistema finora. La riapertura in attesa (kReopenDelayMs) di un
+      // risveglio vale solo se nel frattempo il Mac non si e' riaddormentato (coperchio aperto e richiuso in 5 s)
+      int announcedSleeps () const {return announcedSleeps_;}
 
     private:
       bool fire (qint64 mono)
@@ -69,11 +81,44 @@ namespace nbm
 
       bool armed_ {false};
       bool fired_ {false};
+      bool awaitingEvent_ {false};
+      int announcedSleeps_ {0};
       qint64 lastMono_ {0};
       qint64 lastWall_ {0};
       qint64 lastFire_ {0};
       qint64 clockJump_ {0};
     };
+
+    // IC8TEM-Claude (22/12, voce 551, seconda revisione; IK0LYL: errore sulla porta USB dopo uno stop del Mac): regole
+    // del risveglio riviste per Mac e Linux. Su Windows tutto come prima: li' i messaggi dei dispositivi
+    // (WM_DEVICECHANGE, voce 499) avvisano da soli quando la porta torna
+    inline constexpr bool revisedRules ()
+    {
+#ifdef Q_OS_WIN
+      return false;
+#else
+      return true;
+#endif
+    }
+
+    // che cosa fare della radio kReopenDelayMs dopo il risveglio (e che cosa scrivere nel registro)
+    enum class Rig
+    {
+      None,           // nessuna radio scelta
+      SettingsOpen,   // Impostazioni aperte: le riapplica l'operatore
+      Retrying,       // la serie automatica della voce 31 e' gia' in corso
+      PortMissing,    // la porta USB non e' ancora tornata: la riapre il controllo delle porte (voce 499)
+      Reopen
+    };
+
+    inline Rig rigAction (bool haveRig, bool settingsOpen, bool retrying, bool portMissing)
+    {
+      if (!haveRig) return Rig::None;
+      if (settingsOpen) return Rig::SettingsOpen;
+      if (retrying) return Rig::Retrying;
+      if (portMissing) return Rig::PortMissing;
+      return Rig::Reopen;
+    }
   }
 }
 

@@ -174,6 +174,7 @@ private:
   void scrollRangeChanged (int minimum, int maximum);
   void userScrolledTo (int position);
   void updateReturnToLiveButton ();
+  void nbmTrimInChunks ();   // voce 550: righe vecchie tolte 200 alla volta
   void nbmScrollLeft ();   // voce 132: barra orizzontale sempre a sinistra
 
   Configuration const * m_config;

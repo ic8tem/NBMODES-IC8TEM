@@ -1,4 +1,5 @@
 #include "JttyRecording.hpp"
+#include "widgets/NbmSafeResult.hpp"
 
 #include <algorithm>
 #include <limits>
@@ -28,7 +29,8 @@ JttyRecording::JttyRecording (QObject * parent, Writer writer)
       auto * watcher = new QFutureWatcher<QString> {this};
       connect (watcher, &QFutureWatcher<QString>::finished, this,
                [watcher, complete] {
-        QString const error = watcher->result ();
+        // IC8TEM-Claude (22/12, voce 551): un'eccezione nel thread diventa un errore di scrittura, non chiude NBMODES
+        QString const error = nbm::safeResult (*watcher, nbm::noMemoryText (), "Registrazione JTTY");
         watcher->deleteLater ();
         complete (error);
       });

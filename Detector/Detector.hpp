@@ -5,6 +5,8 @@
 #include "ReceiveAudio.hpp"
 #include "JttyReceiveAudio.hpp"
 #include <QScopedArrayPointer>
+#include <QElapsedTimer>
+#include <QString>
 #include <array>
 
 //
@@ -56,9 +58,14 @@ protected:
 
   qint64 writeData (char const * data, qint64 maxSize) override;
 
+  // ora del PC all'arrivo di un blocco; la prova test_nbm_clock_backstep la sostituisce (voce 580)
+  virtual qint64 arrivalUtcMs () const;
+
 private:
   void clear ();		// discard buffer contents
   void resetPeriodBuffer (bool periodAligned = false);
+  // voce 580: testo per il registro quando l'ora torna indietro (vuoto se nell'ultimo minuto c'e' gia' stata una riga)
+  QString backStepText (qint64 backMs, qint64 fromMs, bool byPcClock, char const * outcome);
 
   unsigned m_frameRate;
   double   m_period;
@@ -73,6 +80,11 @@ private:
   std::array<short, 7 * 512> m_jttyOutput {};
   std::array<float, 49> m_downsampleState {};
   qint64 m_last_period_offset_ms {-1};
+  // voce 580: ora corretta e ora del PC dell'ultimo blocco; valgono solo con m_last_period_offset_ms >= 0
+  qint64 m_last_now_ms {0};
+  qint64 m_last_pc_ms {0};
+  QElapsedTimer m_backStepLogged;
+  int m_backStepsNotLogged {0};
   static size_t const max_buffer_size {7 * 512};
   QScopedArrayPointer<short> m_buffer; // de-interleaved sample buffer
   // big enough for all the

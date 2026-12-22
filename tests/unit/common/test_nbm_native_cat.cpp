@@ -9,6 +9,7 @@
 
 #include "Transceiver/NbmNativeCat.hpp"
 #include "Transceiver/NbmNativeCatTransceiver.hpp"
+#include "Transceiver/EmulateSplitTransceiver.hpp"
 #include "Transceiver/NbmRigCatalog.hpp"
 
 namespace nc = nbm::nativecat;
@@ -20,7 +21,12 @@ namespace
   {
     quint64 freq {14074000};
     int mode {1};              // Icom 01 / Kenwood '2' / Yaesu 'C' secondo la famiglia
-    bool data {false};
+    int data {0};              // voce 557: 0 = spento, 1-3 = DATA1, DATA2, DATA3
+    int filter {1};
+    bool split {false};        // voce 557: 0F
+    bool noSplit {false};      // la radio rifiuta 0F
+    bool dataRefusedInCw {false};
+    int refuseData {0};        // quanti 1A 06 rifiutare prima di accettarli
     bool ptt {false};
     int txCommands {0};        // quante volte e' arrivato un comando di trasmissione
     QStringList commands;      // comandi ASCII ricevuti (Kenwood/Yaesu)
@@ -99,15 +105,21 @@ namespace
             if (hz < 30000 || hz > 99000000000ull) {ok (false); return;}
             s_->freq = hz; ok (); return;
           }
-        case 0x04: reply (QByteArray::fromHex ("04") + QByteArray {1, char (s_->mode)} + QByteArray::fromHex ("01")); return;
-        case 0x06: s_->mode = quint8 (body.at (1)); ok (); return;
+        case 0x04: reply (QByteArray::fromHex ("04") + QByteArray {1, char (s_->mode)} + QByteArray {1, char (s_->filter)}); return;
+        case 0x06: s_->mode = quint8 (body.at (1)); s_->filter = 1; ok (); return;
+        case 0x0F:
+          if (s_->noSplit) {ok (false); return;}
+          if (body.size () == 1) {reply (QByteArray::fromHex ("0F") + QByteArray {1, char (s_->split ? 1 : 0)}); return;}
+          s_->split = body.at (1); ok (); return;
         case 0x18:                                             // voce 413: 18 00 spegne
           if (body.size () == 2 && 0 == body.at (1)) {ok (); s_->off = true; return;}
           ok (false); return;
         case 0x1A:
+          if (s_->refuseData > 0) {--s_->refuseData; ok (false); return;}
+          if (s_->dataRefusedInCw && 0x03 == s_->mode) {ok (false); return;}
           if (body.size () == 2 && 0x06 == quint8 (body.at (1)))
-            {reply (QByteArray::fromHex ("1A06") + QByteArray {1, char (s_->data ? 1 : 0)} + QByteArray::fromHex ("01")); return;}
-          if (body.size () == 4 && 0x06 == quint8 (body.at (1))) {s_->data = body.at (2); ok (); return;}
+            {reply (QByteArray::fromHex ("1A06") + QByteArray {1, char (s_->data)} + QByteArray {1, char (s_->filter)}); return;}
+          if (body.size () == 4 && 0x06 == quint8 (body.at (1))) {s_->data = body.at (2); if (s_->data) s_->filter = body.at (3); ok (); return;}
           ok (false); return;
         case 0x1C:
           if (body.size () == 3 && 0 == body.at (1))
@@ -238,6 +250,81 @@ private slots:
     QCOMPARE (s->txCommands, 1);
     d->setPtt (false, false);
     QVERIFY (!s->ptt);
+  }
+
+  // IC8TEM-Claude (22/12, voce 557, IK0NHT, IC-7610): il DATA e il filtro scelti dall'operatore restano
+  void icomKeepsTheDataModeOfTheOperator ()
+  {
+    auto s = state (0x01);
+    s->data = 2;                                  // USB-D2, FIL2
+    s->filter = 2;
+    FakeIcom port {s, 0x98, false, true};
+    auto d = nc::Driver::make (nc::Family::IcomCiv, &port);
+    QCOMPARE (d->identify (), QString {"Icom IC-7610"});
+    s->frames.clear ();
+    d->setMode (nc::Mode::DataU);                 // gia' cosi': solo letture
+    for (auto const& f : s->frames) QVERIFY2 (f.size () <= 7 && quint8 (f.at (4)) != 0x06, f.toHex (' ').constData ());
+    QCOMPARE (s->data, 2);
+    QCOMPARE (s->filter, 2);
+    d->setMode (nc::Mode::DataL);                 // cambia il modo, il numero del DATA resta
+    QCOMPARE (s->mode, 0x00);
+    QCOMPARE (s->data, 2);
+    d->setMode (nc::Mode::USB);
+    QCOMPARE (s->data, 0);
+    d->setMode (nc::Mode::CW);
+    d->setMode (nc::Mode::DataU);                 // tornando in DATA si rimettono il numero e il filtro di prima
+    QCOMPARE (s->data, 2);
+    QCOMPARE (s->filter, 2);
+    QCOMPARE (s->txCommands, 0);
+  }
+
+  // un rifiuto di 1A 06 (in CW, o uno isolato) non toglie il DATA per tutta la sessione
+  void icomDataModeSurvivesARefusal ()
+  {
+    auto s = state (0x01);
+    s->dataRefusedInCw = true;
+    FakeIcom port {s, 0x98, false, true};
+    auto d = nc::Driver::make (nc::Family::IcomCiv, &port);
+    d->identify ();
+    d->setMode (nc::Mode::CW);
+    QCOMPARE (d->mode (), nc::Mode::CW);
+    d->setMode (nc::Mode::DataU);
+    QCOMPARE (s->data, 1);
+    QCOMPARE (d->mode (), nc::Mode::DataU);
+    s->refuseData = 1;
+    QCOMPARE (d->mode (), nc::Mode::DataU);       // trama rovinata: resta l'ultimo valore
+    QCOMPARE (d->mode (), nc::Mode::DataU);
+    // una radio che non l'ha mai avuto: USB semplice, senza errori
+    auto old = state (0x01);
+    old->refuseData = 1000;
+    FakeIcom port2 {old, 0x58, false, true};
+    auto e = nc::Driver::make (nc::Family::IcomCiv, &port2);
+    e->identify ();
+    e->setMode (nc::Mode::DataU);
+    QCOMPARE (e->mode (), nc::Mode::USB);
+  }
+
+  void icomSplitIsReadAndSwitchedOff ()
+  {
+    auto s = state (0x01);
+    s->split = true;
+    FakeIcom port {s, 0x98, false, true};
+    auto d = nc::Driver::make (nc::Family::IcomCiv, &port);
+    d->identify ();
+    QVERIFY (d->splitOn ());
+    QVERIFY (d->splitOff ());
+    QVERIFY (!s->split);
+    QVERIFY (!d->splitOn ());
+    // radio senza il comando: nessun errore e non la si interroga piu'
+    s->noSplit = true;
+    FakeIcom port2 {s, 0x58, false, true};
+    auto e = nc::Driver::make (nc::Family::IcomCiv, &port2);
+    e->identify ();
+    QVERIFY (!e->splitOn ());
+    auto const n = s->frames.size ();
+    QVERIFY (!e->splitOn ());
+    QCOMPARE (s->frames.size (), n);
+    QCOMPARE (s->txCommands, 0);
   }
 
   void icomProbesKnownAddressesWithoutBroadcast ()
@@ -503,6 +590,53 @@ private slots:
     QVERIFY (!s->ptt);
     QVERIFY (!s->open);
     QCOMPARE (s->txCommands, 1);
+  }
+
+  // IC8TEM-Claude (22/12, voce 557, IK0NHT, IC-7610): split acceso sulla radio: spento all'apertura e, se l'operatore lo
+  // riaccende, prima del PTT (se no la TX esce sul Sub, anche su un'altra banda)
+  void adapterSwitchesTheSplitOffBeforeTransmitting_data ()
+  {
+    QTest::addColumn<bool> ("fakeIt");
+    QTest::newRow ("split None") << false;
+    QTest::newRow ("Fake It") << true;            // lo split della radio non deve chiudere il CAT
+  }
+
+  void adapterSwitchesTheSplitOffBeforeTransmitting ()
+  {
+    QFETCH (bool, fakeIt);
+    Transceiver::logger_type logger;
+    auto s = state (0x01);
+    s->split = true;
+    auto p = params (NbmNativeCatTransceiver::icom_name, TransceiverFactory::PTT_method_CAT);
+    std::unique_ptr<Transceiver> native {new NbmNativeCatTransceiver {&logger, nc::Family::IcomCiv,
+        [s] () {return std::unique_ptr<NbmNativeCatTransceiver::Port> {new FakeIcom {s, 0x98, false, true}};},
+        nullptr, p}};
+    if (fakeIt) native.reset (new EmulateSplitTransceiver {&logger, std::move (native)});
+    auto& rig = *native;
+    QSignalSpy failures {&rig, &Transceiver::failure};
+    rig.start (1);
+    QVERIFY (!s->split);
+    Transceiver::TransceiverState st;
+    st.online (true);
+    st.frequency (14074000);
+    rig.set (st, 2);
+    s->split = true;                              // tasto SPLIT sulla radio
+    QTest::qWait (2500);                          // lettura ogni secondo
+    s->frames.clear ();
+    st.ptt (true);
+    rig.set (st, 3);
+    QVERIFY (s->ptt);
+    QVERIFY (!s->split);
+    int off = -1, tx = -1;
+    for (int i = 0; i < s->frames.size (); ++i)
+      {
+        if (s->frames.at (i) == QByteArray::fromHex ("FEFE98E00F00FD") && off < 0) off = i;
+        if (s->frames.at (i) == QByteArray::fromHex ("FEFE98E01C0001FD") && tx < 0) tx = i;
+      }
+    QVERIFY (off >= 0 && tx > off);
+    rig.stop ();
+    QVERIFY (!s->ptt);
+    QCOMPARE (failures.count (), 0);
   }
 
   void adapterStartFailureNeverKeys ()

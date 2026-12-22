@@ -9,6 +9,7 @@
 #include <QPushButton>
 #include "Logger.hpp"
 #include "widgets/NbmWheelGuard.hpp"   // IC8TEM-Claude (16/12, voce 446): nbm::VolumeCauseScope
+#include "widgets/NbmTrPeriodRoute.hpp"
 #include "widgets/NbmBandPill.hpp"   // IC8TEM-Claude (16/12, voce 453): esito del clic su una pillola di banda
 #include <limits>
 
@@ -78,7 +79,7 @@ OperatingBand::Context MainWindow::operatingBandContext () const
       context.rememberTxPower = m_config.pwrBandTxMemory ();
       context.eraseActivity = m_config.erase_BandActivity ();
       context.preserveActivity = not_erase;
-      context.reportingEnabled = m_config.spot_to_psk_reporter ();
+      context.reportingEnabled = m_config.psk_reporter_open ();   // voce 579: manda gli spot gia' in coda
       context.bandButtonsVisible = ui->actionBand_Buttons->isChecked ();
       context.temporaryMskQsy = msk144qsy;
       context.preserveMskBase = keep_msk144_frequency;
@@ -114,6 +115,7 @@ void MainWindow::completeBandReportingTransition (quint64 identity)
   if (!report) return;
   m_bandReportingTimer.stop ();
   m_freqNominalPeriod = report->rx;
+  m_nbmSpotWatch.setPeriodKnown (nbmDialKnown ());   // voce 579
   m_currentBandPeriod = report->band;
   m_displayBand = true;
   no_decodes_to_UDP = false;
@@ -126,6 +128,8 @@ void MainWindow::applyOperatingBandPlan (OperatingBand::Plan const& plan,
 {
   auto const current = [this, &plan] {return m_operatingBandController.current (plan.revision);};
   if (plan.rxBandChanged) endQsoRepeat (QsoRepeatEnd::Superseded);
+  // voce 558: le medie Q65 di una banda non si sommano a quelle della banda nuova
+  if (plan.rxBandChanged && context.mode == "Q65") m_q65ClearAveragesPending = true;
   if (plan.rxChanged)
     {
       if (context.mode == "JTTY") updateJttyReceiveContext ();
@@ -287,6 +291,7 @@ bool MainWindow::nbmRecoverWithFrequency (Frequency frequency)
 {
   if (!frequency || m_transmitting) return false;
   m_operatingFrequency.requestNominal (frequency, [] (RigFrequency::Request const&) { return true; }, false);
+  if (m_nbmMonitorNoRig.active ()) m_operatingFrequency.loadRemembered (frequency);   // voce 572: vedi tryRequestNominalFrequencyChange
   LOG_INFO ("CAT: frequenza rifiutata in precedenza, si riparte con " << frequency << " Hz scelta dall'operatore");
   if (m_nbmRigBandBox) m_nbmRigBandBox->close ();
   m_nbmRecoverDispatch = true;     // anche a Monitor spento, come un normale cambio di banda
@@ -489,7 +494,8 @@ void MainWindow::completeModeFrequencyChange (ModeEntry::Operation const& operat
     }
   context.acceptedRetune = accepted;
   context.selectionEffects = policy.selectionEffects;
-  if (m_tci_audio && !operatingBand ().isEmpty ()) Q_EMIT m_config.transceiver_period (context.period);
+  if (nbm::trperiod::route (m_tci_audio, m_tci_tx_audio).tci && !operatingBand ().isEmpty ())   // voce 558: anche solo TX
+    Q_EMIT m_config.transceiver_period (context.period);
   OperatingBand::State const state {m_operatingFrequency.snapshot (), displayedDialFrequency (), nominalRxBand (), operatingBand ()};
   auto const plan = m_operatingBandController.transition (state, context, OperatingBand::Event::ModeConfigured);
   applyOperatingBandPlan (plan, state, context);

@@ -32,6 +32,13 @@ namespace nbm
     void operator () (T * p) const { lazy_free (p, sizeof (T)); }
   };
 
+  // IC8TEM-Claude (20/12, voce 550, G1): come lazy_zero_alloc ma senza eccezioni, per chi la chiama dal Fortran
+  // (nbm_foxwave_set_allocator in commons.h): NULL se manca memoria. Un'eccezione C++ non deve attraversare il Fortran.
+  inline void * lazy_zero_alloc_or_null (std::size_t n) noexcept
+  {
+    try {return lazy_zero_alloc (n);} catch (...) {return nullptr;}
+  }
+
   // Solo per tipi "plain old data": i byte a zero sono già un oggetto valido.
   template<typename T> T * lazy_zero_new () { return static_cast<T *> (lazy_zero_alloc (sizeof (T))); }
 }

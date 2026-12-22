@@ -79,6 +79,25 @@ private Q_SLOTS:
     input.updateStreamInterruption (QAudio::StoppedState, QAudio::FatalError);
     QCOMPARE (sink.interruptions, ++expected);
   }
+
+  // IC8TEM-Claude (22/12, voce 551, terza revisione): sul Mac suspend () puo' chiudere lo stream (scheda che non risponde, o
+  // thread dell'audio in ritardo). resume () lo deve riaprire: prima non faceva niente, e la ricezione restava muta fino al
+  // riavvio dei 5 s. Qui la scheda e' nulla: start () si ferma subito, ma il segno si spegne solo passando di li'
+  void stream_closed_by_suspend_is_reopened_by_resume ()
+  {
+    TestAudioSink sink;
+    QVERIFY (sink.initialize (QIODevice::WriteOnly, AudioDevice::Mono));
+    SoundInput input;
+    input.m_sink = &sink;
+    input.m_reopenOnResume = true;
+    input.resume ();
+    QVERIFY (!input.m_reopenOnResume);
+    QVERIFY (input.m_lastDevice.isNull ());
+
+    input.m_reopenOnResume = true;
+    input.stop ();   // Monitor spento o altra sorgente: non si riapre piu'
+    QVERIFY (!input.m_reopenOnResume);
+  }
 };
 
 QTEST_GUILESS_MAIN (TestSoundInput)

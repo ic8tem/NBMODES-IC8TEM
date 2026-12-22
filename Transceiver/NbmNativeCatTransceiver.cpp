@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // IC8TEM-Claude (11/12, voce 41): radio CAT native. Vedi NbmNativeCatTransceiver.hpp.
 #include "NbmNativeCatTransceiver.hpp"
+#include "Transceiver/NbmCatTiming.hpp"   // IC8TEM-Claude (22/12, voce 556): durata di ogni passaggio dell'apertura
 
 #include <QSerialPort>
 #include <QElapsedTimer>
@@ -252,6 +253,7 @@ int NbmNativeCatTransceiver::do_start ()
   if (wrapped_) wrapped_->start (0);
   try
     {
+      nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::Port);   // voce 556
       port_ = make_port_ ();
       port_->open ();
       // subito dopo l'apertura, come Hamlib: la linea del PTT bassa; le altre come chieste nelle
@@ -294,11 +296,20 @@ int NbmNativeCatTransceiver::do_start ()
       // IC8TEM-Claude (11/12, revisione voce 41): una radio rimasta in TX (errore o riconnessione)
       // torna in ricezione prima di ogni altra cosa, con la verifica del driver
       if (cat_ptt_) driver_->setPtt (false, rear_audio_);
+      nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::FirstRead);   // voce 556
       auto const f = driver_->frequency ();
       auto const m = driver_->mode ();
       CAT_INFO ("native CAT: " << model << " at " << f << " Hz");
       update_rx_frequency (f);
       observe_mode (to_mode (m));
+      // IC8TEM-Claude (22/12, voce 557, IK0NHT, IC-7610): uno split rimasto acceso sulla radio faceva uscire la TX sul Sub
+      // (o sul VFO B) mentre NBMODES mostrava una frequenza sola. Si spegne all'apertura, come fa Hamlib
+      rig_split_ = driver_->splitOn ();
+      if (rig_split_ && driver_->splitOff ())
+        {
+          rig_split_ = false;
+          CAT_INFO ("native CAT: split was on at the radio, switched off");
+        }
     }
   catch (nc::Error const& e)
     {
@@ -404,6 +415,18 @@ void NbmNativeCatTransceiver::do_mode (MODE m)
 void NbmNativeCatTransceiver::do_ptt (bool on)
 {
   CAT_TRACE (on << ' ' << state ());
+  // voce 557: split riacceso dall'operatore: si spegne prima del PTT. Non si dichiara nello stato: con «Fake It»
+  // EmulateSplitTransceiver chiuderebbe il CAT, e in ascolto l'operatore puo' tenerlo
+  if (on && rig_split_ && driver_)
+    {
+      try
+        {
+          if (!driver_->splitOff ()) throw nc::Error {tr ("native CAT: split is on at the radio and it refuses to switch it off")};
+        }
+      catch (nc::Error const& e) {fail (e);}
+      rig_split_ = false;
+      CAT_INFO ("native CAT: split was on at the radio, switched off before transmitting");
+    }
   if (cat_ptt_)
     {
       if (!driver_)
@@ -452,6 +475,7 @@ void NbmNativeCatTransceiver::do_poll ()
         {
           auto const f = driver_->frequency ();
           if (f) update_rx_frequency (f);
+          rig_split_ = driver_->splitOn ();                      // voce 557: si spegne in do_ptt, prima della TX
         }
       observe_mode (to_mode (driver_->mode ()));
     }

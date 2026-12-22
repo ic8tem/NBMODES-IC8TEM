@@ -13,6 +13,8 @@
 #ifndef DECODERQ65_H
 #define DECODERQ65_H
 
+#include <atomic>//IC8TEM-Claude (20/12, voce 551): prima di complex.h (decoderpom.h)
+#include <mutex>
 #include <QObject>
 #include <QMutex>//IC8TEM v34 the Q65 Pileup callers list is shared with the GUI thread
 #include <QDateTime>

@@ -14,6 +14,8 @@
 #include <QTimer>
 #include <utility>
 #include "widgets/NbmFtolStart.hpp"
+#include "widgets/NbmQ65Presets.hpp"
+#include "widgets/NbmTrPeriodRoute.hpp"
 
 extern bool blocked;
 extern bool HoldTxFreqStatus;
@@ -168,6 +170,14 @@ void MainWindow::on_actionFreqCal_triggered()
   requestModeChange ({QStringLiteral ("FreqCal")});
 }
 
+// IC8TEM-Claude (22/12, voce 558): RX e TX della scheda audio si guardano separatamente (NbmTrPeriodRoute.hpp)
+void MainWindow::nbmSetAudioTrPeriod ()
+{
+  auto const to = nbm::trperiod::route (m_tci_audio, m_tci_tx_audio);
+  if (to.modulator) m_modulator->setTRPeriod (m_TRperiod); // TODO - not thread safe
+  if (to.detector) m_detector->setTRPeriod (m_TRperiod); // marshals to the audio thread
+}
+
 void MainWindow::setupFST4()
 {
   noteTxModeChange (QStringLiteral ("FST4"));
@@ -286,10 +296,7 @@ void MainWindow::setupFT4()
   m_fastGraph->hide();
   m_wideGraph->show();
   m_wideGraph->setPeriod(m_TRperiod,m_nsps);
-  if (!m_tci_audio) {
-    m_modulator->setTRPeriod(m_TRperiod); // TODO - not thread safe
-    m_detector->setTRPeriod(m_TRperiod); // marshals to the audio thread
-  }
+  nbmSetAudioTrPeriod ();
   setDecodeTitles(tr ("Band Activity"), tr ("Rx Frequency"));
   setDecodeHeadings("  UTC   dB   DT Freq    " + tr ("Message"), "  UTC   dB   DT Freq    " + tr ("Message"));
   applyModeUiState({ModeUiControl::TxFirst, ModeUiControl::TxFrequency,
@@ -354,10 +361,7 @@ void MainWindow::setupFT8()
   m_wideGraph->show();
   ui->rh_decodes_headings_label->setText("  UTC   dB   DT Freq    " + tr ("Message"));
   m_wideGraph->setPeriod(m_TRperiod,m_nsps);
-  if (!m_tci_audio) {
-    m_modulator->setTRPeriod(m_TRperiod); // TODO - not thread safe
-    m_detector->setTRPeriod(m_TRperiod); // marshals to the audio thread
-  }
+  nbmSetAudioTrPeriod ();
   ui->rh_decodes_title_label->setText(tr ("Rx Frequency"));
   if(SpecOp::FOX==m_specOp) {
     ui->lh_decodes_title_label->setText(tr ("Stations calling DXpedition %1").arg (m_config.my_callsign()));
@@ -486,10 +490,7 @@ void MainWindow::setupJT4()
   WSPR_config(false);
   switch_mode (Modes::JT4);
   m_TRperiod=60.0;
-  if (!m_tci_audio) {
-    m_modulator->setTRPeriod(m_TRperiod); // TODO - not thread safe
-    m_detector->setTRPeriod(m_TRperiod); // marshals to the audio thread
-  }
+  nbmSetAudioTrPeriod ();
   initializeFFT(6912);
   m_hsymStop=176;
   if(m_config.decode_at_52s()) m_hsymStop=184;
@@ -592,10 +593,7 @@ void MainWindow::setupJT9()
       }
   }
   m_wideGraph->setPeriod(m_TRperiod,m_nsps);
-  if (!m_tci_audio) {
-    m_modulator->setTRPeriod(m_TRperiod); // TODO - not thread safe
-    m_detector->setTRPeriod(m_TRperiod); // marshals to the audio thread
-  }
+  nbmSetAudioTrPeriod ();
   setDecodeTitles(tr ("Band Activity"), tr ("Rx Frequency"));
   if(bVHF) {
     applyModeUiState({ModeUiControl::TxFirst, ModeUiControl::TxFrequency,
@@ -635,10 +633,7 @@ void MainWindow::setupJT65()
   WSPR_config(false);
   switch_mode (Modes::JT65);
   m_TRperiod=60.0;
-  if (!m_tci_audio) {
-    m_modulator->setTRPeriod(m_TRperiod); // TODO - not thread safe
-    m_detector->setTRPeriod(m_TRperiod); // marshals to the audio thread
-  }
+  nbmSetAudioTrPeriod ();
   initializeFFT(6912);
   m_hsymStop=174;
   if(m_config.decode_at_52s()) m_hsymStop=183;
@@ -733,6 +728,8 @@ void MainWindow::setupQ65()
   // restore last used parameters
   ui->sbTR->setValue (m_settings->value ("TRPeriod_Q65", 30).toInt());
   m_TRperiod=ui->sbTR->value();
+  // voce 558: arrivando dal JT65 il massimo era ancora C e un 60D/60E salvato diventava 60C (e si risalvava cosi')
+  ui->sbSubmode->setMaximum (nbm::q65preset::maxSubmode (int (m_TRperiod)));
   ui->sbFtol->setValue (m_settings->value ("Ftol_Q65", 50).toInt());
   ui->sbSubmode->setValue(m_settings->value("SubMode_Q65",0).toInt());
   m_nSubMode=ui->sbSubmode->value();
@@ -923,10 +920,7 @@ bool MainWindow::setupMSK144()
   ui->RxFreqSpinBox->setMaximum(1600);
   ui->RxFreqSpinBox->setSingleStep(10);
   setDecodeHeadings("  UTC   dB    T Freq    " + tr ("Message"), "  UTC   dB    T Freq    " + tr ("Message"));
-  if (!m_tci_audio) {
-    m_modulator->setTRPeriod(m_TRperiod); // TODO - not thread safe
-    m_detector->setTRPeriod(m_TRperiod); // marshals to the audio thread
-  }
+  nbmSetAudioTrPeriod ();
   m_fastGraph->setTRPeriod(m_TRperiod);
   setDecodeTitles(tr ("Band Activity"), tr ("Tx Messages"));
   ui->actionMSK144->setChecked(true);
@@ -963,10 +957,7 @@ void MainWindow::setupWSPR()
   WSPR_config(true);
   switch_mode (Modes::WSPR);
   m_TRperiod=120.0;
-  if (!m_tci_audio) {
-    m_modulator->setTRPeriod(m_TRperiod); // TODO - not thread safe
-    m_detector->setTRPeriod(m_TRperiod); // marshals to the audio thread
-  }
+  nbmSetAudioTrPeriod ();
   initializeFFT(6912);
   m_hsymStop=396;
   m_toneSpacing=12000.0/8192.0;
@@ -1000,10 +991,7 @@ void MainWindow::setupEcho()
   m_mode="Echo";
   ui->actionEcho->setChecked(true);
   m_TRperiod=3.0;
-  if (!m_tci_audio) {
-    m_modulator->setTRPeriod(m_TRperiod); // TODO - not thread safe
-    m_detector->setTRPeriod(m_TRperiod); // marshals to the audio thread
-  }
+  nbmSetAudioTrPeriod ();
   initializeFFT(6912);
   m_hsymStop=9;
   m_toneSpacing=1.0;
@@ -1040,10 +1028,7 @@ void MainWindow::setupFreqCal()
   m_wideGraph->setMode(m_mode);
   ui->sbTR->values ({5, 10, 15, 30});
   on_sbTR_valueChanged (ui->sbTR->value());
-  if (!m_tci_audio) {
-    m_modulator->setTRPeriod(m_TRperiod); // TODO - not thread safe
-    m_detector->setTRPeriod(m_TRperiod); // marshals to the audio thread
-  }
+  nbmSetAudioTrPeriod ();
   initializeFFT(6912);
   m_hsymStop=((int(m_TRperiod/0.288))/8)*8;
   {

@@ -213,6 +213,7 @@ namespace nbm
     qint64 ownMs_ {-2};
     std::shared_ptr<Call3Index> index_;
     QFutureWatcher<std::shared_ptr<Call3Index>> loader_;
+    bool loadFailed_ {false};   // IC8TEM-Claude (22/12, voce 551): l'ultimo caricamento e' caduto (memoria): vedi tick ()
     QHash<QString, QDateTime> asked_;
     QStringList queue_;
     QHash<QString, QString> learned_;      // in attesa di scrittura

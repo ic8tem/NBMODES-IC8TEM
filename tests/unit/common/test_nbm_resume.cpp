@@ -2,6 +2,9 @@
 #include <QtTest>
 #include "widgets/NbmResume.hpp"
 #include "widgets/NbmPowerEvents.hpp"
+#ifdef Q_OS_MACOS
+#include <time.h>
+#endif
 
 using nbm::resume::Detector;
 using nbm::resume::kGapMs;
@@ -12,6 +15,102 @@ class TestNbmResume : public QObject
 {
   Q_OBJECT
 private Q_SLOTS:
+  // IC8TEM-Claude (20/12, voce 551, IK0LYL: errore sulla porta USB dopo uno stop del Mac): messaggi di IOKit
+  void macPowerMessages ()
+  {
+    using nbm::power::MacAction;
+    QCOMPARE (nbm::power::mapMacMessage (nbm::power::kMacCanSystemSleep), MacAction::Allow);
+    QCOMPARE (nbm::power::mapMacMessage (nbm::power::kMacSystemWillSleep), MacAction::SuspendThenAllow);
+    QCOMPARE (nbm::power::mapMacMessage (nbm::power::kMacSystemHasPoweredOn), MacAction::Resume);
+    QCOMPARE (nbm::power::mapMacMessage (0xE0000290u), MacAction::Ignore);   // kIOMessageSystemWillNotSleep
+    QCOMPARE (nbm::power::mapMacMessage (0xE0000320u), MacAction::Ignore);   // kIOMessageSystemWillPowerOn
+    QCOMPARE (nbm::power::mapMacMessage (0u), MacAction::Ignore);
+  }
+
+  // voce 551: sul Mac il tempo dall'avvio deve contare lo stop (mach_continuous_time = CLOCK_MONOTONIC_RAW). Fino
+  // alla 1.12.0 era un QElapsedTimer (mach_absolute_time, fermo durante lo stop): partiva da 0 alla prima chiamata
+  void macUptimeCountsSleep ()
+  {
+#ifndef Q_OS_MACOS
+    QSKIP ("solo macOS");
+#else
+    // letto prima e dopo: un Mac carico fra le due letture non fa fallire la prova
+    qint64 const awake = qint64 (clock_gettime_nsec_np (CLOCK_UPTIME_RAW) / 1000000);
+    qint64 const before = qint64 (clock_gettime_nsec_np (CLOCK_MONOTONIC_RAW) / 1000000);
+    qint64 const got = nbm::power::uptimeMs ();
+    qint64 const after = qint64 (clock_gettime_nsec_np (CLOCK_MONOTONIC_RAW) / 1000000) + 1;
+    QVERIFY2 (before <= got && got <= after, qPrintable (QStringLiteral ("%1 %2 %3").arg (before).arg (got).arg (after)));
+    // mai piu' piccolo dell'orologio che si ferma nello stop (CLOCK_UPTIME_RAW). Su un Mac che non e' mai andato in stop
+    // (runner della CI) i due orologi sono uguali: li' la prova non distingue quello sbagliato
+    QVERIFY2 (got >= awake, qPrintable (QStringLiteral ("%1 %2").arg (got).arg (awake)));
+#endif
+  }
+
+  // voce 551: sul Mac la registrazione con IOKit riesce anche senza schermo (runner di nbmodes-macos.yml)
+  void macInstallRegistersWithIoKit ()
+  {
+#ifndef Q_OS_MACOS
+    QSKIP ("solo macOS");
+#else
+    int calls = 0;
+    nbm::power::install ([&calls] (nbm::power::Event) {++calls;});
+    QVERIFY (nbm::power::systemEventsInstalled ());
+    nbm::power::install ([] (nbm::power::Event) {});   // la seconda sostituisce solo la funzione
+    QVERIFY (nbm::power::systemEventsInstalled ());
+    QCOMPARE (calls, 0);
+#endif
+  }
+
+  // voce 551: sul Mac dopo l'avviso di stop conta solo il risveglio detto dal sistema, non il buco nel timer
+  void timerGapWaitsForSystemEvent ()
+  {
+    Detector d;
+    d.tick (1000, 1000);
+    d.suspending (true);
+    QVERIFY (!d.tick (1000 + 2 * kGapMs, 1000 + 2 * kGapMs));   // risveglio a schermo spento (Power Nap)
+    QVERIFY (d.event (3000 + 2 * kGapMs));                      // risveglio vero, pochi secondi dopo: conta
+    QVERIFY (!d.event (3100 + 2 * kGapMs));
+    // senza la promessa del sistema (Windows, Linux) il buco vale come prima
+    Detector w;
+    w.tick (1000, 1000);
+    w.suspending ();
+    QVERIFY (w.tick (1000 + 2 * kGapMs, 1000 + 2 * kGapMs));
+  }
+
+  // voce 551, seconda revisione: la riapertura in attesa di un risveglio cade se il Mac si riaddormenta subito
+  void announcedSleepCancelsThePendingReopen ()
+  {
+    Detector d;
+    QCOMPARE (d.announcedSleeps (), 0);
+    d.suspending (true);
+    QVERIFY (d.event (200000));
+    int const waiting = d.announcedSleeps ();   // nbmPcResumed: riapertura fra kReopenDelayMs
+    QCOMPARE (d.announcedSleeps (), waiting);   // nessun altro stop: vale
+    d.suspending (true);                        // coperchio richiuso prima dei 5 s
+    QVERIFY (d.announcedSleeps () != waiting);
+    // Windows e Linux: nessuno stop annunciato cosi', la riapertura vale sempre (come prima)
+    Detector w;
+    w.suspending ();
+    QCOMPARE (w.announcedSleeps (), 0);
+  }
+
+  // voce 551, IK0LYL: errore sulla porta USB dopo lo stop. Con la porta ancora mancante non si apre da qui
+  void rigAfterResume ()
+  {
+    using nbm::resume::Rig;
+    using nbm::resume::rigAction;
+    QVERIFY (rigAction (false, false, false, false) == Rig::None);
+    QVERIFY (rigAction (true, true, false, false) == Rig::SettingsOpen);
+    QVERIFY (rigAction (true, false, true, false) == Rig::Retrying);
+    QVERIFY (rigAction (true, false, false, true) == Rig::PortMissing);
+    QVERIFY (rigAction (true, false, false, false) == Rig::Reopen);
+#ifdef Q_OS_WIN
+    QVERIFY (!nbm::resume::revisedRules ());   // Windows come prima
+#else
+    QVERIFY (nbm::resume::revisedRules ());
+#endif
+  }
+
   void normalTicksAreQuiet ()
   {
     Detector d;

@@ -165,8 +165,8 @@ namespace nbm
 
     // Momento in cui la correzione puo' cambiare: mai in TX, Accorda o PTT e mai a meta' periodo, ma subito dopo il
     // confine del periodo (da 50 a 400 ms): la decodifica del periodo prima ha gia' tutti i suoi campioni, quello nuovo
-    // ne ha ancora pochi e i segnali FT8/FT4 cominciano a 0,5 s. Il Detector apre un periodo nuovo quando l'ora del
-    // periodo torna indietro: con la correzione cambiata qui succede una volta sola, al confine giusto.
+    // ne ha ancora pochi e i segnali FT8/FT4 cominciano a 0,5 s. Se l'ora torna prima del confine il Detector riapre
+    // il periodo una volta sola, al confine giusto; se resta dopo il confine il periodo va avanti (voce 580).
     // Periodi sotto 2 s (nessun modo in uso): mai.
     constexpr qint64 kSafeFromMs = 50;
     constexpr qint64 kSafeUntilMs = 400;

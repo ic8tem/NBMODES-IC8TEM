@@ -67,7 +67,9 @@ subroutine jt9a()
   write(*,'(a,i0)') '<DecoderReady> version=',DECODER_IPC_VERSION
   call flush(6)
 
-10 layout_status=decoder_ipc_fortran_validate(shared_address,available_bytes)
+! IC8TEM-Claude (22/12, voce 549): NBMODES non c'e' piu', si esce senza aspettare SHUTDOWN
+10 if(.not.shmem_parent_alive()) go to 999
+  layout_status=decoder_ipc_fortran_validate(shared_address,available_bytes)
   if(layout_status.ne.0) then
      call decoder_ipc_report_layout_error(layout_status,shared_address,available_bytes)
      go to 999

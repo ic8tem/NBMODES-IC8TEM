@@ -49,6 +49,32 @@ namespace nbm
       if (days <= 0 || !lastModified.isValid () || !now.isValid ()) return false;
       return (isProgramSavedName (fileName) || isPingSliceName (fileName)) && lastModified < now.addDays (-days);
     }
+
+    // IC8TEM-Claude (22/12, voce 514, registro di IW2DNI del 19/12): i 7 giorni di serie finivano in [Common] dell'ini,
+    // perche' readSettings li scriveva dentro beginGroup ("Common"), mentre il menu File e la pulizia li leggono al primo
+    // livello: dove nessuno aveva toccato il menu i WAV non si cancellavano mai (con Salva tutto fino a 2 GB al giorno).
+    // Una volta sola per profilo, chiamata fuori da ogni gruppo: chi non ha mai scelto (chiave assente; 0 e' «Per sempre»
+    // scelto da lui) prende i 7 giorni promessi dal manuale. Su un profilo gia' in uso la pulizia parte dal giorno dopo:
+    // c'e' il tempo di leggere la novita' e scegliere «Per sempre». Ritorna vero se ha scritto i giorni.
+    enum {defaultKeepDays = 7};
+    template<typename Settings>
+    bool applyDefaultKeepDays (Settings& settings, QDate const& today)
+    {
+      if (settings.value (QStringLiteral ("NBM/WavKeepDaysFixed"), false).toBool ()) return false;
+      settings.setValue (QStringLiteral ("NBM/WavKeepDaysFixed"), true);
+      if (settings.contains (QStringLiteral ("NBM/WavKeepDays"))) return false;
+      settings.setValue (QStringLiteral ("NBM/WavKeepDays"), int (defaultKeepDays));
+      if (settings.value (QStringLiteral ("Common/NBM/WavOnByDefault"), false).toBool ())
+        settings.setValue (QStringLiteral ("NBM/WavKeepSince"), today.toString (Qt::ISODate));
+      return true;
+    }
+
+    // vero nel giorno in cui i 7 giorni sono arrivati su un profilo gia' in uso: per oggi non si toglie niente
+    template<typename Settings>
+    bool pruneWaits (Settings const& settings, QDate const& today)
+    {
+      return settings.value (QStringLiteral ("NBM/WavKeepSince")).toString () == today.toString (Qt::ISODate);
+    }
   }
 }
 

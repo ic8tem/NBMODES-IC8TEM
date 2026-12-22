@@ -154,6 +154,7 @@ class MultiSettings::impl final
 
 public:
   bool restarting () const {return !exit_flag_;}   // voce 413
+  bool cancel_restart ();   // voce 569
   explicit impl (MultiSettings const * parent, QString const& config_name,
                  QString const& settings_file);
   bool reposition ();
@@ -209,6 +210,9 @@ private:
   Dictionary new_settings_;
   bool exit_flag_;              // false means loop around with new
                                 // configuration
+  QString previous_;            // voce 569: configurazione da rimettere se la chiusura e' rifiutata
+  QMainWindow * refused_window_ {nullptr};
+  PerformanceTrace::RunId restart_run_ {0};
   QActionGroup * configurations_group_;
 };
 
@@ -290,6 +294,11 @@ bool MultiSettings::exit ()
 bool MultiSettings::restarting () const
 {
   return m_->restarting ();
+}
+
+bool MultiSettings::cancelRestart ()
+{
+  return m_->cancel_restart ();
 }
 
 MultiSettings::impl::impl (MultiSettings const * parent, QString const& config_name,
@@ -600,7 +609,8 @@ void MultiSettings::impl::load_from (Dictionary const& dictionary, bool add_plac
 
 void MultiSettings::impl::select_configuration (QString const& target_name)
 {
-  if (main_window_ && target_name != current_)
+  // voce 569: un cambio alla volta (via UDP ne puo' arrivare un altro col popup di chiusura aperto)
+  if (main_window_ && exit_flag_ && target_name != current_)
     {
       bool changed {false};
       PerformanceTrace::RunId restart_run {0};
@@ -624,6 +634,7 @@ void MultiSettings::impl::select_configuration (QString const& target_name)
       if (changed)
         {
           // and set up the restart
+          previous_ = current_;
           current_ = target_name;
           Q_EMIT parent_->configurationNameChanged (unescape_ampersands (current_));
           restart (RepositionType::save_and_replace, restart_run);
@@ -783,23 +794,30 @@ void MultiSettings::impl::rename_configuration (QMenu * menu)
   auto const& target_name = menu->title ();
 
   // gather names we cannot use
-  SettingsGroup alternatives {&settings_, multi_settings_root_group};
-  auto invalid_names = settings_.childGroups ();
-  invalid_names << settings_.value (multi_settings_current_name_key).toString ();
+  // IC8TEM-Claude (22/12, voce 570): il gruppo si chiude prima della finestra: con «Rinomina» aperta il programma continua a
+  // girare e quello che salvava (timer, chiusura via UDP) finiva dentro [MultiSettings], cioe' perso
+  QStringList invalid_names;
+  {
+    SettingsGroup alternatives {&settings_, multi_settings_root_group};
+    invalid_names = settings_.childGroups ();
+    invalid_names << settings_.value (multi_settings_current_name_key).toString ();
+  }
 
   // get the new name
   NameDialog dialog {target_name, invalid_names, main_window_};
-  if (QDialog::Accepted == dialog.exec ())
+  // main_window_ nullo: intanto e' stato accettato un cambio di configurazione via UDP, vale quello
+  if (QDialog::Accepted == dialog.exec () && main_window_)
     {
       if (target_name == current_)
         {
-          settings_.setValue (multi_settings_current_name_key, dialog.new_name ());
+          settings_.setValue (QString {multi_settings_root_group} + '/' + multi_settings_current_name_key, dialog.new_name ());
           settings_.sync ();
           current_ = dialog.new_name ();
           Q_EMIT parent_->configurationNameChanged (unescape_ampersands (current_));
         }
       else
         {
+          SettingsGroup alternatives {&settings_, multi_settings_root_group};
           // switch to the target group and fetch the configuration data
           Dictionary target_settings;
           {
@@ -859,8 +877,30 @@ void MultiSettings::impl::restart (RepositionType type, PerformanceTrace::RunId 
       run = PerformanceTrace::begin_run ("startup", "configuration_switch");
       PerformanceTrace::milestone (run, "switch.requested");
     }
+  if (RepositionType::save_and_replace != type) previous_ = current_;   // voce 569: il nome non cambia
+  restart_run_ = run;
   reposition_type_ = type;
   exit_flag_ = false;
+  refused_window_ = main_window_;
   main_window_->close ();
-  main_window_ = nullptr;
+  if (!exit_flag_) main_window_ = nullptr;   // voce 569: se rifiutata la finestra resta e i menu servono ancora
+}
+
+// IC8TEM-Claude (22/12, voce 569): prima un «No» lasciava tutto in sospeso: la chiusura vera dopo riapriva il programma con
+// l'altra configurazione e, dopo un «Azzera», cancellava le impostazioni
+bool MultiSettings::impl::cancel_restart ()
+{
+  if (exit_flag_) return false;
+  exit_flag_ = true;
+  // il «No» puo' arrivare dopo restart () (cambio via UDP a popup gia' aperto: close () torna subito): si rimette la finestra
+  main_window_ = refused_window_;
+  reposition_type_ = RepositionType::unchanged;
+  new_settings_.clear ();
+  PerformanceTrace::finish_run (restart_run_, "switch.cancelled");
+  if (current_ != previous_)
+    {
+      current_ = previous_;
+      Q_EMIT parent_->configurationNameChanged (unescape_ampersands (current_));
+    }
+  return true;
 }

@@ -133,6 +133,10 @@ namespace DecoderIpc
   {
   public:
     Status open (QString const& key, QString const& workerLockPath);
+    // IC8TEM-Claude (22/12, voce 549, Mac: «Previous jt9 decoder is still running»): memoria e blocco dell'istanza; se il
+    // decoder di una sessione finita male non esce in tempo, NBMODES parte lo stesso con un secondo nome. Il vecchio ha
+    // gia' ricevuto SHUTDOWN sulla sua memoria e finisce da solo: non si chiude nessun processo
+    Status openInstance (QString const& lockIdentity);
     QString name () const { return name_; }
     QString workerLockPath () const { return workerLockPath_; }
     QString errorString () const { return error_; }

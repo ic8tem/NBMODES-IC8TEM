@@ -417,8 +417,8 @@ Il dettaglio sta in «Cosa fa NBMODES da solo quando qualcosa si ferma» nel cap
 - **Pulizia dei file salvati** (voci 458 e 474): «Rimuovi i file salvati dopo 30 giorni» e «Conserva i WAV salvati»
   cancellano solo i file col nome che dà il programma; prima la prima cancellava tutto quello che era vecchio nella
   cartella. Vedi «File salvati e pulizia della cartella» nel capitolo **Strumenti di controllo**.
-- **Controllo degli aggiornamenti al massimo una volta al giorno** (voce 461): NBMODES non interroga GitHub a ogni
-  avvio; **Controlla ora** controlla sempre subito.
+- **Controllo degli aggiornamenti a ogni avvio e ogni 24 ore** (voce 563; nella 1.11.0 e nella 1.12.0 solo all'avvio e
+  al massimo una volta al giorno); **Controlla ora** controlla sempre subito.
 - **Schermata di avvio** (voce 489): se hai spuntato **Non mostrare più**, ricompare una volta a ogni versione nuova;
   ora la casella prende sempre il clic.
 - **Aiuto › Mostra di nuovo la schermata d'avvio** (voce 491): la schermata ricompare al prossimo avvio.
@@ -921,6 +921,10 @@ decodifiche sono giusti fin dal primo minuto. Nella finestra ci sono tre pulsant
 Il database dell'altro programma viene **solo letto**, mai modificato. Altre sorgenti (KLog, PyQSO, CQRLOG, un altro log
 SQLite) si trovano dopo in **File › Log › Importa QSO**.
 
+Sotto c'è **Usa l'ADIF di un altro programma senza copiarlo…**: NBMODES legge soltanto il log di WSJT-X, JTDX, MSHV o di
+stazione e lo conta per il «già lavorato», senza portarlo nel proprio log. È una scelta: se non ti serve, non toccarlo. Vedi
+**Registro e LoTW** nel capitolo delle impostazioni.
+
 ### 2. Importare le impostazioni da WSJT-X, JTDX o MSHV
 
 Se sul PC ci sono WSJT-X, JTDX o MSHV, la finestra lo dice («Impostazioni di altri programmi trovate su questo
@@ -1363,6 +1367,7 @@ basso, che sposta le pillole; nella tabella è messa insieme alle viste perché 
 |---|---|---|
 | **Vista normale** | uso di tutti i giorni, uno schermo per NBMODES | menu, pillole, finestre delle decodifiche e scheda dei comandi complete, colonna delle schede a destra |
 | **Vista compatta** | due NBMODES affiancati su uno schermo, schermi piccoli | una sola riga di comandi al posto di menu e pillole, Attività di banda a tutta altezza, colonna destra stretta |
+| **Vista 1024 (essenziale FT8)** | schermi 1024×768 | Attività di banda a tutta altezza; a destra Frequenza RX, Nominativo DX, Tx1-Tx6 e sei pulsanti. In **Altro…** ci sono Accorda, Decodifica, Cancella, Blocca Freq TX e **Comandi del modo**, che apre sotto i pulsanti Tx/Rx Hz, Rapporto, F Tol, T/R, risposta al CQ e CQ selettivo. Li apre anche un clic su «⚠ Attivi e non visibili qui» |
 | **Vista MSHV** | chi arriva da MSHV, meteor scatter | finestra unica: fascia in alto, display meteor scatter (o spettro) dentro la finestra, decodifiche affiancate, comandi sotto |
 | **Vista JTDX** | chi arriva da JTDX | Attività di banda a sinistra a tutta altezza, comandi sopra e sotto Frequenza RX, colonna stretta a destra con potenza, Accorda, Monitor e Ferma |
 | **Bande e modi a destra** («colonna») | schermi larghi e bassi | come la normale, ma le pillole stanno in colonna sul bordo destro invece che in alto |
@@ -1645,6 +1650,10 @@ La correzione **non si salva**: a ogni avvio si riparte dall'orologio del PC.
 > **Consiglio:** la correzione è un aiuto, non una cura. Meglio tenere Windows sincronizzato con un programma come
 > Meinberg NTP.
 
+Se un programma NTP rimette indietro l'orologio del PC mentre ricevi, il periodo in corso **non si perde** (voce 580):
+ricomincia solo se l'ora torna indietro di oltre mezzo periodo. Nel registro resta una riga «OROLOGIO: ora del PC tornata
+indietro…», al massimo una al minuto.
+
 ## Frequenza: clic e rotella
 
 La frequenza grande si cambia col mouse, senza aprire menu. Vale nella scheda dei comandi della vista normale e, dalla
@@ -1736,7 +1745,7 @@ Il **CAT** è il collegamento con cui NBMODES legge e cambia la frequenza della 
 5. In **Metodo PTT** scegli come va in trasmissione la radio: **CAT** (il più comune con le radio moderne via USB), **DTR** o **RTS** (su una porta seriale) oppure **VOX**.
 6. In **Modo** scegli **Data/Pkt** se la radio ha un modo dati (consigliato), **USB** altrimenti, **Nessuno** se non vuoi che NBMODES tocchi il modo.
 7. In **Operazione in Split** scegli **Nessuno**, **Rig** o **Simula** (vedi più sotto).
-8. Premi **Test CAT**: se il pulsante diventa verde la radio risponde. Poi **Test PTT**: la radio va in trasmissione finché non lo premi di nuovo.
+8. Premi **Test CAT**: se il pulsante diventa verde la radio risponde. Se serve più di un secondo, sotto il pulsante leggi a che punto è il collegamento e alla fine quanto è durato. Poi **Test PTT**: la radio va in trasmissione finché non lo premi di nuovo.
 9. Premi **OK**.
 
 > **Prima di Test PTT** metti la radio su un carico fittizio o su un'antenna accordata, a bassa potenza: la radio trasmette davvero.
@@ -1824,10 +1833,18 @@ Compare il riquadro **«Collegamento TCI perso»** con «Il programma SDR (Exper
 
 Con le Icom che hanno la presa di rete (IC-7300MK2, IC-705, IC-9700, IC-7610, IC-905) puoi scegliere la radio **Icom LAN**: CAT, PTT e audio a 48 kHz passano dal cavo di rete, senza cavo USB né scheda audio.
 
-1. Sulla radio accendi **Network Control** e imposta utente e password di rete.
+1. Sulla radio accendi **Network Control** e imposta utente e password di rete. Metti su **LAN** l'ingresso di
+   modulazione del modo DATA che usi: sull'IC-7610 è *SET › Connectors › MOD Input › DATA1 MOD*, di fabbrica su ACC. Se
+   resta così la radio va in trasmissione ma senza audio.
 2. In **Rig:** scegli «Icom LAN». In **Server di rete:** scrivi l'indirizzo della radio (per esempio `192.168.1.50`).
 3. Nel riquadro **Icom LAN** che compare scrivi **Utente:** e **Password:** (la password resta nel portachiavi del sistema, mai nel file delle impostazioni). **Porta CI-V:** e **Porta audio:** di solito restano 50002 e 50003.
 4. La casella **Audio RX e TX in rete (48 kHz)** è spuntata di serie: l'audio passa dal cavo di rete e il PTT va via CAT. Toglila se preferisci l'audio dalla scheda audio.
+
+Sull'IC-7610, in *SET › Connectors › LAN AF/IF Output*, lascia **Output Select** su AF e metti **AF SQL** su OFF (Open),
+se no a squelch chiuso l'audio può fermarsi. Tieni spento il **Dualwatch** e scelta la banda **Main**.
+
+Se accendi lo split sulla radio, NBMODES lo spegne prima di trasmettere. Il numero del DATA (D1, D2, D3) e il filtro che
+hai scelto sulla radio restano i tuoi.
 
 Il modello si riconosce da solo al collegamento. *Ancora da collaudare con tutte le radio.*
 
@@ -1860,6 +1877,7 @@ l'Elecraft K4). Il limite si azzera quando muovi tu il Vol TX o fai la taratura 
 Capita: la radio si spegne, il cavo USB si scollega, un altro programma prende la porta. NBMODES si comporta così:
 
 - **Si ricollega da solo**, senza finestre: un tentativo ogni 5 s per il primo minuto, poi uno ogni 30 s. Mai durante la trasmissione, e non mentre le Impostazioni sono aperte.
+- **Radio spenta all'avvio** (dalla 1.13): se la radio non risponde, dopo qualche secondo il **Monitor** si accende lo stesso: cascata e decodifiche funzionano. Finché la radio non risponde NBMODES non le manda nessun comando e non segnala spot; quando si collega torna tutto normale. Il Monitor resta spento se hai scelto «Monitor spento all'avvio» nelle Impostazioni, se l'audio arriva dal TCI, in Echo e in FreqCal, o se hai già premuto **Monitor** o **Stop**. Se provi a trasmettere, il riquadro rosso dice «Trasmissione non partita: radio non collegata».
 - Nella finestra principale compare il riquadro rosso «Errore di controllo rig» con il motivo e la frase «NBMODES si ricollega da solo ogni 5 s; la trasmissione resta spenta finché non la riabiliti. Dopo il primo minuto riprova ogni 30 s.» Il riquadro ha i collegamenti **Impostazioni**, **Cerca impostazioni CAT...** e (dalla 1.11.0) **Dettagli**, che apre gli ultimi messaggi di Hamlib (anche nel registro dettagliato) oppure dice «Hamlib non ha dato altri dettagli.».
 - Dalla 1.11.0 il riquadro mostra dell'errore di Hamlib solo la frase finale, quella che serve. Se la porta è occupata («Access denied» o porta già aperta) aggiunge: «La porta della radio è tenuta da un altro programma, o da una copia di NBMODES che non si è chiusa: stacca per qualche secondo il cavo USB della radio (oppure riavvia Windows).»
 - **Radio ferma dentro il driver** (dalla 1.11.0): a volte il collegamento resta appeso dentro il driver della porta e la radio non riceve più i comandi. NBMODES controlla ogni 5 secondi; se dopo 45 secondi la radio non ha ancora risposto, compare il riquadro e un messaggio nella barra di stato: «La radio non risponde: il collegamento è fermo da … s dentro il driver della sua porta, quindi i cambi di banda e di frequenza non le arrivano. Stacca per qualche secondo il cavo USB della radio (oppure spegnila e riaccendila): NBMODES si ricollega da solo.» Quando torna: «La radio risponde di nuovo.»
@@ -2105,6 +2123,13 @@ La scheda **Registro e LoTW** dice a NBMODES dove sono i tuoi QSO (per segnare i
 
 - **Fonti dello storico…** apre la finestra «Fonti dello storico dei già lavorati». In alto c'è il **Log di WSJT-X (qui si salvano i nuovi QSO):**, con **Cambia log...** e **Log predefinito**. Sotto puoi aggiungere altri file ADIF in **sola lettura** con **Aggiungi file...** o **Aggiungi cartella...** (con **Includi le sottocartelle**): servono solo a sapere chi hai già lavorato, i loro QSO non vengono copiati nel log. **Togli** toglie una fonte senza cancellare i file. Le modifiche valgono dopo **OK** nelle Impostazioni.
 - **Rileggi il registro ADIF** rilegge subito il log; sotto leggi l'esito dell'ultima lettura.
+- **Usa anche l'ADIF di un altro programma (sola lettura)**, spenta di serie: spuntala e scegli il file con **Scegli il file…**. È la strada breve per aggiungere una fonte dello storico, e la trovi anche in **File › Log › ADIF di un altro programma…**, dove NBMODES propone da solo i log di WSJT-X, JTDX e MSHV che trova sul computer.
+  - I QSO di quel file contano per il «già lavorato», i colori, i DXCC e i locatori nuovi, i filtri, la Multi Answer e la Caccia.
+  - Il file viene **solo letto**. I QSO nuovi vanno solo nel log di NBMODES, e quelli dell'altro file non vengono mai spediti a Club Log, eQSL, LoTW o altri servizi.
+  - Si leggono tutti i QSO, non solo quelli in FT8: banda e modo contano come hai scelto tu (**per banda** e **per modo** in **Notifiche «nuovo» e «già lavorato»**). Così un paese lavorato in CW non risulta nuovo, se non vuoi distinguere i modi.
+  - Se l'altro programma aggiunge un QSO, NBMODES lo vede entro pochi secondi. Un QSO scritto in tutti e due i log conta una volta sola.
+  - Se il file manca (per esempio la chiavetta è staccata) compare un avviso e si continua. I QSO già letti restano validi finché NBMODES è aperto, e il file si rilegge quando torna.
+  - Se NBMODES parte con il log vuoto, la domanda compare da sola **una volta**: usarlo, importarlo o no.
 - **Solo Campi griglia ricercati**, **Includi entità WAE extra**, **Evidenziare anche i messaggi con 73 o RR73**, **Evidenzia in arancione:** / **Evidenzia in blu:** (con un elenco di nominativi, locatori, prefissi o CQ direzionali): regolano come si contano e si colorano le stazioni.
 
 **Esempio.** Fino all'anno scorso usavi un altro programma di log e hai esportato tutto in `vecchio-log.adi`. Aggiungilo con **Aggiungi file...**: le stazioni lavorate allora compaiono come «già lavorate», ma i nuovi QSO continuano ad andare solo nel log di NBMODES.
@@ -2413,6 +2438,8 @@ Altri segni nella stessa colonna:
 - **d**: riga recuperata col drift (vedi «Drift (da 144 MHz)»). Se è stata trovata con un aiuto a priori la sigla sta prima della «d» («a3 d», vedi la tabella) e il filtro a priori la trattiene come le altre righe AP.
 
 Negli altri modi: **FT4** ha solo a1, a2, a3 e a6 (a3 e a6 solo entro 50 Hz dalla tua frequenza RX, niente AP in Fox/Hound); **FST4** ha a1, a2, a3 e a6; **JT65** con AP ha «aN», con una cifra in più se usa la media. In Hound e nei contest il contenuto di a1…a6 cambia un po' (per esempio a1 = «CQ TEST ???»), e il multithread in Hound segna a9 gran parte delle sue AP.
+
+In JT65 con le funzioni VHF una riga con solo «#» o «##» e nessun testo non è una decodifica: dice che c'è un segnale di sincronismo JT65, ma il messaggio non si legge. È così anche in WSJT-X e MSHV. NBMODES non conta queste righe fra le decodifiche.
 
 ### Il filtro a priori
 
@@ -2796,16 +2823,29 @@ La scelta vale solo per quella stazione; la preferenza salvata non cambia. Le du
 
 ## Quando parte la trasmissione
 
-In FT8 e FT4 la TX **non parte se è troppo tardi**: un messaggio tagliato all'inizio non si decodifica più. I limiti sono:
+**In FT8 il tuo clic fa partire la TX subito**, a qualunque secondo, se è il tuo periodo di trasmissione: doppio clic su una stazione, un messaggio (Tx1–Tx6) o **Abilita TX**. Oltre i 4,5 s la barra di stato scrive «TX partita tardi, a … s dall'inizio del periodo»: fino a circa 5 s di solito si decodifica ancora, dopo no. Quel giro **non conta come trasmesso**: il messaggio intero si ripete al periodo dopo, e un RR73 o un 73 partito così tardi non mette il QSO nel log. La TX finisce sempre alla fine del periodo. Se ormai non resta tempo (oltre 11 s circa) la barra di stato dice che si parte al prossimo periodo di TX.
+
+Le partenze **automatiche** (sequenza, Multi Answer, Caccia) e l'FT4 **non partono se è troppo tardi**: un messaggio tagliato all'inizio non si decodifica più. I limiti sono:
 
 | Modo | La TX parte solo entro |
 |---|---|
-| FT8 | 4,5 s dall'inizio del periodo |
-| FT4 | 1,8 s dall'inizio del periodo |
+| FT8, partenza automatica | 4,5 s dall'inizio del periodo |
+| FT4, sempre | 1,8 s dall'inizio del periodo |
 
-Se fai doppio clic troppo tardi, nella barra di stato compare «TX non avviata: a … s dall'inizio del periodo si taglierebbe l'inizio del messaggio; parte al prossimo periodo di TX». Non devi fare niente: il messaggio parte al giro dopo.
+Oltre questi limiti nella barra di stato compare «TX non avviata: a … s dall'inizio del periodo si taglierebbe l'inizio del messaggio; parte al prossimo periodo di TX». Non devi fare niente: il messaggio parte al giro dopo.
 
-**Messaggio cambiato mentre sei già in aria.** La fase tardiva (*Decodifica › Fase tardiva FT8/FT4*, accesa di serie) decodifica di nuovo l'audio durante il periodo dopo. A volte trova la risposta del DX quando la tua TX è già partita. Se c'è ancora tempo perché il messaggio nuovo si decodifichi, NBMODES lo cambia in aria (per esempio dal rapporto all'RR73). Se è troppo tardi, nella barra di stato compare «Messaggio TX non cambiato: … parte al prossimo periodo di TX» e il messaggio nuovo va al giro dopo. Un **73** cambiato in aria si registra a fine periodo di TX; se premi **Ferma TX** prima, non si registra. Un tuo **RR73** cambiato in aria, invece, va nel log subito, come ogni tuo RR73 (vedi «Registrare il QSO»). Con la Multi Answer a più slot anche l'RR73 cambiato in aria si registra a fine periodo di TX, e **Ferma TX** prima lo annulla.
+**Cambiare stazione o messaggio mentre stai già trasmettendo.** In FT8 e FT4 la tua scelta va in aria **subito**, a qualunque secondo del periodo: doppio clic su un'altra stazione oppure un altro messaggio (Tx1–Tx6). Lo vedi in tre punti: la barra di stato scrive «TX cambiata in corsa: ora va in aria «…»», la casella gialla mostra il messaggio nuovo e una riga gialla compare in Frequenza RX.
+
+C'è un limite che nessun programma può togliere: i simboli già trasmessi portavano il messaggio vecchio. Se cambi nei primi 5 secondi circa la stazione che hai scelto di solito decodifica il messaggio nuovo; se cambi tardi (in FT8 più o meno da metà periodo) per quel giro non decodifica né il vecchio né il nuovo. In quel caso la barra di stato aggiunge «troppo tardi … il messaggio intero parte al prossimo periodo di TX»: non devi fare niente.
+
+- Un **RR73** o un **73** messo in aria a periodo iniziato va nel log alla **fine del periodo di TX**.
+- Se il messaggio si interrompe (premi **Ferma TX** o passi a un'altra stazione) conta la conferma del corrispondente. Se ti ha già mandato RR73, RRR o 73, il QSO è completo e si registra lo stesso, coi suoi dati. Se non ti ha ancora confermato, il tuo RR73 interrotto non si registra; se la conferma arriva nei 10 minuti dopo, si registra in quel momento.
+- Se lo metti in aria troppo tardi per essere decodificato, il messaggio intero parte al periodo dopo e il QSO si registra allora.
+- Un RR73 partito a **inizio** periodo è già nel log (vedi «Registrare il QSO»): se passi a un'altra stazione prima che finisca, controlla se il corrispondente l'ha ricevuto.
+- Con lo split («Rig» o «Fake It») la radio non cambia dial a metà trasmissione. Se la stazione nuova è troppo lontana in frequenza, per quel periodo resti sulla frequenza di prima e dal periodo dopo sei su quella giusta.
+- Con la **Multi Answer**, se è in aria il CQ e non hai QSO in corso, il doppio clic risponde già in quella TX. Con un QSO in corso la stazione va in coda, come sempre.
+
+**Messaggio cambiato da solo.** La fase tardiva (*Decodifica › Fase tardiva FT8/FT4*, accesa di serie) decodifica di nuovo l'audio durante il periodo dopo. A volte trova la risposta del DX quando la tua TX è già partita. NBMODES cambia da solo il messaggio in aria (per esempio dal rapporto all'RR73) solo se si decodifica ancora. Se è troppo tardi, nella barra di stato compare «Messaggio TX non cambiato: … parte al prossimo periodo di TX» e il messaggio nuovo va al giro dopo.
 
 ## Auto-sequenza: le regole in più
 
@@ -2901,7 +2941,7 @@ normale e JTDX si vede sempre, nelle viste compatta e MSHV solo quando sono acce
 
 ## Errori comuni nei QSO
 
-- **La TX non parte dopo il doppio clic.** Guarda la barra di stato: se dice «TX non avviata», eri oltre i 4,5 s (FT8) o 1,8 s (FT4); parte al periodo dopo. Se non dice niente, controlla **Doppio clic sul nominativo: abilita il TX**.
+- **La TX non parte dopo il doppio clic.** Guarda la barra di stato: se dice «TX non avviata», eri oltre gli 11 s circa (FT8) o 1,8 s (FT4); parte al periodo dopo. Se non dice niente, controlla **Doppio clic sul nominativo: abilita il TX**.
 - **Le voci Tx1/Tx2 del clic destro sono grigie.** Leggi il fumetto: nominativo non standard, Fox/Hound, contest o Multi Answer accesa.
 - **Il QSO non è nel log.** Se hai mandato 73 (non RR73) con **Avvisami di registrare il QSO** e **Registra automaticamente** spenti, il QSO non si registra: premi **Log QSO**.
 - **Un secondo QSO con la stessa stazione non si registra.** È la protezione dei 10 minuti: usa **Log QSO**.
@@ -2909,7 +2949,7 @@ normale e JTDX si vede sempre, nelle viste compatta e MSHV solo quando sono acce
 
 ## Consigli per PC vecchi
 
-- Sui PC lenti la decodifica finisce più tardi. Fai il doppio clic appena compare la riga: oltre 4,5 s (FT8) la TX slitta di un periodo.
+- Sui PC lenti la decodifica finisce più tardi. Fai il doppio clic appena compare la riga: in FT8 la TX parte subito, ma oltre circa 5 s quel giro difficilmente si decodifica e vale quello dopo.
 - La fase tardiva si salta da sola quando il PC non ha tempo libero: non devi spegnerla a mano.
 - Tieni acceso il **Watchdog TX**: con un PC che si blocca è la tua sicurezza.
 
@@ -3088,6 +3128,16 @@ K1ABC è già nel log. Nel periodo dopo, se W9XYZ manda `R-12`, riceve il suo RR
 | **Prima i DXCC non confermati su LoTW** | spento | spinta in coda, mai una TX in più |
 | **Sblocca gli slot TX (MSHV-IC8TEM)** | spento | toglie i limiti di LZ2HV |
 | **L'auto-sequenza segue chi risponde dopo un cambio di chiamata (come JTDX)** | acceso | la regola W2 |
+| **Registra in automatico i QSO della Multi Answer, senza la finestra Log QSO** | spento | ogni QSO va nel log quando finisce (RR73/73), anche con «Chiedi di registrare il QSO» acceso; il pulsante Log QSO premuto da te apre ancora la finestra |
+| **Log della Multi Answer** (unito / in un file ADIF a parte) | unito | vedi sotto |
+
+**Log unito o diviso.** *Unito*: i QSO della Multi Answer vanno nel log di sempre, in UDP e nei log in rete, come gli
+altri. *Diviso*: vanno solo in un file ADIF loro, uno per sessione della Multi Answer (dall'accensione allo
+spegnimento), nella cartella **MultiAnswer** accanto al log (per esempio `multianswer_20261222_192715Z.adi`, ora UTC del
+primo QSO). Non vanno nel log di sempre, né in UDP, N1MM, Club Log, QRZ, Cloudlog o eQSL; contano lo stesso come
+lavorati, anche dopo un riavvio. Quando spegni la Multi Answer (o chiudi il programma con la Multi Answer accesa) una
+finestra dice quanti QSO ci sono e dov'è il file, col pulsante **Apri cartella**: lo importi tu nel programma di log
+quando vuoi. Se il file non si può scrivere, il QSO va nel log di sempre (non si perde).
 
 ## Limiti e sblocco
 
@@ -3102,8 +3152,8 @@ La casella **Sblocca gli slot TX (MSHV-IC8TEM)** toglie i primi due limiti. **No
 
 ## Fase tardiva e Multi Answer
 
-- Se la fase tardiva trova **entro 3 s** dall'inizio del periodo (FT4: 1,8 s) una stazione che ti chiama, e la coda è vuota, le rispondi **nello stesso periodo**. Nel registro: `MULTI ANSWER K1ABC trovato a 2.2 s dall'inizio del periodo, coda vuota: gli rispondo in questo periodo`.
-- Una risposta di uno slot trovata in ritardo (per esempio un R-04) fa passare lo slot all'RR73 al periodo dopo; con più slot, se c'è ancora tempo, l'RR73 entra subito nell'onda in aria (FT8 entro 4,4 s, FT4 entro 2,1 s, mai con un SMSG per quella stazione).
+- Se la fase tardiva trova **entro 3 s** dall'inizio del periodo (3,5 s se il CQ è già in aria; FT4: circa 1,5 s) una stazione che ti chiama, e la coda è vuota, le rispondi **nello stesso periodo**. Nel registro: `MULTI ANSWER K1ABC trovato a 2.2 s dall'inizio del periodo, coda vuota: gli rispondo in questo periodo`.
+- Una risposta di uno slot trovata in ritardo (per esempio un R-04) fa passare lo slot all'RR73 al periodo dopo; con più slot, se c'è ancora tempo, l'RR73 entra subito nell'onda in aria (finché si decodifica: in FT8 circa 4-5 s dall'inizio del periodo, mai con un SMSG per quella stazione).
 - Le decodifiche lente di periodi già passati vanno **sempre in coda** per il periodo dopo, senza cambiare gli slot.
 
 ## Quando la Multi Answer si ferma
@@ -3306,7 +3356,9 @@ L'AGC comprime i ping e alza il rumore. L'avviso offre tre strade:
 
 - spegnerlo sulla radio (Icom: tieni premuto AGC e scegli OFF);
 - premere **«Spegni l'AGC via CAT (anche le prossime volte)»**: NBMODES manda il comando via Hamlib (IC-7300, IC-9700,
-  IC-7610 e le altre radio che lo accettano) e lo rifà da solo ogni volta che entri in un modo MS;
+  IC-7610 e le altre radio che lo accettano) e lo rifà da solo ogni volta che entri in un modo MS. L'IC-7610 lo spegne
+  mettendo a zero la costante di tempo: l'AGC resta spento anche dopo, finché non tieni premuto **AGC** sulla radio e la
+  rimetti. Con «CAT nativo» e «Icom LAN» il comando non c'è: spegnilo sulla radio;
 - spuntare **«Non mostrare più»** se lo gestisci tu.
 
 Poi regola **Vol RX** (o il volume della radio) finché il rumore sta sullo **0 dB della barretta** del livello.
@@ -3704,7 +3756,7 @@ controlla Edge. Chiede i diritti di amministratore e gira in una finestra a part
 ## Temperature di rumore
 
 **Accessori › EME › Temperature di rumore EME…**: la temperatura di rumore del sistema (Trx, in kelvin) per banda.
-Di serie 80 K, come in WSJT-X e MSHV. Alzala sulle bande più alte per avere un Dgrd più preciso nella finestra Dati
+Di serie 80 K, come in WSJT-X e MSHV (60 K sui 70 cm, 40 K sui 23 cm). Alzala sulle bande più alte per avere un Dgrd più preciso nella finestra Dati
 Astronomici.
 
 ## Log per il contest ARRL EME
@@ -4132,8 +4184,11 @@ provata con un SDR vero.
 fatto per HDSDR, che è a 32 bit: mette una FTD3XX.dll **a 32 bit** nella cartella di HDSDR. NBMODES a 64 bit non può
 usarla. Cosa fare con NBMODES a 64 bit:
 
-1. installa il driver FTDI D3XX (pacchetto Icom oppure sito FTDI, pagina **D3XX Drivers**) e collega la porta [USB 2]
-   dell'IC-7610 con un cavo USB 3;
+1. controlla che la radio abbia il **firmware 1.20 o successivo**. Spegnila e lascia **staccato** il cavo della porta
+   [USB 2]: Icom chiede di non collegarla prima di avere installato il driver. Poi avvia il pacchetto di Icom, che è nella
+   cartella `drivers\icom-ic7610-usb-iq` di NBMODES: `setup64.exe` se Windows è a 64 bit, `setup32.exe` se è a 32 bit.
+   Alla fine collega la [USB 2] a una porta USB 3 del PC, con un cavo USB 3 corto e senza hub, e accendi la radio. In
+   *Gestione dispositivi*, sotto i controller USB, deve comparire **IC-7610 I/Q OUT Port**. HDSDR a NBMODES non serve;
 2. dal sito FTDI, pagina **D3XX Drivers**, scarica il pacchetto per Windows e prendi la **FTD3XX.dll a 64 bit**
    (cartella x64 o amd64 del pacchetto);
 3. copiala nella cartella `bin` di NBMODES, quella di `nbmodes.exe` (il messaggio di NBMODES la scrive per intero);
@@ -4149,6 +4204,13 @@ questo NBMODES è a 64 bit e ha bisogno della FTD3XX.dll a 64 bit…». Nel regi
 una riga per ogni percorso provato, con l'esito: non trovata, 32 bit, 64 bit, caricata, non caricata (con l'errore di
 Windows), funzioni mancanti.
 
+**Uso dell'IC-7610 diretto.** L'I/Q è quello della banda **Main**, largo circa ±830 kHz attorno alla sua frequenza: il
+secondo canale e la banda larga ricevono solo lì dentro. Tieni scelta la banda Main sulla radio. HDSDR deve essere chiuso:
+la porta la usa un programma per volta. Se la radio è spenta o stacchi il cavo, NBMODES avvisa e riprova da solo ogni 5
+secondi. Se il messaggio dice che Windows non vede la radio, controlla cavo e porta; se dice che manca il driver, installa
+il pacchetto di Icom come sopra. Nel registro verboso, una volta al minuto, c'è quanta parte dell'I/Q è arrivata: deve
+essere vicina al 100 %. *Ancora da provare con la radio vera.*
+
 **Cosa c'è nell'installatore (1.12.0).** Accanto a `nbmodes.exe` c'è la **FTD3XXWU.dll** di FTDI (D3XX 1.4.0.6 per il
 driver **WinUSB** di Windows) della stessa larghezza di NBMODES; nella cartella `drivers` di NBMODES ci sono il
 pacchetto **USB I/Q di Icom** per l'IC-7610 (`icom-ic7610-usb-iq\setup64.exe` e `setup32.exe`), il driver **CP210x** della
@@ -4161,9 +4223,9 @@ porta seriale (CAT) delle radio Icom (`icom-cp210x\Win7_81_10` per Windows 7 e 8
 - la FTD3XXWU.dll non funziona su Windows 7 (le serve Windows 8.1 o successivo).
 
 Su **Linux** il pacchetto .deb, quello per Arch, l'AppImage e l'archivio tar.gz hanno la **libftd3xx.so** di FTDI (1.1.8)
-nella cartella `lib`; NBMODES usa prima una libftd3xx già installata nel sistema, poi questa. Per usare la radio senza
-essere root serve una regola udev: con il pacchetto .deb è in
-`/opt/nbmodes-ic8tem/share/doc/wsjtx/drivers/99-icom-ic7610-d3xx.rules`; altrimenti crea a mano il file
+nella cartella `lib`; NBMODES usa prima una libftd3xx già installata nel sistema, poi questa. Per Arch vale solo il
+pacchetto x86_64. Per usare la radio senza essere root serve una regola udev: il pacchetto .deb e quello per Arch la
+installano da soli, basta ricollegare il cavo. Con l'AppImage e l'archivio tar.gz crea a mano il file
 `/etc/udev/rules.d/99-icom-ic7610-d3xx.rules` con questa riga:
 
 ```
@@ -4172,6 +4234,9 @@ SUBSYSTEM=="usb", ATTRS{idVendor}=="0c26", ATTRS{idProduct}=="0029", MODE="0666"
 
 poi `sudo udevadm control --reload-rules` e ricollega il cavo. Senza la regola NBMODES dice «nessun dispositivo D3XX» e
 ricorda la regola udev.
+
+Su **macOS** la libreria di FTDI non è inclusa: scaricala dal sito FTDI, pagina **D3XX Drivers**, e copia
+`libftd3xx.dylib` in `/usr/local/lib`, oppure scrivi il suo percorso in **File o DLL**.
 
 Le licenze di FTDI e di Silicon Labs riservano la ridistribuzione a chi vende il dispositivo: IC8TEM ha scelto di
 includerli lo stesso per comodità di chi usa l'IC-7610 (`contrib/drivers/LEGGIMI.md` nel codice sorgente).
@@ -4599,7 +4664,10 @@ In *Impostazioni › Segnalazione*, riquadro **Registrazione**:
 
 - **Registra automaticamente**: il QSO va a log senza la finestra Log QSO;
 - **Distanza nei commenti** (presa da JTDX): aggiunge al commento la distanza fra il tuo locatore e quello del DX; se
-  manca un locatore non aggiunge niente.
+  manca un locatore non aggiunge niente;
+- **Registra la frequenza del dial (senza audio)** (spenta di serie, idea di DK5EW): nel log va la frequenza del dial di
+  ricezione (per esempio 144,174 MHz) invece di dial + audio TX (144,1762 MHz). Lo stesso valore va nel log ADIF, in UDP
+  e nei log in rete. I QSO via satellite e crossband restano con le loro frequenze di salita e discesa.
 
 ## Estratto per una stazione (OQRS)
 
@@ -4737,6 +4805,9 @@ chiave non compare mai nei messaggi.
 
 - **Segnalare chi senti**: *Impostazioni › Segnalazione*, **Abilita rilevamento PSK Reporter**. Con `--test-mode` non
   parte nessuno spot.
+  Se usi il CAT, gli spot partono solo quando la radio ha risposto e ha dato la sua frequenza: con la radio spenta o
+  scollegata NBMODES non segnala nulla, per non mandare la frequenza dell'ultima volta. Appena la radio si collega può
+  saltare circa un periodo. Vale anche per WSPRnet. Senza CAT (radio **None**) conta la banda che scegli tu.
 - **Mappa PSK Reporter** (in fondo al menu **Strumenti**): apre nel browser la mappa di chi ha ascoltato il tuo
   nominativo negli ultimi 15 minuti, sulla banda e sul modo attuali. Serve il nominativo nelle Impostazioni.
 - **Accessori › Finestre › Chi mi ascolta (PSK Reporter)…**: la tabella dei paesi che ti hanno ricevuto nell'ultima mezz'ora;
@@ -4814,6 +4885,11 @@ Le righe vecchie vanno nella cartella `verbose-archive`, un file per giorno (`NB
 valgono **dal prossimo avvio**. Dalla 1.11.0 i file d'archivio più vecchi di **Tieni nell'archivio** si cancellano
 davvero, all'avvio e al massimo una volta al giorno; il file attuale `NBMODES-verbose.log` non si cancella mai. Dalla 1.11.0 i registri verbosi (file attuale e archivio
 insieme) **non superano 200 MB in tutto**.
+
+Dopo la 1.12.0 (voce 549) un registro molto grande non rallenta più l'avvio: la parte più vecchia va in archivio in un
+file solo. Un file d'archivio troppo grande per il tetto dei 200 MB si accorcia, tenendone la fine, invece di sparire
+intero. Su **macOS e Linux** fino alla 1.12.0 il registro si comportava come se «CAT della radio in dettaglio» fosse
+sempre acceso: ora la scelta vale come su Windows. Gli errori del CAT si scrivono sempre.
 
 > **PC vecchi.** Lascia spento «CAT della radio in dettaglio»: scrive ogni domanda alla radio e il file cresce in fretta.
 > Accendilo solo per studiare un problema della radio, poi spegnilo.
@@ -4906,6 +4982,9 @@ l'elenco, con le voci dei lavori fra parentesi.
 ### Decoder, file e finestre
 
 - **Il decoder si chiude** (voce 496): riparte da solo.
+- **Decoder rimasto acceso** (voce 549, dopo la 1.12.0): se NBMODES si chiude di colpo, anche su macOS e Linux il decoder
+  finisce da solo in pochi secondi. Se all'avvio dopo ce n'è ancora uno, NBMODES parte lo stesso e non chiude i programmi
+  degli altri (WSJT-X, JTDX, un altro NBMODES).
 - **Log ADIF bloccato** (voce 496): NBMODES scrive in un file di riserva e riprova.
 - **Finestre fuori schermo** (voce 496): tornano sullo schermo.
 - **Antivirus** (voce 496). Se l'antivirus mette in quarantena il decoder o una sua DLL, NBMODES non si chiude: un avviso
@@ -4968,8 +5047,8 @@ una fonte sola.
 
 ### Come funziona
 
-- NBMODES controlla GitHub circa 90 secondi dopo l'avvio, **al massimo una volta al giorno**: se l'ultimo controllo
-  riuscito è di meno di 20 ore prima, all'avvio non controlla; col programma acceso non controlla più. Se GitHub non
+- NBMODES controlla GitHub circa 90 secondi dopo **ogni avvio** e poi, se resta acceso, **ogni 24 ore** (fino alla
+  1.12.0 solo all'avvio e al massimo una volta al giorno: l'avviso poteva arrivare il giorno dopo). Se GitHub non
   risponde non mostra finestre e riprova dopo **un'ora**. «Controlla ora» si può usare sempre.
 - Guarda solo le **versioni ufficiali** pubblicate su GitHub, mai le versioni di prova.
 - La versione nuova si scarica da sola e si controlla con la sua impronta **SHA-256**: se non torna, il file si scarta.
@@ -5302,7 +5381,7 @@ Controlla queste cause, dalla più frequente:
 
 | Causa | Cosa si vede | Rimedio |
 |---|---|---|
-| **Troppo tardi nel periodo** | Abilita TX acceso, ma si trasmette solo al periodo dopo | normale: in FT8 una TX che partirebbe oltre 4,5 s (1,8 s in FT4) non si decodificherebbe più, quindi si aspetta il prossimo periodo di TX |
+| **Troppo tardi nel periodo** | Abilita TX acceso, ma si trasmette solo al periodo dopo | normale: una partenza automatica in FT8 oltre 4,5 s (in FT4 sempre oltre 1,8 s) non si decodificherebbe più, quindi si aspetta il prossimo periodo di TX. In FT8 il tuo clic invece parte subito |
 | **Watchdog scaduto** | TX ferma, riga `WATCHDOG: TX fermata dopo …` nel registro (nella Vista JTDX anche «Watchdog contro TX incontrollata» nella barra di stato) | dopo i minuti impostati senza un tuo intervento la TX si ferma: i minuti sono nella casella **«Watchdog TX»** della finestra principale (lo stesso valore di Impostazioni › Generale, «Tx watchdog:»); riaccendi Abilita TX |
 | **Il DX non si sente più** | TX ferma dopo qualche chiamata | è **«Ferma la TX se il DX non è decodificato per:»** (Impostazioni › Generale). Con **«poi attendi il DX e richiamalo appena è decodificato»** la TX invece resta in attesa e riparte da sola |
 | **ROS alta** | TX fermata, avviso sul ROS | dopo uno stop per ROS (Strumenti › Potenza TX e ROS › Ferma la TX oltre il ROS) niente la riaccende da solo, nemmeno un clic in un programma esterno collegato via UDP: serve **Abilita TX** premuto da te |
@@ -5319,7 +5398,7 @@ Controlla queste cause, dalla più frequente:
 
 - **Righe AP che compaiono dopo.** È il filtro a priori: le decodifiche AP più deboli della soglia (di serie −22 dB) restano in ALL.TXT finché una conferma (PSK Reporter o lo stesso messaggio ripetuto) non le fa vedere con **[PSK]** o **[BIS]**. Le righe per te della stazione del QSO in corso escono sempre subito. Soglia e statistiche in **Strumenti › Prove e confronti › Benchmark a priori**.
 - **Righe con «(L)».** Vengono dalla fase tardiva, che rilegge l'audio durante il periodo dopo. Si cliccano come le altre.
-- **Righe con «?» in grigio.** In FT8/FT4 vengono dal Motore sensibile, se l'hai acceso: sono segnali che gli altri decoder non hanno letto. Nei modi meteor scatter come FSK441 le righe incerte escono grigie con «?» o «⚠» e non comandano l'auto-sequenza. Controllale prima di rispondere.
+- **Righe con «?» in grigio.** In FT8/FT4 vengono dal Motore sensibile, se l'hai acceso: sono segnali che gli altri decoder non hanno letto. Un RR73, RRR o 73 col solo «?» chiude il QSO soltanto se è della stazione che stai lavorando e diretto a te. Se fai doppio clic tu su una riga con «?», NBMODES la tratta come una riga sicura; le scelte automatiche la ignorano. Nei modi meteor scatter come FSK441 le righe incerte escono grigie con «?» o «⚠» e non comandano l'auto-sequenza. Controllale prima di rispondere.
 - **Righe con «⚠».** Col mouse sopra, il fumetto spiega: in FT8/FT4 il controllo delle decodifiche false giudica la riga probabilmente falsa; nei modi meteor scatter a testo una riga con meno di due nominativi spesso è rumore. La riga viene solo segnata, mai tolta.
 
 ## Finestra che non entra nello schermo
@@ -5355,6 +5434,7 @@ posizione nel menu ☰ è la stessa: cercale con l'aiuto di questo manuale o pas
 2. **Il programma si chiude o si blocca**: alla riapertura usa **Aiuto › Segnala problema…** (oppure, nella vista normale, il pulsante **⚑ Segnala problema** nella fascia in basso). Scrivi due righe su cosa è successo; lo zip contiene il registro dettagliato degli ultimi 15 minuti, le ultime righe di ALL.TXT, una schermata di ogni finestra aperta e una scheda con versione, Windows, radio e modo. Viene salvato in Documenti, cartella `NBMODES-segnalazioni`. Non viene inviato niente da solo: lo mandi tu.
 3. **Per un problema che dura da giorni** usa **Aiuto › Crea pacchetto per l'assistenza…** (a video «Create support package…»). Prima ti mostra cosa conterrà: registro dettagliato (quello attuale e quelli degli ultimi due giorni), impostazioni senza password, chiavi, token ed e-mail, e una descrizione del PC. Non contiene log ADIF, WAV né ALL.TXT. Lo zip va sul Desktop (puoi cambiare cartella). Si crea anche senza aprire il programma: `nbmodes.exe --support-bundle`.
 4. I rapporti dei crash si trovano con **File › Log › Apri la cartella dei rapporti di crash** (a video «Open the crash reports folder»).
+5. **«Il decodificatore della sessione precedente è ancora in funzione»** all'avvio: NBMODES si è chiuso di colpo più volte e i decoder di prima non sono ancora usciti. Aspetta un minuto e riaprilo; se succede ancora, riavvia il computer.
 
 > **Quando scrivi a IC8TEM**, indica l'ora UTC in cui è successo il problema: il registro dettagliato è in UTC e così si trova subito il punto giusto.
 
@@ -6122,7 +6202,7 @@ Tutto il resto è lavoro di **IC8TEM**, scritto con l'aiuto di Claude (Anthropic
 
 **Un grazie speciale** a Pierluigi, IK0NHT (ex IU0DHV); Giuseppe, IK7FPV; Johan, IW2DNI; Fabio, IZ7NLJ.
 
-**Grazie ai tester**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (prove e programmi su Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; IZ5MMT; I2SVA; Rick, DV6YDG.
+**Grazie ai tester**: Davide, IU2SLB; Erwin, DK5EW; Davide, IW1DQS; Tamara, IU1TKT; Ivan, IZ0JNY; Cristian, IU6PPX; Giuseppe, IT9FTP; Luigi, IZ8DSX; Simona, IU5HIU (prove e programmi su Linux); Giacobbe, IC8FAX; Claudio, IU8RYQ; Mario, IU1DOF; Mauro, IK0CHU; Ermanno, IK3BNO; Luca, IK5AEQ; Simone, IZ0BTV; Angelo, IK3JLT; Francesco, IZ7AUH; Carmelo, IT9RWB; Maurizio, IU1MJS; Claudio, IV3DXW; Paolo, IW1ACL; Fabrizio, IZ1DNQ; Gaetano, IK0LYL; Gianni, IU8MHG; Stefano, IK2JUG; Salvo, IT9SVJ; Oreste, IZ8EDJ; IZ5MMT; I2SVA; Rick, DV6YDG; Carlo, IZ1KGY; Massimo, I5MZY.
 
 **Idee per il QO-100**: PA1HD (frequenza RX nel log calcolata con l'audio RX, frequenza TX nella finestra Log QSO; idee riscritte per NBMODES).
 

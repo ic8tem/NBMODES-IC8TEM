@@ -17,6 +17,9 @@ target_include_directories (test_worked_before_adif PRIVATE
   ${CMAKE_BINARY_DIR}/wsjt_qt_autogen/include_$<CONFIG>)
 target_link_libraries (test_worked_before_adif wsjt_qt wsjt_cxx wsjt_fort_common
   Boost::log_setup Qt5::Test)
+if (WIN32)
+  target_link_libraries (test_worked_before_adif psapi)
+endif ()
 add_test (NAME test_worked_before_adif COMMAND test_worked_before_adif)
 set_tests_properties (test_worked_before_adif PROPERTIES
   ENVIRONMENT "QT_QPA_PLATFORM=offscreen"

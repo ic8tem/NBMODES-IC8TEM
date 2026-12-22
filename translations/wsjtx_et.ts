@@ -5361,6 +5361,10 @@ Viga: %2 - %3</translation>
         <source>Icom LAN: the radio refused to transmit</source>
         <translation>Icom LAN: raadio keeldus saatmast</translation>
     </message>
+    <message>
+        <source>Icom LAN: split is on at the radio and it refuses to switch it off</source>
+        <translation>Icom LAN: split on raadios sisse lülitatud ja raadio keeldub seda välja lülitamast</translation>
+    </message>
 </context>
 <context>
     <name>JttyMacroEditor</name>
@@ -6616,6 +6620,26 @@ Viga: %2 - %3</translation>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>Režiimi käsud: Tx/Rx Hz, raport, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>Näitab nuppude all kompaktvaate käskude kasti; RX sageduse paneel jääb lühemaks</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>Klõpsake, et näidata käske siin, nuppude all.</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>Veel…</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>1024 vaade (FT8 põhiline)</translation>
+    </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3304"/>
         <source>Audio input level on the WSJT-X scale, averaged over a few seconds. Best on a quiet band: about 20-45 dB. Red: too low (weak signals lost) or too high (overload, decodes lost for everybody).</source>
@@ -18489,13 +18513,13 @@ Hiljem: sinult küsitakse uuesti järgmisel käivitamisel.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18950"/>
-        <source>NBMODES looks only at the official releases on GitHub, at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>NBMODES vaatab ainult ametlikke väljalaskeid GitHubis, käivitamisel, kõige rohkem kord päevas, ilma igasuguse tokenita. Paketti kontrollitakse selle SHA-256 sõrmejäljega; seejärel küsib NBMODES „Paigaldada kohe?“ (mitte kunagi saatmise ajal) ja taaskäivitub, kui jaam on jõude.</translation>
+        <source>NBMODES looks only at the official releases on GitHub, at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>NBMODES vaatab ainult ametlikke väljalaskeid GitHubis, käivitamisel, ja seejärel iga 24 tunni järel, ilma igasuguse tokenita. Paketti kontrollitakse selle SHA-256 sõrmejäljega; seejärel küsib NBMODES „Paigaldada kohe?“ (mitte kunagi saatmise ajal) ja taaskäivitub, kui jaam on jõude.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="19591"/>
-        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>Arendusversioon: NBMODES vaatab ainult arendusväljalaskeid GitHubis (sildiga -dev), käivitamisel, kõige rohkem kord päevas, ilma igasuguse tokenita. Paketti kontrollitakse selle SHA-256 sõrmejäljega; seejärel küsib NBMODES „Paigaldada kohe?“ (mitte kunagi saatmise ajal) ja taaskäivitub, kui jaam on jõude.</translation>
+        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>Arendusversioon: NBMODES vaatab ainult arendusväljalaskeid GitHubis (sildiga -dev), käivitamisel, ja seejärel iga 24 tunni järel, ilma igasuguse tokenita. Paketti kontrollitakse selle SHA-256 sõrmejäljega; seejärel küsib NBMODES „Paigaldada kohe?“ (mitte kunagi saatmise ajal) ja taaskäivitub, kui jaam on jõude.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -29048,6 +29072,10 @@ PTT käib CAT kaudu.</translation>
         <source>(saved in the system keychain)</source>
         <translation>(salvestatud süsteemi võtmehoidjas)</translation>
     </message>
+    <message>
+        <source>On the radio set the modulation input of the DATA mode in use to LAN (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD, factory setting ACC), otherwise it transmits without audio.</source>
+        <translation>Sea raadios kasutatava DATA-režiimi modulatsioonisisendiks LAN (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD, tehaseseade ACC), muidu saadab raadio ilma helita.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanCore</name>
@@ -31877,6 +31905,38 @@ Punane, kui see pole kehtiv kuupäev: siis ei filtreerita midagi</translation>
         <source>sdrplay_api_Init: stream not started</source>
         <translation>sdrplay_api_Init: voog ei käivitunud</translation>
     </message>
+    <message>
+        <source>Windows does not see the IC-7610 on the [USB 2] port: turn the radio on and connect its [USB 2] port directly to a USB 3 port of the PC, without a hub.</source>
+        <translation>Windows ei näe IC-7610 pordis [USB 2]: lülita raadio sisse ja ühenda selle port [USB 2] otse PC USB 3 porti, ilma jaoturita.</translation>
+    </message>
+    <message>
+        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
+        <translation>Windows näeb IC-7610 pordis [USB 2], kuid sellel pole draiverit. Lülita raadio välja, ühenda [USB 2] kaabel lahti, paigalda Icomi USB I/Q pakett (setup64.exe või 32-bitises Windowsis setup32.exe, NBMODES-i kaustas drivers\icom-ic7610-usb-iq), ühenda kaabel uuesti ja lülita raadio sisse.</translation>
+    </message>
+    <message>
+        <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>FTDI D3XX teeki ei leitud: laadi see selle süsteemi jaoks alla FTDI veebilehelt (leht D3XX Drivers) ja kopeeri %1 kausta /usr/local/lib või vali selle tee väljal Fail või DLL SDR vastuvõtuallika all.</translation>
+    </message>
+    <message>
+        <source>close HDSDR or any other program that uses the I/Q of the IC-7610.</source>
+        <translation>sulge HDSDR või mõni muu programm, mis kasutab IC-7610 I/Q-d.</translation>
+    </message>
+    <message>
+        <source>the radio answered NG.</source>
+        <translation>raadio vastas NG.</translation>
+    </message>
+    <message>
+        <source>no answer; the IC-7610 needs firmware 1.20 or later.</source>
+        <translation>vastust pole; IC-7610 vajab püsivara 1.20 või uuemat.</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q has stopped (radio off or USB cable unplugged?). NBMODES tries again every 5 seconds.</source>
+        <translation>IC-7610: I/Q on peatunud (raadio välja lülitatud või USB-kaabel lahti ühendatud?). NBMODES proovib uuesti iga 5 sekundi järel.</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q is back.</source>
+        <translation>IC-7610: I/Q on tagasi.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -33010,6 +33070,10 @@ autor Costantino IC8TEM</translation>
         <source>mode</source>
         <translation>režiim</translation>
     </message>
+    <message>
+        <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
+        <translation>IC-7610 puhul on keskpunkt raadio Main-sagedusala ja diskreetimissagedus on fikseeritud: häälesta raadio kanalite lähedale või eemalda need loendist.</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>
@@ -33038,6 +33102,10 @@ autor Costantino IC8TEM</translation>
     <message>
         <source>native CAT: split on the radio is not supported, choose Split Operation &quot;Fake It&quot;</source>
         <translation>oma CAT: split raadios pole toetatud, vali Splitis töötamine "Fake It"</translation>
+    </message>
+    <message>
+        <source>native CAT: split is on at the radio and it refuses to switch it off</source>
+        <translation>oma CAT: split on raadios sisse lülitatud ja raadio keeldub seda välja lülitamast</translation>
     </message>
 </context>
 <context>

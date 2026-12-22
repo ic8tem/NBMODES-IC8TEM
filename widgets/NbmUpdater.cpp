@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "NbmUpdater.hpp"
+#include "lib/nbm_qt_thread_stack.hpp"   // IC8TEM-Claude (20/12, voce 551)
 #include "NbmKeychain.hpp"
 #include "NbmVersionCompare.hpp"
 #include "NbmInstallSource.hpp"   // voce 552: su Linux, da dove arriva NBMODES
@@ -64,15 +65,16 @@ namespace
   // IC8TEM-Claude (16/12, voce 454, IC8TEM: «Strada A», «controllo all'avvio e ogni 24 ore con ETag»): prima ogni
   // 30 minuti per ogni istanza; l'API senza autenticazione concede 60 richieste all'ora per indirizzo IP, condivise
   // da tutti i PC dietro lo stesso IP (radio club, rete mobile).
-  // IC8TEM-Claude (17/12, voce 454 seguito, IC8TEM: «All'avvio, max 1 al giorno»): niente piu' controllo ogni 24 ore
-  // col programma acceso; all'avvio solo se l'ultimo controllo riuscito ha piu' di 20 ore (version::startupCheckDue)
+  // IC8TEM-Claude (22/12, voce 563, IC8TEM: «Avvio e ogni 24 ore»): a ogni avvio e poi ogni 24 ore col programma acceso
+  // (version::checkDue); dal 17/12 (voce 454) era al massimo uno al giorno e solo all'avvio
   int const kStartupCheckDelayMs = 90 * 1000;
   char const * const kLastCheckKey = "NBM/Update/LastCheckUtc";
   int const kGoodStartMs = 60 * 1000;   // voce 454: dopo 60 s con la finestra aperta l'avvio e' riuscito
-  int const kRetryAfterErrorMs = 60 * 60 * 1000;   // dopo un errore di rete (V2)
+  int const kRetryAfterErrorMs = 60 * 60 * 1000;   // dopo un errore di rete (V2); anche ogni quanto si guarda se sono 24 ore
   int const kTransferTimeoutMs = 60 * 1000;        // voce 454: senza dati per 60 s la richiesta si chiude
-  // voce 454: oltre, non e' un pacchetto (i veri pesano 40-100 MB)
-  qint64 const kMaxPackageBytes = 200LL * 1024 * 1024;
+  // voce 454: oltre, non e' un pacchetto. Voce 563: da 200 a 400 MiB, quello x64 della 1.12.0 pesa gia' 172 MiB (il file si
+  // legge e si scompatta un pezzo alla volta). La 1.11.0 e la 1.12.0 si fermano a 200
+  qint64 const kMaxPackageBytes = 400LL * 1024 * 1024;
   int const kAskEveryMs = 10 * 1000;
   // IC8TEM-Claude (17/12, voce 454 seguito, verifica 451 punto 5: «Scrivi su file a pezzi, calcola lo SHA-256 in
   // streaming e metti in pausa il download durante la TX»): Qt tiene al massimo 512 kB non letti; durante la TX non si
@@ -178,6 +180,7 @@ namespace
     static QThreadPool p;
     static bool const once = [] {
         p.setMaxThreadCount (1);
+        nbm::applySafeStack (&p);   // IC8TEM-Claude (20/12, voce 551): pila sicura sul Mac (lib/nbm_qt_thread_stack.hpp), su Windows invariata
         p.setExpiryTimeout (10000);
         return true;
       } ();
@@ -294,9 +297,8 @@ namespace nbm
     , askTimer_ {new QTimer {this}}
     , pumpTimer_ {new QTimer {this}}
   {
-    timer_->setSingleShot (true);
     timer_->setInterval (kRetryAfterErrorMs);
-    connect (timer_, &QTimer::timeout, this, [this] {autoCheck (true);});
+    connect (timer_, &QTimer::timeout, this, [this] {autoCheck (false);});
     askTimer_->setInterval (kAskEveryMs);
     connect (askTimer_, &QTimer::timeout, this, [this] {maybeAsk ();});
     pumpTimer_->setInterval (kPumpMs);
@@ -451,35 +453,28 @@ namespace nbm
     return;
 #endif
     started_ = true;
-    QTimer::singleShot (kStartupCheckDelayMs, this, [this] {autoCheck (false);});
+    timer_->start ();   // voce 563: ogni ora si guarda se l'ultimo controllo riuscito ha 24 ore
+    QTimer::singleShot (kStartupCheckDelayMs, this, [this] {autoCheck (true);});
     QTimer::singleShot (kGoodStartMs, this, [this] {dropBackupIfStartedWell ();});
   }
 
-  // IC8TEM-Claude (17/12, voce 454 seguito, IC8TEM: «All'avvio, max 1 al giorno»): il controllo all'avvio si salta se
-  // l'ultimo riuscito ha meno di 20 ore (margine sul giorno); la ripresa dopo un errore (V2: «tace e riprova dopo un'ora») non guarda la
-  // data, si ferma al primo controllo riuscito. Mai durante la TX: si riprova 30 s dopo. Il controllo a mano dal menu
-  // (checkNow (true)) non passa di qui e si fa sempre
-  void Updater::autoCheck (bool retry)
+  // IC8TEM-Claude (22/12, voce 563, IC8TEM: «Avvio e ogni 24 ore»): all'avvio sempre, poi (ogni ora) solo se l'ultimo
+  // controllo riuscito ha 24 ore. Dopo un errore la data si toglie (retryLater), quindi si riprova dopo un'ora fino al
+  // primo riuscito (V2). Mai durante la TX: si riprova 30 s dopo. Il controllo a mano dal menu (checkNow (true)) non passa
+  // di qui e si fa sempre
+  void Updater::autoCheck (bool atStartup)
   {
     // revisione: gia' in corso (un «Controlla ora» nei primi 90 s), versione gia' pronta o aggiornamenti spenti:
     // niente da fare, e la riga di stato non si tocca
     if (busy_ || !stagedVersion_.isEmpty () || !enabled ()) return;
+    auto const last = version::lastCheckFromText (settings_->value (kLastCheckKey).toString ());
+    if (!version::checkDue (atStartup, last, QDateTime::currentDateTimeUtc ())) return;
     if (g_iptt != 0)
       {
-        QTimer::singleShot (30 * 1000, this, [this, retry] {autoCheck (retry);});
+        if (waitingTx_) return;   // un rinvio solo, anche se il giro dell'ora cade nella stessa TX
+        waitingTx_ = true;
+        QTimer::singleShot (30 * 1000, this, [this, atStartup] {waitingTx_ = false; autoCheck (atStartup);});
         return;
-      }
-    if (!retry)
-      {
-        auto const last = version::lastCheckFromText (settings_->value (kLastCheckKey).toString ());
-        if (!version::startupCheckDue (last, QDateTime::currentDateTimeUtc ()))
-          {
-            LOG_INFO ("AGGIORNAMENTO: ultimo controllo riuscito " << version::lastCheckText (last).toStdString ()
-                      << ", meno di 20 ore fa: niente controllo all'avvio (voce 454, al massimo uno al giorno)");
-            setStatus (QCoreApplication::translate ("MainWindow", "Up to date (%1), checked at %2")
-                       .arg (current_, last.toLocalTime ().toString ("dd/MM HH:mm")));
-            return;
-          }
       }
     checkNow (false);
   }
@@ -489,13 +484,13 @@ namespace nbm
   // uno scaricamento interrotto riprende e una domanda rifiutata si rifa' («lo richiede al prossimo avvio»)
   void Updater::noteCheckOk ()
   {
-    timer_->stop ();
     settings_->setValue (kLastCheckKey, version::lastCheckText (QDateTime::currentDateTimeUtc ()));
   }
 
   void Updater::retryLater ()
   {
-    if (started_) timer_->start ();
+    settings_->remove (kLastCheckKey);   // voce 563: senza data il prossimo giro del timer controlla di sicuro
+    if (started_) timer_->start ();       // un'ora da adesso
   }
 
   // IC8TEM-Claude (17/12, voce 454, IC8TEM: copia di riserva «Fino al primo avvio riuscito»): avvio riuscito = finestra
@@ -666,8 +661,9 @@ namespace nbm
   void Updater::onReleaseList (QByteArray const& json, bool fake)
   {
     QString const chan = channel ();
-    // voce 454: anche i pacchetti scartati in questa sessione (SHA-256 sbagliato, pacchetto rovinato) non si riprovano
-    auto const failed = settings_->value ("NBM/Update/Failed").toStringList () + rejected_;
+    // voce 563: i pacchetti scartati (SHA-256 sbagliato, pacchetto rovinato) li ferma «rejectedBefore» qui sotto; toglierli
+    // anche dall'elenco faceva dire «aggiornato» o scegliere una versione piu' vecchia al controllo dopo
+    auto const failed = settings_->value ("NBM/Update/Failed").toStringList ();
     // voce 29: canale (stabile / sviluppo), suffisso e ordine in version::pickRelease (provata da sola);
     // voce 454 (16/12): solo il pacchetto .nbmpkg2 della stessa architettura
     auto const pick = version::pickRelease (json, chan, current_, version::buildArch (), failed);
@@ -1113,7 +1109,6 @@ namespace nbm
     lock_.reset ();
     if (persist)
       {
-        if (!rejected_.contains (version)) rejected_ << version;
         auto keys = settings_->value ("NBM/Update/Rejected").toStringList ();
         auto const key = version::rejectedKey (version, digest);
         if (!keys.contains (key)) keys << key;

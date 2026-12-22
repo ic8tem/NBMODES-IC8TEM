@@ -182,7 +182,13 @@ namespace nbm
     if (!interactiveSession () && !force) return;
     auto const h = detectHost ();
     auto const saved = settings ? settings->value ("NBM/HostProfile").toString () : QString {};
+#ifdef Q_OS_MACOS
+    // IC8TEM-Claude (22/12, voce 551): sul Mac l'ultimo campo (la scheda grafica) non e' piu' quello della 1.12.0
+    // (gpuName () senza sonda): non si confronta, altrimenti la finestra ricompariva a tutti dopo l'aggiornamento
+    if (!force && !saved.isEmpty () && saved.section ('|', 0, -2) == h.key ().section ('|', 0, -2)) return;
+#else
     if (!force && saved == h.key ()) return;
+#endif
     if (settings) settings->setValue ("NBM/HostProfile", h.key ());
 
     QDialog d {parent};
@@ -206,6 +212,10 @@ namespace nbm
     found << QObject::tr ("Processor: %1, %2 threads").arg (h.cpu).arg (h.cores)
           << QObject::tr ("System: %1 (%2)").arg (h.os, h.kernel)
           << QObject::tr ("Memory: %1 GB").arg (QLocale {}.toString (h.ramMB / 1024., 'f', 1));
+#ifdef Q_OS_MACOS
+    // IC8TEM-Claude (20/12, voce 551): sul Mac la sonda OpenGL gira nel programma: solo se la GPU l'ha scelta l'operatore
+    if (gpuWaterfallSetting (settings) == GpuWaterfall::On)
+#endif
     {
       auto const& g = detectGpu ();
       QString gpu = g.name.isEmpty () ? QObject::tr ("not detected") : g.name;
@@ -227,8 +237,10 @@ namespace nbm
     {
       QString why;
       gpuWaterfallWanted (settings, &why);
-      set << QObject::tr ("Waterfall and spectrum: %1").arg (why)
-          << QObject::tr ("If free RAM drops below 500 MB: first the waterfall goes back to the CPU, then fewer FT8 threads, then G7VRD pauses");
+      set << QObject::tr ("Waterfall and spectrum: %1").arg (why);
+#ifndef Q_OS_MACOS   // voce 551: sul Mac conta la pressione della memoria, non i 500 MB liberi
+      set << QObject::tr ("If free RAM drops below 500 MB: first the waterfall goes back to the CPU, then fewer FT8 threads, then G7VRD pauses");
+#endif
     }
     if (h.os.contains ("Windows 7") || h.os.contains ("Windows 8"))
       set << QObject::tr ("On %1 some recent network functions may not be available").arg (h.os);

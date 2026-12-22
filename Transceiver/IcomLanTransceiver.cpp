@@ -8,6 +8,7 @@
 #include <algorithm>
 
 #include "Audio/NbmIcomLan.hpp"
+#include "Transceiver/NbmCatTiming.hpp"   // IC8TEM-Claude (22/12, voce 556): durata di ogni passaggio dell'apertura
 
 #include "moc_IcomLanTransceiver.cpp"
 
@@ -86,6 +87,7 @@ int IcomLanTransceiver::do_start ()
 {
   CAT_TRACE ("starting");
   if (wrapped_) wrapped_->start (0);
+  nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::Server);   // voce 556
 
   auto settings = nbm::icomlan::settings ();
   QString host;
@@ -113,10 +115,21 @@ int IcomLanTransceiver::do_start ()
   auto model = session.radioName ();
   if (model.isEmpty ()) model = nbm::icomlan::modelName (civ_);
   CAT_INFO ("Icom LAN: " << model << " CI-V 0x" << QString::number (civ_, 16).toUpper () << " at " << host << ':' << port);
-  data_mode_supported_ = true;
+  mode_split_.reset ();
   keyed_ = false;
+  nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::FirstRead);   // voce 556
   update_rx_frequency (read_frequency ());
   observe_mode (read_mode ());
+  // IC8TEM-Claude (22/12, voce 557, IK0NHT, IC-7610): uno split rimasto acceso sulla radio faceva uscire la TX sul Sub (o
+  // sul VFO B) mentre NBMODES mostrava una frequenza sola
+  rig_split_ = mode_split_.splitOn ();
+  if (rig_split_ && mode_split_.splitOff ())
+    {
+      rig_split_ = false;
+      CAT_INFO ("Icom LAN: split was on at the radio, switched off");
+    }
+  update_split (false);
+  update_other_frequency (0);
   return 0;
 }
 
@@ -193,17 +206,9 @@ auto IcomLanTransceiver::read_frequency () -> Frequency
 
 auto IcomLanTransceiver::read_mode () -> MODE
 {
-  auto const reply = command (QByteArray::fromHex ("04"));
-  if (reply.size () < 2) return UNK;
   bool data {false};
-  if (data_mode_supported_)
-    {
-      bool ok {false};
-      auto const d = command (QByteArray::fromHex ("1A06"), &ok);
-      if (!ok) data_mode_supported_ = false;
-      else if (d.size () >= 3) data = 0 != quint8 (d.at (2));
-    }
-  return modeFromCiv (quint8 (reply.at (1)), data);
+  auto const m = mode_split_.mode (&data);
+  return m < 0 ? UNK : modeFromCiv (m, data);
 }
 
 void IcomLanTransceiver::set_frequency (Frequency f, bool other_vfo)
@@ -239,15 +244,15 @@ void IcomLanTransceiver::do_tx_frequency (Frequency tx, MODE mode, bool /*no_ign
       if (UNK != mode)
         {
           bool data {false};
-          QByteArray body = QByteArray::fromHex ("2601");          // modo del VFO non scelto
-          body.append (char (civMode (mode, &data))).append (char (data ? 1 : 0)).append (char (1));
-          command (body);
+          auto const m = civMode (mode, &data);
+          command (QByteArray::fromHex ("2601") + mode_split_.modeBytes (m, data));   // modo del VFO non scelto (voce 557: DATA e filtro dell'operatore)
         }
     }
   else
     {
       command (QByteArray::fromHex ("0F00"));
     }
+  rig_split_ = false;                    // voce 557: da qui lo split e' quello chiesto dal programma
   update_split (tx);
   update_other_frequency (tx);
 }
@@ -256,15 +261,8 @@ void IcomLanTransceiver::do_mode (MODE m)
 {
   CAT_TRACE (m << ' ' << state ());
   bool data {false};
-  QByteArray body = QByteArray::fromHex ("06");
-  body.append (char (civMode (m, &data)));
-  command (body);
-  if (data_mode_supported_)
-    {
-      bool ok {false};
-      command (data ? QByteArray::fromHex ("1A060101") : QByteArray::fromHex ("1A060000"), &ok);
-      if (!ok) data_mode_supported_ = false;
-    }
+  auto const civ_mode = civMode (m, &data);
+  if (!mode_split_.setMode (civ_mode, data)) CAT_WARNING ("Icom LAN: the radio refused the mode");
   update_mode (m);
 }
 
@@ -272,6 +270,12 @@ void IcomLanTransceiver::do_ptt (bool on)
 {
   CAT_TRACE (on << ' ' << state ());
   auto & session = nbm::IcomLanSession::instance ();
+  if (on && rig_split_)                        // voce 557: split riacceso a mano, come nel CAT nativo
+    {
+      if (!mode_split_.splitOff ()) throw error {tr ("Icom LAN: split is on at the radio and it refuses to switch it off")};
+      rig_split_ = false;
+      CAT_INFO ("Icom LAN: split was on at the radio, switched off before transmitting");
+    }
   if (on) session.setTxKeyed (true);           // l'audio TX va alla radio solo in trasmissione
   if (use_for_ptt_)
     {
@@ -301,6 +305,8 @@ void IcomLanTransceiver::do_poll ()
     {
       auto const f = read_frequency ();
       if (f) update_rx_frequency (f);
+      bool const split = mode_split_.splitOn ();               // voce 557
+      if (!state ().split ()) rig_split_ = split;              // non chiesto da NBMODES: si spegne in do_ptt
       if (state ().split ())
         {
           auto const reply = command (QByteArray::fromHex ("2501"));

@@ -5300,6 +5300,10 @@ Error: %2 - %3</source>
         <source>Icom LAN: the radio refused to transmit</source>
         <translation>Icom LAN：無線電拒絕發射</translation>
     </message>
+    <message>
+        <source>Icom LAN: split is on at the radio and it refuses to switch it off</source>
+        <translation>Icom LAN：無線電已開啟異頻，且無線電拒絕將其關閉</translation>
+    </message>
 </context>
 <context>
     <name>JttyMacroEditor</name>
@@ -6549,6 +6553,26 @@ Error: %2 - %3</source>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>模式指令：Tx/Rx Hz、報告、F Tol、T/R、CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>在按鈕下方顯示精簡檢視的指令框；接收頻率視窗會變短</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>點擊可在此處（按鈕下方）顯示指令。</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>更多…</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>1024 檢視（FT8 精簡）</translation>
+    </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="52"/>
         <location filename="../widgets/mainwindow.cpp" line="5356"/>
@@ -19122,13 +19146,13 @@ Later: you will be asked again at the next start.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18950"/>
-        <source>NBMODES looks only at the official releases on GitHub, at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>NBMODES 只在啟動時檢查 GitHub 上的正式版本,每天最多一次,不使用任何權杖。套件以其 SHA-256 指紋驗證;接著 NBMODES 詢問「立即安裝?」(發送中絕不詢問),並在電台閒置時重新啟動。</translation>
+        <source>NBMODES looks only at the official releases on GitHub, at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>NBMODES 只檢查 GitHub 上的正式版本,在啟動時以及之後每 24 小時一次,不使用任何權杖。套件以其 SHA-256 指紋驗證;接著 NBMODES 詢問「立即安裝?」(發送中絕不詢問),並在電台閒置時重新啟動。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="19591"/>
-        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>開發版本:NBMODES 只在啟動時檢查 GitHub 上的開發版本(標記為 -dev),每天最多一次,不使用任何權杖。套件以其 SHA-256 指紋驗證;接著 NBMODES 詢問「立即安裝?」(發送中絕不詢問),並在電台閒置時重新啟動。</translation>
+        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>開發版本:NBMODES 只檢查 GitHub 上的開發版本(標記為 -dev),在啟動時以及之後每 24 小時一次,不使用任何權杖。套件以其 SHA-256 指紋驗證;接著 NBMODES 詢問「立即安裝?」(發送中絕不詢問),並在電台閒置時重新啟動。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -29768,6 +29792,10 @@ PTT 透過 CAT。</translation>
         <source>(saved in the system keychain)</source>
         <translation>（已儲存在系統鑰匙圈中）</translation>
     </message>
+    <message>
+        <source>On the radio set the modulation input of the DATA mode in use to LAN (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD, factory setting ACC), otherwise it transmits without audio.</source>
+        <translation>請在無線電上將所用 DATA 模式的調變輸入設為 LAN（IC-7610：SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD，出廠設定為 ACC），否則發射時沒有音訊。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanCore</name>
@@ -32596,6 +32624,38 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>sdrplay_api_Init: stream not started</source>
         <translation>sdrplay_api_Init:串流未啟動</translation>
     </message>
+    <message>
+        <source>Windows does not see the IC-7610 on the [USB 2] port: turn the radio on and connect its [USB 2] port directly to a USB 3 port of the PC, without a hub.</source>
+        <translation>Windows 在 [USB 2] 連接埠上看不到 IC-7610：請開啟無線電，並將其 [USB 2] 連接埠直接連接到 PC 的 USB 3 連接埠，不要經過集線器。</translation>
+    </message>
+    <message>
+        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
+        <translation>Windows 在 [USB 2] 連接埠上看到了 IC-7610，但沒有它的驅動程式。請關閉無線電，拔下 [USB 2] 纜線，安裝 Icom USB I/Q 套件（setup64.exe，32 位元 Windows 用 setup32.exe，位於 NBMODES 的 drivers\icom-ic7610-usb-iq 資料夾中），然後重新接上纜線並開啟無線電。</translation>
+    </message>
+    <message>
+        <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>找不到 FTDI D3XX 程式庫：請從 FTDI 網站（D3XX Drivers 頁面）下載適用於本系統的版本，並將 %1 複製到 /usr/local/lib，或在 SDR 接收來源的「檔案或 DLL」中指定其路徑。</translation>
+    </message>
+    <message>
+        <source>close HDSDR or any other program that uses the I/Q of the IC-7610.</source>
+        <translation>請關閉 HDSDR 或其他正在使用 IC-7610 I/Q 的程式。</translation>
+    </message>
+    <message>
+        <source>the radio answered NG.</source>
+        <translation>無線電回應了 NG。</translation>
+    </message>
+    <message>
+        <source>no answer; the IC-7610 needs firmware 1.20 or later.</source>
+        <translation>沒有回應；IC-7610 需要 1.20 或更新版本的韌體。</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q has stopped (radio off or USB cable unplugged?). NBMODES tries again every 5 seconds.</source>
+        <translation>IC-7610：I/Q 已停止（無線電已關閉或 USB 纜線已拔除？）。NBMODES 每 5 秒重試一次。</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q is back.</source>
+        <translation>IC-7610：I/Q 已恢復。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -33727,6 +33787,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>mode</source>
         <translation>模式</translation>
     </message>
+    <message>
+        <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
+        <translation>使用 IC-7610 時中心是電台的 Main 頻段，取樣率固定：請將電台調諧到這些頻道附近，或將它們從清單移除。</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>
@@ -33754,6 +33818,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>native CAT: split on the radio is not supported, choose Split Operation &quot;Fake It&quot;</source>
         <translation>原生 CAT:不支援電台上的異頻,請在異頻操作中選「Fake It」</translation>
+    </message>
+    <message>
+        <source>native CAT: split is on at the radio and it refuses to switch it off</source>
+        <translation>原生 CAT：電台已開啟異頻，且電台拒絕將其關閉</translation>
     </message>
 </context>
 <context>

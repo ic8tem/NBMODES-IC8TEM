@@ -69,6 +69,7 @@ set (wsjt_qt_CXXSRCS
   widgets/NbmSettingsSearch.cpp  # ricerca, voci 232-233): altrimenti i test che collegano wsjt_qt non si collegano
   widgets/NbmCpuLoadPage.cpp     # IC8TEM-Claude (19/12, voce 531, IT9SVJ): linguetta «CPU LOAD» di Configuration, nella libreria
   widgets/NbmCpuLoadCatalog.cpp  # come la scheda Varie; catalogo delle opzioni e dei carichi (provato da test_nbm_cpu_load)
+  widgets/NbmCfgMore.cpp         # IC8TEM-Claude (20/12, voce 526): impostazioni NBMODES nelle linguette di WSJT-X, nella libreria
   SampleDownloader.cpp
   SampleDownloader/DirectoryDelegate.cpp
   SampleDownloader/Directory.cpp
@@ -120,6 +121,7 @@ set (wsjt_qt_CXXSRCS
   models/CabrilloLog.cpp
   logbook/AD1CCty.cpp
   logbook/WorkedBefore.cpp
+  logbook/NbmOtherAdif.cpp   # IC8TEM-Claude (22/12, voce 560): ADIF di un altro programma per il «gia' lavorato»
   logbook/Multiplier.cpp
   Network/NetworkAccessManager.cpp
   widgets/LazyFillComboBox.cpp
@@ -364,6 +366,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_v450.cpp   # IC8TEM-Claude (16/12, voce 450, IV3DXW): doppio ascolto misurabile, freno dei ricevitori lontani
   widgets/mainwindow_v497.cpp   # IC8TEM-Claude (18/12, voce 497): memoria della x86, modo della radio, ALL.TXT mensile, QSO doppi
   widgets/mainwindow_v496.cpp   # IC8TEM-Claude (18/12, voce 496): decoder riavviato da solo, ADIF di riserva, finestre sullo schermo
+  widgets/mainwindow_v526.cpp   # IC8TEM-Claude (20/12, voce 526): menu allineati alle impostazioni NBMODES nelle linguette di WSJT-X
   widgets/mainwindow_v499.cpp   # IC8TEM-Claude (18/12, voce 499): comportamenti anomali, quarto giro
   widgets/mainwindow_v524.cpp   # IC8TEM-Claude (19/12, voce 524): scheda Multi Answer nascondibile, pillola «MA accesa»
   widgets/mainwindow_v529.cpp   # IC8TEM-Claude (19/12, voce 529, IZ8EDJ): CQ selettivo in FT8/FT4 in tutte le viste
@@ -379,6 +382,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_nbmmenus.cpp
   widgets/mainwindow_nbmlisten.cpp   # voce 410
   widgets/mainwindow_v528.cpp   # voce 528: vista 1024 essenziale FT8
+  widgets/mainwindow_v583.cpp   # voce 583: prova della vista compatta con la finestra bassa
   widgets/mainwindow_waitpounce.cpp
   widgets/mainwindow_multianswer.cpp
   widgets/mainwindow_txmacros.cpp
@@ -388,6 +392,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_txswitch.cpp
   widgets/NbmImport.cpp
   widgets/NbmSettingsImport.cpp
+  widgets/NbmOtherAdifDialog.cpp   # IC8TEM-Claude (22/12, voce 560)
   widgets/mainwindow_show_messages.cpp
   widgets/mainwindow_anomalie.cpp
   widgets/mainwindow_arrl_digi.cpp

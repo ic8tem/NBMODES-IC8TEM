@@ -93,7 +93,7 @@ void MainWindow::updateJttyDecodeHeadings()
 
 void MainWindow::jtty_tx(QString message)
 {
-  if (!m_config.prepare_radio_mode ()) return;
+  if (!m_config.prepare_radio_mode ()) {nbmNoRigTxNote (); return;}   // voce 572
   setXIT (ui->TxFreqSpinBox->value ());
   // Render and enqueue immediately; the shared transmit buffer chains messages
   // gaplessly while playback is underway.
@@ -117,6 +117,7 @@ void MainWindow::setJttyPttEnabled(bool on, bool finalOver)
   if (on) {
     if (!m_config.prepare_radio_mode ()) {
       updateRadioModeStatus ();
+      nbmNoRigTxNote ();   // voce 572
       return;
     }
     setXIT (ui->TxFreqSpinBox->value ());
@@ -225,7 +226,7 @@ void MainWindow::commitJttyLiveEntry()
   if (!m_jttyLiveEntryArmed) {
     // Nothing streaming: send the box once, as this shortcut always did.
     if (!ui->Tx_Message->toPlainText ().mid (m_jttyLiveEntryCommitted).trimmed ().isEmpty ()) {
-      if (!m_config.prepare_radio_mode ()) return;
+      if (!m_config.prepare_radio_mode ()) {nbmNoRigTxNote (); return;}   // voce 572
       setXIT (ui->TxFreqSpinBox->value ());
     }
     m_jttyAutoAdvanceIdleTimer.stop ();
@@ -365,7 +366,8 @@ void MainWindow::insertJttyChatOpener()
 // Deprecated alias (Alt+K): appends the sign-off, then stops gracefully.
 void MainWindow::insertJttyChatSignoff()
 {
-  if (m_mode != "JTTY" || !m_config.prepare_radio_mode ()) return;
+  if (m_mode != "JTTY") return;
+  if (!m_config.prepare_radio_mode ()) {nbmNoRigTxNote (); return;}   // voce 572
   setXIT (ui->TxFreqSpinBox->value ());
   insertJttyLiveEntryText (QStringLiteral ("DE %M K "));
   commitJttyLiveEntry ();

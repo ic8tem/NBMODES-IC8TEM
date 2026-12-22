@@ -21,5 +21,10 @@ module shmem
        character(kind=c_char), intent(in) :: path(*)
        logical(c_bool) :: shmem_lock_worker
      end function shmem_lock_worker
+
+     function shmem_parent_alive () bind(C, name="shmem_parent_alive")
+       use iso_c_binding, only: c_bool
+       logical(c_bool) :: shmem_parent_alive
+     end function shmem_parent_alive
   end interface
 end module shmem

@@ -9,6 +9,73 @@ class TestNbmAudioStall : public QObject
 {
   Q_OBJECT
 private Q_SLOTS:
+  // IC8TEM-Claude (20/12, voce 551): sul Mac un errore della scheda non la cancella dalle impostazioni
+  void macKeepsInputDeviceAfterError ()
+  {
+#ifdef Q_OS_MACOS
+    QVERIFY (!nbm::audiostall::invalidateInputOnError ());
+#else
+    QVERIFY (nbm::audiostall::invalidateInputOnError ());   // Windows e Linux come prima
+#endif
+    // la riapertura lo ritrova per nome anche con un identificativo nuovo
+    QStringList const names {QStringLiteral ("MacBook Pro Microphone"), QStringLiteral ("USB Audio CODEC ")};
+    QCOMPARE (nbm::audiostall::pickByName (names, QStringLiteral ("USB Audio CODEC "), -1), 1);
+  }
+
+  // IC8TEM-Claude (22/12, voce 551, seconda revisione): dove la scheda resta scelta (Mac) la serie di riavvii continua,
+  // e il riquadro rosso tornava ogni 5 s, anche dopo «chiudi»
+  void inputErrorIsShownOncePerSeries ()
+  {
+#ifdef Q_OS_MACOS
+    QVERIFY (cardsByName ());
+#else
+    QVERIFY (!cardsByName ());
+#endif
+    QVERIFY (noticeForInputError (true, false, 0, false) == Notice::Banner);      // primo errore
+    QVERIFY (noticeForInputError (true, true, 0, false) == Notice::Banner);       // serie appena partita, nessun tentativo
+    QVERIFY (noticeForInputError (true, true, 1, true) == Notice::LogOnly);       // tentativo non riuscito: solo registro
+    QVERIFY (noticeForInputError (true, true, 7, false) == Notice::Quiet);        // e non a ogni tentativo
+    QVERIFY (noticeForInputError (true, false, 4, false) == Notice::Banner);      // serie finita, guasto nuovo
+    QVERIFY (noticeForInputError (false, false, 0, false) == Notice::LogOnly);    // Monitor spento: niente promesse
+    QVERIFY (noticeForInputError (false, true, 3, true) == Notice::LogOnly);
+  }
+
+  // IC8TEM-Claude (22/12, voce 551, seconda revisione): sul Mac fermare una scheda sparita aspettava per sempre
+  void lostCardIsNotWaitedFor ()
+  {
+#ifdef Q_OS_MACOS
+    QVERIFY (stopWaitsForCard ());
+#else
+    QVERIFY (!stopWaitsForCard ());   // Windows e Linux: stop () come prima, senza guardare niente
+#endif
+    int slept = 0;
+    qint64 delivered = 1000;
+    // scheda viva, un blocco ogni 85 ms (4096 campioni a 48 kHz): si vede al primo blocco
+    QVERIFY (cardAnswers ([&] {return delivered;}, [&] (int ms) {if ((slept += ms) >= 85) delivered = 86333;}));
+    QCOMPARE (slept, 85);
+    // il conto riparte da zero (scheda riavviata nel frattempo): e' viva anche quella
+    slept = 0;
+    QVERIFY (cardAnswers ([&] {return delivered;}, [&] (int ms) {slept += ms; delivered = 0;}));
+    QCOMPARE (slept, kCardProbeStepMs);
+    // scheda sparita: il conto non si muove piu', la prova finisce al limite
+    slept = 0;
+    QVERIFY (!cardAnswers ([&] {return delivered;}, [&] (int ms) {slept += ms;}));
+    QCOMPARE (slept, kCardProbeMs);
+  }
+
+  // terza revisione: anello di Qt pieno (4 periodi) perche' il thread dell'audio e' in ritardo: la scheda viva non riesce a
+  // scrivere e il conto e' fermo. Si risponde subito, senza tenere fermo mezzo secondo l'inizio della TX
+  void fullRingIsNotWatched ()
+  {
+    QVERIFY (ringIsFull (4 * 4096, 4096));
+    QVERIFY (!ringIsFull (4 * 4096 - 4, 4096));   // c'e' ancora posto: il prossimo blocco muove il conto
+    QVERIFY (!ringIsFull (0, 4096));
+    QVERIFY (!ringIsFull (0, 0));                 // stream mai aperto
+    int slept = 0;
+    QVERIFY (!cardAnswers ([] {return qint64 (0);}, [&] (int ms) {slept += ms;}, true));
+    QCOMPARE (slept, 0);
+  }
+
   void fiveSecondsThreshold ()
   {
     QCOMPARE (kStallMs, qint64 {5000});

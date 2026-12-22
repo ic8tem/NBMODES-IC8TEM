@@ -5372,6 +5372,10 @@ Fejl: %2 - %3</translation>
         <source>Icom LAN: the radio refused to transmit</source>
         <translation>Icom LAN: radioen nægtede at sende</translation>
     </message>
+    <message>
+        <source>Icom LAN: split is on at the radio and it refuses to switch it off</source>
+        <translation>Icom LAN: split er slået til på radioen, og radioen nægter at slå det fra</translation>
+    </message>
 </context>
 <context>
     <name>JttyMacroEditor</name>
@@ -6673,6 +6677,26 @@ Fejl(%2): %3</translation>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>Tilstandens kommandoer: Tx/Rx Hz, rapport, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>Viser kommandofeltet fra den kompakte visning under knapperne; RX-frekvens bliver kortere</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>Klik for at vise kommandoerne her, under knapperne.</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>Mere…</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>1024-visning (FT8, det vigtigste)</translation>
+    </message>
     <message>
         <source>WSJT-X   by K1JT</source>
         <translation type="vanished">WSJT-X   by K1JT</translation>
@@ -19652,13 +19676,13 @@ Senere: du bliver spurgt igen ved næste start.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18950"/>
-        <source>NBMODES looks only at the official releases on GitHub, at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>NBMODES kigger kun efter de officielle udgivelser på GitHub, ved opstart, højst én gang om dagen, uden token. Pakken kontrolleres med sit SHA-256-fingeraftryk; derefter spørger NBMODES »Installer nu?« (aldrig under sending) og genstarter, når stationen er ledig.</translation>
+        <source>NBMODES looks only at the official releases on GitHub, at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>NBMODES kigger kun efter de officielle udgivelser på GitHub, ved opstart, og derefter hver 24. time, uden token. Pakken kontrolleres med sit SHA-256-fingeraftryk; derefter spørger NBMODES »Installer nu?« (aldrig under sending) og genstarter, når stationen er ledig.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="19591"/>
-        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>Udviklingsversion: NBMODES kigger kun efter udviklingsudgivelserne på GitHub (mærket -dev), ved opstart, højst én gang om dagen, uden token. Pakken kontrolleres med sit SHA-256-fingeraftryk; derefter spørger NBMODES »Installer nu?« (aldrig under sending) og genstarter, når stationen er ledig.</translation>
+        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>Udviklingsversion: NBMODES kigger kun efter udviklingsudgivelserne på GitHub (mærket -dev), ved opstart, og derefter hver 24. time, uden token. Pakken kontrolleres med sit SHA-256-fingeraftryk; derefter spørger NBMODES »Installer nu?« (aldrig under sending) og genstarter, når stationen er ledig.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -30315,6 +30339,10 @@ PTT går via CAT.</translation>
         <source>(saved in the system keychain)</source>
         <translation>(gemt i systemets nøglering)</translation>
     </message>
+    <message>
+        <source>On the radio set the modulation input of the DATA mode in use to LAN (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD, factory setting ACC), otherwise it transmits without audio.</source>
+        <translation>Sæt på radioen modulationsindgangen for den anvendte DATA-tilstand til LAN (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD, fabriksindstilling ACC), ellers sender den uden lyd.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanCore</name>
@@ -33144,6 +33172,38 @@ Vises med rødt, når det ikke er en gyldig dato: så filtreres intet</translati
         <source>sdrplay_api_Init: stream not started</source>
         <translation>sdrplay_api_Init: datastrøm ikke startet</translation>
     </message>
+    <message>
+        <source>Windows does not see the IC-7610 on the [USB 2] port: turn the radio on and connect its [USB 2] port directly to a USB 3 port of the PC, without a hub.</source>
+        <translation>Windows kan ikke se IC-7610 på porten [USB 2]: tænd radioen, og forbind dens [USB 2]-port direkte til en USB 3-port på PC&apos;en uden hub.</translation>
+    </message>
+    <message>
+        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
+        <translation>Windows kan se IC-7610 på porten [USB 2], men har ingen driver til den. Sluk radioen, tag [USB 2]-kablet ud, installer Icoms USB I/Q-pakke (setup64.exe, eller setup32.exe på 32-bit Windows, i mappen drivers\icom-ic7610-usb-iq i NBMODES), sæt kablet i igen, og tænd radioen.</translation>
+    </message>
+    <message>
+        <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>FTDI D3XX-biblioteket blev ikke fundet: hent det til dette system fra FTDI&apos;s websted (siden D3XX Drivers), og kopier %1 til /usr/local/lib, eller vælg dets sti i Fil eller DLL under SDR-modtagekilde.</translation>
+    </message>
+    <message>
+        <source>close HDSDR or any other program that uses the I/Q of the IC-7610.</source>
+        <translation>luk HDSDR eller ethvert andet program, der bruger I/Q fra IC-7610.</translation>
+    </message>
+    <message>
+        <source>the radio answered NG.</source>
+        <translation>radioen svarede NG.</translation>
+    </message>
+    <message>
+        <source>no answer; the IC-7610 needs firmware 1.20 or later.</source>
+        <translation>intet svar; IC-7610 skal have firmware 1.20 eller nyere.</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q has stopped (radio off or USB cable unplugged?). NBMODES tries again every 5 seconds.</source>
+        <translation>IC-7610: I/Q er stoppet (radioen slukket eller USB-kablet taget ud?). NBMODES prøver igen hvert 5. sekund.</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q is back.</source>
+        <translation>IC-7610: I/Q er tilbage.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -34277,6 +34337,10 @@ Fil › Indstillinger › Frekvenser (klik her for at åbne den).</translation>
         <source>mode</source>
         <translation>mode</translation>
     </message>
+    <message>
+        <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
+        <translation>Med IC-7610 er centrum radioens Main-bånd, og sampleraten er fast: indstil radioen tæt på kanalerne, eller fjern dem fra listen.</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>
@@ -34304,6 +34368,10 @@ Fil › Indstillinger › Frekvenser (klik her for at åbne den).</translation>
     <message>
         <source>native CAT: split on the radio is not supported, choose Split Operation &quot;Fake It&quot;</source>
         <translation>native CAT: split på radioen understøttes ikke, vælg Split-drift »Fake It«</translation>
+    </message>
+    <message>
+        <source>native CAT: split is on at the radio and it refuses to switch it off</source>
+        <translation>native CAT: split er slået til på radioen, og radioen nægter at slå det fra</translation>
     </message>
 </context>
 <context>

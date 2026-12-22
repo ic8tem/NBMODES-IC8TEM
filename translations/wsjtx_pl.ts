@@ -5309,6 +5309,10 @@ Błąd: %2 - %3</translation>
         <source>Icom LAN: the radio refused to transmit</source>
         <translation>Icom LAN: radio odmówiło nadawania</translation>
     </message>
+    <message>
+        <source>Icom LAN: split is on at the radio and it refuses to switch it off</source>
+        <translation>Icom LAN: split jest włączony w radiu, a radio odmawia jego wyłączenia</translation>
+    </message>
 </context>
 <context>
     <name>JttyMacroEditor</name>
@@ -6554,6 +6558,26 @@ Błąd: %2 - %3</translation>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>Polecenia emisji: Tx/Rx Hz, raport, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>Pokazuje pod przyciskami pole poleceń widoku kompaktowego; panel częstotliwości RX jest krótszy</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>Kliknij, aby pokazać polecenia tutaj, pod przyciskami.</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>Więcej…</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>Widok 1024 (podstawowy FT8)</translation>
+    </message>
     <message>
         <source>WSJT-X   by K1JT</source>
         <translation type="vanished">WSJT-X   autor: K1JT</translation>
@@ -19019,13 +19043,13 @@ Później: pytanie pojawi się ponownie przy następnym uruchomieniu.</translati
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18950"/>
-        <source>NBMODES looks only at the official releases on GitHub, at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>NBMODES sprawdza tylko oficjalne wydania na GitHub, przy uruchomieniu, najwyżej raz dziennie, bez żadnego tokenu. Pakiet jest sprawdzany odciskiem SHA-256; potem NBMODES pyta „Zainstalować teraz?” (nigdy podczas nadawania) i uruchamia się ponownie, gdy stacja jest bezczynna.</translation>
+        <source>NBMODES looks only at the official releases on GitHub, at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>NBMODES sprawdza tylko oficjalne wydania na GitHub, przy uruchomieniu, a potem co 24 godziny, bez żadnego tokenu. Pakiet jest sprawdzany odciskiem SHA-256; potem NBMODES pyta „Zainstalować teraz?” (nigdy podczas nadawania) i uruchamia się ponownie, gdy stacja jest bezczynna.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="19591"/>
-        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>Wersja rozwojowa: NBMODES sprawdza tylko wydania rozwojowe na GitHub (oznaczone -dev), przy uruchomieniu, najwyżej raz dziennie, bez żadnego tokenu. Pakiet jest sprawdzany odciskiem SHA-256; potem NBMODES pyta „Zainstalować teraz?” (nigdy podczas nadawania) i uruchamia się ponownie, gdy stacja jest bezczynna.</translation>
+        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>Wersja rozwojowa: NBMODES sprawdza tylko wydania rozwojowe na GitHub (oznaczone -dev), przy uruchomieniu, a potem co 24 godziny, bez żadnego tokenu. Pakiet jest sprawdzany odciskiem SHA-256; potem NBMODES pyta „Zainstalować teraz?” (nigdy podczas nadawania) i uruchamia się ponownie, gdy stacja jest bezczynna.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -29585,6 +29609,10 @@ PTT przez CAT.</translation>
         <source>(saved in the system keychain)</source>
         <translation>(zapisane w systemowym pęku kluczy)</translation>
     </message>
+    <message>
+        <source>On the radio set the modulation input of the DATA mode in use to LAN (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD, factory setting ACC), otherwise it transmits without audio.</source>
+        <translation>W radiu ustaw wejście modulacji używanego trybu DATA na LAN (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD, fabrycznie ACC), w przeciwnym razie nadaje ono bez dźwięku.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanCore</name>
@@ -32415,6 +32443,38 @@ Na czerwono, gdy data jest nieprawidłowa: wtedy nic nie jest filtrowane</transl
         <source>sdrplay_api_Init: stream not started</source>
         <translation>sdrplay_api_Init: strumień nie uruchomiony</translation>
     </message>
+    <message>
+        <source>Windows does not see the IC-7610 on the [USB 2] port: turn the radio on and connect its [USB 2] port directly to a USB 3 port of the PC, without a hub.</source>
+        <translation>Windows nie widzi IC-7610 na porcie [USB 2]: włącz radio i podłącz jego port [USB 2] bezpośrednio do portu USB 3 w PC, bez koncentratora.</translation>
+    </message>
+    <message>
+        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
+        <translation>Windows widzi IC-7610 na porcie [USB 2], ale nie ma do niego sterownika. Wyłącz radio, odłącz kabel [USB 2], zainstaluj pakiet Icom USB I/Q (setup64.exe lub setup32.exe w 32-bitowym Windows, w folderze drivers\icom-ic7610-usb-iq programu NBMODES), podłącz kabel ponownie i włącz radio.</translation>
+    </message>
+    <message>
+        <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>Nie znaleziono biblioteki FTDI D3XX: pobierz ją dla tego systemu ze strony FTDI (strona D3XX Drivers) i skopiuj %1 do /usr/local/lib albo wskaż jej ścieżkę w Plik lub DLL źródła odbioru SDR.</translation>
+    </message>
+    <message>
+        <source>close HDSDR or any other program that uses the I/Q of the IC-7610.</source>
+        <translation>zamknij HDSDR lub inny program, który używa I/Q z IC-7610.</translation>
+    </message>
+    <message>
+        <source>the radio answered NG.</source>
+        <translation>radio odpowiedziało NG.</translation>
+    </message>
+    <message>
+        <source>no answer; the IC-7610 needs firmware 1.20 or later.</source>
+        <translation>brak odpowiedzi; IC-7610 wymaga firmware 1.20 lub nowszego.</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q has stopped (radio off or USB cable unplugged?). NBMODES tries again every 5 seconds.</source>
+        <translation>IC-7610: I/Q zatrzymało się (radio wyłączone lub kabel USB odłączony?). NBMODES ponawia próbę co 5 sekund.</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q is back.</source>
+        <translation>IC-7610: I/Q wróciło.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -33550,6 +33610,10 @@ Plik › Ustawienia › Częstotliwości (kliknij tutaj, aby otworzyć).</transl
         <source>mode</source>
         <translation>tryb</translation>
     </message>
+    <message>
+        <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
+        <translation>Z IC-7610 środkiem jest pasmo Main radia, a częstotliwość próbkowania jest stała: dostrój radio w pobliże kanałów albo usuń je z listy.</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>
@@ -33577,6 +33641,10 @@ Plik › Ustawienia › Częstotliwości (kliknij tutaj, aby otworzyć).</transl
     <message>
         <source>native CAT: split on the radio is not supported, choose Split Operation &quot;Fake It&quot;</source>
         <translation>natywny CAT: split w radiu nie jest obsługiwany, wybierz Praca split "Fake It"</translation>
+    </message>
+    <message>
+        <source>native CAT: split is on at the radio and it refuses to switch it off</source>
+        <translation>natywny CAT: split jest włączony w radiu, a radio odmawia jego wyłączenia</translation>
     </message>
 </context>
 <context>

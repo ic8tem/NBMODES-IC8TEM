@@ -515,9 +515,13 @@ void LogQSO::accept()
         }
     }
   //Log this QSO to file "wsjtx.log"
+  // IC8TEM-Claude (22/12, voce 553): log diviso della Multi Answer, il QSO va solo nel suo file ADIF (MainWindow::acceptQSO).
+  // Se quel file non si scrive acceptQSO lo mette nel log ADIF di sempre e nei log esterni; manca solo da questo vecchio
+  // wsjtx.log (testo di WSJT-X), che qui si scrive prima di sapere com'e' andata
   QFile f {writable_file_path (m_config->writeable_data_dir (), "wsjtx.log")};
-  ensure_parent_directory (f.fileName ());
-  if(!f.open(QIODevice::Text | QIODevice::Append)) {
+  if (!m_data.nbmSplit) ensure_parent_directory (f.fileName ());
+  if (m_data.nbmSplit) {}
+  else if(!f.open(QIODevice::Text | QIODevice::Append)) {
     MessageBox::warning_message (this, tr ("Log file error"),
                                  tr ("Cannot open \"%1\" for append").arg (f.fileName ()),
                                  tr ("Error: %1").arg (f.errorString ()));

@@ -14,7 +14,7 @@ programma, non dentro. NBMODES non avvia da solo nessun installatore di driver.
 | `ftdi-d3xx/windows-x64`, `windows-x86` | FTD3XXWU.dll, libreria D3XX di FTDI per il driver WinUSB di Windows (FT600/FT601) | WinUSB D3XX 1.4.0.6 (5/8/2026), pacchetto `Winusb_D3XX_Release_1.4.0.6.zip` | accanto a `nbmodes.exe` (solo quella della larghezza del programma) |
 | `ftdi-d3xx/linux-x86_64`, `linux-x86_32` | libftd3xx.so, libreria D3XX di FTDI per Linux | 1.1.8, `libftd3xx-linux-x86_64-1.1.8.tgz` e `-x86_32-` | `lib/libftd3xx.so` (.deb, Arch, AppImage, tar.gz) |
 | `ftdi-d3xx/LICENCE-FTDI-D3XX.txt` | licenza FTDI, tolta dall'intestazione di `FTD3XXWU.inf` dello stesso pacchetto (punto 3.1.6: avviso di copyright su ogni copia) | 2000-2025 | `drivers/` (Windows), `share/doc/.../drivers` (Linux) |
-| `ftdi-d3xx/99-icom-ic7610-d3xx.rules` | regola udev per la porta [USB 2] dell'IC-7610 (USB 0c26:0029), scritta per NBMODES | - | documentazione (Linux); si copia a mano in /etc/udev/rules.d |
+| `ftdi-d3xx/99-icom-ic7610-d3xx.rules` | regola udev per la porta [USB 2] dell'IC-7610 (USB 0c26:0029), scritta per NBMODES | - | `/usr/lib/udev/rules.d` nei pacchetti .deb e Arch x86_64 (voce 557) e documentazione; con AppImage e tar.gz si copia a mano in /etc/udev/rules.d |
 | `icom-ic7610-usb-iq` | «IC-7610 USB I/Q Package for HDSDR» di Icom (setup32.exe, setup64.exe, InstallShield) | 1.00, `Ic7610_usb_iq_ver100.zip` | `drivers/` (Windows), da avviare a mano |
 | `icom-cp210x` | driver Silicon Labs CP210x della porta seriale (CAT) delle radio Icom, `Win7_81_10` (6.7.5) e `Win10` (10.1.2) | CD-301501-004 di Icom | `drivers/` (Windows), da avviare a mano |
 
@@ -33,7 +33,7 @@ Non inclusi: `d3xx-osx.1.1.8.dmg` (macOS: da questo PC Windows non si apre il .d
 - **setup64.exe di Icom:** e' un InstallShield con il contenuto cifrato; senza avviarlo non si vede se installa anche
   una FTD3XX.dll a 64 bit. Se lo fa in System32, in Program Files\Icom… o nel DriverStore, NBMODES la trova.
 - **Linux:** la libftd3xx 1.1.8 chiede solo glibc 2.8 e libpthread/librt. Per aprire la radio senza root serve la
-  regola udev (manuale, «IC-7610 diretto»); NBMODES prova prima una libftd3xx del sistema, poi questa.
+  regola udev (manuale, «IC-7610 diretto»): dalla voce 557 i pacchetti .deb e Arch la installano. NBMODES prova prima una libftd3xx del sistema, poi questa.
 - **Strip:** il pacchetto Arch (strip di makepkg) e forse l'AppImage (linuxdeploy) tolgono i simboli di debug dalla
   libftd3xx.so: il file installato non ha lo SHA-256 qui sotto. La licenza FTDI (3.1.3) vieta modifiche al Software:
   e' un rischio in piu', da sapere.
@@ -56,7 +56,7 @@ in CMake e via questa cartella.
 
 ## SHA-256 dei file
 
-    fbd32c1b7075d591bea7866601acd97050f9d584bd880e35a22af7be4c31a685 ftdi-d3xx/99-icom-ic7610-d3xx.rules
+    61e06e0c9d4d203136fc420bd7334ee225c635e6460beec61e37272d1f7890ea ftdi-d3xx/99-icom-ic7610-d3xx.rules
     d3511b0e9872ddfbe6815f8430b86e5065cea9ab10dd3b43cef676bab7b6316c ftdi-d3xx/LICENCE-FTDI-D3XX.txt
     d5528e4f38ff568d2c63429089566364be4e9ed2415f2889747c6cd5f8f344d7 ftdi-d3xx/linux-x86_32/libftd3xx.so.1.1.8
     949445eb019a6fe3e314e54cc45af1b8ddb1fcdf0c377f1144a59143d0a08752 ftdi-d3xx/linux-x86_64/libftd3xx.so.1.1.8

@@ -27,6 +27,7 @@
 #include "widgets/NbmTestNoNet.hpp"   // voce 492 terzo punto: niente download in prova
 #include "Logger.hpp"
 #include "FileDownload.hpp"
+#include "Network/NbmLotwCsv.hpp"
 #include "pimpl_impl.hpp"
 
 #include "moc_LotWUsers.cpp"
@@ -47,7 +48,15 @@ namespace
       for (auto ch : call) {h ^= quint64 (ch.toUpper ().unicode ()); h *= 1099511628211ULL;}
       return h;
     }
+    // voce 550: stessa chiave per un nominativo gia' maiuscolo di A-Z, 0-9 e / (toUpper non lo cambia)
+    static quint64 key (char const * call, int n)
+    {
+      quint64 h = 1469598103934665603ULL;
+      for (int i = 0; i < n; ++i) {h ^= quint64 (static_cast<unsigned char> (call[i])); h *= 1099511628211ULL;}
+      return h;
+    }
     void add (QString const& call, QDate const& date) {v_.push_back ({key (call), qint32 (date.toJulianDay ())});}
+    void add (char const * call, int n, QDate const& date) {v_.push_back ({key (call, n), qint32 (date.toJulianDay ())});}
     void finalize ()
     {
       // a parita' di nominativo vale l'ultima riga del CSV, come prima con users[call] = date
@@ -98,16 +107,39 @@ namespace
             result.error = QObject::tr ("Failed to open LotW users CSV file: '%1'").arg (f.fileName ());
             return result;
           }
-        QTextStream s {&f};
-        for (auto l = s.readLine (); !l.isNull (); l = s.readLine ())
+        // IC8TEM-Claude (22/12, voce 550): le righe normali si leggono dai byte (NbmLotwCsv.hpp), le altre come prima.
+        // Un file con il BOM (UTF-16 o UTF-8) lo legge tutto QTextStream, come prima.
+        auto const head = f.peek (3);
+        bool const bom = head.startsWith ("\xff\xfe") || head.startsWith ("\xfe\xff") || head.startsWith ("\xef\xbb\xbf")
+          || head.startsWith (QByteArray (2, '\0'));
+        auto const slow = [&users] (QString const& l)
           {
             auto const pos = l.indexOf (',');
-            if (pos <= 0) continue;
+            if (pos <= 0) return;
             auto const date_end = l.indexOf (',', pos + 1);
             auto const date_field = date_end < 0 ? l.mid (pos + 1) : l.mid (pos + 1, date_end - pos - 1);
             auto const call = l.left (pos).trimmed ();
             auto const date = QDate::fromString (date_field.trimmed (), "yyyy-MM-dd");
             if (!call.isEmpty () && date.isValid ()) users->add (call, date);
+          };
+        if (bom)
+          {
+            QTextStream s {&f};
+            for (auto l = s.readLine (); !l.isNull (); l = s.readLine ()) slow (l);
+          }
+        else
+          {
+            while (!f.atEnd ())
+              {
+                auto const l = f.readLine ();
+                if (l.isEmpty ()) break;   // errore di lettura: lo segnala f.error () sotto
+                int n = l.size ();
+                while (n > 0 && (l[n - 1] == '\n' || l[n - 1] == '\r')) --n;
+                int call_size {0};
+                QDate date;
+                if (nbm::lotwFastLine (l.constData (), n, call_size, date)) users->add (l.constData (), call_size, date);
+                else if (n > 0) slow (QString::fromLocal8Bit (l.constData (), n));
+              }
           }
         users->finalize ();
         result.users = std::move (users);

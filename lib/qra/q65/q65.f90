@@ -17,8 +17,6 @@ module q65
 ! q65_merge_opt: -1 unset (env NBM_Q65_MERGE), 0 off, 1 on.
 ! q65_mfac: current merge factor (1 = normal WSJT-X path).
   integer, save :: q65_merge_opt=-1
-! NBMODES-IC8TEM (fix 6): ultimo spread misurato (Hz), per la finestra di q65_snr
-  real, save :: q65_last_width=0.
   integer, save :: q65_mfac=1
   integer, parameter :: isync(22) = [1,9,12,13,15,22,23,26,27,33,35, &
        38,46,50,55,60,62,66,69,74,76,85]
@@ -577,7 +575,6 @@ subroutine q65_dec0(iavg,iwave,ntrperiod,nfqso,ntol,lclearave,  &
      if(i2.eq.-9999 .and. ccf1(-i).ge.0.5*smax) i2=-i
   enddo
   width=df*(i2-i1)
-  q65_last_width=max(0.,width)
   if(ncw.eq.0) ccf1=0.
   call q65_sync_curve(ccf2_avg,1,izfull,rms1)
   call q65_sync_curve(ccf2,1,izfull,rms2)
@@ -673,7 +670,7 @@ real function q65_top_hz(fhigh,ntol,mode_q65,df)
 ! IC8TEM-Claude (11/12, voce 194): bordo alto (Hz, a passi di 1000) degli array iz x jz del Q65.
 ! fhigh = frequenza piu' alta dove si cerca il segnale (bordo del waterfall o RX+F Tol).
 ! Sopra servono: F Tol, il segnale (64 bin sotto, 64*(2+modo) sopra, fino a x4 coi bin uniti, la deriva)
-! e la finestra del rumore di q65_snr (fino a 2*nsum: 3*F Tol senza DX, al massimo 2*5000/6 Hz;
+! e la finestra del rumore di q65_snr (2*nsum; il margine fino a 5000/3 Hz serviva alla «fix 6», tolta con la voce 558;
 ! almeno 100 Hz o 20*modo bin) piu' i toni (65*modo bin). Revisione: senza questo l'SNR cambiava.
   integer fhigh,ntol,mode_q65
   real df,fnoise
@@ -1330,10 +1327,13 @@ subroutine q65_snr(dat4,dtdec,f0dec,mode_q65,snr2)
   enddo
 
   i0=nint(f0dec/df)
-! NBMODES (fix 6): finestra del segnale larga quanto lo spread misurato, rumore preso solo
-! dai lati liberi (vicino al bordo della banda audio la finestra non si sovrappone al segnale)
-  nsum=max(10*mode_q65,nint(50.0/df),nint(0.75*q65_last_width/df))
-  nsum=min(nsum,max(10,int(5000.0/df)/6))   !voce 194: come prima, iz0 ora puo' essere piu' corto
+! IC8TEM-Claude (22/12, voce 558, DK5EW: «NBMODES seems SNR not adjusted, dB report much different»; Q65-60A EME,
+! CQ HG80BAY: MSHV -19/-22/-20, NBMODES -3/-14/-14). Finestra di nuovo fissa, come WSJT-X e MSHV. La «fix 6» la
+! allargava con «width», ma senza nominativo DX ccf1 e' tutta zero e width vale l'intera ricerca (2 x F Tol); con
+! il DX e' la meta' altezza di una curva col fondo di rumore dentro. Il rumore diventava cosi' «segnale» (fino a
+! +-833 Hz). Con spread di 100-300 Hz (60D, 60E) la finestra fissa da' gia' l'SNR giusto.
+! Rumore preso solo dai lati liberi (vicino al bordo della banda la finestra non si sovrappone al segnale).
+  nsum=max(10*mode_q65,nint(50.0/df))
   ia=max(1,i0-2*nsum)
   ib=min(iz0,i0+2*nsum)
   nlow=0

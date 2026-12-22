@@ -5310,6 +5310,10 @@ Error: %2 - %3</source>
         <source>Icom LAN: the radio refused to transmit</source>
         <translation>Icom LAN: трансивер отказался переходить на передачу</translation>
     </message>
+    <message>
+        <source>Icom LAN: split is on at the radio and it refuses to switch it off</source>
+        <translation>Icom LAN: на трансивере включён сплит, и трансивер отказывается его выключить</translation>
+    </message>
 </context>
 <context>
     <name>JttyMacroEditor</name>
@@ -6602,6 +6606,26 @@ Error(%2): %3</source>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>Команды режима: Tx/Rx Hz, рапорт, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>Показывает под кнопками блок команд компактного вида; панель частоты RX становится короче</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>Щёлкните, чтобы показать команды здесь, под кнопками.</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>Ещё…</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>Вид 1024 (основное для FT8)</translation>
+    </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="52"/>
         <location filename="../widgets/mainwindow.cpp" line="5356"/>
@@ -18703,13 +18727,13 @@ Later: you will be asked again at the next start.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18950"/>
-        <source>NBMODES looks only at the official releases on GitHub, at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>NBMODES смотрит только официальные выпуски на GitHub, при запуске, не чаще раза в день, без какого-либо токена. Пакет проверяется по отпечатку SHA-256; затем NBMODES спрашивает «Установить сейчас?» (никогда во время передачи) и перезапускается, когда станция простаивает.</translation>
+        <source>NBMODES looks only at the official releases on GitHub, at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>NBMODES смотрит только официальные выпуски на GitHub, при запуске, а затем каждые 24 часа, без какого-либо токена. Пакет проверяется по отпечатку SHA-256; затем NBMODES спрашивает «Установить сейчас?» (никогда во время передачи) и перезапускается, когда станция простаивает.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="19591"/>
-        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>Тестовая сборка: NBMODES смотрит только тестовые выпуски на GitHub (с меткой -dev), при запуске, не чаще раза в день, без какого-либо токена. Пакет проверяется по отпечатку SHA-256; затем NBMODES спрашивает «Установить сейчас?» (никогда во время передачи) и перезапускается, когда станция простаивает.</translation>
+        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>Тестовая сборка: NBMODES смотрит только тестовые выпуски на GitHub (с меткой -dev), при запуске, а затем каждые 24 часа, без какого-либо токена. Пакет проверяется по отпечатку SHA-256; затем NBMODES спрашивает «Установить сейчас?» (никогда во время передачи) и перезапускается, когда станция простаивает.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -29224,6 +29248,10 @@ PTT через CAT.</translation>
         <source>(saved in the system keychain)</source>
         <translation>(сохранён в системном хранилище ключей)</translation>
     </message>
+    <message>
+        <source>On the radio set the modulation input of the DATA mode in use to LAN (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD, factory setting ACC), otherwise it transmits without audio.</source>
+        <translation>На трансивере установите для входа модуляции используемого режима DATA значение LAN (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD, заводская настройка ACC), иначе передача пойдёт без звука.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanCore</name>
@@ -32054,6 +32082,38 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>sdrplay_api_Init: stream not started</source>
         <translation>sdrplay_api_Init: поток не запущен</translation>
     </message>
+    <message>
+        <source>Windows does not see the IC-7610 on the [USB 2] port: turn the radio on and connect its [USB 2] port directly to a USB 3 port of the PC, without a hub.</source>
+        <translation>Windows не видит IC-7610 на порту [USB 2]: включите трансивер и подключите его порт [USB 2] напрямую к порту USB 3 на PC, без хаба.</translation>
+    </message>
+    <message>
+        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
+        <translation>Windows видит IC-7610 на порту [USB 2], но драйвера для него нет. Выключите трансивер, отсоедините кабель [USB 2], установите пакет Icom USB I/Q (setup64.exe или setup32.exe для 32-битной Windows, в папке drivers\icom-ic7610-usb-iq программы NBMODES), снова подсоедините кабель и включите трансивер.</translation>
+    </message>
+    <message>
+        <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>Библиотека FTDI D3XX не найдена: скачайте её для этой системы с сайта FTDI (страница D3XX Drivers) и скопируйте %1 в /usr/local/lib или укажите путь к ней в поле «Файл или DLL» источника приёма SDR.</translation>
+    </message>
+    <message>
+        <source>close HDSDR or any other program that uses the I/Q of the IC-7610.</source>
+        <translation>закройте HDSDR или любую другую программу, использующую I/Q IC-7610.</translation>
+    </message>
+    <message>
+        <source>the radio answered NG.</source>
+        <translation>трансивер ответил NG.</translation>
+    </message>
+    <message>
+        <source>no answer; the IC-7610 needs firmware 1.20 or later.</source>
+        <translation>нет ответа; для IC-7610 нужна прошивка 1.20 или новее.</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q has stopped (radio off or USB cable unplugged?). NBMODES tries again every 5 seconds.</source>
+        <translation>IC-7610: поток I/Q остановился (трансивер выключен или отсоединён кабель USB?). NBMODES повторяет попытку каждые 5 секунд.</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q is back.</source>
+        <translation>IC-7610: поток I/Q восстановлен.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -33189,6 +33249,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>mode</source>
         <translation>режим</translation>
     </message>
+    <message>
+        <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
+        <translation>С IC-7610 центр — это диапазон Main радио, а частота дискретизации фиксирована: настройте радио рядом с каналами или уберите их из списка.</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>
@@ -33216,6 +33280,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>native CAT: split on the radio is not supported, choose Split Operation &quot;Fake It&quot;</source>
         <translation>родной CAT: сплит на радио не поддерживается, выберите Разнос частот VFO "Fake It"</translation>
+    </message>
+    <message>
+        <source>native CAT: split is on at the radio and it refuses to switch it off</source>
+        <translation>родной CAT: на радио включён сплит, и радио отказывается его выключить</translation>
     </message>
 </context>
 <context>

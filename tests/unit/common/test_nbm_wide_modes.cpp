@@ -299,6 +299,11 @@ private Q_SLOTS:
     QVERIFY2 (w3.contains ("DDS") && w3.contains ("channel 5 (24.915 MHz)") && !w3.contains ("Move the SDR centre"), qPrintable (w3));
     QVERIFY (!w.contains ("DDS"));
     // a 384000 S/s (il massimo del TCI) non si consiglia di alzare il campionamento
+    // voce 557: con l'IC-7610 niente consigli impossibili (centro = Main, campionamento fisso)
+    QString const w5 = outOfBandWarning (d, {4}, 13.114e6, 15.034e6, centreBy ("ic7610"));
+    QVERIFY2 (w5.contains ("Main band") && !w5.contains ("Move the SDR centre") && !w5.contains ("raise"), qPrintable (w5));
+    QCOMPARE (centreBy ("tci"), int (CentreByTci));
+    QCOMPARE (centreBy ("extio"), int (CentreByProgram));
     QString const w4 = outOfBandWarning (d, {4}, 13.882e6, 14.266e6, true);
     QVERIFY2 (w4.contains ("DDS") && !w4.contains ("raise"), qPrintable (w4));
     QVERIFY (w3.contains ("raise the TCI I/Q sample rate"));

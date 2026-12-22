@@ -1,4 +1,91 @@
-# Voce 0 – cambio della TX già in aria: quanto si decodifica ancora (misure dell'8/12)
+# Cambio della TX già in aria: quanto si decodifica ancora
+
+**Valgono le regole e le misure del 22/12 (voce 555), qui sotto.** Quelle dell'8/12 (voce 0), più avanti, restano come storia.
+
+# Voce 555 (22/12): l'operatore cambia sempre, a qualunque secondo
+
+IC8TEM: «iu1dof segnala che non è reattivo il programma nel cambio di call da chiamare in ft8: in effetti accade anche a
+me. mi serve cambio in corsa e togliere la regola dei 4,4sec a questo punto». E sul limite di 4,5 s della partenza a TX
+ferma: «Toglierlo del tutto» (sostituisce per il clic in FT8 la decisione del 6/12).
+
+## Dove nasceva il ritardo (registri verbosi di IC8TEM, 7-21/12)
+
+- 162 doppi clic su un'altra stazione a TX in corso: 162 cambi in aria entro circa 1 s, a qualunque secondo. Il tetto di
+  4,4 s non toccava i clic, solo i cambi automatici (4 rifiuti in due settimane, a 5,28, 5,38, 5,93 e 7,63 s). Ma a
+  schermo **non c'era nessun avviso** che il messaggio era cambiato.
+- 145 doppi clic su 857 hanno trovato la TX **ferma** oltre i 4,5 s: «TX non avviata», 15 secondi buoni di attesa. È
+  questa, quasi certamente, la «poca reattività» segnalata.
+
+## Cosa arriva a chi ascolta (il limite fisico)
+
+I simboli già andati portano il messaggio vecchio e non si possono richiamare. Numeri = decodifiche del messaggio NUOVO su 4
+file, WSJT-X 2.7 (`jt9`) / NBMODES; `ft8sim`, rumore bianco, DT 0.
+
+**Cambio da `K1ABC IC8TEM JN70` a `JA1XYZ IC8TEM JN70` (nominativi diversi):**
+
+| cambio a | JA1XYZ (la stazione scelta), -10 dB | JA1XYZ, -17 dB | un terzo, -10 dB | un terzo, -17 dB | messaggio vecchio |
+|---|---|---|---|---|---|
+| pulito | 4 / 4 | 4 / 4 | 4 / 4 | 4 / 4 | — |
+| 3 s | 4 / 4 | 4 / 4 | 4 / 4 | 1 / 3 | mai |
+| 4 s | 4 / 4 | 4 / 4 | 2 / 4 | 0 / 1 | mai |
+| 5 s | 4 / 4 | 4 / 4 | 0 / 4 | 0 / 0 | mai |
+| 6 s | 4 / 4 | 4 / 4 | 0 / 4 | 0 / 0 | mai |
+| 7 s | 4 / 4 | 4 / 4 | 0 / 0 | 0 / 0 | mai |
+| 9 s | non misurato | non misurato | 0 / 0 | 0 / 0 | mai |
+| 11 s | non misurato | non misurato | 0 / 0 | 0 / 0 | 4 / 4 |
+
+La stazione scelta fa meglio di un terzo perché il suo decoder usa il proprio nominativo come aiuto (decodifiche «a2», «AP»
+acceso di serie). Con il rapporto al posto del locatore (`JA1XYZ IC8TEM -12`) a -17 dB scende prima: 4 s 4 / 4, 5 s 3 / 4,
+6 s 2 / 4, 7 s 2 / 3. Dal CQ a `K1ABC IC8TEM -05`: K1ABC 4 / 4 fino a 7 s, 0 a 9 s; un terzo 4 / 4 a 3 s (-17: 3 / 4),
+0 / 4 a 4 s (-17: 1 / 4), poi quasi niente.
+
+**Stesso QSO** (`-05` → `RR73`, `JN70` → `R-12`), chi ascolta è K1ABC: a -10 dB 4 / 4 fino a 7 s; a -17 dB 4 / 4
+fino a 5 s, 3 / 4 a 6 s, poi 1-2 / 4 a 7 s; 0 a 9 s.
+
+**FT4**, nominativi diversi, un terzo, -10 dB: 3 / 3 a 2,0 e 2,5 s, 0 / 0 a 3,0 s; -13 dB 1 / 1 già a 1,5 s.
+
+## Le alternative provate
+
+- **Continuare con l'onda nuova dal punto in corso** (scelta): è quella della tabella.
+- **Silenzio al posto dei simboli sbagliati**: quelli già andati non si possono togliere; fermarsi e basta fino al periodo dopo
+  dà 0 su 4 del nuovo a qualunque istante. Mai meglio.
+- **Simboli mancanti** (TX ferma che parte tardi, nessun messaggio vecchio in aria), un terzo che ascolta: 4 / 4 a 3 e 4 s; a
+  5 s 4 / 4 (-17: 2 / 4); a 6 s 1 / 2 (-17: 0 / 1); a 7 s niente. Meglio dei simboli sbagliati: per questo un clic a TX ferma
+  conviene farlo partire subito.
+
+## Regole scritte (`widgets/NbmTxSwitch.hpp`)
+
+| Caso | FT8 | FT4 |
+|---|---|---|
+| Scelta dell'**operatore**, TX in corso | sempre, a qualunque secondo | sempre, a qualunque secondo |
+| Clic dell'**operatore**, TX ferma, nel suo periodo | sempre, finché resta un simbolo utile (circa 11 s) | entro 1,8 s, come prima |
+| Cambio **automatico**, stesso QSO | fino a 5,0 s (prima 4,4) | fino a 2,5 s (prima 2,1) |
+| Cambio **automatico**, nominativi diversi | fino a 4,0 s (prima 2,0) | fino a 2,0 s (prima 1,5) |
+| Cambio automatico con SMSG per quella stazione | mai | mai |
+| Partenza **automatica** a TX ferma | entro 4,5 s, come prima | entro 1,8 s, come prima |
+
+- Oltre il limite un cambio automatico rovinerebbe un messaggio che stava arrivando bene: il vecchio finisce, il nuovo parte
+  al periodo dopo. Dal 22/12 vale anche per l'auto-sequenza normale sui PC lenti, quando la decodifica finisce a TX partita.
+- In FT4 il clic a TX in corso cambiava già a qualunque secondo e resta così. La partenza tardiva in FT4 resta a 1,8 s: un
+  periodo dura 7,5 s e a 2,5 s un messaggio tagliato si decodifica già solo a metà.
+- L'operatore vede subito il cambio: barra di stato, casella gialla, riga gialla in Frequenza RX.
+- **Registro**: un RR73/73 entrato in aria a periodo iniziato si registra a fine TX, coi dati presi in quel momento; se è entrato
+  troppo tardi vale quello intero del periodo dopo. Se si interrompe (altra stazione, Halt, watchdog) decide la conferma del
+  corrispondente, come nella voce 225: ha già mandato RR73, RRR o 73 dopo il mio R+rapporto → si registra lo stesso; non ancora →
+  resta fuori, e si registra se la conferma arriva entro 10 minuti. Una volta sola (guardia V11), anche per gli slot della MA.
+  Un RR73 partito a inizio periodo va nel log subito (decisione del 9/12, voce 5): se poi si passa a un altro, resta nel log.
+- **Split**: a metà TX il dial non si muove; se la frequenza audio nuova uscirebbe da 300-2700 Hz si resta su quella in aria.
+
+## Attenzione al banco
+
+I decoder ricordano i messaggi già sentiti («a7»): misurando in fila file dello stesso QSO si decodifica anche a 8 s, ma è
+memoria. Fra una misura e l'altra ci vuole un file di **solo rumore** (uno tutto a zero viene saltato e non svuota niente), e
+le righe «a7» si scartano. Inoltre `jt9` da riga di comando si crede **K1ABC** se non gli si passa `-c`: i file diretti a
+K1ABC hanno l'aiuto «a2». Le misure dell'8/12 non ne tenevano conto e possono essere ottimistiche.
+
+Limiti delle prove: 4 file per punto, rumore bianco senza fading né QRM. Manca la prova in aria con la radio.
+
+# Voce 0 – misure dell'8/12
 
 ## Cosa succede in aria
 

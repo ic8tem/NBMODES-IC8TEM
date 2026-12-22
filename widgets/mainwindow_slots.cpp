@@ -82,6 +82,14 @@ void MainWindow::on_monitorButton_clicked (bool checked)
   if (!m_transmitting) {
     if (checked)
       {
+        // IC8TEM-Claude (22/12, voce 572): Monitor acceso senza radio e riacceso dal programma (OK delle Impostazioni che
+        // cambia l'audio): solo l'audio, senza mettere in coda una QRG per una radio che non ha mai risposto
+        if (m_nbmMonitorNoRig.active ())
+          {
+            monitor (true);
+            if (m_mode == "Echo") m_echoRunning = false;
+            return;
+          }
         if (m_config.radio_mode_yielded ())
           {
             applyMonitorEffects (true, false);
@@ -120,13 +128,14 @@ void MainWindow::applyMonitorEffects (bool checked, bool restored)
       else
         on_RxFreqSpinBox_valueChanged (ui->RxFreqSpinBox->value ());
     }
-  m_config.sync_transceiver (true, checked);
+  if (!m_nbmMonitorNoRig.active ()) m_config.sync_transceiver (true, checked);   // voce 572: nessun comando senza radio
   if (m_mode == "Echo") m_echoRunning = false;
   check_button_color ();
 }
 
 void MainWindow::on_autoButton_clicked (bool checked)
 {
+  if (checked) nbmTxNoteClick ("Abilita TX");   // voce 555
   setAutoTxEnabled (checked, TxControlOrigin::Local);
 }
 
@@ -169,6 +178,7 @@ bool MainWindow::prepareAutoTxEnable (TxControlOrigin origin, TxEnableIntent int
   cancelRigTune ();
   if (m_config.prepare_radio_mode ()) return true;
   updateRadioModeStatus ();
+  if (origin == TxControlOrigin::Local) nbmNoRigTxNote ();   // voce 572
   return false;
 }
 
@@ -335,6 +345,7 @@ void MainWindow::on_ClrAvgButton_clicked()
 {
   m_nclearave=1;
   if (m_mode == "Q65") m_q65ClearAveragesPending = true;
+  if (m_mode == "JT65") m_jt65ClearAveragesPending = true;   // voce 558: vale anche se la prossima decodifica salta
   if(m_mode=="Echo") {
     echocom_.nsum=0;
     m_echoGraph->clearAvg();
@@ -376,6 +387,7 @@ void MainWindow::on_txb1_clicked()
     m_QSOProgress = REPLYING;
     ui->txrb1->setChecked(true);
     if(m_transmitting) m_restart=true;
+    if (m_auto) nbmTxNoteClick ("Tx1");   // voce 555
   }
   else {
     on_txb2_clicked ();
@@ -389,6 +401,7 @@ void MainWindow::on_txb2_clicked()
     m_QSOProgress = REPORT;
     ui->txrb2->setChecked(true);
     if(m_transmitting) m_restart=true;
+    if (m_auto) nbmTxNoteClick ("Tx2");   // voce 555
 }
 
 void MainWindow::on_txb3_clicked()
@@ -398,6 +411,7 @@ void MainWindow::on_txb3_clicked()
     m_QSOProgress = ROGER_REPORT;
     ui->txrb3->setChecked(true);
     if(m_transmitting) m_restart=true;
+    if (m_auto) nbmTxNoteClick ("Tx3");   // voce 555
 }
 
 void MainWindow::on_txb4_clicked()
@@ -407,6 +421,7 @@ void MainWindow::on_txb4_clicked()
     m_QSOProgress = ROGERS;
     ui->txrb4->setChecked(true);
     if(m_transmitting) m_restart=true;
+    if (m_auto) nbmTxNoteClick ("Tx4");   // voce 555
 }
 
 void MainWindow::on_txb5_clicked()
@@ -416,12 +431,14 @@ void MainWindow::on_txb5_clicked()
     m_QSOProgress = SIGNOFF;
     ui->txrb5->setChecked(true);
     if(m_transmitting) m_restart=true;
+    if (m_auto) nbmTxNoteClick ("Tx5");   // voce 555
 }
 
 void MainWindow::on_txb6_clicked()
 {
   cancelAutomaticCQSelection ();
   selectTx6Message ();
+  if (m_auto) nbmTxNoteClick ("Tx6");   // voce 555
 }
 
 void MainWindow::selectTx6Message ()
@@ -620,6 +637,7 @@ void MainWindow::setTuneEnabled (bool checked, TxControlOrigin origin)
     {
       ui->tuneButton->setChecked (false);
       updateRadioModeStatus ();
+      if (origin == TxControlOrigin::Local) nbmNoRigTxNote ();   // voce 572
       return;
     }
   if (checked) m_autoRespondPeriodState.disarm();
@@ -722,6 +740,8 @@ void MainWindow::requestTxStop (TxEvidence::TxStopReason reason)
   nbmRepeatReset ();   // IC8TEM-Claude (5/12 notte): dopo uno stop le ripetizioni ripartono da capo
   // IC8TEM-Claude (8/12, voce 0): RR73 cambiato in aria e TX fermata prima della fine: niente registrazione
   if (m_transmitting || g_iptt == 1) nbmTxSwitchTxEnded (true);
+  nbmTxSwitchMaDrop ();          // voce 555: gli RR73 della MA non ancora partiti
+  nbmTxSwitchFlushOwed ({});     // e i QSO gia' confermati col mio 73 interrotto vanno nel registro
   if (reason == TxEvidence::TxStopReason::UserHalt)
     endQsoRepeat (QsoRepeatEnd::OperatorStop);
   else endQsoRepeat (QsoRepeatEnd::Fault);
@@ -731,6 +751,7 @@ void MainWindow::requestTxStop (TxEvidence::TxStopReason reason)
   // IC8TEM-Claude (4/12, revisione): stop vero (Halt, errore, DX occupato): Caccia e MA non riaccendono la TX.
   // Non in noteTxStopReason: li' passano anche gli errori audio solo segnalati, con la TX che continua.
   m_nbmHuntTxBlocked = m_nbmMaHalt = true;
+  m_nbmTxClickPeriod = -1;   // voce 555: dopo uno stop serve un clic nuovo
   bool const pending_start = m_tx_when_ready || ptt1Timer.isActive ();
   m_tx_when_ready = false;
   ptt1Timer.stop ();

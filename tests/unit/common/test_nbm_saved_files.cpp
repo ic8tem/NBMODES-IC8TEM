@@ -1,5 +1,7 @@
 // IC8TEM-Claude (17/12, voce 458): la pulizia dei file salvati tocca solo i nomi del programma (widgets/NbmSavedFiles.hpp)
 #include <QtTest/QtTest>
+#include <QSettings>
+#include <QTemporaryDir>
 
 #include "widgets/NbmSavedFiles.hpp"
 
@@ -72,6 +74,54 @@ private:
     QVERIFY (!removableAutomatic (QStringLiteral ("241209_120000.wav"), old, now, 0));
     // la pulizia dei 30 giorni (voce 458) resta solo sui nomi di WSJT-X
     QVERIFY (!removable (QStringLiteral ("241209_120000_07.5s.wav"), now.addDays (-40), now, 30));
+  }
+
+  // voce 514: i 7 giorni di serie al primo livello dell'ini, una volta sola, senza toccare la scelta dell'operatore
+  Q_SLOT void defaultKeepDaysReachTheTopLevel_data ()
+  {
+    QTest::addColumn<bool> ("inUse");      // profilo gia' avviato con la versione di prima
+    QTest::addColumn<int> ("chosen");      // -1 = mai scelto nel menu File
+    QTest::addColumn<int> ("days");
+    QTest::addColumn<bool> ("waits");
+    QTest::newRow ("PC nuovo") << false << -1 << 7 << false;
+    QTest::newRow ("gia' in uso, mai scelto") << true << -1 << 7 << true;
+    QTest::newRow ("gia' in uso, «Per sempre» scelto") << true << 0 << 0 << false;
+    QTest::newRow ("gia' in uso, 30 giorni scelti") << true << 30 << 30 << false;
+  }
+  Q_SLOT void defaultKeepDaysReachTheTopLevel ()
+  {
+    using namespace nbm::savedfiles;
+    QFETCH (bool, inUse);
+    QFETCH (int, chosen);
+    QFETCH (int, days);
+    QFETCH (bool, waits);
+    QTemporaryDir dir;
+    QVERIFY (dir.isValid ());
+    auto const path = dir.filePath (QStringLiteral ("prova.ini"));
+    QDate const today {2026, 12, 22};
+    {
+      QSettings settings {path, QSettings::IniFormat};
+      if (inUse)
+        {
+          settings.beginGroup (QStringLiteral ("Common"));   // come scriveva la 1.12.0
+          settings.setValue (QStringLiteral ("NBM/WavOnByDefault"), true);
+          settings.setValue (QStringLiteral ("NBM/WavKeepDays"), 7);
+          settings.endGroup ();
+        }
+      if (chosen >= 0) settings.setValue (QStringLiteral ("NBM/WavKeepDays"), chosen);
+      QCOMPARE (settings.value (QStringLiteral ("NBM/WavKeepDays"), 0).toInt (), qMax (0, chosen));   // il difetto
+      QCOMPARE (applyDefaultKeepDays (settings, today), chosen < 0);
+    }
+    {
+      QSettings settings {path, QSettings::IniFormat};
+      QCOMPARE (settings.value (QStringLiteral ("NBM/WavKeepDays"), 0).toInt (), days);
+      QCOMPARE (pruneWaits (settings, today), waits);
+      QVERIFY (!pruneWaits (settings, today.addDays (1)));   // dal giorno dopo si pulisce
+      // l'operatore sceglie «Per sempre»: agli avvii dopo non si riscrive niente
+      settings.setValue (QStringLiteral ("NBM/WavKeepDays"), 0);
+      QVERIFY (!applyDefaultKeepDays (settings, today.addDays (1)));
+      QCOMPARE (settings.value (QStringLiteral ("NBM/WavKeepDays"), 7).toInt (), 0);
+    }
   }
 };
 

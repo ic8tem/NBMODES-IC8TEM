@@ -221,6 +221,15 @@ void TestDecoderProcessSupervisor::missingHandshakeFailsAtTheFiveSecondDeadline 
   QCOMPARE (harness.supervisor.phase (), DecoderProcessSupervisor::Phase::Failed);
   QCOMPARE (harness.transport.startupFailures, 1);
   QCOMPARE (harness.ready.count (), 0);
+  // IC8TEM-Claude (22/12, voce 551): fuori da Windows l'avvio dopo aspetta il doppio; decoder pronto, da capo
+  QCOMPARE (harness.supervisor.startLimit (), 5000);
+#ifdef Q_OS_WIN
+  QCOMPARE (harness.supervisor.currentStartLimit (), 5000);
+#else
+  QCOMPARE (harness.supervisor.currentStartLimit (), 10000);
+#endif
+  harness.supervisor.markReady ();
+  QCOMPARE (harness.supervisor.currentStartLimit (), 5000);
 }
 
 // IC8TEM-Claude (9/12, voce 89): con la CPU al 100 % il decoder puo' metterci piu' di 5 s a rispondere.

@@ -454,6 +454,190 @@ private slots:
     QCOMPARE(finalState(plan, snapshot).txMessage, expectedTx);
   }
 
+  // IC8TEM-Claude (22/12, voce 575): riga del Motore sensibile, «?» in colonna 37. Il messaggio non risulta standard e un
+  // «73» di terzi entro 25 Hz passava per testo libero di saluto: Tx5 e QSO chiuso. Ora chiude solo se e' del mio DX per me
+  void doubtfulSignoffOnlyFromMyDx_data()
+  {
+    QTest::addColumn<QString>("payload");
+    QTest::addColumn<QString>("suffix");
+    QTest::addColumn<bool>("closes");
+    QTest::newRow("third-party-73") << "EA8TST DL1TST 73" << "?" << false;
+    QTest::newRow("third-party-rr73") << "EA8TST DL1TST RR73" << "?" << false;
+    QTest::newRow("third-party-portable") << "EA8TST/P DL1TST 73" << "?" << false;
+    QTest::newRow("third-party-late") << "EA8TST DL1TST 73" << "? (L)" << false;
+    QTest::newRow("dx-to-other") << "K9XYZ W1AW RR73" << "?" << false;
+    QTest::newRow("free-text") << "TNX QSO 73" << "?" << false;
+    QTest::newRow("free-text-61") << "TNX BOB 73 GL" << "?" << false;
+    QTest::newRow("third-party-hash") << "<EA8TST> DL1TST/P 73" << "?" << false;
+    QTest::newRow("unresolved-recipient") << "<...> W1AW RR73" << "?" << false;
+    QTest::newRow("unresolved-sender") << "K1ABC <...> RR73" << "?" << false;
+    QTest::newRow("other-to-me-73") << "K1ABC DL1TST 73" << "?" << false;
+    QTest::newRow("other-to-me-rr73") << "K1ABC DL1TST RR73" << "?" << false;
+    QTest::newRow("other-dual") << "K1ABC RR73; W2XX <DL1TST> -10" << "?" << false;
+    // dal mio DX per me: come prima, chiude (bloccarla perderebbe i QSO deboli)
+    QTest::newRow("mine-73") << "K1ABC W1AW 73" << "?" << true;
+    QTest::newRow("mine-rr73") << "K1ABC W1AW RR73" << "?" << true;
+    QTest::newRow("mine-rrr-not-followed-as-before") << "K1ABC W1AW RRR" << "?" << false;
+    QTest::newRow("mine-rr73-hash") << "K1ABC <W1AW/P> RR73" << "?" << true;
+    QTest::newRow("mine-rr73-late") << "K1ABC W1AW RR73" << "?  (L)" << true;
+    // a priori con «?» («IK0NHT IU2SMA RR73 ? a3», 14/12 18:58:29, vero): messaggio standard, si segue come in WSJT-X
+    QTest::newRow("ap-rr73") << "K1ABC W1AW RR73" << "? a3" << true;
+    QTest::newRow("ap-rrr") << "K1ABC W1AW RRR" << "? a3" << true;
+    QTest::newRow("ap-rr73-hash") << "K1ABC <W1AW/P> RR73" << "? a4" << true;
+    QTest::newRow("ap-dual") << "K1ABC RR73; W2XX <W1AW> -10" << "? a3" << true;
+    QTest::newRow("ap-third-party") << "EA8TST DL1TST 73" << "? a3" << false;
+    // controprove: le righe sicure come prima
+    QTest::newRow("sure-third-party") << "EA8TST DL1TST 73" << "" << false;
+    QTest::newRow("sure-third-party-hash") << "<EA8/DL1TST> F5ABC 73" << "" << false;
+    QTest::newRow("sure-free-text") << "TNX QSO 73" << "" << true;
+    QTest::newRow("sure-dual") << "K1ABC RR73; W2XX <W1AW> -10" << "" << true;
+    QTest::newRow("sure-rr73") << "K1ABC W1AW RR73" << "" << true;
+    QTest::newRow("sure-rrr") << "K1ABC W1AW RRR" << "" << true;
+    QTest::newRow("sure-ap") << "K1ABC W1AW RR73" << "  a4" << true;
+    QTest::newRow("sure-late") << "K1ABC W1AW RR73" << "  (L)" << true;
+    QTest::newRow("sure-hash") << "<K1ABC> W1AW/P RR73" << "" << true;
+    QTest::newRow("sure-dx-hash") << "K1ABC <W1AW/P> RR73" << "" << true;
+  }
+
+  void doubtfulSignoffOnlyFromMyDx()
+  {
+    QFETCH(QString, payload);
+    QFETCH(QString, suffix);
+    QFETCH(bool, closes);
+    DecodedText const line {"060515 -10  0.3 1500 ~  " + payload.leftJustified(36) + suffix};
+    QCOMPARE(line.isLowConfidence(), suffix.startsWith('?'));
+    for (auto const progress : {QsoProgress::RogerReport, QsoProgress::Rogers}) {
+      auto snapshot = baseSnapshot();
+      snapshot.qsoProgress = progress;
+      snapshot.selectedTxMessage = progress == QsoProgress::Rogers ? 4 : 3;
+      snapshot.autoEnabled = true;
+      snapshot.autoSequenceEnabled = true;
+      snapshot.loggingEnabled = true;
+      snapshot.selectionOrigin = DecodedMessageReaction::SelectionOrigin::Synthetic;
+      auto const admission = DecodedMessageReaction::planAutoSequence(
+        line, snapshot, DecodedMessageReaction::AutoSequencePhase::StandardDecode, 25, 50);
+      bool const admitted = hasEffect(admission, Effect::Kind::ProcessSyntheticMessageNow);
+      auto const reaction = DecodedMessageReaction::planProcessMessage(line, snapshot);
+      QCOMPARE(admitted && (finalState(reaction, snapshot).progress == QsoProgress::Signoff
+                            || hasEffect(reaction, Effect::Kind::RequestLogQso)), closes);
+      if (!closes) {
+        // anche se arriva al piano per altra via (Multi Answer, Caccia): niente chiusura, niente registro
+        QVERIFY(!DecodedMessageReaction::isDoubtfulForeignSignoff(line, "K1ABC", "W1AW") || reaction.effects.isEmpty());
+        QVERIFY(!hasEffect(reaction, Effect::Kind::RequestLogQso));
+      }
+    }
+  }
+
+  // chi parla e a chi, riletto senza il «?» (usato anche da Hound, voce 237 e conferma del QSO in sospeso)
+  void doubtfulForeignSignoff()
+  {
+    auto const foreign = [] (QString const& payload, QString const& suffix = "?") {
+      return DecodedMessageReaction::isDoubtfulForeignSignoff(
+        DecodedText {"060515 -10  0.3 1500 ~  " + payload.leftJustified(36) + suffix}, "K1ABC/P", "W1AW");
+    };
+    QVERIFY(foreign("EA8TST DL1TST 73"));
+    QVERIFY(foreign("K1ABC DL1TST RR73"));
+    QVERIFY(foreign("W1AW K1ABC 73"));
+    QVERIFY(foreign("K1ABC RR73; W2XX <DL1TST> -10"));
+    QVERIFY(foreign("W2XX RR73; K1ABC <W1AW> -10"));
+    QVERIFY(foreign("TNX BOB 73 GL"));
+    QVERIFY(!foreign("K1ABC W1AW RR73"));
+    QVERIFY(!foreign("<K1ABC> W1AW/P 73"));
+    QVERIFY(!foreign("K1ABC RR73; W2XX <W1AW> -10"));
+    QVERIFY(!foreign("EA8TST DL1TST R-12"));       // non e' un saluto
+    QVERIFY(!foreign("EA8TST DL1TST 73", "? a3")); // a priori: regole di sempre
+    QVERIFY(!foreign("EA8TST DL1TST 73", ""));
+  }
+
+  // il 73 sicuro del DX dopo il mio RR73
+  void sureFinal73AfterRogers()
+  {
+    auto snapshot = baseSnapshot();
+    snapshot.qsoProgress = QsoProgress::Rogers;
+    snapshot.selectedTxMessage = 4;
+    snapshot.loggingEnabled = true;
+    snapshot.selectionOrigin = DecodedMessageReaction::SelectionOrigin::Synthetic;
+    auto const line = [] (QString const& mark) {
+      return DecodedText {"060515 -10  0.3 1500 ~  " + QString {"K1ABC W1AW 73"}.leftJustified(36) + mark};
+    };
+    QVERIFY(hasEffect(DecodedMessageReaction::planProcessMessage(line(""), snapshot), Effect::Kind::RequestLogQso));
+  }
+
+  // IC8TEM-Claude (22/12, voce 582): il clic dell'operatore su una riga col «?» vale come sulla stessa riga sicura; le scelte
+  // automatiche no (tabella della sessione 561)
+  void doubtfulLineChosenByOperator_data()
+  {
+    QTest::addColumn<QString>("payload");
+    QTest::addColumn<QString>("partner");
+    QTest::addColumn<int>("tx");
+    QTest::newRow("cq") << "CQ DL1TST JO31" << "DL1TST" << 1;
+    QTest::newRow("cq-dx") << "CQ DX DL1TST JO31" << "DL1TST" << 1;
+    QTest::newRow("cq-no-grid") << "CQ DL1TST" << "DL1TST" << 1;
+    QTest::newRow("cq-portable") << "CQ DL1TST/P JO31" << "DL1TST/P" << 1;
+    QTest::newRow("other-73") << "EA8TST DL1TST 73" << "DL1TST" << 1;
+    QTest::newRow("other-rr73") << "EA8TST DL1TST RR73" << "DL1TST" << 1;
+    QTest::newRow("other-report") << "EA8TST DL1TST R-12" << "DL1TST" << 1;
+    QTest::newRow("other-73-hash") << "<EA8TST> DL1TST/P 73" << "DL1TST/P" << 1;
+    QTest::newRow("calls-me") << "K1ABC DL1TST -12" << "DL1TST" << 3;
+    QTest::newRow("my-dx-rr73") << "K1ABC W1AW RR73" << "" << 5;
+    QTest::newRow("my-dx-roger") << "K1ABC W1AW R-12" << "" << 4;
+  }
+
+  void doubtfulLineChosenByOperator()
+  {
+    using Origin = DecodedMessageReaction::SelectionOrigin;
+    QFETCH(QString, payload);
+    QFETCH(QString, partner);
+    QFETCH(int, tx);
+    auto const line = [&] (QString const& mark) {
+      return DecodedText {"060515 -10  0.3 1500 ~  " + payload.leftJustified(36) + mark};
+    };
+    QVERIFY(DecodedMessageReaction::isDoubtfulText(line("?")));
+    auto const sure = DecodedMessageReaction::withoutDoubtMark(line("?"));
+    QVERIFY(sure.isStandardMessage());
+    QVERIFY(!sure.isLowConfidence());
+    QCOMPARE(sure.frequencyOffset(), 1500);
+    // il doppio clic taglia la riga a 61 caratteri: di «? a3» resta il solo «?»
+    QCOMPARE(DecodedMessageReaction::withoutDoubtMark(DecodedText {line("? a3").string().left(61)}).message(), sure.message());
+
+    auto snapshot = baseSnapshot();
+    snapshot.qsoProgress = QsoProgress::RogerReport;
+    snapshot.selectedTxMessage = 3;
+    for (auto const origin : {Origin::ManualLeftPane, Origin::ManualRightPane, Origin::Udp}) {
+      snapshot.selectionOrigin = origin;
+      snapshot.doubleClicked = true;
+      auto const plan = DecodedMessageReaction::planProcessMessage(line("?"), snapshot);
+      auto const same = DecodedMessageReaction::planProcessMessage(line(""), snapshot);
+      QCOMPARE(plan.disposition, DecodedMessageReaction::ReactionDisposition::Reacted);
+      QCOMPARE(finalState(plan, snapshot).txMessage, tx);
+      QCOMPARE(textEffect(plan, Effect::Kind::SetDxCall), partner);
+      QCOMPARE(plan.effects.size(), same.effects.size());
+      QCOMPARE(finalState(same, snapshot).txMessage, tx);
+    }
+    // Caccia, Wait and Pounce, Multi Answer: la riga dubbia non fa scegliere nessuna stazione
+    for (auto const origin : {Origin::None, Origin::Synthetic, Origin::AutomaticSelection}) {
+      snapshot.selectionOrigin = origin;
+      snapshot.doubleClicked = origin == Origin::AutomaticSelection;
+      auto const plan = DecodedMessageReaction::planProcessMessage(line("?"), snapshot);
+      QVERIFY(line("?").isLowConfidence());   // su questo la scartano Caccia, Ricercati, avvisi e PSK Reporter
+      QVERIFY(textEffect(plan, Effect::Kind::SetDxCall).isEmpty());
+      if (!partner.isEmpty()) QCOMPARE(plan.disposition, DecodedMessageReaction::ReactionDisposition::NoReaction);
+    }
+  }
+
+  // il suo clic su un RR73 dubbio del DX vale come prima
+  void doubtfulSignoffClickAsBefore()
+  {
+    auto snapshot = baseSnapshot();
+    snapshot.qsoProgress = QsoProgress::RogerReport;
+    snapshot.selectedTxMessage = 3;
+    snapshot.selectionOrigin = DecodedMessageReaction::SelectionOrigin::ManualRightPane;
+    snapshot.doubleClicked = true;
+    DecodedText const line {"060515 -10  0.3 1500 ~  " + QString {"K1ABC W1AW RR73"}.leftJustified(36) + "?"};
+    QVERIFY(line.isLowConfidence());
+    QCOMPARE(finalState(DecodedMessageReaction::planProcessMessage(line, snapshot), snapshot).txMessage, 5);
+  }
+
   // la sequenza vera di IW2DNI: RR73 con il 73 saltato (Tx6), doppio clic sull'RR73 (Tx5), poi l'RR73 del DX a un
   // altro: il Tx5 resta
   void skip73ThenDoubleClickThenDxToOther()

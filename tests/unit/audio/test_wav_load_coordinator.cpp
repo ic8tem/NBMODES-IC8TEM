@@ -1,9 +1,11 @@
 #include <QtTest>
 
 #include <atomic>
+#include <new>
 
 #include <QCoreApplication>
 #include <QEventLoop>
+#include <QRegularExpression>
 #include <QSemaphore>
 #include <QThread>
 
@@ -109,6 +111,27 @@ private:
     coordinator.waitForFinished ();
     QTRY_VERIFY_WITH_TIMEOUT (!coordinator.isLoading (), 5000);
     QCOMPARE (result_count, 2);
+  }
+
+  // IC8TEM-Claude (22/12, voce 551, seconda revisione): lettura caduta per la memoria. L'attesa alla chiusura rilanciava
+  // l'eccezione, anche dal distruttore (std::terminate)
+  Q_SLOT void failed_load_does_not_throw_at_shutdown ()
+  {
+    QRegularExpression const note {"^Lettura del WAV: il lavoro in sottofondo era finito con un errore"};
+    bool escaped {false};
+    {
+      WavLoadCoordinator coordinator;
+      QVERIFY (coordinator.start ([] () -> WavLoadCoordinator::Result {throw std::bad_alloc {};}));
+      QTest::ignoreMessage (QtWarningMsg, note);
+      try {coordinator.waitForFinished ();}
+      catch (...) {escaped = true;}
+      QTRY_VERIFY_WITH_TIMEOUT (!coordinator.isLoading (), 5000);
+      QVERIFY (coordinator.result ());
+      QVERIFY (!coordinator.result ()->valid);
+      QTest::ignoreMessage (QtWarningMsg, note);   // quella del distruttore
+    }
+    QVERIFY (!escaped);
+    QVERIFY (!dec_data_input_blocked ());
   }
 };
 

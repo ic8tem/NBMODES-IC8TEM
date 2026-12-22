@@ -35,6 +35,14 @@ namespace nbm
       return re.match (rawLine).hasMatch ();
     }
 
+    // IC8TEM-Claude (22/12, voce 558, DK5EW): con le funzioni VHF il JT65 scrive a ogni periodo anche il solo
+    // sincronismo trovato, senza messaggio («1747 -30  4.9 1606 ##», come WSJT-X e MSHV). La riga resta a video ma
+    // non e' una decodifica: non va nel conto ne' nel DT medio (la foto di DK5EW mostrava «1 Decodes · DT Ø +4.90»)
+    inline bool syncOnly (QString const& mode, QString const& message)
+    {
+      return mode == QLatin1String ("JT65") && message.trimmed ().isEmpty ();
+    }
+
     inline bool suspicious (bool emeActive, QString const& rawLine, double dt)
     {
       return emeActive && std::isfinite (dt) && std::fabs (dt - expectedDt) > tolerance && assisted (rawLine);

@@ -21,6 +21,88 @@ namespace nbm
   {
     static constexpr qint64 kStallMs = 5000;   // IC8TEM: «Avviso dopo 5 s»
 
+    // IC8TEM-Claude (20/12, voce 551, IK0LYL: dopo uno stop del Mac errore sulla porta USB): un solo errore della
+    // scheda di ricezione (IOError/OpenError/FatalError di CoreAudio, al risveglio o con un codec USB che sparisce)
+    // azzerava il dispositivo scelto in Configuration (invalidate_audio_input_device): da li' il riavvio ogni 5 s si
+    // spegneva da solo (soundcard = false), anche la riapertura dopo lo stop saltava la scheda, e la ricezione restava
+    // muta fino alle Impostazioni. Sul Mac il dispositivo resta: la riapertura lo ritrova per nome (pickByName) anche
+    // se macOS gli ha dato un altro identificativo. Su Windows e Linux come prima (eredita' di WSJT-X).
+    inline constexpr bool invalidateInputOnError ()
+    {
+#ifdef Q_OS_MACOS
+      return false;
+#else
+      return true;
+#endif
+    }
+
+    // IC8TEM-Claude (22/12, voce 551, seconda revisione): dove la scheda resta scelta dopo un errore (Mac) la si cerca
+    // sempre per nome, anche quella di trasmissione: dopo uno stop o un cavo staccato e riattaccato macOS le da' un altro
+    // identificativo, e con quello vecchio ogni TX falliva fino alle Impostazioni. Una scheda che non c'e' non si apre
+    inline constexpr bool cardsByName () {return !invalidateInputOnError ();}
+
+    // IC8TEM-Claude (22/12, voce 551, seconda revisione): sul Mac QAudioInput::stop (), e start () su uno stream aperto,
+    // chiede la fermata al thread di CoreAudio e aspetta la sua prossima chiamata senza limite di tempo (sorgente di Qt
+    // 5.15.18, coreaudioinput.mm, audioThreadStop; l'uscita audio aspetta al massimo 500 ms). Una scheda USB sparita, per
+    // il cavo o per uno stop del Mac, non chiama piu': la riapertura (ogni 5 s, o al risveglio) avrebbe fermato per sempre
+    // il thread dell'audio, con RX e TX mute e NBMODES che non si chiude piu'. Percio' li' prima si guarda se la scheda
+    // consegna ancora; se no lo stream si butta via senza stop (), che non aspetta. Su Windows e Linux non serve
+    inline constexpr bool stopWaitsForCard ()
+    {
+#ifdef Q_OS_MACOS
+      return true;
+#else
+      return false;
+#endif
+    }
+
+    static constexpr int kCardProbeMs = 500;      // la scheda chiama ogni 10-90 ms; stesso limite dell'uscita audio di Qt
+    static constexpr int kCardProbeStepMs = 5;
+
+    // IC8TEM-Claude (22/12, voce 551, terza revisione): Qt sul Mac tiene un anello di 4 periodi (85-170 ms;
+    // coreaudioinput.mm: dopo open () bufferSize () e' il periodo). Se il thread dell'audio e' in ritardo (Mac carico) si
+    // riempie: la scheda chiama lo stesso ma non entra piu' niente, e il conto resta fermo. Lo svuota solo quel thread, cioe'
+    // chi sta guardando: una scheda viva passava per sparita
+    inline constexpr bool ringIsFull (int bytesReady, int periodBytes)
+    {
+      return periodBytes > 0 && bytesReady >= 4 * periodBytes;
+    }
+
+    // processed: quanto ha consegnato la scheda finora (QAudioInput::processedUSecs); sleep: attesa in ms. Vero appena il
+    // conto cambia, falso se resta fermo per kCardProbeMs, o subito se l'anello e' pieno (guardare non serve). Falso non
+    // vuol dire per forza sparita: chi chiude lo stream per questo lo riapre appena serve
+    template <typename Processed, typename Sleep>
+    bool cardAnswers (Processed processed, Sleep sleep, bool ringFull = false)
+    {
+      if (ringFull) return false;
+      auto const before = processed ();
+      for (int waited = 0; waited < kCardProbeMs; waited += kCardProbeStepMs)
+        {
+          sleep (kCardProbeStepMs);
+          if (processed () != before) return true;
+        }
+      return false;
+    }
+
+    // errore della scheda di ricezione: che cosa dire e se parte il riavvio ogni 5 s
+    enum class Notice
+    {
+      Quiet,     // tentativo della serie non riuscito, gia' detto
+      LogOnly,   // solo il registro
+      Banner     // riquadro rosso e serie di riavvii
+    };
+
+    // Usata dove la scheda resta scelta (cardsByName): li' la serie continua dopo ogni errore, e il riquadro tornava
+    // ogni 5 s con quattro righe di registro. A Monitor spento nessuno riavvia la scheda: niente riquadro che lo
+    // promette, se manca l'audio lo dice il controllo dei 5 s quando il Monitor si accende. logAttempt =
+    // Reconnect::shouldLog del tentativo in corso
+    inline Notice noticeForInputError (bool monitoring, bool retrying, int attempts, bool logAttempt)
+    {
+      if (!monitoring) return Notice::LogOnly;
+      if (retrying && attempts > 0) return logAttempt ? Notice::LogOnly : Notice::Quiet;
+      return Notice::Banner;
+    }
+
     struct Decision
     {
       bool stalled {false};            // nessun campione da piu' di kStallMs

@@ -15,6 +15,7 @@
 #include "widgets/NbmApBenchmark.hpp"   // IC8TEM-Claude (5/12, filtro a priori, revisione)
 #include "widgets/NbmPskValidate.hpp"
 #include "widgets/NbmLateBatch.hpp"   // voce 484
+#include "widgets/NbmChildProcess.hpp"   // voce 559
 #include "widgets/NbmG7.hpp"          // voce 486: CALL3 dall'indice dei locatori
 #include "widgets/NbmPskConfirm.hpp"
 #include "widgets/NbmApPskQuery.hpp"
@@ -124,6 +125,7 @@ void MainWindow::nbmLateMaybeStart ()
 {
   if (!m_nbmLatePending) return;
   m_nbmLatePending = false;
+  if (m_closing) return;   // voce 559: la finestra si chiude, niente decoder nuovi
   qint64 const now = QDateTime::currentMSecsSinceEpoch ();
   qint64 const finalMs = now - m_nbmLateSnapMs;
   auto skip = [this] (QString const& why) {
@@ -365,6 +367,31 @@ void MainWindow::nbmLateMaybeStart ()
   nbmPriorityLateChild (m_nbmLateProc.data ());   // voce 232: sotto il normale (solo con l'opzione)
   LOG_INFO ("FASE TARDIVA " << m_nbmLateUtc.toStdString () << ": avviata (finale in " << finalMs << " ms, "
             << m_nbmLateSeen.size () << " righe note)");
+}
+
+// IC8TEM-Claude (22/12, voce 559, IU1DOF): alla chiusura i due decoder tardivi si fermano a finestra intera. Prima li
+// cancellava ~QWidget, a membri gia' distrutti: finished() arrivava lo stesso e NBMODES andava in crash (vedi
+// NbmChildProcess.hpp). Da closeEvent e, per le uscite che non ci passano, dal distruttore
+void MainWindow::nbmLateShutdown ()
+{
+  m_nbmLatePending = false;
+  using namespace nbm::childproc;
+  auto const beta8 = stopSilently (m_nbmLateProc.data ());
+  auto const decodium = stopSilently (m_nbmLateDecProc.data ());
+  if (beta8 != Stop::NotRunning)
+    LOG_INFO ("FASE TARDIVA " << m_nbmLateUtc.toStdString () << ": chiusura, decoder beta8 " << stopText (beta8));
+  if (decodium != Stop::NotRunning)
+    LOG_INFO ("FASE TARDIVA " << m_nbmLateUtc.toStdString () << ": chiusura, decoder Decodium " << stopText (decodium));
+  // revisione: il decoder di MSHV e' un thread di questo processo e non si puo' fermare; se legge ancora i suoi dati
+  // statici mentre il processo esce puo' andare in crash. Di solito finisce in 1-3 s: si aspetta, al massimo 3 s
+  if (m_nbmLateMshv && m_nbmLateMshv->threadBusy ())
+    {
+      QElapsedTimer t;
+      t.start ();
+      while (m_nbmLateMshv->threadBusy () && t.elapsed () < 3000) QThread::msleep (20);
+      LOG_INFO ("FASE TARDIVA " << m_nbmLateUtc.toStdString () << ": chiusura, decoder MSHV "
+                << (m_nbmLateMshv->threadBusy () ? "ancora occupato dopo " : "finito in ") << t.elapsed () << " ms");
+    }
 }
 
 void MainWindow::nbmLateFinished ()

@@ -45,6 +45,7 @@
 #endif
 
 #include "Logger.hpp"
+#include "NbmSafeResult.hpp"   // IC8TEM-Claude (22/12, voce 551)
 
 namespace
 {
@@ -454,18 +455,22 @@ namespace nbm
     {
       QStringList removed;
       QByteArray iniData;
-      // la configurazione per prima: i nomi delle chiavi tolte vanno nel file di informazioni
-      for (auto const& it : items)
-        if (it.ini)
-          {
-            bool cut = false;
-            iniData = redactIni (readTail (it.path, it.limit, &cut), &removed);
-            iniData = scrubText (iniData, in.homeDir);
-          }
       QString const tmp = zipPath + QStringLiteral (".part");
       QFile::remove (tmp);
       bool good = false;
+      bool noMemory = false;
+      // IC8TEM-Claude (22/12, voce 551, seconda revisione): decine di MB di registro da leggere e ripulire. Se la memoria
+      // manca il pacchetto non riesce (messaggio qui sotto), il programma resta aperto
+      try
       {
+        // la configurazione per prima: i nomi delle chiavi tolte vanno nel file di informazioni
+        for (auto const& it : items)
+          if (it.ini)
+            {
+              bool cut = false;
+              iniData = redactIni (readTail (it.path, it.limit, &cut), &removed);
+              iniData = scrubText (iniData, in.homeDir);
+            }
         ZipWriter zip {tmp};
         good = zip.isOpen ();
         for (auto const& it : items)
@@ -480,6 +485,12 @@ namespace nbm
           }
         good = zip.close () && good;
       }
+      catch (...)
+      {
+        good = false;
+        noMemory = true;
+        LOG_WARN ("Pacchetto per l'assistenza: memoria non sufficiente");
+      }
       if (good)
         {
           QFile::remove (zipPath);
@@ -488,7 +499,7 @@ namespace nbm
       if (!good)
         {
           QFile::remove (tmp);
-          if (error) *error = tr ("Cannot write %1").arg (QDir::toNativeSeparators (zipPath));
+          if (error) *error = noMemory ? nbm::noMemoryText () : tr ("Cannot write %1").arg (QDir::toNativeSeparators (zipPath));
           LOG_WARN ("Pacchetto per l'assistenza NON scritto: " << QDir::toNativeSeparators (zipPath).toStdString ());
           return false;
         }
@@ -584,7 +595,7 @@ namespace nbm
         }));
       if (!watcher.isFinished ()) loop.exec ();
       wait.close ();
-      bool const good = watcher.result ();
+      bool const good = nbm::safeResult (watcher, false, "Pacchetto per l'assistenza");   // voce 551
       if (!good)
         {
           QMessageBox::warning (parent, tr ("Support package"), error);

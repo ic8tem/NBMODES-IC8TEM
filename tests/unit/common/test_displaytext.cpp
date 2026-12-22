@@ -4,6 +4,7 @@
 #include <QCoreApplication>
 #include <QDialog>
 #include <QDir>
+#include <QElapsedTimer>
 #include <QFile>
 #include <QMouseEvent>
 #include <QMessageBox>
@@ -34,6 +35,7 @@
 #include "JttyReceiveLine.hpp"
 #include "Decoder/decodedtext.h"
 #include "logbook/logbook.h"
+#include "logbook/NbmMaLogFile.hpp"   // IC8TEM-Claude (22/12, voce 553)
 #include "models/DecodeHighlightingModel.hpp"
 #include "widgets/JttyMessages.hpp"
 #include "widgets/NbmNotifyPage.hpp"
@@ -272,6 +274,54 @@ private slots:
     DisplayText display;
     QCOMPARE (display.document ()->maximumBlockCount (), 5000);
   }
+
+  // IC8TEM-Claude (20/12, voce 550): a pannello pieno ogni riga nuova toglieva la prima e Qt ridisponeva tutto il
+  // documento (costo per riga proporzionale alle righe tenute). Ora si tolgono 200 righe in una volta: il costo di una
+  // riga a pannello pieno resta vicino a quello a pannello mezzo vuoto, e il pannello non supera mai il tetto.
+  void fullPanelInsertCost ()
+  {
+    DisplayText::setNbmMaxLines (2000);   // PC fino a 4 GB e x86
+    auto const line = [] (int i) {
+      return QStringLiteral ("%1 -12  0.3 1234 ~  CQ IK0ABC JN61                  Italy").arg (100000 + i);
+    };
+    auto const fill = [&] (DisplayText& d, int n) {
+      for (int i = 0; i < n; ++i) d.insertText (line (i));
+    };
+    auto const cost = [&] (DisplayText& d, int n) {
+      QElapsedTimer t;
+      t.start ();
+      for (int i = 0; i < n; ++i) d.insertText (line (900000 + i));
+      return t.nsecsElapsed () / 1e6 / n;
+    };
+    DisplayText half;
+    half.resize (900, 400);
+    half.show ();
+    fill (half, 1000);
+    DisplayText full;
+    full.resize (900, 400);
+    full.show ();
+    fill (full, 2100);
+    QVERIFY (full.document ()->blockCount () <= 2000);
+    double const h = cost (half, 300);
+    double const f = cost (full, 300);
+    qInfo ("voce 550: riga a pannello mezzo vuoto %.3f ms, a pannello pieno %.3f ms (x%.1f)", h, f, f / h);
+    QVERIFY (full.document ()->blockCount () <= 2000);
+    QVERIFY (full.document ()->blockCount () >= 1700);
+    // la cima si taglia 200 righe alla volta (prima a ogni riga: 300 ridisposizioni su 300 righe)
+    int cuts {0};
+    auto first = full.document ()->firstBlock ().text ();
+    for (int i = 0; i < 300; ++i)
+      {
+        full.insertText (line (900000 + i));
+        auto const now = full.document ()->firstBlock ().text ();
+        if (now != first) ++cuts;
+        first = now;
+      }
+    QVERIFY2 (cuts >= 1 && cuts <= 2, qPrintable (QString::number (cuts)));
+    QVERIFY (full.document ()->lastBlock ().text ().contains (QStringLiteral ("1000299"))
+             || full.document ()->lastBlock ().previous ().text ().contains (QStringLiteral ("1000299")));
+    DisplayText::setNbmMaxLines (nbm::kPanelLinesDefault);
+  }
   void workedFactsRespectSharedMatchingOptions_data ()
   {
     QTest::addColumn<bool> ("byMode");
@@ -305,6 +355,47 @@ private slots:
     QVERIFY (otherEntity.worked);
     QCOMPARE (otherEntity.worked->entity, !byMode && !includeWae);
     nbm::notifyRules ().perMode.fill (false);
+  }
+
+  // IC8TEM-Claude (22/12, voce 553, IC8TEM: «se unito o diviso»): log diviso della Multi Answer. Il QSO va solo nel file
+  // della sessione (con l'intestazione ADIF), non nel log di sempre, conta subito come lavorato e anche dopo una nuova
+  // lettura del log (la cartella MultiAnswer accanto al log entra nel caricamento)
+  void maSplitLogCountsAsWorked ()
+  {
+    createConfiguration (false);
+    configuration_.reset ();
+    configuration_.reset (new Configuration {&network_, QDir {directory_.path ()}, settings_.get (), nullptr});
+    QString primary;
+    QString split;
+    {
+      LogBook logbook {configuration_.get ()};
+      QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+      QTRY_VERIFY (!loaded.isEmpty ());
+      primary = logbook.path ();
+      auto const dir = nbm::malog::folder (primary);
+      QVERIFY (QDir {}.mkpath (dir));
+      split = QDir {dir}.absoluteFilePath (nbm::malog::fileName (QDateTime::currentDateTimeUtc ()));
+      QByteArray const rec {"<call:6>DL3DCW <gridsquare:4>JO40 <mode:3>FT8 <qso_date:8>20261222 <time_on:6>192700 <band:2>2m"};
+      QVERIFY (logbook.add ("DL3DCW", "JO40", "2m", "FT8", rec, split));
+      QVERIFY (logbook.worked_before ().call_worked ("DL3DCW", "FT8", "2M"));
+      QFile f {split};
+      QVERIFY (f.open (QIODevice::ReadOnly));
+      auto const text = f.readAll ();
+      QVERIFY (text.startsWith ("ADIF Export"));
+      QVERIFY (text.contains ("<eoh>"));
+      QVERIFY (text.contains ("<call:6>DL3DCW"));
+      QVERIFY (text.contains ("<eor>"));
+      QFile p {primary};
+      QVERIFY (!p.exists () || (p.open (QIODevice::ReadOnly) && !p.readAll ().contains ("DL3DCW")));
+    }
+    {
+      LogBook again {configuration_.get ()};   // come dopo un riavvio
+      QSignalSpy loaded {&again, &LogBook::finished_loading};
+      QTRY_VERIFY (!loaded.isEmpty ());
+      QVERIFY (again.worked_before ().call_worked ("DL3DCW", "FT8", "2M"));
+    }
+    QFile::remove (split);
+    QDir {}.rmdir (nbm::malog::folder (primary));
   }
 
   // NBMODES-IC8TEM: colore su tutte le righe (anche rapporti) e "gia' lavorato" barrato

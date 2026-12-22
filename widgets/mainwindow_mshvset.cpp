@@ -5,6 +5,7 @@
 // Qui solo il collegamento con la finestra principale; le decisioni stanno in NbmMshvSettings.hpp (test_nbm_mshv_settings).
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
+#include "widgets/NbmSafeResult.hpp"   // IC8TEM-Claude (20/12, voce 551)
 
 #include <algorithm>
 
@@ -383,7 +384,7 @@ void MainWindow::nbmLogDailyCopy ()
   auto * watcher = new QFutureWatcher<NbmLogCopyResult> {this};
   connect (watcher, &QFutureWatcher<NbmLogCopyResult>::finished, this, [watcher, day] {
       nbmLogCopyBusy = false;
-      auto const r = watcher->result ();
+      auto const r = nbm::safeResult (*watcher, NbmLogCopyResult {}, "Copia giornaliera del log");   // voce 551
       for (auto const& w : r.shrunk)
         LOG_WARN ("Copia giornaliera: " << w << ": copia tenuta, controlla il log");
       if (r.copied) LOG_DEBUG ("Copia giornaliera del log in log-copies/" << day << " (" << r.copied << " file)");
