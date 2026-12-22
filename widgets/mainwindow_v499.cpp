@@ -222,19 +222,21 @@ void MainWindow::nbmOutOfBandCheck ()
   bool const active = !m_closing && (m_nbmMaOn || m_nbmHuntOn) && m_config.is_transceiver_online ()
     && !m_config.is_dummy_rig () && m_rigState.online ();
   auto const& dial = m_operatingFrequency.snapshot ();
+  bool const freqCal = m_mode == QLatin1String ("FreqCal");   // voce 629
   bool outside = false;
   // quasi sempre la radio e' su una banda: gli offset si guardano solo se non lo e'
   if (active && dial.rx && m_config.bands ()->find (dial.rx).isEmpty ())
     {
       nbm::oob::Offsets offsets;
       for (auto const& s : m_config.stations ()->station_list ()) offsets << qMakePair (s.band_name_, qint64 (s.offset_));
-      outside = nbm::oob::outside (dial.rx, !dial.pendingRx && !dial.recoveryRequired, m_nbmXbandOn, offsets,
+      outside = nbm::oob::outside (dial.rx, nbm::oob::settled (dial.pendingRx, dial.recoveryRequired, freqCal),
+                                   m_nbmXbandOn, offsets,
                                    [this] (quint64 f) {return m_config.bands ()->find (Frequency (f));});
     }
   using Act = nbm::oob::Guard::Act;
   auto const act = m_nbmOutOfBand.check (QDateTime::currentMSecsSinceEpoch (), active, outside, nbmRigBusy (),
-                                         m_nbmRxReadings, m_config.cat_reports_changes_only ());
-  if (act != Act::Wait) m_nbmOutOfBandTimer.stop ();
+                                         m_nbmRxReadings, m_config.cat_reports_changes_only (), freqCal);
+  if (act != Act::Wait && act != Act::StopTx) m_nbmOutOfBandTimer.stop ();
   else if (!m_nbmOutOfBandTimer.isActive ())
     {
       if (!m_nbmOutOfBandTimer.interval ())
@@ -244,8 +246,24 @@ void MainWindow::nbmOutOfBandCheck ()
         }
       m_nbmOutOfBandTimer.start ();
     }
-  if (act != Act::Stop) return;
+  if (act == Act::Nothing || act == Act::Wait) return;
   QString const mhz = QString::number (double (dial.rx) / 1.e6, 'f', 3);
+  // voce 629: in FreqCal la radio e' fuori banda di proposito. Si ferma la TX; Multi Answer e Caccia restano accese (anche
+  // nel .ini) ma, come dopo un Halt, la TX la riabilita l'operatore
+  if (act == Act::StopTx)
+    {
+      bool const txOn = m_auto || m_transmitting || m_tune || g_iptt == 1;
+      if (!txOn && m_nbmHuntTxBlocked && m_nbmMaHalt) return;   // gia' detto
+      LOG_INFO ("BANDA: FreqCal su " << mhz.toStdString () << " MHz, fuori da tutte le bande: "
+                << (txOn ? "TX fermata, " : "") << (m_nbmMaOn ? "Multi Answer" : "Caccia W&P+")
+                << " resta accesa ma non riaccende la TX da sola");
+      m_nbmHuntTxBlocked = m_nbmMaHalt = true;
+      if (txOn) requestTxStop (TxEvidence::TxStopReason::UserHalt);
+      if (m_nbmMaOn) nbmMaRefresh ();
+      nbmV497Tip (tr ("FreqCal outside the amateur bands: transmission stopped. Multi Answer and Hunt stay as they are: "
+                      "choose a band, then press Enable Tx to go on."));
+      return;
+    }
   LOG_WARN ("BANDA: la radio e' da " << nbm::oob::Guard::kStopMs / 1000 << " s su " << mhz.toStdString ()
             << " MHz, fuori da tutte le bande, con " << (m_nbmMaOn ? "Multi Answer" : "")
             << (m_nbmMaOn && m_nbmHuntOn ? " e " : "") << (m_nbmHuntOn ? "Caccia W&P+" : "")

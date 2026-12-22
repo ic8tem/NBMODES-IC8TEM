@@ -37,12 +37,18 @@ class TestNbmOutOfBand : public QObject
     bool tx {false};
     bool waiting {false};
     int stops {0};
+    // voce 629: come nbmOutOfBandCheck in FreqCal. halted = la MA non riaccende la TX, solo l'operatore
+    bool freqCal {false};
+    bool halted {false};
+    bool pending {false};        // cambio di frequenza chiesto e non ancora confermato dalla radio
+    int txStops {0};
     qint64 stoppedAt {0};
 
     void check ()
     {
-      auto const act = guard.check (now, on, t.isOut (dial), tx, readings, changesOnly);
-      waiting = act == Act::Wait;
+      auto const act = guard.check (now, on, t.isOut (dial, {}, settled (pending, false, freqCal)), tx, readings, changesOnly, freqCal);
+      waiting = act == Act::Wait || act == Act::StopTx;
+      if (act == Act::StopTx) {++txStops; halted = true; tx = false;}
       if (act == Act::Stop) {++stops; stoppedAt = now; on = false; tx = false;}
     }
     void read (quint64 f) {dial = f; ++readings; check ();}
@@ -240,10 +246,10 @@ private:
   Q_SLOT void frozenWindow ()
   {
     Guard g;
-    QCOMPARE (g.check (1000, true, true, false, 1, false), Act::Wait);
-    QCOMPARE (g.check (31000, true, true, false, 2, false), Act::Wait);
-    QCOMPARE (g.check (5000, true, true, false, 3, false), Act::Wait);
-    QCOMPARE (g.check (5500, true, false, false, 4, false), Act::Nothing);
+    QCOMPARE (g.check (1000, true, true, false, 1, false, false), Act::Wait);
+    QCOMPARE (g.check (31000, true, true, false, 2, false, false), Act::Wait);
+    QCOMPARE (g.check (5000, true, true, false, 3, false, false), Act::Wait);
+    QCOMPARE (g.check (5500, true, false, false, 4, false, false), Act::Nothing);
   }
 
   // il CAT si blocca subito dopo una lettura sbagliata: senza una seconda lettura non si ferma niente. TCI e OmniRig
@@ -264,6 +270,150 @@ private:
     tci.read (14400000);
     tci.run (11000);
     QCOMPARE (tci.stops, 1);
+  }
+
+  // voce 629: FreqCal porta la radio fuori banda di proposito. Si ferma la TX, MA e Caccia restano accese
+  Q_SLOT void freqCalKeepsMaAndHunt_data ()
+  {
+    QTest::addColumn<bool> ("changesOnly");
+    QTest::newRow ("CAT") << false;
+    QTest::newRow ("TCI e OmniRig") << true;
+  }
+  Q_SLOT void freqCalKeepsMaAndHunt ()
+  {
+    QFETCH (bool, changesOnly);
+    Sim s {*this};
+    s.changesOnly = changesOnly;
+    s.freqCal = true;
+    s.read (198000 - 1500);      // primo riferimento della Regione 1
+    s.run (4000);
+    s.tx = true;                 // Abilita TX era rimasta accesa
+    s.run (7000);
+    QVERIFY (!s.tx);
+    QVERIFY (s.halted);
+    QCOMPARE (s.txStops, 1);
+    s.run (300000);
+    QVERIFY (s.on);
+    QCOMPARE (s.stops, 0);
+    // la TX accesa a mano in FreqCal si ferma ogni volta
+    s.halted = false;
+    s.tx = true;
+    s.run (25000);
+    QVERIFY (!s.tx);
+    QVERIFY (s.halted);
+    // di nuovo in FT8 su una banda: MA e Caccia ancora accese, la TX aspetta l'operatore
+    s.freqCal = false;
+    s.read (14074000);
+    s.run (60000);
+    QVERIFY (s.on);
+    QVERIFY (s.halted);
+    QCOMPARE (s.stops, 0);
+    // e fuori banda in FT8 e' tutto come prima
+    int const txStops = s.txStops;
+    s.read (14400000);
+    s.run (11000);
+    QCOMPARE (s.stops, 1);
+    QCOMPARE (s.txStops, txStops);
+    QVERIFY (!s.on);
+  }
+
+  // da FreqCal a FT8 con la radio che resta fuori banda: 10 s interi, poi la regola intera. Anche senza altre letture (TCI)
+  Q_SLOT void leavingFreqCalOutside_data ()
+  {
+    QTest::addColumn<bool> ("changesOnly");
+    QTest::addColumn<int> ("inFreqCal");
+    for (int ms : {10500, 14000, 19500, 61000})
+      {
+        QTest::newRow (qPrintable (QStringLiteral ("CAT, %1 ms").arg (ms))) << false << ms;
+        QTest::newRow (qPrintable (QStringLiteral ("TCI, %1 ms").arg (ms))) << true << ms;
+      }
+  }
+  Q_SLOT void leavingFreqCalOutside ()
+  {
+    QFETCH (bool, changesOnly);
+    QFETCH (int, inFreqCal);
+    Sim s {*this};
+    s.changesOnly = changesOnly;
+    s.freqCal = true;
+    s.read (9994500);
+    s.run (inFreqCal);
+    QVERIFY (s.txStops >= 1);
+    s.freqCal = false;
+    s.run (9900);
+    QCOMPARE (s.stops, 0);
+    s.run (2200);
+    QCOMPARE (s.stops, 1);
+    QVERIFY (!s.on);
+  }
+
+  // ciclo di taratura: un riferimento nuovo a ogni periodo, confermato dalla radio dopo un secondo e mezzo. La TX si ferma
+  // lo stesso, e uscendo in un momento qualunque restano 10 s interi per tornare su una banda
+  Q_SLOT void freqCalCycle_data ()
+  {
+    QTest::addColumn<int> ("period");
+    QTest::addColumn<int> ("leave");
+    for (int period : {5000, 10000, 15000, 30000})
+      for (int leave : {0, 500, 2000, 4500})
+        QTest::newRow (qPrintable (QStringLiteral ("%1 s, uscita dopo %2 ms").arg (period / 1000).arg (leave)))
+          << period << leave;
+  }
+  Q_SLOT void freqCalCycle ()
+  {
+    QFETCH (int, period);
+    QFETCH (int, leave);
+    Sim s {*this};
+    auto const step = [&s] (quint64 f, int ms) {
+      s.pending = true;
+      s.dial = f;
+      s.check ();                // la risposta «in corso» della radio passa di qui
+      int const wait = qMin (ms, 1500);
+      s.now += wait;
+      if (ms <= 1500) return;
+      s.pending = false;
+      s.read (f);
+      s.run (ms - wait);
+    };
+    s.freqCal = true;
+    s.tx = false;
+    quint64 const refs[] {196500, 658500, 2498500, 4998500, 9998500, 14998500};
+    for (int i = 0; i < 12; ++i) step (refs[i % 6], period);
+    QVERIFY (s.txStops >= 1);
+    QVERIFY (s.halted);
+    QCOMPARE (s.stops, 0);
+    step (refs[0], leave);
+    s.freqCal = false;
+    s.check ();
+    s.pending = false;
+    s.read (refs[0]);
+    s.run (9800);
+    QCOMPARE (s.stops, 0);
+    s.run (2500);
+    QCOMPARE (s.stops, 1);
+  }
+
+  // in FT8 un cambio di frequenza in corso fa ricominciare il conto, come prima
+  Q_SLOT void pendingChangeOutsideFreqCal ()
+  {
+    QVERIFY (settled (false, false, false));
+    QVERIFY (!settled (true, false, false));
+    QVERIFY (settled (true, false, true));
+    QVERIFY (!settled (false, true, false));
+    QVERIFY (!settled (false, true, true));
+  }
+
+  // in FreqCal solo per poco, TX non ancora fermata: il conto non ricomincia, mai piu' di 10 s fuori banda con la TX libera
+  Q_SLOT void shortFreqCalDoesNotRestart ()
+  {
+    Sim s {*this};
+    s.read (14400000);
+    s.run (3000);
+    s.freqCal = true;
+    s.run (4000);
+    QVERIFY (!s.halted);
+    s.freqCal = false;
+    s.run (4000);
+    QCOMPARE (s.txStops, 0);
+    QCOMPARE (s.stops, 1);
   }
 };
 
