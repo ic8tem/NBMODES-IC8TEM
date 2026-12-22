@@ -18,6 +18,7 @@
 #include <QtTest>
 
 #include "Transceiver/HamlibTransceiver.hpp"
+#include "Transceiver/HamlibMode.hpp"
 #include "Transceiver/NbmRfPowerLevel.hpp"   // voce 504
 #include "widgets/itoneAndicw.h"
 
@@ -31,7 +32,7 @@ namespace
   {
   public:
     explicit RigFixture (vfo_t receive_vfo, bool main_sub = false, bool single_vfo_addressing = false,
-                         int quantum = 1, bool rounded = false)
+                         int quantum = 1, bool rounded = false, int backend = RIG_DUMMY)   // backend: voce 557
       : rx_vfo {receive_vfo}
       , tx_vfo {main_sub ? RIG_VFO_SUB : receive_vfo == RIG_VFO_A ? RIG_VFO_B : RIG_VFO_A}
       , vfos {main_sub ? RIG_VFO_MAIN | RIG_VFO_SUB : RIG_VFO_A | RIG_VFO_B}
@@ -51,7 +52,7 @@ namespace
       // Empty buckets avoid Hamlib 4.7.2's fatal collisions and remain valid with newer registries.
       for (int index = MAX_MODELS_PER_BACKEND - 1; index > 0; --index)
         {
-          auto const candidate = RIG_MAKE_MODEL (RIG_DUMMY, index);
+          auto const candidate = RIG_MAKE_MODEL (backend, index);
           if (std::find (occupied_buckets.begin (), occupied_buckets.end (), candidate % 65535)
               == occupied_buckets.end ())
             {
@@ -188,6 +189,7 @@ namespace
     float rf_power = 0.75f;               // voce 47: RIG_LEVEL_RFPOWER della radio finta
     std::vector<float> rf_power_writes;   // voce 47: ogni rig_set_level RFPOWER ricevuto
     std::vector<powerstat_t> power_writes;   // voce 413: ogni rig_set_powerstat ricevuto
+    std::vector<float> agc_times;         // voce 557
     int vfo_queries = 0;
     int ptt_on_count = 0;
     int mode_at_ptt_result = -RIG_EIO;
@@ -424,6 +426,72 @@ private:
       }
     QVERIFY (established);
     QCOMPARE (fixture.state.frequency (), applied);
+  }
+
+  // IC8TEM-Claude (22/12, voce 557, IK0NHT, IC-7610): col Sub scelto sul frontale si leggono e si scrivono frequenza e modo
+  // del Main, la banda che trasmette
+  Q_SLOT void icomMainIsReadWithTheSubSelected ()
+  {
+    RigFixture fixture {RIG_VFO_MAIN, true, false, 1, false, RIG_ICOM};
+    QVERIFY (fixture.registered);
+    fixture.caps.targetable_vfo = RIG_TARGETABLE_FREQ | RIG_TARGETABLE_MODE;
+    fixture.start ();
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    fixture.state.online (true);
+    fixture.state.frequency (14074000);
+    fixture.state.mode (Transceiver::USB);
+    fixture.transceiver->set (fixture.state, 2);
+    QCOMPARE (rig_set_vfo (fixture.rig, RIG_VFO_SUB), RIG_OK);
+    QCOMPARE (rig_set_freq (fixture.rig, RIG_VFO_SUB, 7100000), RIG_OK);
+    for (int poll = 0; poll != 3; ++poll)
+      QVERIFY (QMetaObject::invokeMethod (fixture.transceiver.get (), "handle_timeout", Qt::DirectConnection));
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    QCOMPARE (fixture.state.frequency (), Transceiver::Frequency {14074000});
+    fixture.frequency_targets.clear ();
+    fixture.state.frequency (14080000);
+    fixture.state.mode (Transceiver::DIG_U);      // col cambio di modo la frequenza si scrive due volte
+    fixture.transceiver->set (fixture.state, 3);
+    for (int poll = 0; poll != 6; ++poll)
+      QVERIFY (QMetaObject::invokeMethod (fixture.transceiver.get (), "handle_timeout", Qt::DirectConnection));
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    QVERIFY (fixture.frequency_targets.size () >= 2);
+    for (auto vfo : fixture.frequency_targets) QCOMPARE (int (vfo), int {RIG_VFO_MAIN});
+    freq_t sub {0};
+    QCOMPARE (rig_get_freq (fixture.rig, RIG_VFO_SUB, &sub), RIG_OK);
+    QCOMPARE (sub, freq_t {7100000});
+  }
+
+  // voce 557: filtro largo tornando in DATA da CW o RTTY, solo sull'IC-7610
+  Q_SLOT void ic7610TakesTheWideFilterComingFromCw ()
+  {
+    QCOMPARE (HamlibMode::data_width (RIG_MODEL_IC7610, RIG_MODE_PKTUSB, RIG_MODE_CW), pbwidth_t {1});
+    QCOMPARE (HamlibMode::data_width (RIG_MODEL_IC7610, RIG_MODE_PKTUSB, RIG_MODE_USB), pbwidth_t {RIG_PASSBAND_NOCHANGE});
+    QCOMPARE (HamlibMode::data_width (RIG_MODEL_IC7610, RIG_MODE_USB, RIG_MODE_CW), pbwidth_t {RIG_PASSBAND_NOCHANGE});
+    QCOMPARE (HamlibMode::data_width (RIG_MODEL_IC9700, RIG_MODE_PKTUSB, RIG_MODE_CW), pbwidth_t {RIG_PASSBAND_NOCHANGE});
+    QCOMPARE (HamlibMode::data_width (RIG_MODEL_FTDX10, RIG_MODE_PKTUSB, RIG_MODE_CW), pbwidth_t {RIG_PASSBAND_NOCHANGE});
+  }
+
+  // voce 557: AGC spento anche se la radio non ha OFF fra i livelli di AGC (IC-7610). L'#ifdef sta dentro: attorno allo
+  // slot, moc senza le intestazioni di Hamlib lo toglieva e la prova saltava in silenzio
+  Q_SLOT void agcOffFallsBackToTheTimeConstant ()
+  {
+#ifdef RIG_LEVEL_AGC_TIME
+    RigFixture fixture {RIG_VFO_A};
+    QVERIFY (fixture.registered);
+    fixture.caps.has_set_level = RIG_LEVEL_AGC | RIG_LEVEL_AGC_TIME;
+    fixture.caps.set_level = [] (RIG *, vfo_t, setting_t level, value_t value) -> int
+      {
+        if (RIG_LEVEL_AGC == level) return RIG_AGC_OFF == value.i ? -RIG_EINVAL : RIG_OK;
+        if (RIG_LEVEL_AGC_TIME == level) RigFixture::active->agc_times.push_back (value.f);
+        return RIG_OK;
+      };
+    fixture.start ();
+    static_cast<Transceiver &> (*fixture.transceiver).set_agc_off ();   // come la chiama Configuration
+    QCOMPARE (fixture.agc_times.size (), std::size_t {1});
+    QCOMPARE (fixture.agc_times.front (), 0.f);
+#else
+    QSKIP ("Hamlib without RIG_LEVEL_AGC_TIME");
+#endif
   }
 
   Q_SLOT void splitModeIsEstablishedBeforePtt_data ()

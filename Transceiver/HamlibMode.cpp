@@ -107,6 +107,17 @@ namespace HamlibMode
       && !satisfies_request (to_hamlib (requested), current);
   }
 
+  // Con NOCHANGE Hamlib rimanda all'IC-7610 il numero del filtro del modo di prima (comando 26): dal CW con FIL2 o FIL3
+  // si arrivava in USB-D con FIL2 o FIL3, stretti di fabbrica, e gli FT8 fuori filtro sparivano. Per le Icom 1, 2 e 3 sono
+  // i numeri del filtro (icom_set_mode): venendo da un modo non SSB si chiede FIL1. Solo IC-7610: le altre come prima
+  pbwidth_t data_width (rig_model_t model, rmode_t requested, rmode_t current)
+  {
+    rmode_t const data = RIG_MODE_PKTUSB | RIG_MODE_PKTLSB;
+    rmode_t const ssb = RIG_MODE_USB | RIG_MODE_LSB | data | RIG_MODE_USBD1 | RIG_MODE_USBD2 | RIG_MODE_USBD3
+      | RIG_MODE_LSBD1 | RIG_MODE_LSBD2 | RIG_MODE_LSBD3;
+    return RIG_MODEL_IC7610 == model && (requested & data) && current && !(current & ssb) ? 1 : RIG_PASSBAND_NOCHANGE;
+  }
+
   int get_uncached_mode (RIG * rig, vfo_t vfo, rmode_t * mode, pbwidth_t * width)
   {
 #if HAVE_HAMLIB_CACHING || HAVE_HAMLIB_OLD_CACHING
