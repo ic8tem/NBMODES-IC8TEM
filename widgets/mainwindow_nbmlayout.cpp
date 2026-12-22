@@ -19831,6 +19831,7 @@ void MainWindow::nbmApplySdrConfig (bool restart)
   auto const iqOut = nbm::Map65Window::sdrConfig (*m_settings, m_nbmIqQuiet < IqQuietEnough, nbmRigDialTrue ());
   for (auto i = iqOut.cbegin (); i != iqOut.cend (); ++i) c[i.key ()] = i.value ();
   m_nbmIqOutHere = c["iqOutHost"].toString () == QLatin1String ("127.0.0.1");
+  m_nbmIqOutLo = c.value ("iqOutLoHz", c["loOffsetHz"]).toDouble ();   // voce 633
   if (m_nbmIqOutWait != c["iqOutWait"].toBool ())
     {
       m_nbmIqOutWait = !m_nbmIqOutWait;

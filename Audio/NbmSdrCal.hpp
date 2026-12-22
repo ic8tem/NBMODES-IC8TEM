@@ -53,6 +53,15 @@ namespace nbm
       return std::abs (channelRfHz - radioRfHz) < tol;
     }
 
+    // IC8TEM-Claude (22/12, voci 633 e 638): la frequenza da chiedere alla radio per una stazione che MAP65 o QMAP sente a rfHz.
+    // Col transverter scritto solo nella loro finestra (oscillatore loHz) NBMODES sta sulla frequenza intermedia: chiedendo i
+    // 144 MHz veri la radio, che non li ha, rifiutava. shownHz: la frequenza mostrata adesso, che dice dove sta NBMODES
+    inline double dialFor (double rfHz, double loHz, double shownHz)
+    {
+      double const dial = rfHz - loHz;
+      return shownHz > 0 && dial > 0 && !sameBand (rfHz, shownHz) && sameBand (dial, shownHz) ? dial : rfHz;
+    }
+
     // IC8TEM-Claude (12/12, voce 392, revisione della sera 1.10.0 punto 9): lo stato di TX va alla sorgente SDR solo
     // quando cambia rispetto all'ultimo mandato (sent: -1 = mai, 0 = RX, 1 = TX). Chiamata a ogni cambio di
     // m_transmitting e ogni 500 ms: la seconda chiamata con lo stesso stato non manda niente.

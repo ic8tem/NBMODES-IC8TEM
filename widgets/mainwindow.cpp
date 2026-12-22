@@ -159,6 +159,7 @@
 #include "qmap/qmap_ipc.h"
 #include "qmap/qmap_decode_record.h"
 #include "qmap/qmap_click_policy.h"
+#include "Audio/NbmSdrCal.hpp"
 #include "TxStartPolicy.hpp"
 #include "WaitFeaturePolicy.hpp"
 #include "ActiveStationList.hpp"
@@ -9626,13 +9627,16 @@ void MainWindow::callSandP2(int n)
   w=m_ready2call[n].split(' ', SkipEmptyParts);
 
   bool frequency_changed = false;
+  bool onStation = true;                  // voce 637: vedi stationClickTogglesTx
   if(m_mode=="Q65") {
     if(w.size() < 7) return;
     if(!bCtrl) {                          //Do not reset m_operatingFrequency.rx () if CTRL was down
       double kHz=w[1].toDouble();
       int nMHz=qmapBaseHz ()/1000000;
-      frequency_changed = requestNominalFrequencyChange (
-        (nMHz*1000 + kHz)* 1000, FrequencyRequestOrigin::User);
+      Frequency const target = qmapDialHz ((nMHz*1000 + kHz)* 1000);
+      frequency_changed = requestNominalFrequencyChange (target, FrequencyRequestOrigin::User);
+      // al secondo clic la radio puo' non aver ancora risposto al primo: la richiesta uguale non parte, ma e' sulla strada giusta
+      onStation = frequency_changed || m_operatingFrequency.rx () == target;
     }
     applyQ65StationSelection ({w[4], w[5], w[3], w[2], w[6]=="0"});
   } else {
@@ -9661,27 +9665,17 @@ void MainWindow::callSandP2(int n)
   }
   static qint64 ms0=0;
   qint64 ms=QDateTime::currentMSecsSinceEpoch();
-  if(SpecOp::NONE==m_specOp) {
-    if(ui->autoButton->isChecked()) {
-      if((ms-ms0)>500) ui->autoButton->click(); // Disable Tx on single click
-    } else if((ms-ms0)<=500) {
-      ui->autoButton->click(); // Enable Tx again, on double click
-    }
-    if(m_mode=="Q65" && m_ActiveStationsWidget!=NULL) {
-      if (frequency_changed || (bCtrl && reapplyCurrentRigFrequencyCorrection ()))
-        {
-          setXIT (ui->TxFreqSpinBox->value ());
-        }
-    }
-  } else {
-    if(ui->autoButton->isChecked()) {
-      if((ms-ms0)<=500) ui->autoButton->click(); // Disable Tx on double click
-    } else if((ms-ms0)>500) {
-      ui->autoButton->click(); // Enable Tx on single click
-    }
+  if (stationClickTogglesTx (onStation, SpecOp::NONE!=m_specOp, (ms-ms0)<=500, ui->autoButton->isChecked())) {
+    ui->autoButton->click();
+  }
+  if(SpecOp::NONE==m_specOp && m_mode=="Q65" && m_ActiveStationsWidget!=NULL) {
+    if (frequency_changed || (bCtrl && reapplyCurrentRigFrequencyCorrection ()))
+      {
+        setXIT (ui->TxFreqSpinBox->value ());
+      }
   }
   ms0=ms;
-  if(m_transmitting) m_restart=true;
+  if(onStation && m_transmitting) m_restart=true;
 }
 
 void MainWindow::applyQ65StationSelection (Q65StationSelection const& selection)
@@ -9715,7 +9709,7 @@ void MainWindow::qmapCallSandP(QMapDecodeRecord const& record, bool doubleClick)
   }
 
   int nMHz=qmapBaseHz ()/1000000;
-  Frequency const frequency = (nMHz*1000 + record.scheduledFrequencyKHz)*1000;
+  Frequency const frequency = qmapDialHz ((nMHz*1000 + record.scheduledFrequencyKHz)*1000);
   bool const frequency_changed = requestNominalFrequencyChange (
     frequency, FrequencyRequestOrigin::User);
   auto const completedClickPolicy = qmapClickPolicy (
@@ -11850,9 +11844,11 @@ void MainWindow::guiUpdate()
     if(qmap_hasDecodes) readWidebandDecodes();
     if(qmap_batchComplete) m_fetched=0;
     if(qmap_requestedKHz>0) {
+      // Ctrl+clic nella cascata di QMAP. Voce 638: e' un gesto dell'operatore. Da Automatic una frequenza che la radio non ha
+      // le arrivava lo stesso, e il rifiuto fermava il CAT
       requestNominalFrequencyChange (
-        qmapBaseHz () + 1000*qmap_requestedKHz,
-        FrequencyRequestOrigin::Automatic);
+        qmapDialHz (qmapBaseHz () + 1000.0*qmap_requestedKHz),
+        FrequencyRequestOrigin::User);
     }
   } else {
     // IC8TEM-Claude (17/12, voce 487, IC8TEM: «cerca prima eventuali fonti di blocco del programma»): qui si prendeva il
@@ -19004,6 +19000,12 @@ auto MainWindow::qmapBaseHz () const -> Frequency
 {
   Frequency const hz = m_nbmIqOutHz > 0 ? m_nbmIqOutHz : m_operatingFrequency.rx ();
   return hz / 1000000 * 1000000;
+}
+
+// voce 633: spot e «gia' lavorato» vogliono la frequenza vera, la radio quella che mostra NBMODES
+auto MainWindow::qmapDialHz (double rfHz) const -> Frequency
+{
+  return qRound64 (m_nbmIqOutHz > 0 ? nbm::sdrcal::dialFor (rfHz, m_nbmIqOutLo, m_operatingFrequency.rx ()) : rfHz);
 }
 
 // Q65 "QSOs:" = different stations worked on this band (ADIF log and history

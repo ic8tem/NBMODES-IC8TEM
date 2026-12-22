@@ -12,6 +12,7 @@ private slots:
   void coalescesUpdatedRecordByIdentity();
   void keepsDifferentRecordsSeparate();
   void protectsDoubleClickWhenDisarmIsOverwritten();
+  void activeStationsNeverArmARefusedFrequency();
 };
 
 namespace
@@ -88,6 +89,24 @@ void TestDecodeClickCoalescer::protectsDoubleClickWhenDisarmIsOverwritten()
 
   auto const failedSingleClick = qmapClickPolicy (false, false, true, false);
   QVERIFY (failedSingleClick.disableAutoTx);
+}
+
+// voce 637: Stazioni Attive. Con la radio sulla stazione vale la regola di prima, in tutti i casi; con la frequenza rifiutata,
+// dopo il clic la TX e' sempre spenta
+void TestDecodeClickCoalescer::activeStationsNeverArmARefusedFrequency()
+{
+  auto const before = [] (bool contest, bool second, bool on) {
+      if (!contest) return on ? !second : second;      // clic: spegne; doppio clic: accende
+      return on ? second : !second;                    // contest: clic accende, doppio clic spegne
+    };
+  for (bool contest : {false, true})
+    for (bool second : {false, true})
+      for (bool on : {false, true})
+        {
+          QCOMPARE (stationClickTogglesTx (true, contest, second, on), before (contest, second, on));
+          bool const after = on != stationClickTogglesTx (false, contest, second, on);
+          QVERIFY (!after);
+        }
 }
 
 QTEST_GUILESS_MAIN (TestDecodeClickCoalescer)

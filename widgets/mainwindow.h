@@ -1046,6 +1046,7 @@ private:
   void displayQ65ActiveStations();
   QString activeStationsBand() const;
   Frequency qmapBaseHz () const;
+  Frequency qmapDialHz (double rfHz) const;   // da chiedere alla radio per una stazione di QMAP (voce 633)
   void showQ65QsoCount();
   void configActiveStations();
   bool sfox_tx();
@@ -2258,6 +2259,7 @@ private:
   double m_nbmSdrDial {0};
   double m_nbmSdrShift {0};            // voce 565: radio meno frequenza mostrata (transverter, Doppler), per l'I/Q dell'IC-7610
   Frequency m_nbmIqOutHz {0};          // voce 565: centro dell'I/Q che NBMODES sta mandando a QMAP su questo PC, 0 = nessuna uscita
+  double m_nbmIqOutLo {0};             // il suo oscillatore (voce 633)
   QString m_nbmSdrBackend, m_nbmSdrDevice;   // voce 565: ricevitore in uso (NBM/Sdr/*, o quello della finestra MAP65 e QMAP mentre manda l'I/Q)
   QPointer<nbm::Map65Window> m_nbmMap65;   // voce 565: finestra MAP65 e QMAP, creata al primo uso
   void nbmShowMap65Window ();
