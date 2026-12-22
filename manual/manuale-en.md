@@ -1383,6 +1383,7 @@ this profile** button or a double click on the name.
 |---|---|
 | Radio, audio, SDR, cluster, servers for other programs | those of before are closed, those of the chosen profile are opened |
 | Decodes in Band activity and RX Frequency | they stay (the last 1000 lines of each pane); a line with the profile name marks the change |
+| Double click on a line from before the change | it takes only the callsign and **does not transmit**: that station was heard by the other radio. For the same reason the right button offers neither the call nor the spot |
 | Frequency | with the same radio and the same mode it stays where it is; otherwise the one of the chosen profile applies |
 | Callsign and locator | those of the chosen profile |
 | Sub-profiles («Callsign and grid locator») | there is a single list for all; the tick goes to the one with the callsign of the chosen profile (if it is missing, it is added) |
@@ -1399,6 +1400,7 @@ to be logged. You also have to wait for, or turn off:
 
 - the **antenna tuner** of the radio, if it is working;
 - the **Multi Answer** that is working some stations, the **Hunt W&P+** and the **call lock**;
+- the **Fox** that still has QSOs in progress;
 - an **import of QSOs** in progress.
 
 The **«Profiles»** window gives the reason and changes nothing. The same applies if another program asks for the change via
@@ -1408,9 +1410,12 @@ UDP: in that case the reason is shown in the status bar.
 
 **New, rename, delete…** shows the list, with callsign, radio and audio input of each profile.
 
-- **Rename…** changes only the name. If you have a desktop shortcut with that name, correct that too.
+- **Rename…** changes only the name. If you have a desktop shortcut with that name, correct that too: if the shortcut also
+  has `--rig-name`, that instance would take the old profile from the main program again.
 - **Delete…** asks for confirmation: the radio, the audio and the settings of that profile are lost and there is no way
-  back. The QSOs in the log are not touched. The profile in use cannot be deleted: switch to another one first.
+  back. The QSOs in the log are not touched; if some of them are still waiting to go to Wavelog, QRZ or Club Log the
+  question says so, because they will not be sent any more. The profile in use cannot be deleted: switch to another one
+  first.
 
 ### A desktop shortcut for each profile
 
@@ -1424,7 +1429,8 @@ UDP: in that case the reason is shown in the status bar.
 - The shortcut does **not** change the profile of an NBMODES that is already open: use the menu for that.
 - **Together with `--rig-name`** it opens the profile in a second instance, to use two radios at the same time:
   `nbmodes.exe --rig-name="IC-9700" --config="IC-9700"`. If that instance does not have the profile, NBMODES copies it
-  from the main program: radio and audio are already set.
+  from the main program: radio and audio are already set. Only the Wavelog key, for safety, is not copied: enter it once
+  in the Settings of that instance.
 
 ### Example: one radio for HF and one for 2 metres
 
@@ -1443,6 +1449,9 @@ UDP: in that case the reason is shown in the status bar.
   (`--rig-name`).
 - **«The import from WSJT-X brought only one configuration»:** it takes the one in use in WSJT-X. For another one: choose it
   in WSJT-X and close it, then in NBMODES create a full profile, switch to it and repeat the import.
+- **«After the switch the earlier decodes were gone»:** the previous radio was not answering. After 10 seconds NBMODES
+  restarts by itself, already with the chosen profile, and the list starts empty. It also happens when you switch to a
+  profile in **Hound** with SuperFox, which always empties the two panes.
 
 # The main window
 

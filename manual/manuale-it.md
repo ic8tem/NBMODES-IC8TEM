@@ -1642,6 +1642,7 @@ a questo profilo** o con un doppio clic sul nome.
 |---|---|
 | Radio, audio, SDR, cluster, server per gli altri programmi | si chiudono quelli di prima e si aprono quelli del profilo scelto |
 | Decodifiche in Attività di banda e Frequenza RX | restano (le ultime 1000 righe di ogni pannello); una riga col nome del profilo segna il cambio |
+| Doppio clic su una riga di prima del cambio | prende solo il nominativo e **non trasmette**: quella stazione la sentiva l'altra radio. Per lo stesso motivo il tasto destro non offre né la chiamata né lo spot |
 | Frequenza | con la stessa radio e lo stesso modo resta quella di adesso; se no vale quella del profilo scelto |
 | Nominativo e locatore | quelli del profilo scelto |
 | Sottoprofili («Nominativo e locatore») | l'elenco è uno solo per tutti; la spunta va su quello col nominativo del profilo scelto (se non c'è, si aggiunge) |
@@ -1658,6 +1659,7 @@ da registrare. In più bisogna aspettare, o spegnere:
 
 - l'**accordatore** della radio, se sta lavorando;
 - la **Multi Answer** che sta collegando delle stazioni, la **Caccia W&P+** e l'**Aggancio**;
+- il **Fox** che ha ancora QSO in corso;
 - un'**importazione di QSO** in corso.
 
 La finestra **«Profili»** dice il motivo e non cambia niente. Lo stesso vale se il cambio lo chiede un altro programma via
@@ -1667,9 +1669,11 @@ UDP: in quel caso il motivo si legge nella barra di stato.
 
 **Nuovo, rinomina, elimina…** mostra l'elenco, con nominativo, radio e ingresso audio di ogni profilo.
 
-- **Rinomina…** cambia solo il nome. Se hai un collegamento sul desktop con quel nome, correggi anche quello.
+- **Rinomina…** cambia solo il nome. Se hai un collegamento sul desktop con quel nome, correggi anche quello: se il
+  collegamento ha pure `--rig-name`, quell'istanza si riprenderebbe il profilo vecchio dal programma principale.
 - **Elimina…** chiede conferma: radio, audio e impostazioni di quel profilo si perdono e non si torna indietro. I QSO del
-  log non si toccano. Il profilo in uso non si elimina: prima passa a un altro.
+  log non si toccano; se alcuni aspettano ancora di partire per Wavelog, QRZ o Club Log la domanda lo dice, perché non
+  partiranno più. Il profilo in uso non si elimina: prima passa a un altro.
 
 ### Un collegamento sul desktop per ogni profilo
 
@@ -1682,7 +1686,8 @@ UDP: in quel caso il motivo si legge nella barra di stato.
 - Il collegamento **non** cambia profilo a un NBMODES già aperto: per quello usa il menu.
 - **Insieme a `--rig-name`** apre il profilo in una seconda istanza, per usare due radio insieme:
   `nbmodes.exe --rig-name="IC-9700" --config="IC-9700"`. Se quell'istanza non ha il profilo, NBMODES lo copia dal
-  programma principale: radio e audio sono già a posto.
+  programma principale: radio e audio sono già a posto. Solo la chiave di Wavelog, per sicurezza, non si copia: in quella
+  istanza rimettila una volta nelle Impostazioni.
 
 ### Esempio: una radio per le HF e una per i 2 metri
 
@@ -1700,6 +1705,9 @@ UDP: in quel caso il motivo si legge nella barra di stato.
 - **«Vorrei usare le due radio insieme»:** i profili si usano uno per volta. Servono due istanze (`--rig-name`).
 - **«L'importazione da WSJT-X ha portato una configurazione sola»:** prende quella che in WSJT-X è in uso. Per un'altra:
   sceglila in WSJT-X e chiudilo, poi in NBMODES crea un profilo completo, passaci e ripeti l'importazione.
+- **«Dopo il cambio le decodifiche di prima non c'erano più»:** la radio di prima non rispondeva. Dopo 10 secondi NBMODES
+  riparte da solo, già col profilo scelto, e l'elenco ricomincia da vuoto. Succede anche passando a un profilo in **Hound**
+  con SuperFox, che svuota sempre i due pannelli.
 
 # La finestra principale
 
