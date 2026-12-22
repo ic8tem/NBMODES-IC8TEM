@@ -10189,8 +10189,8 @@ RR73-meddelelser bør kun bruges, når du er rimeligt sikker på, at der ikke bl
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>Én post pr. linje: et kaldesignal (K1ABC), et præfiks med stjerne (3Y*), en DXCC-entitet i anførselstegn (&quot;Bouvet&quot;) eller en 4-tegns locator (JN70). Deres dekodninger får farven for Ønsket eller DXpedition (Indstillinger › Farver).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>Én post pr. linje: et kaldesignal (K1ABC), et præfiks med stjerne (3Y*), en DXCC-entitet i anførselstegn (&quot;Bouvet&quot;) eller en 4-tegns locator (JN70). Deres dekodninger får farven for Ønsket eller DXpedition (Indstillinger › Meddelelser).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -14540,8 +14540,8 @@ Skift CQ: Ingen til en anden indstilling.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>Skjuler kaldesignaler, der ikke har uploadet til LoTW inden for det indstillede antal dage (Indstillinger › Farver). Stationer, der kalder dig, forbliver altid synlige.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>Skjuler kaldesignaler, der ikke har uploadet til LoTW inden for det indstillede antal dage (Indstillinger › Log og LoTW). Stationer, der kalder dig, forbliver altid synlige.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -29959,8 +29959,8 @@ Den beskadigede fil er gemt som:
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>Ingen LoTW-bekræftelser i loggen. Hent din rapport fra LoTW (lotwreport.adi, med QSL-detaljer), og tilføj den under Indstillinger › Farver › Historikkilder…: bekræftelserne læses derfra, uden at QSO&apos;erne tælles to gange.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>Ingen LoTW-bekræftelser i loggen. Hent din rapport fra LoTW (lotwreport.adi, med QSL-detaljer), og tilføj den under Indstillinger › Log og LoTW › Historikkilder…: bekræftelserne læses derfra, uden at QSO&apos;erne tælles to gange.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>

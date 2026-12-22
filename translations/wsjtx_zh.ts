@@ -9852,8 +9852,8 @@ Double-click to reset to the standard 73 message</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>隐藏在设定天数内(设置 › 颜色)未上传到 LoTW 的呼号. 呼叫您的电台始终可见.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>隐藏在设定天数内(设置 › 日志和 LoTW)未上传到 LoTW 的呼号. 呼叫您的电台始终可见.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -13092,8 +13092,8 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>每行一项：呼号（K1ABC）、带星号的前缀（3Y*）、引号中的 DXCC 实体（&quot;Bouvet&quot;）或 4 字符网格（JN70）。它们的解码将使用“需求”或“DXpedition”颜色（设置 › 颜色）。</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>每行一项：呼号（K1ABC）、带星号的前缀（3Y*）、引号中的 DXCC 实体（&quot;Bouvet&quot;）或 4 字符网格（JN70）。它们的解码将使用“需求”或“DXpedition”通知（设置 › 通知）。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -29687,8 +29687,8 @@ The damaged file is kept as:
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>日志中没有 LoTW 确认。请从 LoTW 下载你的报告 (lotwreport.adi，含 QSL 详细信息)，并在 设置 › 颜色 › 历史来源… 中添加：确认信息会从中读取，QSO 不会被重复计数。</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>日志中没有 LoTW 确认。请从 LoTW 下载你的报告 (lotwreport.adi，含 QSL 详细信息)，并在 设置 › 日志和 LoTW › 历史来源… 中添加：确认信息会从中读取，QSO 不会被重复计数。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>

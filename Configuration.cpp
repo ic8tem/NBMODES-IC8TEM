@@ -6723,7 +6723,7 @@ void Configuration::impl::nbm_more_build ()
   // ---- 5. Generale: fine del QSO (73 dopo RR73 e RR73 ai deboli), sotto Comportamento ----
   {
     auto * send73 = m->check ("NBM/Send73AfterRr73", true, tr ("Send 73 after RR73"),
-                              tr ("FT8/FT4/FT2 auto-sequence: after your RR73 send also a 73 (as WSJT-X). Off: the QSO ends with RR73. Same choice as Extras › FT8/FT4 in the menu"));
+                              tr ("FT8/FT4/FT2 auto-sequence: after your RR73 send also a 73 (as WSJT-X). Off: the QSO ends with RR73. Same choice as Accessories › FT8/FT4 in the menu"));
     auto * box = take ("nbmExtrasWeakBox");
     if (!box)
       {

@@ -11829,8 +11829,8 @@ Tip 1 son ekler:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>Ayarlanan gün sayısı içinde LoTW&apos;ye yükleme yapmamış çağrı işaretlerini gizler (Ayarlar › Renkler). Sizi çağıran istasyonlar her zaman görünür kalır.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>Ayarlanan gün sayısı içinde LoTW&apos;ye yükleme yapmamış çağrı işaretlerini gizler (Ayarlar › Log ve LoTW). Sizi çağıran istasyonlar her zaman görünür kalır.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2224"/>
@@ -13497,8 +13497,8 @@ Send Claude the file:
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>Her satıra bir giriş: bir çağrı işareti (K1ABC), yıldızlı bir ön ek (3Y*), tırnak içinde bir DXCC ülkesi (&quot;Bouvet&quot;) veya 4 karakterli bir lokatör (JN70). Bunların çözümlemeleri Aranan veya DXpedition rengini alır (Ayarlar › Renkler).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>Her satıra bir giriş: bir çağrı işareti (K1ABC), yıldızlı bir ön ek (3Y*), tırnak içinde bir DXCC ülkesi (&quot;Bouvet&quot;) veya 4 karakterli bir lokatör (JN70). Bunların çözümlemeleri Aranan veya DXpedition rengini alır (Ayarlar › Bildirimler).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4506"/>
@@ -28717,8 +28717,8 @@ Bozuk dosya şu adla saklandı:
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>Logda LoTW onayı yok. Raporunuzu LoTW&apos;den indirin (lotwreport.adi, QSL ayrıntılarıyla) ve Ayarlar › Renkler › Geçmiş kaynakları… bölümüne ekleyin: onaylar QSO&apos;lar iki kez sayılmadan oradan okunur.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>Logda LoTW onayı yok. Raporunuzu LoTW&apos;den indirin (lotwreport.adi, QSL ayrıntılarıyla) ve Ayarlar › Log ve LoTW › Geçmiş kaynakları… bölümüne ekleyin: onaylar QSO&apos;lar iki kez sayılmadan oradan okunur.</translation>
     </message>
 </context>
 <context>

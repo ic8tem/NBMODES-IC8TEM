@@ -6137,7 +6137,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         // IC8TEM-Claude (4/12, JTDX-2): ora anche i locatori di 4 caratteri
         auto * help = new QLabel {tr ("One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), "
                                       "a DXCC entity in quotes (\"Bouvet\") or a 4-character locator (JN70). Their decodes "
-                                      "get the Wanted or DXpedition colour (Settings › Colors)."), &dlg};
+                                      "get the Wanted or DXpedition colour (Settings › Notifications)."), &dlg};
         help->setWordWrap (true);
         v->addWidget (help);
         auto * h = new QHBoxLayout;

@@ -10317,8 +10317,8 @@ WSJT-X arbeitet im Fox-Modus nicht
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>Blendet Rufzeichen aus, die nicht innerhalb der eingestellten Anzahl Tage zu LoTW hochgeladen haben (Einstellungen › Farben). Stationen, die Sie rufen, bleiben immer sichtbar.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>Blendet Rufzeichen aus, die nicht innerhalb der eingestellten Anzahl Tage zu LoTW hochgeladen haben (Einstellungen › Log und LoTW). Stationen, die Sie rufen, bleiben immer sichtbar.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -12439,8 +12439,8 @@ ist bereits in CALL3.TXT vorhanden. Möchten Sie den Eintrag ersetzen?</translat
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>Ein Eintrag pro Zeile: ein Rufzeichen (K1ABC), ein Präfix mit Sternchen (3Y*), ein DXCC-Gebiet in Anführungszeichen (&quot;Bouvet&quot;) oder ein 4-stelliger Locator (JN70). Ihre Dekodierungen erhalten die Farbe Gesucht oder DXpedition (Einstellungen › Farben).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>Ein Eintrag pro Zeile: ein Rufzeichen (K1ABC), ein Präfix mit Sternchen (3Y*), ein DXCC-Gebiet in Anführungszeichen (&quot;Bouvet&quot;) oder ein 4-stelliger Locator (JN70). Ihre Dekodierungen erhalten die Farbe Gesucht oder DXpedition (Einstellungen › Benachrichtigungen).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -29134,8 +29134,8 @@ Die beschädigte Datei wurde aufbewahrt als:
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>Keine LoTW-Bestätigungen im Log. Laden Sie Ihren Bericht von LoTW herunter (lotwreport.adi, mit QSL-Details) und fügen Sie ihn unter Einstellungen › Farben › Historienquellen… hinzu: Die Bestätigungen werden daraus gelesen, ohne die QSOs doppelt zu zählen.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>Keine LoTW-Bestätigungen im Log. Laden Sie Ihren Bericht von LoTW herunter (lotwreport.adi, mit QSL-Details) und fügen Sie ihn unter Einstellungen › Log und LoTW › Historienquellen… hinzu: Die Bestätigungen werden daraus gelesen, ohne die QSOs doppelt zu zählen.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
@@ -35509,7 +35509,7 @@ Schalten Sie das Funkgerät jetzt von Hand auf Empfang (oder aus).</translation>
     <message>
         <location filename="../widgets/NbmExtrasPage.cpp" line="84"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Up to 3 more programs that receive the same UDP messages as the UDP server of the Reporting tab (e.g. JTAlert, GridTracker and a logger together, without multicast). Numeric address or localhost, a colon and the port.&lt;/p&gt;&lt;p&gt;They are used only when the main UDP server is set.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Bis zu 3 weitere Programme, die dieselben UDP-Nachrichten erhalten wie der UDP-Server auf der Registerkarte Berichte (z. B. JTAlert, GridTracker und ein Logprogramm gleichzeitig, ohne Multicast). Numerische Adresse oder localhost, ein Doppelpunkt und der Port.&lt;/p&gt;&lt;p&gt;Sie werden nur verwendet, wenn der Haupt-UDP-Server eingestellt ist.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Bis zu 3 weitere Programme, die dieselben UDP-Nachrichten erhalten wie der UDP-Server auf der Registerkarte Berichterstattung (z. B. JTAlert, GridTracker und ein Logprogramm gleichzeitig, ohne Multicast). Numerische Adresse oder localhost, ein Doppelpunkt und der Port.&lt;/p&gt;&lt;p&gt;Sie werden nur verwendet, wenn der Haupt-UDP-Server eingestellt ist.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/NbmExtrasPage.cpp" line="98"/>

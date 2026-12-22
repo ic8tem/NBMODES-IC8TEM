@@ -9916,8 +9916,8 @@ RR73は、メッセージの再送が不要とかなり確信できる場合に�
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>1行に1項目: コールサイン(K1ABC)、アスタリスク付きのプレフィックス(3Y*)、引用符で囲んだDXCCエンティティ(&quot;Bouvet&quot;)、または4文字のロケーター(JN70)。該当するデコードはWantedまたはDXペディションの色になります(設定 › 色)。</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>1行に1項目: コールサイン(K1ABC)、アスタリスク付きのプレフィックス(3Y*)、引用符で囲んだDXCCエンティティ(&quot;Bouvet&quot;)、または4文字のロケーター(JN70)。該当するデコードはWantedまたはDXペディションの通知になります(設定 › 通知)。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -14428,8 +14428,8 @@ Change CQ: None to another option.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>設定した日数以内に LoTW へアップロードしていないコールサインを隠します (設定 › 色)。自局を呼んでいる局は常に表示されます。</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>設定した日数以内に LoTW へアップロードしていないコールサインを隠します (設定 › ログとLoTW)。自局を呼んでいる局は常に表示されます。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -29828,8 +29828,8 @@ The damaged file is kept as:
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>ログに LoTW のコンファームがありません。LoTW から自分のレポート (lotwreport.adi、QSL 詳細付き) をダウンロードし、設定 › 色 › 履歴ソース… で追加してください: QSO を二重に数えることなくコンファーム情報が読み込まれます。</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>ログに LoTW のコンファームがありません。LoTW から自分のレポート (lotwreport.adi、QSL 詳細付き) をダウンロードし、設定 › ログとLoTW › 履歴ソース… で追加してください: QSO を二重に数えることなくコンファーム情報が読み込まれます。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>

@@ -9374,8 +9374,8 @@ Type 1-suffixen:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>Verbergt callsigns die niet binnen het ingestelde aantal dagen naar LoTW hebben geüpload (Instellingen › Kleuren). Stations die jou roepen blijven altijd zichtbaar.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>Verbergt callsigns die niet binnen het ingestelde aantal dagen naar LoTW hebben geüpload (Instellingen › Log en LoTW). Stations die jou roepen blijven altijd zichtbaar.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -12637,8 +12637,8 @@ Er wordt nooit gemiddeld tussen verschillende pings of periodes.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>Eén item per regel: een callsign (K1ABC), een prefix met een sterretje (3Y*), een DXCC-entiteit tussen aanhalingstekens ("Bouvet") of een locator van 4 tekens (JN70). Hun decodes krijgen de kleur Gezocht of DXpeditie (Instellingen › Kleuren).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>Eén item per regel: een callsign (K1ABC), een prefix met een sterretje (3Y*), een DXCC-entiteit tussen aanhalingstekens (&quot;Bouvet&quot;) of een locator van 4 tekens (JN70). Hun decodes krijgen de kleur Gezocht of DXpeditie (Instellingen › Meldingen).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -23617,8 +23617,8 @@ Kies Opnieuw proberen nadat je de andere instantie hebt gesloten.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>Geen LoTW-bevestiging in het log. Download je rapport van LoTW (lotwreport.adi, met QSL-details) en voeg het toe in Instellingen › Kleuren › Historiebronnen…: de bevestigingen worden eruit gelezen zonder de QSO's dubbel te tellen.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>Geen LoTW-bevestiging in het log. Download je rapport van LoTW (lotwreport.adi, met QSL-details) en voeg het toe in Instellingen › Log en LoTW › Historiebronnen…: de bevestigingen worden eruit gelezen zonder de QSO&apos;s dubbel te tellen.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>

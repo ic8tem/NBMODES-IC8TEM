@@ -3126,7 +3126,7 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="1"/>
-        <source>FT8/FT4/FT2 auto-sequence: after your RR73 send also a 73 (as WSJT-X). Off: the QSO ends with RR73. Same choice as Extras › FT8/FT4 in the menu</source>
+        <source>FT8/FT4/FT2 auto-sequence: after your RR73 send also a 73 (as WSJT-X). Off: the QSO ends with RR73. Same choice as Accessories › FT8/FT4 in the menu</source>
         <translation>Auto-sequenza FT8/FT4/FT2: dopo il tuo RR73 invia anche un 73 (come WSJT-X). Spento: il QSO finisce con RR73. Stessa scelta di Accessori › FT8/FT4 nel menu</translation>
     </message>
     <message>
@@ -14522,8 +14522,8 @@ Doppio clic: di nuovo la larghezza automatica.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>Nasconde i nominativi che non hanno caricato su LoTW entro i giorni impostati (Impostazioni › Colori). Chi chiama te resta sempre visibile.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>Nasconde i nominativi che non hanno caricato su LoTW entro i giorni impostati (Impostazioni › Registro e LoTW). Chi chiama te resta sempre visibile.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2224"/>
@@ -17706,8 +17706,8 @@ Controlla l&apos;antenna</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>Una voce per riga: un nominativo (K1ABC), un prefisso con l&apos;asterisco (3Y*), un&apos;entità DXCC tra virgolette (&quot;Bouvet&quot;) o un locatore di 4 caratteri (JN70). Le loro decodifiche prendono il colore Ricercato o DXpedition (Impostazioni › Colori).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>Una voce per riga: un nominativo (K1ABC), un prefisso con l&apos;asterisco (3Y*), un&apos;entità DXCC tra virgolette (&quot;Bouvet&quot;) o un locatore di 4 caratteri (JN70). Le loro decodifiche prendono il colore Ricercato o DXpedition (Impostazioni › Notifiche).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4506"/>
@@ -31810,8 +31810,8 @@ Il file rovinato è conservato come:
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>Nel log non ci sono conferme LoTW. Scarica da LoTW il tuo rapporto (lotwreport.adi, con i dettagli QSL) e aggiungilo in Impostazioni › Colori › Fonti dello storico…: le conferme si leggono da lì senza contare due volte i QSO.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>Nel log non ci sono conferme LoTW. Scarica da LoTW il tuo rapporto (lotwreport.adi, con i dettagli QSL) e aggiungilo in Impostazioni › Registro e LoTW › Fonti dello storico…: le conferme si leggono da lì senza contare due volte i QSO.</translation>
     </message>
 </context>
 <context>
@@ -38346,7 +38346,7 @@ Metti subito la radio in ricezione a mano (o spegnila).</translation>
     <message>
         <location filename="../widgets/NbmExtrasPage.cpp" line="84"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Up to 3 more programs that receive the same UDP messages as the UDP server of the Reporting tab (e.g. JTAlert, GridTracker and a logger together, without multicast). Numeric address or localhost, a colon and the port.&lt;/p&gt;&lt;p&gt;They are used only when the main UDP server is set.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fino a 3 programmi in più che ricevono gli stessi messaggi UDP del server UDP della scheda Segnalazioni (per esempio JTAlert, GridTracker e un log insieme, senza multicast). Indirizzo numerico o localhost, due punti e la porta.&lt;/p&gt;&lt;p&gt;Si usano solo quando il server UDP principale è impostato.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fino a 3 programmi in più che ricevono gli stessi messaggi UDP del server UDP della scheda Segnalazione (per esempio JTAlert, GridTracker e un log insieme, senza multicast). Indirizzo numerico o localhost, due punti e la porta.&lt;/p&gt;&lt;p&gt;Si usano solo quando il server UDP principale è impostato.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/NbmExtrasPage.cpp" line="98"/>

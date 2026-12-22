@@ -11819,8 +11819,8 @@ Typ 1-suffix:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>Döljer anropssignaler som inte har laddat upp till LoTW inom det inställda antalet dagar (Inställningar › Färger). Stationer som anropar dig visas alltid.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>Döljer anropssignaler som inte har laddat upp till LoTW inom det inställda antalet dagar (Inställningar › Logg och LoTW). Stationer som anropar dig visas alltid.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2224"/>
@@ -13488,8 +13488,8 @@ Skicka filen till Claude:
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>En post per rad: en anropssignal (K1ABC), ett prefix med asterisk (3Y*), en DXCC-entitet inom citattecken (&quot;Bouvet&quot;) eller en lokator med 4 tecken (JN70). Deras avkodningar får färgen Önskad eller DXpedition (Inställningar › Färger).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>En post per rad: en anropssignal (K1ABC), ett prefix med asterisk (3Y*), en DXCC-entitet inom citattecken (&quot;Bouvet&quot;) eller en lokator med 4 tecken (JN70). Deras avkodningar får färgen Önskad eller DXpedition (Inställningar › Aviseringar).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4506"/>
@@ -28698,8 +28698,8 @@ Den skadade filen har sparats som:
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>Inga LoTW-bekräftelser i loggen. Ladda ner din rapport från LoTW (lotwreport.adi, med QSL-detaljer) och lägg till den i Inställningar › Färger › Historikkällor…: bekräftelserna läses därifrån utan att QSO:na räknas två gånger.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>Inga LoTW-bekräftelser i loggen. Ladda ner din rapport från LoTW (lotwreport.adi, med QSL-detaljer) och lägg till den i Inställningar › Logg och LoTW › Historikkällor…: bekräftelserna läses därifrån utan att QSO:na räknas två gånger.</translation>
     </message>
 </context>
 <context>

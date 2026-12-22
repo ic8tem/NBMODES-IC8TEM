@@ -9865,8 +9865,8 @@ WSJT-X не працюватиме в режимі експедиції
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>Ховає позивні, які не вивантажували дані в LoTW протягом заданої кількості днів (Налаштування › Кольори). Станції, що викликають вас, завжди лишаються видимими.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>Ховає позивні, які не вивантажували дані в LoTW протягом заданої кількості днів (Налаштування › Журнал і LoTW). Станції, що викликають вас, завжди лишаються видимими.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -11996,8 +11996,8 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>Один запис на рядок: позивний (K1ABC), префікс із зірочкою (3Y*), територія DXCC у лапках (&quot;Bouvet&quot;) або 4-символьний локатор (JN70). Їхні декодування отримують колір «Бажаний» або «DX-експедиція» (Налаштування › Кольори).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>Один запис на рядок: позивний (K1ABC), префікс із зірочкою (3Y*), територія DXCC у лапках (&quot;Bouvet&quot;) або 4-символьний локатор (JN70). Їхні декодування отримують колір «Бажаний» або «DX-експедиція» (Налаштування › Сповіщення).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -28562,8 +28562,8 @@ The damaged file is kept as:
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>У журналі немає підтверджень LoTW. Завантажте свій звіт із LoTW (lotwreport.adi, з подробицями QSL) і додайте його в «Налаштування › Кольори › Джерела історії…»: підтвердження читаються з нього без подвійного рахування QSO.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>У журналі немає підтверджень LoTW. Завантажте свій звіт із LoTW (lotwreport.adi, з подробицями QSL) і додайте його в «Налаштування › Журнал і LoTW › Джерела історії…»: підтвердження читаються з нього без подвійного рахування QSO.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>

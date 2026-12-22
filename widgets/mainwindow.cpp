@@ -2556,7 +2556,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
     };
     m_nbmHideNonLotw = new QAction {tr ("Hide stations that do not use LoTW"), this};
     m_nbmHideNonLotw->setCheckable (true);
-    m_nbmHideNonLotw->setToolTip (tr ("Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible."));
+    m_nbmHideNonLotw->setToolTip (tr ("Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible."));
     m_nbmHideNonLotw->setChecked (m_settings->value ("NBM/HideNonLotw", false).toBool ());
     connect (m_nbmHideNonLotw, &QAction::toggled, this, [this] (bool on) { m_settings->setValue ("NBM/HideNonLotw", on); });
     if (auto * m = menu_of (ui->actionHideIgnored)) insert_after (m, ui->actionHideIgnored, m_nbmHideNonLotw);

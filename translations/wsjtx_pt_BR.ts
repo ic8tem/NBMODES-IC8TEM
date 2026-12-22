@@ -11835,8 +11835,8 @@ Sufixos tipo 1:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>Oculta os indicativos que não enviaram ao LoTW dentro do número de dias configurado (Configurações › Cores). As estações que chamam você continuam sempre visíveis.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>Oculta os indicativos que não enviaram ao LoTW dentro do número de dias configurado (Configurações › Log e LoTW). As estações que chamam você continuam sempre visíveis.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2224"/>
@@ -13504,8 +13504,8 @@ Envie ao Claude o arquivo:
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>Uma entrada por linha: um indicativo (K1ABC), um prefixo com asterisco (3Y*), uma entidade DXCC entre aspas (&quot;Bouvet&quot;) ou um locator de 4 caracteres (JN70). As decodificações deles recebem a cor Procurado ou DXpedition (Configurações › Cores).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>Uma entrada por linha: um indicativo (K1ABC), um prefixo com asterisco (3Y*), uma entidade DXCC entre aspas (&quot;Bouvet&quot;) ou um locator de 4 caracteres (JN70). As decodificações deles recebem a cor Procurado ou DXpedition (Configurações › Notificações).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4506"/>
@@ -28766,8 +28766,8 @@ O arquivo danificado foi mantido como:
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>Nenhuma confirmação LoTW no log. Baixe seu relatório do LoTW (lotwreport.adi, com detalhes de QSL) e adicione-o em Configurações › Cores › Fontes do histórico…: as confirmações são lidas dele sem contar os QSOs duas vezes.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>Nenhuma confirmação LoTW no log. Baixe seu relatório do LoTW (lotwreport.adi, com detalhes de QSL) e adicione-o em Configurações › Log e LoTW › Fontes do histórico…: as confirmações são lidas dele sem contar os QSOs duas vezes.</translation>
     </message>
 </context>
 <context>
