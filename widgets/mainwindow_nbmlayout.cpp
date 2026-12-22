@@ -5014,7 +5014,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       LOG_INFO ("QSY (voce 260): messaggio libero «" << text << "» messo in Tx5");
     });
     ui->menuTools->addAction (act);
-    QTimer::singleShot (0, this, [this] {nbmCrossbandReload (false, false); nbmQo100Setup ();});
+    QTimer::singleShot (0, this, [this] {nbmCrossbandReload (false, false); nbmQo100Setup (); nbmRs44Setup ();});
   }
 
   // G2: finestra Spettro come nel bozzetto; i comandi di WSJT-X si riaprono da Vista
@@ -5724,18 +5724,13 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               }
           }
         nbmQo100Tick ();   // IC8TEM-Claude (9/12, QO-100)
-        double const rf = double (m_operatingFrequency.rx ());
-        if (rf > 0 && rf != m_nbmSdrDial)
-          {
-            m_nbmSdrDial = rf;
-            if (auto * sdr = qobject_cast<nbm::SdrAudioInput *> (m_soundInput))
-              QMetaObject::invokeMethod (sdr, "setDial", Qt::QueuedConnection, Q_ARG (double, rf));
-          }
+        nbmSdrDialSync ();   // voce 660: col Doppler di RS-44
         nbmIqOutWatch ();
         // voce 565: dove sta davvero la radio rispetto alla frequenza mostrata (l'I/Q dell'IC-7610 e' centrato li'): transverter
         // delle Impostazioni e correzione Doppler che la radio ha davvero. Quella voluta no: a Monitor spento torna a 0 e la radio
         // resta dov'era, e MAP65 e QMAP mostravano tutto fuori posto
         double const shift = double (qint64 (m_operatingFrequency.correctedRx ()) - qint64 (m_operatingFrequency.rx ()))
+          - double (nbmRs44On () ? m_nbmSatDopRx : 0)   // voce 660: gia' nel dial mandato all'SDR
           + (m_config.stations () ? double (m_config.stations ()->offset (m_operatingFrequency.rx ())) : 0.0);
         if (shift != m_nbmSdrShift)
           {
@@ -5771,6 +5766,14 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     auto * act = new QAction {tr ("MAP65 / QMAP from the SDR…"), this};
     act->setObjectName (QStringLiteral ("nbmActMap65Qmap"));
     connect (act, &QAction::triggered, this, [this] {nbmShowMap65Window ();});
+    ui->menuTools->addAction (act);
+  }
+
+  // IC8TEM-Claude (22/12, voce 660, IC8TEM: «introduci una nuova banda RS-44 FT4»): passaggi e dati orbitali
+  {
+    auto * act = new QAction {tr ("RS-44 satellite…"), this};
+    act->setObjectName (QStringLiteral ("nbmActRs44"));
+    connect (act, &QAction::triggered, this, [this] {nbmRs44OpenDialog ();});
     ui->menuTools->addAction (act);
   }
 
@@ -20003,14 +20006,18 @@ void MainWindow::nbmApplySdrConfig (bool restart)
   QVariantMap c;
   // IC8TEM-Claude (22/12, voce 659): l'SDR con l'LNB del QO-100 non arriva alle altre bande: li' torna a ricevere la radio, e
   // sul QO-100 di nuovo l'SDR, senza passare dalle Impostazioni (nbmSatTick rifa' questo giro quando cambia)
-  bool const sdrHere = nbm::satband::sdrReaches (double (m_operatingFrequency.rx ()), nbmSdrLoHz ());
+  auto const nbmRxNow = qint64 (m_operatingFrequency.rx ());
+  bool const sdrHere = nbm::satband::sdrReaches (double (nbmRxNow), nbmSdrLoHz (nbmRxNow))
+    && (!nbmRs44Dial (nbmRxNow) || nbmSdrMainRx ());   // voce 660: su RS-44 l'operatore puo' volere la radio
   m_nbmSdrMain = nbmSdrMainRx ();
+  m_nbmSdrMainLo = nbmSdrLoHz (nbmRxNow);
   c["enabled"] = m_settings->value ("NBM/Sdr/Enabled", false).toBool () && sdrHere;
   c["backend"] = m_settings->value ("NBM/Sdr/Backend", "file").toString ();
   c["device"] = m_settings->value ("NBM/Sdr/Device").toString ();
   c["centerHz"] = m_settings->value ("NBM/Sdr/CenterHz", 28000000.0).toDouble ();
   c["rate"] = m_settings->value ("NBM/Sdr/Rate", 192000.0).toDouble ();
-  c["loOffsetHz"] = m_settings->value ("NBM/Sdr/LoOffsetHz", 0.0).toDouble ();
+  c["loOffsetHz"] = nbmRs44Dial (nbmRxNow) ? m_nbmSdrMainLo : m_settings->value ("NBM/Sdr/LoOffsetHz", 0.0).toDouble ();
+  c["satDuplex"] = nbmFullDuplex ();   // voce 660: RS-44 come il QO-100, i canali SDR non tacciono mentre trasmetto
   c["gainDb"] = m_settings->value ("NBM/Sdr/GainDb", 0.0).toDouble ();
   c["nbSmart"] = m_settings->value ("NBM/Sdr/NbSmart", false).toBool ();          // voce 50: NB-smart sull'I/Q
   c["nbSmartDb"] = m_settings->value ("NBM/Sdr/NbSmartDb", 14.0).toDouble ();

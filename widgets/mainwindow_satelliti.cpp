@@ -18,6 +18,7 @@
 #include "NbmQo100.hpp"
 #include "NbmSatStrip.hpp"
 #include "Radio.hpp"
+#include "models/Bands.hpp"
 #include "models/StationList.hpp"
 
 #include <QScrollBar>
@@ -46,7 +47,25 @@ QString MainWindow::nbmSatPairWanted (qint64 rxDial) const
   if (nbmQo100Enabled () && nbm::qo100::inDownlink (rxDial))
     return m_settings->value ("NBM/Qo100/Decode", "FT8+FT4").toString () == QLatin1String ("FT4")
       ? QStringLiteral ("qo100-ft4") : QStringLiteral ("qo100-ft8");
+  // voce 660: la pillola RS-44 l'ha accesa, si spegne dalla finestra del satellite
+  if (nbmRs44Enabled () && rxDial >= 435610000 && rxDial <= 435670000) return QStringLiteral ("rs44");
   return {};
+}
+
+bool MainWindow::nbmRs44Enabled () const
+{
+  return m_settings->value ("NBM/Rs44/Enabled", false).toBool ();
+}
+
+// 435,610-435,670 MHz si chiama «RS-44» solo per chi la usa (pillola, o coppia scelta in Crossband); per gli altri resta 70cm
+void MainWindow::nbmRs44BandName ()
+{
+  nbm::crossband::Profile own;
+  bool const on = nbmRs44Enabled ()
+    || (nbmCrossbandLoad (m_settings, &own, nullptr) && nbm::satband::bandOfName (own.satName) == nbm::satband::Band::Rs44);
+  if (on == Bands::rs44 ()) return;
+  Bands::rs44 (on);
+  LOG_INFO ("Banda RS-44 " << (on ? "accesa: 435,610-435,670 MHz" : "spenta: 435,610-435,670 MHz torna 70cm"));
 }
 
 // Solo i dati della coppia: la correzione la mette chi cambia la frequenza, dial TX e riga nbmCrossbandUpdateLabel ()
@@ -55,11 +74,51 @@ void MainWindow::nbmSatPairFor (qint64 rxDial)
   if (rxDial == m_nbmSatPairDial) return;
   m_nbmSatPairDial = rxDial;
   auto const want = nbmSatPairWanted (rxDial);
-  if (want == m_nbmSatPair) return;
-  m_nbmSatPair = want;
-  nbmCrossbandLoadPair ();
-  LOG_INFO ("Banda satellite: per " << rxDial << " Hz la coppia RX/TX e' "
-            << (want.isEmpty () ? m_nbmXbandOn ? "quella scelta in Crossband" : "nessuna" : want.toStdString ()));
+  if (want != m_nbmSatPair)
+    {
+      m_nbmSatPair = want;
+      nbmCrossbandLoadPair ();
+      LOG_INFO ("Banda satellite: per " << rxDial << " Hz la coppia RX/TX e' "
+                << (want.isEmpty () ? m_nbmXbandOn ? "quella scelta in Crossband" : "nessuna" : want.toStdString ()));
+    }
+  nbmSatRigFor (rxDial);
+  nbmRs44Aim (rxDial);   // voce 660: il Doppler parte insieme alla frequenza
+}
+
+// voce 660: modi e split della radio con questo dial sulla banda satellite, al posto delle Impostazioni (NbmSatBand.hpp)
+nbm::satband::RigSetup MainWindow::nbmSatRigSetup (qint64 rxDial) const
+{
+  bool const pair = m_nbmXbandOn && !m_nbmXbandFree && nbm::crossband::engaged (m_nbmXband, rxDial);
+  // dove sta davvero la radio, tolti LNB, transverter e up-converter
+  auto const radio = [this] (qint64 hz, bool tx) {
+      auto const * s = m_config.stations ();
+      return !s || hz <= 0 ? hz : hz + qint64 (tx ? s->tx_offset (Frequency (hz)) : s->offset (Frequency (hz)));
+    };
+  bool const two = pair && nbm::satband::twoBands (radio (rxDial, false), radio (nbm::crossband::map (m_nbmXband, rxDial), true));
+  return nbm::satband::rigSetup (pair ? nbm::satband::bandOfName (m_nbmXband.satName) : nbm::satband::Band::None,
+                                 m_nbmXband.kind == nbm::crossband::Kind::Inverting, nbmSdrMainRx (rxDial),
+                                 m_config.settings_split (), m_config.rig_sets_tx_mode (), two);
+}
+
+// Alla radio vanno col comando di frequenza che segue. Mai in trasmissione: chi chiama lo ha gia' guardato
+void MainWindow::nbmSatRigFor (qint64 rxDial)
+{
+  using nbm::satband::Side;
+  auto const setup = nbmSatRigSetup (rxDial);
+  // Modo «USB» nelle Impostazioni = radio in fonia (audio dal microfono); negli altri casi il modo dati (LSB-D, DATA-REV), che il
+  // CAT cambia in fonia se la radio non ce l'ha
+  bool const voice = m_config.settings_mode () == Transceiver::USB;
+  auto const mode = [voice] (Side s) {
+      return s == Side::Usb ? (voice ? Transceiver::USB : Transceiver::DIG_U)
+        : s == Side::Lsb ? (voice ? Transceiver::LSB : Transceiver::DIG_L) : Transceiver::UNK;
+    };
+  Configuration::SatelliteRig rig;
+  rig.active = setup.active;
+  rig.rx = mode (setup.rx);
+  rig.tx = mode (setup.tx);
+  rig.split = setup.split;
+  rig.duplex = setup.duplex;
+  m_config.satellite_rig (rig);
 }
 
 // riceve l'SDR: la radio serve solo a trasmettere e sta sulla salita, anche col VFO di ricezione
@@ -69,10 +128,12 @@ bool MainWindow::nbmRadioOnUplink (qint64 rxDial) const
     && nbmSdrMainRx (rxDial);
 }
 
-// correzione del dial di ricezione della radio con la coppia attiva: quella dell'LNB, o tutta la strada fino alla salita
+// correzione del dial di ricezione della radio con la coppia attiva: quella dell'LNB, o tutta la strada fino alla salita; in piu'
+// il Doppler di RS-44 (voce 660), di ricezione o di trasmissione
 qint64 MainWindow::nbmPairRxCorrection (qint64 rxDial) const
 {
-  return nbmRadioOnUplink (rxDial) ? nbm::satband::radioOnUplink (m_nbmXband, rxDial) : m_nbmXbandRxCorr;
+  return nbmRadioOnUplink (rxDial) ? nbm::satband::radioOnUplink (m_nbmXband, rxDial) + m_nbmSatDopTx
+    : m_nbmXbandRxCorr + m_nbmSatDopRx;
 }
 
 MainWindow::Frequency MainWindow::nbmRigDialFor (Frequency rxDial) const
@@ -89,7 +150,14 @@ MainWindow::Frequency MainWindow::nbmRigDialFor (Frequency rxDial) const
 bool MainWindow::nbmSdrMainRx (qint64 rxDial) const
 {
   return !m_tci_audio && m_settings->value ("NBM/Sdr/Enabled", false).toBool ()
-    && !m_settings->value ("NBM/Sdr/SameFreq", false).toBool () && nbm::satband::sdrReaches (double (rxDial), nbmSdrLoHz ());
+    && !m_settings->value ("NBM/Sdr/SameFreq", false).toBool () && nbm::satband::sdrReaches (double (rxDial), nbmSdrLoHz (rxDial))
+    && !(nbmRs44Dial (rxDial) && m_settings->value ("NBM/Rs44/Sdr").toString () == QLatin1String ("radio"));
+}
+
+// questo dial e' la discesa di RS-44, con RS-44 accesa (dalla pillola o dalla coppia scelta in Crossband)
+bool MainWindow::nbmRs44Dial (qint64 rxDial) const
+{
+  return Bands::rs44 () && rxDial >= 435610000 && rxDial <= 435670000;
 }
 
 bool MainWindow::nbmSdrMainRx () const
@@ -98,8 +166,10 @@ bool MainWindow::nbmSdrMainRx () const
 }
 
 // oscillatore del convertitore davanti all'SDR; col QO-100 acceso e niente di scritto, quello di un LNB (nbmQo100SdrConfig)
-double MainWindow::nbmSdrLoHz () const
+// voce 660: chi ha un SDR solo e ci attacca l'antenna dei 70 cm per RS-44 lo dice nella finestra del satellite («direct»)
+double MainWindow::nbmSdrLoHz (qint64 rxDial) const
 {
+  if (nbmRs44Dial (rxDial) && m_settings->value ("NBM/Rs44/Sdr").toString () == QLatin1String ("direct")) return 0.0;
   double const lo = m_settings->value ("NBM/Sdr/LoOffsetHz", 0.0).toDouble ();
   return lo == 0.0 && nbmQo100Enabled () ? nbm::qo100::kDefaultLnbLoHz : lo;
 }
@@ -109,6 +179,15 @@ double MainWindow::nbmSdrLoHz () const
 void MainWindow::nbmSatPrepare (nbm::satband::Band band)
 {
   if (m_transmitting || m_tune || g_iptt) return;   // in TX il cambio di banda e' rifiutato, e scritto, da chi viene dopo
+  if (band == nbm::satband::Band::Rs44)
+    {
+      if (!nbmRs44Enabled ()) LOG_INFO ("RS-44: accesa dalla pillola di banda");
+      m_settings->setValue ("NBM/Rs44/Enabled", true);
+      nbmRs44BandName ();
+      m_nbmSatPairDial = -1;   // la coppia si sceglie di nuovo, anche se il dial e' gia' quello
+      if (m_mode != "FT4") set_mode ("FT4", ModeEntry::RetunePolicy::Preserve);
+      return;
+    }
   if (band != nbm::satband::Band::Qo100 || nbmQo100Enabled ()) return;
   // chi ci arriva con un offset TX suo nella riga di stazione (senza la coppia) ha gia' regolato tutto cosi'
   auto const * stations = m_config.stations ();
@@ -130,12 +209,27 @@ void MainWindow::nbmSatStripUpdate ()
 {
   if (!m_nbmSatStrip) return;
   auto const band = nbmSatBand ();
+  if (band == nbm::satband::Band::Rs44)   // voce 660: orizzonte, passaggio e Doppler si leggono sempre
+    {
+      bool warn {false};
+      QString tip;
+      auto const texts = nbmRs44StripTexts (&warn, &tip);
+      m_nbmSatStrip->setVariants (texts, warn, tip);
+      m_nbmSatStrip->setCursor (Qt::PointingHandCursor);
+      if (m_nbmSatStrip->isHidden ())
+        {
+          m_nbmSatStrip->show ();
+          LOG_INFO ("Riga del satellite: " << texts.value (0).toStdString ());
+        }
+      return;
+    }
   if (band == nbm::satband::Band::None || (m_nbmXbandLabel && m_nbmXbandLabel->isVisible ()))
     {
       if (!m_nbmSatStrip->isHidden ()) m_nbmSatStrip->hide ();
       return;
     }
-  auto const name = band == nbm::satband::Band::Qo100 ? QStringLiteral ("QO-100") : QStringLiteral ("RS-44");
+  m_nbmSatStrip->unsetCursor ();
+  auto const name = QStringLiteral ("QO-100");
   auto const duplex = nbmFullDuplex () ? QStringLiteral (" · ") + tr ("full duplex") : QString {};
   // senza coppia (offset TX nella riga di stazione) la salita la sa la radio, non il programma
   bool const pair = nbmCrossbandEngaged () && m_nbmXbandLabel;
@@ -172,26 +266,48 @@ void MainWindow::nbmSatTick ()
               nbmCrossbandUpdateLabel ();
             }
           // SDR o radio in ricezione: cambia passando da una banda che l'SDR sente a una che non sente
-          if (m_nbmSdrMain >= 0 && !m_tci_audio && bool (m_nbmSdrMain) != nbmSdrMainRx ())
+          if (m_nbmSdrMain >= 0 && !m_tci_audio
+              && (bool (m_nbmSdrMain) != nbmSdrMainRx () || (m_nbmSdrMain && m_nbmSdrMainLo != nbmSdrLoHz (rx))))
             {
               bool const toRadio = m_nbmSdrMain;
               LOG_INFO ("Ricezione " << (toRadio ? "dalla radio: l'SDR non arriva a " : "dall'SDR a ") << rx
-                        << " Hz (oscillatore del convertitore " << qint64 (nbmSdrLoHz ()) << " Hz)");
+                        << " Hz (oscillatore del convertitore " << qint64 (nbmSdrLoHz (rx)) << " Hz)");
               showStatusMessage (toRadio ? tr ("The SDR does not cover this band: receiving from the radio")
                                          : tr ("Receiving from the SDR"));
               nbmApplySdrConfig (true);
             }
         }
-      // SDR acceso o spento dalle Impostazioni, o dial cambiato con un trasponder invertente: la radio va sul dial giusto
-      if (pair && nbmCrossbandEngaged () && nbmPairRxCorrection (rx) != m_operatingFrequency.desiredRxCorrection ())
+      nbmRs44Tick ();
+      // SDR acceso o spento dalle Impostazioni, dial cambiato con un trasponder invertente, Doppler di RS-44: la radio va sul dial
+      // giusto. Se il comando non e' partito (radio occupata con quello di prima) si riprova dopo mezzo secondo
+      if (pair && nbmCrossbandEngaged ())
         {
-          nbmPairCorrection (rx);
-          reapplyCurrentRigFrequencyCorrection ();
-          setXIT (ui->TxFreqSpinBox->value ());
+          bool const moved = nbmPairRxCorrection (rx) != m_operatingFrequency.desiredRxCorrection ()
+            || nbmPairTxCorrection () != m_operatingFrequency.desiredTxCorrection ();
+          if (moved) nbmPairCorrection (rx);
+          auto const f = m_operatingFrequency.snapshot ();
+          auto const ms = QDateTime::currentMSecsSinceEpoch ();
+          bool const missing = nbmMonitorForRig () && m_config.is_transceiver_online () && !f.recoveryRequired
+            && ((!f.pendingRx && qint64 (f.correctedRx) - rx != m_operatingFrequency.desiredRxCorrection ())
+                || (m_config.split_mode () && !f.pendingTx
+                    && qint64 (f.correctedTx) - qint64 (f.tx) != m_operatingFrequency.desiredTxCorrection ()));
+          if (moved || (missing && qAbs (ms - m_nbmSatRetryMs) >= 500))
+            {
+              m_nbmSatRetryMs = ms;
+              reapplyCurrentRigFrequencyCorrection ();
+              setXIT (ui->TxFreqSpinBox->value ());
+            }
         }
     }
+  else nbmRs44Tick ();   // in full duplex l'audio ricevuto va corretto anche mentre trasmetto; i dial restano fermi
   // cambiando vista la riga compare o sparisce entro un secondo
-  if (++m_nbmSatSlow >= 10) {m_nbmSatSlow = 0; nbmSatStripUpdate ();}
+  if (++m_nbmSatSlow >= 10)
+    {
+      m_nbmSatSlow = 0;
+      // la radio si e' aperta dopo (solo allora si sa se il CAT sa mettere il modo sul VFO TX) o le Impostazioni sono cambiate
+      if (pair && !(m_transmitting || m_tune || g_iptt)) nbmSatRigFor (rx);
+      nbmSatStripUpdate ();
+    }
   bool const duplex = nbmFullDuplex ();
   if (duplex != m_nbmDuplexWas)
     {

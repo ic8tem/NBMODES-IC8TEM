@@ -171,6 +171,42 @@ namespace nbm
       return int (widths.size ()) - 1;
     }
 
+    // IC8TEM-Claude (22/12, voce 660, IC8TEM: «in uplink siamo a 145993 LSB e downlink 435612 USB»): come va messa la radio su
+    // una banda satellite, al posto delle Impostazioni (active falso: valgono quelle).
+    //  - una radio sola: sempre in split, a ricevere e trasmettere insieme su due bande; prima, con lo split su «Nessuno», la
+    //    TX era rifiutata finche' non lo si accendeva nelle Impostazioni;
+    //  - riceve l'SDR: la radio trasmette soltanto e sta sulla salita anche col VFO di ricezione, lo split resta com'e';
+    //  - trasponder invertente: si riceve in USB e si trasmette in LSB, cosi' i toni arrivano dritti. setsTxMode: il CAT sa dare
+    //    al VFO di trasmissione un modo diverso; se non lo sa fare i modi li mette l'operatore
+    //  - Main e Sub insieme (modalita' satellite della radio) solo se RX e TX sono due bande della radio: vedi twoBands
+    enum class Side {Settings, Usb, Lsb};
+
+    // Frequenze vere della radio, tolti i convertitori. Le bande con la modalita' satellite (144, 430, 1240 MHz) distano sempre
+    // piu' di 100 MHz. QO-100 con LNB e up-converter tutt'e due a 432 MHz e' una banda sola: la radio rifiuterebbe il Sub
+    inline bool twoBands (qint64 rxRadioHz, qint64 txRadioHz) {return qAbs (rxRadioHz - txRadioHz) > 100000000;}
+
+    struct RigSetup
+    {
+      bool active {false};
+      Side rx {Side::Settings};
+      Side tx {Side::Settings};
+      bool split {false};
+      bool duplex {false};
+    };
+
+    inline RigSetup rigSetup (Band band, bool inverting, bool sdrReceives, bool settingsSplit, bool setsTxMode, bool twoBands)
+    {
+      RigSetup r;
+      if (band == Band::None || (sdrReceives && !inverting)) return r;
+      r.active = true;
+      r.split = settingsSplit || !sdrReceives;
+      r.duplex = !sdrReceives && twoBands;
+      if (!inverting) return r;
+      if (sdrReceives) r.rx = r.tx = Side::Lsb;
+      else if (setsTxMode) {r.rx = Side::Usb; r.tx = Side::Lsb;}
+      return r;
+    }
+
     // Correzione del dial di ricezione della radio quando sulla banda satellite riceve l'SDR: la radio serve solo a
     // trasmettere e sta sulla salita, anche col suo VFO di ricezione
     inline qint64 radioOnUplink (nbm::crossband::Profile const& p, qint64 rxDial)

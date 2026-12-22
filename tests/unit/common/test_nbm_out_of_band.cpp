@@ -94,6 +94,13 @@ private:
     QCOMPARE (isOut (739540000ull, {{QStringLiteral ("QO-100"), -9750000000ll}}), false);
     // solo la riga dei 3cm: vale anche per il QO-100, come in StationList::offset
     QCOMPARE (isOut (739540000ull, {{QStringLiteral ("3cm"), -9750000000ll}}), false);
+    // voce 660: con RS-44 accesa il transverter dei 70cm (435,612 letti a 31,612 MHz) vale lo stesso
+    for (bool on : {false, true})
+      {
+        Bands::rs44 (on);
+        QCOMPARE (isOut (31612000ull, {{QStringLiteral ("70cm"), -404000000ll}}), false);
+      }
+    Bands::rs44 (false);
     // offset di un'altra banda o riga senza offset (solo l'antenna): 14,400 resta fuori
     QCOMPARE (isOut (14400000ull, {{QStringLiteral ("2m"), -116000000ll}, {QStringLiteral ("20m"), 0ll}}), true);
   }

@@ -59,6 +59,23 @@ private Q_SLOTS:
     QCOMPARE (aircraftBand (145900000, &altro), AircraftBand::Ok);
   }
 
+  // IC8TEM-Claude (22/12, voce 660): 435,610-435,670 e' la banda RS-44 solo quando RS-44 e' accesa; per gli altri resta 70cm
+  void bandaRs44 ()
+  {
+    Bands const bande;
+    for (quint64 const hz : {435609999ull, 435610000ull, 435612000ull, 435670000ull, 435670001ull, 432174000ull})
+      {
+        QCOMPARE (bande.find (Bands::Frequency (hz)), QStringLiteral ("70cm"));
+        Bands::rs44 (true);
+        QCOMPARE (bande.find (Bands::Frequency (hz)),
+                  hz >= 435610000 && hz <= 435670000 ? QStringLiteral ("RS-44") : QStringLiteral ("70cm"));
+        Bands::rs44 (false);
+      }
+    QCOMPARE (Bands::adif (QStringLiteral ("RS-44")), QStringLiteral ("70cm"));   // nel log mai un nome che non e' ADIF
+    QCOMPARE (Bands::adif (QStringLiteral ("QO-100")), QStringLiteral ("3cm"));
+    QCOMPARE (Bands::adif (QStringLiteral ("2m")), QStringLiteral ("2m"));
+  }
+
   // stesso confine della tabella delle bande del programma, banda per banda
   void tabellaDelleBande ()
   {

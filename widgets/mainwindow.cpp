@@ -11151,6 +11151,7 @@ void MainWindow::guiUpdate()
        && !nbmNoRigBlocksTx ()     // voce 591: radio che non ha ancora dato la sua frequenza (prima del blocco fra istanze)
        && !nbmRepeatsOver ()        // voce 520: ripetizioni finite, la TX si ferma qui (prima del blocco fra istanze e del PTT)
        && nbmCrossbandTxOk (true)   // IC8TEM-Claude (5/12, B2): crossband, mai TX sulla frequenza sbagliata
+       && nbmRs44TxOk ()            // IC8TEM-Claude (22/12, voce 660): RS-44 sopra l'orizzonte e segnale dentro la salita
        && nbmTxLockOk ()            // IC8TEM-Claude (10/12, voce 212): mai insieme a un'altra istanza del gruppo
        && nbmTxWindowOk (ms / qint64 (1000.0 * m_TRperiod))   // voce 455 (IZ1DNQ): mai una dial TX lontana dalla RX
        && !nbmOfflineBandBlocksTx ()                          // voce 479: mai TX con la banda non ancora sulla radio
@@ -11341,6 +11342,11 @@ void MainWindow::guiUpdate()
               float f0=nbmWaveHz ();
               int icmplx=0;
               int nwave=nsym*nsps;
+              // IC8TEM-Claude (22/12, voce 660): su RS-44 l'onda segue il Doppler del satellite durante il messaggio
+              if (!nbmRs44TxWave (nbm_foxwave (), nwave, [&] (float * c, float * r) {
+                    int cplx = 1;
+                    gen_ft8wave_ (const_cast<int *> (itone), &nsym, &nsps, &bt, &fsample, &f0, c, r, &cplx, &nwave);
+                  }))
               gen_ft8wave_(const_cast<int *>(itone),&nsym,&nsps,&bt,&fsample,&f0,nbm_foxwave (),
                            nbm_foxwave (),&icmplx,&nwave);
               if(SpecOp::FOX == m_specOp) {
@@ -11381,6 +11387,10 @@ void MainWindow::guiUpdate()
             float f0=nbmWaveHz ();
             int nwave=(nsym+2)*nsps;
             int icmplx=0;
+            if (!nbmRs44TxWave (nbm_foxwave (), nwave, [&] (float * c, float * r) {   // voce 660: come in FT8
+                  int cplx = 1;
+                  gen_ft4wave_ (const_cast<int *> (itone), &nsym, &nsps, &fsample, &f0, c, r, &cplx, &nwave);
+                }))
             gen_ft4wave_(const_cast<int *>(itone),&nsym,&nsps,&fsample,&f0,nbm_foxwave (),
                          nbm_foxwave (),&icmplx,&nwave);
           }

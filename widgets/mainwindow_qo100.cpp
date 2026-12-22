@@ -169,7 +169,7 @@ void MainWindow::nbmQo100Apply (bool fromSettings)
 
 void MainWindow::nbmQo100SdrConfig (QVariantMap& c)
 {
-  bool const on = nbmQo100Enabled ();
+  bool const on = nbmQo100Enabled () && !nbmRs44Dial (qint64 (m_operatingFrequency.rx ()));   // voce 660: su RS-44 niente LNB
   c["qo100"] = on && c.value ("enabled").toBool ();
   c["qo100Track"] = m_settings->value ("NBM/Qo100/Track", true).toBool ();
   c["qo100SearchHz"] = m_settings->value ("NBM/Qo100/SearchHz", 25000).toDouble ();

@@ -3,6 +3,7 @@
 
 #include <stdexcept>
 #include <functional>
+#include <memory>
 #include <optional>
 
 #include <QString>
@@ -75,6 +76,8 @@ protected:
   // non confermata quando la TX e' gia' finita (PTT spento chiesto) ma la radio legge ancora il PTT acceso
   // (frequency_poll_complete). A ogni attesa si ripete il PTT spento, mai un comando di frequenza
   static constexpr unsigned frequency_ptt_tail_waits = 2;
+  // IC8TEM-Claude (22/12, voce 660, IC8TEM): volte che si riprova un cambio di satellite rifiutato dalla radio
+  static constexpr unsigned satellite_retries = 5;
   TransceiverBase (logger_type * logger, QObject * parent)
     : Transceiver {logger, parent}
     , last_sequence_number_ {0}
@@ -94,6 +97,11 @@ public:
   // Query operations
   //
   TransceiverState const& state () const {return actual_;}
+
+  // IC8TEM-Claude (22/12, voce 660, IC8TEM): nome e porta della radio, li da' la fabbrica. Quello che il programma ha
+  // cambiato per il satellite resta in memoria con questo nome: se la radio si scollega prima di rimetterlo a posto, lo fa
+  // la prossima apertura della stessa radio
+  void satellite_key (QString const&);
 
 protected:
   //
@@ -126,7 +134,33 @@ protected:
 
   virtual void do_ptt (bool = true) = 0;
   virtual void do_post_ptt (bool = true) {}
-  
+
+  // IC8TEM-Claude (22/12, voce 660, IC8TEM): banda satellite (QO-100, RS-44). RS-44 inverte la banda laterale: discesa in
+  // USB, salita in LSB. do_frequency, do_tx_frequency e do_mode ricevono sempre il modo di ricezione; chi scrive il modo sul
+  // VFO di trasmissione lo passa da satellite_tx_mode ()
+  struct Satellite
+  {
+    bool active {false};
+    MODE rx {UNK};          // ultimo modo di ricezione comandato
+    MODE tx {UNK};          // modo del VFO di trasmissione, UNK = come in ricezione
+    bool duplex {false};    // ricezione e trasmissione su due bande insieme (Main e Sub)
+  };
+  Satellite const& satellite () const {return satellite_;}
+  MODE satellite_tx_mode (MODE m) const {return satellite_.active && satellite_.tx != UNK ? satellite_.tx : m;}
+  // quello che il programma ha cambiato sulla radio per il satellite e deve rimettere a posto all'uscita
+  struct SatelliteResidue
+  {
+    bool active {false};
+    bool satmode {false};   // modalita' satellite della radio accesa dal programma
+    MODE tx {UNK};          // modo messo sul VFO di trasmissione, se diverso da quello di ricezione
+    MODE entry {UNK};       // modo della radio prima del satellite
+    quint32 modes {0};      // modi comandati durante il satellite, un bit per MODE
+  };
+  SatelliteResidue& satellite_residue () {return *satellite_residue_;}
+  // entrata, cambio e uscita (now.active falso): chiamata una volta per passaggio, mai in trasmissione. All'uscita back e' il
+  // modo da rimettere sul VFO di trasmissione. Un errore non chiude la radio: si riprova
+  virtual void do_satellite (Satellite const& /*now*/, MODE /*back*/) {}
+
   // this is the rig tuning -- use false if need to turn off tune -- do we need that for anyone?
   virtual void do_audio (bool = false) {}
   virtual void do_tune (bool = false) {}
@@ -185,6 +219,10 @@ private:
   void settle_mode ();
   void publish_mode_observation ();
   void publish_mode_status (MODE, ModeStatusKind, unsigned sequence_number);
+  bool satellite_command (TransceiverState const&, bool last_chance = false);   // voce 660
+  void satellite_held_mode ();
+  void satellite_retry ();
+  void defer_requests (TransceiverState const&);
 
   // use this convenience class to notify in update methods
   class may_update
@@ -242,6 +280,13 @@ private:
   bool mode_command_active_ {false};
   bool mode_settling_ {false};
   bool mode_observation_pending_ {false};
+  // voce 660
+  Satellite satellite_;                                  // com'e' adesso la radio
+  std::shared_ptr<SatelliteResidue> satellite_residue_ {std::make_shared<SatelliteResidue> ()};
+  std::optional<TransceiverState> satellite_pending_;    // cambio che la radio non ha ancora accettato
+  MODE satellite_held_mode_ {UNK};                       // modo chiesto nel frattempo
+  unsigned satellite_tries_ {0};
+  bool satellite_changing_ {false};                      // cambio in corso: le letture non sono manovre dell'operatore
 };
 
 // some loggimg macros

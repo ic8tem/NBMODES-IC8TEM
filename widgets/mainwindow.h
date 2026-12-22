@@ -189,6 +189,7 @@ namespace nbm {namespace station {struct Context;}}   // IC8TEM-Claude (10/12, v
 namespace nbm {namespace txlock {class Shared;}}      // IC8TEM-Claude (10/12, voce 212)
 namespace nbm {class Qo100View;}   // IC8TEM-Claude (9/12, QO-100)
 namespace nbm {class SatStrip;}    // IC8TEM-Claude (22/12, voce 659)
+namespace nbm {struct Rs44;}       // IC8TEM-Claude (22/12, voce 660)
 namespace nbm {class MissedCqWindow;}   // IC8TEM-Claude (10/12, voce 183)
 namespace nbm {namespace dxped {enum class Choice;}}   // IC8TEM-Claude (16/12, voce 402)
 namespace Ui {
@@ -2754,7 +2755,39 @@ private:
   bool nbmRadioOnUplink (qint64 rxDial) const;        // riceve l'SDR: la radio sta sulla salita
   bool nbmSdrMainRx (qint64 rxDial) const;   // la ricezione principale viene dall'SDR (acceso, e arriva a questo dial)
   bool nbmSdrMainRx () const;
-  double nbmSdrLoHz () const;
+  double nbmSdrLoHz (qint64 rxDial) const;
+  // IC8TEM-Claude (22/12, voce 660, IC8TEM: «introduci una nuova banda RS-44 FT4»)
+  double m_nbmSdrMainLo {0.0};               // oscillatore davanti all'SDR nell'ultima configurazione
+  bool nbmRs44Enabled () const;
+  void nbmRs44BandName ();
+  bool nbmRs44Dial (qint64 rxDial) const;
+  nbm::satband::RigSetup nbmSatRigSetup (qint64 rxDial) const;
+  void nbmSatRigFor (qint64 rxDial);
+  // Doppler, passaggi e finestra del satellite: widgets/mainwindow_rs44.cpp
+  std::shared_ptr<nbm::Rs44> m_nbmRs44;      // nasce al primo uso di RS-44
+  qint64 m_nbmSatDopRx {0}, m_nbmSatDopTx {0};   // Doppler che hanno adesso il dial di ricezione e quello di trasmissione, Hz
+  qint64 m_nbmSatRetryMs {0};                // ultimo nuovo invio di una correzione che la radio non ha ancora
+  nbm::Rs44& nbmRs44State ();
+  bool nbmRs44On () const;
+  void nbmRs44Setup ();
+  void nbmRs44Orbit ();
+  qint64 nbmRs44PeriodMs () const;
+  qint64 nbmRs44DataMs () const;
+  void nbmRs44Dials (qint64 rxDial, qint64 nowMs, bool gap);
+  void nbmRs44Aim (qint64 rxDial);
+  void nbmRs44Audio (qint64 rxDial, qint64 nowMs, bool always);
+  void nbmRs44Tick ();
+  qint64 nbmPairTxCorrection () const;
+  void nbmSdrDialSync ();
+  bool nbmRs44AutomaticTx () const;
+  void nbmRs44SkyCheck ();
+  bool nbmRs44TxOk ();
+  std::function<double (double)> nbmRs44TxShift () const;
+  bool nbmRs44TxWave (float * wave, int samples, std::function<void (float *, float *)> const& complexWave) const;
+  QString nbmRs44NextPass () const;
+  QString nbmRs44DataAge () const;
+  QStringList nbmRs44StripTexts (bool * warn, QString * tip);
+  void nbmRs44OpenDialog ();
   void nbmSatPrepare (nbm::satband::Band);   // clic sulla pillola: tutto quello che serve prima di cambiare frequenza
   void nbmSatTick ();
   bool nbmTxPeriodOnly (DecodeOperatingContext const&) const;   // riga di un periodo in cui ho trasmesso: si vede e basta

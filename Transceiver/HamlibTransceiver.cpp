@@ -272,6 +272,17 @@ public:
   bool do_pwr_;
   bool do_swr_;
 
+  // voce 660: sempre falsi e UNK se non si sceglie una banda satellite
+  bool satmode_ {false};         // modalita' satellite delle Icom in uso: Main = ricezione, Sub = trasmissione
+  bool voice_usb_ {false};       // radio senza modo dati in USB: DIG_U diventa USB
+  bool voice_lsb_ {false};       // radio senza modo dati in LSB: DIG_L diventa LSB
+  Transceiver::MODE tx_mode_done_ {Transceiver::UNK};   // modo gia' messo sul VFO di trasmissione
+  Transceiver::MODE for_rig (Transceiver::MODE mode) const
+  {
+    return (Transceiver::DIG_U == mode && voice_usb_) || (Transceiver::DIG_L == mode && voice_lsb_)
+      ? Transceiver::without_data (mode) : mode;
+  }
+
   static int debug_callback (enum rig_debug_level_e level, rig_ptr_t arg, char const * format, va_list ap);
 };
 
@@ -730,6 +741,10 @@ int HamlibTransceiver::do_start ()
   m_->tickle_hamlib_ = false;
   m_->get_vfo_works_ = true;
   m_->set_vfo_works_ = true;
+  m_->satmode_ = false;   // voce 660
+  m_->voice_usb_ = false;
+  m_->voice_lsb_ = false;
+  m_->tx_mode_done_ = UNK;
   do_pwr_ &= (!m_->is_dummy_ && rig_get_function_ptr (m_->model_, RIG_FUNCTION_GET_LEVEL) && (rig_get_caps_int (m_->model_, RIG_CAPS_HAS_GET_LEVEL) & RIG_LEVEL_RFPOWER_METER_WATTS) == RIG_LEVEL_RFPOWER_METER_WATTS);
   do_swr_ &= (!m_->is_dummy_ && rig_get_function_ptr (m_->model_, RIG_FUNCTION_GET_LEVEL) && (rig_get_caps_int (m_->model_, RIG_CAPS_HAS_GET_LEVEL) & RIG_LEVEL_SWR) == RIG_LEVEL_SWR);
   // NBMODES (voce 47): il cursore Potenza c'e' solo se la radio legge e scrive RIG_LEVEL_RFPOWER.
@@ -1021,6 +1036,7 @@ bool HamlibTransceiver::frequency_readback_expected (RigFrequency::Path path, Fr
 {
   if (!m_->freq_query_works_) return false;
   if (path == RigFrequency::Path::Rx) return !state ().ptt () || !state ().split ();
+  if (m_->satmode_) return false;   // voce 660: il Sub si legge solo spostandosi dalla ricezione, si scrive e basta
   return target && (WSJT_RIG_NONE_CAN_SPLIT || !m_->is_dummy_) && !m_->one_VFO_
     && (rig_get_caps_int (m_->model_, RIG_CAPS_TARGETABLE_VFO) & RIG_TARGETABLE_FREQ);
 }
@@ -1028,6 +1044,7 @@ bool HamlibTransceiver::frequency_readback_expected (RigFrequency::Path path, Fr
 void HamlibTransceiver::do_frequency (Frequency f, MODE m, bool no_ignore)
 {
   CAT_TRACE ("f: " << f << " mode: " << m << " reversed: " << m_->vfo_roles_.reversed ());
+  if (m_->satmode_) return satmode_frequency (f, m, no_ignore);   // voce 660
 
   // only change when receiving or simplex or direct VFO addressing
   // unavailable or forced
@@ -1056,11 +1073,11 @@ void HamlibTransceiver::do_frequency (Frequency f, MODE m, bool no_ignore)
         {
           rmode_t current_mode;
           pbwidth_t current_width;
-          auto new_mode = HamlibMode::to_hamlib (m);
+          auto new_mode = rig_mode (m);
           m_->error_check (HamlibMode::get_uncached_mode (m_->rig_.data (), target_vfo, &current_mode, &current_width), tr ("getting current VFO mode"));
           CAT_TRACE ("rig_get_mode mode=" << rig_strrmode (current_mode) << " bw=" << current_width);
 
-          if (HamlibMode::change_required (m, current_mode))
+          if (mode_change_required (m, current_mode))
             {
               CAT_TRACE ("rig_set_mode mode=" << rig_strrmode (new_mode));
               m_->error_check (rig_set_mode (m_->rig_.data (), target_vfo, new_mode,
@@ -1082,10 +1099,12 @@ void HamlibTransceiver::do_frequency (Frequency f, MODE m, bool no_ignore)
               rmode_t tx_mode;
               pbwidth_t tx_width;
               auto rc = rig_get_mode (m_->rig_.data (), tx_mode_vfo, &tx_mode, &tx_width);
-              if (RIG_OK != rc || HamlibMode::change_required (m, tx_mode))
+              auto const tx_wanted = satellite_tx_mode (m);   // voce 660: col satellite puo' essere diverso da m
+              if (RIG_OK != rc || mode_change_required (tx_wanted, tx_mode))
                 {
-                  rig_set_mode (m_->rig_.data (), tx_mode_vfo, new_mode, RIG_PASSBAND_NOCHANGE);
+                  rc = rig_set_mode (m_->rig_.data (), tx_mode_vfo, rig_mode (tx_wanted), RIG_PASSBAND_NOCHANGE);
                 }
+              if (RIG_OK == rc) tx_mode_done (tx_wanted);
             }
           update_mode (m);
         }
@@ -1096,6 +1115,8 @@ void HamlibTransceiver::do_frequency (Frequency f, MODE m, bool no_ignore)
 void HamlibTransceiver::do_tx_frequency (Frequency tx, MODE mode, bool no_ignore)
 {
   CAT_TRACE ("txf: " << tx << " reversed: " << m_->vfo_roles_.reversed ());
+  if (m_->satmode_) return satmode_tx_frequency (tx, mode, no_ignore);   // voce 660
+  mode = tx_mode_wanted (mode);   // voce 660: senza satellite resta com'e'
 
   if (WSJT_RIG_NONE_CAN_SPLIT || !m_->is_dummy_) // split is meaningless if you can't see it
     {
@@ -1148,15 +1169,16 @@ void HamlibTransceiver::do_tx_frequency (Frequency tx, MODE mode, bool no_ignore
                 {
                   rmode_t current_mode;
                   pbwidth_t current_width;
-                  auto new_mode = HamlibMode::to_hamlib (mode);
+                  auto new_mode = rig_mode (mode);
                   m_->error_check (rig_get_mode (m_->rig_.data (), RIG_VFO_CURR, &current_mode, &current_width), tr ("getting current VFO mode"));
                   CAT_TRACE ("rig_get_mode mode=" << rig_strrmode (current_mode) << " bw=" << current_width);
 
-                  if (HamlibMode::change_required (mode, current_mode))
+                  if (mode_change_required (mode, current_mode))
                     {
                       CAT_TRACE ("rig_set_mode mode=" << rig_strrmode (new_mode));
                       m_->error_check (rig_set_mode (m_->rig_.data (), RIG_VFO_CURR, new_mode, RIG_PASSBAND_NOCHANGE), tr ("setting current VFO mode"));
                     }
+                  tx_mode_done (mode);
                 }
               update_other_frequency (tx);
             }
@@ -1165,7 +1187,7 @@ void HamlibTransceiver::do_tx_frequency (Frequency tx, MODE mode, bool no_ignore
               hamlib_tx_vfo_fixup fixup (m_->rig_.data (), tx_vfo);
               if (UNK != mode)
                 {
-                  auto new_mode = HamlibMode::to_hamlib (mode);
+                  auto new_mode = rig_mode (mode);
                   rmode_t current_mode;
                   pbwidth_t current_width;
                   int rc;
@@ -1184,6 +1206,7 @@ void HamlibTransceiver::do_tx_frequency (Frequency tx, MODE mode, bool no_ignore
                   CAT_TRACE ("rig_set_split_freq_mode freq=" << tx
                              << " mode = " << rig_strrmode (new_mode));
                   m_->error_check (rig_set_split_freq_mode (m_->rig_.data (), RIG_VFO_CURR, tx, new_mode, RIG_PASSBAND_NOCHANGE), tr ("setting split TX frequency and mode"));
+                  tx_mode_done (mode);
                 }
               else
                 {
@@ -1226,6 +1249,17 @@ void HamlibTransceiver::do_tx_frequency (Frequency tx, MODE mode, bool no_ignore
 void HamlibTransceiver::do_mode (MODE mode)
 {
   CAT_TRACE (mode);
+  if (m_->satmode_)   // voce 660
+    {
+      if (state ().ptt ()) return;   // mai in trasmissione: il modo resta da fare, lo rimanda il prossimo comando
+      satmode_select (false);
+      satmode_mode (mode);
+      auto const tx_wanted = satellite_tx_mode (mode);
+      if (state ().split () && tx_wanted != m_->tx_mode_done_)
+        satmode_tx_frequency (state ().tx_frequency (), mode, false);
+      update_mode (mode);
+      return;
+    }
 
   auto vfos = m_->get_vfos (state ().split (), state ().ptt () && state ().split ());
   // auto rx_vfo = std::get<0> (vfos);
@@ -1233,7 +1267,7 @@ void HamlibTransceiver::do_mode (MODE mode)
 
   rmode_t current_mode;
   pbwidth_t current_width;
-  auto new_mode = HamlibMode::to_hamlib (mode);
+  auto new_mode = rig_mode (mode);
 
   vfo_t target_vfo = RIG_VFO_CURR;
   if (!has_vfo (m_->rig_.data (), RIG_VFO_B))
@@ -1247,7 +1281,7 @@ void HamlibTransceiver::do_mode (MODE mode)
       m_->error_check (rig_get_mode (m_->rig_.data (), target_vfo, &current_mode, &current_width), tr ("getting current VFO mode"));
       CAT_TRACE ("rig_get_mode mode=" << rig_strrmode (current_mode) << " bw=" << current_width);
 
-      if (HamlibMode::change_required (mode, current_mode))
+      if (mode_change_required (mode, current_mode))
         {
           CAT_TRACE ("rig_set_mode mode=" << rig_strrmode (new_mode));
           m_->error_check (rig_set_mode (m_->rig_.data (), target_vfo, new_mode,
@@ -1257,30 +1291,282 @@ void HamlibTransceiver::do_mode (MODE mode)
     }
 
   // just change current when transmitting split with one VFO mode
+  auto const tx_wanted = satellite_tx_mode (mode);   // voce 660: col satellite puo' essere diverso da mode
+  new_mode = rig_mode (tx_wanted);
   if (state ().ptt () && state ().split () && m_->one_VFO_)
     {
       m_->error_check (rig_get_mode (m_->rig_.data (), RIG_VFO_CURR, &current_mode, &current_width), tr ("getting current VFO mode"));
       CAT_TRACE ("rig_get_mode mode=" << rig_strrmode (current_mode) << " bw=" << current_width);
 
-      if (HamlibMode::change_required (mode, current_mode))
+      if (mode_change_required (tx_wanted, current_mode))
         {
           CAT_TRACE ("rig_set_mode mode=" << rig_strrmode (new_mode));
           m_->error_check (rig_set_mode (m_->rig_.data (), RIG_VFO_CURR, new_mode, RIG_PASSBAND_NOCHANGE), tr ("setting current VFO mode"));
         }
+      tx_mode_done (tx_wanted);
     }
   else if (state ().split () && !m_->one_VFO_)
     {
       m_->error_check (rig_get_split_mode (m_->rig_.data (), RIG_VFO_CURR, &current_mode, &current_width), tr ("getting split TX VFO mode"));
       CAT_TRACE ("rig_get_split_mode mode=" << rig_strrmode (current_mode) << " bw=" << current_width);
 
-      if (HamlibMode::change_required (mode, current_mode))
+      if (mode_change_required (tx_wanted, current_mode))
         {
           CAT_TRACE ("rig_set_split_mode mode=" << rig_strrmode (new_mode));
           hamlib_tx_vfo_fixup fixup (m_->rig_.data (), tx_vfo);
           m_->error_check (rig_set_split_mode (m_->rig_.data (), RIG_VFO_CURR, new_mode, RIG_PASSBAND_NOCHANGE), tr ("setting split TX VFO mode"));
         }
+      tx_mode_done (tx_wanted);
     }
   update_mode (mode);
+}
+
+// IC8TEM-Claude (22/12, voce 660, IC8TEM: QO-100 e RS-44). RS-44 inverte la banda laterale: discesa in USB, salita in LSB,
+// quindi i due VFO hanno modi diversi. Le funzioni qui sotto servono solo con una banda satellite scelta; senza, rig_mode e
+// mode_change_required sono quelle di HamlibMode e tx_mode_wanted lascia il modo com'e'
+rmode_t HamlibTransceiver::rig_mode (MODE mode) const
+{
+  return HamlibMode::to_hamlib (m_->for_rig (mode));
+}
+
+bool HamlibTransceiver::mode_change_required (MODE requested, rmode_t current) const
+{
+  return HamlibMode::change_required (m_->for_rig (requested), current);
+}
+
+// Una radio senza modi dati legge USB quando il programma le ha chiesto DIG_U: e' quello che voleva, non un cambio
+// dell'operatore (RadioModePolicy)
+auto HamlibTransceiver::mode_read (rmode_t mode) const -> MODE
+{
+  auto const read = HamlibMode::from_hamlib (mode);
+  auto const asked = satellite ().rx;
+  return m_->for_rig (asked) == read ? asked : read;
+}
+
+// Col satellite il modo di trasmissione si scrive quando arriva un comando con il modo, o se non e' ancora stato messo: le
+// correzioni del Doppler (senza modo) mandano solo la frequenza
+auto HamlibTransceiver::tx_mode_wanted (MODE mode) const -> MODE
+{
+  if (!satellite ().active || UNK == satellite ().tx) return mode;
+  return UNK != mode || m_->tx_mode_done_ != satellite ().tx ? satellite ().tx : UNK;
+}
+
+void HamlibTransceiver::tx_mode_done (MODE mode)
+{
+  m_->tx_mode_done_ = mode;
+  if (satellite ().active) satellite_residue ().tx = mode;
+}
+
+int HamlibTransceiver::set_mode_or_voice (vfo_t vfo, MODE mode)
+{
+  auto rc = rig_set_mode (m_->rig_.data (), vfo, rig_mode (mode), RIG_PASSBAND_NOCHANGE);
+  if (RIG_OK != rc && without_data (mode) != mode && m_->for_rig (mode) == mode)
+    {
+      m_->voice_usb_ = m_->voice_lsb_ = true;
+      CAT_INFO ("satellite: la radio non accetta " << rig_strrmode (HamlibMode::to_hamlib (mode)) << ", uso USB e LSB");
+      rc = rig_set_mode (m_->rig_.data (), vfo, rig_mode (mode), RIG_PASSBAND_NOCHANGE);
+    }
+  return rc;
+}
+
+// La radio ha i modi dati? L'elenco di Hamlib non basta: quello dell'IC-9700 non li ha e la radio li accetta. Se mancano si
+// prova una volta, sul VFO di ricezione e col modo che deve avere
+void HamlibTransceiver::find_data_modes (Satellite const& now)
+{
+  m_->voice_usb_ = m_->voice_lsb_ = false;
+  auto const rx_data = HamlibMode::data_modes (now.rx);
+  auto const tx_data = HamlibMode::data_modes (now.tx);
+  if (!rx_data && !tx_data) return;
+  auto * rig = m_->rig_.data ();
+  auto const usb = HamlibMode::data_modes (DIG_U);
+  auto const lsb = HamlibMode::data_modes (DIG_L);
+  auto const listed = HAMLIB_STATE (rig)->mode_list & (usb | lsb);
+  if (rx_data && tx_data && rx_data != tx_data && HamlibMode::one_digital_sideband (rig->caps->rig_model))
+    m_->voice_usb_ = m_->voice_lsb_ = true;
+  else if (listed)
+    {
+      m_->voice_usb_ = !(listed & usb);
+      m_->voice_lsb_ = !(listed & lsb);
+    }
+  else
+    {
+      rmode_t mode {RIG_MODE_NONE};
+      pbwidth_t width;
+      rig_get_mode (rig, RIG_VFO_CURR, &mode, &width);
+      if (mode & (usb | lsb)) return;   // e' gia' in un modo dati
+      if (rx_data)
+        {
+          m_->error_check (set_mode_or_voice (RIG_VFO_CURR, now.rx), tr ("setting current VFO mode"));
+          if (!m_->voice_usb_ && RIG_OK == HamlibMode::get_uncached_mode (rig, RIG_VFO_CURR, &mode, &width) && (mode & rx_data))
+            return;
+        }
+      m_->voice_usb_ = m_->voice_lsb_ = true;
+    }
+  if (m_->voice_usb_ || m_->voice_lsb_)
+    CAT_INFO ("satellite: radio senza modi dati adatti, uso " << (m_->voice_usb_ ? "USB " : "") << (m_->voice_lsb_ ? "LSB" : ""));
+}
+
+void HamlibTransceiver::do_satellite (Satellite const& now, MODE back)
+{
+  if (m_->is_dummy_ || m_->ptt_only_) return;   // nessuna radio da comandare
+  auto& left = satellite_residue ();
+  if (!now.active) restore_tx_mode (back);
+  if ((m_->satmode_ || left.satmode) && !(now.active && now.duplex)) satmode_off ();
+  m_->tx_mode_done_ = UNK;
+  if (now.active)
+    {
+      auto * rig = m_->rig_.data ();
+      // FT-847: lo split di Hamlib e' gia' la sua modalita' satellite. TS-2000: split A/B su due bande
+      if (now.duplex && !m_->satmode_ && has_vfo (rig, RIG_VFO_MAIN) && has_vfo (rig, RIG_VFO_SUB)
+          && rig_has_get_func (rig, RIG_FUNC_SATMODE) && rig_has_set_func (rig, RIG_FUNC_SATMODE))
+        satmode_on ();
+      find_data_modes (now);
+    }
+  else m_->voice_usb_ = m_->voice_lsb_ = false;
+}
+
+// All'uscita il VFO di trasmissione torna nel modo di ricezione, se e' ancora in quello messo dal programma
+void HamlibTransceiver::restore_tx_mode (MODE back)
+{
+  auto& left = satellite_residue ();
+  if (UNK == left.tx || UNK == back || left.tx == back) return;
+  auto * rig = m_->rig_.data ();
+  bool const satmode = m_->satmode_ || left.satmode;
+  vfo_t vfo {RIG_VFO_CURR};
+  if (satmode) satmode_select (true);
+  else vfo = std::get<1> (m_->get_vfos (true, false));
+  rmode_t mode {RIG_MODE_NONE};
+  pbwidth_t width;
+  auto rc = rig_get_mode (rig, vfo, &mode, &width);
+  auto const read = HamlibMode::from_hamlib (mode);
+  if (RIG_OK == rc && (read == left.tx || read == without_data (left.tx)))
+    {
+      rc = set_mode_or_voice (vfo, back);
+      if (RIG_OK == rc) CAT_INFO ("satellite: VFO di trasmissione rimesso in " << back);
+    }
+  if (satmode) satmode_select (false);
+  m_->error_check (rc, tr ("setting split TX VFO mode"));
+  left.tx = UNK;
+}
+
+void HamlibTransceiver::satmode_on ()
+{
+  auto * rig = m_->rig_.data ();
+  int on {0};
+  m_->error_check (rig_get_func (rig, RIG_VFO_CURR, RIG_FUNC_SATMODE, &on), tr ("setting satellite mode"));
+  if (!on)
+    {
+      if (state ().split ())   // split A/B e modalita' satellite non stanno insieme
+        {
+          rig_set_split_vfo (rig, RIG_VFO_CURR, RIG_SPLIT_OFF, RIG_VFO_A);
+          update_split (false);
+        }
+      m_->error_check (rig_set_func (rig, RIG_VFO_CURR, RIG_FUNC_SATMODE, 1), tr ("setting satellite mode"));
+      satellite_residue ().satmode = true;
+      CAT_INFO ("satellite: modalita' satellite della radio accesa, Main in ricezione e Sub in trasmissione");
+    }
+  m_->satmode_ = true;
+  satmode_select (false);
+}
+
+// Spenta solo se l'aveva accesa il programma
+void HamlibTransceiver::satmode_off ()
+{
+  auto * rig = m_->rig_.data ();
+  auto& left = satellite_residue ();
+  if (left.satmode)
+    {
+      satmode_select (false);
+      m_->error_check (rig_set_func (rig, RIG_VFO_CURR, RIG_FUNC_SATMODE, 0), tr ("setting satellite mode"));
+      left.satmode = false;
+      CAT_INFO ("satellite: modalita' satellite della radio spenta");
+      m_->error_check (rig_set_vfo (rig, RIG_VFO_A), tr ("setting current VFO"));
+    }
+  m_->satmode_ = false;
+  m_->tickle_hamlib_ = true;   // Hamlib deve sapere di nuovo qual e' il VFO di trasmissione
+  update_split (false);
+}
+
+// Main o Sub col comando della radio: rig_set_vfo li cambia in A e B per IC-9100 e IC-910H. Per Hamlib il VFO corrente e' A
+// (Main) o B (Sub): cosi' le funzioni con RIG_VFO_CURR agiscono dove si e' senza altri cambi di VFO
+void HamlibTransceiver::satmode_select (bool tx)
+{
+  auto * rig = m_->rig_.data ();
+  auto const rc = rig->caps->set_vfo ? rig->caps->set_vfo (rig, tx ? RIG_VFO_SUB : RIG_VFO_MAIN) : -RIG_ENAVAIL;
+  HAMLIB_STATE (rig)->current_vfo = tx ? RIG_VFO_B : RIG_VFO_A;
+  m_->error_check (rc, tr ("setting current VFO"));
+}
+
+// Col Sub scelto sul frontale si legge la salita: non e' la frequenza di ricezione
+bool HamlibTransceiver::satmode_reads_tx (Frequency f) const
+{
+  auto const gap = [] (Frequency a, Frequency b) {return a > b ? a - b : b - a;};
+  auto const rx = state ().frequency ();
+  auto const tx = state ().tx_frequency ();
+  return m_->satmode_ && rx && tx && gap (rx, tx) > 10000000 && gap (f, tx) < gap (f, rx);
+}
+
+// modo della banda scelta, scritto solo se serve; vero = scritto
+bool HamlibTransceiver::satmode_mode (MODE mode)
+{
+  if (UNK == mode || !m_->mode_query_works_) return false;
+  rmode_t current;
+  pbwidth_t width;
+  m_->error_check (HamlibMode::get_uncached_mode (m_->rig_.data (), RIG_VFO_CURR, &current, &width), tr ("getting current VFO mode"));
+  if (!mode_change_required (mode, current)) return false;
+  m_->error_check (rig_set_mode (m_->rig_.data (), RIG_VFO_CURR, rig_mode (mode), RIG_PASSBAND_NOCHANGE), tr ("setting current VFO mode"));
+  return true;
+}
+
+void HamlibTransceiver::satmode_frequency (Frequency f, MODE mode, bool no_ignore)
+{
+  if (state ().ptt () && !no_ignore) return defer_frequency (RigFrequency::Path::Rx);
+  auto * rig = m_->rig_.data ();
+  satmode_select (false);
+  m_->error_check (rig_set_freq (rig, RIG_VFO_CURR, f), tr ("setting frequency"));
+  update_rx_frequency (f);
+  if (UNK != mode && m_->mode_query_works_)
+    {
+      if (satmode_mode (mode)) m_->error_check (rig_set_freq (rig, RIG_VFO_CURR, f), tr ("setting frequency"));
+      update_mode (mode);
+    }
+  // se il Main era sull'altra banda Hamlib ha scambiato Main e Sub
+  if (RIG_VFO_A != HAMLIB_STATE (rig)->current_vfo) satmode_select (false);
+}
+
+void HamlibTransceiver::satmode_tx_frequency (Frequency tx, MODE mode, bool no_ignore)
+{
+  if (!tx)   // la modalita' satellite la spegne do_satellite all'uscita
+    {
+      update_other_frequency (0);
+      update_split (false);
+      return;
+    }
+  if (state ().ptt () && !no_ignore) return defer_frequency (RigFrequency::Path::Tx);
+  auto * rig = m_->rig_.data ();
+  if (no_ignore)
+    {
+      // prima di ogni trasmissione: se l'operatore l'ha spenta sulla radio si uscirebbe sul Main, cioe' sulla discesa
+      satmode_on ();
+    }
+  mode = tx_mode_wanted (mode);
+  satmode_select (true);
+  try
+    {
+      m_->error_check (rig_set_freq (rig, RIG_VFO_CURR, tx), tr ("setting split TX frequency"));
+      if (satmode_mode (mode)) m_->error_check (rig_set_freq (rig, RIG_VFO_CURR, tx), tr ("setting split TX frequency"));
+    }
+  catch (...)
+    {
+      // la ricezione resta sempre sul Main
+      if (rig->caps->set_vfo) rig->caps->set_vfo (rig, RIG_VFO_MAIN);
+      HAMLIB_STATE (rig)->current_vfo = RIG_VFO_A;
+      throw;
+    }
+  satmode_select (false);
+  if (UNK != mode) tx_mode_done (mode);
+  update_other_frequency (tx);
+  update_split (true);
 }
 
 // NBMODES (G11): AGC spento per i modi meteor scatter (IC-7300/IC-9700/IC-7610 e altre radio
@@ -1391,7 +1677,10 @@ void HamlibTransceiver::do_poll ()
   pbwidth_t w;
   split_t s;
 
-  if (m_->get_vfo_works_ && rig_get_function_ptr (m_->model_, RIG_FUNCTION_GET_VFO))
+  // voce 660: in modalita' satellite Main = ricezione e Sub = trasmissione, sempre: niente ruoli dei VFO ne' split da leggere
+  bool const satmode = m_->satmode_;
+  bool skip_mode {false};
+  if (!satmode && m_->get_vfo_works_ && rig_get_function_ptr (m_->model_, RIG_FUNCTION_GET_VFO))
     {
       vfo_t v;
       m_->error_check (rig_get_vfo (m_->rig_.data (), &v), tr ("getting current VFO")); // has side effect of establishing current VFO inside hamlib
@@ -1399,7 +1688,7 @@ void HamlibTransceiver::do_poll ()
       m_->vfo_roles_.observe_active_vfo (v, state ().ptt () && state ().split ());
     }
 
-  if ((WSJT_RIG_NONE_CAN_SPLIT || !m_->is_dummy_)
+  if (!satmode && (WSJT_RIG_NONE_CAN_SPLIT || !m_->is_dummy_)
       && rig_get_function_ptr (m_->model_, RIG_FUNCTION_GET_SPLIT_VFO) && m_->split_query_works_)
     {
       vfo_t v {RIG_VFO_NONE};		// so we can tell if it doesn't get updated :(
@@ -1432,10 +1721,11 @@ void HamlibTransceiver::do_poll ()
           m_->error_check (rig_get_freq (m_->rig_.data (), poll_vfo (m_->rig_.data ()), &f), tr ("getting current VFO frequency"));
           f = std::round (f);
           CAT_TRACE ("rig_get_freq frequency=" << Radio::frequency (f));
-          update_rx_frequency (f);
+          skip_mode = satmode_reads_tx (f);   // voce 660: Sub scelto a mano sul frontale, non e' la ricezione
+          if (!skip_mode) update_rx_frequency (f);
         }
 
-      if ((WSJT_RIG_NONE_CAN_SPLIT || !m_->is_dummy_)
+      if (!satmode && (WSJT_RIG_NONE_CAN_SPLIT || !m_->is_dummy_)
           && state ().split ()
           && (rig_get_caps_int (m_->model_, RIG_CAPS_TARGETABLE_VFO) & RIG_TARGETABLE_FREQ)
           && !m_->one_VFO_)
@@ -1456,7 +1746,7 @@ void HamlibTransceiver::do_poll ()
 
   // only read when receiving or simplex if direct VFO addressing unavailable
   if ((!state ().ptt () || !state ().split ())
-      && m_->mode_query_works_)
+      && m_->mode_query_works_ && !skip_mode)
     {
       // We have to ignore errors here because Yaesu FTdx... rigs can
       // report the wrong mode when transmitting split with different
@@ -1468,7 +1758,7 @@ void HamlibTransceiver::do_poll ()
       if (RIG_OK == rc)
         {
           CAT_TRACE ("rig_get_mode mode=" << rig_strrmode (m) << " bw=" << w);
-          observe_mode (HamlibMode::from_hamlib (m));
+          observe_mode (mode_read (m));   // voce 660
         }
       else
         {
@@ -1572,6 +1862,9 @@ void HamlibTransceiver::do_ptt (bool on)
   tx_wanted_ = on;   // voce 504: TX chiesta da NBMODES, qualunque sia il PTT (lettura PO dell'FT-847)
   if (on)
     {
+      // voce 660: in modalita' satellite si trasmette sul Sub: senza la sua frequenza si uscirebbe dove era rimasto
+      if (m_->satmode_ && !state ().tx_frequency ())
+        throw error {TransceiverBase::tr ("satellite mode is on but there is no transmit frequency")};
        if (ptt_port_configured (m_->rig_.data ()))
         {
           ptt_on_ = true;

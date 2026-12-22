@@ -28,6 +28,8 @@ namespace nbm
       *this = IcomModeSplit {std::move (command)};
     }
 
+    bool hasDataModes () const {return data_supported_;}   // voce 660: falso solo dopo che la radio ha rifiutato 1A 06
+
     // modo CI-V della radio (-1 = risposta strana) e DATA acceso o no
     int mode (bool * data)
     {
@@ -147,6 +149,49 @@ namespace nbm
     int filter_ {1};
     bool split_supported_ {true};
     bool split_seen_ {false};
+  };
+
+  // IC8TEM-Claude (22/12, voce 660, IC8TEM: QO-100 e RS-44): modalita' satellite delle Icom, due bande insieme: Main = ricezione
+  // (discesa), Sub = trasmissione (salita). In questa modalita' l'IC-9700 rifiuta 25 e 26: si sceglie la banda (07 D0 Main,
+  // 07 D1 Sub) e si danno 05 e 06. Tutte le funzioni rendono false se la radio rifiuta.
+  // Fonti: IC-9700 CI-V Reference Guide pag. 5, 6 e 24 e Basic Manual pag. 53; IC-9100 Instruction Manual pag. 162 e 163;
+  // IC-910H Instruction Manual pag. 52 e 53 (li' il comando e' 1A 07)
+  class IcomSatMode
+  {
+  public:
+    explicit IcomSatMode (IcomModeSplit::Command command) : command_ {std::move (command)} {}
+
+    // IC-9700, IC-9100 e IC-910H, con l'indirizzo CI-V di serie
+    static bool available (int civ) {return 0xA2 == civ || 0x7C == civ || 0x60 == civ;}
+
+    bool on (int civ)
+    {
+      bool ok {false};
+      auto const r = command_ (function (civ), &ok);
+      return ok && r.size () >= 3 && 0 != r.at (2);
+    }
+
+    bool set (int civ, bool on) {return sent (function (civ) + QByteArray {1, char (on ? 1 : 0)});}
+    bool select (bool sub) {return sent (QByteArray::fromHex (sub ? "07D1" : "07D0"));}
+
+    // frequenza della banda scelta (set = comando 05). La radio la rifiuta se quella banda e' gia' sull'altro ricevitore:
+    // si scambiano Main e Sub (07 B0) e si riprova
+    bool frequency (bool sub, QByteArray const& set)
+    {
+      return select (sub) && (sent (set) || (exchange () && select (sub) && sent (set)));
+    }
+    bool exchange () {return sent (QByteArray::fromHex ("07B0"));}
+
+  private:
+    static QByteArray function (int civ) {return QByteArray::fromHex (0x60 == civ ? "1A07" : "165A");}
+    bool sent (QByteArray const& body)
+    {
+      bool ok {false};
+      command_ (body, &ok);
+      return ok;
+    }
+
+    IcomModeSplit::Command command_;
   };
 }
 

@@ -59,7 +59,9 @@ public:
   QString find (Frequency) const; // find band Frequency is in
   int find (QString const&) const; // find row of band (-1 if not valid)
   static QString const& oob ();
-  static QString adif (QString const& band);   // IC8TEM-Claude (9/12, QO-100): QO-100 -> 3cm
+  static QString adif (QString const& band);   // IC8TEM-Claude (9/12, QO-100): QO-100 -> 3cm; RS-44 -> 70cm
+  static void rs44 (bool on);                  // IC8TEM-Claude (22/12, voce 660): 435,610-435,670 e' la banda RS-44 o 70cm
+  static bool rs44 ();
 
   // Iterators
   const_iterator begin () const;

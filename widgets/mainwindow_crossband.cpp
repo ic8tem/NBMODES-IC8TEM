@@ -51,9 +51,11 @@ void MainWindow::nbmCrossbandReload (bool fromDialog, bool goToRx)
 {
   bool const wasOn = m_nbmXbandOn;
   bool const wasEngaged = nbmCrossbandEngaged ();
+  nbmRs44BandName ();   // voce 660
   m_nbmSatPairDial = qint64 (m_operatingFrequency.rx ());
   m_nbmSatPair = nbmSatPairWanted (m_nbmSatPairDial);
   nbmCrossbandLoadPair ();
+  if (!m_transmitting && !m_tune && g_iptt == 0) nbmSatRigFor (m_nbmSatPairDial);   // se no al prossimo giro (nbmSatTick)
   bool const on = m_nbmXbandOn;
   auto const& p = m_nbmXband;
   nbmAircraftBandSync ();   // IC8TEM-Claude (22/12, voce 603): coppia QO-100 accesa o spenta senza cambiare frequenza
@@ -83,11 +85,14 @@ void MainWindow::nbmCrossbandReload (bool fromDialog, bool goToRx)
       else if (fromDialog && m_nbmXbandFree && m_config.split_mode ())   // revisione 11/12: split libero vuole lo split spento
         nbmShowError (tr ("Crossband RX/TX"),
                       tr ("Free split: set Settings › Radio › Split operation to “None”, otherwise transmission is refused (the program would still move the TX frequency)."));
+      // voce 660: sulla banda satellite split e modi li mette il programma, appena il dial ci arriva
+      auto const setup = nbmSatRigSetup (p.rxDial);
       // voce 659: con l'SDR in ricezione la radio sta sulla salita e lo split non serve
-      if (fromDialog && !m_config.split_mode () && !m_nbmXbandFree && !nbmRadioOnUplink (p.rxDial))
+      if (fromDialog && !(setup.active ? setup.split : m_config.split_mode ()) && !m_nbmXbandFree && !nbmRadioOnUplink (p.rxDial))
         nbmShowError (tr ("Crossband RX/TX"),
                       tr ("Split operation is off (Settings › Radio): transmission will be refused while the crossband pair is active."));
-      if (fromDialog && p.kind == nbm::crossband::Kind::Inverting && nbmCrossbandRigModeControlled ())
+      if (fromDialog && p.kind == nbm::crossband::Kind::Inverting && nbmCrossbandRigModeControlled ()
+          && !(setup.active && (setup.tx == nbm::satband::Side::Lsb || m_config.is_dummy_rig ())))
         nbmShowError (tr ("Crossband RX/TX"),
                       tr ("Inverting transponder: set Settings › Radio › Mode to “None” and transmit the uplink in LSB, otherwise transmission is refused."));
       if (goToRx && !m_transmitting && !m_tune && g_iptt == 0)
@@ -105,7 +110,12 @@ void MainWindow::nbmCrossbandReload (bool fromDialog, bool goToRx)
 // in split libero il controllo dell'invertente (salita in LSB) vale solo se il modo va davvero alla radio
 bool MainWindow::nbmCrossbandRigModeControlled () const
 {
-  return m_config.rig_mode_controlled () && !(m_nbmXbandFree && m_config.is_dummy_rig ());
+  if (m_nbmXbandFree && m_config.is_dummy_rig ()) return false;
+  // voce 660: sulla banda satellite la salita di un trasponder invertente il programma la mette in LSB (nbmSatRigFor): i toni
+  // arrivano dritti e non serve piu' il Modo «Nessuno». Con la radio «Nessuna» i modi li mette l'operatore
+  auto const& sat = m_config.satellite_rig ();
+  if (sat.active && (sat.tx == Transceiver::LSB || sat.tx == Transceiver::DIG_L || m_config.is_dummy_rig ())) return false;
+  return m_config.rig_mode_controlled ();
 }
 
 bool MainWindow::nbmCrossbandEngaged () const
@@ -121,8 +131,8 @@ QString MainWindow::nbmCrossbandRefusal (qint64 tolerance) const
   // voce 659: a split spento con l'SDR in ricezione la radio trasmette dal suo dial di ricezione, che sta sulla salita
   bool const onUplink = nbmRadioOnUplink (rx);
   auto why = nbm::crossband::txRefusal (m_nbmXband, split, rx, qint64 (m_operatingFrequency.audioOffset ()),
-                                        onUplink && !split ? rx + m_operatingFrequency.desiredRxCorrection ()
-                                                           : qint64 (m_operatingFrequency.tx ()),
+                                        onUplink && !split ? rx + m_operatingFrequency.desiredRxCorrection () - nbmPairTxCorrection ()
+                                                           : qint64 (m_operatingFrequency.tx ()),   // voce 660: senza Doppler
                                         ui->TxFreqSpinBox->value (), tolerance,
                                         nbmCrossbandRigModeControlled (), m_nbmXbandFree,
                                         !m_config.is_dummy_rig (), onUplink);
@@ -154,6 +164,12 @@ bool MainWindow::nbmCrossbandTxOk (bool starting)
   auto const pending = [this] {
       auto const s = m_operatingFrequency.snapshot ();
       if (s.pendingTx) return true;
+      // voce 660: il dial TX della radio non ha ancora l'ultima correzione Doppler
+      if (m_config.split_mode () && qint64 (s.correctedTx) - qint64 (s.tx) != m_operatingFrequency.desiredTxCorrection ())
+        {
+          setXIT (ui->TxFreqSpinBox->value ());
+          return true;
+        }
       if (m_config.split_mode () || !nbmRadioOnUplink (qint64 (s.rx))) return false;
       // voce 659: a split spento si trasmette dal dial di ricezione, che deve essere arrivato sulla salita
       if (s.pendingRx) return true;
@@ -222,7 +238,8 @@ void MainWindow::nbmSetDesiredCorrection (qint64 rx, qint64 tx)
 void MainWindow::nbmPairCorrection (qint64 rxDial)
 {
   bool const pair = m_nbmXbandOn && nbm::crossband::engaged (m_nbmXband, rxDial);
-  m_operatingFrequency.setDesiredCorrection (pair ? nbmPairRxCorrection (rxDial) : m_nbmDopplerRx, pair ? 0 : m_nbmDopplerTx);
+  m_operatingFrequency.setDesiredCorrection (pair ? nbmPairRxCorrection (rxDial) : m_nbmDopplerRx,
+                                             pair ? nbmPairTxCorrection () : m_nbmDopplerTx);   // voce 660: Doppler di RS-44
 }
 
 void MainWindow::nbmCrossbandUpdateLabel ()

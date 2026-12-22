@@ -176,6 +176,37 @@ private slots:
     QVERIFY (sdrReaches (0, lnb));               // frequenza non ancora nota
   }
 
+  // voce 660: modi e split della radio, per ogni tipo di stazione
+  void rigOnTheBand ()
+  {
+    auto const same = [] (RigSetup const& r, bool active, Side rx, Side tx, bool split, bool duplex) {
+        return r.active == active && r.rx == rx && r.tx == tx && r.split == split && r.duplex == duplex;
+      };
+    auto const S = Side::Settings, U = Side::Usb, L = Side::Lsb;
+    for (bool split : {false, true})
+      for (bool sets : {false, true})
+        {
+          // fuori dalle bande satellite, e sul QO-100 con l'SDR in ricezione: tutto dalle Impostazioni
+          for (bool two : {false, true})
+            {
+              for (bool sdr : {false, true})
+                QVERIFY (same (rigSetup (Band::None, true, sdr, split, sets, two), false, S, S, false, false));
+              QVERIFY (same (rigSetup (Band::Qo100, false, true, split, sets, two), false, S, S, false, false));
+              // QO-100 con una radio sola: split anche se nelle Impostazioni non c'e'; Main e Sub insieme solo su due bande
+              QVERIFY (same (rigSetup (Band::Qo100, false, false, split, sets, two), true, S, S, true, two));
+              // RS-44, SDR in ricezione: la radio sta sulla salita, tutta in LSB
+              QVERIFY (same (rigSetup (Band::Rs44, true, true, split, sets, two), true, L, L, split, false));
+            }
+        }
+    // RS-44 con una radio sola: USB in ricezione e LSB in trasmissione, se il CAT lo sa fare
+    QVERIFY (same (rigSetup (Band::Rs44, true, false, false, true, true), true, U, L, true, true));
+    QVERIFY (same (rigSetup (Band::Rs44, true, false, false, false, true), true, S, S, true, true));
+    // le bande della radio, non quelle in aria: RS-44 diretto; QO-100 con LNB e up-converter a 432, o a 144 e 432
+    QVERIFY (twoBands (435612000, 145993000));
+    QVERIFY (!twoBands (432540000, 432040000));
+    QVERIFY (twoBands (144540000, 432040000));
+  }
+
   void uplinkDial ()
   {
     for (auto const& p : nbm::crossband::builtIn ())

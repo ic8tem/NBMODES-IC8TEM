@@ -157,6 +157,7 @@ private Q_SLOTS:
   void frequency_conversion_rejects_unsigned_limit ();
   void frequency_delta_line_edit_accepts_signed_offsets ();
   void station_list_rejects_invalid_offset_variants ();
+  void rs44_uses_the_70cm_offset ();
   void frequency_list_rejects_invalid_frequency_variants ();
   void translated_region_editor_preserves_and_changes_keys ();
   void mode_editor_preserves_and_changes_keys ();
@@ -235,6 +236,25 @@ void TestFrequencyEditors::station_list_rejects_invalid_offset_variants ()
   QVERIFY (stations.setData (offset_index, Radio::FrequencyDelta {-2000}, Qt::EditRole));
   QCOMPARE (stations.data (offset_index, Qt::EditRole).value<Radio::FrequencyDelta> (),
             Radio::FrequencyDelta {-2000});
+}
+
+// IC8TEM-Claude (22/12, voce 660): col Doppler il dial della radio entra ed esce dai bordi di RS-44. L'offset del transverter
+// dei 70 cm deve restare lo stesso, anche se nella tabella c'e' una riga RS-44
+void TestFrequencyEditors::rs44_uses_the_70cm_offset ()
+{
+  Bands bands;
+  Radio::Frequency const inside {435612000}, above {435671000}, below {435609000};
+  StationList stations {&bands, {{"70cm", -404000000, "Yagi", -400000000, true}, {"RS-44", 5000, "Yagi"}, {"2m", 0, "Yagi"}}};
+  for (bool const on : {true, false})
+    {
+      Bands::rs44 (on);
+      QCOMPARE (bands.find (inside), QString {on ? "RS-44" : "70cm"});
+      for (auto const f : {inside, above, below})
+        {
+          QCOMPARE (stations.offset (f), Radio::FrequencyDelta {-404000000});
+          QCOMPARE (stations.tx_offset (f), Radio::FrequencyDelta {-400000000});
+        }
+    }
 }
 
 void TestFrequencyEditors::frequency_list_rejects_invalid_frequency_variants ()

@@ -153,7 +153,7 @@ namespace nbm
       // RS-44: salita 145,935-145,995, discesa 435,610-435,670, invertente:
       // il bordo basso della salita torna sul bordo alto della discesa -> somma 581,605 MHz
       v.append ({QStringLiteral ("rs44"), QStringLiteral ("RS-44 (TX 145.935-145.995 / RX 435.610-435.670, inverting)"),
-                 Kind::Inverting, 435640000LL, 145935000LL + 435670000LL, 435610000LL, 435670000LL,
+                 Kind::Inverting, 435612000LL, 145935000LL + 435670000LL, 435610000LL, 435670000LL,   // voce 660: FT4, salita 145,993
                  145935000LL, 145995000LL, QStringLiteral ("RS-44")});
       // 160 m Asia/Corea: RX 1908, TX 1840 kHz (stessa banda, split di -68 kHz)
       v.append ({QStringLiteral ("160asia"), QStringLiteral ("160 m Asia (TX 1840 / RX 1908 kHz)"),
