@@ -100,14 +100,21 @@ namespace nbm
     // la sorgente chiama coi suoi lucchetti presi: qui non si aspetta niente
     bool setCenterHz (double hz) override
     {
+      if (!answering_) refused_.clear ();   // una richiesta nuova si prova sempre: il rifiuto di prima poteva essere di un momento
       if (!tunes_ || !state_ || stopped_ || std::find (refused_.begin (), refused_.end (), hz) != refused_.end ()) return false;
       if (hz == center_) return true;
       center_ = hz;
-      state_->order ([hz] (State& s) {s.hz = hz;});
+      state_->order ([to = Centre {hz, ++asked_}] (State& s) {s.centre = to;});
       return true;
     }
 
   private:
+    struct Centre
+    {
+      double hz;
+      quint64 asked;                   // numero della richiesta
+    };
+
     // Quello che e' del thread, e finisce con lui: la sorgente puo' averlo lasciato da un pezzo
     struct State
     {
@@ -115,7 +122,7 @@ namespace nbm
       std::mutex mutex;                // gli ordini
       std::condition_variable wake;
       bool close {false};
-      std::optional<double> hz;        // centro da chiedere: vale l'ultimo
+      std::optional<Centre> centre;    // da chiedere: vale l'ultimo
       std::mutex feed;                 // owner e ready. Prima dei lucchetti della sorgente, mai dopo; e mai con mutex
       WorkerBackend * owner {nullptr};
       bool ready {false};              // la sorgente ha fatto i canali
@@ -166,20 +173,19 @@ namespace nbm
       bool next ()
       {
         std::unique_lock<std::mutex> lock {mutex};
-        wake.wait (lock, [this] {return close || hz;});
+        wake.wait (lock, [this] {return close || centre;});
         return !close;
       }
 
       void tune ()
       {
-        std::optional<double> to;
+        std::optional<Centre> to;
         {
           std::lock_guard<std::mutex> lock {mutex};
-          std::swap (to, hz);
+          std::swap (to, centre);
         }
-        if (!to) return;
-        if (engine->setCenterHz (*to)) tell ([] (WorkerBackend& b) {b.refused_.clear ();});
-        else tell ([hz = *to, real = engine->centerHz ()] (WorkerBackend& b) {b.refused (hz, real);});
+        if (to && !engine->setCenterHz (to->hz))
+          tell ([to = *to, real = engine->centerHz ()] (WorkerBackend& b) {b.refused (to, real);});
       }
     };
 
@@ -200,14 +206,16 @@ namespace nbm
       state_->ready = true;
     }
 
-    // Il ricevitore non ci va: la sorgente rifa' i conti col centro vero. Fino al prossimo che accetta, quelli rifiutati non
-    // glieli si chiede piu': se no si ricomincerebbe da capo senza fine
-    void refused (double hz, double real)
+    // Il ricevitore non ci va: la sorgente rifa' i conti col centro vero, e intanto i centri gia' rifiutati non glieli si chiede
+    // piu', se no si ricomincerebbe da capo senza fine
+    void refused (Centre const& to, double real)
     {
-      refused_.push_back (hz);
-      if (hz != center_) return;       // intanto se n'e' chiesto un altro
+      if (to.asked != asked_) return;  // dopo se n'e' chiesto un altro, o lo stesso: vale quella risposta
+      refused_.push_back (to.hz);
       center_ = real;
+      answering_ = true;
       if (onCenterChanged) onCenterChanged (real);
+      answering_ = false;
     }
 
     QString const name_;
@@ -218,7 +226,8 @@ namespace nbm
     std::unique_ptr<QObject> ctx_;     // vive nel thread della sorgente
     std::atomic<double> rate_ {0}, center_ {0};
     // solo nel thread della sorgente
-    bool opening_ {false}, stopped_ {false};
+    bool opening_ {false}, stopped_ {false}, answering_ {false};
+    quint64 asked_ {0};
     std::vector<double> refused_;
   };
 }

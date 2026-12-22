@@ -18,6 +18,7 @@
 #include <QUdpSocket>
 #include <QtTest>
 
+#include <algorithm>
 #include <cmath>
 #include <complex>
 #include <cstring>
@@ -93,11 +94,13 @@ namespace
     QStringList warnings, errors;
     int state {-1}, health {0};
     double rate {0}, center {0};
+    qint64 upMs {0};                            // il piu' alto detto da sdrStats: 0 = mai aperto
     Sdr sdr;                                    // per ultima: si chiude per prima
 
     Station ()
     {
       QObject::connect (&sdr, &Sdr::iqOutStatus, [this] (int s, QString, double r, double c) {state = s; rate = r; center = c;});
+      QObject::connect (&sdr, &Sdr::sdrStats, [this] (QString, double, double, bool, qint64, int, int, qint64 up) {upMs = std::max (upMs, up);});
       QObject::connect (&sdr, &Sdr::sdrWarning, [this] (QString text) {warnings << text;});
       QObject::connect (&sdr, &Sdr::sdrError, [this] (QString text) {errors << text;});
       QObject::connect (&sdr, &Sdr::streamHealth, [this] (int code) {health = code;});
@@ -354,6 +357,11 @@ private Q_SLOTS:
     QTRY_COMPARE_WITH_TIMEOUT (s.state, int (Sdr::IqOutOutOfBand), 6000);
     QTest::qWait (200);
     QCOMPARE (get_ ("Update"), 2.0);
+    s.sdr.setConfig (s.config);                  // «Apri MAP65» di nuovo: il rifiuto poteva essere di un momento, si riprova
+    QTRY_COMPARE (get_ ("Update"), 3.0);
+    QTest::qWait (200);
+    QCOMPARE (get_ ("Update"), 3.0);
+    QCOMPARE (s.state, int (Sdr::IqOutOutOfBand));
     set_ ("failUpdate", 0);
     s.config["iqOutCenterHz"] = 144135000.0;
     s.sdr.setConfig (s.config);
@@ -366,6 +374,36 @@ private Q_SLOTS:
     QVERIFY (s.errors.isEmpty () && s.warnings.isEmpty ());
   }
 
+  // Un rifiuto che arriva tardi, quando la stessa frequenza e' gia' stata richiesta e questa volta va: vale la seconda risposta
+  void lateRefusal ()
+  {
+    Station s;
+    QVERIFY (s.start (192000));
+    QTRY_VERIFY_WITH_TIMEOUT (s.qmap.heard (), 20000);
+    double const before = get_ ("Update");
+    auto const ask = [&] (double hz) {
+        s.config["iqOutCenterHz"] = hz;
+        s.sdr.setConfig (s.config);
+      };
+    set_ ("failUpdate", 1);
+    ask (144135000.0);
+    // la sorgente sta in questo thread: finche' non si passa dal ciclo degli eventi il rifiuto resta in coda
+    QElapsedTimer t;
+    for (t.start (); get_ ("Update") == before && t.elapsed () < 5000;) QThread::msleep (1);
+    QCOMPARE (get_ ("Update"), before + 1);
+    QThread::msleep (100);
+    set_ ("failUpdate", 0);
+    ask (144125000.0);
+    ask (144135000.0);
+    QTest::qWait (300);
+    s.qmap.clear ();
+    QTRY_VERIFY_WITH_TIMEOUT (s.qmap.heard (), 20000);
+    QCOMPARE (s.qmap.centerMHz, 144.135);
+    QVERIFY2 (std::abs (s.qmap.toneError ()) < 2, qPrintable (QString::number (s.qmap.toneError ())));
+    QTRY_COMPARE_WITH_TIMEOUT (s.state, int (Sdr::IqOutSending), 6000);
+    QCOMPARE (s.center, get_ ("tunedHz"));
+  }
+
   // L'API non risponde: lo si dice una volta sola, e quando risponde il ricevitore si rilascia da se'; chi riprova l'aspetta
   void neverOpens ()
   {
@@ -376,10 +414,12 @@ private Q_SLOTS:
     QTRY_COMPARE_WITH_TIMEOUT (s.errors.size (), 1, 5000);
     QVERIFY2 (s.errors[0].contains ("does not answer"), qPrintable (s.errors[0]));
     QCOMPARE (get_ ("Open"), 0.0);
+    QCOMPARE (s.upMs, qint64 (0));               // mai dato per aperto: la finestra ci toglierebbe l'errore del tentativo di prima
     set_ ("slowMs", 0);
     s.config["openMs"] = 30000;
     s.sdr.setConfig (s.config);
     QTRY_VERIFY_WITH_TIMEOUT (s.qmap.heard (), 20000);
+    QTRY_VERIFY (s.upMs > 0);
     QCOMPARE (get_ ("Open"), 2.0);
     QCOMPARE (get_ ("Close"), 1.0);
     QCOMPARE (s.errors.size (), 1);

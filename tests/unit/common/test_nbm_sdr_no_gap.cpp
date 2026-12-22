@@ -12,8 +12,10 @@
 
 #include <QAudioDeviceInfo>
 #include <QElapsedTimer>
+#include <QFile>
 #include <QFileInfo>
 #include <QLibrary>
+#include <QTemporaryDir>
 #include <QThread>
 #include <QTimer>
 #include <QUdpSocket>
@@ -24,9 +26,11 @@
 #include <functional>
 #include <memory>
 #include <mutex>
+#include <thread>
 #include <vector>
 
 #include <windows.h>
+#include <winioctl.h>
 #include <tlhelp32.h>
 
 namespace
@@ -172,6 +176,46 @@ namespace
     }
   };
 
+  // Un disco che dormiva: chi apre il file aspetta. Finche' chi ha chiesto un oplock non lo rende, Windows tiene ferma
+  // l'apertura degli altri
+  struct SleepingDisk
+  {
+    HANDLE file {INVALID_HANDLE_VALUE}, touched {CreateEventW (nullptr, TRUE, FALSE, nullptr)};
+    OVERLAPPED request {};
+    std::thread wakes;
+
+    ~SleepingDisk ()
+    {
+      if (wakes.joinable ())
+        {
+          SetEvent (touched);
+          wakes.join ();
+        }
+      CloseHandle (touched);
+    }
+    bool sleeps (QString const& path, int ms)   // falso = il file e' ancora aperto da qualcuno (l'antivirus)
+    {
+      if (wakes.joinable ()) wakes.join ();
+      file = CreateFileW (reinterpret_cast<wchar_t const *> (path.utf16 ()), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+                          nullptr, OPEN_EXISTING, FILE_FLAG_OVERLAPPED, nullptr);
+      if (file == INVALID_HANDLE_VALUE) return false;
+      ResetEvent (touched);
+      request = {};
+      request.hEvent = touched;
+      if (DeviceIoControl (file, FSCTL_REQUEST_BATCH_OPLOCK, nullptr, 0, nullptr, 0, nullptr, &request) || GetLastError () != ERROR_IO_PENDING)
+        {
+          CloseHandle (file);
+          return false;
+        }
+      wakes = std::thread {[this, ms] {
+          WaitForSingleObject (touched, INFINITE);
+          Sleep (DWORD (ms));
+          CloseHandle (file);
+        }};
+      return true;
+    }
+  };
+
   int bridges ()
   {
     int n = 0;
@@ -192,6 +236,8 @@ class TestNbmSdrNoGap : public QObject
 private:
   QLibrary sdrplay_ {QStringLiteral (FAKE_SDRPLAY_DLL)}, d3xx_ {QStringLiteral (FAKE_D3XX_DLL)};
   std::unique_ptr<FakeTciServer> tci_;
+  QTemporaryDir folder_;
+  SleepingDisk disk_;
 
   double sdrplay (char const * name) {return reinterpret_cast<double (*) (char const *)> (sdrplay_.resolve ("FAKE_Get")) (name);}
 
@@ -209,6 +255,18 @@ private:
         r.config = {{"backend", "ic7610"}, {"device", QStringLiteral (FAKE_D3XX_DLL)}, {"rate", 192000}, {"centerHz", 28125000.0}};
         r.slow = [this] (int ms) {reinterpret_cast<void (*) (int)> (d3xx_.resolve ("FAKE_Slow")) (ms);};
         r.released = [this] {return !reinterpret_cast<int (*) ()> (d3xx_.resolve ("FAKE_Opened")) ();};
+      }
+    else if (name.contains ("disco"))
+      {
+        QString const dll = folder_.filePath ("extio_lontana64.dll");
+        QFile::copy (QStringLiteral (FINTA64_DLL), dll);
+        r.config = {{"backend", "extio"}, {"device", dll}, {"rate", 192000}, {"extioSetRate", true}, {"centerHz", 7100000.0}};
+        r.slow = [this, dll] (int ms) {
+            bool asleep = false;
+            for (int i = 0; i < 50 && !(asleep = disk_.sleeps (dll, ms)); ++i) QTest::qWait (100);
+            QVERIFY2 (asleep, "il file della DLL finta resta aperto da un altro programma");
+          };
+        r.released = [] {return !GetModuleHandleW (L"extio_lontana64.dll");};
       }
     else if (name.startsWith ("ExtIO"))
       {
@@ -263,6 +321,7 @@ private Q_SLOTS:
     QTest::newRow ("IC-7610") << 150;            // porta e risposta della radio
     QTest::newRow ("ExtIO a 32 bit") << 600;     // InitHW; StopHW
     QTest::newRow ("ExtIO a 64 bit") << 600;
+    QTest::newRow ("ExtIO su un disco che dormiva") << 600;   // il file della DLL, prima di tutto il resto
     QTest::newRow ("TCI") << 0;
   }
 
@@ -272,11 +331,11 @@ private Q_SLOTS:
     auto const r = receiver (QTest::currentDataTag ());
     Station s {r.config};
     QVERIFY (s.start ());
-    r.slow (ms);
     // un ricevitore che ferma l'audio lo fa ogni volta, il PC occupato da altro no: vale la migliore di tre
     double opening = 1e9, closing = 1e9;
     for (int i = 0; i < 3 && std::max (opening, closing) >= MaxStopMs; ++i)
       {
+        r.slow (ms);
         s.mark ();
         s.mapOpen (true);
         QTRY_VERIFY_WITH_TIMEOUT (s.map65.live > 9600, 30000);

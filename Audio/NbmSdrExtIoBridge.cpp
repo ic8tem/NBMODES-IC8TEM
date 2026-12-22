@@ -38,29 +38,24 @@ namespace nbm
     public:
       ~BridgeLink () override {stop (true);}
 
-      bool start (extio::Params const& p, extio::Listener * listener, QString * error) override
+      void start (extio::Params const& p, extio::Listener * listener) override
       {
-        auto const exe = QDir::toNativeSeparators (program ());
-        if (!QFileInfo::exists (exe))
-          {
-            *error = QCoreApplication::translate ("nbm::SdrAudioInput", "the 32-bit bridge for ExtIO DLLs is missing (%1): install NBMODES again").arg (exe);
-            return false;
-          }
         listener_ = listener;
         closeMs_ = p.closeMs;
         wake_.reset (CreateEventW (nullptr, FALSE, FALSE, nullptr));
         // avviare un programma puo' costare mezzo secondo, con l'antivirus che lo guarda: lo fa questo thread, non la sorgente
-        thread_ = std::thread {[this, p, exe, earlier = SdrClosings::last ()] {
+        thread_ = std::thread {[this, p, exe = QDir::toNativeSeparators (program ()), earlier = SdrClosings::last ()] {
             SetThreadPriority (GetCurrentThread (), THREAD_PRIORITY_ABOVE_NORMAL);
             SdrClosings::wait (earlier, SdrClosings::WaitMs);
             waitForPrevious ();
             if (leave_) return;
-            if (DWORD const code = connect (p, exe))
+            if (!QFileInfo::exists (exe))
+              gone (QCoreApplication::translate ("nbm::SdrAudioInput", "the 32-bit bridge for ExtIO DLLs is missing (%1): install NBMODES again").arg (exe));
+            else if (DWORD const code = connect (p, exe))
               gone (QCoreApplication::translate ("nbm::SdrAudioInput", "the 32-bit bridge for ExtIO DLLs did not start: %1")
                     .arg (qt_error_string (int (code)).simplified ()));
             else run ();
           }};
-        return true;
       }
 
       void mute () override

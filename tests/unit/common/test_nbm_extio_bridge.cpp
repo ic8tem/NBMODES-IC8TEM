@@ -28,6 +28,7 @@
 #include "Audio/NbmSdrClosings.hpp"
 #include "Audio/NbmSdrExtIo.hpp"
 #include "Audio/NbmSdrInput.hpp"
+#include "widgets/NbmCloseOrder.hpp"
 
 namespace nbm {std::unique_ptr<IqBackend> makeExtIoBackend ();}
 
@@ -41,6 +42,9 @@ namespace
         OrdineTimer, OrdineBlocchi};
 
   void finta (QByteArray const& name, int value) {qputenv ("NBM_FINTA_" + name, QByteArray::number (value));}
+
+  // voce 707: close () torna subito e la DLL si chiude in un altro thread: falso = dopo ms non ha ancora finito
+  bool closed (int ms) {return nbm::SdrClosings::wait (nbm::SdrClosings::last (), ms);}
 
   // il motore come lo usa SdrAudioInput, che pero' qui registra tutto
   struct Receiver
@@ -244,7 +248,7 @@ private slots:
   void init ()
   {
     qputenv ("NBM_EXTIO32", NBM_EXTIO32_EXE);
-    for (auto const * n : {"RATE", "TIPO", "CNT", "GUASTO", "NOME", "ORDINE"}) qunsetenv (QByteArray ("NBM_FINTA_") + n);
+    for (auto const * n : {"RATE", "TIPO", "CNT", "GUASTO", "NOME", "ORDINE", "LENTA"}) qunsetenv (QByteArray ("NBM_FINTA_") + n);
     QVERIFY (bridges ().empty ());
   }
 
@@ -487,8 +491,7 @@ private slots:
     nbm::extio::Params p;
     p.dll = QFileInfo {dll32}.absoluteFilePath ();
     p.centerHz = 7050000;
-    QString error;
-    QVERIFY2 (link->start (p, &log, &error), qPrintable (error));
+    link->start (p, &log);
     QTRY_VERIFY (log.hello);
     link->showGui (true);
     QTRY_COMPARE (log.seen (), std::vector<double> {7053000});
@@ -595,19 +598,25 @@ private slots:
     QVERIFY2 (slowest < 1500, qPrintable (QString::number (slowest)));   // chi l'aspettasse ci metterebbe almeno 2000
   }
 
-  // centro chiesto mentre la DLL si sta ancora aprendo: vale quello, non quello del saluto
+  // centro chiesto mentre la DLL si sta ancora aprendo: vale quello, non quello del saluto. Subito se ne sta guardando il file
+  // (voce 707), dopo e' dentro InitHW
   void centerWhileOpening ()
   {
     for (auto const& dll : {dll32, dll64})
-      {
-        Receiver r;
-        QVERIFY (r.begin (dll));
-        QVERIFY (r.b->setCenterHz (7080700));
-        QTRY_VERIFY (!r.b->opening ());
-        QVERIFY2 (r.error.isEmpty (), qPrintable (r.error));
-        QTRY_COMPARE (r.b->centerHz (), 7080000.0);
-        QVERIFY (r.inPlace ());
-      }
+      for (int const after : {0, 300})
+        {
+          finta ("LENTA", after ? 800 : 0);
+          Receiver r;
+          QVERIFY (r.begin (dll));
+          if (after) QTest::qWait (after);
+          QVERIFY (r.b->opening ());
+          QVERIFY (r.b->setCenterHz (7080700));
+          finta ("LENTA", 0);
+          QTRY_VERIFY (!r.b->opening ());
+          QVERIFY2 (r.error.isEmpty (), qPrintable (r.error));
+          QTRY_COMPARE (r.b->centerHz (), 7080000.0);
+          QVERIFY (r.inPlace ());
+        }
   }
 
   void dllHangsClosing ()
@@ -616,7 +625,7 @@ private slots:
       {
         finta ("GUASTO", tuning ? 0 : BloccoStop);
         Receiver r;
-        QVERIFY2 (r.open (dll32, 7050000, {{"extioCloseMs", 700}}), qPrintable (r.error));
+        QVERIFY2 (r.open (dll32), qPrintable (r.error));
         if (tuning)
           {
             QVERIFY (r.b->setCenterHz (OrdineBlocco));         // SetHWLO non torna piu', ma la sorgente non aspetta
@@ -626,8 +635,9 @@ private slots:
         QElapsedTimer t;
         t.start ();
         r.b->close ();
-        QVERIFY2 (t.elapsed () < 600, qPrintable (QString::number (t.elapsed ())));   // chi l'aspettasse ci metterebbe almeno 700
-        QTRY_VERIFY_WITH_TIMEOUT (bridges ().empty (), 10000);
+        QVERIFY2 (t.elapsed () < 2000, qPrintable (QString::number (t.elapsed ())));   // chi l'aspettasse, i 2500 di extioCloseMs
+        QVERIFY (closed (nbm::closing::kSdrWaitMs));           // e la fine di NBMODES fa in tempo ad aspettarla
+        QVERIFY (bridges ().empty ());
       }
   }
 
@@ -647,10 +657,8 @@ private slots:
     r.b->close ();
     finta ("GUASTO", CrashStop);                               // errore mentre si chiude: nessun avviso, e' finita comunque
     QVERIFY2 (r.open (dll32), qPrintable (r.error));
-    QElapsedTimer t;
-    t.start ();
     r.b->close ();
-    QVERIFY2 (t.elapsed () < 2400, qPrintable (QString::number (t.elapsed ())));   // non i 2500 di extioCloseMs
+    QVERIFY (closed (2400));                                   // non i 2500 di extioCloseMs
     QCoreApplication::processEvents ();
     QCOMPARE (r.warnings.size (), 1);
   }
@@ -664,10 +672,8 @@ private slots:
     QVERIFY (TerminateProcess (Watched {pids[0]}.h, 77));
     QTRY_VERIFY (r.b->stopped ());
     QVERIFY2 (r.warnings.value (0).contains ("0x4d"), qPrintable (r.warnings.value (0)));
-    QElapsedTimer t;
-    t.start ();
     r.b->close ();
-    QVERIFY2 (t.elapsed () < 1000, qPrintable (QString::number (t.elapsed ())));
+    QVERIFY (closed (1000));
   }
 
   void openAndCloseTwentyTimes ()
@@ -676,8 +682,7 @@ private slots:
       Receiver r;                                              // la prima volta carica quello che resta per sempre
       QVERIFY2 (r.open (dll32), qPrintable (r.error));
     }
-    auto const closed = [] {return nbm::SdrClosings::wait (nbm::SdrClosings::last (), 10000);};   // voce 707: in un altro thread
-    QVERIFY (closed ());
+    QVERIFY (closed (10000));
     DWORD const before = handles ();
     QElapsedTimer t;
     t.start ();
@@ -689,7 +694,7 @@ private slots:
         r.b->close ();
         QTRY_VERIFY (bridges ().empty ());
       }
-    QVERIFY (closed ());
+    QVERIFY (closed (10000));
     DWORD const after = handles ();
     qInfo ("20 aperture e chiusure: %.0f ms l'una, handle da %lu a %lu", t.elapsed () / 20.0, before, after);
     QVERIFY (after <= before + 3);
@@ -862,11 +867,14 @@ private slots:
   {
     finta ("GUASTO", BloccoStop);
     Receiver r;
-    QVERIFY2 (r.open (dll64, 7050000, {{"extioCloseMs", 500}}), qPrintable (r.error));
+    QVERIFY2 (r.open (dll64), qPrintable (r.error));
+    QTRY_COMPARE (nbm::closing::abandonedThreads ().load (), 0);   // le DLL lasciate mentre si aprivano se ne sono andate
     QElapsedTimer t;
     t.start ();
     r.b->close ();
-    QVERIFY2 (t.elapsed () < 450, qPrintable (QString::number (t.elapsed ())));   // chi l'aspettasse ci metterebbe almeno 500
+    QVERIFY2 (t.elapsed () < 2000, qPrintable (QString::number (t.elapsed ())));   // chi l'aspettasse, i 2500 di extioCloseMs
+    QVERIFY (closed (nbm::closing::kSdrWaitMs));
+    QCOMPARE (nbm::closing::abandonedThreads ().load (), 1);   // NBMODES uscira' senza passare da lei (main.cpp)
     r.clear ();
     QTest::qWait (100);
     QVERIFY (r.x.empty ());                                    // la DLL chiama ancora, ma non arriva piu' niente

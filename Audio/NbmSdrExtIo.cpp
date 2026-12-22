@@ -13,6 +13,7 @@
 // Una DLL puo' metterci secondi ad aprirsi (carica il firmware nella radio, apre un riquadro se la radio manca) o non rispondere
 // piu'. Nel thread della sorgente ci sono anche l'audio della radio e la trasmissione: percio' open () torna subito, e come e'
 // andata lo dice onOpened. Anche close () torna subito (voce 707): la DLL si chiude in un altro thread, e chi riapre l'aspetta.
+// E in un altro thread se ne guarda il file: un disco che dormiva o una cartella di rete possono metterci secondi.
 //
 // Thread: la DLL chiama da thread suoi. I campioni vanno a onSamples da li', con feedMutex_; tutto il resto passa in coda
 // (ctx_) al thread della sorgente, quello di open (): onOpened, onRateChanged, onCenterChanged, onHealth e onWarning.
@@ -27,6 +28,7 @@
 #include <QFileInfo>
 #include <QMetaObject>
 #include <QObject>
+#include <QPointer>
 #include <QTimer>
 #include <algorithm>
 #include <atomic>
@@ -36,12 +38,14 @@
 #include <cstring>
 #include <mutex>
 #include <thread>
+#include <utility>
 #include <vector>
 #include "Audio/NbmSdrClosings.hpp"
 #include "Audio/NbmSdrExtIo.hpp"
 #include "Audio/extio32/nbm-extio-host.h"
 #include "Logger.hpp"
 #include "qt_helpers.hpp"
+#include "widgets/NbmCloseOrder.hpp"
 
 namespace nbm
 {
@@ -57,7 +61,7 @@ namespace nbm
     public:
       ~DirectLink () override {stop (true);}
 
-      bool start (extio::Params const& p, extio::Listener * listener, QString *) override
+      void start (extio::Params const& p, extio::Listener * listener) override
       {
         closeMs_ = p.closeMs;
         state_ = std::make_shared<State> ();
@@ -81,9 +85,9 @@ namespace nbm
               }
             std::lock_guard<std::mutex> lock {state->mutex};
             state->done = true;
+            if (state->left) --closing::abandonedThreads ();
             state->finished.notify_all ();
           }};
-        return true;
       }
 
       void mute () override
@@ -101,6 +105,8 @@ namespace nbm
         {
           std::unique_lock<std::mutex> lock {state_->mutex};
           done = state_->finished.wait_for (lock, std::chrono::milliseconds (wait ? closeMs_ : 0), [this] {return state_->done;});
+          state_->left = !done;
+          if (!done) ++closing::abandonedThreads ();   // voce 707: se NBMODES finisce prima di lei, esce diretto (voce 652)
         }
         if (done) thread_.join ();
         else
@@ -134,9 +140,10 @@ namespace nbm
         std::wstring dll;
         std::mutex feed;               // listener
         extio::Listener * listener {nullptr};
-        std::mutex mutex;              // done
+        std::mutex mutex;              // done e left
         std::condition_variable finished;
         bool done {false};
+        bool left {false};             // stop () non l'ha aspettata, o non basta: se n'andra' da sola
       };
 
       // La callback ExtIO e' una sola, e gli ospiti vanno uno per volta: chi arriva aspetta che finisca quello di prima (una DLL
@@ -187,6 +194,29 @@ namespace nbm
       int closeMs_ {2500};
     };
 
+    // ---- file della DLL ----
+
+    struct Dll
+    {
+      QString error;                   // vuoto = si puo' aprire
+      bool bridge {false};
+    };
+
+    // IC8TEM-Claude (17/12, voce 461): si guarda l'architettura della DLL. Voce 565: quelle a 32 bit passano dal ponte
+    Dll look (QString const& path)
+    {
+      QFile f {path};
+      if (!f.open (QIODevice::ReadOnly))
+        return {QCoreApplication::translate ("nbm::SdrAudioInput", "ExtIO DLL not loaded: %1")
+                .arg (QDir::toNativeSeparators (path) + ": " + f.errorString ()), false};
+      quint16 const machine = peMachine (f.read (4096));
+      if (!machine || machine == peMachineOfThisBuild ()) return {};
+      if (machine == PeMachineI386 && peMachineOfThisBuild () == PeMachineAmd64) return {{}, true};
+      if (machine == PeMachineAmd64)
+        return {QCoreApplication::translate ("nbm::SdrAudioInput", "this ExtIO DLL is 64-bit and this NBMODES is 32-bit: it cannot be loaded (use the 64-bit NBMODES)"), false};
+      return {QCoreApplication::translate ("nbm::SdrAudioInput", "this ExtIO DLL is for another processor (PE machine 0x%1): it cannot be loaded").arg (machine, 0, 16), false};
+    }
+
     // ---- motore ----
 
     class ExtIoBackend final : public IqBackend, private extio::Listener
@@ -199,46 +229,25 @@ namespace nbm
       double centerHz () const override {return center_;}
       bool stopped () const override {return dead_ || paused_;}
       bool opening () const override {return opening_;}
-      void showWindow (bool on) override {if (link_ && !dead_) link_->showGui (on);}
+      void showWindow (bool on) override
+      {
+        params_.showGui = on;          // se non e' ancora partita
+        if (link_ && !dead_) link_->showGui (on);
+      }
 
-      bool open (QVariantMap const& config, QString * error) override
+      bool open (QVariantMap const& config, QString *) override
       {
         close ();
-        // IC8TEM-Claude (16/12, voce 381 seguito, IC8TEM: «fai partire altre sessioni che sono ferme»): messaggi d'errore del
-        // motore in inglese con la traduzione italiana (prima solo italiano anche con l'interfaccia in inglese); si vedono nel
-        // riquadro «Errore della sorgente SDR» (voce 381)
-        auto fail = [&] (QString const& e) {
-            close ();
-            if (error) *error = e;
-            return false;
-          };
         QFileInfo const file {config.value ("device").toString ()};
-        extio::Params p;
-        p.dll = file.absoluteFilePath ();
-        p.centerHz = config.value ("centerHz").toDouble ();
-        p.rate = config.value ("rate", 192000).toDouble ();
-        p.setRate = config.value ("extioSetRate").toBool ();
-        p.showGui = config.value ("extioShowGui").toBool ();
-        p.closeMs = config.value ("extioCloseMs", 2500).toInt ();
-        // IC8TEM-Claude (17/12, voce 461): si guarda l'architettura della DLL. Voce 565: quelle a 32 bit passano dal ponte
-        bool bridge = false;
-        {
-          QFile f {p.dll};
-          if (!f.open (QIODevice::ReadOnly))
-            return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "ExtIO DLL not loaded: %1")
-                         .arg (QDir::toNativeSeparators (p.dll) + ": " + f.errorString ()));
-          quint16 const machine = peMachine (f.read (4096));
-          bridge = machine == PeMachineI386 && peMachineOfThisBuild () == PeMachineAmd64;
-          if (machine && machine != peMachineOfThisBuild () && !bridge)
-            {
-              if (machine == PeMachineAmd64)
-                return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "this ExtIO DLL is 64-bit and this NBMODES is 32-bit: it cannot be loaded (use the 64-bit NBMODES)"));
-              return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "this ExtIO DLL is for another processor (PE machine 0x%1): it cannot be loaded").arg (machine, 0, 16));
-            }
-        }
+        params_.dll = file.absoluteFilePath ();
+        params_.centerHz = config.value ("centerHz").toDouble ();
+        params_.rate = config.value ("rate", 192000).toDouble ();
+        params_.setRate = config.value ("extioSetRate").toBool ();
+        params_.showGui = config.value ("extioShowGui").toBool ();
+        params_.closeMs = config.value ("extioCloseMs", 2500).toInt ();
         label_ = "ExtIO " + file.completeBaseName ();
-        rate_ = p.rate;
-        center_ = askedHz_ = p.centerHz;
+        rate_ = params_.rate;
+        center_ = askedHz_ = params_.centerHz;
         answered_ = true;
         answering_ = false;
         chain_ = 0;
@@ -258,11 +267,15 @@ namespace nbm
           buf_.clear ();
         }
         ctx_.reset (new QObject);
-        link_ = bridge ? extio::makeBridgeLink () : extio::makeDirectLink ();
-        LOG_INFO ("ExtIO: apro " << QDir::toNativeSeparators (p.dll)
-                  << (bridge ? " (32 bit, col ponte)" : " (dentro NBMODES)"));
-        QString e;
-        if (!link_->start (p, this, &e)) return fail (e);
+        // Il motore puo' chiudersi, o finire, prima che il file sia letto: la risposta torna in questo thread con here, che
+        // vive per conto suo, e vale solo se il ctx_ di adesso c'e' ancora
+        auto * const here = new QObject;
+        looking_ = std::thread {[this, here, alive = QPointer<QObject> {ctx_.get ()}, path = params_.dll] {
+            QMetaObject::invokeMethod (here, [this, here, alive, dll = look (path)] {
+                here->deleteLater ();
+                if (alive) launch (dll);
+              }, Qt::QueuedConnection);
+          }};
         // mezzo minuto: qualche secondo per il firmware e' normale, e a un riquadro della DLL l'operatore deve poter rispondere
         QTimer::singleShot (config.value ("extioOpenMs", 30000).toInt (), ctx_.get (), [this] {
             static char const * const names[] {"LoadLibrary", "InitHW", "OpenHW", "StartHW"};
@@ -279,12 +292,13 @@ namespace nbm
           std::lock_guard<std::mutex> lock {feedMutex_};
           feeding_ = false;            // da qui niente piu' campioni a onSamples
         }
-        if (link_)
-          {
-            link_->mute ();
-            // chi non e' ancora partito, o e' gia' finito, non si aspetta
-            SdrClosings::start (name (), [link = std::move (link_), wait = !opening_ && !dead_] {link->stop (wait);});
-          }
+        if (link_) link_->mute ();
+        // chi non e' ancora partito, o e' gia' finito, non si aspetta
+        if (link_ || looking_.joinable ())
+          SdrClosings::start (name (), [looking = std::move (looking_), link = std::move (link_), wait = !opening_ && !dead_] () mutable {
+              if (looking.joinable ()) looking.join ();
+              if (link) link->stop (wait);
+            });
         ctx_.reset ();                 // gli eventi ancora in coda si scartano
         opening_ = false;
         if (lost_) LOG_WARN ("ExtIO: in tutto " << lost_ << " campioni I/Q persi");
@@ -295,7 +309,12 @@ namespace nbm
       // Il centro vero arriva dopo, in centerAnswer
       bool setCenterHz (double hz) override
       {
-        if (!link_ || dead_) return false;
+        if (dead_ || (!link_ && !opening_)) return false;
+        if (!link_)                    // se ne sta ancora guardando il file: partira' da qui
+          {
+            params_.centerHz = center_ = askedHz_ = hz;
+            return true;
+          }
         // onCenterChanged fa ricalcolare tutto alla sorgente, che puo' chiedere un altro centro: se la DLL non ne accetta
         // nessuno (fuori dai suoi limiti) si girerebbe a vuoto per sempre. Una richiesta gia' rifiutata non si ripete, e
         // quelle nate da una risposta sono al piu' MaxChain di fila
@@ -321,6 +340,20 @@ namespace nbm
         double v = 0;
         if (head.size >= sizeof v) std::memcpy (&v, data, sizeof v);
         return v;
+      }
+
+      // thread della sorgente: il file e' stato letto
+      void launch (Dll const& dll)
+      {
+        if (!opening_) return;         // e' arrivato dopo extioOpenMs: gia' data per persa
+        // IC8TEM-Claude (16/12, voce 381 seguito, IC8TEM: «fai partire altre sessioni che sono ferme»): messaggi d'errore del
+        // motore in inglese con la traduzione italiana (prima solo italiano anche con l'interfaccia in inglese); si vedono nel
+        // riquadro «Errore della sorgente SDR» (voce 381)
+        if (!dll.error.isEmpty ()) return opened (dll.error);
+        LOG_INFO ("ExtIO: apro " << QDir::toNativeSeparators (params_.dll)
+                  << (dll.bridge ? " (32 bit, col ponte)" : " (dentro NBMODES)"));
+        link_ = dll.bridge ? extio::makeBridgeLink () : extio::makeDirectLink ();
+        link_->start (params_, this);
       }
 
       // thread della sorgente: la DLL e' partita, o no
@@ -578,7 +611,9 @@ namespace nbm
       static size_t constexpr MaxBatch = 16384;   // coppie per onSamples: il lucchetto della sorgente non si tiene a lungo
       static int constexpr MaxChain = 4;
 
-      std::unique_ptr<extio::Link> link_;
+      std::thread looking_;            // guarda il file della DLL, poi launch ()
+      extio::Params params_;
+      std::unique_ptr<extio::Link> link_;   // da launch () a close ()
       std::unique_ptr<QObject> ctx_;   // vive nel thread della sorgente
       QString label_ {"extio"};
       std::atomic<double> rate_ {0}, center_ {0};

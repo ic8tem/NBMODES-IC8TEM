@@ -5630,7 +5630,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         connect (sdr, &nbm::SdrAudioInput::sdrStats, this,
                  [this] (QString label, double rate, double center, bool known, qint64 perSec, int health, int detail, qint64 upMs, bool main, bool tx) {
             m_nbmSdrStat = {label, rate, center, known, perSec, health, detail, upMs, main, tx};
-            if (!label.isEmpty () && !m_nbmSdrError.isEmpty ())
+            // voce 707: upMs e' 0 finche' si sta aprendo, e un ricevitore staccato a ogni tentativo faceva tornare l'avviso chiuso
+            if (!label.isEmpty () && upMs > 0 && !m_nbmSdrError.isEmpty ())
               {
                 m_nbmSdrError.clear ();   // aperto: l'errore di prima non vale piu'
                 nbmClearAlert (QStringLiteral ("sdr"));
