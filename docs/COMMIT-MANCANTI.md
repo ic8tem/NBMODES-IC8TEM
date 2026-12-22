@@ -42,6 +42,9 @@
   - **594** (bassa, alla 561): Riquadro rosso degli avvisi: audio muto, guasto del CAT, ADIF di un altro programma ed errori dell'SDR si coprono a vicenda e non tornano; avvisi del cambio in corsa nella barra di stato nascosta. DA FARE.
   - **595** (media, alla 560): Log diviso: l'estratto ADIF dell'FT8 Activity e le scelte «lavorate oggi» non vedono i QSO della Multi Answer. FATTA il 22/12 (ramo claude/v560-adif-altro-programma-f244eb).
   - **596** (bassa, alla 557): Spot a PSK Reporter sulla banda sbagliata (I/Q diretto dell'IC-7610, copia in solo ascolto, TCI caduto); I/Q che non parte con la radio accesa da NBMODES. DA FARE.
+- **Richieste di IC8TEM su Decodium nella fase tardiva** (22/12), alla 558:
+  - **601** FATTA il 22/12 (ramo `claude/v558-q65-jt65-f24895`, `test_nbm_late_batch`): scelta Automatico / Sempre / Mai in Decodifica › Motore Decodium (SuperLDPC); in Automatico si spegne fino alla chiusura se dopo 10 periodi trova da solo meno del 3% delle righe. Resta la prova in aria.
+  - **602** FATTA il 22/12 (stesso ramo, `test_nbm_late_batch`): sui PC lenti Decodium salta i primi 4 periodi dopo l'avvio. Resta la prova su un PC vecchio.
 - **Trovati dalla 561 lavorando sulle segnalazioni di IK0NHT** (22/12), alla 561:
   - **597**: la linguetta «Avvisi sonori» delle Impostazioni promette suoni che non arrivano mai (dal 5/12, IC8TEM: «avvisi sonori mai»): si toglie. DA FARE.
   - **598**: manuale italiano: Alt+C cancella le righe e Alt+R cerca il nominativo, non quello che c'è scritto. I tasti restano come sono. DA FARE.

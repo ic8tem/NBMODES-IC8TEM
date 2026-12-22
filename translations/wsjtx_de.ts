@@ -19846,8 +19846,8 @@ Die QSOs bleiben in der Warteschlange und werden gesendet, wenn sich die Zugangs
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
-        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Extras. Needs a radio that reports the ALC via CAT.</source>
-        <translation>Sendet höchstens 25 s einen Träger (Abstimmen) und verstellt Vol TX, bis die ALC des Funkgeräts den Zielwert aus Einstellungen › Sonstiges anzeigt. Erfordert ein Funkgerät, das die ALC per CAT meldet.</translation>
+        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Radio. Needs a radio that reports the ALC via CAT.</source>
+        <translation>Sendet höchstens 25 s einen Träger (Abstimmen) und verstellt Vol TX, bis die ALC des Funkgeräts den Zielwert aus Einstellungen › Radio anzeigt. Erfordert ein Funkgerät, das die ALC per CAT meldet.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
@@ -38823,8 +38823,8 @@ Die Änderung wird gespeichert, wenn Sie in den Einstellungen OK drücken; Abbre
         <translation>Späte Phase: MSHV-Engine</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Mshv)</source>
-        <translation>nur in der Einstellungsdatei (NBM/Late/Mshv)</translation>
+        <source>Settings › Advanced</source>
+        <translation>Einstellungen › Erweitert</translation>
     </message>
     <message>
         <source>every period, only with the late phase on</source>
@@ -38839,8 +38839,8 @@ Die Änderung wird gespeichert, wenn Sie in den Einstellungen OK drücken; Abbre
         <translation>Späte Phase: Decodium-Engine</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Decodium)</source>
-        <translation>nur in der Einstellungsdatei (NBM/Late/Decodium)</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
+        <translation>Einstellungen › Erweitert; ☰ › Dekodieren › Decodium engine (SuperLDPC)</translation>
     </message>
     <message>
         <source>every period, only with the late phase on and Windows 10 or later</source>
@@ -38967,8 +38967,8 @@ Die Änderung wird gespeichert, wenn Sie in den Einstellungen OK drücken; Abbre
         <translation>FSK441: 2. Decoder (N)</translation>
     </message>
     <message>
-        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
-        <translation>Einstellungen › Allgemein; ☰ › Dekodieren › Meteorscatter</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Meteor scatter</source>
+        <translation>Einstellungen › Erweitert; ☰ › Dekodieren › Meteorscatter</translation>
     </message>
     <message>
         <source>FSK441 only, every period</source>

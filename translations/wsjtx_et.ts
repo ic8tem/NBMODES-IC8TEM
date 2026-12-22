@@ -19411,8 +19411,8 @@ QSO-d jäävad järjekorda ja saadetakse, kui sisselogimisandmed muutuvad (nende
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
-        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Extras. Needs a radio that reports the ALC via CAT.</source>
-        <translation>Saadab kandevsagedust (Häälesta) kuni 25 s ja liigutab Vol TX-i, kuni raadio ALC näitab menüüs Seaded › Muud seatud sihtväärtust. Vajab raadiot, mis teatab ALC-d CAT-i kaudu.</translation>
+        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Radio. Needs a radio that reports the ALC via CAT.</source>
+        <translation>Saadab kandevsagedust (Häälesta) kuni 25 s ja liigutab Vol TX-i, kuni raadio ALC näitab menüüs Seaded › Raadio seatud sihtväärtust. Vajab raadiot, mis teatab ALC-d CAT-i kaudu.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
@@ -38382,8 +38382,8 @@ Muudatus salvestatakse, kui vajutad Seadetes OK; Loobu jätab kõik nii, nagu ol
         <translation>Hiline faas: MSHV mootor</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Mshv)</source>
-        <translation>ainult seadete failis (NBM/Late/Mshv)</translation>
+        <source>Settings › Advanced</source>
+        <translation>Seaded › Täpsemad</translation>
     </message>
     <message>
         <source>every period, only with the late phase on</source>
@@ -38398,8 +38398,8 @@ Muudatus salvestatakse, kui vajutad Seadetes OK; Loobu jätab kõik nii, nagu ol
         <translation>Hiline faas: Decodiumi mootor</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Decodium)</source>
-        <translation>ainult seadete failis (NBM/Late/Decodium)</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
+        <translation>Seaded › Täpsemad; ☰ › Dekodeerimine › Decodium engine (SuperLDPC)</translation>
     </message>
     <message>
         <source>every period, only with the late phase on and Windows 10 or later</source>
@@ -38526,8 +38526,8 @@ Muudatus salvestatakse, kui vajutad Seadetes OK; Loobu jätab kõik nii, nagu ol
         <translation>FSK441: 2. dekooder (N)</translation>
     </message>
     <message>
-        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
-        <translation>Seaded › Üldine; ☰ › Dekodeerimine › Meteoorhajumine</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Meteor scatter</source>
+        <translation>Seaded › Täpsemad; ☰ › Dekodeerimine › Meteoorhajumine</translation>
     </message>
     <message>
         <source>FSK441 only, every period</source>

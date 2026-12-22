@@ -19406,8 +19406,8 @@ QSO'lar kuyrukta kalır ve kimlik bilgileri değiştiğinde (girmek için yükle
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
-        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Extras. Needs a radio that reports the ALC via CAT.</source>
-        <translation>En fazla 25 s bir taşıyıcı (Tune) gönderir ve telsizin ALC'si Ayarlar › Çeşitli'deki hedefi okuyana kadar Vol TX'i ayarlar. ALC'yi CAT üzerinden bildiren bir telsiz gerekir.</translation>
+        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Radio. Needs a radio that reports the ALC via CAT.</source>
+        <translation>En fazla 25 s bir taşıyıcı (Tune) gönderir ve telsizin ALC&apos;si Ayarlar › Telsiz&apos;deki hedefi okuyana kadar Vol TX&apos;i ayarlar. ALC&apos;yi CAT üzerinden bildiren bir telsiz gerekir.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
@@ -38347,8 +38347,8 @@ Değişiklik Ayarlar'da Tamam'a bastığınızda kaydedilir; İptal her şeyi ol
         <translation>Geç aşama: MSHV motoru</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Mshv)</source>
-        <translation>yalnızca ayar dosyasında (NBM/Late/Mshv)</translation>
+        <source>Settings › Advanced</source>
+        <translation>Ayarlar › Gelişmiş</translation>
     </message>
     <message>
         <source>every period, only with the late phase on</source>
@@ -38363,8 +38363,8 @@ Değişiklik Ayarlar'da Tamam'a bastığınızda kaydedilir; İptal her şeyi ol
         <translation>Geç aşama: Decodium motoru</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Decodium)</source>
-        <translation>yalnızca ayar dosyasında (NBM/Late/Decodium)</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
+        <translation>Ayarlar › Gelişmiş; ☰ › Kod Çöz › Decodium engine (SuperLDPC)</translation>
     </message>
     <message>
         <source>every period, only with the late phase on and Windows 10 or later</source>
@@ -38491,8 +38491,8 @@ Değişiklik Ayarlar'da Tamam'a bastığınızda kaydedilir; İptal her şeyi ol
         <translation>FSK441: 2. çözücü (N)</translation>
     </message>
     <message>
-        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
-        <translation>Ayarlar › Genel; ☰ › Kod Çöz › Meteor scatter</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Meteor scatter</source>
+        <translation>Ayarlar › Gelişmiş; ☰ › Kod Çöz › Meteor scatter</translation>
     </message>
     <message>
         <source>FSK441 only, every period</source>

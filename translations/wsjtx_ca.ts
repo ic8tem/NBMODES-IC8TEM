@@ -19788,8 +19788,8 @@ Els QSO queden a la cua i s'envien quan canvien les credencials (desactiva i tor
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
-        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Extras. Needs a radio that reports the ALC via CAT.</source>
-        <translation>Transmet una portadora (Sintonitzar) durant com a màxim 25 s i mou Vol TX fins que l'ALC de la ràdio arriba a l'objectiu de Configuració › Altres. Cal una ràdio que informi de l'ALC via CAT.</translation>
+        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Radio. Needs a radio that reports the ALC via CAT.</source>
+        <translation>Transmet una portadora (Sintonitzar) durant com a màxim 25 s i mou Vol TX fins que l&apos;ALC de la ràdio arriba a l&apos;objectiu de Configuració › Ràdio. Cal una ràdio que informi de l&apos;ALC via CAT.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
@@ -38798,8 +38798,8 @@ El canvi es guarda quan prems D'acord a la Configuració; Cancel·la ho deixa to
         <translation>Fase tardana: motor MSHV</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Mshv)</source>
-        <translation>només al fitxer de configuració (NBM/Late/Mshv)</translation>
+        <source>Settings › Advanced</source>
+        <translation>Configuració › Avançat</translation>
     </message>
     <message>
         <source>every period, only with the late phase on</source>
@@ -38814,8 +38814,8 @@ El canvi es guarda quan prems D'acord a la Configuració; Cancel·la ho deixa to
         <translation>Fase tardana: motor Decodium</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Decodium)</source>
-        <translation>només al fitxer de configuració (NBM/Late/Decodium)</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
+        <translation>Configuració › Avançat; ☰ › Descodificació › Decodium engine (SuperLDPC)</translation>
     </message>
     <message>
         <source>every period, only with the late phase on and Windows 10 or later</source>
@@ -38942,8 +38942,8 @@ El canvi es guarda quan prems D'acord a la Configuració; Cancel·la ho deixa to
         <translation>FSK441: 2n descodificador (N)</translation>
     </message>
     <message>
-        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
-        <translation>Configuració › General; ☰ › Descodificació › Meteor scatter</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Meteor scatter</source>
+        <translation>Configuració › Avançat; ☰ › Descodificació › Meteor scatter</translation>
     </message>
     <message>
         <source>FSK441 only, every period</source>
