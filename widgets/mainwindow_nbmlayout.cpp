@@ -22113,6 +22113,13 @@ void MainWindow::nbmSetupUpdater ()
           m_nbmExitConfirmed = true;   // niente popup di chiusura
           close ();
         }
+      // voce 631: lo stato si legge solo nella finestra degli aggiornamenti: chi ha detto «Installa ora» lo deve sapere qui
+      else if (!m_nbmUpdateProgramsTold && !nbm::Updater::programsInUse (QCoreApplication::applicationDirPath ()).isEmpty ())
+        {
+          m_nbmUpdateProgramsTold = true;
+          nbmShowAlert (QStringLiteral ("updprograms"), nbm::alerts::Rank::Info, nbm::alerts::Kind::Once, tr ("Automatic updates"),
+                        m_nbmUpdater->statusText ());
+        }
     });
   t->start (20000);
   if (!QStandardPaths::isTestModeEnabled ()) m_nbmUpdater->start ();

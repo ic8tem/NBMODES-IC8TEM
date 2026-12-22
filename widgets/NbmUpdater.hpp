@@ -70,6 +70,7 @@ namespace nbm
                         std::function<bool ()> const& keepGoing = {});
     static bool installDirWritable (QString * dir = nullptr);
     static int runningInstances ();
+    static QStringList programsInUse (QString const& binDir);   // voce 631: MAP65 e QMAP aperti da questa cartella
 
     Q_SIGNAL void stateChanged ();
     Q_SIGNAL void updateReady (QString const& version);

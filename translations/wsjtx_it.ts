@@ -16409,6 +16409,10 @@ Più tardi: te lo richiedo al prossimo avvio.</translation>
         <translation>Versione %1 pronta: aspetto che si chiudano le altre finestre di NBMODES</translation>
     </message>
     <message>
+        <source>Version %1 ready: waiting until MAP65 and QMAP are closed</source>
+        <translation>Versione %1 pronta: si aspetta che MAP65 e QMAP siano chiusi</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmUpdater.cpp" line="396"/>
         <source>Cannot write the update script</source>
         <translation>Non riesco a scrivere lo script di aggiornamento</translation>

@@ -2727,6 +2727,7 @@ private:
   void nbmNotifyBeep (DecodedText const&, std::vector<DecodeHighlightingModel::Highlight> const&);
   nbm::Updater * m_nbmUpdater {nullptr};
   int m_nbmUpdateIdleTicks {0};
+  bool m_nbmUpdateProgramsTold {false};   // voce 631: detto a video che si aspettano MAP65 e QMAP
   bool m_nbmUpdateLogTold {false};   // voce 585: detto nel registro che si aspetta la finestra Log QSO
 
   void nbmSetupUpdater ();
