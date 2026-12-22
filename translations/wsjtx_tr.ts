@@ -28389,8 +28389,8 @@ Bozuk dosya şu adla saklandı:
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>sunucu tarafından kapatıldı: bu cluster&apos;da başka bir program %1 kullanıyor olabilir (bir SSID kullanın, ör. %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>sunucu tarafından kapatıldı: bu cluster&apos;da başka bir program %1 kullanıyor olabilir (bir SSID kullanın, ör. %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>

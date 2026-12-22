@@ -28406,8 +28406,8 @@ Le fichier endommagé est conservé sous le nom :
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>fermé par le serveur : un autre programme utilise peut-être %1 sur ce cluster (utilisez un SSID, par ex. %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>fermé par le serveur : un autre programme utilise peut-être %1 sur ce cluster (utilisez un SSID, par ex. %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>

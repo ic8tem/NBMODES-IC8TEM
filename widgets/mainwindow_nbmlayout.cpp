@@ -206,6 +206,7 @@
 #include "NbmRigServer.hpp"
 #include "NbmTciServerParams.hpp"   // IC8TEM-Claude (19/12, voce 525 seguito): parametri del server TCI
 #include "NbmCluster.hpp"
+#include "NbmClusterRetry.hpp"
 #include "NbmDxSummit.hpp"   // IC8TEM-Claude (4/12, JTDX-2): spot su dxsummit.fi
 #include "NbmPingDisplay.hpp"
 #include "NbmMshvEngine.hpp"
@@ -7535,8 +7536,9 @@ void MainWindow::nbmRefreshMockup ()
       // IC8TEM-Claude (7/12, voce 30): errori di rete qui, con l'ora, l'ultimo invio riuscito e «Riconnetti»
       for (auto it = m_nbmNetIssues.cbegin (); it != m_nbmNetIssues.cend (); ++it)
         {
-          QString line = QStringLiteral ("<br><span style='color:#d93025'>●</span> %1 %2: %3")
-            .arg (it.value ().when.toLocalTime ().toString ("HH:mm"), it.key ().toHtmlEscaped (), it.value ().error.toHtmlEscaped ());
+          QString line = QStringLiteral ("<br><span style='color:%4'>●</span> %1 %2: %3")
+            .arg (it.value ().when.toLocalTime ().toString ("HH:mm"), it.key ().toHtmlEscaped (), it.value ().error.toHtmlEscaped (),
+                  nbm::clusterretry::rowColour (it.key (), it.value ().working));   // voce 506: arancione i servizi secondari
           auto const ok = m_nbmNetOkAt.value (it.key ());
           if (ok.isValid ()) line += QStringLiteral (" (%1)").arg (tr ("last OK %1").arg (ok.toLocalTime ().toString ("HH:mm")).toHtmlEscaped ());
           text += line;
@@ -8247,10 +8249,10 @@ void MainWindow::nbmPingPick (double t0, double t1, bool wide)
 // IC8TEM-Claude (7/12, voce 30, IC8TEM: «nel riquadro Stato con l'ora dell'ultimo invio riuscito e un pulsante
 // Riconnetti, mai un popup a ogni invio»). Ogni sorgente tiene solo l'ultimo errore; nel registro va la prima
 // volta e quando l'errore cambia, non a ogni invio.
-void MainWindow::nbmNetProblem (QString const& source, QString const& error)
+void MainWindow::nbmNetProblem (QString const& source, QString const& error, bool working)
 {
   auto const prev = m_nbmNetIssues.value (source).error;
-  m_nbmNetIssues[source] = NbmNetIssue {error, QDateTime::currentDateTimeUtc ()};
+  m_nbmNetIssues[source] = NbmNetIssue {error, QDateTime::currentDateTimeUtc (), working};
   if (prev != error)
     {
       LOG_WARN ("Rete: " << source.toStdString () << ": " << error.toStdString () << " (riga Rete del riquadro Stato)");
@@ -8281,8 +8283,9 @@ void MainWindow::nbmNetReconnect ()
     if (m_settings->value ("NBM/RigctldServer", false).toBool () && !a->isChecked ()) a->setChecked (true);
   if (auto * a = findChild<QAction *> (QStringLiteral ("nbmActTci")))
     if (m_settings->value ("NBM/TciServer", false).toBool () && !a->isChecked ()) a->setChecked (true);
-  if (m_nbmCluster && m_settings->value ("NBM/Cluster/Connected", false).toBool () && !m_nbmCluster->isConnected ())
-    m_nbmCluster->connectToCluster ();
+  // voce 506: anche se il collegamento e' aperto ma il server tace; e anche DM4X (prima spariva solo la sua riga)
+  if (m_nbmCluster && m_settings->value ("NBM/Cluster/Connected", false).toBool ()) m_nbmCluster->reconnect ();
+  if (m_nbmDm4x && m_nbmDm4x->property ("nbmWanted").toBool ()) m_nbmDm4x->reconnect ();
   nbmRefreshMockup ();
 }
 
@@ -17271,11 +17274,22 @@ void MainWindow::nbmFilterDialog ()
 }
 
 // ---------------------------------------------------------------- DX cluster (G4 popup 5, 10, 11)
+namespace
+{
+  // IC8TEM-Claude (22/12, voce 506): riserva pronta di serie finche' l'operatore non salva la sua scelta
+  nbm::clusterretry::Backup nbmClusterBackup (QSettings * s)
+  {
+    return nbm::clusterretry::backupFor (s->value ("NBM/Cluster/Backup").toString (), s->value ("NBM/Cluster/UseBackup", false).toBool (),
+                                         s->value ("NBM/Cluster/BackupChosen", false).toBool (), nbm::clusterretry::defaultBackup ());
+  }
+}
+
 void MainWindow::nbmApplyClusterSettings ()
 {
   nbm::ClusterSettings cs;
   cs.server = m_settings->value ("NBM/Cluster/Server").toString ();
-  cs.backup = m_settings->value ("NBM/Cluster/Backup").toString ();
+  auto const backup = nbmClusterBackup (m_settings);
+  cs.backup = backup.server;
   cs.callsign = m_settings->value ("NBM/Cluster/Call", m_config.my_callsign ()).toString ();
   if (cs.callsign.isEmpty ()) cs.callsign = m_config.my_callsign ();
   cs.password = m_nbmCluster->settings ().password;
@@ -17284,7 +17298,8 @@ void MainWindow::nbmApplyClusterSettings ()
     cs.password = nbm::keychain::load ("NBMODES-IC8TEM/DX cluster", cs.callsign);   // solo dal portachiavi
   cs.startup = m_settings->value ("NBM/Cluster/Startup").toString ().split ('\n', SkipEmptyParts);
   cs.autoReconnect = m_settings->value ("NBM/Cluster/AutoReconnect", true).toBool ();
-  cs.useBackup = m_settings->value ("NBM/Cluster/UseBackup", false).toBool ();
+  cs.useBackup = backup.on;
+  cs.backupGetsPassword = !backup.factory;
   m_nbmCluster->setSettings (cs);
 }
 
@@ -17309,7 +17324,6 @@ void MainWindow::nbmDm4xApply (bool on)
   cs.callsign = m_settings->value ("NBM/Dm4x/Login", Radio::base_callsign (m_config.my_callsign ()) + QStringLiteral ("-7")).toString ();
   cs.autoReconnect = true;
   cs.connectTimeoutS = 60;
-  cs.minRetryS = 60;
   m_nbmDm4x->setSettings (cs);
   m_nbmDm4x->connectToCluster ();
 }
@@ -17317,7 +17331,10 @@ void MainWindow::nbmDm4xApply (bool on)
 void MainWindow::nbmSetupCluster ()
 {
   m_nbmDm4x = new nbm::ClusterClient {this};
-  connect (m_nbmDm4x, &nbm::ClusterClient::problem, this, [this] (QString const& e) {nbmNetProblem (QStringLiteral ("DM4X"), e);});
+  connect (m_nbmDm4x, &nbm::ClusterClient::problem, this, [this] (QString const& e) {
+      nbmNetProblem (QStringLiteral ("DM4X"), tr ("%1; yellow underlines only from PSK Reporter").arg (e));   // voce 506
+    });
+  m_nbmDm4x->setBusy ([this] {return m_transmitting || m_tune;});   // voce 506: nessun tentativo durante la TX
   connect (m_nbmDm4x, &nbm::ClusterClient::healthy, this, [this] {nbmNetOk (QStringLiteral ("DM4X"));});
   connect (m_nbmDm4x, &nbm::ClusterClient::spot, this, [this] (nbm::ClusterSpot const& s) {
       static QRegularExpression const ssid {R"((-#|-[0-9]{1,2}|[-/_]SDR)$)"};
@@ -17350,6 +17367,10 @@ void MainWindow::nbmSetupCluster ()
       nbmNetProblem (QStringLiteral ("DX cluster"), e);
     });
   connect (m_nbmCluster, &nbm::ClusterClient::healthy, this, [this] {nbmNetOk (QStringLiteral ("DX cluster"));});
+  connect (m_nbmCluster, &nbm::ClusterClient::backupInUse, this, [this] (QString const& t) {
+      nbmNetProblem (QStringLiteral ("DX cluster"), t, true);   // voce 506: gli spot arrivano, riga arancione
+    });
+  m_nbmCluster->setBusy ([this] {return m_transmitting || m_tune;});
   nbmApplyClusterSettings ();
   connect (m_nbmCluster, &nbm::ClusterClient::spot, this, [this] (nbm::ClusterSpot const& s) {
       m_nbmSpots.prepend ({s.utc, s.kHz, s.dx, s.grid, s.comment, s.spotter, s.band (), s.mode ()});
@@ -17804,8 +17825,11 @@ void MainWindow::nbmClusterSettings ()
   v->addWidget (reconnect);
   auto * brow = new QHBoxLayout;
   auto * useBackup = new QCheckBox {tr ("backup server if the first does not answer"), &dlg};
-  useBackup->setChecked (m_settings->value ("NBM/Cluster/UseBackup", false).toBool ());
-  auto * backup = new QLineEdit {m_settings->value ("NBM/Cluster/Backup").toString (), &dlg};
+  useBackup->setToolTip (tr ("After two failed attempts on the first server the backup one is used. "
+                             "The first server is tried again every 15 minutes, never while transmitting."));
+  auto const savedBackup = nbmClusterBackup (m_settings);   // voce 506: riserva di serie
+  useBackup->setChecked (savedBackup.on);
+  auto * backup = new QLineEdit {savedBackup.server, &dlg};
   backup->setPlaceholderText (tr ("host:port"));
   brow->addWidget (useBackup);
   brow->addWidget (backup, 1);
@@ -17860,6 +17884,7 @@ void MainWindow::nbmClusterSettings ()
   m_settings->setValue ("NBM/Cluster/AutoReconnect", reconnect->isChecked ());
   m_settings->setValue ("NBM/Cluster/UseBackup", useBackup->isChecked ());
   m_settings->setValue ("NBM/Cluster/Backup", backup->text ().trimmed ());
+  m_settings->setValue ("NBM/Cluster/BackupChosen", true);   // voce 506: da qui vale la scelta dell'operatore, anche vuota
   m_settings->setValue ("NBM/DxSummit/Enabled", dxSummit->isChecked ());   // IC8TEM-Claude (4/12, JTDX-2)
   auto cs = m_nbmCluster->settings ();
   cs.password = pass->text ();

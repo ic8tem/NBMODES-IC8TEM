@@ -28978,8 +28978,8 @@ Uszkodzony plik zachowano jako:
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>zamknięte przez serwer: inny program może używać %1 w tym klastrze (użyj SSID, np. %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>zamknięte przez serwer: inny program może używać %1 w tym klastrze (użyj SSID, np. %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>

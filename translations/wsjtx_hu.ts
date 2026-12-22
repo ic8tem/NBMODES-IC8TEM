@@ -28578,8 +28578,8 @@ A sérült fájl ezen a néven maradt meg:
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>a szerver bontotta a kapcsolatot: lehet, hogy egy másik program használja a(z) %1 hívójelet ezen a clusteren (használjon SSID-t, pl. %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>a szerver bontotta a kapcsolatot: lehet, hogy egy másik program használja a(z) %1 hívójelet ezen a clusteren (használjon SSID-t, pl. %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>

@@ -28883,8 +28883,8 @@ Die beschädigte Datei wurde aufbewahrt als:
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>vom Server geschlossen: möglicherweise benutzt ein anderes Programm %1 auf diesem Cluster (eine SSID verwenden, z. B. %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>vom Server geschlossen: möglicherweise benutzt ein anderes Programm %1 auf diesem Cluster (eine SSID verwenden, z. B. %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>

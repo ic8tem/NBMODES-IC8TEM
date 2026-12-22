@@ -23396,8 +23396,8 @@ Veldu Reyna aftur eftir að hafa lokað hinu tilvikinu.</translation>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>lokað af þjóninum: annað forrit gæti verið að nota %1 á þessum cluster (notaðu SSID, t.d. %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>lokað af þjóninum: annað forrit gæti verið að nota %1 á þessum cluster (notaðu SSID, t.d. %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>

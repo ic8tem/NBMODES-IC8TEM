@@ -2312,10 +2312,10 @@ private:
   int nbmActivityDay () const;                 // giorno dell'attivita' (1 = lunedi' ... 7 = domenica), di serie 3
   bool nbmActivityWindowUtc (QDateTime * from, QDateTime * to, QDate day) const;   // orario UTC di quel giorno
   // IC8TEM-Claude (7/12, voce 30): errori di rete nella riga Rete del riquadro Stato, mai un popup
-  struct NbmNetIssue {QString error; QDateTime when;};
+  struct NbmNetIssue {QString error; QDateTime when; bool working;};   // working (voce 506): il servizio va, con la riserva
   QMap<QString, NbmNetIssue> m_nbmNetIssues;     // sorgente (UDP host:porta, N1MM, PSK Reporter) -> ultimo errore
   QMap<QString, QDateTime> m_nbmNetOkAt;         // sorgente -> ultimo invio riuscito
-  void nbmNetProblem (QString const& source, QString const& error);
+  void nbmNetProblem (QString const& source, QString const& error, bool working = false);
   void nbmNetOk (QString const& source);
   void nbmNetReconnect ();
   void nbmSetEmeView (bool on, bool byOperator);

@@ -28858,8 +28858,8 @@ El fitxer malmès es conserva com a:
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>tancat pel servidor: pot ser que un altre programa estigui utilitzant %1 en aquest cluster (utilitzeu un SSID, p. ex. %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>tancat pel servidor: pot ser que un altre programa estigui utilitzant %1 en aquest cluster (utilitzeu un SSID, p. ex. %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>

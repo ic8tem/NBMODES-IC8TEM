@@ -29764,8 +29764,8 @@ El archivo dañado se conserva como:
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>cerrado por el servidor: puede que otro programa esté usando %1 en este cluster (use un SSID, p. ej. %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>cerrado por el servidor: puede que otro programa esté usando %1 en este cluster (use un SSID, p. ej. %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>

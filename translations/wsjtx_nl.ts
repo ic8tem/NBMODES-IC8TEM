@@ -23396,8 +23396,8 @@ Kies Opnieuw proberen nadat je de andere instantie hebt gesloten.</translation>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>gesloten door de server: een ander programma gebruikt mogelijk %1 op dit cluster (gebruik een SSID, bijv. %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>gesloten door de server: een ander programma gebruikt mogelijk %1 op dit cluster (gebruik een SSID, bijv. %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>

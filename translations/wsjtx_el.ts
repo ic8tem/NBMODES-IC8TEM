@@ -23396,8 +23396,8 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>έκλεισε από τον διακομιστή: κάποιο άλλο πρόγραμμα μπορεί να χρησιμοποιεί το %1 σε αυτό το cluster (χρησιμοποιήστε SSID, π.χ. %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>έκλεισε από τον διακομιστή: κάποιο άλλο πρόγραμμα μπορεί να χρησιμοποιεί το %1 σε αυτό το cluster (χρησιμοποιήστε SSID, π.χ. %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>

@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "NbmCluster.hpp"
 #include "../NbmAddressCheck.hpp"
+#include "NbmClusterRetry.hpp"
 #include "NbmTelnet.hpp"
 
 #include <QRegularExpression>
+#include <QSignalBlocker>
 #include <QTcpSocket>
 #include <QTimer>
 #include <QDateTime>
@@ -60,35 +62,54 @@ namespace nbm
     return "CW/SSB";
   }
 
+  namespace
+  {
+    // secondi di blocco annunciati dal server, 0 = nessun blocco
+    int blockedSeconds (QString const& text)
+    {
+      static QRegularExpression const re {R"((?:banned for|delayed for)\s+(\d+)\s*sec)", QRegularExpression::CaseInsensitiveOption};
+      auto const m = re.match (text);
+      if (m.hasMatch ()) return qMax (1, m.captured (1).toInt ());
+      return text.contains ("too quickly", Qt::CaseInsensitive) ? 300 : 0;
+    }
+  }
+
   ClusterClient::ClusterClient (QObject * parent)
     : QObject {parent}
     , socket_ {new QTcpSocket {this}}
     , retry_ {new QTimer {this}}
     , connectTimer_ {new QTimer {this}}
+    , silence_ {new QTimer {this}}
+    , mainCheck_ {new QTimer {this}}
   {
     retry_->setSingleShot (true);
     connectTimer_->setSingleShot (true);
     connect (connectTimer_, &QTimer::timeout, this, [this] {
         if (socket_->state () == QAbstractSocket::ConnectedState) return;
         LOG_INFO ("DX cluster " << current_ << ": nessuna risposta in " << settings_.connectTimeoutS << " s");
-        Q_EMIT problem (tr ("no answer in %1 s").arg (settings_.connectTimeoutS));
-        socket_->abort ();
+        lastError_ = tr ("no answer in %1 s").arg (settings_.connectTimeoutS);
+        {
+          QSignalBlocker const quiet {socket_};
+          socket_->abort ();
+        }
         onDisconnected ();
       });
+    silence_->setSingleShot (true);
+    connect (silence_, &QTimer::timeout, this, &ClusterClient::onSilence);
+    mainCheck_->setSingleShot (true);
+    connect (mainCheck_, &QTimer::timeout, this, &ClusterClient::checkMain);
     connect (socket_, &QTcpSocket::readyRead, this, &ClusterClient::onReadyRead);
     connect (socket_, &QTcpSocket::connected, this, &ClusterClient::onConnected);
     connect (socket_, &QTcpSocket::disconnected, this, &ClusterClient::onDisconnected);
     connect (socket_, &QAbstractSocket::errorOccurred, this, [this] (QAbstractSocket::SocketError) {
         LOG_INFO ("DX cluster " << current_ << ": " << socket_->errorString ());
-        Q_EMIT stateChanged (tr ("error: %1").arg (socket_->errorString ()));
-        Q_EMIT problem (socket_->errorString ());
+        lastError_ = socket_->errorString ();   // voce 506: la causa la dice onDisconnected, una volta sola
         if (socket_->state () == QAbstractSocket::UnconnectedState) onDisconnected ();
       });
     connect (retry_, &QTimer::timeout, this, [this] {
         if (!wanted_) return;
-        // dopo due tentativi falliti prova il server di riserva, se c'e'
-        bool const backup = settings_.useBackup && !settings_.backup.isEmpty () && failures_ % 4 >= 2;
-        openServer (backup ? settings_.backup : settings_.server);
+        if (busy ()) {retry_->start (int (settings_.minuteMs / 12)); return;}   // voce 506: mai durante la TX
+        openNext (nextBackup_);
       });
   }
 
@@ -99,13 +120,65 @@ namespace nbm
   void ClusterClient::connectToCluster ()
   {
     wanted_ = true;
-    failures_ = 0;
-    openServer (settings_.server);
+    mainFailures_ = backupFailures_ = quickDrops_ = 0;
+    openNext (false);
+  }
+
+  void ClusterClient::reconnect ()
+  {
+    if (!isServing ()) {connectToCluster (); return;}
+    if (!onBackup_) return;
+    tellBackup ();                       // la riga Rete e' appena stata pulita: il principale tace ancora
+    if (!mainProbe_) checkMain ();
+  }
+
+  void ClusterClient::tellBackup ()
+  {
+    Q_EMIT backupInUse (tr ("%1 is not answering: using the backup server %2").arg (settings_.server.trimmed (), current_));
+  }
+
+  bool ClusterClient::bannedNow () const
+  {
+    return bannedServer_ == current_ && bannedUntilMs_ > QDateTime::currentMSecsSinceEpoch ();
+  }
+
+  bool ClusterClient::haveBackup () const
+  {
+    QString host;
+    quint16 port {0};
+    address::splitHostPort (settings_.backup.trimmed (), 7300, &host, &port);   // una riserva scritta male non ferma il principale
+    return settings_.useBackup && !host.isEmpty () && port
+      && settings_.backup.trimmed ().compare (settings_.server.trimmed (), Qt::CaseInsensitive) != 0;
+  }
+
+  void ClusterClient::openNext (bool backup)
+  {
+    onBackup_ = backup && haveBackup ();
+    if (!onBackup_) mainTried_.start ();
+    auto const server = (onBackup_ ? settings_.backup : settings_.server).trimmed ();
+    if (server != current_) quickDrops_ = 0;   // il consiglio dell'SSID vale per un server solo
+    openServer (server);
   }
 
   void ClusterClient::openServer (QString const& hostPort)
   {
-    socket_->abort ();
+    retry_->stop ();
+    silence_->stop ();
+    connectTimer_->stop ();
+    endMainCheck ();
+    {
+      // voce 506: chiudere il collegamento di prima per aprirne un altro non e' un tentativo fallito
+      QSignalBlocker const quiet {socket_};
+      socket_->abort ();
+    }
+    ++session_;
+    active_ = everLoggedIn_ = false;
+    served_ = blankSent_ = silentTimeout_ = false;
+    bytes_ = 0;
+    firstWords_.clear ();
+    firstWordsDone_ = false;
+    lastError_.clear ();
+    lived_.invalidate ();
     buffer_.clear ();
     loggedIn_ = false;
     secretNext_ = false;
@@ -122,6 +195,7 @@ namespace nbm
       }
     LOG_INFO ("DX cluster: collegamento a " << host << ':' << port);
     Q_EMIT stateChanged (tr ("connecting to %1").arg (current_));
+    active_ = true;
     socket_->connectToHost (host, port);
     connectTimer_->start (qMax (10, settings_.connectTimeoutS) * 1000);
   }
@@ -131,6 +205,10 @@ namespace nbm
     wanted_ = false;
     retry_->stop ();
     connectTimer_->stop ();
+    silence_->stop ();
+    endMainCheck ();
+    active_ = false;
+    mainFailures_ = backupFailures_ = quickDrops_ = 0;
     if (isConnected ()) socket_->write ("bye\r\n");
     socket_->disconnectFromHost ();
     Q_EMIT stateChanged (tr ("disconnected"));
@@ -139,40 +217,212 @@ namespace nbm
 
   void ClusterClient::onConnected ()
   {
-    // 1/12 (S50CLX: «logging in too quickly, banned»): i tentativi si azzerano solo dopo un collegamento
-    // rimasto su almeno 2 minuti, non appena il server accetta la connessione
+    // 1/12 (S50CLX: «logging in too quickly, banned»): i tentativi non si azzerano quando il server accetta la connessione
     connectTimer_->stop ();
-    connectedMs_ = QDateTime::currentMSecsSinceEpoch ();
+    lived_.start ();
+    silence_->start (int (clusterretry::kAnswerMin * settings_.minuteMs));   // voce 506: collegato e muto
     LOG_INFO ("DX cluster: collegato a " << current_);
     Q_EMIT stateChanged (tr ("connected"));
   }
 
+  // IC8TEM-Claude (22/12, voce 506): un server che accetta e tace, o chiude senza aver mandato niente, e' un tentativo
+  // fallito come uno che non risponde. Prima il conto ripartiva dopo 120 s di collegamento, e DM4X, che chiude da muto a
+  // 135 s, restava sempre al tentativo 1. Il conto riparte solo se il server ha risposto dopo il nominativo e non ha
+  // chiuso subito (chi saluta e butta fuori non va richiamato ogni minuto)
   void ClusterClient::onDisconnected ()
   {
+    using clusterretry::End;
     loggedIn_ = false;
-    if (!wanted_) return;
-    auto const now = QDateTime::currentMSecsSinceEpoch ();
-    if (connectedMs_ && now - connectedMs_ > 120000) {failures_ = 0; quickDrops_ = 0;}
-    else if (connectedMs_ && now - connectedMs_ < 20000) ++quickDrops_;
-    connectedMs_ = 0;
-    ++failures_;
+    silence_->stop ();
+    connectTimer_->stop ();
+    endMainCheck ();
+    if (!wanted_ || !active_) return;
+    active_ = false;
+    qint64 const livedMs = lived_.isValid () ? lived_.elapsed () : 0;
+    bool const served = served_;
+    served_ = false;
+    bool const quick = lived_.isValid () && clusterretry::isQuick (livedMs, settings_.minuteMs);
+    auto const end = clusterretry::classify (lived_.isValid (), silentTimeout_, served, everLoggedIn_, bytes_, quick);
+    if (end == End::Dropped && quick) ++quickDrops_;
+    else if (end == End::Dropped) quickDrops_ = 0;
+    int & failures = onBackup_ ? backupFailures_ : mainFailures_;
+    bool const worked = served && !quick;
+    if (worked) failures = 0;
+    ++failures;
+    if (!onBackup_)
+      {
+        mainMuteAfterCall_ = end == End::Mute && everLoggedIn_;
+        if (haveBackup () && bannedNow ()) mainFailures_ = qMax (mainFailures_, clusterretry::kSwitchAfter);   // bloccato: subito la riserva
+      }
+    auto const said = telnet::clean (QString::fromLatin1 (firstWords_)).simplified ().left (120);
+    LOG_INFO ("DX cluster " << current_ << ": fine del collegamento dopo " << livedMs / 1000 << " s, " << bytes_
+              << " byte ricevuti, inizio: " << (said.isEmpty () ? QStringLiteral ("(niente)") : said).toStdString ());
+
+    QString why;
+    switch (end)
+      {
+      case End::NotReached: why = lastError_.isEmpty () ? tr ("not answering") : lastError_; break;
+      case End::Refused: why = tr ("the server refuses the connection: try another cluster"); break;
+      case End::Mute: why = tr ("not answering (connected, but the server stays silent)"); break;
+      case End::Dead: why = tr ("connection lost: no data from the server"); break;
+      case End::Dropped:
+        why = quickDrops_ >= 2 ? tr ("closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)")
+                                   .arg (settings_.callsign, clusterretry::suggestSsid (settings_.callsign))
+                               : tr ("closed by the server");
+        break;
+      }
+    if (quickDrops_ >= 2 && end == End::Dropped)
+      LOG_WARN ("DX cluster " << current_ << ": il server chiude subito il collegamento (" << quickDrops_
+                << " volte). Se un altro programma usa lo stesso nominativo su questo cluster, i due si scalzano a vicenda: "
+                   "usa un altro SSID (es. " << clusterretry::suggestSsid (settings_.callsign).toStdString () << ")");
+    if (bannedNow ())
+      why = tr ("the server blocks logins for %1 s: retrying later").arg ((bannedUntilMs_ - QDateTime::currentMSecsSinceEpoch ()) / 1000 + 1);
     Q_EMIT stateChanged (tr ("disconnected"));
+    Q_EMIT stateChanged (tr ("error: %1").arg (why));
+    Q_EMIT problem (why);
+
     if (settings_.autoReconnect && !retry_->isActive ())
       {
-        // attesa crescente: 30 s, 1, 2, 4, 8 minuti, poi 15 minuti; mai prima della fine del blocco del server
-        qint64 wait = qMin<qint64> (900, qMax<qint64> (30, settings_.minRetryS) << qMin (failures_ - 1, 5));
-        if (bannedUntilMs_ > now) wait = qMax<qint64> (wait, (bannedUntilMs_ - now) / 1000 + 30);
-        if (quickDrops_ >= 2)
-          {
-            LOG_WARN ("DX cluster " << current_ << ": il server chiude subito il collegamento (" << quickDrops_
-                      << " volte). Se un altro programma usa lo stesso nominativo su questo cluster, i due si scalzano a vicenda: "
-                         "usa un SSID diverso (es. " << settings_.callsign.toStdString () << "-2)");
-            Q_EMIT stateChanged (tr ("closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)").arg (settings_.callsign));
-            Q_EMIT problem (tr ("closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)").arg (settings_.callsign));
-          }
-        LOG_INFO ("DX cluster: nuovo tentativo tra " << wait << " s (tentativo " << failures_ << ")");
-        retry_->start (int (wait * 1000));
+        // attese 1, 2, 4, 8 e poi 15 minuti; mai prima della fine del blocco del server
+        auto const next = clusterretry::next (haveBackup (), onBackup_, worked, mainFailures_, settings_.minuteMs);
+        nextBackup_ = next.backup;
+        auto const server = (nextBackup_ ? settings_.backup : settings_.server).trimmed ();
+        qint64 wait = next.waitMs;
+        auto const now = QDateTime::currentMSecsSinceEpoch ();
+        if (bannedUntilMs_ > now && bannedServer_ == server) wait = qMax<qint64> (wait, bannedUntilMs_ - now + 30000);
+        LOG_INFO ("DX cluster: nuovo tentativo su " << server.toStdString () << (nextBackup_ ? " (riserva)" : "") << " tra " << wait / 1000
+                  << " s (falliti di fila: principale " << mainFailures_ << ", riserva " << backupFailures_ << ")");
+        retry_->start (int (qMin<qint64> (wait, 24 * 3600 * 1000)));
       }
+  }
+
+  // il server ha risposto dopo il nominativo: collegamento buono (uno spot vale anche senza invito «login:»)
+  void ClusterClient::noteAnswer (QString const& text, bool isSpot)
+  {
+    if (served_) return;
+    if (!isSpot && (!everLoggedIn_ || !clusterretry::answers (telnet::clean (text), settings_.callsign)
+                    || telnet::asksPassword (telnet::clean (text)))) return;
+    served_ = true;
+    silence_->start (int (clusterretry::kSilentMin * settings_.minuteMs));
+    if (onBackup_)
+      {
+        LOG_INFO ("DX cluster: " << settings_.server.toStdString () << " non risponde, uso la riserva " << current_.toStdString ());
+        tellBackup ();
+        checkMainLater ();
+      }
+    else Q_EMIT healthy ();
+  }
+
+  // nessun byte da un pezzo. Muto dall'inizio o dopo il nominativo: il server non risponde. Se no una riga vuota: un collegamento
+  // rimasto aperto solo dal lato del PC (IW2DNI 19/12: DM4X fermo 5 h 40 min dopo un calo di rete) non risponde e si chiude
+  void ClusterClient::onSilence ()
+  {
+    if (!isConnected ()) return;
+    if (served_ && !blankSent_)
+      {
+        blankSent_ = true;
+        socket_->write ("\r\n");
+        silence_->start (int (clusterretry::kAnswerMin * settings_.minuteMs));
+        return;
+      }
+    silentTimeout_ = true;
+    {
+      QSignalBlocker const quiet {socket_};
+      socket_->abort ();
+    }
+    onDisconnected ();
+  }
+
+  // dalla riserva il principale si riprova ogni 15 minuti dall'ultimo tentativo (IC8TEM: «ogni 15min controllo»)
+  void ClusterClient::checkMainLater ()
+  {
+    qint64 const every = clusterretry::kMainCheckMin * settings_.minuteMs;
+    qint64 const gone = mainTried_.isValid () ? mainTried_.elapsed () : 0;
+    mainCheck_->start (int (qMax<qint64> (settings_.minuteMs / 12, every - gone)));
+  }
+
+  // un secondo socket guarda se il principale chiede il nominativo o manda spot: la riserva intanto lavora, e un
+  // principale ancora muto non toglie spot. Il nominativo si manda solo se l'altra volta il principale taceva dopo averlo
+  // ricevuto: allora si aspetta la sua risposta, e si torna un minuto dopo (due accessi di fila sarebbero «too quickly»)
+  void ClusterClient::checkMain ()
+  {
+    if (!wanted_ || !onBackup_ || !isConnected ()) return;
+    if (busy ()) {mainCheck_->start (int (settings_.minuteMs / 12)); return;}   // mai durante la TX
+    if (mainReady_) {mainIsBack (); return;}
+    auto const main = settings_.server.trimmed ();
+    if (mainProbe_)   // la prova aperta prima non ha avuto risposta: si riprova fra 15 minuti
+      {
+        LOG_INFO ("DX cluster: il principale " << main.toStdString () << " ancora non risponde, resta la riserva");
+        endMainCheck ();
+        checkMainLater ();
+        return;
+      }
+    mainTried_.start ();
+    QString host;
+    quint16 port {0};
+    address::splitHostPort (main, 7300, &host, &port);
+    if (host.isEmpty () || !port) return;
+    if (bannedServer_ == main && bannedUntilMs_ > QDateTime::currentMSecsSinceEpoch ()) {checkMainLater (); return;}
+    LOG_INFO ("DX cluster: dalla riserva riprovo il principale " << main.toStdString ());
+    mainProbe_ = new QTcpSocket {this};
+    connect (mainProbe_, &QTcpSocket::readyRead, this, &ClusterClient::onProbeRead);
+    mainProbe_->connectToHost (host, port);
+    mainCheck_->start (int (clusterretry::kAnswerMin * settings_.minuteMs));
+  }
+
+  void ClusterClient::onProbeRead ()
+  {
+    if (!mainProbe_ || mainReady_) return;
+    probeText_ = (probeText_ + mainProbe_->readAll ()).right (4096);
+    auto const text = telnet::clean (QString::fromLatin1 (probeText_));
+    if (blockedSeconds (text)) return;   // blocco per accessi troppo rapidi: non e' tornato
+    bool spot = false, answer = false;
+    auto lines = text.split ('\n');
+    for (int i = 0; i < lines.size (); ++i)
+      {
+        ClusterSpot s;
+        if (i + 1 < lines.size () && ClusterSpot::parse (lines.at (i), s)) spot = true;
+        if (clusterretry::answers (lines.at (i), settings_.callsign)
+            && (i + 1 < lines.size () || telnet::looksLikePrompt (lines.at (i)))) answer = true;
+      }
+    if (probeCalled_ ? !(answer || spot) : !(spot || clusterretry::asksCallsign (text))) return;
+    if (!spot && !probeCalled_ && mainMuteAfterCall_)
+      {
+        probeCalled_ = true;
+        probeText_.clear ();
+        mainProbe_->write (settings_.callsign.toLatin1 () + "\r\n");
+        return;
+      }
+    mainReady_ = true;
+    if (!probeCalled_) {mainIsBack (); return;}
+    mainMuteAfterCall_ = false;
+    mainProbe_->write ("bye\r\n");
+    mainProbe_->disconnectFromHost ();
+    mainCheck_->start (int (settings_.minuteMs));
+  }
+
+  void ClusterClient::mainIsBack ()
+  {
+    if (!mainReady_ || !wanted_) return;
+    if (busy ()) {mainCheck_->start (int (settings_.minuteMs / 12)); return;}   // TX partita durante la prova: si passa dopo
+    LOG_INFO ("DX cluster: il principale " << settings_.server.trimmed ().toStdString () << " risponde di nuovo, lascio la riserva");
+    if (isConnected ()) {socket_->write ("bye\r\n"); socket_->flush ();}
+    // un solo tentativo: se il principale tace ancora si torna subito alla riserva
+    mainFailures_ = qMax (mainFailures_, clusterretry::kSwitchAfter - 1);
+    backupFailures_ = 0;
+    openNext (false);
+  }
+
+  void ClusterClient::endMainCheck ()
+  {
+    mainCheck_->stop ();
+    mainReady_ = probeCalled_ = false;
+    probeText_.clear ();
+    if (!mainProbe_) return;
+    mainProbe_->disconnect (this);
+    mainProbe_->abort ();
+    mainProbe_->deleteLater ();
+    mainProbe_ = nullptr;
   }
 
   void ClusterClient::sendCommand (QString const& command, bool secret)
@@ -199,15 +449,27 @@ namespace nbm
         if (!isConnected () && socket_->state () == QAbstractSocket::UnconnectedState)
           {
             wanted_ = true;
-            failures_ = 0;
-            openServer (settings_.server);
+            openNext (haveBackup () && mainFailures_ >= clusterretry::kSwitchAfter);   // voce 506: il conto dei tentativi resta
           }
         return;
       }
     if (secret) secretNext_ = false;
+    if (secret || telnet::carriesPassword (command)) firstWordsDone_ = true;   // voce 506: un'eco della password mai nel registro
     LOG_INFO ("DX cluster: comando " << shown);
     Q_EMIT sent (shown, false);
     socket_->write (command.toLatin1 () + "\r\n");
+  }
+
+  // voce 506: un «set/password ...» preparato per il principale non va alla riserva
+  void ClusterClient::sendQueued (QString const& command)
+  {
+    if (onBackup_ && telnet::carriesPassword (command))
+      {
+        LOG_INFO ("DX cluster: comando con password non inviato alla riserva");
+        Q_EMIT sent (telnet::shown (command, false, tr ("(hidden)")) + ' ' + tr ("(not sent: not connected)"), false);
+        return;
+      }
+    sendCommand (command);
   }
 
   void ClusterClient::sendSpot (double kHz, QString const& call, QString const& comment)
@@ -217,29 +479,37 @@ namespace nbm
 
   void ClusterClient::onReadyRead ()
   {
-    buffer_ += socket_->readAll ();
+    auto const got = socket_->readAll ();
+    buffer_ += got;
+    // voce 506: byte arrivati, il collegamento e' vivo
+    bytes_ += got.size ();
+    blankSent_ = false;
+    // muto dopo il nominativo: 2 minuti; chi lavora, o manda testo senza chiedere il nominativo, ne ha 10
+    silence_->start (int ((served_ || !everLoggedIn_ ? clusterretry::kSilentMin : clusterretry::kAnswerMin) * settings_.minuteMs));
+    if (!firstWordsDone_ && firstWords_.size () < 240 && !passwordSent_ && !secretNext_) firstWords_ += got.left (240 - firstWords_.size ());
     // prompt senza a capo: "login:", "Please enter your call:", "password:"
     auto const pending = QString::fromLatin1 (buffer_).toLower ();
-    checkServerNotice (pending);
-    if (!loggedIn_ && (pending.contains ("login:") || pending.contains ("your call") || pending.contains ("call:")))
+    bool const notice = checkServerNotice (pending);
+    if (!loggedIn_ && clusterretry::asksCallsign (pending))
       {
         // voce 409: il testo prima dell'accesso (benvenuto e invito) si mostra prima di buttarlo
         Q_EMIT fragment (telnet::clean (QString::fromLatin1 (buffer_.mid (promptShown_)).remove (QLatin1Char {'\r'})));
         promptShown_ = 0;
         Q_EMIT sent (settings_.callsign, false);
         socket_->write (settings_.callsign.toLatin1 () + "\r\n");
-        loggedIn_ = true;
+        loggedIn_ = everLoggedIn_ = true;
+        if (!served_) silence_->start (int (clusterretry::kAnswerMin * settings_.minuteMs));
         loginTimer_.start ();
         buffer_.clear ();
-        QTimer::singleShot (1500, this, [this] {
-            for (auto const& c : settings_.startup) if (!c.trimmed ().isEmpty ()) sendCommand (c.trimmed ());
+        QTimer::singleShot (1500, this, [this, session = session_] {
+            if (session != session_ || !loggedIn_) return;   // voce 506: collegamento gia' finito
+            for (auto const& c : settings_.startup) if (!c.trimmed ().isEmpty ()) sendQueued (c.trimmed ());
             auto const queued = pending_;
             pending_.clear ();
-            for (auto const& c : queued) sendCommand (c);
+            for (auto const& c : queued) sendQueued (c);
           });
         Q_EMIT stateChanged (tr ("connected as %1").arg (settings_.callsign));
-        Q_EMIT healthy ();
-        return;
+        return;   // voce 506: verde quando il server risponde (noteAnswer), non gia' all'invito
       }
     // voce 409 (revisione): la password salvata risponde solo al primo «password:» dopo il nominativo; dopo (set/password,
     // annunci che contengono «password:») risponde chi scrive nella finestra Telnet.
@@ -255,12 +525,14 @@ namespace nbm
         auto const text = QString::fromLatin1 (buffer_.left (nl)).remove ('\r').remove (QChar {7});
         buffer_.remove (0, nl + 1);
         promptShown_ = 0;
-        checkServerNotice (text);
+        bool const lineNotice = checkServerNotice (text);
         bool const asks = telnet::asksPassword (telnet::clean (text));
         if (asks) secretNext_ = true;
-        Q_EMIT line (text);
         ClusterSpot s;
-        if (ClusterSpot::parse (text, s)) Q_EMIT spot (s);
+        bool const isSpot = ClusterSpot::parse (text, s);
+        if (!lineNotice) noteAnswer (text, isSpot);
+        Q_EMIT line (text);
+        if (isSpot) Q_EMIT spot (s);
         if (asks && savedPasswordPossible ())
           {
             static QRegularExpression const prompt {R"(^(?:please\s+)?(?:enter\s+)?(?:your\s+)?pass(?:word|wd)\s*[:?]$)",
@@ -286,6 +558,7 @@ namespace nbm
         if (telnet::looksLikePrompt (text))
           {
             if (telnet::asksPassword (text)) secretNext_ = true;
+            if (!notice) noteAnswer (text, false);
             Q_EMIT fragment (text);
             promptShown_ = buffer_.size ();
           }
@@ -295,7 +568,7 @@ namespace nbm
   bool ClusterClient::savedPasswordPossible () const
   {
     // orologio monotono: l'ora del PC si corregge spesso a salti (FT8)
-    return loggedIn_ && !passwordSent_ && !settings_.password.isEmpty () && loginTimer_.isValid ()
+    return loggedIn_ && !passwordSent_ && (!onBackup_ || settings_.backupGetsPassword) && !settings_.password.isEmpty () && loginTimer_.isValid ()
       && loginTimer_.elapsed () <= 60000;
   }
 
@@ -309,19 +582,21 @@ namespace nbm
   }
 
   // 1/12: avvisi del server (DXSpider/CC Cluster): blocco per accessi troppo rapidi
-  void ClusterClient::checkServerNotice (QString const& text)
+  bool ClusterClient::checkServerNotice (QString const& text)
   {
-    static QRegularExpression const re {R"((?:banned for|delayed for)\s+(\d+)\s*sec)", QRegularExpression::CaseInsensitiveOption};
-    auto const m = re.match (text);
-    if (!m.hasMatch () && !text.contains ("too quickly", Qt::CaseInsensitive)) return;
-    int const secs = m.hasMatch () ? m.captured (1).toInt () : 300;
+    // voce 506: a collegamento avviato la stessa frase e' un annuncio o il commento di uno spot, non un blocco
+    if (served_ && !clusterretry::isQuick (lived_.elapsed (), settings_.minuteMs)) return false;
+    int const secs = blockedSeconds (text);
+    if (!secs) return false;
     auto const until = QDateTime::currentMSecsSinceEpoch () + qint64 (secs) * 1000;
     if (until > bannedUntilMs_)
       {
         bannedUntilMs_ = until;
+        bannedServer_ = current_;
         LOG_WARN ("DX cluster " << current_ << ": il server blocca gli accessi per " << secs << " s (troppi collegamenti ravvicinati): si riprova dopo");
         Q_EMIT stateChanged (tr ("the server blocks logins for %1 s: retrying later").arg (secs));
         Q_EMIT problem (tr ("the server blocks logins for %1 s: retrying later").arg (secs));
       }
+    return true;
   }
 }
