@@ -1877,6 +1877,8 @@ At the bottom of the **PTT Method** box there are also **Block TX if another ins
 
 > **Hamlib 5: do not use it with NBMODES.** Libraries called `libhamlib-5.dll` can be found on the net and inside some programs. They are development versions built by third parties: the Hamlib group, which is the official source, has not released version 5 yet (as of 14 December 2026). NBMODES uses **Hamlib 4.7.2**, the latest official one, already included in the installation: you do not have to download anything. Do not copy a `libhamlib-5.dll` into the NBMODES folder and do not rename it `libhamlib-4.dll`: the two versions are not compatible, and radio control may go wrong or stop. We will move to version 5 when the official one is out and after testing it.
 
+> **«Update Hamlib» and CPU use (since 1.13).** On Windows, with the radio on a COM port, the Hamlib supplied with NBMODES waits for the radio's answer without keeping the processor busy. **Update Hamlib** replaces it with the official one, which does not have this fix: the radio works just the same, but NBMODES uses more CPU. To go back to the NBMODES one, just install NBMODES again.
+
 ### Find CAT settings
 
 If you do not know which port or speed to use, the **Find CAT settings** button (next to **Test CAT**) tries them for you.

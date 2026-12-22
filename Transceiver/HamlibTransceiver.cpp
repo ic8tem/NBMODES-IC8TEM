@@ -9,6 +9,7 @@
 #include <algorithm>
 #include <QStandardPaths>
 #include <QFile>
+#include <QLibrary>
 #include <QTimer>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -321,6 +322,20 @@ void HamlibTransceiver::register_transceivers (logger_type * logger,
   rig_set_debug_callback (impl::debug_callback, logger);
   rig_set_debug (RIG_DEBUG_TRACE);
   BOOST_LOG_SEV (*logger, boost::log::trivial::info) << "Hamlib version: " << rig_version ();
+#ifdef WIN32
+  // IC8TEM-Claude (22/12, voce 566): la DLL di NBMODES dorme mentre aspetta la radio sulla porta COM
+  // (.github/patches/hamlib-windows-serial-wait.patch); quella ufficiale, anche presa con «Aggiorna Hamlib», gira a
+  // vuoto e usa molta piu' CPU. Si cerca la funzione aggiunta dalla patch, cosi' il programma parte con tutte e due.
+  {
+    auto const sleeps = reinterpret_cast<int (*) ()> (QLibrary::resolve (
+        QString::fromLatin1 (rig_version ()).startsWith ("Hamlib 5") ? "libhamlib-5" : "libhamlib-4",
+        "win32_serial_wait_sleeps"));
+    BOOST_LOG_SEV (*logger, boost::log::trivial::info)
+      << (!sleeps ? "voce 566: Hamlib originale, l'attesa della radio su porta COM gira a vuoto e usa piu' CPU"
+          : sleeps () ? "voce 566: Hamlib di NBMODES, l'attesa della radio su porta COM e' a riposo"
+          : "voce 566: Hamlib di NBMODES con l'attesa vecchia, chiesta da HAMLIB_SERIAL_BUSY_WAIT");
+  }
+#endif
   rig_load_all_backends ();
   rig_list_foreach_model (register_callback, registry);
 }
