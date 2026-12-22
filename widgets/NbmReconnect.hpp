@@ -69,6 +69,14 @@ namespace nbm
     // il dato (per esempio un blocco audio) arrivato all'ora dataMs viene da dopo un tentativo di questa serie?
     bool dataAfterAttempt (qint64 dataMs) const {return retrying_ && attempts_ > 0 && dataMs > lastAttempt_;}
 
+    // IC8TEM-Claude (22/12, voce 592): Impostazioni aperte mentre si riprovava, Test CAT riuscito (la serie finisce) e poi
+    // Annulla, che chiude la radio di prova: nessuno la riapriva piu'. Lo stesso se la radio era aperta ed e' caduta a
+    // Impostazioni aperte (li' il guasto non fa partire la serie). Vero = tocca a chi chiama riaprirla
+    static bool reopenAfterCancel (bool wasOnline, bool wasRetrying, bool retrying, bool online)
+    {
+      return (wasOnline || wasRetrying) && !retrying && !online;
+    }
+
     // secondi (arrotondati per eccesso) al prossimo tentativo; 0 se e' gia' ora o se non riprova
     int secondsToNext (qint64 now) const
     {

@@ -5330,6 +5330,8 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
               .arg ((QDateTime::currentMSecsSinceEpoch () % periodMs) / 1000.0, 0, 'f', 1)
               .arg (m_monitoring ? "acceso" : "spento").arg (m_mode));
   }
+  bool const nbmWasRetrying = m_nbmCatReconnect.retrying ();   // voce 592
+  bool const nbmWasOnline = m_config.is_transceiver_online ();
   bool const settings_accepted = QDialog::Accepted == m_config.exec ();
   LOG_INFO (QString {"Impostazioni: chiuse (%1) dopo %2 ms"}
             .arg (settings_accepted ? "accettate" : "annullate").arg (settings_timer.elapsed ()));
@@ -5531,6 +5533,16 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
 
     inSettings = false;
     if (m_footswitchPortReleased) applyFootswitchSettings ();  // Test CAT/PTT released its port
+    // IC8TEM-Claude (22/12, voce 592): Test CAT riuscito e poi Annulla: la serie dei tentativi era finita e la radio restava
+    // chiusa con il Monitor acceso. Lo stesso con la radio caduta a Impostazioni aperte. Si riapre con le impostazioni di prima, come farebbe un tentativo; se non risponde la
+    // serie riparte da sola
+    if (!m_closing && nbm::Reconnect::reopenAfterCancel (nbmWasOnline, nbmWasRetrying, m_nbmCatReconnect.retrying (),
+                                                              m_config.is_transceiver_online ()))
+      {
+        LOG_INFO ("CAT: Impostazioni annullate e radio rimasta chiusa, la riapro con le impostazioni di prima");
+        m_frequencyRetryRequested = m_operatingFrequency.recoveryRequired ();
+        rigOpen ();
+      }
   }
 }
 

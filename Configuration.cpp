@@ -8151,6 +8151,11 @@ void Configuration::impl::reject ()
       flex_dax_applied_ = false;
     }
 
+  // IC8TEM-Claude (22/12, voce 592, revisione): una casella della taratura cambiata (anche da initialize_models) mette
+  // rig_active_ falso senza fermare la radio. Con Annulla la taratura torna quella con cui la radio e' aperta: se la radio
+  // risponde ancora si tiene, se no resterebbe «chiusa» e dalla 591 la TX non partirebbe piu'
+  if (!rig_active_ && rig_answered_ && !rig_connections_.isEmpty ()) rig_active_ = true;
+
   // check if the Transceiver instance changed, in which case we need
   // to re open any prior Transceiver type
   if (rig_changed_)

@@ -1001,6 +1001,30 @@ private slots:
     configuration_->transceiver_tune (false);
   }
 
+  // voce 592 (revisione): una casella della taratura toccata nelle Impostazioni segna la radio come chiusa senza fermarla.
+  // Dopo Annulla la radio deve tornare buona, se no la TX (voce 591) resterebbe ferma senza che nessuno la riapra
+  void calibrationTouchedThenCancelKeepsTheRadio ()
+  {
+    dialog ().data_mode_ = Configuration::data_mode_none;
+    session_.reset (new FrequencySession {*configuration_});
+    auto& s = *session_;
+    QVERIFY (s.server.listen ());
+    QVERIFY (openFrequencySession ());
+    QVERIFY (s.server.wait_for ([&] { return configuration_->rig_frequency_known (); }, 3000));
+    dialog ().have_rig_ = true;
+    dialog ().rig_changed_ = false;
+    ui ().calibration_intercept_spin_box->setValue (ui ().calibration_intercept_spin_box->value () + 1.);
+    QVERIFY (!configuration_->is_transceiver_online ());
+    dialog ().reject ();
+    QVERIFY (configuration_->is_transceiver_online ());
+    QVERIFY (!configuration_->rig_awaits_frequency ());
+    QVERIFY (!s.server.client_disconnected ());
+    configuration_->transceiver_ptt (true);
+    QVERIFY (s.server.wait_for ([&] { return s.activity.rigPtt; }, 3000));
+    configuration_->transceiver_ptt (false);
+    QVERIFY (s.server.wait_for ([&] { return !s.activity.rigPtt; }, 3000));
+  }
+
   // voce 591: chi lavora senza radio («None») trasmette subito, senza aspettare niente; anche quando «None» e' solo provata
   // nelle Impostazioni e quella confermata e' una radio vera
   void noneTransmitsWithoutWaiting_data ()
