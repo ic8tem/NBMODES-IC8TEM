@@ -1,6 +1,7 @@
 #include "NbmG7.hpp"
 #include "widgets/NbmSafeResult.hpp"   // IC8TEM-Claude (20/12, voce 551)
 #include "NbmCall3Pending.hpp"   // voce 492
+#include "NbmCall3Files.hpp"     // voce 673
 #include "Logger.hpp"
 #include "NbmNetLearn.hpp"
 #include "NbmLogTally.hpp"
@@ -317,6 +318,7 @@ namespace
       if (!in.open (QIODevice::ReadOnly)) return -1;
       nbm::Call3Index::fileStamp (path, &preSize, &preMs);
       data = in.readAll ();
+      if (data.size () < in.size ()) return -1;   // voce 673: letto solo in parte, non si riscrive
     }
     {
       FlushResult fr;
@@ -1233,28 +1235,12 @@ namespace nbm
         // un salvataggio alla volta: due scritture insieme perderebbero le righe della prima
         static QMutex mutex;
         QMutexLocker lock {&mutex};
-        QStringList lines;
-        {
-          QFile f {file};
-          if (f.open (QIODevice::ReadOnly | QIODevice::Text))
-            for (auto const& l : QString::fromLatin1 (f.readAll ()).split ('\n'))
-              {
-                auto const t = l.trimmed ();
-                if (t.isEmpty ()) continue;
-                auto const comma = t.indexOf (',');
-                if (comma > 0 && batch.contains (t.left (comma))) continue;   // sostituita da quella nuova
-                lines << t;
-              }
-        }
-        if (lines.isEmpty () || !lines.first ().startsWith ("//"))
-          lines.prepend ("// Locatori cambiati imparati in aria da NBMODES-IC8TEM (nominativo,locatore,data UTC): valgono sopra le fonti");
-        for (auto it = batch.cbegin (); it != batch.cend (); ++it) lines << it.value ();
-        QSaveFile sf {file};
-        if (sf.open (QIODevice::WriteOnly | QIODevice::Text))
-          {
-            sf.write ((lines.join ('\n') + '\n').toLatin1 ());
-            sf.commit ();
-          }
+        // voce 673: se il file c'e' ma non si legge non si riscrive; le righe restano qui per il salvataggio dopo
+        static QHash<QString, QString> kept;
+        for (auto it = batch.cbegin (); it != batch.cend (); ++it) kept.insert (it.key (), it.value ());
+        if (call3files::addLearned (file, kept)) kept.clear ();
+        else LOG_WARN ("CALL3-imparati.txt non si legge o non si scrive (lo tiene un altro programma?): resta com'era, "
+                       << kept.size () << " locatori aspettano il prossimo salvataggio");
       });
   }
 
