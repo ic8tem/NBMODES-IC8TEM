@@ -12,7 +12,8 @@
 // banda o a Frequenza RX, «testo banda» e «testo rx» le rileggono («TESTO banda ...»);
 // «doppio banda TESTO» fa doppio clic sull'ultima riga con quel testo e scrive «DOPPIO dx=... tx=acceso|spento»;
 // «ascolto» scrive le schede d'ingresso aperte adesso. Per le finestre: «aspetta FINESTRA» finche' non e' a video; «scrivi CAMPO TESTO»;
-// «voce ELENCO TESTO» sceglie una riga; «conferma FINESTRA» preme OK in una finestra non modale; «rispondi si» e «rispondi no»
+// «voce ELENCO TESTO» sceglie una riga; «conferma FINESTRA» preme OK in una finestra non modale; «rispondi si» e «rispondi no»;
+// «inceppa»: la prossima chiusura si ferma per due minuti e mezzo, come con un driver che non risponde (voce 652)
 #include <QtMultimedia/qaudiosystem.h>
 #include <QtMultimedia/qaudiosystemplugin.h>
 
@@ -554,6 +555,11 @@ private:
     ++done_;
     note (QStringLiteral ("COMANDO ") + commands.at (done_ - 1));
     if (QLatin1String ("pronta") == words.at (0) || browse || choose) return;
+    if (QLatin1String ("inceppa") == words.at (0))   // voce 650: dopo closeEvent, prima che la finestra sia distrutta
+      {
+        connect (qApp, &QCoreApplication::aboutToQuit, this, [] {QThread::sleep (150);});
+        return;
+      }
     for (auto * top : QApplication::topLevelWidgets ())
       {
         if (QLatin1String ("azione") == words.at (0))
