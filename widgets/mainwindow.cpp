@@ -5101,7 +5101,9 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
           nbmMaCollect (decodedtext, nbm::ma::lateLineStale (nbm::clockfix::nowMs (), m_TRperiod, linePeriod, m_nbmMaPeriod));   // voce 590: orologio corretto
         }
     }
-  if (m_nbmLateLine && !m_nbmSecondChannelLine && !nbmMsDoubt) nbmTxSwitchHeard (decodedtext);   // voce 555
+  // voce 555: la conferma trovata dalla fase tardiva. Voce 588: una riga tardiva ha sempre anche il segno del secondo canale
+  // (mainwindow_late.cpp), qui non si guarda; quelle del secondo canale SDR non hanno m_nbmLateLine
+  if (nbm::txswitch::lateLineConfirms (m_nbmLateLine, m_nbmSecondChannelLine, nbmMsDoubt)) nbmTxSwitchHeard (decodedtext);
   if (fsk441)
     {
       // IC8TEM-Claude (8/12, voce 10): auto-sequenza IARU di FSK441 come MSHV; il secondo canale SDR non la guida

@@ -242,6 +242,14 @@ namespace nbm
       return signoffCut (k, signoff) || (signoff && (startedLate || (inAir && k == Kind::Same && wasCut)));
     }
 
+    // Voce 588: una riga della fase tardiva dice a chi e' in sospeso che la conferma e' arrivata. La fase tardiva accende
+    // sempre anche il segno del secondo canale: da solo quel segno e' il secondo ricevitore SDR, che non guida il QSO
+    inline bool lateLineConfirms (bool lateLine, bool secondChannel, bool msDoubt)
+    {
+      (void) secondChannel;
+      return lateLine && !msDoubt;
+    }
+
     // Voce 587: lui ha gia' chiuso (RR73, RRR, 73) e il mio 73 non e' ancora partito: il QSO si mette in sospeso adesso?
     struct Before73
     {
@@ -333,6 +341,14 @@ namespace nbm
       bool contains (QString const& base) const
       {
         return std::any_of (m_list.cbegin (), m_list.cend (), [&base] (Entry const& e) {return e.base == base;});
+      }
+
+      // chi e' in sospeso (voce 588: il filtro a priori non deve trattenere la sua conferma)
+      QStringList bases () const
+      {
+        QStringList out;
+        for (auto const& e : m_list) out << e.base;
+        return out;
       }
 
       // e' arrivata la sua conferma: la voce da registrare adesso, se c'e' (non oltre 10 minuti dopo). stillSending = la TX

@@ -290,6 +290,27 @@ private Q_SLOTS:
     QCOMPARE (owed.ready ("W2XYZ", 2000).size (), 1);
   }
 
+  // Voce 588: la fase tardiva accende insieme i due segni (mainwindow_late.cpp); il secondo canale SDR solo il suo
+  void lateConfirmationIsHeard ()
+  {
+    QVERIFY (lateLineConfirms (true, true, false));
+    QVERIFY (!lateLineConfirms (true, true, true));    // riga MS dubbia
+    QVERIFY (!lateLineConfirms (false, true, false));  // secondo canale SDR
+    QVERIFY (!lateLineConfirms (false, false, false)); // decoder normale: passa da un'altra strada
+  }
+
+  // Voce 588: il filtro a priori deve sapere di chi si aspetta ancora la conferma
+  void whoIsStillOwed ()
+  {
+    OwedLogs<QString> owed;
+    QVERIFY (owed.bases ().isEmpty ());
+    owed.add ({"K1ABC", true, false, 1000, "a"});
+    owed.add ({"W2XYZ", false, true, 2000, "b"});
+    QCOMPARE (owed.bases (), (QStringList {"K1ABC", "W2XYZ"}));
+    owed.take ("K1ABC");
+    QCOMPARE (owed.bases (), QStringList {"W2XYZ"});
+  }
+
   // Voce 555: TX tagliata prima della fine dei simboli dati = RR73 non arrivato
   void cutTxDoesNotLog ()
   {
