@@ -653,8 +653,11 @@ void MainWindow::execute_jtty_tones(qint64 requestId, QString const& message,
 
   bool const newSession = !m_jttyTxLifecycle.active ();
   if (newSession) {
-    auto const backend = m_tci_audio ? JttyTxLifecycle::Backend::Tci
-                                     : JttyTxLifecycle::Backend::Local;
+    // IC8TEM-Claude (22/12, voce 654, trovata dalla 551): conta la strada della TRASMISSIONE, come in tutti gli altri modi
+    // (guiUpdate, stopTx, transmit). Con m_tci_audio, che dice da dove si riceve, chi riceve dalla scheda e trasmette dal
+    // TCI mandava il JTTY a una scheda del PC e non alla radio, e chi fa il contrario lo mandava al TCI
+    auto const backend = m_tci_tx_audio ? JttyTxLifecycle::Backend::Tci
+                                        : JttyTxLifecycle::Backend::Local;
     auto const epoch = m_jttyTxLifecycle.begin (backend);
     if (!epoch.isValid ()) {
       Q_EMIT jttyTextRejected(requestId, JttyTxRejectReason::NotAvailable);
