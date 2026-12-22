@@ -398,6 +398,21 @@ private Q_SLOTS:
     QCOMPARE (controller.state ()->rxBand, QString {"20m"});
   }
 
+  // IC8TEM-Claude (22/12, voce 650): in una finestra nuova la frequenza nasce 0; la prima vera non cancella le decodifiche rimesse
+  // dopo un cambio di profilo
+  void first_frequency_does_not_erase_activity ()
+  {
+    Controller controller;
+    auto context = ft8 ();
+    context.eraseActivity = true;
+    QVERIFY (!controller.transition (receiving (0, {}), context, Event::Observation).eraseActivity);
+    auto plan = controller.transition (receiving (), context, Event::Observation);
+    QVERIFY (plan.bandChanged);
+    QVERIFY (!plan.eraseActivity);
+    plan = controller.transition (receiving (7074000, "40m"), context, Event::Observation);
+    QVERIFY (plan.eraseActivity);
+  }
+
   void tuning_and_activity_preservation_limit_band_effects ()
   {
     Controller controller;

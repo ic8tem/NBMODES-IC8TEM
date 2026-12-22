@@ -2262,12 +2262,12 @@ Hamlib ripristinato verrà utilizzato dopo il riavvio</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>Indirizzo e porta del server TCI di questa configurazione.
+        <translation>Indirizzo e porta del server TCI di questo profilo.
 Vuoto = localhost:40001.
 ExpertSDR3 / SunSDR: porta 40001; Thetis: porta 50001.
 Aggiungi #2 per usare il secondo ricevitore (es. localhost:40001#2).
@@ -4083,6 +4083,10 @@ Errore: %2 - %3</translation>
         <location filename="../widgets/displaytext.cpp" line="172"/>
         <source>Live activity is paused while earlier entries are visible.</source>
         <translation>L&apos;attività in tempo reale è in pausa mentre sono visibili le voci precedenti.</translation>
+    </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>Questa riga è del profilo usato prima: si prende solo il nominativo, non si trasmette niente.</translation>
     </message>
 </context>
 <context>
@@ -22683,6 +22687,152 @@ Avvio?</translation>
         <translation>Elimina questo profilo…</translation>
     </message>
     <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Il Fox ha ancora QSO in corso: finiscili, o premi «Ripristina», prima di cambiare profilo</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Alcuni suoi QSO aspettano ancora di andare a Wavelog, QRZ.com o Club Log: non saranno mandati. Restano nel log.</translation>
+    </message>
+    <message>
+        <source>Rename profile</source>
+        <translation>Rinomina profilo</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>Il nuovo profilo è una copia di quello in uso.</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>Passaci subito, poi scegli la sua radio e il suo audio nelle Impostazioni</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>Il nome non può contenere / o \.</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>L&apos;accordatore d&apos;antenna sta lavorando: aspetta che finisca prima di cambiare profilo</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>La Multi Answer sta collegando delle stazioni: aspetta che finisca, o spegnila, prima di cambiare profilo</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>Spegni la Caccia W&amp;P+ prima di cambiare profilo</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>Spegni l&apos;Aggancio prima di cambiare profilo</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>È in corso un&apos;importazione di QSO: aspetta che finisca prima di cambiare profilo</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>Chiudi la finestra aperta prima di cambiare profilo</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>Cambio profilo in corso: %1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>Chiudo la radio e l&apos;audio…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>Apro il profilo…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>Leggo le impostazioni…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>Avvio la radio e l&apos;audio…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>Profili: radio, audio e impostazioni</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>Ogni profilo ha la sua radio, il suo audio e le sue impostazioni, e anche il suo nominativo e il suo locatore.</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>In uso</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Ingresso audio</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>Passa a questo profilo</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>Nuovo…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>Rinomina…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>Il profilo in uso non si può eliminare: prima passa a un altro.</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Il file delle impostazioni non si può scrivere: non è cambiato niente.</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>Eliminare il profilo %1, con la sua radio, il suo audio e tutte le sue impostazioni?
+Questa operazione non si può annullare.</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>Non c&apos;è nessun profilo di nome %1. Il programma ha aperto l&apos;ultimo usato: %2.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>MAP65 o QMAP è ancora aperto, ma il profilo %1 non gli manda nessun segnale.</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>Nominativo e locatore</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>Radio, audio e impostazioni</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>Nuovo, rinomina, elimina…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>Radio, audio e impostazioni: %1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>Profilo: nominativo e locatore, o radio, audio e impostazioni; le decodifiche restano</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>Profilo</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>Nome del profilo</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
         <source>Profile 1</source>
         <translation>Profilo 1</translation>
@@ -23091,8 +23241,8 @@ Avvio?</translation>
         <translation>Nessuna impostazione trovata in %1</translation>
     </message>
     <message>
-        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other configurations, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
-        <translation>%1 valori saranno applicati al prossimo avvio di NBMODES (password, posizioni delle finestre, altre configurazioni, cartelle, porte della radio, schede audio, nominativo e locatore restano come sono). Continuare?</translation>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 valori saranno applicati al prossimo avvio di NBMODES (password, posizioni delle finestre, altri profili, cartelle, porte della radio, schede audio, nominativo e locatore restano come sono). Continuare?</translation>
     </message>
     <message>
         <source>Close and restart NBMODES to apply the settings.</source>
@@ -27570,8 +27720,8 @@ Esempio: radio a 144 MHz per mostrare 10368 MHz → offset −10224 MHz.</transl
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>Le modifiche valgono dopo il riavvio di NBMODES. Valgono per tutte le configurazioni di stazione.</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>Le modifiche valgono dopo il riavvio di NBMODES. Valgono per tutti i profili.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="20"/>
@@ -28865,8 +29015,8 @@ Entrambi.</translation>
         <translation>Spegni la radio alla chiusura</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching configuration or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Quando chiudi NBMODES confermando l&apos;uscita, spegne la radio via CAT. Mai durante una trasmissione o con la TX abilitata, dopo un errore CAT o un arresto anomalo, quando il CAT si riavvia, al cambio di configurazione o all&apos;aggiornamento, o mentre NBMODES condivide la radio (server Rigctl o TCI). Hamlib e CAT nativo su porta seriale o USB; non TCI né radio in rete. Spenta di serie.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Quando chiudi NBMODES confermando l&apos;uscita, spegne la radio via CAT. Mai durante una trasmissione o con la TX abilitata, dopo un errore CAT o un arresto anomalo, quando il CAT si riavvia, al cambio di profilo o all&apos;aggiornamento, o mentre NBMODES condivide la radio (server Rigctl o TCI). Hamlib e CAT nativo su porta seriale o USB; non TCI né radio in rete. Spenta di serie.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1951"/>
@@ -29181,8 +29331,8 @@ campo commenti.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;All&apos;uscita non conserva Nominativo DX e Griglia DX: al prossimo avvio sono vuoti. Il cambio di configurazione riavvia il programma, quindi li svuota anche allora.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;All&apos;uscita non conserva Nominativo DX e Griglia DX: al prossimo avvio sono vuoti. Il passaggio a un profilo con radio, audio e impostazioni riapre la finestra, quindi li svuota anche allora.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Check this option to force the clearing of the DX Call
@@ -37815,13 +37965,13 @@ Metti subito la radio in ricezione a mano (o spegnila).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
-        <source>Configuration in use: %1</source>
-        <translation>Configurazione in uso: %1</translation>
+        <source>Profile in use: %1</source>
+        <translation>Profilo in uso: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
-        <source>Configuration asked with --config: %1 (not applied by --view-cfg)</source>
-        <translation>Configurazione chiesta con --config: %1 (non applicata da --view-cfg)</translation>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>Profilo chiesto con --config: %1 (non applicato da --view-cfg)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
@@ -37953,8 +38103,8 @@ Metti subito la radio in ricezione a mano (o spegnila).</translation>
     <name>NbmStationCheck</name>
     <message>
         <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
-        <source>Configuration in use</source>
-        <translation>Configurazione in uso</translation>
+        <source>Profile in use</source>
+        <translation>Profilo in uso</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
@@ -41401,6 +41551,30 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
     <message>
         <source>Deletes the profile in use, after a confirmation.</source>
         <translation>Elimina il profilo in uso, dopo una conferma.</translation>
+    </message>
+    <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>Due tipi di profili: solo nominativo e locatore, o radio, audio e tutte le impostazioni.</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>Questi profili cambiano solo nominativo e locatore, subito: radio, audio e impostazioni restano come sono.</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>Questi profili cambiano tutto: radio, audio, impostazioni, nominativo e locatore. La finestra si chiude e si riapre in pochi secondi.</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>Usa il nominativo e il locatore di questo profilo. Radio e audio non cambiano.</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>L&apos;elenco dei profili con radio, audio e impostazioni, per crearne, rinominarne o eliminarne uno.</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>Passa alla radio, all&apos;audio e a tutte le impostazioni di questo profilo. Le decodifiche a video restano.</translation>
     </message>
     <message>
         <source>Opens the Configurations: create, copy, rename and delete them.</source>

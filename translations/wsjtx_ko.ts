@@ -1563,12 +1563,12 @@
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>이 구성의 TCI 서버 주소와 포트.
+        <translation>이 프로필의 TCI 서버 주소와 포트.
 비어 있음 = localhost:40001.
 ExpertSDR3 / SunSDR: 포트 40001, Thetis: 포트 50001.
 두 번째 수신기를 사용하려면 #2를 추가하십시오 (예: localhost:40001#2).
@@ -2811,6 +2811,10 @@ Error: %2 - %3</source>
         <location filename="../widgets/displaytext.cpp" line="205"/>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>나를 호출하는 국, 목록이 스크롤되어도 계속 표시됨: 클릭하면 해당 줄 표시, 더블클릭하면 응답</translation>
+    </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>이 줄은 이전 프로필의 것입니다: 콜사인만 가져오며 아무것도 송신하지 않습니다.</translation>
     </message>
 </context>
 <context>
@@ -17246,6 +17250,248 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>반전 트랜스폰더: 업링크는 LSB로 송신해야 합니다 (설정 › 무전기 › 모드를 “없음”으로 설정하고 무전기의 TX VFO를 LSB/LSB-D로 두십시오). 그렇지 않으면 FT8 톤이 뒤집혀 도착합니다.</translation>
     </message>
+    <message>
+        <source>Rename profile</source>
+        <translation>프로필 이름 바꾸기</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>새 프로필은 사용 중인 프로필의 사본입니다.</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>지금 이 프로필로 전환한 다음 설정에서 무전기와 오디오 선택</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>이름에 / 또는 \ 문자를 사용할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>안테나 튜너가 작동 중입니다: 프로필을 변경하기 전에 끝날 때까지 기다리십시오</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>Multi Answer가 여러 국과 교신 중입니다: 프로필을 변경하기 전에 끝날 때까지 기다리거나 끄십시오</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>프로필을 변경하기 전에 Hunt W&amp;P+를 끄십시오</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>프로필을 변경하기 전에 호출부호 잠금을 해제하십시오</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>QSO를 가져오는 중입니다: 프로필을 변경하기 전에 끝날 때까지 기다리십시오</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>프로필을 변경하기 전에 열려 있는 창을 닫으십시오</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>프로필 변경 중: %1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>무전기와 오디오 연결을 끊는 중…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>프로필을 여는 중…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>설정을 읽는 중…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>무전기와 오디오를 시작하는 중…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>프로필: 무전기, 오디오 및 설정</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>프로필마다 무전기, 오디오 및 설정이 따로 있으며, 호출부호와 로케이터도 따로 있습니다.</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>사용 중</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>오디오 입력</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>이 프로필로 전환</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>새로 만들기…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>이름 바꾸기…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>사용 중인 프로필은 삭제할 수 없습니다: 먼저 다른 프로필로 전환하십시오.</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>설정 파일에 쓸 수 없습니다: 아무것도 변경되지 않았습니다.</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>프로필 %1을(를) 무전기, 오디오 및 모든 설정과 함께 삭제하시겠습니까?
+이 작업은 되돌릴 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>%1(이)라는 프로필이 없습니다. 프로그램이 마지막으로 사용한 프로필을 열었습니다: %2.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>MAP65 또는 QMAP이 아직 열려 있지만 프로필 %1은(는) 신호를 보내지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>호출부호 및 로케이터</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>무전기, 오디오 및 설정</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>새로 만들기, 이름 바꾸기, 삭제…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>무전기, 오디오 및 설정: %1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>프로필: 호출부호 및 로케이터, 또는 무전기, 오디오 및 설정. 디코딩은 그대로 남습니다</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>프로필</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>프로필 이름</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>NBMODES 다음 시작 시 값 %1개가 적용됩니다 (비밀번호, 창 위치, 다른 프로필, 폴더, 무전기 포트, 사운드 카드, 호출부호 및 로케이터는 변경되지 않습니다). 계속하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>New profile</source>
+        <translation>새 프로필</translation>
+    </message>
+    <message>
+        <source>Edit profile</source>
+        <translation>프로필 편집</translation>
+    </message>
+    <message>
+        <source>Grid locator</source>
+        <translation>로케이터</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>이름을 입력하십시오.</translation>
+    </message>
+    <message>
+        <source>That name is already used.</source>
+        <translation>이미 사용 중인 이름입니다.</translation>
+    </message>
+    <message>
+        <source>Enter a valid callsign.</source>
+        <translation>유효한 호출부호를 입력하십시오.</translation>
+    </message>
+    <message>
+        <source>Enter a grid locator like JN35 or JN35ab.</source>
+        <translation>JN35 또는 JN35ab와 같은 로케이터를 입력하십시오.</translation>
+    </message>
+    <message>
+        <source>Stop transmitting before changing profile</source>
+        <translation>프로필을 변경하기 전에 송신을 중지하십시오</translation>
+    </message>
+    <message>
+        <source>Turn off Enable Tx and Tune before changing profile</source>
+        <translation>프로필을 변경하기 전에 Enable Tx와 튠을 끄십시오</translation>
+    </message>
+    <message>
+        <source>A QSO is in progress: finish it or clear the DX call before changing profile</source>
+        <translation>QSO가 진행 중입니다: 프로필을 변경하기 전에 교신을 마치거나 DX Call을 지우십시오</translation>
+    </message>
+    <message>
+        <source>Close the Log QSO window before changing profile</source>
+        <translation>프로필을 변경하기 전에 QSO 기록 창을 닫으십시오</translation>
+    </message>
+    <message>
+        <source>Log the finished QSO before changing profile</source>
+        <translation>프로필을 변경하기 전에 끝난 QSO를 기록하십시오</translation>
+    </message>
+    <message>
+        <source>Profiles</source>
+        <translation>프로필</translation>
+    </message>
+    <message>
+        <source>Your changes were not saved.</source>
+        <translation>변경 내용이 저장되지 않았습니다.</translation>
+    </message>
+    <message>
+        <source>Delete profile</source>
+        <translation>프로필 삭제</translation>
+    </message>
+    <message>
+        <source>Delete profile %1?</source>
+        <translation>프로필 %1을(를) 삭제하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Delete…</source>
+        <translation>삭제…</translation>
+    </message>
+    <message>
+        <source>New profile…</source>
+        <translation>새 프로필…</translation>
+    </message>
+    <message>
+        <source>Edit this profile…</source>
+        <translation>이 프로필 편집…</translation>
+    </message>
+    <message>
+        <source>Delete this profile…</source>
+        <translation>이 프로필 삭제…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Fox의 QSO가 아직 진행 중입니다: 프로필을 변경하기 전에 교신을 마치거나 &apos;초기화&apos;를 누르십시오</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>이 프로필의 일부 QSO가 아직 Wavelog, QRZ.com 또는 Club Log로 전송되기를 기다리고 있습니다: 전송되지 않습니다. 로그에는 남아 있습니다.</translation>
+    </message>
+    <message>
+        <source>Profile: %1</source>
+        <translation>프로필: %1</translation>
+    </message>
+    <message>
+        <source>Profile 1</source>
+        <translation>프로필 1</translation>
+    </message>
+    <message>
+        <source>New profile: name, callsign and grid locator</source>
+        <translation>새 프로필: 이름, 호출부호 및 로케이터</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -20014,8 +20260,8 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>변경 내용은 WSJT-X를 다시 시작한 후 적용됩니다. 이 인스턴스의 스테이션 구성 간에 공유됩니다.</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>변경 내용은 NBMODES를 다시 시작한 후 적용됩니다. 이 인스턴스의 모든 프로필 간에 공유됩니다.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
@@ -20397,8 +20643,8 @@ quiet period when decoding is done.</source>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;종료할 때 DX Call과 DX Grid를 유지하지 않습니다: 다음 시작 시 비어 있습니다. 구성을 바꾸면 프로그램이 다시 시작되므로 그때도 비워집니다.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;종료할 때 DX Call과 DX Grid를 유지하지 않습니다: 다음 시작 시 비어 있습니다. 무전기, 오디오 및 설정이 따로 있는 프로필로 전환하면 창이 다시 열리므로 그때도 비워집니다.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -22738,6 +22984,10 @@ Right click for insert and delete options.</source>
         <location filename="../Configuration.ui" line="5699"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Discard (Cancel) or apply (OK) configuration changes including&lt;/p&gt;&lt;p&gt;resetting the radio interface and applying any soundcard changes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;무전기 인터페이스 재설정 및 사운드 카드 변경 적용을 포함한&lt;/p&gt;&lt;p&gt;구성 변경을 버리거나 (취소) 적용합니다 (확인)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NBMODES를 닫고 종료를 확인하면 CAT으로 무전기 전원을 끕니다. 송신 중이거나 TX가 활성화되어 있을 때, CAT 오류나 비정상 종료 후, CAT이 다시 시작될 때, 프로필을 전환하거나 프로그램을 업데이트할 때, NBMODES가 무전기를 공유하는 동안(Rigctl 또는 TCI 서버)에는 절대 끄지 않습니다. 시리얼 또는 USB 포트의 Hamlib 및 네이티브 CAT에만 해당하며, TCI 또는 네트워크 무전기에는 해당하지 않습니다. 기본값은 꺼짐.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -27313,6 +27563,63 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;색상을 더블클릭하면 편집합니다.&lt;/p&gt;&lt;p&gt;색상을 삽입하거나 삭제하려면 오른쪽 클릭하십시오.&lt;/p&gt;&lt;p&gt;위쪽 색상은 약한 신호를 나타내고&lt;/p&gt;&lt;p&gt;아래쪽 색상은 강한&lt;/p&gt;&lt;p&gt;신호를 나타냅니다. 최대 256색까지 사용할 수 있습니다.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMenuTips</name>
+    <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>프로필은 두 종류입니다: 호출부호와 로케이터만, 또는 무전기, 오디오 및 모든 설정.</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>이 프로필들은 호출부호와 로케이터만 즉시 변경합니다: 무전기, 오디오 및 설정은 그대로입니다.</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>이 프로필들은 모든 것을 변경합니다: 무전기, 오디오, 설정, 호출부호 및 로케이터. 창이 닫혔다가 몇 초 후에 다시 열립니다.</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>이 프로필의 호출부호와 로케이터를 사용합니다. 무전기와 오디오는 바뀌지 않습니다.</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>무전기, 오디오 및 설정이 포함된 프로필 목록: 만들기, 이름 바꾸기, 삭제를 할 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>무전기, 오디오 및 모든 설정을 이 프로필의 것으로 변경합니다. 화면의 디코딩은 그대로 남습니다.</translation>
+    </message>
+    <message>
+        <source>Creates another profile, for example portable or a special callsign.</source>
+        <translation>포터블 운용이나 특별 호출부호 등을 위한 다른 프로필을 만듭니다.</translation>
+    </message>
+    <message>
+        <source>Changes name and callsign of the profile in use.</source>
+        <translation>사용 중인 프로필의 이름과 호출부호를 변경합니다.</translation>
+    </message>
+    <message>
+        <source>Deletes the profile in use, after a confirmation.</source>
+        <translation>확인을 거쳐 사용 중인 프로필을 삭제합니다.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmViewCfg</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>사용 중인 프로필: %1</translation>
+    </message>
+    <message>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>--config로 지정한 프로필: %1 (--view-cfg는 적용하지 않음)</translation>
+    </message>
+</context>
+<context>
+    <name>NbmStationCheck</name>
+    <message>
+        <source>Profile in use</source>
+        <translation>사용 중인 프로필</translation>
     </message>
 </context>
 </TS>

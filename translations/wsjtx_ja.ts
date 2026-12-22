@@ -1893,12 +1893,12 @@ Format:
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>この設定で使うTCIサーバーのアドレスとポート。
+        <translation>このプロファイルで使うTCIサーバーのアドレスとポート。
 空欄 = localhost:40001。
 ExpertSDR3 / SunSDR: ポート40001、Thetis: ポート50001。
 2番目の受信機を使うには #2 を付けます(例: localhost:40001#2)。
@@ -3406,6 +3406,10 @@ Error: %2 - %3</source>
         <location filename="../widgets/displaytext.cpp" line="649"/>
         <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
         <translation>⚠ 疑わしい行: メテオスキャッタのテキストモード(エラーチェックなし)では、コールサインが2つ未満の行はしばしば雑音です。印が付くだけで削除はされません: 応答する前に確認してください。</translation>
+    </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>この行は前のプロファイルのものです: コールサインだけを取り込み、送信はしません。</translation>
     </message>
 </context>
 <context>
@@ -20858,6 +20862,152 @@ ALC は 設定 › 無線機 › リグのPWRとSWRを表示 の場合のみ読�
         <translation>このプロファイルを削除…</translation>
     </message>
     <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Fox の QSO がまだ進行中です: プロファイルを変更する前に終えるか、「リセット」を押してください</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>このプロファイルの QSO の一部は、Wavelog、QRZ.com、Club Log への送信をまだ待っています: 送信されません。ログには残ります。</translation>
+    </message>
+    <message>
+        <source>Rename profile</source>
+        <translation>プロファイルの名前を変更</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>新しいプロファイルは、使用中のプロファイルのコピーです。</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>今すぐ切り替えて、そのあと設定で無線機とオーディオを選ぶ</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>名前に / または \ は使えません。</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>アンテナチューナーが動作中です: プロファイルを変更する前に、終わるまで待ってください</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>Multi Answer がいくつかの局と交信中です: プロファイルを変更する前に、終わるまで待つか、オフにしてください</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>プロファイルを変更する前にハント W&amp;P+ をオフにしてください</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>プロファイルを変更する前にコール待ち受けを解除してください</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>QSO をインポート中です: プロファイルを変更する前に、終わるまで待ってください</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>プロファイルを変更する前に、開いているウィンドウを閉じてください</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>プロファイルを変更中: %1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>無線機とオーディオを停止しています…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>プロファイルを開いています…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>設定を読み込んでいます…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>無線機とオーディオを開始しています…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>プロファイル: 無線機、オーディオ、設定</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>無線機、オーディオ、設定、コールサイン、グリッドロケーターはプロファイルごとに別々です。</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>使用中</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>オーディオ入力</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>このプロファイルに切り替え</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>新規…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>名前の変更…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>使用中のプロファイルは削除できません: 先に別のプロファイルに切り替えてください。</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>設定ファイルに書き込めません: 何も変更されていません。</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>プロファイル %1 を、無線機、オーディオ、すべての設定とともに削除しますか?
+この操作は元に戻せません。</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>%1 という名前のプロファイルはありません。最後に使ったプロファイルを開きました: %2。</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>MAP65 または QMAP がまだ開いていますが、プロファイル %1 からは信号が送られません。</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>コールサインとグリッドロケーター</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>無線機、オーディオ、設定</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>新規、名前の変更、削除…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>無線機、オーディオ、設定: %1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>プロファイル: コールサインとグリッドロケーター、または無線機、オーディオ、設定。デコードは残ります</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>プロファイル</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>プロファイル名</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
         <source>Profile 1</source>
         <translation>プロファイル 1</translation>
@@ -21114,8 +21264,8 @@ ALC は 設定 › 無線機 › リグのPWRとSWRを表示 の場合のみ読�
         <translation>%1 に設定が見つかりません</translation>
     </message>
     <message>
-        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other configurations, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
-        <translation>%1 個の値が NBMODES の次回起動時に適用されます(パスワード、ウィンドウ位置、他のコンフィグレーション、フォルダ、無線機のポート、サウンドカード、コールとロケーターは変更されません)。続行しますか?</translation>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 個の値が NBMODES の次回起動時に適用されます(パスワード、ウィンドウ位置、他のプロファイル、フォルダ、無線機のポート、サウンドカード、コールとロケーターは変更されません)。続行しますか?</translation>
     </message>
     <message>
         <source>Close and restart NBMODES to apply the settings.</source>
@@ -27936,8 +28086,8 @@ Right click for insert and delete options.</source>
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>変更は NBMODES の再起動後に有効になります。このインスタンスのすべてのステーション設定で共通です。</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>変更は NBMODES の再起動後に有効になります。このインスタンスのすべてのプロファイルで共通です。</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
@@ -27956,8 +28106,8 @@ Right click for insert and delete options.</source>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;終了時に DXコール と DXグリッド を保存しません。次回の起動時には空になります。設定を切り替えるとプログラムが再起動するため、その場合も空になります。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;終了時に DXコール と DXグリッド を保存しません。次回の起動時には空になります。無線機、オーディオ、設定を含むプロファイルに切り替えるとウィンドウが開き直されるため、その場合も空になります。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -28792,8 +28942,8 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
         <translation>終了時に無線機の電源を切る</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching configuration or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NBMODES を閉じて終了を確認したとき、CAT で無線機の電源を切ります。送信中や送信許可中、CAT エラーやクラッシュの後、CAT の再起動時、コンフィグレーションの切り替えや更新時、NBMODES が無線機を共有している間(Rigctl または TCI サーバー)は実行しません。シリアルまたは USB ポートの Hamlib とネイティブ CAT。TCI やネットワーク無線機は対象外。既定はオフ。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NBMODES を閉じて終了を確認したとき、CAT で無線機の電源を切ります。送信中や送信許可中、CAT エラーやクラッシュの後、CAT の再起動時、プロファイルの切り替えや更新時、NBMODES が無線機を共有している間(Rigctl または TCI サーバー)は実行しません。シリアルまたは USB ポートの Hamlib とネイティブ CAT。TCI やネットワーク無線機は対象外。既定はオフ。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2860"/>
@@ -35342,13 +35492,13 @@ Switch the radio to receive by hand (or turn it off) now.</source>
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
-        <source>Configuration in use: %1</source>
-        <translation>使用中のコンフィグレーション: %1</translation>
+        <source>Profile in use: %1</source>
+        <translation>使用中のプロファイル: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
-        <source>Configuration asked with --config: %1 (not applied by --view-cfg)</source>
-        <translation>--config で指定されたコンフィグレーション: %1(--view-cfg では適用されません)</translation>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>--config で指定されたプロファイル: %1(--view-cfg では適用されません)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
@@ -35480,8 +35630,8 @@ Switch the radio to receive by hand (or turn it off) now.</source>
     <name>NbmStationCheck</name>
     <message>
         <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
-        <source>Configuration in use</source>
-        <translation>使用中のコンフィグレーション</translation>
+        <source>Profile in use</source>
+        <translation>使用中のプロファイル</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
@@ -38579,6 +38729,30 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Deletes the profile in use, after a confirmation.</source>
         <translation>確認の後、使用中のプロファイルを削除します。</translation>
+    </message>
+    <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>プロファイルは 2 種類あります: コールサインとロケーターだけのものと、無線機、オーディオ、すべての設定を含むもの。</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>これらのプロファイルは、コールサインとロケーターだけをすぐに変更します: 無線機、オーディオ、設定はそのままです。</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>これらのプロファイルは、無線機、オーディオ、設定、コールサイン、ロケーターをすべて変更します。ウィンドウはいったん閉じて、数秒後に再び開きます。</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>このプロファイルのコールサインとロケーターを使います。無線機とオーディオは変わりません。</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>無線機、オーディオ、設定を含むプロファイルの一覧: 作成、名前の変更、削除ができます。</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>無線機、オーディオ、すべての設定をこのプロファイルのものに切り替えます。画面のデコードは残ります。</translation>
     </message>
     <message>
         <source>Opens the Configurations: create, copy, rename and delete them.</source>

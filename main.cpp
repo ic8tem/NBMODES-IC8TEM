@@ -143,6 +143,8 @@
 #include "widgets/NbmFontEngine.hpp"   // IC8TEM-Claude 12/12, voce 390 B1
 #include "widgets/NbmIniBackup.hpp"   // IC8TEM-Claude 18/12, voce 499: copia di sicurezza del .ini
 #include "widgets/NbmUpdateRestart.hpp"   // IC8TEM-Claude 20/12, voce 546: riavvio dopo l'aggiornamento
+#include "widgets/NbmFullProfiles.hpp"   // IC8TEM-Claude 22/12, voce 650: --config e --rig-name
+#include "widgets/NbmIqPrograms.hpp"   // voce 650: riavvio se la radio di prima resta bloccata
 #include "widgets/MessageBox.hpp"       // last to avoid nasty MS macro definitions
 
 extern "C" {
@@ -890,8 +892,9 @@ int main(int argc, char *argv[])
 
       // support for start up configuration
       QCommandLineOption cfg_option (QStringList {} << "c" << "config"
-                                     , "Where <configuration> is an existing one."
-                                     , "configuration");
+                                     , "Start with this profile (radio, audio and settings). With --rig-name, a profile that only "
+                                       "the main instance has is copied from there."   // voce 650
+                                     , "profile");
       parser.addOption (cfg_option);
 
       // support for UI language override (useful on Windows)
@@ -1611,7 +1614,27 @@ int main(int argc, char *argv[])
                                                       + " alla " + nbm_update_restart.to.toStdString () + ")" : std::string {})
                       << ": " << nbm::updrestart::recoverText (upd.what));
         }
-      MultiSettings multi_settings {parser.value (cfg_option), settings_file};
+      // IC8TEM-Claude (22/12, voce 650, chiesta da Luca IZ5MMT e Maurizio IU1MJS, prima da IT9RWB): --config=<profilo>, anche con
+      // --rig-name. Un'istanza -r che non ha quel profilo lo copia dalla principale. Qui si apre solo il file, col profilo
+      // dell'ultima volta: lo scambio si fa piu' sotto, col blocco dell'istanza preso (se questa istanza e' gia' aperta il suo .ini
+      // e' in uso e si mescolerebbero le impostazioni dei due) e dopo i valori importati, che sono del profilo dell'ultima volta
+      auto const nbm_profile = parser.value (cfg_option);
+      auto const nbm_borrow_profile = [&] {
+          auto const rig = parser.value (rig_option);
+          if (nbm_profile.isEmpty () || rig.isEmpty () || !settings_file.isEmpty ()) return;
+          auto const instance = a.applicationName ();
+          auto const ini = [&a] {return QDir {QStandardPaths::writableLocation (QStandardPaths::ConfigLocation)}
+                                 .absoluteFilePath (a.applicationName () + ".ini");};   // la cartella dipende dal nome dell'applicazione
+          auto const mine = ini ();
+          int const at = instance.indexOf (" - " + rig);
+          if (at < 0) return;
+          a.setApplicationName (QString {instance}.remove (at, rig.size () + 3));
+          auto const main_ini = ini ();
+          a.setApplicationName (instance);
+          if (nbm::fullprof::borrow (main_ini, mine, nbm_profile))
+            LOG_INFO ("PROFILO COMPLETO: " << nbm_profile.toStdString () << " copiato dall'istanza principale");
+        };
+      MultiSettings multi_settings {QString {}, settings_file};
       if (nbm_ini_restore.found != nbm::inibackup::Health::Good && nbm_ini_restore.found != nbm::inibackup::Health::Missing)
         {
           if (nbm_ini_restore.restored)
@@ -1634,15 +1657,6 @@ int main(int argc, char *argv[])
           if (!error.isEmpty ()) throw std::runtime_error {error.toStdString ()};
         }
 #endif
-      if (nbm_autotest)
-        {
-          auto * st = multi_settings.settings ();
-          st->setValue ("Configuration/Rig", "None");
-          st->setValue ("NBM/JtdxParallel", false);
-          st->setValue ("NBM/AS/On", false);
-          st->setValue ("NBM/Sdr/Enabled", false);
-          st->sync ();
-        }
 #ifdef NBM_COLLAUDO
       // IC8TEM-Claude 4/12: collaudo mirato Multi Answer + MAP. Al primo avvio: Multi Answer acceso
       // (2 slot, SMSG), tutto il resto che puo' confondere il collaudo spento. La radio resta
@@ -1752,19 +1766,49 @@ int main(int argc, char *argv[])
 
       nbm_closing_note.ours = true;
 
+      // IC8TEM-Claude (10/12, voce 122): valori importati da JTDX messi da parte con il programma aperto;
+      // si applicano qui, con il blocco d'istanza preso e prima che Configuration e MainWindow li leggano
+      auto const nbm_apply_import = [&multi_settings] {
+        auto const pending_file = nbm::importPending::path (QStandardPaths::writableLocation (QStandardPaths::DataLocation));
+        auto const applied = nbm::importPending::apply (multi_settings.settings (), pending_file);
+        if (!applied.isEmpty ())
+          LOG_INFO ("Importazione impostazioni: applicati al riavvio " << applied.size () << " valori in attesa (" << applied.join (", ") << ")");
+      };
+
+      // IC8TEM-Claude (22/12, voce 650): se si stava cambiando profilo il programma non sparisce: riparte da solo con quello scelto.
+      // Una volta sola: radio bloccata, cane da guardia e tempo scaduto (voce 652) sono thread diversi e possono arrivare insieme
+      auto const nbm_restart_with = [&a] (QString const& profile) {
+        static std::atomic<bool> done {false};
+        if (done.exchange (true)) return;
+        nbm::iqprograms::launch (a.applicationFilePath (), nbm::fullprof::restartArguments (
+            a.arguments ().mid (1), nbm::instance::nameFromAppName (a.applicationName ()), profile, true));
+        LOG_WARN ("PROFILO COMPLETO: chiusura bloccata, NBMODES riparte con " << nbm::fullprof::shown (profile).toStdString ());
+      };
+
       // IC8TEM-Claude (17/12, voce 479, IK0LYL): se alla chiusura il thread della radio resta fermo nel driver,
       // Configuration esce di forza; prima toglie questo blocco (il processo puo' restare vivo finche' il driver tiene
       // la porta, e Gestione attivita' non lo chiude). La guardia stacca l'aggancio prima che il blocco sparisca
       // IC8TEM-Claude (17/12, voce 487, revisione): prima la scrittura di CALL3.TXT della chiusura (al massimo 10 s)
-      nbm::instance::beforeForcedExit () = [&instance_lock, instance_lock_path] {
-        nbm::G7Locator::waitCloseWrite (10000);
-        instance_lock.unlock ();
-        nbm::instance::forgetClosing (instance_lock_path);   // voce 652
-      };
+      // voce 650: in un cambio di profilo le impostazioni di quello scelto si mettono al loro posto. Dal cane da guardia (altro
+      // thread, finestra ferma) non si toccano: allo scambio pensa la copia nuova, all'avvio
+      nbm::instance::beforeForcedExit () = [&instance_lock, instance_lock_path, &multi_settings, &nbm_apply_import, &nbm_restart_with, &a] {
+          nbm::G7Locator::waitCloseWrite (10000);
+          bool const switching = multi_settings.restarting ();
+          if (switching && QThread::currentThread () == a.thread ())
+            {
+              nbm_apply_import ();
+              multi_settings.exit ();
+              multi_settings.settings ()->sync ();
+            }
+          instance_lock.unlock ();
+          nbm::instance::forgetClosing (instance_lock_path);   // voce 652
+          if (switching) nbm_restart_with (multi_settings.configuration_name ());
+        };
       // voce 652: lo stesso a tempo scaduto (qui sotto), ma senza aspettare CALL3.TXT
-      nbm::closing::guard ().release ("istanza", [&instance_lock, instance_lock_path] {
+      nbm::closing::guard ().release ("istanza", [&instance_lock, instance_lock_path, &multi_settings, &nbm_restart_with] {
         instance_lock.unlock ();
         nbm::instance::forgetClosing (instance_lock_path);
+        if (multi_settings.restarting ()) nbm_restart_with (multi_settings.configuration_name ());   // voce 650
       });
       struct NbmForcedExitGuard
       {
@@ -1805,14 +1849,29 @@ int main(int argc, char *argv[])
       nbm::instance::closingStarted () = nbm_note_closing;
       QObject::connect (&a, &QCoreApplication::aboutToQuit, nbm_note_closing);
 
-      // IC8TEM-Claude (10/12, voce 122): valori importati da JTDX messi da parte con il programma aperto;
-      // si applicano qui, con il blocco d'istanza preso e prima che Configuration e MainWindow li leggano
-      {
-        auto const pending_file = nbm::importPending::path (QStandardPaths::writableLocation (QStandardPaths::DataLocation));
-        auto const applied = nbm::importPending::apply (multi_settings.settings (), pending_file);
-        if (!applied.isEmpty ())
-          LOG_INFO ("Importazione impostazioni: applicati al riavvio " << applied.size () << " valori in attesa (" << applied.join (", ") << ")");
-      }
+      nbm_apply_import ();
+      if (!nbm_profile.isEmpty ())   // voce 650: adesso il .ini e' solo nostro
+        {
+          // prima volta con questa versione: di chi sono i QSO rimasti in coda (MainWindow::nbmFullOpen)
+          if (!multi_settings.settings ()->contains (nbm::fullprof::kLastFull))
+            multi_settings.settings ()->setValue (nbm::fullprof::kLastFull, multi_settings.configuration_name ());
+          nbm_borrow_profile ();
+          multi_settings.open_configuration (nbm_profile);
+        }
+      if (nbm_autotest)   // dopo la scelta del profilo: la radio da non aprire e' quella del profilo in uso
+        {
+          auto * st = multi_settings.settings ();
+          st->setValue ("Configuration/Rig", "None");
+          st->setValue ("NBM/JtdxParallel", false);
+          st->setValue ("NBM/AS/On", false);
+          st->setValue ("NBM/Sdr/Enabled", false);
+          st->sync ();
+        }
+      // IC8TEM-Claude (22/12, voce 650): anche a un cambio di profilo, finche' in cima al .ini c'e' ancora quello in cui si e' importato
+      auto const nbm_leave_window = [&] {
+        if (multi_settings.restarting ()) nbm_apply_import ();
+        return multi_settings.exit ();
+      };
 
       // Release the mapping before the instance lock, including on startup failure.
       DecoderIpc::Session decoderSession;
@@ -1936,9 +1995,10 @@ int main(int argc, char *argv[])
       auto const original_style_sheet = a.styleSheet ();
       // NBMODES-IC8TEM: carattere Inter al 90% come nei bozzetti (non nelle prove automatiche)
       auto const original_font = (QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI")) ? a.font () : nbm::defaultUiFont (a.font ());
-      // IC8TEM-Claude (5/12): Schermo automatico / piccolo / normale (Impostazioni), prima del tema e della finestra
-      nbm::setScreenSizeMode (multi_settings.settings ()->value ("NBM/ScreenSize", 0).toInt ());
       auto const apply_application_appearance = [&] {
+        // IC8TEM-Claude (5/12): Schermo automatico / piccolo / normale (Impostazioni), prima del tema e della finestra
+        // voce 650: a ogni finestra, ogni profilo completo ha la sua scelta (prima solo quella dell'avvio)
+        nbm::setScreenSizeMode (multi_settings.settings ()->value ("NBM/ScreenSize", 0).toInt ());
         auto font = original_font;
         if (!font.fromString (multi_settings.settings ()->value (
                               "Configuration/Font", original_font.toString ()).toString ()))
@@ -2048,6 +2108,7 @@ int main(int argc, char *argv[])
               if (!automated_test)
                 {
                   splash.hide ();
+                  nbm::fullprof::hideNotice ();   // voce 650
                   // IC8TEM-Claude (22/12, voce 549, Mac): occupati tutti e due i nomi: detto in modo che chi legge
                   // sappia cosa fare
                   if (DecoderIpc::Status::Orphaned == sessionStatus)
@@ -2216,7 +2277,11 @@ int main(int argc, char *argv[])
 #endif
           if (parser.isSet(mode_option)) {
               bool lock_mode = parser.isSet(n1mm_tcp_port_option);
-              w.set_mode_from_command_line(parser.value(mode_option), lock_mode);
+              // IC8TEM-Claude (22/12, voce 650): solo all'avvio; dopo un cambio di profilo vale il modo di quel profilo
+              // (tranne con N1MM, che tiene fisso il suo)
+              static bool nbm_mode_applied = false;
+              if (!nbm_mode_applied || lock_mode) w.set_mode_from_command_line(parser.value(mode_option), lock_mode);
+              nbm_mode_applied = true;
           }
 
           w.show();
@@ -2472,7 +2537,7 @@ int main(int argc, char *argv[])
 #endif
 
         }
-      while (!multi_settings.exit () && !result && !automated_test);
+      while (!nbm_leave_window () && !result && !automated_test);
       nbm::guiwatch::stop ();   // IC8TEM-Claude (17/12, voce 487)
       // IC8TEM-Claude (17/12, voce 487, revisione): la scrittura di CALL3.TXT partita alla chiusura finisce prima che il
       // blocco dell'istanza si tolga (una copia avviata subito dopo non la incrocia); la finestra e' gia' sparita.
@@ -2565,6 +2630,7 @@ int main(int argc, char *argv[])
       nbm::closing::guard ().stop ();   // voce 652: il messaggio aspetta l'operatore
       if (!automated_test)
         {
+          nbm::fullprof::hideNotice ();   // voce 650
           MessageBox::critical_message (nullptr, "Fatal error", e.what ());
         }
       std::cerr << "Error: " << e.what () << '\n';
@@ -2574,6 +2640,7 @@ int main(int argc, char *argv[])
       nbm::closing::guard ().stop ();
       if (!automated_test)
         {
+          nbm::fullprof::hideNotice ();
           MessageBox::critical_message (nullptr, "Unexpected fatal error");
         }
       std::cerr << "Unexpected fatal error\n";

@@ -152,13 +152,14 @@ I capitoli che seguono raccontano cosa è cambiato versione per versione, dalla 
 
 # Novità della 1.13.0
 
-La 1.13.0 fa partire subito il tuo clic in FT8 anche a periodo iniziato, lascia scegliere dove va il log della Multi
-Answer, legge il log di un altro programma per il «già lavorato», regge meglio radio e schede audio che non
-rispondono, corregge Q65, JT65 e IC-7610 e mette le impostazioni di NBMODES nelle linguette di WSJT-X. Le scelte nuove
-(log della Multi Answer, ADIF di un altro programma, pillole nuove dei filtri, FTOL multiplo del Q65) sono spente di
-serie. Senza toccare niente cambiano invece la pulizia dei WAV salvati, la disposizione della vista normale sugli
-schermi piccoli, **AP storico** che si riaccende una volta per tutti, Decodium che si spegne da solo se non trova
-quasi niente e, con i Filtri accesi, qualche stazione in più che si vede (vedi sotto).
+La 1.13.0 fa partire subito il tuo clic in FT8 anche a periodo iniziato, riporta i profili con radio, audio e tutte le
+impostazioni, lascia scegliere dove va il log della Multi Answer, legge il log di un altro programma per il «già
+lavorato», regge meglio radio e schede audio che non rispondono, corregge Q65, JT65 e IC-7610 e mette le impostazioni
+di NBMODES nelle linguette di WSJT-X. Le scelte nuove (log della Multi Answer, ADIF di un altro programma, pillole
+nuove dei filtri, FTOL multiplo del Q65) sono spente di serie. Senza toccare niente cambiano invece la pulizia dei WAV
+salvati, la disposizione della vista normale sugli schermi piccoli, **AP storico** che si riaccende una volta per
+tutti, Decodium che si spegne da solo se non trova quasi niente e, con i Filtri accesi, qualche stazione in più che si
+vede (vedi sotto).
 
 ## Come passare alla 1.13.0 (da leggere prima)
 
@@ -204,6 +205,22 @@ file delle impostazioni, senza effetto.
 
 Le voci di menu restano e sono la stessa scelta della linguetta. Un **OK** senza cambiare niente non scrive niente.
 Vedi «Le schede in breve» nel capitolo **Impostazioni**.
+
+## Profili con radio, audio e tutte le impostazioni
+
+Accanto ai profili che cambiano solo nominativo e locatore tornano quelli che cambiano **tutto**, come le configurazioni
+di WSJT-X (voce 650, chiesta da Luca IZ5MMT e Maurizio IU1MJS, e prima da IT9RWB).
+
+- **Un menu solo, due gruppi**: «Nominativo e locatore» e «Radio, audio e impostazioni». È lo stesso nella pillola del
+  profilo, nel pulsante «▾», nella tendina e in **☰ › Profili**, in ogni vista.
+- **Un clic cambia radio, audio e impostazioni**: la finestra si chiude e si riapre in qualche secondo, con l'avviso
+  «Cambio profilo in corso». Le decodifiche a video restano. Mai durante una trasmissione o un QSO.
+- **Nuovo, rinomina, elimina…** apre una finestra sola. Un profilo nuovo è una copia di quello in uso.
+- **Chi aveva già più configurazioni** le ritrova tutte lì, col loro nome.
+- **Un collegamento sul desktop per ogni profilo**, con `--config="NOME"`, anche insieme a `--rig-name`.
+- L'elenco dei profili di «Nominativo e locatore» ora è uno solo per tutti.
+
+Vedi «Profili completi: radio, audio e impostazioni» nel capitolo **Installazione e primo avvio**.
 
 ## Cambio di stazione al volo in FT8
 
@@ -511,10 +528,9 @@ Sul Mac la causa di alcune chiusure improvvise non è ancora certa: chi le vede 
 - **Decoder MSHV e lavori in sottofondo** (voce 551): due decoder MSHV insieme non fanno più cadere il programma al
   cambio di modo, e un errore del decoder MSHV fa perdere solo quel periodo. Un errore nei lavori in sottofondo (log,
   WAV, CALL3, locatori…) o un disco pieno non chiudono più NBMODES.
-- **Configurazioni** (voce 569): cambio di configurazione, «Azzera» o copia nella configurazione attuale: rispondendo
-  «No» alla domanda di chiusura ora si annulla tutto. Prima la chiusura dopo riapriva il programma con l'altra
-  configurazione oppure, dopo un «Azzera», cancellava le impostazioni. Con la finestra «Rinomina» aperta, le impostazioni
-  salvate intanto non si perdono più (voce 570).
+- **Cambio di configurazione** (voci 569 e 570): rispondendo «No» alla domanda di chiusura, la chiusura dopo riapriva il
+  programma con l'altra configurazione; con la finestra «Rinomina» aperta si perdevano le impostazioni salvate intanto.
+  Non succede più. Le configurazioni ora sono i profili con radio, audio e impostazioni (vedi sopra).
 - **Più leggero** (voci 550 e 566, IC8TEM), misurato sul PC di sviluppo contro la 1.12.0: dopo la prima TX in FT8 la
   finestra impegna circa 50 MB di memoria in meno e il decoder circa 90; con Attività di banda piena una riga nuova
   costa un decimo della CPU; l'aggiornamento di CALL3 arriva a 190 MB invece di 610; il decoder MSHV della fase
@@ -530,8 +546,7 @@ Sul Mac la causa di alcune chiusure improvvise non è ancora certa: chi le vede 
   riprova dopo 1, 2, 4, 8 e poi ogni 15 minuti; dopo due tentativi passa al server di riserva, **dxmaps.com:7300** di
   serie. Quando il principale risponde si torna lì da soli.
 
-Vedi «Aggiornamenti automatici» nel capitolo **Strumenti di controllo** e «Il vecchio menu «Profili» (Configurazioni)»
-nel capitolo **Installazione e primo avvio**.
+Vedi «Aggiornamenti automatici» nel capitolo **Strumenti di controllo**.
 
 ## Da provare in aria
 
@@ -695,7 +710,8 @@ Vedi «Lingua e nomi dei comandi» nel capitolo **Che cos'è NBMODES**.
 - **Sottoprofili** visibili in ogni vista (voci 440 e 478): nella vista normale e nella vista JTDX la **pillola del
   profilo** (col menu dei profili e il «+») sta nella barra blu in alto, subito dopo il titolo; la riga dei profili della
   vista normale non c'è più. Se la barra blu è troppo stretta (finestre sotto circa 900 pixel) la pillola lascia il posto
-  a un pulsante col nome del profilo in basso; nelle viste compatta e MSHV il pulsante sta nella fascia in basso.
+  a un pulsante col nome del profilo in basso; nella vista compatta il pulsante sta nella fascia in basso, nella vista
+  MSHV c'è la tendina nella fascia in alto.
 - **Righe Modo e Banda** (voce 478): di serie si nascondono quando la finestra è larga meno di 1100 pixel e al loro
   posto ci sono le tendine Modo e Banda nella barra blu. Si sceglie in **☰ › Vista › Mostra le righe Modo e Banda** o in
   *Impostazioni › Varie*, riquadro **Finestra principale**, **Righe Modo e Banda:**.
@@ -1545,9 +1561,10 @@ per radio. Ognuno ha le sue impostazioni, il suo log e il suo colore.
 Il nome dell'istanza si vede nella fascia delle viste compatta e MSHV, con un pallino del suo colore. Il colore si
 sceglie in **Vista › Colore dell'istanza…**.
 
-> **Istanze o sottoprofili?** Un'istanza serve quando cambia l'impianto (radio, audio, CAT). Se cambia solo il
-> nominativo (casa, portatile, club) con la stessa radio, usa i **sottoprofili** descritti più avanti: sono più leggeri
-> e non aprono un secondo programma, cosa che conta sui PC con 4 GB di RAM.
+> **Istanze o profili?** Un'istanza è un secondo programma: serve per usare **due radio insieme**. Se le usi una per
+> volta basta un **profilo completo** (radio, audio e tutte le impostazioni); se cambia solo il nominativo (casa,
+> portatile, club) con la stessa radio, usa i **sottoprofili**. Sono descritti qui sotto: non aprono un secondo programma,
+> cosa che conta sui PC con 4 GB di RAM.
 
 ## Controllare l'installazione senza aprire il programma
 
@@ -1574,17 +1591,18 @@ il testo va nel file. I dettagli sono nel capitolo «Strumenti di controllo».
 
 ## Profili di stazione
 
-In NBMODES ci sono **due cose diverse** che si chiamano «Profili». È bene non confonderle:
+I profili fanno passare la stazione da una situazione a un'altra con un clic. Sono di **due tipi**, nello stesso menu:
 
-| | Sottoprofili per nominativo (nuovi nella 1.10.0) | Menu «Profili» della barra (vecchio) |
+| | «Nominativo e locatore» (sottoprofili, dalla 1.10.0) | «Radio, audio e impostazioni» (profili completi, dalla 1.13.0) |
 |---|---|---|
-| Cosa cambia | **solo** nominativo e locatore | tutta la configurazione di WSJT-X: radio, audio, ogni impostazione |
-| Dove | pillola del profilo nella barra blu, tendina o pulsante col nome del profilo e «▾», secondo la vista | **☰ › Profili** |
-| La finestra | resta aperta, le decodifiche restano | si chiude e si riapre con la configurazione nuova |
-| Quando usarlo | stesso impianto, nominativi diversi (casa, /P, club) | impianti diversi in un solo programma (meglio le istanze) |
+| Cosa cambia | **solo** nominativo e locatore | **tutto**: radio, CAT, audio, modo, ogni impostazione, e anche nominativo e locatore |
+| La finestra | resta aperta: il cambio è immediato | si chiude e si riapre in qualche secondo |
+| Le decodifiche a video | restano | restano |
+| Quando usarlo | stessa radio, nominativi diversi (casa, /P, club) | radio o schede audio diverse, una per volta |
 
-La configurazione di WSJT-X, in NBMODES, è pensata per restare **una sola**: i sottoprofili cambiano soltanto chi sei in
-aria, non come è fatto l'impianto.
+Il menu è lo stesso dappertutto: la pillola del profilo nella barra blu, il pulsante col nome del profilo e «▾», la
+tendina e **☰ › Profili**. Per usare due radio **insieme** servono due istanze (vedi «Più radio sullo stesso PC: le
+istanze»).
 
 ## Sottoprofili per nominativo (novità della 1.10.0)
 
@@ -1602,17 +1620,20 @@ Dipende dalla vista che usi:
 | Vista | Come si presentano | Come si cambia |
 |---|---|---|
 | **Vista normale** | dalla 1.11.0 una **pillola col nome del profilo e «▾»** nella barra blu in alto, subito dopo il titolo, con il pulsante **«+»** accanto (la riga «Profili» con le linguette non c'è più). Se la barra blu è troppo stretta (finestra sotto circa 900 pixel) la pillola lascia il posto a un pulsante col nome del profilo nella striscia in basso, accanto a «Segnala problema» | dal menu della pillola o del pulsante |
-| **Vista compatta** | una **tendina** nella fascia in alto, se c'è spazio, e (dalla 1.11.0) un **pulsante col nome del profilo e «▾»** nella fascia in basso, sempre visibile | dalla tendina o dal menu del pulsante |
+| **Vista compatta** | una **tendina** nella fascia in alto, se c'è spazio, e (dalla 1.11.0) un **pulsante col nome del profilo e «▾»** nella fascia in basso; la fascia si nasconde solo nelle finestre molto basse (per esempio 1366×768 con Windows al 125%) e lì resta **☰ › Profili** | dalla tendina o dal menu del pulsante |
 | **Vista JTDX** | la **pillola del profilo** nella barra blu in alto, come nella vista normale; se non c'è posto, un **pulsante col nome del profilo e «▾»** nella barra di stato in basso | dal menu della pillola o del pulsante |
-| **Vista MSHV** | la tendina nella fascia in alto, se c'è spazio, e il pulsante col nome del profilo nella fascia in basso | dalla tendina o dal menu del pulsante |
+| **Vista MSHV** | la tendina nella fascia in alto, se c'è spazio; la fascia in basso, col pulsante, in questa vista non c'è | dalla tendina, o da **☰ › Profili** |
+| **Vista 1024** | la tendina nella fascia in alto solo se c'è spazio (a 1024×768 non c'è); la fascia in basso, col pulsante, in questa vista non si vede | da **☰ › Profili**, o dalla tendina |
 | **Bande e modi a destra** | la pillola nella barra blu, come nella vista normale | dal menu della pillola |
 
 Sulla pillola e sul pulsante col nome il fumetto dice «Profilo: …» col profilo attivo; i nomi più lunghi di 14 caratteri sul pulsante sono accorciati.
 
 Sempre, in ogni vista, i profili si scelgono anche da **☰ › Profili**.
 
-Nel menu della pillola e del pulsante ci sono i profili (la spunta è su quello attivo) e tre voci: **Nuovo profilo…**, **Modifica
-questo profilo…** e **Elimina questo profilo…** (quest'ultima solo se i profili sono almeno due).
+Nel menu, sotto il titolo **«Nominativo e locatore»**, ci sono i sottoprofili (la spunta è su quello attivo) e tre voci: **Nuovo
+profilo…**, **Modifica questo profilo…** e **Elimina questo profilo…** (quest'ultima solo se i profili sono almeno due). Più in
+basso, sotto **«Radio, audio e impostazioni»**, ci sono i profili completi, descritti più avanti. Se i profili completi sono più di
+uno, la pillola e il pulsante mostrano tutti e due i nomi, per esempio «Portatile · IC-9700».
 
 ### Il primo profilo
 
@@ -1737,25 +1758,112 @@ stazione del club.
 - **«Ho creato il profilo ma il nominativo non è cambiato»:** creare un profilo non lo attiva. Sceglilo dal menu della
   pillola del profilo.
 - **«Nella vista compatta non vedo la tendina»:** la fascia è troppo stretta e la tendina ha ceduto il posto. Usa il
-  pulsante col nome del profilo nella fascia in basso (dalla 1.11.0).
+  pulsante col nome del profilo nella fascia in basso (dalla 1.11.0) o **☰ › Profili**, che c'è sempre.
 - **«Non trovo più la riga Profili con le linguette»:** dalla 1.11.0 il profilo si sceglie dalla pillola col suo nome
   nella barra blu in alto, subito dopo il titolo.
 - **«Non vedo la pillola del profilo»:** la finestra è troppo stretta. Il pulsante col nome del profilo è in basso
   (barra di stato nella vista JTDX, striscia in basso nella vista normale); in ogni caso c'è **☰ › Profili**.
 - **«Il cambio è rifiutato anche se non sto trasmettendo»:** probabilmente è acceso Abilita TX, oppure è aperta la
   finestra Log QSO, oppure c'è un nominativo DX con il QSO a metà. Leggi il motivo nella finestra «Profili».
-- **«Mi aspettavo radio e audio diversi»:** i sottoprofili non li cambiano. Per un impianto diverso usa un'altra istanza
-  (`--rig-name`).
+- **«Mi aspettavo radio e audio diversi»:** i sottoprofili non li cambiano. Usa un profilo completo, nel gruppo «Radio,
+  audio e impostazioni» dello stesso menu.
 
-## Il vecchio menu «Profili» (Configurazioni)
+## Profili completi: radio, audio e impostazioni (novità della 1.13.0)
 
-In **☰ › Profili** c'è ancora il menu **Profili** delle versioni precedenti. Elenca le **configurazioni** di WSJT-X:
-quella in uso è spuntata e grigia; con una sola configurazione la voce in fondo è **Crea altri profili da
-Configurazioni…**, con più configurazioni **Gestisci i profili (Configurazioni)…**. Scegliendo un'altra configurazione
-cambiano radio, audio e tutte le impostazioni, e la finestra principale si chiude e si riapre: le decodifiche a video si
-perdono.
+**A cosa servono.** Se usi più radio o più schede audio, **una per volta**, ogni profilo completo tiene tutto di una
+stazione: radio e CAT, audio, SDR, modo e frequenza, colori, filtri, decodifica, nominativo e locatore. Con un clic passi
+dall'uno all'altro senza rifare le impostazioni. Sono le configurazioni di WSJT-X, tornate nel menu dei profili (voce 650,
+chiesta da Luca IZ5MMT e Maurizio IU1MJS, e prima da IT9RWB).
 
-Per i nominativi diversi con la stessa radio usa i sottoprofili; per radio diverse, meglio un'istanza per radio.
+**Se ne avevi già** (fatte con una versione vecchia di NBMODES, o arrivate col file delle impostazioni di WSJT-X) le trovi
+tutte nel menu, sotto **«Radio, audio e impostazioni»**, col loro nome. Non devi rifare niente.
+
+### Creare un profilo completo
+
+1. Apri il menu dei profili (la pillola, il pulsante «▾» o **☰ › Profili**) e scegli **Nuovo, rinomina, elimina…**.
+2. Premi **Nuovo…** e scrivi il nome, per esempio «IC-9700». Il profilo nuovo è una **copia** di quello in uso.
+3. Lascia la spunta su **«Passaci subito, poi scegli la sua radio e il suo audio nelle Impostazioni»** e premi **OK**.
+4. Quando la finestra è di nuovo aperta vai in **File › Impostazioni**, scegli radio, porta e schede audio, poi premi
+   **OK**. Da qui in poi quello che cambi nelle Impostazioni vale solo per questo profilo.
+
+### Passare da un profilo completo all'altro
+
+Scegli il nome nel menu, sotto **«Radio, audio e impostazioni»**. Compare l'avviso **«Cambio profilo in corso»**: NBMODES
+chiude la radio e l'audio di prima, apre quelli del profilo scelto e in qualche secondo è di nuovo in ascolto (sui PC
+vecchi ci mette di più). Si può fare anche dalla finestra **«Profili: radio, audio e impostazioni»**, col pulsante **Passa
+a questo profilo** o con un doppio clic sul nome.
+
+| Cosa | Cosa succede |
+|---|---|
+| Radio, audio, SDR, cluster, server per gli altri programmi | si chiudono quelli di prima e si aprono quelli del profilo scelto |
+| Decodifiche in Attività di banda e Frequenza RX | restano (le ultime 1000 righe di ogni pannello); una riga col nome del profilo segna il cambio |
+| Doppio clic su una riga di prima del cambio | prende solo il nominativo e **non trasmette**: quella stazione la sentiva l'altra radio. Per lo stesso motivo il tasto destro non offre né la chiamata né lo spot |
+| Frequenza | con la stessa radio e lo stesso modo resta quella di adesso. Con un'altra radio o un altro modo succede come all'avvio del programma: la radio va sulla frequenza standard del modo, nella banda in cui si trova |
+| Frequenza senza CAT | con la stessa scheda audio e lo stesso modo resta quella di adesso; se no vale l'ultima usata in quel profilo |
+| Nominativo e locatore | quelli del profilo scelto |
+| Sottoprofili («Nominativo e locatore») | l'elenco è uno solo per tutti; la spunta va su quello col nominativo del profilo scelto (se non c'è, si aggiunge) |
+| File del log (ADIF) | lo stesso per tutti, salvo che in un profilo tu ne abbia scelto un altro |
+| QSO che aspettano di partire per Wavelog, QRZ o Club Log | partono come sempre se nel profilo scelto indirizzo e nominativo sono gli stessi; se no aspettano nel loro profilo e partono quando ci torni |
+| MAP65 e QMAP | restano aperti; se il profilo scelto non gli manda il segnale, un avviso lo dice |
+
+Nel registro dettagliato resta una riga `PROFILO COMPLETO: da … a …`.
+
+### Quando il cambio completo è rifiutato
+
+Valgono le regole dei sottoprofili: mai in trasmissione, con Abilita TX o Tune accesi, durante un QSO o con un QSO ancora
+da registrare. In più bisogna aspettare, o spegnere:
+
+- l'**accordatore** della radio, se sta lavorando;
+- la **Multi Answer** che sta collegando delle stazioni, la **Caccia W&P+** e l'**Aggancio**;
+- il **Fox** che ha ancora QSO in corso;
+- un'**importazione di QSO** in corso.
+
+La finestra **«Profili»** dice il motivo e non cambia niente. Lo stesso vale se il cambio lo chiede un altro programma via
+UDP: in quel caso il motivo si legge nella barra di stato.
+
+### Rinominare o eliminare un profilo completo
+
+**Nuovo, rinomina, elimina…** mostra l'elenco, con nominativo, radio e ingresso audio di ogni profilo.
+
+- **Rinomina…** cambia solo il nome. Se hai un collegamento sul desktop con quel nome, correggi anche quello: se il
+  collegamento ha pure `--rig-name`, quell'istanza si riprenderebbe il profilo vecchio dal programma principale.
+- **Elimina…** chiede conferma: radio, audio e impostazioni di quel profilo si perdono e non si torna indietro. I QSO del
+  log non si toccano; se alcuni aspettano ancora di partire per Wavelog, QRZ o Club Log la domanda lo dice, perché non
+  partiranno più. Il profilo in uso non si elimina: prima passa a un altro.
+
+### Un collegamento sul desktop per ogni profilo
+
+1. Fai una copia del collegamento a NBMODES che hai sul desktop e chiamala, per esempio, «NBMODES IC-9700».
+2. Tasto destro › **Proprietà**: in fondo alla casella **Destinazione** (dopo le virgolette, se ci sono) lascia uno spazio
+   e aggiungi `--config="IC-9700"`. La riga finisce così: `nbmodes.exe --config="IC-9700"`.
+3. Col doppio clic NBMODES si apre già con quel profilo.
+
+- Maiuscole e minuscole non contano. Se il nome non c'è, NBMODES si apre con l'ultimo profilo usato e un avviso lo dice.
+- Il collegamento **non** cambia profilo a un NBMODES già aperto: per quello usa il menu.
+- **Insieme a `--rig-name`** apre il profilo in una seconda istanza, per usare due radio insieme:
+  `nbmodes.exe --rig-name="IC-9700" --config="IC-9700"`. Se quell'istanza non ha il profilo, NBMODES lo copia dal
+  programma principale: radio e audio sono già a posto. Solo la chiave di Wavelog, per sicurezza, non si copia: in quella
+  istanza rimettila una volta nelle Impostazioni.
+
+### Esempio: una radio per le HF e una per i 2 metri
+
+1. Il profilo che c'è già si chiama «Default»: con **Rinomina…** diventa «HF».
+2. Con **Nuovo…** nasce «IC-9700». NBMODES ci passa e nelle Impostazioni si scelgono la radio, la porta CAT e la scheda
+   audio della IC-9700.
+3. La sera basta scegliere «IC-9700» dal menu: in qualche secondo NBMODES ascolta i 2 metri. Le decodifiche delle HF sono
+   ancora lì, sopra la riga `=== IC-9700 ===`.
+4. Se Abilita TX era rimasto acceso, la finestra «Profili» dice di spegnerlo e non cambia niente.
+
+### Errori comuni con i profili completi
+
+- **«È cambiato il nominativo ma non la radio»:** hai scelto un nome del primo gruppo. Quelli che cambiano la radio stanno
+  sotto «Radio, audio e impostazioni».
+- **«Vorrei usare le due radio insieme»:** i profili si usano uno per volta. Servono due istanze (`--rig-name`).
+- **«L'importazione da WSJT-X ha portato una configurazione sola»:** prende quella che in WSJT-X è in uso. Per un'altra:
+  sceglila in WSJT-X e chiudilo, poi in NBMODES crea un profilo completo, passaci e ripeti l'importazione.
+- **«Dopo il cambio le decodifiche di prima non c'erano più»:** la radio di prima non rispondeva. Dopo 10 secondi NBMODES
+  riparte da solo, già col profilo scelto, e l'elenco ricomincia da vuoto. Succede anche passando a un profilo in **Hound**
+  con SuperFox, che svuota sempre i due pannelli.
 
 # La finestra principale
 
@@ -2280,7 +2388,7 @@ Le caselle della linguetta **CPU LOAD** sono le stesse del loro posto di sempre:
 
 > **Menu e Impostazioni sono la stessa scelta.** Alcune voci di menu sono rimaste dove erano e comandano le stesse caselle delle Impostazioni: *Strumenti › Potenza TX e ROS*, *Strumenti › Blocco della TX fra istanze…*, *Strumenti › Server per altri programmi*, *Strumenti › Rotore (PstRotator o rotctld)…*, *Accessori › FT8/FT4 › Invia 73 dopo RR73*, *Vista › Aspetto › Tema*. Cambi da una parte e si vede anche dall'altra. Un **OK** senza aver cambiato niente non scrive niente nel file delle impostazioni.
 
-> **Sottoprofili.** Se usi più nominativi (per esempio IC8TEM e IC8TEM/P) non serve cambiare ogni volta le Impostazioni: usa i **sottoprofili** (pillola del profilo nella barra blu, tendina o pulsante, secondo la vista), descritti in «Sottoprofili per nominativo» nel capitolo «Installazione e primo avvio». Se cambi nominativo o locatore qui nelle Impostazioni, il sottoprofilo attivo li segue.
+> **Sottoprofili.** Se usi più nominativi (per esempio IC8TEM e IC8TEM/P) non serve cambiare ogni volta le Impostazioni: usa i **sottoprofili** (pillola del profilo nella barra blu, tendina o pulsante, secondo la vista), descritti in «Sottoprofili per nominativo» nel capitolo «Installazione e primo avvio». Se cambi nominativo o locatore qui nelle Impostazioni, il sottoprofilo attivo li segue. Se invece cambi radio o scheda audio a seconda dell'uso, fai un **profilo completo** per ciascuna: vedi «Profili completi: radio, audio e impostazioni» nello stesso capitolo.
 
 ## Radio (CAT)
 
@@ -6281,7 +6389,7 @@ Controlla queste cause, dalla più frequente:
 
 > **Errore comune.** Pensare che la TX sia «bloccata» quando è solo in attesa dell'aggancio: col tasto destro su **Abilita TX** (cornice arancione) NBMODES aspetta che il DX venga decodificato e solo allora chiama. Il **Manuale Wait and Pounce** spiega bene la differenza.
 
-**Profili.** Anche il cambio di sottoprofilo può essere rifiutato, con una finestrella «Profili» che dice perché: «Ferma la trasmissione prima di cambiare profilo», «Spegni Abilita TX e Tune prima di cambiare profilo», «C'è un QSO in corso: chiudilo o svuota il nominativo DX prima di cambiare profilo», «Chiudi la finestra Log QSO prima di cambiare profilo», «Registra il QSO finito prima di cambiare profilo».
+**Profili.** Anche il cambio di sottoprofilo può essere rifiutato, con una finestrella «Profili» che dice perché: «Ferma la trasmissione prima di cambiare profilo», «Spegni Abilita TX e Tune prima di cambiare profilo», «C'è un QSO in corso: chiudilo o svuota il nominativo DX prima di cambiare profilo», «Chiudi la finestra Log QSO prima di cambiare profilo», «Registra il QSO finito prima di cambiare profilo». Un profilo completo (radio, audio e impostazioni) aspetta anche l'accordatore, la Multi Answer, la Caccia W&P+, l'Aggancio e un'importazione di QSO.
 
 ## Righe strane o in ritardo
 

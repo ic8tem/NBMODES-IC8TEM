@@ -1565,12 +1565,12 @@
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>Šios konfigūracijos TCI serverio adresas ir prievadas.
+        <translation>Šio profilio TCI serverio adresas ir prievadas.
 Tuščia = localhost:40001.
 ExpertSDR3 / SunSDR: prievadas 40001; Thetis: prievadas 50001.
 Pridėkite #2, kad naudotumėte antrąjį imtuvą (pvz. localhost:40001#2).
@@ -2813,6 +2813,10 @@ Klaida: %2 - %3</translation>
         <location filename="../widgets/displaytext.cpp" line="205"/>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>Mane šaukiančios stotys, matomos ir slenkant sąrašui: spustelėkite, kad pamatytumėte eilutę, dukart spustelėkite, kad atsakytumėte</translation>
+    </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>Ši eilutė yra iš anksčiau naudoto profilio: paimamas tik šaukinys, nieko nesiunčiama.</translation>
     </message>
 </context>
 <context>
@@ -17250,6 +17254,248 @@ jau yra CALL3.TXT, ar norite jį pakeisti?</translation>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>Invertuojantis transponderis: aukštynkryptis signalas turi būti perduodamas LSB (nustatykite Nustatymai › Radijas › Režimas į „Nėra“ ir radijo TX VFO perjunkite į LSB/LSB-D), kitaip FT8 tonai ateis apversti.</translation>
     </message>
+    <message>
+        <source>Rename profile</source>
+        <translation>Pervadinti profilį</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>Naujasis profilis yra naudojamo profilio kopija.</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>Perjungti į jį dabar, tada Nustatymuose pasirinkti jo radiją ir garsą</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>Pavadinime negali būti / ar \.</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>Veikia antenos derintuvas: prieš keisdami profilį, palaukite, kol jis baigs darbą</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>Multi Answer dirba su keliomis stotimis: prieš keisdami profilį, palaukite, kol baigs, arba jį išjunkite</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>Prieš keisdami profilį, išjunkite Medžioti W&amp;P+</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>Prieš keisdami profilį, išjunkite šaukinio užraktą</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>Importuojami QSO: prieš keisdami profilį, palaukite, kol importas baigsis</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>Prieš keisdami profilį, uždarykite atidarytą langą</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>Keičiamas profilis: %1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>Atjungiami radijas ir garsas…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>Atidaromas profilis…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>Skaitomi nustatymai…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>Paleidžiami radijas ir garsas…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>Profiliai: radijas, garsas ir nustatymai</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>Kiekvienas profilis turi savo radiją, garsą ir nustatymus, taip pat savo šaukinį ir lokatorių.</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>Naudojamas</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Garso įvestis</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>Perjungti į šį profilį</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>Naujas…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>Pervadinti…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>Naudojamo profilio ištrinti negalima: pirmiausia perjunkite į kitą.</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Į nustatymų failą įrašyti negalima: niekas nepakeista.</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>Ištrinti profilį %1 su jo radiju, garsu ir visais nustatymais?
+Šio veiksmo negalima atšaukti.</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>Profilio pavadinimu %1 nėra. Programa atidarė paskutinį naudotą: %2.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>MAP65 arba QMAP vis dar atidaryta, bet profilis %1 nesiunčia jai jokio signalo.</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>Šaukinys ir lokatorius</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>Radijas, garsas ir nustatymai</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>Naujas, pervadinti, ištrinti…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>Radijas, garsas ir nustatymai: %1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>Profilis: šaukinys ir lokatorius arba radijas, garsas ir nustatymai; dekodavimai lieka</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>Profilis</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>Profilio pavadinimas</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>Kitą kartą paleidus NBMODES bus pritaikyta reikšmių: %1 (slaptažodžiai, langų padėtys, kiti profiliai, aplankai, radijo prievadai, garso plokštės, šaukinys ir lokatorius nekeičiami). Tęsti?</translation>
+    </message>
+    <message>
+        <source>New profile</source>
+        <translation>Naujas profilis</translation>
+    </message>
+    <message>
+        <source>Edit profile</source>
+        <translation>Redaguoti profilį</translation>
+    </message>
+    <message>
+        <source>Grid locator</source>
+        <translation>Lokatorius</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Įveskite pavadinimą.</translation>
+    </message>
+    <message>
+        <source>That name is already used.</source>
+        <translation>Šis pavadinimas jau naudojamas.</translation>
+    </message>
+    <message>
+        <source>Enter a valid callsign.</source>
+        <translation>Įveskite tinkamą šaukinį.</translation>
+    </message>
+    <message>
+        <source>Enter a grid locator like JN35 or JN35ab.</source>
+        <translation>Įveskite lokatorių, pavyzdžiui, JN35 arba JN35ab.</translation>
+    </message>
+    <message>
+        <source>Stop transmitting before changing profile</source>
+        <translation>Prieš keisdami profilį, nutraukite perdavimą</translation>
+    </message>
+    <message>
+        <source>Turn off Enable Tx and Tune before changing profile</source>
+        <translation>Prieš keisdami profilį, išjunkite Įjungti Tx ir Derinti</translation>
+    </message>
+    <message>
+        <source>A QSO is in progress: finish it or clear the DX call before changing profile</source>
+        <translation>Vyksta QSO: prieš keisdami profilį, užbaikite jį arba išvalykite DX šaukinį</translation>
+    </message>
+    <message>
+        <source>Close the Log QSO window before changing profile</source>
+        <translation>Prieš keisdami profilį, uždarykite langą Įrašyti QSO</translation>
+    </message>
+    <message>
+        <source>Log the finished QSO before changing profile</source>
+        <translation>Prieš keisdami profilį, įrašykite baigtą QSO</translation>
+    </message>
+    <message>
+        <source>Profiles</source>
+        <translation>Profiliai</translation>
+    </message>
+    <message>
+        <source>Your changes were not saved.</source>
+        <translation>Jūsų pakeitimai neįrašyti.</translation>
+    </message>
+    <message>
+        <source>Delete profile</source>
+        <translation>Ištrinti profilį</translation>
+    </message>
+    <message>
+        <source>Delete profile %1?</source>
+        <translation>Ištrinti profilį %1?</translation>
+    </message>
+    <message>
+        <source>Delete…</source>
+        <translation>Ištrinti…</translation>
+    </message>
+    <message>
+        <source>New profile…</source>
+        <translation>Naujas profilis…</translation>
+    </message>
+    <message>
+        <source>Edit this profile…</source>
+        <translation>Redaguoti šį profilį…</translation>
+    </message>
+    <message>
+        <source>Delete this profile…</source>
+        <translation>Ištrinti šį profilį…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Fox dar turi nebaigtų QSO: užbaikite juos arba paspauskite „Atstatyti“ prieš keisdami profilį</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Kai kurie šio profilio QSO dar laukia išsiuntimo į Wavelog, QRZ.com arba Club Log: jie nebus išsiųsti. Žurnale jie lieka.</translation>
+    </message>
+    <message>
+        <source>Profile: %1</source>
+        <translation>Profilis: %1</translation>
+    </message>
+    <message>
+        <source>Profile 1</source>
+        <translation>Profilis 1</translation>
+    </message>
+    <message>
+        <source>New profile: name, callsign and grid locator</source>
+        <translation>Naujas profilis: pavadinimas, šaukinys ir lokatorius</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -20018,8 +20264,8 @@ Pavyzdys: radijas ties 144 MHz, kad būtų rodoma 10368 MHz -&gt; poslinkis -102
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>Pakeitimai įsigalios paleidus WSJT-X iš naujo. Bendra visoms stoties konfigūracijoms šiame egzemplioriuje.</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>Pakeitimai įsigalios paleidus NBMODES iš naujo. Bendra visiems profiliams šiame egzemplioriuje.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
@@ -20401,8 +20647,8 @@ tyliuoju periodu, kai vyksta dekodavimas.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Išeinant neišsaugoti DX šaukinio ir DX kvadrato: kitą kartą paleidus jie bus tušti. Perjungus konfigūraciją programa paleidžiama iš naujo, todėl tada jie taip pat išvalomi.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Išeinant neišsaugoti DX šaukinio ir DX kvadrato: kitą kartą paleidus jie bus tušti. Perjungus į profilį su savo radiju, garsu ir nustatymais langas atidaromas iš naujo, todėl tada jie taip pat išvalomi.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -22742,6 +22988,10 @@ Dešiniuoju spustelėjimu – įterpimo ir trynimo parinktys.</translation>
         <location filename="../Configuration.ui" line="5699"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Discard (Cancel) or apply (OK) configuration changes including&lt;/p&gt;&lt;p&gt;resetting the radio interface and applying any soundcard changes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Atmesti (Atšaukti) arba pritaikyti (OK) konfigūracijos pakeitimus, įskaitant&lt;/p&gt;&lt;p&gt;radijo sąsajos paleidimą iš naujo ir garso plokštės pakeitimų pritaikymą&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kai uždarote NBMODES ir patvirtinate išėjimą, radijas išjungiamas per CAT. Niekada neišjungiamas perdavimo metu arba kai TX įjungtas, po CAT klaidos ar programos strigties, kai CAT paleidžiamas iš naujo, keičiant profilį arba atnaujinant programą, taip pat kol NBMODES dalijasi radiju (Rigctl arba TCI serveris). Hamlib ir įtaisytasis CAT per nuoseklųjį arba USB prievadą; ne TCI ir ne tinklo radijai. Pagal nutylėjimą išjungta.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -27321,6 +27571,63 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dukart spustelėkite spalvą, kad ją redaguotumėte.&lt;/p&gt;&lt;p&gt;Dešiniuoju spustelėjimu įterpiamos arba ištrinamos spalvos.&lt;/p&gt;&lt;p&gt;Viršuje esančios spalvos atitinka silpnus signalus,&lt;/p&gt;&lt;p&gt;o apačioje esančios spalvos – stiprius&lt;/p&gt;&lt;p&gt;signalus. Galite turėti iki 256 spalvų.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMenuTips</name>
+    <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>Dviejų rūšių profiliai: tik šaukinys ir lokatorius arba radijas, garsas ir visi nustatymai.</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>Šie profiliai iš karto pakeičia tik šaukinį ir lokatorių: radijas, garsas ir nustatymai lieka tokie, kokie yra.</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>Šie profiliai pakeičia viską: radiją, garsą, nustatymus, šaukinį ir lokatorių. Langas užsidaro ir po kelių sekundžių vėl atsidaro.</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>Naudoja šio profilio šaukinį ir lokatorių. Radijas ir garsas nesikeičia.</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>Profilių su radiju, garsu ir nustatymais sąrašas: sukurti, pervadinti arba ištrinti.</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>Perjungia į šio profilio radiją, garsą ir visus nustatymus. Dekodavimai ekrane lieka.</translation>
+    </message>
+    <message>
+        <source>Creates another profile, for example portable or a special callsign.</source>
+        <translation>Sukuria kitą profilį, pavyzdžiui, portatyviniam darbui arba specialiam šaukiniui.</translation>
+    </message>
+    <message>
+        <source>Changes name and callsign of the profile in use.</source>
+        <translation>Pakeičia naudojamo profilio pavadinimą ir šaukinį.</translation>
+    </message>
+    <message>
+        <source>Deletes the profile in use, after a confirmation.</source>
+        <translation>Ištrina naudojamą profilį, jums patvirtinus.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmViewCfg</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>Naudojamas profilis: %1</translation>
+    </message>
+    <message>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>Su --config nurodytas profilis: %1 (--view-cfg jo nepritaiko)</translation>
+    </message>
+</context>
+<context>
+    <name>NbmStationCheck</name>
+    <message>
+        <source>Profile in use</source>
+        <translation>Naudojamas profilis</translation>
     </message>
 </context>
 </TS>

@@ -121,7 +121,16 @@ namespace nbm
     {
       if (!QFileInfo::exists (ini)) return {};
       QSettings const s {ini, QSettings::IniFormat};
-      return s.value (QStringLiteral ("Configuration/MyCall")).toString ().trimmed ();
+      auto const mine = s.value (QStringLiteral ("Configuration/MyCall")).toString ().trimmed ();
+      if (!mine.isEmpty ()) return mine;
+      // voce 650: il profilo in uso puo' non averlo: impostazioni di serie sono quelle dove non ce l'ha nessun profilo
+      for (auto const& k : s.allKeys ())
+        if (k.startsWith (QLatin1String ("MultiSettings/")) && k.endsWith (QLatin1String ("/Configuration/MyCall")))
+          {
+            auto const other = s.value (k).toString ().trimmed ();
+            if (!other.isEmpty ()) return other;
+          }
+      return {};
     }
 
     // prima di lanciare lo script: copia del .ini com'e' ora (sano). Vero se l'ha scritta

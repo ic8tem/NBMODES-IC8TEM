@@ -185,6 +185,7 @@ namespace nbm {namespace listen {class Hub; class Panel;}}   // IC8TEM-Claude (1
 namespace nbm {class MsPrioriCore; struct MsVerdict;}   // IC8TEM-Claude (8/12, voce 23, riconoscitore MS a priori)
 namespace nbm {class NtpCheck; class ClockPopup;}   // IC8TEM-Claude (9/12, voce 2; popup 17/12)
 namespace nbm {namespace wavelog {class Queue;}}   // IC8TEM-Claude (10/12, voce 203)
+namespace nbm {namespace fullprof {enum class Busy;}}   // IC8TEM-Claude (22/12, voce 650)
 namespace nbm {namespace station {struct Context;}}   // IC8TEM-Claude (10/12, voce 211)
 namespace nbm {namespace txlock {class Shared;}}      // IC8TEM-Claude (10/12, voce 212)
 namespace nbm {class Qo100View;}   // IC8TEM-Claude (9/12, QO-100)
@@ -2291,6 +2292,17 @@ private:
   void nbmProfEdit (int index);          // -1 = nuovo
   void nbmProfRemove (int index);
   QString nbmProfBusyReason () const;    // vuoto = si puo' cambiare; se no la causa vera, gia' tradotta
+  // IC8TEM-Claude (22/12, voce 650, chiesta da Luca IZ5MMT e Maurizio IU1MJS, prima da IT9RWB con la 437; IC8TEM: «puoi fare due
+  // tipi di profili ... un sistema di profili pesante che cambi impostazioni del programma, radio, audio, etc..»): i profili
+  // completi, cioe' le Configurazioni di WSJT-X (MultiSettings), nello stesso menu dei leggeri. Nomi come nel .ini
+  void nbmProfFillMenu (QMenu * menu);   // le voci dei due gruppi: pulsante «▾» e ☰ › Profili
+  nbm::fullprof::Busy nbmFullBusy (bool byProgram) const;
+  void nbmFullSwitch (QString const& name, bool byProgram = false);   // byProgram: chiesto via UDP, nessuna finestra
+  void nbmFullDialog ();                 // nuovo, rinomina, elimina, passa a
+  void nbmFullTake ();                   // in closeEvent: righe dei pannelli, radio, modo e frequenza alla finestra che nasce
+  void nbmFullOpen ();                   // prima di readSettings: stessa radio e stesso modo, resta la frequenza di adesso
+  void nbmFullPut ();                    // a finestra nuova pronta: righe rimesse, avviso tolto
+  bool m_nbmSettingsDeferred {false};    // Impostazioni in attesa dell'inizio del periodo (4/12)
   bool nbmProfRefuse ();                 // se occupato: avviso visibile con la causa, true
   void nbmProfSwapGuards ();             // nominativo cambiato: guardie dei doppioni e Multi Answer
   void nbmProfApplyStation ();           // dopo un cambio di nominativo o locatore

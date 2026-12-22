@@ -1564,12 +1564,12 @@
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>Διεύθυνση και θύρα του server TCI για αυτή τη διαμόρφωση.
+        <translation>Διεύθυνση και θύρα του server TCI για αυτό το προφίλ.
 Κενό = localhost:40001.
 ExpertSDR3 / SunSDR: θύρα 40001· Thetis: θύρα 50001.
 Προσθέστε #2 για να χρησιμοποιήσετε τον δεύτερο δέκτη (π.χ. localhost:40001#2).
@@ -2812,6 +2812,10 @@ Error: %2 - %3</source>
         <location filename="../widgets/displaytext.cpp" line="205"/>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>Σταθμοί που με καλούν, πάντα ορατοί ενώ η λίστα κυλά: κλικ για εμφάνιση της γραμμής, διπλό κλικ για απάντηση</translation>
+    </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>Αυτή η γραμμή είναι από το προηγούμενο προφίλ: λαμβάνεται μόνο το σήμα κλήσης, δεν εκπέμπεται τίποτα.</translation>
     </message>
 </context>
 <context>
@@ -17248,6 +17252,248 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>Αναστρέφων transponder: το uplink πρέπει να εκπέμπεται σε LSB (ορίστε Ρυθμίσεις › Ραδιόφωνο › Λειτουργία σε “Κανένα” και βάλτε το VFO TX σε LSB/LSB-D στον πομποδέκτη), αλλιώς οι τόνοι FT8 φτάνουν ανεστραμμένοι.</translation>
     </message>
+    <message>
+        <source>Rename profile</source>
+        <translation>Μετονομασία προφίλ</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>Το νέο προφίλ είναι αντίγραφο του προφίλ σε χρήση.</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>Μετάβαση σε αυτό τώρα και μετά επιλογή του ραδιοφώνου και του ήχου του στις Ρυθμίσεις</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>Το όνομα δεν μπορεί να περιέχει / ή \.</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>Ο συντονιστής κεραίας λειτουργεί: περιμένετε να τελειώσει πριν αλλάξετε προφίλ</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>Το Multi Answer κάνει QSO με μερικούς σταθμούς: περιμένετε να τελειώσει, ή απενεργοποιήστε το, πριν αλλάξετε προφίλ</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>Απενεργοποιήστε το Κυνήγι W&amp;P+ πριν αλλάξετε προφίλ</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>Απενεργοποιήστε το κλείδωμα κλήσης πριν αλλάξετε προφίλ</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>Γίνεται εισαγωγή QSO: περιμένετε να τελειώσει πριν αλλάξετε προφίλ</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>Κλείστε το ανοιχτό παράθυρο πριν αλλάξετε προφίλ</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>Αλλαγή προφίλ: %1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>Κλείσιμο του ραδιοφώνου και του ήχου…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>Άνοιγμα του προφίλ…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>Ανάγνωση των ρυθμίσεων…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>Εκκίνηση του ραδιοφώνου και του ήχου…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>Προφίλ: ραδιόφωνο, ήχος και ρυθμίσεις</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>Κάθε προφίλ έχει δικό του ραδιόφωνο, ήχο και ρυθμίσεις, καθώς και δικό του σήμα κλήσης και locator.</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>Σε χρήση</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Είσοδος ήχου</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>Μετάβαση σε αυτό το προφίλ</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>Νέο…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>Μετονομασία…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>Το προφίλ σε χρήση δεν μπορεί να διαγραφεί: μεταβείτε πρώτα σε άλλο.</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Δεν είναι δυνατή η εγγραφή του αρχείου ρυθμίσεων: δεν άλλαξε τίποτα.</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>Διαγραφή του προφίλ %1, μαζί με το ραδιόφωνο, τον ήχο και όλες τις ρυθμίσεις του;
+Αυτό δεν μπορεί να αναιρεθεί.</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>Δεν υπάρχει προφίλ με το όνομα %1. Το πρόγραμμα άνοιξε το τελευταίο που χρησιμοποιήθηκε: %2.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>Το MAP65 ή το QMAP είναι ακόμη ανοιχτό, αλλά το προφίλ %1 δεν του στέλνει κανένα σήμα.</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>Σήμα κλήσης και locator</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>Ραδιόφωνο, ήχος και ρυθμίσεις</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>Νέο, μετονομασία, διαγραφή…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>Ραδιόφωνο, ήχος και ρυθμίσεις: %1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>Προφίλ: σήμα κλήσης και locator, ή ραδιόφωνο, ήχος και ρυθμίσεις· οι αποκωδικοποιήσεις παραμένουν</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>Προφίλ</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>Όνομα προφίλ</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 τιμές θα εφαρμοστούν στην επόμενη εκκίνηση του NBMODES (κωδικοί, θέσεις παραθύρων, άλλα προφίλ, φάκελοι, θύρες ραδιοφώνου, κάρτες ήχου, σήμα κλήσης και locator δεν αλλάζουν). Συνέχεια;</translation>
+    </message>
+    <message>
+        <source>New profile</source>
+        <translation>Νέο προφίλ</translation>
+    </message>
+    <message>
+        <source>Edit profile</source>
+        <translation>Επεξεργασία προφίλ</translation>
+    </message>
+    <message>
+        <source>Grid locator</source>
+        <translation>Locator</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Εισαγάγετε ένα όνομα.</translation>
+    </message>
+    <message>
+        <source>That name is already used.</source>
+        <translation>Αυτό το όνομα χρησιμοποιείται ήδη.</translation>
+    </message>
+    <message>
+        <source>Enter a valid callsign.</source>
+        <translation>Εισαγάγετε ένα έγκυρο σήμα κλήσης.</translation>
+    </message>
+    <message>
+        <source>Enter a grid locator like JN35 or JN35ab.</source>
+        <translation>Εισαγάγετε ένα locator όπως JN35 ή JN35ab.</translation>
+    </message>
+    <message>
+        <source>Stop transmitting before changing profile</source>
+        <translation>Σταματήστε την εκπομπή πριν αλλάξετε προφίλ</translation>
+    </message>
+    <message>
+        <source>Turn off Enable Tx and Tune before changing profile</source>
+        <translation>Απενεργοποιήστε την Ενεργοποίηση TX και το Tune πριν αλλάξετε προφίλ</translation>
+    </message>
+    <message>
+        <source>A QSO is in progress: finish it or clear the DX call before changing profile</source>
+        <translation>Υπάρχει QSO σε εξέλιξη: ολοκληρώστε το ή καθαρίστε το DX Call πριν αλλάξετε προφίλ</translation>
+    </message>
+    <message>
+        <source>Close the Log QSO window before changing profile</source>
+        <translation>Κλείστε το παράθυρο Καταγραφή QSO πριν αλλάξετε προφίλ</translation>
+    </message>
+    <message>
+        <source>Log the finished QSO before changing profile</source>
+        <translation>Καταγράψτε το ολοκληρωμένο QSO πριν αλλάξετε προφίλ</translation>
+    </message>
+    <message>
+        <source>Profiles</source>
+        <translation>Προφίλ</translation>
+    </message>
+    <message>
+        <source>Your changes were not saved.</source>
+        <translation>Οι αλλαγές σας δεν αποθηκεύτηκαν.</translation>
+    </message>
+    <message>
+        <source>Delete profile</source>
+        <translation>Διαγραφή προφίλ</translation>
+    </message>
+    <message>
+        <source>Delete profile %1?</source>
+        <translation>Διαγραφή του προφίλ %1;</translation>
+    </message>
+    <message>
+        <source>Delete…</source>
+        <translation>Διαγραφή…</translation>
+    </message>
+    <message>
+        <source>New profile…</source>
+        <translation>Νέο προφίλ…</translation>
+    </message>
+    <message>
+        <source>Edit this profile…</source>
+        <translation>Επεξεργασία αυτού του προφίλ…</translation>
+    </message>
+    <message>
+        <source>Delete this profile…</source>
+        <translation>Διαγραφή αυτού του προφίλ…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Το Fox έχει ακόμη QSO σε εξέλιξη: ολοκληρώστε τα ή πατήστε «Επαναφορά» πριν αλλάξετε προφίλ</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Ορισμένα QSO αυτού του προφίλ περιμένουν ακόμη να σταλούν στο Wavelog, στο QRZ.com ή στο Club Log: δεν θα σταλούν. Παραμένουν στο log.</translation>
+    </message>
+    <message>
+        <source>Profile: %1</source>
+        <translation>Προφίλ: %1</translation>
+    </message>
+    <message>
+        <source>Profile 1</source>
+        <translation>Προφίλ 1</translation>
+    </message>
+    <message>
+        <source>New profile: name, callsign and grid locator</source>
+        <translation>Νέο προφίλ: όνομα, σήμα κλήσης και locator</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -20016,8 +20262,8 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>Οι αλλαγές ισχύουν μετά την επανεκκίνηση του WSJT-X. Κοινές για όλες τις διαμορφώσεις σταθμού σε αυτή την παρουσία.</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>Οι αλλαγές ισχύουν μετά την επανεκκίνηση του NBMODES. Κοινές για όλα τα προφίλ σε αυτή την παρουσία.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
@@ -20399,8 +20645,8 @@ quiet period when decoding is done.</source>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Κατά την έξοδο, να μη διατηρούνται τα DX Call και DX Grid: είναι κενά στην επόμενη εκκίνηση. Η αλλαγή διαμόρφωσης επανεκκινεί το πρόγραμμα, οπότε αδειάζουν και τότε.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Κατά την έξοδο, να μη διατηρούνται τα DX Call και DX Grid: είναι κενά στην επόμενη εκκίνηση. Η μετάβαση σε προφίλ με δικό του ραδιόφωνο, ήχο και ρυθμίσεις ανοίγει ξανά το παράθυρο, οπότε αδειάζουν και τότε.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -22740,6 +22986,10 @@ Right click for insert and delete options.</source>
         <location filename="../Configuration.ui" line="5699"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Discard (Cancel) or apply (OK) configuration changes including&lt;/p&gt;&lt;p&gt;resetting the radio interface and applying any soundcard changes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Απόρριψη (Ακύρωση) ή εφαρμογή (OK) των αλλαγών διαμόρφωσης, συμπεριλαμβανομένης&lt;/p&gt;&lt;p&gt;της επαναφοράς της διασύνδεσης πομποδέκτη και της εφαρμογής τυχόν αλλαγών κάρτας ήχου&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Όταν κλείνετε το NBMODES και επιβεβαιώνετε την έξοδο, να σβήνει το ραδιόφωνο μέσω CAT. Ποτέ κατά την εκπομπή ή με ενεργοποιημένο TX, μετά από σφάλμα CAT ή κατάρρευση, όταν επανεκκινεί το CAT, κατά την αλλαγή προφίλ ή την ενημέρωση, ή όσο το NBMODES μοιράζεται το ραδιόφωνο (server Rigctl ή TCI). Hamlib και ενσωματωμένο CAT σε σειριακή θύρα ή USB· όχι TCI ή ραδιόφωνα δικτύου. Ανενεργό από προεπιλογή.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -27317,6 +27567,63 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Διπλό κλικ σε ένα χρώμα για επεξεργασία.&lt;/p&gt;&lt;p&gt;Δεξί κλικ για εισαγωγή ή διαγραφή χρωμάτων.&lt;/p&gt;&lt;p&gt;Τα χρώματα στο επάνω μέρος αντιστοιχούν σε ασθενή σήματα&lt;/p&gt;&lt;p&gt;και τα χρώματα στο κάτω μέρος σε ισχυρά&lt;/p&gt;&lt;p&gt;σήματα. Μπορείτε να έχετε έως 256 χρώματα.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMenuTips</name>
+    <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>Δύο είδη προφίλ: μόνο σήμα κλήσης και locator, ή ραδιόφωνο, ήχος και όλες οι ρυθμίσεις.</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>Αυτά τα προφίλ αλλάζουν αμέσως μόνο το σήμα κλήσης και το locator: το ραδιόφωνο, ο ήχος και οι ρυθμίσεις μένουν όπως είναι.</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>Αυτά τα προφίλ αλλάζουν τα πάντα: ραδιόφωνο, ήχο, ρυθμίσεις, σήμα κλήσης και locator. Το παράθυρο κλείνει και ανοίγει ξανά σε λίγα δευτερόλεπτα.</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>Χρησιμοποιεί το σήμα κλήσης και το locator αυτού του προφίλ. Το ραδιόφωνο και ο ήχος δεν αλλάζουν.</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>Η λίστα των προφίλ με ραδιόφωνο, ήχο και ρυθμίσεις: δημιουργία, μετονομασία ή διαγραφή.</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>Εφαρμόζει το ραδιόφωνο, τον ήχο και όλες τις ρυθμίσεις αυτού του προφίλ. Οι αποκωδικοποιήσεις στην οθόνη παραμένουν.</translation>
+    </message>
+    <message>
+        <source>Creates another profile, for example portable or a special callsign.</source>
+        <translation>Δημιουργεί ένα ακόμη προφίλ, για παράδειγμα για φορητή λειτουργία ή για ειδικό σήμα κλήσης.</translation>
+    </message>
+    <message>
+        <source>Changes name and callsign of the profile in use.</source>
+        <translation>Αλλάζει το όνομα και το σήμα κλήσης του προφίλ σε χρήση.</translation>
+    </message>
+    <message>
+        <source>Deletes the profile in use, after a confirmation.</source>
+        <translation>Διαγράφει το προφίλ σε χρήση, μετά από επιβεβαίωση.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmViewCfg</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>Προφίλ σε χρήση: %1</translation>
+    </message>
+    <message>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>Προφίλ που ζητήθηκε με --config: %1 (δεν εφαρμόζεται από το --view-cfg)</translation>
+    </message>
+</context>
+<context>
+    <name>NbmStationCheck</name>
+    <message>
+        <source>Profile in use</source>
+        <translation>Προφίλ σε χρήση</translation>
     </message>
 </context>
 </TS>

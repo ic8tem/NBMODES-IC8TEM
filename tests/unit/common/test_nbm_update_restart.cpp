@@ -180,6 +180,26 @@ private slots:
     QCOMPARE (QSettings (ini, QSettings::IniFormat).value ("NBM/Update/Pending").toString (), QStringLiteral ("1.11.0"));
   }
 
+  // IC8TEM-Claude (22/12, voce 650): profilo in uso senza nominativo, ma un altro ce l'ha: non sono impostazioni di serie
+  void anotherProfileHasTheCall ()
+  {
+    QTemporaryDir dir;
+    QString const ini = dir.filePath ("NBMODES-IC8TEM.ini");
+    write (ini, kMine);
+    QVERIFY (saveBeforeUpdate (ini));
+    {
+      QFile::remove (ini);
+      QSettings s {ini, QSettings::IniFormat};
+      s.setValue ("Configuration/Rig", "None");
+      s.setValue ("MultiSettings/CurrentName", "Prova");
+      s.setValue ("MultiSettings/Casa/Configuration/MyCall", "K1ABC");
+    }
+    QCOMPARE (callsignIn (ini), QStringLiteral ("K1ABC"));
+    auto const found = read (ini);
+    QCOMPARE (recoverAfterUpdate (ini, kNow).what, Recover::IniGood);
+    QCOMPARE (read (ini), found);
+  }
+
   // .ini sparito (la voce 499 non lo rimette: puo' essere tolto apposta; qui c'e' un aggiornamento in corso)
   void missingIniRestored ()
   {

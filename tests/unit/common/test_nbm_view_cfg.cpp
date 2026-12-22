@@ -125,7 +125,7 @@ private slots:
 
     auto const lines = nbm::viewcfg::lines (in);
     QCOMPARE (findLine (lines, QStringLiteral ("Instance: ")), QStringLiteral ("Instance: hf"));
-    QCOMPARE (findLine (lines, QStringLiteral ("Configuration in use: ")), QStringLiteral ("Configuration in use: Contest"));
+    QCOMPARE (findLine (lines, QStringLiteral ("Profile in use: ")), QStringLiteral ("Profile in use: Contest"));
     QCOMPARE (findLine (lines, QStringLiteral ("Callsign: ")), QStringLiteral ("Callsign: IC8TEM"));
     QCOMPARE (findLine (lines, QStringLiteral ("Locator: ")), QStringLiteral ("Locator: JN70"));
     QCOMPARE (findLine (lines, QStringLiteral ("Radio (CAT): ")), QStringLiteral ("Radio (CAT): Icom IC-7300"));
@@ -142,7 +142,7 @@ private slots:
     QVERIFY (olderAt > 0);
     QCOMPARE (lines.value (olderAt + 1), findLine (lines, QStringLiteral ("Error reports (crashes): ")));   // subito prima degli errori
     QVERIFY (findLine (lines, QStringLiteral ("Verbose log: ")).endsWith (QStringLiteral ("(not created yet)")));
-    QVERIFY (findLine (lines, QStringLiteral ("Configuration asked with --config: ")).isEmpty ());
+    QVERIFY (findLine (lines, QStringLiteral ("Profile asked with --config: ")).isEmpty ());
     QVERIFY (!lines.contains (QStringLiteral ("This instance has never been started: nothing has been created.")));
 
     // sola lettura: .ini identico, nessun file nuovo nei dati
@@ -153,10 +153,10 @@ private slots:
 
     // --config diverso da quello in uso: si dice che non e' applicato; uguale: nessuna riga
     in.configAsked = QStringLiteral ("Default");
-    QCOMPARE (findLine (nbm::viewcfg::lines (in), QStringLiteral ("Configuration asked with --config: ")),
-              QStringLiteral ("Configuration asked with --config: Default (not applied by --view-cfg)"));
+    QCOMPARE (findLine (nbm::viewcfg::lines (in), QStringLiteral ("Profile asked with --config: ")),
+              QStringLiteral ("Profile asked with --config: Default (not applied by --view-cfg)"));
     in.configAsked = QStringLiteral ("Contest");
-    QVERIFY (findLine (nbm::viewcfg::lines (in), QStringLiteral ("Configuration asked with --config: ")).isEmpty ());
+    QVERIFY (findLine (nbm::viewcfg::lines (in), QStringLiteral ("Profile asked with --config: ")).isEmpty ());
   }
 
   void tciRadio ()

@@ -2001,6 +2001,14 @@ target_link_libraries (test_nbm_subprofiles Qt5::Test)
 add_test (NAME test_nbm_subprofiles COMMAND test_nbm_subprofiles)
 set_tests_properties (test_nbm_subprofiles PROPERTIES TIMEOUT 30)
 
+# IC8TEM-Claude (22/12, voce 650): profili completi (radio, audio e impostazioni): elenco, nomi, rifiuti, --config con --rig-name
+add_executable (test_nbm_full_profiles test_nbm_full_profiles.cpp)
+target_include_directories (test_nbm_full_profiles PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_full_profiles PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+target_link_libraries (test_nbm_full_profiles Qt5::Test)
+add_test (NAME test_nbm_full_profiles COMMAND test_nbm_full_profiles)
+set_tests_properties (test_nbm_full_profiles PROPERTIES TIMEOUT 30)
+
 # IC8TEM-Claude (16/12, voci 405 e 420): nbm::shown con la scheda dei comandi nascosta dalla vista
 add_executable (test_nbm_shown test_nbm_shown.cpp)
 target_include_directories (test_nbm_shown PRIVATE ${CMAKE_SOURCE_DIR})

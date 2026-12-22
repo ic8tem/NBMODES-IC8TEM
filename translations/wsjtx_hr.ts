@@ -1913,12 +1913,12 @@ Vraćeni Hamlib koristit će se nakon ponovnog pokretanja</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>Adresa i port TCI poslužitelja za ovu konfiguraciju.
+        <translation>Adresa i port TCI poslužitelja za ovaj profil.
 Prazno = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Dodajte #2 za korištenje drugog prijemnika (npr. localhost:40001#2).
@@ -3390,6 +3390,10 @@ Pogreška: %2 - %3</translation>
         <location filename="../widgets/displaytext.cpp" line="649"/>
         <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
         <translation>⚠ Sumnjiv redak: u meteor scatter tekstualnim načinima rada (bez provjere pogrešaka) redak s manje od dva pozivna znaka često je šum. Samo je označen, nikad uklonjen: provjerite ga prije odgovora.</translation>
+    </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>Ovaj je redak iz prethodno korištenog profila: preuzima se samo pozivni znak, ništa se ne odašilje.</translation>
     </message>
 </context>
 <context>
@@ -19823,6 +19827,152 @@ Pokrenuti?</translation>
         <translation>Izbriši ovaj profil…</translation>
     </message>
     <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Fox još ima QSO-ove u tijeku: završite ih ili pritisnite „Poništi” prije promjene profila</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Neki QSO-ovi ovog profila još čekaju slanje na Wavelog, QRZ.com ili Club Log: neće biti poslani. Ostaju u logu.</translation>
+    </message>
+    <message>
+        <source>Rename profile</source>
+        <translation>Preimenuj profil</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>Novi profil je kopija profila koji je u upotrebi.</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>Prebaci odmah na njega, a zatim odaberi njegov radio i zvuk u Postavkama</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>Naziv ne smije sadržavati / ni \.</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>Antenski tuner upravo radi: pričekajte da završi prije promjene profila</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>Multi Answer upravo radi s nekim stanicama: pričekajte da završi ili ga isključite prije promjene profila</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>Isključite Lov W&amp;P+ prije promjene profila</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>Isključite čekanje pozivnog znaka prije promjene profila</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>QSO-ovi se uvoze: pričekajte da uvoz završi prije promjene profila</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>Zatvorite otvoreni prozor prije promjene profila</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>Promjena profila: %1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>Zatvaranje radija i zvuka…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>Otvaranje profila…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>Čitanje postavki…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>Pokretanje radija i zvuka…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>Profili: radio, zvuk i postavke</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>Svaki profil ima vlastiti radio, zvuk i postavke te vlastiti pozivni znak i lokator.</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>U upotrebi</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Audio ulaz</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>Prebaci na ovaj profil</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>Novi…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>Preimenuj…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>Profil u upotrebi ne može se izbrisati: najprije prijeđite na drugi.</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Datoteka postavki ne može se zapisati: ništa nije promijenjeno.</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>Izbrisati profil %1, s njegovim radijem, zvukom i svim postavkama?
+Ovo se ne može poništiti.</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>Ne postoji profil s nazivom %1. Program je otvorio posljednji korišteni: %2.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>MAP65 ili QMAP još je otvoren, ali mu profil %1 ne šalje nikakav signal.</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>Pozivni znak i lokator</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>Radio, zvuk i postavke</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>Novi, preimenuj, izbriši…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>Radio, zvuk i postavke: %1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>Profil: pozivni znak i lokator ili radio, zvuk i postavke; dekodiranja ostaju</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>Profil</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>Naziv profila</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
         <source>Profile 1</source>
         <translation>Profil 1</translation>
@@ -20079,8 +20229,8 @@ Pokrenuti?</translation>
         <translation>U %1 nisu pronađene postavke</translation>
     </message>
     <message>
-        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other configurations, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
-        <translation>%1 vrijednosti primijenit će se pri sljedećem pokretanju NBMODES-a (lozinke, položaji prozora, druge konfiguracije, mape, priključci radija, zvučne kartice, pozivni znak i lokator se ne diraju). Nastaviti?</translation>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 vrijednosti primijenit će se pri sljedećem pokretanju NBMODES-a (lozinke, položaji prozora, drugi profili, mape, priključci radija, zvučne kartice, pozivni znak i lokator se ne diraju). Nastaviti?</translation>
     </message>
     <message>
         <source>Close and restart NBMODES to apply the settings.</source>
@@ -24737,8 +24887,8 @@ Primjer: radio na 144 MHz za prikaz 10368 MHz -&gt; pomak -10224 MHz.</translati
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>Promjene stupaju na snagu nakon ponovnog pokretanja programa NBMODES. Zajedničko za sve konfiguracije postaje u ovoj instanci.</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>Promjene stupaju na snagu nakon ponovnog pokretanja programa NBMODES. Zajedničko za sve profile u ovoj instanci.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="20"/>
@@ -25106,8 +25256,8 @@ mirnom periodu kada se vrši dekodiranje.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pri izlazu ne čuvaj DX Znak i DX Lokator: pri sljedećem pokretanju bit će prazni. Promjena konfiguracije ponovno pokreće program, pa se i tada prazne.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Pri izlazu ne čuvaj DX Znak i DX Lokator: pri sljedećem pokretanju bit će prazni. Prelazak na profil s vlastitim radijem, zvukom i postavkama ponovno otvara prozor, pa se i tada prazne.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -27711,8 +27861,8 @@ Kliknite desnom tipkom miša za opcije umetanja i brisanja.</translation>
         <translation>Isključi radio pri zatvaranju</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching configuration or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kad zatvorite NBMODES i potvrdite izlaz, isključuje radio preko CAT-a. Nikad tijekom odašiljanja ili s omogućenim TX-om, nakon CAT pogreške ili rušenja, kad se CAT ponovno pokreće, pri promjeni konfiguracije ili ažuriranju, ili dok NBMODES dijeli radio (Rigctl ili TCI poslužitelj). Hamlib i izvorni CAT na serijskom ili USB priključku; ne TCI ni mrežni radiji. Zadano isključeno.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kad zatvorite NBMODES i potvrdite izlaz, isključuje radio preko CAT-a. Nikad tijekom odašiljanja ili s omogućenim TX-om, nakon CAT pogreške ili rušenja, kad se CAT ponovno pokreće, pri promjeni profila ili ažuriranju, ili dok NBMODES dijeli radio (Rigctl ili TCI poslužitelj). Hamlib i izvorni CAT na serijskom ili USB priključku; ne TCI ni mrežni radiji. Zadano isključeno.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2860"/>
@@ -34206,13 +34356,13 @@ Sada ručno prebacite radio na prijem (ili ga isključite).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
-        <source>Configuration in use: %1</source>
-        <translation>Konfiguracija u upotrebi: %1</translation>
+        <source>Profile in use: %1</source>
+        <translation>Profil u upotrebi: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
-        <source>Configuration asked with --config: %1 (not applied by --view-cfg)</source>
-        <translation>Konfiguracija zatražena s --config: %1 (--view-cfg je ne primjenjuje)</translation>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>Profil zatražen s --config: %1 (--view-cfg ga ne primjenjuje)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
@@ -34344,8 +34494,8 @@ Sada ručno prebacite radio na prijem (ili ga isključite).</translation>
     <name>NbmStationCheck</name>
     <message>
         <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
-        <source>Configuration in use</source>
-        <translation>Konfiguracija u upotrebi</translation>
+        <source>Profile in use</source>
+        <translation>Profil u upotrebi</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
@@ -37443,6 +37593,30 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
     <message>
         <source>Deletes the profile in use, after a confirmation.</source>
         <translation>Briše profil u upotrebi, nakon potvrde.</translation>
+    </message>
+    <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>Dvije vrste profila: samo pozivni znak i lokator ili radio, zvuk i sve postavke.</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>Ovi profili odmah mijenjaju samo pozivni znak i lokator: radio, zvuk i postavke ostaju kakvi jesu.</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>Ovi profili mijenjaju sve: radio, zvuk, postavke, pozivni znak i lokator. Prozor se zatvara i ponovno otvara za nekoliko sekundi.</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>Koristi pozivni znak i lokator ovog profila. Radio i zvuk se ne mijenjaju.</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>Popis profila s radijem, zvukom i postavkama: izradite, preimenujte ili izbrišite profil.</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>Mijenja radio, zvuk i sve postavke u one iz ovog profila. Dekodiranja na zaslonu ostaju.</translation>
     </message>
     <message>
         <source>Opens the Configurations: create, copy, rename and delete them.</source>

@@ -1908,12 +1908,12 @@ Den återställda Hamlib används efter omstart</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>Adress och port till TCI-servern för denna konfiguration.
+        <translation>Adress och port till TCI-servern för denna profil.
 Tomt = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Lägg till #2 för att använda den andra mottagaren (t.ex. localhost:40001#2).
@@ -3382,6 +3382,10 @@ Fel: %2 - %3</translation>
         <location filename="../widgets/displaytext.cpp" line="649"/>
         <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
         <translation>⚠ Misstänkt rad: i meteorscatter-textmoderna (ingen felkontroll) är en rad med färre än två anropssignaler ofta brus. Den markeras bara, tas aldrig bort: kontrollera den innan du svarar.</translation>
+    </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>Den här raden är från den tidigare profilen: bara anropssignalen hämtas, inget sänds.</translation>
     </message>
 </context>
 <context>
@@ -19807,6 +19811,152 @@ Starta?</translation>
         <translation>Ta bort den här profilen…</translation>
     </message>
     <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Fox har fortfarande pågående QSO: avsluta dem, eller tryck på Återställ, innan du byter profil</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Några av profilens QSO väntar fortfarande på att skickas till Wavelog, QRZ.com eller Club Log: de kommer inte att skickas. De finns kvar i loggen.</translation>
+    </message>
+    <message>
+        <source>Rename profile</source>
+        <translation>Byt namn på profil</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>Den nya profilen är en kopia av den som används.</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>Byt till den nu och välj sedan dess radio och ljud i Inställningar</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>Namnet får inte innehålla / eller \.</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>Antenntunern arbetar: vänta tills den är klar innan du byter profil</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>Multi Answer kör några stationer: vänta tills det är klart, eller stäng av det, innan du byter profil</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>Stäng av Jakt W&amp;P+ innan du byter profil</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>Stäng av anropsvakten innan du byter profil</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>QSO:n importeras: vänta tills det är klart innan du byter profil</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>Stäng det öppna fönstret innan du byter profil</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>Byter profil: %1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>Kopplar från radion och ljudet…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>Öppnar profilen…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>Läser inställningarna…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>Startar radion och ljudet…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>Profiler: radio, ljud och inställningar</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>Varje profil har egen radio, eget ljud och egna inställningar, samt egen anropssignal och lokator.</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>Används</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Ljudingång</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>Byt till den här profilen</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>Ny…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>Byt namn…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>Profilen som används kan inte tas bort: byt till en annan först.</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Det går inte att skriva inställningsfilen: inget har ändrats.</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>Ta bort profilen %1, med dess radio, ljud och alla inställningar?
+Det går inte att ångra.</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>Det finns ingen profil med namnet %1. Programmet öppnade den senast använda: %2.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>MAP65 eller QMAP är fortfarande öppet, men profilen %1 skickar ingen signal till det.</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>Anropssignal och lokator</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>Radio, ljud och inställningar</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>Ny, byt namn, ta bort…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>Radio, ljud och inställningar: %1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>Profil: anropssignal och lokator, eller radio, ljud och inställningar; avkodningarna finns kvar</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>Profil</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>Profilnamn</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
         <source>Profile 1</source>
         <translation>Profil 1</translation>
@@ -20063,8 +20213,8 @@ Starta?</translation>
         <translation>Inga inställningar hittades i %1</translation>
     </message>
     <message>
-        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other configurations, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
-        <translation>%1 värden tillämpas vid nästa start av NBMODES (lösenord, fönsterpositioner, andra konfigurationer, mappar, radioportar, ljudkort, anropssignal och lokator berörs inte). Fortsätta?</translation>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 värden tillämpas vid nästa start av NBMODES (lösenord, fönsterpositioner, andra profiler, mappar, radioportar, ljudkort, anropssignal och lokator berörs inte). Fortsätta?</translation>
     </message>
     <message>
         <source>Close and restart NBMODES to apply the settings.</source>
@@ -24705,8 +24855,8 @@ Exempel: riggen på 144 MHz för att visa 10368 MHz -&gt; offset -10224 MHz.</tr
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>Ändringarna gäller efter omstart av WSJT-X. Delas mellan stationskonfigurationerna i denna instans.</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>Ändringarna gäller efter omstart av NBMODES. Delas av alla profiler i denna instans.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="20"/>
@@ -25075,8 +25225,8 @@ under den tysta perioden när avkodningen görs.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vid avslut behålls inte DX-anrop och DX-lokator: de är tomma vid nästa start. Byte av konfiguration startar om programmet, så då töms de också.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Vid avslut behålls inte DX-anrop och DX-lokator: de är tomma vid nästa start. Byte till en profil med egen radio, eget ljud och egna inställningar öppnar fönstret igen, så då töms de också.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -27670,8 +27820,8 @@ Högerklicka för att infoga och ta bort.</translation>
         <translation>Stäng av radion vid avslut</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching configuration or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;När du stänger NBMODES och bekräftar avslutet stängs radion av via CAT. Aldrig under en sändning eller med Tx aktiverad, efter ett CAT-fel eller en krasch, när CAT startar om, vid byte av konfiguration eller uppdatering, eller medan NBMODES delar radion (Rigctl- eller TCI-server). Hamlib och inbyggd CAT på seriell port eller USB-port; inte TCI eller nätverksradio. Av som standard.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;När du stänger NBMODES och bekräftar avslutet stängs radion av via CAT. Aldrig under en sändning eller med Tx aktiverad, efter ett CAT-fel eller en krasch, när CAT startar om, vid byte av profil eller uppdatering, eller medan NBMODES delar radion (Rigctl- eller TCI-server). Hamlib och inbyggd CAT på seriell port eller USB-port; inte TCI eller nätverksradio. Av som standard.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2860"/>
@@ -34161,13 +34311,13 @@ Koppla om radion till mottagning för hand (eller stäng av den) nu.</translatio
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
-        <source>Configuration in use: %1</source>
-        <translation>Konfiguration som används: %1</translation>
+        <source>Profile in use: %1</source>
+        <translation>Profil som används: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
-        <source>Configuration asked with --config: %1 (not applied by --view-cfg)</source>
-        <translation>Konfiguration begärd med --config: %1 (tillämpas inte av --view-cfg)</translation>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>Profil begärd med --config: %1 (tillämpas inte av --view-cfg)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
@@ -34299,8 +34449,8 @@ Koppla om radion till mottagning för hand (eller stäng av den) nu.</translatio
     <name>NbmStationCheck</name>
     <message>
         <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
-        <source>Configuration in use</source>
-        <translation>Konfiguration som används</translation>
+        <source>Profile in use</source>
+        <translation>Profil som används</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
@@ -37398,6 +37548,30 @@ Mitt suffix = %O   Hans suffix = %H   Skiljesiffra + mitt suffix = %SO   Skiljes
     <message>
         <source>Deletes the profile in use, after a confirmation.</source>
         <translation>Raderar profilen som används, efter en bekräftelse.</translation>
+    </message>
+    <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>Två sorters profiler: bara anropssignal och lokator, eller radio, ljud och alla inställningar.</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>De här profilerna byter bara anropssignal och lokator, direkt: radio, ljud och inställningar förblir som de är.</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>De här profilerna byter allt: radio, ljud, inställningar, anropssignal och lokator. Fönstret stängs och öppnas igen efter några sekunder.</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>Använder den här profilens anropssignal och lokator. Radio och ljud ändras inte.</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>Listan över profiler med radio, ljud och inställningar: skapa, byt namn på eller ta bort en.</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>Byter radio, ljud och alla inställningar till den här profilens. Avkodningarna på skärmen finns kvar.</translation>
     </message>
     <message>
         <source>Opens the Configurations: create, copy, rename and delete them.</source>

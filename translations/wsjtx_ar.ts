@@ -1568,12 +1568,12 @@
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>عنوان خادم TCI ومنفذه لهذا الإعداد.
+        <translation>عنوان خادم TCI ومنفذه لهذا الملف الشخصي.
 فارغ = localhost:40001.
 ExpertSDR3 / SunSDR: المنفذ 40001؛ Thetis: المنفذ 50001.
 أضف #2 لاستخدام المستقبل الثاني (مثلاً localhost:40001#2).
@@ -2816,6 +2816,10 @@ Error: %2 - %3</source>
         <location filename="../widgets/displaytext.cpp" line="205"/>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>المحطات التي تناديني، تبقى ظاهرة أثناء تمرير القائمة: انقر لإظهار السطر، وانقر نقراً مزدوجاً للرد</translation>
+    </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>هذا السطر من الملف الشخصي المستخدم سابقاً: يؤخذ النداء فقط ولا يُبث أي شيء.</translation>
     </message>
 </context>
 <context>
@@ -17256,6 +17260,248 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>مرحّل عاكس: يجب إرسال الوصلة الصاعدة بـ LSB (اضبط الإعدادات › الراديو › النمط على “لا شيء” وضع VFO الإرسال على LSB/LSB-D في الجهاز)، وإلا تصل نغمات FT8 مقلوبة.</translation>
     </message>
+    <message>
+        <source>Rename profile</source>
+        <translation>إعادة تسمية الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>الملف الشخصي الجديد نسخة من الملف الشخصي قيد الاستخدام.</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>التبديل إليه الآن، ثم اختيار الراديو والصوت الخاصين به في الإعدادات</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>لا يمكن أن يحتوي الاسم على / أو \.</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>موالف الهوائي يعمل: انتظر حتى ينتهي قبل تغيير الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>ما زال Multi Answer يُجري اتصالات مع بعض المحطات: انتظر حتى ينتهي، أو أوقفه، قبل تغيير الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>أوقف صيد W&amp;P+ قبل تغيير الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>أوقف قفل النداء قبل تغيير الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>جارٍ استيراد اتصالات QSO: انتظر حتى ينتهي الاستيراد قبل تغيير الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>أغلق النافذة المفتوحة قبل تغيير الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>جارٍ تغيير الملف الشخصي: %1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>جارٍ إغلاق الراديو والصوت…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>جارٍ فتح الملف الشخصي…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>جارٍ قراءة الإعدادات…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>جارٍ تشغيل الراديو والصوت…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>الملفات الشخصية: الراديو والصوت والإعدادات</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>لكل ملف شخصي راديو وصوت وإعدادات خاصة به، وكذلك نداء ومحدد خاصان به.</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>قيد الاستخدام</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>دخل الصوت</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>التبديل إلى هذا الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>جديد…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>إعادة تسمية…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>لا يمكن حذف الملف الشخصي قيد الاستخدام: بدّل أولاً إلى ملف شخصي آخر.</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>لا يمكن الكتابة في ملف الإعدادات: لم يتغير شيء.</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>هل تريد حذف الملف الشخصي %1 مع الراديو والصوت وكل الإعدادات الخاصة به؟
+لا يمكن التراجع عن ذلك.</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>لا يوجد ملف شخصي باسم %1. فتح البرنامج آخر ملف شخصي استُخدم: %2.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>ما زال MAP65 أو QMAP مفتوحاً، لكن الملف الشخصي %1 لا يرسل إليه أي إشارة.</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>النداء والمحدد</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>الراديو والصوت والإعدادات</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>جديد، إعادة تسمية، حذف…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>الراديو والصوت والإعدادات: %1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>الملف الشخصي: النداء والمحدد، أو الراديو والصوت والإعدادات؛ تبقى فكوك الترميز</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>اسم الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>سيتم تطبيق %1 قيمة في التشغيل التالي لـ NBMODES (لن تتغير كلمات المرور ومواضع النوافذ والملفات الشخصية الأخرى والمجلدات ومنافذ الراديو وبطاقات الصوت والنداء والمحدد). هل تريد المتابعة؟</translation>
+    </message>
+    <message>
+        <source>New profile</source>
+        <translation>ملف شخصي جديد</translation>
+    </message>
+    <message>
+        <source>Edit profile</source>
+        <translation>تحرير الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>Grid locator</source>
+        <translation>المحدد</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>أدخل اسماً.</translation>
+    </message>
+    <message>
+        <source>That name is already used.</source>
+        <translation>هذا الاسم مستخدم بالفعل.</translation>
+    </message>
+    <message>
+        <source>Enter a valid callsign.</source>
+        <translation>أدخل نداءً صالحاً.</translation>
+    </message>
+    <message>
+        <source>Enter a grid locator like JN35 or JN35ab.</source>
+        <translation>أدخل محدداً مثل JN35 أو JN35ab.</translation>
+    </message>
+    <message>
+        <source>Stop transmitting before changing profile</source>
+        <translation>أوقف الإرسال قبل تغيير الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>Turn off Enable Tx and Tune before changing profile</source>
+        <translation>أوقف تفعيل TX والضبط قبل تغيير الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>A QSO is in progress: finish it or clear the DX call before changing profile</source>
+        <translation>هناك اتصال QSO جارٍ: أنهِه أو امسح خانة DX Call قبل تغيير الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>Close the Log QSO window before changing profile</source>
+        <translation>أغلق نافذة تسجيل QSO قبل تغيير الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>Log the finished QSO before changing profile</source>
+        <translation>سجّل اتصال QSO المنتهي قبل تغيير الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>Profiles</source>
+        <translation>الملفات الشخصية</translation>
+    </message>
+    <message>
+        <source>Your changes were not saved.</source>
+        <translation>لم يتم حفظ تغييراتك.</translation>
+    </message>
+    <message>
+        <source>Delete profile</source>
+        <translation>حذف الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>Delete profile %1?</source>
+        <translation>هل تريد حذف الملف الشخصي %1؟</translation>
+    </message>
+    <message>
+        <source>Delete…</source>
+        <translation>حذف…</translation>
+    </message>
+    <message>
+        <source>New profile…</source>
+        <translation>ملف شخصي جديد…</translation>
+    </message>
+    <message>
+        <source>Edit this profile…</source>
+        <translation>تحرير هذا الملف الشخصي…</translation>
+    </message>
+    <message>
+        <source>Delete this profile…</source>
+        <translation>حذف هذا الملف الشخصي…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>لا يزال لدى Fox اتصالات QSO جارية: أنهِها أو اضغط «إعادة ضبط» قبل تغيير الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>بعض اتصالات QSO لهذا الملف الشخصي لا تزال تنتظر الإرسال إلى Wavelog أو QRZ.com أو Club Log: لن تُرسل. وتبقى في السجل.</translation>
+    </message>
+    <message>
+        <source>Profile: %1</source>
+        <translation>الملف الشخصي: %1</translation>
+    </message>
+    <message>
+        <source>Profile 1</source>
+        <translation>الملف الشخصي 1</translation>
+    </message>
+    <message>
+        <source>New profile: name, callsign and grid locator</source>
+        <translation>ملف شخصي جديد: الاسم والنداء والمحدد</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -20024,8 +20270,8 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>تسري التغييرات بعد إعادة تشغيل WSJT-X. مشتركة بين إعدادات المحطة في هذه النسخة.</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>تسري التغييرات بعد إعادة تشغيل NBMODES. مشتركة بين كل الملفات الشخصية في هذه النسخة.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
@@ -20407,8 +20653,8 @@ quiet period when decoding is done.</source>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;عند الخروج، لا تحتفظ بـ DX Call وDX Grid: سيكونان فارغين في التشغيل التالي. تبديل الإعداد يعيد تشغيل البرنامج، لذا يُفرّغان حينها أيضاً.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;عند الخروج، لا تحتفظ بـ DX Call وDX Grid: سيكونان فارغين في التشغيل التالي. التبديل إلى ملف شخصي له راديو وصوت وإعدادات خاصة به يفتح النافذة من جديد، لذا يُفرّغان حينها أيضاً.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -22748,6 +22994,10 @@ Right click for insert and delete options.</source>
         <location filename="../Configuration.ui" line="5699"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Discard (Cancel) or apply (OK) configuration changes including&lt;/p&gt;&lt;p&gt;resetting the radio interface and applying any soundcard changes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;تجاهل (إلغاء) أو تطبيق (OK) تغييرات الإعدادات بما في ذلك&lt;/p&gt;&lt;p&gt;إعادة ضبط واجهة الراديو وتطبيق أي تغييرات على بطاقة الصوت&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;عندما تغلق NBMODES وتؤكد الخروج، يُطفأ الراديو عبر CAT. لا يحدث ذلك أبداً أثناء الإرسال أو مع تفعيل TX، ولا بعد خطأ في CAT أو انهيار البرنامج، ولا عند إعادة تشغيل CAT، ولا عند تغيير الملف الشخصي أو التحديث، ولا عندما يشارك NBMODES الراديو (خادم Rigctl أو TCI). Hamlib وCAT المدمج على منفذ تسلسلي أو USB؛ وليس TCI ولا أجهزة الراديو عبر الشبكة. متوقف افتراضياً.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -27333,6 +27583,63 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;انقر نقراً مزدوجاً على لون لتحريره.&lt;/p&gt;&lt;p&gt;انقر بالزر الأيمن لإدراج ألوان أو حذفها.&lt;/p&gt;&lt;p&gt;الألوان في الأعلى تمثل الإشارات الضعيفة&lt;/p&gt;&lt;p&gt;والألوان في الأسفل تمثل الإشارات&lt;/p&gt;&lt;p&gt;القوية. يمكن أن يكون لديك حتى 256 لوناً.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMenuTips</name>
+    <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>نوعان من الملفات الشخصية: النداء والمحدد فقط، أو الراديو والصوت وكل الإعدادات.</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>تغيّر هذه الملفات الشخصية النداء والمحدد فقط، فوراً: يبقى الراديو والصوت والإعدادات كما هي.</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>تغيّر هذه الملفات الشخصية كل شيء: الراديو والصوت والإعدادات والنداء والمحدد. تُغلق النافذة وتُفتح من جديد خلال بضع ثوانٍ.</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>يستخدم نداء هذا الملف الشخصي ومحدده. لا يتغير الراديو ولا الصوت.</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>قائمة الملفات الشخصية مع الراديو والصوت والإعدادات: لإنشاء ملف شخصي أو إعادة تسميته أو حذفه.</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>يطبّق الراديو والصوت وكل الإعدادات الخاصة بهذا الملف الشخصي. تبقى فكوك الترميز على الشاشة.</translation>
+    </message>
+    <message>
+        <source>Creates another profile, for example portable or a special callsign.</source>
+        <translation>ينشئ ملفاً شخصياً آخر، مثلاً للتشغيل المحمول أو لنداء خاص.</translation>
+    </message>
+    <message>
+        <source>Changes name and callsign of the profile in use.</source>
+        <translation>يغيّر اسم الملف الشخصي قيد الاستخدام ونداءه.</translation>
+    </message>
+    <message>
+        <source>Deletes the profile in use, after a confirmation.</source>
+        <translation>يحذف الملف الشخصي قيد الاستخدام بعد التأكيد.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmViewCfg</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>الملف الشخصي قيد الاستخدام: %1</translation>
+    </message>
+    <message>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>الملف الشخصي المطلوب عبر --config: %1 (لا يطبّقه --view-cfg)</translation>
+    </message>
+</context>
+<context>
+    <name>NbmStationCheck</name>
+    <message>
+        <source>Profile in use</source>
+        <translation>الملف الشخصي قيد الاستخدام</translation>
     </message>
 </context>
 </TS>
