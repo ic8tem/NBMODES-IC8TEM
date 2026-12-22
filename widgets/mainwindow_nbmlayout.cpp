@@ -16,6 +16,8 @@
 #include "NbmMainMenu.hpp"   // IC8TEM-Claude 16/12, voce 400: un solo menu ☰ in tutte le viste
 #include "NbmCfgWrite.hpp"   // IC8TEM-Claude 19/12, voce 542: file nbm_*.cfg riscritti solo se cambiano
 #include "NbmDxped.hpp"   // IC8TEM-Claude (16/12, voce 402)
+#include "NbmEmeDt.hpp"   // IC8TEM-Claude (22/12, voce 558): righe JT65 di solo sincronismo fuori dal conto
+#include "nbm_eme_trx.hpp"
 #include "about.h"   // IC8TEM-Claude 10/12, voce 155: foto della finestra Informazioni (NBM_GRAB_ABOUT)
 #include "logqso.h"   // IC8TEM-Claude 16/12, voce 443: foto della finestra Log QSO (NBM_GRAB_LOGQSO)
 #include "ui_mainwindow.h"
@@ -21752,7 +21754,7 @@ Read-Host 'Premi Invio per chiudere'
 }
 
 // Temperatura di rumore di sistema (tr) per banda, per affinare la Dgrd della finestra Dati
-// astronomici nativa (default 80 K = WSJT-X e MSHV; il motore originale resta quello).
+// astronomici nativa (valori di serie in nbm_eme_trx.hpp; il motore originale resta quello).
 void MainWindow::nbmEmeTemps ()
 {
   struct B {char const * key; char const * label;};
@@ -21765,7 +21767,8 @@ void MainWindow::nbmEmeTemps ()
   auto * form = new QFormLayout {&d};
   auto * info = new QLabel {tr ("System noise temperature Trx (K) per band. Default 80 K, as in WSJT-X "
                                 "and MSHV; raise it on the higher bands for a more accurate Dgrd in the "
-                                "Astronomical Data window."), &d};
+                                "Astronomical Data window.")
+                            + QLatin1Char (' ') + tr ("On 70 cm the default is 60 K, on 23 cm 40 K."), &d};
   info->setWordWrap (true);
   form->addRow (info);
   QList<QDoubleSpinBox *> spins;
@@ -21775,7 +21778,7 @@ void MainWindow::nbmEmeTemps ()
       sp->setRange (10.0, 2000.0);
       sp->setDecimals (0);
       sp->setSuffix (" K");
-      sp->setValue (m_settings->value (QString {"NBM/EME/Trx/%1"}.arg (b.key), 80.0).toDouble ());
+      sp->setValue (nbm::emetrx::value (m_settings, b.key));   // voce 558: stessi valori di serie del calcolo
       sp->setProperty ("nbmKey", b.key);
       spins << sp;
       form->addRow (tr (b.label), sp);
@@ -21786,7 +21789,7 @@ void MainWindow::nbmEmeTemps ()
   connect (bb, &QDialogButtonBox::rejected, &d, &QDialog::reject);
   if (d.exec () != QDialog::Accepted) return;
   for (auto * sp : spins)
-    m_settings->setValue (QString {"NBM/EME/Trx/%1"}.arg (sp->property ("nbmKey").toString ()), sp->value ());
+    m_settings->setValue (nbm::emetrx::key (sp->property ("nbmKey").toString ()), sp->value ());
   LOG_INFO ("EME: temperature di rumore per banda aggiornate");
 }
 

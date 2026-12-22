@@ -63,13 +63,15 @@ contains
 
     if (ephemeris_result.eq.EPHEMERIS_INVALID_INPUT .or.             &
          ephemeris_result.eq.EPHEMERIS_UNAVAILABLE) go to 999
-    if (len_trim(AzElFileName) .eq. 0) go to 999
+! IC8TEM-Claude (22/12, voce 558): i valori del DX si azzerano prima di uscire senza file azel.dat. Prima la
+! correzione TX a meta' periodo (nessun file) usava il Doppler di un locatore finto quando mancava quello del DX
     if(len(trim(hisgrid)).eq.0) then  !If DX grid is blank, set these to zero:
        AzMoonB8=0
        ElMoonB8=0
        ndop=0
        width2=0
     endif
+    if (len_trim(AzElFileName) .eq. 0) go to 999
     imin=60*uth8
     isec=3600*uth8
     ih=uth8

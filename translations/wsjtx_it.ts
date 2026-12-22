@@ -16704,6 +16704,11 @@ Manda a Claude il file:
         <translation>Temperatura di rumore del sistema Trx (K) per banda. Predefinita 80 K, come in WSJT-X e MSHV; alzala sulle bande più alte per un Dgrd più preciso nella finestra Dati Astronomici.</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="21784"/>
+        <source>On 70 cm the default is 60 K, on 23 cm 40 K.</source>
+        <translation>Sui 70 cm il valore predefinito è 60 K, sui 23 cm 40 K.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15800"/>
         <source>EME is for 50 MHz and up.</source>
         <translation>L&apos;EME è per i 50 MHz e oltre.</translation>
