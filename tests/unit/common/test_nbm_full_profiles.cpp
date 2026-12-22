@@ -128,6 +128,7 @@ private Q_SLOTS:
     QCOMPARE (rig.value ("Rig").toString (), QString {"Icom IC-9700"});
     QVERIFY (keepDial (rig, "FT8", rig, "FT8", 144174000ull));
     QVERIFY (!keepDial (rig, "FT8", rig, "Q65", 144174000ull));                 // altro modo
+    QVERIFY (!keepDial (rig, "FreqCal", rig, "FreqCal", 10000000ull));          // riparte dal primo campione
     QVERIFY (!keepDial (rig, "FT8", rig, "FT8", QVariant {}));
     QVERIFY (!keepDial (rig, "FT8", rig, "FT8", 0));
     s.setValue ("Configuration/CATSerialPort", "COM8");

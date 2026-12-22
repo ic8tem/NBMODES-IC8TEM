@@ -211,12 +211,13 @@ namespace nbm
       return r;
     }
 
-    // la frequenza di adesso resta solo se la radio e il modo sono gli stessi: con un'altra radio o un altro modo vale
-    // quella salvata nel profilo (14,074 MHz non ha senso sulla radio dei 2 m ne' in MSK144)
+    // la frequenza di adesso resta solo se la radio e il modo sono gli stessi (14,074 MHz non ha senso sulla radio dei 2 m ne' in
+    // MSK144): se no succede come all'avvio del programma. FreqCal ricomincia sempre dal primo dei suoi campioni
     inline bool keepDial (QVariantMap const& rigBefore, QString const& modeBefore, QVariantMap const& rigNow, QString const& modeNow
                           , QVariant const& dial)
     {
-      return dial.toULongLong () > 0 && !modeBefore.isEmpty () && modeBefore == modeNow && rigBefore == rigNow;
+      return dial.toULongLong () > 0 && !modeBefore.isEmpty () && modeBefore == modeNow && modeNow != QLatin1String ("FreqCal")
+        && rigBefore == rigNow;
     }
 
     // QSO ancora da mandare a Wavelog, QRZ o Club Log: partono con indirizzo, chiave e nominativo del profilo in uso. Se nel profilo
