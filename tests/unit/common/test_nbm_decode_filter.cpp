@@ -555,7 +555,15 @@ private Q_SLOTS:
     for (auto const * what : {
           "return m_nbmFilter.hidesLines (m_config.filters_for_Wait_and_Pounce_only ()) && !nbmFilterAccepts (decoded);",
           "if (!m_nbmFilter.limitsPounce (m_config.filters_for_Wait_and_Pounce_only ()) || nbmFilterAccepts (decoded)) return false;",
-          "if (m_config.AlwaysPass () && decodeFilterDecision (decoded, false, nullptr).alwaysPassed) return false;",
+          // voce 599: «passa sempre» in un punto solo, cosi' vale per la vista, per Frequenza RX e per la scelta di chi chiamare
+          "newOnBand, nbmIsMsMode (), id.abbreviated_name) || nbmAlwaysPassWord (decoded); }",
+          "bool MainWindow::nbmAlwaysPassWord (DecodedText const& decoded) const { if (!m_config.AlwaysPass ()) return false; "
+            "DecodeOutputPlan::KeywordFilterContext words; words.mode = m_mode; words.specOp = m_specOp; "
+            "words.filterBySecondWord = m_config.filters_for_word2 (); words.alwaysPass = true; "
+            "words.passKeywords = m_config.pass_keywords (); return DecodeOutputPlan::alwaysPasses (decoded, words); }",
+          "if (!m_config.AlwaysPass () || m_specOp != SpecOp::NONE) return false; auto const words = m_config.pass_keywords (); "
+            "return m_config.filters_for_word2 () ? MessageFilter::startsWithAny (call, words) : MessageFilter::containsAny (call, words);",
+          "looked_up.dxcc.abbreviated_name) && !nbmAlwaysPassCall (dx)) continue;",
           "escluso dalla finestra Filtri, non lo chiamo (voce 576)\"); } return true; }",
           "line.keywordRejected = !decision.continueProcessing; line.hiddenByVisibility = decision.filtered; "
             "line.hiddenByFilters = nbmFilterHides (decoded); line.onlyForPounce = m_config.filters_for_Wait_and_Pounce_only (); "

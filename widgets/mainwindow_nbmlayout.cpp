@@ -102,6 +102,7 @@
 #include <limits>
 #include "DecodedMessageReaction.hpp"
 #include "DecodeClassification.hpp"
+#include "MessageFilter.hpp"   // voce 599: «passa sempre» per gli spot del cluster
 #include <QThread>
 #include <QComboBox>
 #include <QDialog>
@@ -16835,6 +16836,28 @@ bool MainWindow::nbmRxFrequencyHides (DecodedText const& decoded, bool hiddenByV
   return nbm::hiddenInRxFrequency (m_nbmFilter, line, [this, &decoded] {return nbmFilterAccepts (decoded);});
 }
 
+// IC8TEM-Claude (22/12, voce 599): chi e' scritto in «passa sempre» passa anche da paesi, quadrati e continenti (prima solo da
+// parole chiave, territori e gia' lavorati). La stessa regola delle parole chiave, senza rifare le altre scelte
+bool MainWindow::nbmAlwaysPassWord (DecodedText const& decoded) const
+{
+  if (!m_config.AlwaysPass ()) return false;
+  DecodeOutputPlan::KeywordFilterContext words;
+  words.mode = m_mode;
+  words.specOp = m_specOp;
+  words.filterBySecondWord = m_config.filters_for_word2 ();
+  words.alwaysPass = true;
+  words.passKeywords = m_config.pass_keywords ();
+  return DecodeOutputPlan::alwaysPasses (decoded, words);
+}
+
+// voce 599: la finestra Filtri vale anche per il cluster, dove uno spot porta solo il nominativo
+bool MainWindow::nbmAlwaysPassCall (QString const& call) const
+{
+  if (!m_config.AlwaysPass () || m_specOp != SpecOp::NONE) return false;
+  auto const words = m_config.pass_keywords ();
+  return m_config.filters_for_word2 () ? MessageFilter::startsWithAny (call, words) : MessageFilter::containsAny (call, words);
+}
+
 bool MainWindow::nbmFilterAccepts (DecodedText const& decoded)
 {
   if (nbmFilterAlwaysShown (decoded)) return true;
@@ -16856,7 +16879,8 @@ bool MainWindow::nbmFilterAccepts (DecodedText const& decoded)
   // voce 145: nei modi meteor scatter della finestra Filtri valgono solo i paesi (DXCC si'/no); continenti, «nascondi
   // il mio continente» e quadrati restano spenti come l'8/12 (voce 74, «deve scrivere tutto nella finestra principale»)
   return m_nbmFilter.accept (grid.left (4), QString {AD1CCty::continent (looked_up.continent)},
-                             id.name, id.primary_prefix, newOnBand, nbmIsMsMode (), id.abbreviated_name);
+                             id.name, id.primary_prefix, newOnBand, nbmIsMsMode (), id.abbreviated_name)
+    || nbmAlwaysPassWord (decoded);   // voce 599: si guarda solo se la riga sparirebbe
 }
 
 // IC8TEM-Claude (22/12, voce 576): la finestra Filtri toglie questa riga dalla vista? No con «decodifiche» spenta e con
@@ -16868,12 +16892,11 @@ bool MainWindow::nbmFilterHides (DecodedText const& decoded)
 
 // IC8TEM-Claude (22/12, voce 576): con «Wait and Pounce» o «solo per W&P…» accese chi risponde da solo ai CQ (W&P, Best
 // S+P, Caccia) salta le stazioni che la finestra Filtri nasconde. Toglie soltanto chiamate, non ne aggiunge mai. Le righe
-// per me e del DX in corso passano sempre; i nominativi scelti dall'operatore (coda, Ricercati, aggancio) non passano di qui
+// per me, del DX in corso e con una parola di «passa sempre» passano sempre; i nominativi scelti dall'operatore (coda,
+// Ricercati, aggancio) non passano di qui
 bool MainWindow::nbmFilterSkipsCall (DecodedText const& decoded, char const * who)
 {
   if (!m_nbmFilter.limitsPounce (m_config.filters_for_Wait_and_Pounce_only ()) || nbmFilterAccepts (decoded)) return false;
-  // revisione: una stazione scritta in «passa sempre» si chiama comunque, come prima della pillola
-  if (m_config.AlwaysPass () && decodeFilterDecision (decoded, false, nullptr).alwaysPassed) return false;
   // una riga di registro ogni 5 minuti per stazione, come la Caccia
   static QHash<QString, qint64> logged;
   auto const now = QDateTime::currentMSecsSinceEpoch ();
@@ -17836,7 +17859,8 @@ void MainWindow::nbmClusterRefresh ()
       if (m_nbmFilter.enabled && m_nbmFilter.forCluster
           && !m_nbmFilter.accept (grid.left (4), QString {AD1CCty::continent (looked_up.continent)},
                                   looked_up.dxcc.name, looked_up.dxcc.primary_prefix, isNew, false,
-                                  looked_up.dxcc.abbreviated_name))
+                                  looked_up.dxcc.abbreviated_name)
+          && !nbmAlwaysPassCall (dx))   // voce 599
         continue;
       bool const lotw = m_config.lotw_users ().user (dx);
       rows.append ({QStringList {s[0].toDateTime ().toString ("hh:mm"), QString::number (s[1].toDouble (), 'f', 1), dx, grid,

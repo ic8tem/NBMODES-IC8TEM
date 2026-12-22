@@ -44,9 +44,9 @@
   - **596** (bassa, alla 557): Spot a PSK Reporter sulla banda sbagliata (I/Q diretto dell'IC-7610, copia in solo ascolto, TCI caduto); I/Q che non parte con la radio accesa da NBMODES. DA FARE.
 - **Trovati dalla 561 lavorando sulle segnalazioni di IK0NHT** (22/12), alla 561:
   - **597**: la linguetta «Avvisi sonori» delle Impostazioni promette suoni che non arrivano mai (dal 5/12, IC8TEM: «avvisi sonori mai»): si toglie. DA FARE.
-  - **598**: manuale italiano: Alt+C cancella le righe e Alt+R cerca il nominativo, non quello che c'è scritto. I tasti restano come sono. DA FARE.
-  - **599**: finestra Filtri: «passa sempre» non salva una stazione da paesi, quadrati e continenti. DA FARE.
-  - **600**: finestra Filtri: con i continenti scelti spariscono anche le stazioni senza paese noto (marittimi mobili, prefissi nuovi). DA FARE.
+  - **598**: manuale italiano: Alt+C cancella le righe e Alt+R cerca il nominativo, non quello che c'è scritto. I tasti restano come sono. FATTA il 22/12 (manuale, ramo claude/v561-ik0nht-11fdcb).
+  - **599**: finestra Filtri: «passa sempre» non salva una stazione da paesi, quadrati e continenti. FATTA il 22/12 (ramo claude/v561-ik0nht-11fdcb).
+  - **600**: finestra Filtri: con i continenti scelti spariscono anche le stazioni senza paese noto (marittimi mobili, prefissi nuovi). FATTA il 22/12 (ramo claude/v561-ik0nht-11fdcb).
 - **Controllo prima di pubblicare la 1.13** (trovato dalla 563): la 1.11.0 e la 1.12.0 rifiutano i pacchetti di aggiornamento oltre 200 MiB (209,7 MB). Quello x64 è passato da 112,2 MB (1.10.0) a 155,5 MB (1.11.0) a 180,2 MB (1.12.0): se supera il limite nessuno si aggiorna più da solo. I 24 MB della 1.12.0 sono i driver della voce 537: `CMake/Install.cmake` mette in ogni pacchetto Windows sia `setup32.exe` sia `setup64.exe` di Icom e i CP210x di tutte le architetture. Nel pacchetto x64 bastano quelli a 64 bit (circa 13 MB in meno, nessuna funzione tolta); in quello x86 servono tutti e due, perché NBMODES a 32 bit gira anche su Windows a 64 bit. Da capire i 43 MB della 1.11.0. Lo fa la 566.
 
 ## Per la 1.12.0 (deciso da IC8TEM il 18/12)

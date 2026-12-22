@@ -314,6 +314,28 @@ namespace DecodeOutputPlan
     return decision;
   }
 
+  // la parola che decide con «guarda solo il nominativo di chi chiama»
+  static QString callerWord(QString const& text, QString const& mode)
+  {
+    int const payloadOffset = mode == "FT8" || mode == "FT4"
+      || mode == "Q65" || mode == "FST4" ? 24 : 22;
+    auto const words = text.mid(payloadOffset).split(" ", SkipEmptyParts);
+    if (words.size() < 2) return "___";
+    if (words[1].length() == 2 && words[1].contains(QRegularExpression {"\\w\\w"}))
+      return words.size() > 2 ? words[2] : "___";
+    if (text.contains(";")) return words.size() > 3 ? words[3] : "___";
+    return words[1];
+  }
+
+  bool alwaysPasses(DecodedText const& message, KeywordFilterContext const& context)
+  {
+    if (!context.alwaysPass || context.specOp != SpecOp::NONE) return false;
+    QString const text = message.string().replace("<", "").replace(">", "");
+    return context.filterBySecondWord
+      ? MessageFilter::startsWithAny(callerWord(text, context.mode), context.passKeywords)
+      : MessageFilter::containsAny(text, context.passKeywords);
+  }
+
   KeywordFilterDecision decideKeywordFilter(DecodedText const& message,
                                             KeywordFilterContext const& context)
   {
@@ -322,34 +344,19 @@ namespace DecodeOutputPlan
     QString const text = message.string().replace("<", "").replace(">", "");
 
     QString selectedWord;
-    bool passMatch = false;
     bool blacklistMatch = false;
     bool whitelistMiss = false;
     if (context.filterBySecondWord) {
-      int const payloadOffset = context.mode == "FT8" || context.mode == "FT4"
-        || context.mode == "Q65" || context.mode == "FST4" ? 24 : 22;
-      auto const words = text.mid(payloadOffset).split(" ", SkipEmptyParts);
-      if (words.size() < 2) {
-        selectedWord = "___";
-      } else if (words[1].length() == 2
-                 && words[1].contains(QRegularExpression {"\\w\\w"})) {
-        selectedWord = words.size() > 2 ? words[2] : "___";
-      } else if (text.contains(";")) {
-        selectedWord = words.size() > 3 ? words[3] : "___";
-      } else {
-        selectedWord = words[1];
-      }
-      passMatch = MessageFilter::startsWithAny(selectedWord, context.passKeywords);
+      selectedWord = callerWord(text, context.mode);
       blacklistMatch = MessageFilter::startsWithAny(selectedWord, context.blacklistKeywords);
       whitelistMiss = !MessageFilter::startsWithAny(selectedWord, context.whitelistKeywords);
     } else {
-      passMatch = MessageFilter::containsAny(text, context.passKeywords);
       blacklistMatch = MessageFilter::containsAny(text, context.blacklistKeywords);
       whitelistMiss = !MessageFilter::containsAny(text, context.whitelistKeywords);
     }
     decision.selectedWord = selectedWord;
 
-    decision.alwaysPassed = context.specOp == SpecOp::NONE && context.alwaysPass && passMatch;
+    decision.alwaysPassed = alwaysPasses(message, context);
     if (decision.alwaysPassed) return decision;
 
     bool rejectedByList = false;
