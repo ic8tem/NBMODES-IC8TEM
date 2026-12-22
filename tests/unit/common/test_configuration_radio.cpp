@@ -195,7 +195,8 @@ class TestConfigurationRadio final : public QObject
   Configuration::impl& dialog () { return *configuration_->m_; }
   Ui::configuration_dialog& ui () { return *dialog ().ui_; }
 
-  bool openFrequencySession ()
+  // apre il CAT sul simulatore TCI senza aspettare che risponda
+  bool startFrequencySession ()
   {
     auto& session = *session_;
     ui ().rig_combo_box->setCurrentText ("TCI-client1");
@@ -206,7 +207,13 @@ class TestConfigurationRadio final : public QObject
     ui ().CAT_poll_interval_spin_box->setValue (0);
     dialog ().rig_params_ = dialog ().gather_rig_data ();
     dialog ().rig_is_dummy_ = false;
-    if (!dialog ().open_rig ()) return false;
+    return dialog ().open_rig ();
+  }
+
+  bool openFrequencySession ()
+  {
+    if (!startFrequencySession ()) return false;
+    auto& session = *session_;
     session.frequency.setConnectionGeneration (configuration_->frequency_generation ());
     return session.server.wait_for ([&] { return session.previous.online || !session.failures.isEmpty (); }, 7000)
       && session.previous.online && session.failures.isEmpty ();
@@ -887,7 +894,7 @@ private slots:
     QVERIFY (configuration_->frequency_generation () > oldGeneration);
     QVERIFY (s.server.wait_for ([&] {
       return configuration_->radio_mode_yielded () && s.previous.rx == externalDial;
-    }, 3000));
+    }, 8000));   // voce 510: USB con DATA nelle Impostazioni vale solo dopo 3 s senza altre letture
     QCOMPARE (s.results.size (), resultsAfterClose);
     QVERIFY (!configuration_->radio_mode_ready ());
     QVERIFY (s.frequency.recoveryRequired ());
@@ -946,6 +953,81 @@ private slots:
     QVERIFY (openFrequencySession ());
     QVERIFY (s.server.wait_for ([&] { return configuration_->radio_mode_ready () && s.appliedMode == "digu"; }, 4000));
     QVERIFY (s.failures.isEmpty ());
+  }
+
+  // IC8TEM-Claude (22/12, voce 591): PTT e Tune chiesti mentre la radio si sta aprendo restavano in coda: appena rispondeva
+  // andava in TX sulla sua frequenza (7,150), con un'altra a video. Ora si rifiutano finche' non ha dato la sua frequenza
+  void pttWaitsForTheRadioFrequency ()
+  {
+    dialog ().data_mode_ = Configuration::data_mode_none;
+    session_.reset (new FrequencySession {*configuration_});
+    auto& s = *session_;
+    s.appliedRx = s.appliedTx = 7150000;
+    QVERIFY (s.server.listen ());
+    QVERIFY (startFrequencySession ());
+    QVERIFY (configuration_->radio_mode_ready ());        // «Modo: Nessuno»: il modo non ferma la TX
+    QVERIFY (configuration_->is_transceiver_online ());   // vero gia' durante il tentativo
+    configuration_->transceiver_period (15.);   // come la finestra: il primo comando dopo l'apertura porta il periodo, non il PTT
+    configuration_->transceiver_ptt (true);
+    auto const txAsked = [&s] {
+      for (auto const& message : s.server.messages (TciSimServer::Direction::ClientToServer, "trx"))
+        if (message.args.size () >= 2 && message.args.at (1).startsWith ("true")) return true;
+      return false;
+    };
+    s.server.wait_for ([&] { return configuration_->rig_frequency_known () || txAsked (); }, 7000);
+    QVERIFY (!s.server.wait_for (txAsked, 1500));
+    QVERIFY (configuration_->rig_frequency_known ());
+    QVERIFY (!s.activity.rigPtt);
+    // la radio ha risposto: da qui la TX parte come sempre
+    configuration_->transceiver_ptt (true);
+    QVERIFY (s.server.wait_for ([&] { return s.activity.rigPtt; }, 3000));
+    configuration_->transceiver_ptt (false);
+    QVERIFY (s.server.wait_for ([&] { return !s.activity.rigPtt; }, 3000));
+    QVERIFY (s.failures.isEmpty ());
+  }
+
+  // voce 591: come sopra per l'accordatore e il Tune via TCI
+  void tuneWaitsForTheRadioFrequency ()
+  {
+    dialog ().data_mode_ = Configuration::data_mode_none;
+    session_.reset (new FrequencySession {*configuration_});
+    QVERIFY (session_->server.listen ());
+    QVERIFY (startFrequencySession ());
+    configuration_->transceiver_tune (true);
+    QVERIFY (!dialog ().cached_rig_state_.tune ());
+    QVERIFY (session_->server.wait_for ([&] { return configuration_->rig_frequency_known (); }, 7000));
+    configuration_->transceiver_tune (true);
+    QVERIFY (dialog ().cached_rig_state_.tune ());
+    configuration_->transceiver_tune (false);
+  }
+
+  // voce 591: chi lavora senza radio («None») trasmette subito, senza aspettare niente; anche quando «None» e' solo provata
+  // nelle Impostazioni e quella confermata e' una radio vera
+  void noneTransmitsWithoutWaiting_data ()
+  {
+    QTest::addColumn<bool> ("confirmed");
+    QTest::newRow ("confirmed") << true;
+    QTest::newRow ("tried") << false;
+  }
+
+  void noneTransmitsWithoutWaiting ()
+  {
+    QFETCH (bool, confirmed);
+    dialog ().data_mode_ = Configuration::data_mode_none;
+    ui ().rig_combo_box->setCurrentText ("None");
+    ui ().PTT_VOX_radio_button->setChecked (true);
+    ui ().split_none_radio_button->setChecked (true);
+    dialog ().rig_params_ = dialog ().gather_rig_data ();
+    dialog ().rig_is_dummy_ = confirmed;
+    bool ptt = false;
+    auto const link = connect (configuration_.get (), &Configuration::transceiver_update, this,
+                               [&ptt] (Transceiver::TransceiverState const& state) { ptt = state.ptt (); });
+    QVERIFY (dialog ().open_rig ());
+    configuration_->transceiver_ptt (true);
+    QTRY_VERIFY_WITH_TIMEOUT (ptt, 5000);
+    configuration_->transceiver_ptt (false);
+    QTRY_VERIFY_WITH_TIMEOUT (!ptt, 5000);
+    disconnect (link);
   }
 
   // voce 510: una sola lettura sbagliata di USB, corretta da quella dopo: il controllo del modo resta a NBMODES

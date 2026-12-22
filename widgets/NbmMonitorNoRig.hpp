@@ -104,8 +104,23 @@ namespace nbm
       void operatorActed (bool monitoring)
       {
         done_ = true;
+        operator_ = true;
+        wanted_ = monitoring;
         if (!monitoring) active_ = false;
       }
+
+      // IC8TEM-Claude (22/12, voce 591): Monitor acceso o spento quando la radio si collega. Finora decideva solo «Monitor
+      // spento all'avvio» delle Impostazioni: un Monitor spento a mano a radio scollegata si riaccendeva da solo, e uno
+      // acceso a mano si spegneva. Se l'operatore ha scelto vale la sua scelta; un Monitor acceso adesso non si spegne
+      // (l'ha acceso Tune o una TX dopo il clic), e uno fermato dal programma torna come l'operatore lo voleva
+      bool atConnection (bool monitoring, bool fromSettings) const
+      {
+        return operator_ ? monitoring || wanted_ : fromSettings;
+      }
+
+      // IC8TEM-Claude (22/12, voce 591): frequenza scelta dall'operatore mentre un tentativo di collegamento e' in corso.
+      // Il comando non parte (forRig e' falso): va tenuta da parte come fra due tentativi (voce 479), radio e TX comprese
+      bool keepsChosenFrequency (bool frequencyKnown) const {return active_ && !frequencyKnown;}
 
       // il Monitor come lo deve vedere chi manda comandi alla radio
       bool forRig (bool monitoring) const {return monitoring && !active_;}
@@ -113,6 +128,8 @@ namespace nbm
     private:
       bool active_ {false};
       bool done_ {false};
+      bool operator_ {false};   // l'operatore ha premuto Monitor o Stop
+      bool wanted_ {false};     // ... e l'ultima volta l'ha lasciato acceso
     };
   }
 }

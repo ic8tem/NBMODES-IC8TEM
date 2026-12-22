@@ -632,6 +632,13 @@ void MainWindow::setTuneEnabled (bool checked, TxControlOrigin origin)
       showStatusMessage (tr ("Listen only: the radio is controlled by another NBMODES, no transmission."));
       return;
     }
+  // IC8TEM-Claude (22/12, voce 591): radio che si sta collegando: la portante partirebbe sulla sua frequenza
+  if (checked && nbmNoRigBlocksTx (origin == TxControlOrigin::Local))
+    {
+      ui->tuneButton->setChecked (false);
+      updateRadioModeStatus ();
+      return;
+    }
   if (checked) endQsoRepeat (QsoRepeatEnd::Superseded);
   cancelRigTune ();
   bool const recovering_mode = checked && !m_config.radio_mode_ready ();

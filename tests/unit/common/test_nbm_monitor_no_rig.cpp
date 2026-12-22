@@ -190,6 +190,40 @@ private Q_SLOTS:
         QCOMPARE (f.forRig (on), on);
       }
   }
+
+  // voce 591: Monitor alla risposta della radio. Senza clic decide «Monitor spento all'avvio», come prima
+  void settingsDecideWithoutAClick ()
+  {
+    Flag f;
+    for (bool now : {false, true}) for (bool settings : {false, true}) QCOMPARE (f.atConnection (now, settings), settings);
+    f.start ();                          // acceso dal programma, non dall'operatore
+    QVERIFY (f.atConnection (true, true));
+    QVERIFY (f.atConnection (false, true));   // fermato dal programma (guasto del CAT): torna acceso
+  }
+
+  void operatorChoiceSurvivesTheConnection ()
+  {
+    Flag f;
+    f.start ();
+    f.operatorActed (false);             // spento a mano: non si riaccende da solo
+    QVERIFY (!f.atConnection (false, true));
+    QVERIFY (f.atConnection (true, true));    // riacceso intanto da Tune: non si spegne
+    f.operatorActed (true);              // acceso a mano: resta acceso anche con «Monitor spento all'avvio»
+    QVERIFY (f.atConnection (true, false));
+    QVERIFY (f.atConnection (false, false));  // fermato dal programma
+  }
+
+  // voce 591: frequenza scelta durante un tentativo: tenuta da parte finche' la radio non risponde
+  void chosenFrequencyIsKept ()
+  {
+    Flag f;
+    QVERIFY (!f.keepsChosenFrequency (false));
+    f.start ();
+    QVERIFY (f.keepsChosenFrequency (false));
+    QVERIFY (!f.keepsChosenFrequency (true));
+    f.rigOnline ();
+    QVERIFY (!f.keepsChosenFrequency (false));
+  }
 };
 
 QTEST_APPLESS_MAIN (TestNbmMonitorNoRig)

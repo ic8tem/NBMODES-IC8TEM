@@ -1617,7 +1617,7 @@ private:
   Frequency m_nbmLastGoodDial {0};          // ultima frequenza accettata o letta dalla radio
   bool m_nbmFreqFailurePending {false};     // il prossimo rigFailure viene da una frequenza rifiutata
   Frequency m_nbmOfflineBand {0};            // voce 479: banda scelta col CAT in riconnessione, da mandare al ritorno
-  void nbmApplyOfflineBand (char const * why);
+  void nbmApplyOfflineBand (char const * why, int attempt = 0);
   // IC8TEM-Claude (22/12, voce 572, IK0NHT): Monitor acceso anche se la radio non risponde all'avvio
   nbm::monitornorig::Flag m_nbmMonitorNoRig;
   bool m_nbmMonitorNoRigRetry {false};   // riprova fra 10 s gia' in coda (WAV o TX in corso)
@@ -1625,6 +1625,7 @@ private:
   void nbmMonitorWithoutRig (char const * why);
   bool nbmMonitorForRig () const {return m_nbmMonitorNoRig.forRig (m_monitoring);}   // il Monitor per i comandi alla radio
   bool nbmNoRigTxNote ();   // «radio non collegata» nel riquadro rosso; falso se la radio c'e'
+  bool nbmNoRigBlocksTx (bool byOperator = false);   // voce 591: radio che non ha ancora dato la sua frequenza, niente TX
   void nbmShowErrorBesideCat (char const * key, QString const& title, QString const& text, bool besideAny = false);
   void nbmClearErrorBesideCat (char const * key);
   bool nbmCatErrorShown (QString const& html) const;

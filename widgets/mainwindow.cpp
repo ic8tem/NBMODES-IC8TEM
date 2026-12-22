@@ -5289,10 +5289,11 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
   static bool settings_deferred = false;
   bool const from_operator = sender () == ui->actionSettings;
   if (from_operator && settings_deferred) return;   // gia' in attesa: un secondo clic non apre due volte
-  if (from_operator && nbmMonitorForRig () && !m_transmitting && !m_diskData && !m_automated_test && m_TRperiod > 0.0)
+  // voce 591: m_monitoring, non nbmMonitorForRig (il rinvio serve alla decodifica, non alla radio), e l'ora corretta del periodo
+  if (from_operator && m_monitoring && !m_transmitting && !m_diskData && !m_automated_test && m_TRperiod > 0.0)
     {
       auto const periodMs = qMax<qint64> (1, qRound64 (m_TRperiod * 1000.0));
-      auto const intoPeriod = QDateTime::currentMSecsSinceEpoch () % periodMs;
+      auto const intoPeriod = nbm::clockfix::nowMs () % periodMs;
       auto const guardMs = qMin<qint64> (4500, periodMs / 2);
       if (intoPeriod >= periodMs - guardMs)
         {
@@ -10958,6 +10959,7 @@ void MainWindow::guiUpdate()
     // abbia acceso Abilita TX o Tune (ultimo controllo, oltre a quelli dei pulsanti)
     if(g_iptt==0 && !nbmTestNoTx && !nbmLateStart && !nbm::rxhop::txBlocked (m_nbmRxHopOn) && m_config.radio_mode_ready ()
        && can_start_transmit (m_mode, m_bTxTime, fTR, msgLength, m_tune)
+       && !nbmNoRigBlocksTx ()     // voce 591: radio che non ha ancora dato la sua frequenza (prima del blocco fra istanze)
        && !nbmRepeatsOver ()        // voce 520: ripetizioni finite, la TX si ferma qui (prima del blocco fra istanze e del PTT)
        && nbmCrossbandTxOk (true)   // IC8TEM-Claude (5/12, B2): crossband, mai TX sulla frequenza sbagliata
        && nbmTxLockOk ()            // IC8TEM-Claude (10/12, voce 212): mai insieme a un'altra istanza del gruppo
@@ -11321,7 +11323,7 @@ void MainWindow::guiUpdate()
           beginTxEvidenceSession ();
         }
       m_config.transceiver_ptt (true);
-      nbmNoRigTxNote ();   // voce 572: senza comando del modo Abilita TX si accende, ma il PTT non arriva a nessuno
+      nbmNoRigTxNote ();   // voce 572; dalla 591 qui ci si arriva solo se la radio cade proprio adesso
       m_tx_when_ready = true;
       if (m_tx_inhibited) startTxAudioAfterPttDelay ();
     }
@@ -12177,6 +12179,7 @@ bool MainWindow::startTx2()
     }
   // IC8TEM-Claude (17/12, voce 485): anche l'avvio diretto (JTTY, PTT a VOX) con la radio di un altro NBMODES
   if (nbmListenOnlyBlocksTx ()) return false;
+  if (nbmNoRigBlocksTx ()) return false;   // voce 591
   // IC8TEM-Claude (18/12, voce 494): anche un avvio dell'audio rimasto in coda durante un blocco della finestra in TX
   if (nbmGuiWatchTxHeld ()) return false;
   // IC8TEM-Claude (5/12, B2): avvio diretto senza guiUpdate (JTTY da MMTTY/N1MM, PTT a VOX):
@@ -14339,7 +14342,8 @@ void MainWindow::mousePressEvent(QMouseEvent *event)    // mouse press events
              && rigFrequencyChangeDecision (RigFrequencyChangePolicy::ChangeKind::NominalQsy).allowed)
       {
         if (m_auto) auto_tx_mode (false);
-        if (m_config.prepare_radio_mode ())
+        if (nbmNoRigBlocksTx (true)) {}   // voce 591: anche col modo «Nessuno»
+        else if (m_config.prepare_radio_mode ())
           {
             m_pendingRigTune = true;
             startPendingRigTune ();
@@ -18246,7 +18250,7 @@ bool MainWindow::nominalFrequencyChangeAllowed (FrequencyRequestOrigin origin)
 OperatingFrequency::Context MainWindow::operatingFrequencyContext () const
 {
   return {nbmMonitorForRig (), !m_transmitting && !m_wav_load_coordinator.isLoading (),
-          !m_config.monitor_off_at_startup (), m_config.monitor_last_used (), m_mode == "Echo",
+          m_nbmMonitorNoRig.atConnection (m_monitoring, !m_config.monitor_off_at_startup ()), m_config.monitor_last_used (), m_mode == "Echo",
           m_rigState.ptt (), m_rigState.split ()};
 }
 
@@ -18278,11 +18282,18 @@ bool MainWindow::requestNominalFrequencyChange (Frequency frequency,
   return true;
 }
 
-void MainWindow::nbmApplyOfflineBand (char const * why)
+void MainWindow::nbmApplyOfflineBand (char const * why, int attempt)
 {
-  QTimer::singleShot (1500, this, [this, why] {
+  QTimer::singleShot (attempt ? 500 : 1500, this, [this, why, attempt] {
       Frequency const f = m_nbmOfflineBand;
       if (!f || m_closing || !m_rigState.online () || m_config.cat_thread_stuck ()) return;
+      // IC8TEM-Claude (22/12, voce 591, revisione): con «torna all'ultima frequenza» la radio ci sta gia' andando e la
+      // conferma puo' tardare: una seconda richiesta sarebbe rifiutata e la TX resterebbe ferma. Si aspetta, fino a 10 s
+      if (m_operatingFrequency.snapshot ().pendingRx && attempt < 20)
+        {
+          nbmApplyOfflineBand (why, attempt + 1);
+          return;
+        }
       bool const ok = !m_transmitting && requestNominalFrequencyChange (f, FrequencyRequestOrigin::User);
       LOG_INFO ("BANDA: " << why << ", " << f << " Hz scelti mentre la radio non rispondeva "
                 << (ok ? "chiesti alla radio" : "NON mandati (radio che rifiuta: vedi sopra); TX ferma finche' non si "
@@ -18420,12 +18431,17 @@ bool MainWindow::tryRequestNominalFrequencyChange (Frequency frequency,
   // Stessa strada se il thread della radio e' fermo nel driver (Configuration::cat_thread_stuck): la radio e'
   // «collegata» ma nessun comando parte, e il cambio di banda resterebbe in coda dietro la chiamata ferma.
   bool const nbm_cat_stuck = !m_config.is_tci () && m_config.cat_thread_stuck ();
-  if (origin == FrequencyRequestOrigin::User && !m_config.is_tci ()
-      && ((m_nbmCatReconnect.retrying () && !m_config.is_transceiver_online ()) || nbm_cat_stuck))
+  // voce 591: anche durante un tentativo (rig_active_ gia' vero) con il Monitor acceso senza radio: il comando non partiva,
+  // la scelta andava persa e la TX non era piu' protetta. Qui anche col TCI
+  bool const nbm_opening = m_nbmMonitorNoRig.keepsChosenFrequency (m_config.rig_frequency_known ());
+  if (origin == FrequencyRequestOrigin::User
+      && (nbm_opening || (!m_config.is_tci ()
+          && ((m_nbmCatReconnect.retrying () && !m_config.is_transceiver_online ()) || nbm_cat_stuck))))
     {
       if (m_transmitting) return false;
       m_operatingFrequency.requestNominal (frequency, [] (RigFrequency::Request const&) { return true; }, false);
       m_nbmOfflineBand = frequency;
+      if (m_nbmMonitorNoRig.active ()) m_operatingFrequency.loadRemembered (frequency);   // voce 591: come sotto (voce 572)
       ++m_nbmBandPillSeq;
       QString const band = m_config.bands ()->find (frequency);
       LOG_INFO ("BANDA: " << frequency << " Hz (" << band.toStdString () << ") scelta "

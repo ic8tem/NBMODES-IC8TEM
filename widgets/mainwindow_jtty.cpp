@@ -93,7 +93,7 @@ void MainWindow::updateJttyDecodeHeadings()
 
 void MainWindow::jtty_tx(QString message)
 {
-  if (!m_config.prepare_radio_mode ()) {nbmNoRigTxNote (); return;}   // voce 572
+  if (nbmNoRigBlocksTx (true) || !m_config.prepare_radio_mode ()) return;   // voci 572 e 591
   setXIT (ui->TxFreqSpinBox->value ());
   // Render and enqueue immediately; the shared transmit buffer chains messages
   // gaplessly while playback is underway.
@@ -115,9 +115,8 @@ void MainWindow::setJttyPttEnabled(bool on, bool finalOver)
   if (m_mode != "JTTY" || on == m_jttyLiveEntryArmed) return;
 
   if (on) {
-    if (!m_config.prepare_radio_mode ()) {
+    if (nbmNoRigBlocksTx (true) || !m_config.prepare_radio_mode ()) {   // voci 572 e 591
       updateRadioModeStatus ();
-      nbmNoRigTxNote ();   // voce 572
       return;
     }
     setXIT (ui->TxFreqSpinBox->value ());
@@ -226,7 +225,7 @@ void MainWindow::commitJttyLiveEntry()
   if (!m_jttyLiveEntryArmed) {
     // Nothing streaming: send the box once, as this shortcut always did.
     if (!ui->Tx_Message->toPlainText ().mid (m_jttyLiveEntryCommitted).trimmed ().isEmpty ()) {
-      if (!m_config.prepare_radio_mode ()) {nbmNoRigTxNote (); return;}   // voce 572
+      if (nbmNoRigBlocksTx (true) || !m_config.prepare_radio_mode ()) return;   // voci 572 e 591
       setXIT (ui->TxFreqSpinBox->value ());
     }
     m_jttyAutoAdvanceIdleTimer.stop ();
@@ -367,7 +366,7 @@ void MainWindow::insertJttyChatOpener()
 void MainWindow::insertJttyChatSignoff()
 {
   if (m_mode != "JTTY") return;
-  if (!m_config.prepare_radio_mode ()) {nbmNoRigTxNote (); return;}   // voce 572
+  if (nbmNoRigBlocksTx (true) || !m_config.prepare_radio_mode ()) return;   // voci 572 e 591
   setXIT (ui->TxFreqSpinBox->value ());
   insertJttyLiveEntryText (QStringLiteral ("DE %M K "));
   commitJttyLiveEntry ();
@@ -573,7 +572,8 @@ void MainWindow::enqueueJttySegments(
     qint64 requestId, QVector<Jtty::TransmitSegment> segments)
 {
   if (m_mode != "JTTY" || m_closing || jttyDrainInProgress()
-      || m_config.radio_mode_yielded () || segments.isEmpty()) {
+      || m_config.radio_mode_yielded () || segments.isEmpty()
+      || nbmNoRigBlocksTx ()) {   // voce 591: anche i testi di N1MM e MMTTY
     Q_EMIT jttyTextRejected(requestId, JttyTxRejectReason::NotAvailable);
     return;
   }

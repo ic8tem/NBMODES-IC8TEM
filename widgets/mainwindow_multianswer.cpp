@@ -54,6 +54,7 @@ extern "C" {
 #include "widgets/NbmHostDialogs.hpp"   // voce 584: interactiveSession
 #include "widgets/NbmHunt.hpp"
 #include "widgets/NbmMaLogic.hpp"   // IC8TEM-Claude (5/12, prove simulate): decisioni pure della coda e degli slot
+#include "widgets/NbmNoRigTx.hpp"   // voce 591
 #include "widgets/NbmTxSwitch.hpp"  // IC8TEM-Claude (8/12, voce 0): cambio della TX gia' in aria
 #include "widgets/NbmDxped.hpp"     // IC8TEM-Claude (16/12, voce 445): Multi Answer spenta col Fox
 
@@ -1288,10 +1289,13 @@ bool MainWindow::nbmMaMultiStep ()
   // alla TX dopo (nbmTxSwitchMaFreshTx)
   bool const inAir = m_transmitting && !m_tune && m_mode == "FT8";
   bool const inAirLate = inAir && nbmTxSwitchNowS () > nbm::txswitch::crossLimitS (m_mode);
+  // voce 591: con la TX spenta (la si chiede qui sotto, e puo' essere rifiutata) o la radio che non ha ancora risposto l'RR73
+  // non e' detto che parta: il QSO si registra quando parte davvero, come l'RR73 deciso tardi
+  bool const whenSent = !inAir && nbm::norigtx::logWhenSent (m_auto, m_config.rig_awaits_frequency ());
   QStringList const msgs = nbm::ma::composeTx (m_nbmMaSlots, m_nbmMa.smsg, my, m_nbmMaPeriod,
-      [this, inAir, inAirLate] (NbmMaSlot const& sl) {
-        if (inAir) nbmTxSwitchMaCapture (sl);
-        if (inAirLate) m_nbmTxSwitchMaNext << sl;
+      [this, inAir, inAirLate, whenSent] (NbmMaSlot const& sl) {
+        if (inAir || whenSent) nbmTxSwitchMaCapture (sl);
+        if (inAirLate || whenSent) m_nbmTxSwitchMaNext << sl;
         else if (inAir)
           {
             m_nbmTxSwitchMaLogs << sl;

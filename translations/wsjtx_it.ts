@@ -2602,6 +2602,10 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
         <translation>Non riesco a preparare il modo della radio per la prova del PTT. Controlla il CAT, aspetta che la trasmissione finisca e riprova.</translation>
     </message>
     <message>
+        <source>The radio has not given its frequency yet: wait for Test CAT to turn green, or choose a band in the main window, then press Test PTT again.</source>
+        <translation>La radio non ha ancora dato la sua frequenza: aspetta che Test CAT diventi verde, o scegli una banda nella finestra principale, poi premi di nuovo Prova PTT.</translation>
+    </message>
+    <message>
         <location filename="../Configuration.cpp" line="7421"/>
         <source>Cancel PTT test</source>
         <translation>Annulla prova PTT</translation>
@@ -7462,6 +7466,10 @@ Errore (%2):%3</translation>
         <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
         <source>the radio is not connected. Check that it is switched on and the settings in Settings › Radio.</source>
         <translation>radio non collegata. Controlla che sia accesa e i dati in Impostazioni › Radio.</translation>
+    </message>
+    <message>
+        <source>the radio is connected but does not give its frequency: choose the band.</source>
+        <translation>la radio è collegata ma non dà la sua frequenza: scegli la banda.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1"/>
