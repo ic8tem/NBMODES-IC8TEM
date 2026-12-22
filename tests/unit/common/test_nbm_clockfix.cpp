@@ -317,6 +317,34 @@ private Q_SLOTS:
     setCorrectionSeconds (0.);
     QCOMPARE (earlyWindowMs (), qint64 (0));
   }
+
+  // IC8TEM-Claude (22/12, voce 590, controllo incrociato della 1.13): PC avanti di 1 s. La copia dell'audio per la fase
+  // tardiva parte a 14,4 s del periodo vero, quando per Windows sono gia' passati 15 s: con l'ora di Windows le righe (L)
+  // portavano l'ora del periodo dopo
+  void latePhaseKeepsThePeriodOfTheAudio ()
+  {
+    qint64 const start = QDateTime {QDate {2026, 12, 22}, QTime {12, 0}, Qt::UTC}.toMSecsSinceEpoch ();
+    setCorrectionSeconds (1.0);
+    qint64 const pc = start + 14400 + 1000;                                  // quello che dice Windows
+    QCOMPARE (periodUtc (pc, 15.0), QStringLiteral ("120015"));              // il difetto
+    QCOMPARE (periodUtc (fromPc (pc), 15.0), QStringLiteral ("120000"));
+    // PC indietro: all'inizio del periodo dopo per Windows siamo ancora in quello di prima
+    setCorrectionSeconds (-1.0);
+    QCOMPARE (periodUtc (fromPc (start + 14500), 15.0), QStringLiteral ("120015"));
+    // FT4, 7,5 s: i periodi cominciano a 0, 7, 15, 22, 30...
+    setCorrectionSeconds (1.5);
+    QCOMPARE (periodUtc (fromPc (start + 7500 + 6300 + 1500), 7.5), QStringLiteral ("120007"));
+    // periodo non ancora impostato: come prima, 15 s; a cavallo della mezzanotte torna alle 23:59:45
+    setCorrectionSeconds (0.);
+    QCOMPARE (periodUtc (start + 16000, 0.), QStringLiteral ("120015"));
+    qint64 const midnight = QDateTime {QDate {2026, 12, 23}, QTime {0, 0}, Qt::UTC}.toMSecsSinceEpoch ();
+    setCorrectionSeconds (1.0);
+    QCOMPARE (periodUtc (fromPc (midnight + 400), 15.0), QStringLiteral ("235945"));
+    // la data del file: la decodifica finale finisce dopo la mezzanotte, il periodo e' di ieri
+    QCOMPARE (periodDate (midnight + 900, QStringLiteral ("235945")), QStringLiteral ("261222"));
+    QCOMPARE (periodDate (midnight - 300, QStringLiteral ("235945")), QStringLiteral ("261222"));
+    QCOMPARE (periodDate (midnight + 15500, QStringLiteral ("000000")), QStringLiteral ("261223"));
+  }
 };
 
 QTEST_MAIN (TestNbmClockFix)

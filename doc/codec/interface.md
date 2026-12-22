@@ -705,7 +705,7 @@ A control frame's `t` names the message.
 | `ft8_rxf_sensitivity` | integer |  | 3 (`-R`) | The multithreaded FT8 decoder's sensitivity at the receive frequency, 1 to 3. |
 | `ft8_subpass` | boolean |  | true | The multithreaded FT8 decoder's subpass; WSJT-X sets it at its highest FT8 sensitivity. |
 | `hide_ft8_duplicates` | boolean |  | false | Hides duplicate FT8 decodes (multithreaded FT8). |
-| `hint_mode` | boolean | no effect | false | No decoder reads it. |
+| `hint_mode` | boolean |  | true | FT8 "AP history": tries again the messages heard in the previous period of the same parity (FT8SD in the multithreaded decoder, a7 in the other). false skips them. |
 | `his_b_call` | string |  | empty | The other station's base call (multithreaded FT8). |
 | `his_call_standard` | boolean |  | false; true when `-x` gives a standard call | Whether `his_call` is a standard call, as under [Configure](#configure) (multithreaded FT8). |
 | `hound_mode` | boolean |  | false | WSJT-X's Hound mode (multithreaded FT8). |

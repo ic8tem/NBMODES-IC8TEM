@@ -7768,6 +7768,10 @@ void MainWindow::nbmReconnectTick ()
       bool const soundcard = !sdr && !m_tci_audio && !m_config.audio_input_device ().isNull ();
       if (m_nbmAudioReconnect.dataAfterAttempt (m_nbmLastRxAudioMono))
         {
+          // IC8TEM-Claude (22/12, voce 571): di solito e' un codec USB tornato, che fa anche la trasmissione. Il suo numero
+          // in uscita puo' essere cambiato anche se quello in ingresso no: si cerca di nuovo per nome, qui sotto
+          m_nbmTxCardLost = true;
+          m_nbmTxCardCheckMs = now - nbm::Reconnect::kIntervalMs;
           int const n = m_nbmAudioReconnect.attempts ();
           m_nbmAudioReconnect.restored (now);
           LOG_INFO ("Scheda audio: audio di nuovo in arrivo dopo " << n << " riavvii automatici ("
@@ -7802,12 +7806,12 @@ void MainWindow::nbmReconnectTick ()
         }
     }
 
-  // IC8TEM-Claude (22/12, voce 551, seconda revisione): scheda di trasmissione sparita (Mac: stop, cavo staccato). Si
-  // cerca per nome ogni 5 s, cosi' la prossima TX la trova. Fuori dal Mac il segno non si accende mai
+  // IC8TEM-Claude (22/12, voce 551, seconda revisione): scheda di trasmissione sparita (stop del computer, cavo staccato)
+  // o da ricercare. Si cerca per nome ogni 5 s, cosi' la prossima TX la trova
   if (m_nbmTxCardLost && !txNow && !m_closing && now - m_nbmTxCardCheckMs >= nbm::Reconnect::kIntervalMs
       && nbmReopenTxCard ())
     LOG_INFO ("Scheda audio di trasmissione: \"" << m_config.audio_output_device ().deviceName ().toStdString ()
-              << "\" di nuovo presente, la usa la prossima TX");
+              << "\" presente, la usa la prossima TX");
 }
 
 void MainWindow::nbmSyncLowerPanel ()
@@ -16719,6 +16723,8 @@ bool MainWindow::nbmFilterHides (DecodedText const& decoded)
 bool MainWindow::nbmFilterSkipsCall (DecodedText const& decoded, char const * who)
 {
   if (!m_nbmFilter.limitsPounce (m_config.filters_for_Wait_and_Pounce_only ()) || nbmFilterAccepts (decoded)) return false;
+  // revisione: una stazione scritta in «passa sempre» si chiama comunque, come prima della pillola
+  if (m_config.AlwaysPass () && decodeFilterDecision (decoded, false, nullptr).alwaysPassed) return false;
   // una riga di registro ogni 5 minuti per stazione, come la Caccia
   static QHash<QString, qint64> logged;
   auto const now = QDateTime::currentMSecsSinceEpoch ();
@@ -16744,6 +16750,7 @@ nbm::LineView MainWindow::nbmLineView (DecodedText const& decoded)
   line.hiddenByFilters = nbmFilterHides (decoded);
   line.onlyForPounce = m_config.filters_for_Wait_and_Pounce_only ();
   line.alwaysShown = nbmLateRouting (decoded).forUs || nbmFilterAlwaysShown (decoded);
+  line.mineOnlyLeft = line.hiddenByVisibility && nbmMineOnlyLeft (decoded);
   return nbm::lineView (line);
 }
 
