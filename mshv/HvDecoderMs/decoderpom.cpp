@@ -1963,7 +1963,7 @@ void PomFt::decode174_91(double *llr,int maxosd,int norder,bool *apmask,bool *me
                 sum += (int)cw[Nm_ft8_174_91_[i][x]-1];//hv-1
             synd[i]= sum;
             //if( mod(synd(i),2) .ne. 0 ) ncheck=ncheck+1
-            if ( fmod(synd[i],2) != 0 ) ncheck++;
+            if ( synd[i] & 1 ) ncheck++;   // voce 566, punto 6: intero, niente fmod
             //!   if( mod(synd(i),2) .ne. 0 ) write(*,*) 'check ',i,' unsatisfied'
         }
 
@@ -2057,7 +2057,7 @@ void PomFt::decode174_91(double *llr,int maxosd,int norder,bool *apmask,bool *me
         //! send messages from check nodes to variable nodes
         for (int i = 0; i < M; ++i)
         {//do i=1,M
-            for (int x = 0; x < 7; ++x)////tanhtoc(1:nrw,i)=tanh(-toc(1:nrw,i)/2)
+            for (int x = 0; x < nrw_ft8_174_91[i]; ++x)////tanhtoc(1:nrw,i)=tanh(-toc(1:nrw,i)/2)   (voce 566, punto 6: il settimo si legge solo se c'e')
                 tanhtoc_[i][x]=tanh(-toc_[i][x]/2.0);
         }
 
