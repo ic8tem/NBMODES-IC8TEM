@@ -729,6 +729,32 @@ private Q_SLOTS:
     QVERIFY (reportToMe ("", "IC8TEM", "IC8TEM").isEmpty ());
   }
 
+  // voce 643, revisione: il rapporto ricevuto cambia solo con una riga per me che viene dal mio DX. Righe dei registri di IC8TEM
+  void reportOnlyFromMyDx ()
+  {
+    auto const get = [] (char const * message, char const * dx) {return reportFromDx (message, "IC8TEM", "IC8TEM", dx);};
+    QCOMPARE (get ("IC8TEM A33AA +11", "A33AA"), QString {"+11"});
+    QVERIFY (get ("R6NA A33AA +12", "A33AA").isEmpty ());        // 15/12, tardiva: nel log c'e' +12
+    QCOMPARE (get ("IC8TEM W0LGQ -14", "W0LGQ"), QString {"-14"});
+    QVERIFY (get ("KB3DQI W0LGQ -09", "W0LGQ").isEmpty ());      // 8/12, tardiva: nel log c'e' -09
+    QVERIFY (get ("IK0PEA JA1JQM R-26", "JA1JQM").isEmpty ());   // 10/12, doppio clic: nel log di R0CBI c'e' -26 e non -08
+    QVERIFY (get ("IC8TEM W1XYZ -05", "A33AA").isEmpty ());      // per me, ma da un altro
+    QCOMPARE (get ("IC8TEM W1XYZ -05", ""), QString {"-05"});    // nessun QSO in corso
+    // righe doppie: il rapporto e' per la seconda stazione
+    QVERIFY (get ("IC8TEM RR73; S54E <4S7KKG> -14", "4S7KKG").isEmpty ());
+    QVERIFY (get ("R6ON RR73; RA7A <A33AA> +08", "A33AA").isEmpty ());
+    QCOMPARE (get ("SP2LQR RR73; IC8TEM <4S7KKG> -08", "4S7KKG"), QString {"-08"});
+    // nominativi composti: conta quello base
+    QCOMPARE (get ("IC8TEM <PJ4/K1ABC> R-10", "K1ABC"), QString {"-10"});
+    QCOMPARE (get ("IC8TEM K1ABC/P R+03", "K1ABC"), QString {"+03"});
+    QVERIFY (get ("IC8TEM K1ABCD -03", "K1ABC").isEmpty ());
+    QCOMPARE (get ("IC8TEM/P K1ABC -03", "K1ABC"), QString {"-03"});
+    QCOMPARE (get ("SP2LQR RR73; IC8TEM <EM35UARL> -04", "EM35UARL"), QString {"-04"});
+    QCOMPARE (get ("<IC8TEM K1ABC> R+07", "K1ABC"), QString {"+07"});   // MSK144, messaggi brevi
+    QVERIFY (get ("IC8TEM A33AA RR73", "A33AA").isEmpty ());
+    QVERIFY (get ("IC8TEM", "A33AA").isEmpty ());
+  }
+
   // Voce 555: split «Fake It»: a meta' TX il dial non si muove, l'audio non deve uscire dalla banda passante
   void audioStaysInThePassband ()
   {

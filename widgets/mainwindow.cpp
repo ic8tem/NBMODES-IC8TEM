@@ -5204,12 +5204,23 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
   // voce 150 (revisione): ALL.TXT e' scritto nella codepage di Windows, dove la ★ diventerebbe «?» (carattere FSK441
   // valido): la riga sommata vi si scrive con «[somma]» al posto della ★
   write_all("Rx", nbmStar ? QString {message}.replace (QChar {0x2605}, QStringLiteral ("[somma]")) : message);
+  // voce 643, revisione: le righe del secondo canale SDR (m_nbmLateLine spento) non toccano il QSO della radio
+  if (!nbmStar && (m_nbmLateLine || !m_nbmSecondChannelLine)) nbmTakeReport (decodedtext);
+  QString anyReport;
   bool stdMsg = !nbmStar && decodedtext.report(m_baseCall,
-                Radio::base_callsign(ui->dxCallEntry->text()),m_rptRcvd);
+                Radio::base_callsign(ui->dxCallEntry->text()),anyReport);
   if (stdMsg && !m_nbmSecondChannelLine && !nbmMsDoubt) pskPost (decodedtext);
   if(ui->actionEnable_QSY_Popups->isChecked() || m_qsymonitorWidget) showQSYMessage(message);
 }
 
+
+// voce 643, revisione: il rapporto ricevuto cambia solo con una riga per me che viene dal mio DX, come nel percorso normale
+void MainWindow::nbmTakeReport (DecodedText const& line)
+{
+  auto const report = nbm::txswitch::reportFromDx (line.message (), m_config.my_callsign (), m_baseCall,
+                                                   Radio::base_callsign (ui->dxCallEntry->text ()));
+  if (!report.isEmpty ()) m_rptRcvd = report;
+}
 
 void MainWindow::showQSYMessage(QString message)
 {
@@ -8754,13 +8765,16 @@ void::MainWindow::fast_decode_done()
 
     if(m_mode=="JT9" or m_mode=="MSK144") {
 // find and extract any report for myCall
+      QString anyReport;
       bool stdMsg = decodedtext.report(m_baseCall,
-                    Radio::base_callsign(ui->dxCallEntry->text()), m_rptRcvd);
+                    Radio::base_callsign(ui->dxCallEntry->text()), anyReport);
 
 // extract details and send to PSKreporter
       if (stdMsg) pskPost (decodedtext);
     }
     if (tmax >= 0.0) auto_sequence (decodedtext, ui->sbFtol->value (), ui->sbFtol->value ());
+    // voce 643, revisione: dopo la sequenza, che mette nel DX chi mi ha appena risposto
+    if (m_mode == "JT9" or m_mode == "MSK144") nbmTakeReport (decodedtext);
   }
   m_startAnother=m_loopall;
   m_nPick=0;
@@ -10530,17 +10544,15 @@ void MainWindow::readFromStdout()                             //readFromStdout
           // normale per la sequenza automatica (prima serviva abilitare il 73 a mano)
           bool const nbmRestartBefore = m_restart;   // voce 555: PC lenti, decodifica finita a TX gia' partita
           QString const nbmOnAir = m_currentMessage;
-          static QRegularExpression const compound {R"(^(.*?)(\S+) RR73; (\S+) <([^>]+)>\s*([+-]\d+)?\s*$)"};
-          auto const my = Radio::base_callsign (m_config.my_callsign ());
-          auto const cm = compound.match (decodedtext.string ().left (decodedtext.string ().indexOf (QChar::Nbsp)).trimmed ());
-          if (m_mode == "FT8" && SpecOp::HOUND != m_specOp && cm.hasMatch () && !my.isEmpty ()
-              && (Radio::base_callsign (cm.captured (2)) == my || Radio::base_callsign (cm.captured (3)) == my))
+          // voce 643, revisione: con la regola della fase tardiva, che tiene il DX fra <> («IC8TEM EM35UARL -04» e' un testo libero e
+          // la sequenza non lo seguiva) e i segni in fondo («a7», «?»)
+          auto const dual = m_mode == "FT8" && SpecOp::HOUND != m_specOp
+            ? nbm::dualLineForMe (decodedtext.string (), m_config.my_callsign ()) : QString {};
+          if (!dual.isEmpty ())
             {
-              bool const first = Radio::base_callsign (cm.captured (2)) == my;
-              auto const text = cm.captured (1) + (first ? cm.captured (2) : cm.captured (3)) + ' ' + cm.captured (4)
-                + ' ' + (first ? QStringLiteral ("RR73") : cm.captured (5));
-              LOG_INFO ("DXpedition: messaggio composto letto come «" << text.mid (cm.captured (1).size ()).toStdString () << "»");
-              auto_sequence (DecodedText {text}, 25, 50, noAutomaticAnswer);
+              DecodedText const mine {dual};
+              LOG_INFO ("DXpedition: messaggio composto letto come «" << mine.message ().trimmed ().toStdString () << "»");
+              auto_sequence (mine, 25, 50, noAutomaticAnswer);
             }
           else
             auto_sequence (decodedtext, 25, 50, noAutomaticAnswer);
@@ -13630,7 +13642,9 @@ bool MainWindow::applyQsoReactionEffect(DecodedMessageReaction::QsoReactionEffec
     m_hisGrid = ui->dxGridEntry->text();
     break;
   case Effect::Kind::ExtractReceivedReport:
-    message.report(m_baseCall, Radio::base_callsign(ui->dxCallEntry->text()), m_rptRcvd);
+    // voce 643, revisione: il doppio clic su «IK0PEA JA1JQM R-26» (10/12) prendeva il rapporto dato a IK0PEA: nel log di R0CBI, che mi
+    // aveva dato -08, c'e' -26
+    nbmTakeReport (message);
     break;
   case Effect::Kind::GenerateStandardMessages:
     genStdMsgs(QString::number(ui->rptSpinBox->value()));

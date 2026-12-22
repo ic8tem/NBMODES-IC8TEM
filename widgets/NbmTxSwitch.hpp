@@ -524,6 +524,20 @@ namespace nbm
       return r;
     }
 
+    // IC8TEM-Claude (22/12, voce 643, revisione): il rapporto ricevuto del QSO in corso: quello di reportToMe, solo se la riga viene
+    // dal mio DX (dxBase; vuoto = nessun QSO). DecodedText::report lo prende anche dalla riga del mio DX per un'altra stazione:
+    // il 15/12 A33AA mi aveva dato +11, poi la riga tardiva «R6NA A33AA +12 (L)» e nel log c'e' +12
+    inline QString reportFromDx (QString const& message, QString const& myCall, QString const& myBase, QString const& dxBase)
+    {
+      auto const is = [] (QString const& call, QString const& base) {
+          return !base.isEmpty () && (call == base || call.startsWith (base + '/') || call.endsWith ('/' + base));
+        };
+      auto msg = message.mid (message.indexOf (QLatin1String ("; ")) + 1);   // messaggio composto: vale la seconda parte
+      auto const w = msg.remove ('<').remove ('>').split (' ', Qt::SkipEmptyParts);
+      if (!dxBase.isEmpty () && !is (w.value (1), dxBase)) return {};
+      return reportToMe (message, is (w.value (0), myBase) ? w.value (0) : myCall, myBase);
+    }
+
     // Voce 555: frequenza audio dell'onda rifatta a TX in corso. Con lo split («Rig» o «Fake It») il programma tiene
     // l'audio fra 1500 e 2000 Hz spostando il dial, ma a meta' trasmissione il dial non si muove: con «Hold Tx Freq»
     // spento la frequenza della stazione nuova puo' cadere fuori dalla banda passante del trasmettitore. In quel caso

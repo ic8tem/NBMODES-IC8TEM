@@ -600,6 +600,14 @@ private Q_SLOTS:
                             "LOG_INFO (\"FASE TARDIVA \" << utc.toStdString () << \" (\" << src.toStdString () << \"): nuova ma nascosta dai filtri: \" "
                             "<< l.toStdString ()); continue; }"));
     QVERIFY (late.contains ("m_nbmLateHideLeft = hideLeft;"));
+    // voce 643, revisione: la riga doppia per me dal mio DX non passa dagli elenchi; il rapporto ricevuto passa sempre dalla regola
+    // «per me e dal mio DX», mai da DecodedText::report
+    QVERIFY (late.contains ("if (nbm::dualLineForMe (m.captured (5), m_config.my_callsign ()).isEmpty () "
+                            "&& !nbmLatePlausible (msg, &why))"));
+    QVERIFY (main.contains ("? nbm::dualLineForMe (decodedtext.string (), m_config.my_callsign ()) : QString {}; if (!dual.isEmpty ())"));
+    QVERIFY (!main.contains ("<([^>]+)>\\s*([+-]\\d+)?"));   // una regola sola per le righe doppie
+    QVERIFY (!main.contains (",m_rptRcvd)") && !main.contains (", m_rptRcvd)"));
+    QVERIFY (main.contains ("if (!nbmStar && (m_nbmLateLine || !m_nbmSecondChannelLine)) nbmTakeReport (decodedtext);"));
     QVERIFY (late.contains ("if (view == nbm::LineView::RxFrequencyOnly) { hideLeft = true;"));
     QVERIFY (ap.contains ("auto const view = nbmLineView (dt); if (view == nbm::LineView::Nowhere) { "
                           "LOG_INFO (what << \" ma nascosta dai filtri: \" << e.d.line.simplified ()); return; }"));   // voce 646: «what» dice se confermata o del Bypass
@@ -658,7 +666,7 @@ private Q_SLOTS:
     // (la regola e' in test_decode_output_plan)
     QVERIFY (main.contains ("bool const noAutomaticAnswer = DecodeOutputPlan::withoutAutomaticAnswer (decodedtext, filtered, ignored); "
                             "if(m_bCallingCQ && !m_bAutoReply && for_us && !noAutomaticAnswer && m_specOp!=SpecOp::FOX"));
-    QVERIFY (main.contains ("auto_sequence (DecodedText {text}, 25, 50, noAutomaticAnswer);"));
+    QVERIFY (main.contains ("auto_sequence (mine, 25, 50, noAutomaticAnswer);"));
     QVERIFY (main.contains ("auto_sequence (decodedtext, 25, 50, noAutomaticAnswer);"));
     QVERIFY (main.contains ("auto snapshot = qsoReactionSnapshot(); if (noAutomaticAnswer) snapshot.autoReply = false;"));
   }

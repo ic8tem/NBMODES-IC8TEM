@@ -313,8 +313,12 @@ Vedi «Filtri» nel capitolo **Colori, notifiche e filtri**.
 - **La fase tardiva non butta più via i CQ direzionali** (voce 642, IK0NHT): «CQ DX», «CQ POTA» e simili si scartavano
   come messaggi sbagliati. Lo stesso per le righe doppie delle DXpedition («SP2LQR RR73; SP9IML <EA8ABC> -06») e per gli
   scambi dei contest (voce 643). Nei suoi registri le righe perse così erano 43 in tre giorni. I nominativi devono essere
-  noti come prima. La Multi Answer ora legge bene le righe doppie: prima poteva mettere in coda la parola «RR73;». Vedi «FT8
-  e FT4 in tre tempi».
+  noti come prima. La Multi Answer ora legge bene le righe doppie: prima poteva mettere in coda la parola «RR73;». E se la
+  DXpedition ha un nominativo speciale (EM35UARL, VP2V/WE9G) la sequenza segue anche il rapporto per te scritto in una riga
+  doppia. Vedi «FT8 e FT4 in tre tempi».
+- **Il rapporto ricevuto nel log è quello giusto** (voce 643, trovata in revisione). Se la fase tardiva leggeva una riga
+  del tuo DX per un'altra stazione («R6NA A33AA +12»), nel log finiva il rapporto dell'altro; lo stesso con un doppio clic
+  su una riga così. Nei registri di IC8TEM è successo in 3 QSO su 283 ricontrollati.
 - **Motore sensibile** (voci 575 e 582): un 73, RR73 o RRR dubbio («?») di un'altra stazione non chiude più il tuo QSO;
   lo chiude solo se viene dal tuo DX ed è per te. Il doppio clic su una riga col «?» ora vale come su una riga sicura
   (prima non faceva niente, nemmeno su un CQ); le scelte automatiche continuano a scartarla. Vedi «Motore sensibile
@@ -2721,13 +2725,14 @@ Prima di mostrare una riga tardiva NBMODES controlla che sia credibile:
 
 - il messaggio deve avere un formato normale: nominativi, locatore, rapporto, RR73/RRR/73, ma anche CQ direzionali («CQ DX», «CQ POTA»), righe doppie delle DXpedition («SP2LQR RR73; SP9IML <EA8ABC> -06») e scambi dei contest. Un CQ con un numero («CQ 253») si scarta;
 - **ogni nominativo** deve essere noto: presente in ALLCALL7.TXT o CALL3.TXT, oppure sentito nell'ultima ora, oppure il tuo, oppure quello scritto nella casella **Nominativo DX** (anche nella forma base: se nella casella c'è IK0NHT/P vale anche IK0NHT, e viceversa);
-- una riga con un nominativo non risolto («<...>») viene scartata. In una riga doppia può restare non risolto solo chi trasmette.
+- una riga con un nominativo non risolto («<...>») viene scartata. In una riga doppia può restare non risolto solo chi trasmette;
+- una riga doppia con una parte **per te** passa sempre: l'altra stazione la sente la DXpedition e non tu, quindi può mancare dagli elenchi.
 
 Le righe tardive passano poi dagli stessi filtri delle righe normali (vedi «Filtri» più avanti). Una riga tardiva **per te** nascosta da un filtro di visibilità (per esempio già lavorati o LoTW) resta nascosta solo in Attività di banda: arriva comunque alla finestra Frequenza RX e alla Multi Answer.
 
 ### Cosa si vede
 
-Le righe tardive si cliccano come le altre: doppio clic per chiamare, clic destro per il menu. Non avviano mai da sole un QSO nuovo. C'è una sola eccezione: se la riga tardiva è **per te** e viene dal DX del QSO in corso (per esempio il suo RR73 trovato solo dalla fase tardiva, anche dentro la riga doppia di una DXpedition), guida l'auto-sequenza come una riga normale, così non continui a mandare il rapporto (nel registro: «FASE TARDIVA: riga per il QSO in corso, guida la sequenza»). Con la **Multi Answer** accesa e la coda vuota, una chiamata per te trovata dalla fase tardiva nei primi secondi del periodo può essere servita subito, nello stesso periodo (dettagli nel capitolo «Multi Answer»).
+Le righe tardive si cliccano come le altre: doppio clic per chiamare, clic destro per il menu. Non avviano mai da sole un QSO nuovo. C'è una sola eccezione: se la riga tardiva è **per te** e viene dal DX del QSO in corso (per esempio il suo RR73 trovato solo dalla fase tardiva, anche dentro la riga doppia di una DXpedition), guida l'auto-sequenza come una riga normale, così non continui a mandare il rapporto (nel registro: «FASE TARDIVA: riga per il QSO in corso, guida la sequenza»). In **Hound** e in **Fox** no: lì una riga tardiva si vede soltanto. Se in Hound arriva così il tuo RR73, ferma la TX e registra il QSO tu. Con la **Multi Answer** accesa e la coda vuota, una chiamata per te trovata dalla fase tardiva nei primi secondi del periodo può essere servita subito, nello stesso periodo (dettagli nel capitolo «Multi Answer»).
 
 Nelle righe deboli (−20 dB o meno) il mittente viene confrontato con PSK Reporter: se risulta attivo, a fine riga compare **✓PSK**. È solo una conferma: un mittente che non è su PSK Reporter non viene mai scartato per questo.
 

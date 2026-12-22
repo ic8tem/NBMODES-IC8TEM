@@ -67,7 +67,7 @@
   - **619**: riconfigurazione guidata: il passo 5 apriva Notifiche invece di Avanzate. FATTA il 22/12 (ramo claude/v561-ik0nht-11fdcb).
   - **620**: in sei lingue due pulsanti della finestra principale avevano la stessa lettera Alt e non ne scattava nessuno. FATTA il 22/12 (ramo claude/v561-ik0nht-11fdcb).
   - **642**: la fase tardiva buttava via i CQ direzionali («CQ DX …», «CQ POTA …»). FATTA il 22/12 (ramo claude/v561-ik0nht-11fdcb).
-  - **643**: la fase tardiva buttava via le righe doppie delle DXpedition e gli scambi dei contest; la Multi Answer poteva mettere in coda la parola «RR73;». FATTA il 22/12 (ramo claude/v561-ik0nht-11fdcb).
+  - **643**: la fase tardiva buttava via le righe doppie delle DXpedition e gli scambi dei contest; la Multi Answer poteva mettere in coda la parola «RR73;». Seguito: rapporto ricevuto giusto nel log, DX speciali nelle righe doppie. FATTA il 22/12 (ramo claude/v561-ik0nht-11fdcb).
   - **644**: errori vecchi dei quattro manuali; nella finestra Filtri un quadrato di 6 caratteri in «mostra solo» nascondeva tutto. FATTA il 22/12 (ramo claude/v561-ik0nht-11fdcb). HTML e PDF dei manuali, anche quelli del W&P, da rigenerare.
   - **645**: importazione da JTDX: il perché dei valori scartati era solo in italiano; ora è in tutte le lingue. FATTA il 22/12 (ramo claude/v561-ik0nht-11fdcb).
   - **646**: Bypass non mostrava le decodifiche a priori trattenute; la riga «Trattieni le AP deboli» era grigia nei modi sbagliati. FATTA il 22/12 (ramo claude/v561-ik0nht-11fdcb).
