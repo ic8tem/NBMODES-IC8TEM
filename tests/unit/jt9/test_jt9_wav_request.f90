@@ -48,7 +48,8 @@ contains
     call check_size(c_sizeof(request%fst4),80_c_size_t,'fst4')
     call check_size(c_sizeof(request%jt4),68_c_size_t,'jt4')
     call check_size(c_sizeof(request%wspr),20_c_size_t,'wspr')
-    call check_size(c_sizeof(request),744_c_size_t,'attempt_request')
+    ! IC8TEM-Claude (22/12): 752 = 736 + 4 di ft8 (voce 577) + 8 di q65 (voce 564), arrotondato a 8
+    call check_size(c_sizeof(request),752_c_size_t,'attempt_request')
   end subroutine check_request_layout
 
   subroutine check_size(actual,expected,name)
