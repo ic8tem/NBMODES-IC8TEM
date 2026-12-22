@@ -2017,7 +2017,7 @@ bool Configuration::highlight_blue () const {return m_->highlight_blue_;}
 bool Configuration::bSpecialOp () const {return m_->bSpecialOp_;}
 bool Configuration::alternate_erase_button () const {return m_->alternate_erase_button_;}
 bool Configuration::show_country_names () const {return m_->show_country_names_;}
-// IC8TEM-Claude (18/12, voce 502, IC8TEM: «le sottolineature rosse e blu su ww5tt sono originate da te, togliamole in ogni vista gui», foto di IU1DOF): «Evidenzia il nominativo DX» (rosso) e «Evidenzia il locatore DX» (blu) di WSJT-X Improved erano accesi di serie e coprivano i colori di riga di NBMODES. Spenti in ogni vista; le caselle non si vedono piu'. L'avviso sonoro del DX (alert_DXcall) resta.
+// IC8TEM-Claude (18/12, voce 502, IC8TEM: «le sottolineature rosse e blu su ww5tt sono originate da te, togliamole in ogni vista gui», foto di IU1DOF): «Evidenzia il nominativo DX» (rosso) e «Evidenzia il locatore DX» (blu) di WSJT-X Improved erano accesi di serie e coprivano i colori di riga di NBMODES. Spenti in ogni vista; le caselle non si vedono piu'.
 bool Configuration::highlight_DXcall () const {return false;}
 bool Configuration::clear_DXcall () const {return m_->clear_DXcall_;}
 bool Configuration::highlight_DXgrid () const {return false;}   // voce 502, vedi sopra
@@ -2042,7 +2042,10 @@ bool Configuration::alert_ITUZOB () const {return m_->alert_ITUZOB_;}
 bool Configuration::alert_DXcall () const {return m_->alert_DXcall_;}
 bool Configuration::alert_Wanted () const {return m_->alert_Wanted_;}
 bool Configuration::alert_QSYmessage () const {return m_->alert_QSYmessage_;}
-bool Configuration::alert_Enabled () const {return m_->alert_Enabled_;}
+// IC8TEM-Claude (22/12, voce 597, IC8TEM: «avvisi sonori mai»): l'interruttore degli avvisi sonori non si vede piu' e non
+// vale piu'. Rimasto acceso, con «Inserisci riga vuota» spento contava un periodo nuovo a ogni riga e la striscia di chi mi
+// chiama scadeva dopo 4 righe invece che dopo 4 periodi. La scelta salvata (chiave alert_Enabled) resta com'e'.
+bool Configuration::alert_Enabled () const {return false;}
 
 
 void Configuration::set_CTY_DAT_version(QString const& version)
@@ -3982,6 +3985,12 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
   // accept continuano a usarli) e si impostano dalla finestra Filtri di NBMODES (Configuration::set_keyword_filters)
   ui_->configuration_tabs->removeTab (ui_->configuration_tabs->indexOf (ui_->filters_tab));
   ui_->filters_tab->hide ();
+  // IC8TEM-Claude (22/12, voce 597, IC8TEM: «avvisi sonori mai»): anche la linguetta «Avvisi sonori» (Alerts di WSJT-X)
+  // sparisce, prometteva suoni che NBMODES non fa. I suoi campi restano nascosti come appoggio, cosi' le chiavi
+  // alert_* gia' salvate si rileggono e si riscrivono uguali. La chiave Voice e la cartella sounds servono ancora alla
+  // prova dell'audio col tasto destro su «Band Hopping»
+  ui_->configuration_tabs->removeTab (ui_->configuration_tabs->indexOf (ui_->alerts_tab));
+  ui_->alerts_tab->hide ();
 
   auto update_visibility_when_toggled = [this] (QAbstractButton *button) {
     connect (button, &QAbstractButton::toggled, this, &Configuration::impl::check_visibility);
@@ -4788,8 +4797,6 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     scroll->setWidget (notify_page_);
     int const at = ui_->configuration_tabs->indexOf (ui_->colors_tab);
     ui_->configuration_tabs->insertTab (at, scroll, tr ("Notifications"));
-    // 1/12: la scheda «Alerts» di WSJT-X era tradotta anch'essa «Notifiche»: due schede con lo stesso nome
-    ui_->configuration_tabs->setTabText (ui_->configuration_tabs->indexOf (ui_->alerts_tab), tr ("Alert sounds"));
     ui_->configuration_tabs->setTabText (at + 1, tr ("Log and LoTW"));
     // IC8TEM-Claude (11/12, voci 230-237, IC8TEM: «235 236 237 233 234 232 231 230, procedi»): idee da Decodium 4
     // (IU8LMC) in una scheda sola, in fondo: priorita', livello RX, taratura ALC, UDP in piu', RR73 ai deboli

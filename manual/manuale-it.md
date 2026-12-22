@@ -156,7 +156,8 @@ La 1.13.0 fa partire subito il tuo clic in FT8 anche a periodo iniziato, lascia 
 Answer, legge il log di un altro programma per il «già lavorato», regge meglio radio e schede audio che non rispondono,
 corregge Q65, JT65 e IC-7610 e mette le impostazioni di NBMODES nelle linguette di WSJT-X. Le scelte nuove (log della
 Multi Answer, ADIF di un altro programma, pillole nuove dei filtri) sono spente di serie. Senza toccare niente cambiano
-invece la pulizia dei WAV salvati e la disposizione della vista normale sugli schermi piccoli (vedi sotto).
+invece la pulizia dei WAV salvati, la disposizione della vista normale sugli schermi piccoli e, con i Filtri accesi,
+qualche stazione in più che si vede (vedi sotto).
 
 ## Come passare alla 1.13.0 (da leggere prima)
 
@@ -196,6 +197,9 @@ stanno nelle linguette di WSJT-X, accanto a quelle dello stesso argomento (voce 
 - **Registro e LoTW**: TQSL.
 - **Audio**: livello di ricezione.
 - **Varie › Rotore**.
+
+La linguetta **Avvisi sonori** non c'è più (voce 597): prometteva suoni che NBMODES non fa. Le scelte salvate restano nel
+file delle impostazioni, senza effetto.
 
 Le voci di menu restano e sono la stessa scelta della linguetta. Un **OK** senza cambiare niente non scrive niente.
 Vedi «Le schede in breve» nel capitolo **Impostazioni**.
@@ -259,9 +263,9 @@ Vedi «Registro e LoTW» nel capitolo **Impostazioni**.
 - **Titolo di Frequenza RX** (voce 573, IK0NHT): all'avvio poteva dire una frequenza (1665 Hz) mentre righe e decoder
   lavoravano su un'altra (1500 Hz). Ora è la stessa.
 - **Alt+H ferma la trasmissione** (voce 578, IK0NHT) in ogni lingua, vista e finestra, anche con un menu aperto o mentre
-  scrivi in un campo; prima in inglese, tedesco, spagnolo e altre lingue apriva un menu. Fa eccezione solo una finestra
-  che blocca il programma e usa la H per sé, come *Impostazioni › Radio*. Nessun menu prende più la lettera di un
-  comando: in italiano Alt+S è il pulsante Stop, Strumenti e Aiuto si aprono da ☰.
+  scrivi in un campo; prima in inglese, tedesco, spagnolo e altre lingue apriva un menu. Fanno eccezione solo le finestre
+  di Windows per scegliere un file e una finestra che blocca il programma e usa la H per sé, come *Impostazioni › Radio*.
+  Nessun menu prende più la lettera di un comando: in italiano Alt+S è il pulsante Stop, Strumenti e Aiuto si aprono da ☰.
 
 Vedi «Disposizione della vista normale e schermi piccoli» nel capitolo **La finestra principale** e il capitolo
 **Scorciatoie utili**.
@@ -275,6 +279,16 @@ Vedi «Disposizione della vista normale e schermi piccoli» nel capitolo **La fi
   chiamano le stazioni nascoste. «solo per W&P e CQ: il primo (si vede tutto)» vale anche per paesi, quadrati,
   continenti e righe tardive. Chi ti chiama si vede anche con il W&P armato.
   Chi non tocca le pillole ha le stesse chiamate di prima.
+- **«passa sempre» vince anche su paesi, quadrati, continenti e «solo nuovi»** (voce 599, trovata in revisione), anche
+  negli spot del cluster. Prima una stazione scritta lì restava nascosta da quelle scelte.
+- **Con i continenti scelti si vede anche chi non ha un paese noto** (voce 600, trovata in revisione): `/MM`, `/AM` e
+  prefissi nuovi. Se non li vuoi, accendi **DXCC sconosciuti** in **Nascondi messaggi**.
+- **La finestra Filtri sta sempre nello schermo** (voce 561, IK0NHT): sugli schermi alti 768 o 800 punti e a 1600×900
+  **Annulla** e **OK** finivano sotto la barra delle applicazioni. Ora restano in vista e il resto si scorre con la
+  rotella. Le pillole non si tagliano più in nessuna lingua.
+- **La striscia «chi mi chiama» resta davvero 4 periodi** (voce 597, trovata in revisione). Con i filtri che nascondono
+  molte righe spariva prima, a volte subito. Con **Riga vuota tra i periodi di decodifica** spenta non spariva più, e
+  **Nuovo periodo in alto** non funzionava.
 
 Vedi «Filtri» nel capitolo **Colori, notifiche e filtri**.
 
@@ -1310,13 +1324,12 @@ I file degli altri programmi vengono prima copiati e poi letti dalla copia: non 
 - «nascondi i messaggi trasmessi» di JTDX, che accende **Nascondi le TX interrotte**;
 - il numero di passate FT8 (da 1 a 3): vale `NFT8Passes` di JTDX (da rc8), oppure `NFT8Cycles` nei file delle versioni
   precedenti;
-- gli avvisi di JTDX, che vanno in **Impostazioni › Avvisi sonori** ma oggi non suonano (vedi «Bip e avvisi sonori»
-  nel capitolo **Colori, notifiche e filtri**);
 - con l'audio TCI di JTDX si accendono insieme **Audio RX via TCI** e **Audio TX via TCI** (prima la radio non
   modulava).
 
-Non si prendono: password, token e chiavi; gli stati «Wanted»; il filtro di parole; «solo CQ», le bande a orario, le regole di risposta automatica, i
-profili contest e le impostazioni del decoder di JTDX. Nel registro dettagliato una riga dice quante chiavi c'erano nel
+Non si prendono: password, token e chiavi; gli avvisi sonori, perché NBMODES non suona mai (vedi «Bip e avvisi sonori» nel
+capitolo **Colori, notifiche e filtri**); gli stati «Wanted»; il filtro di parole; «solo CQ», le bande a orario, le
+regole di risposta automatica, i profili contest e le impostazioni del decoder di JTDX. Nel registro dettagliato una riga dice quante chiavi c'erano nel
 file, quante sono state importate e quante ignorate.
 
 > **Attenzione:** se chiudi la finestra di benvenuto con **Più tardi**, i valori importati che dovevano finire nelle
@@ -3075,7 +3088,7 @@ La casella **RR73/73** accanto alla tabella decide se anche le righe con RR73 o 
 > **Bip e avvisi sonori: NBMODES non suona mai.**
 >
 > - Le caselle **anche bip**, **Bip col mio nominativo** e **Bip alla prima decodifica** di questa scheda non suonano mai, per scelta: restano per compatibilità con le impostazioni di JTDX, e al loro posto il registro scrive una riga «BIP (senza suono…)».
-> - Anche la scheda **Impostazioni › Avvisi sonori** (nominativo mio, DX, DXCC nuovo, quadrato, zone…) oggi **non suona**, nemmeno col pulsante **Abilita Notifiche sonore** acceso: gli avvisi si vedono solo a schermo, con i colori delle righe. Le scelte della scheda restano salvate, e dalla 1.11.0 l'importazione da JTDX ci porta anche quelle di JTDX. Per questo nella finestra **Filtri** non c'è più la pillola «avvisi sonori», che non aveva effetto.
+> - La scheda **Avvisi sonori** delle Impostazioni **non c'è più** (dalla versione dopo la 1.12.0): prometteva suoni che NBMODES non fa. Le scelte salvate in passato restano nel file delle impostazioni, senza effetto, e l'importazione da JTDX non porta più gli avvisi sonori. Le novità si vedono con i colori delle righe; per i DXCC nuovi c'è anche la notifica del desktop, senza suono (qui sotto). Per lo stesso motivo nella finestra **Filtri** non c'è più la pillola «avvisi sonori».
 
 ### Notifica del desktop per i DXCC
 
@@ -3116,7 +3129,7 @@ In alto la pillola **Filtri accesi**. Poi:
 1. **Si applica a**: **decodifiche**, **cluster**, **Wait and Pounce** (spenta di serie; dalla versione dopo la 1.12.0, se è accesa, il W&P, il Best S+P e la Caccia W&P+ non chiamano le stazioni nascoste da questi filtri; se è spenta possono chiamare anche una stazione che non vedi in Attività di banda; chi chiama te, il DX in corso, la coda della Caccia, i Ricercati, l'aggancio e le parole di **passa sempre** non cambiano); **solo nuovi (banda)**; la pillola **solo per W&P e CQ: il primo (si vede tutto)** usa i filtri solo per scegliere chi chiamare, mentre Attività di banda mostra comunque tutto (dalla versione dopo la 1.12.0 anche per paesi, quadrati e continenti, e anche per le righe tardive e per quelle a priori confermate dopo); la pillola **anche Frequenza RX** (dopo la 1.12.0, spenta di serie) toglie le righe nascoste anche da quella finestra. Nella riga **Lavorati:** c'è la pillola del gruppo di bande.
 2. **Continenti**: una pillola per continente (accesa = si vede) e la pillola **nascondi il mio continente** (preso dal tuo nominativo, come in JTDX). Una stazione di cui NBMODES non conosce il paese (marittimo mobile `/MM`, aereo `/AM`, prefisso nuovo) non è di nessun continente: queste pillole non la nascondono (dalla versione dopo la 1.12.0). Se non la vuoi, accendi **DXCC sconosciuti** in **Nascondi messaggi**.
 3. **DXCC** e **Quadrati**: per ognuno una riga **mostra solo** e una **nascondi**. DXCC per nome, per prefisso o col nome breve che si vede a destra della riga (dalla 1.11.0 «Germany» vale per «Fed. Rep. of Germany»; es. «Italy, OH, SP»), quadrati a 4 o 6 caratteri con `*` come jolly (es. «JN*, KN05, JO6*»). Dalla 1.11.0 tutte le caselle di testo dei filtri (DXCC, quadrati, parole chiave, territori) **non hanno limite di lunghezza**: prima si fermavano a 32767 caratteri senza avvisare.
-4. **Parole chiave (nominativo o parole del messaggio)**: **nascondi**, **mostra solo**, **passa sempre**, parole separate da virgole (es. «TEST, /QRP»); **guarda solo il nominativo di chi chiama** applica le parole solo al mittente. **passa sempre** vince sulle altre due liste, sui territori e su **lavorati prima**; dalla versione dopo la 1.12.0 vince anche su paesi, quadrati, continenti e «solo nuovi», pure per gli spot del cluster (lì conta il nominativo). Non vince sull'elenco esclusi, su **lavorati oggi**, su **non su LoTW**, sui messaggi liberi, di contest e di telemetria, né su **CQ/73**. Non vale nei contest e in Fox/Hound.
+4. **Parole chiave (nominativo o parole del messaggio)**: **nascondi**, **mostra solo**, **passa sempre**, parole separate da virgole (es. «TEST, /QRP»); **guarda solo il nominativo di chi chiama** applica le parole solo al mittente. **passa sempre** vince sulle altre due liste, sui territori, su **lavorati prima**, **nominativi <...>**, **DXCC sconosciuti** e **solo CQ/RR73/73**; dalla versione dopo la 1.12.0 vince anche su paesi, quadrati, continenti e «solo nuovi», pure per gli spot del cluster (lì conta il nominativo). Non vince sull'elenco esclusi, su **lavorati oggi**, su **non su LoTW**, sui messaggi liberi, di contest e di telemetria, né su **CQ/73**. Non vale nei contest e in Fox/Hound. Scrivici nominativi o prefissi, non parole come «CQ»: passerebbero tutte le righe che le contengono, anche quelle nascoste da paesi e continenti.
 5. **Stazioni lavorate e ignorate**: una tabella con tre righe e tre colonne (**lavorati prima**, **lavorati oggi**, **elenco esclusi**):
    - **Nascondi**: la riga non si vede; in più la pillola **non su LoTW**;
    - **Ignora**: la riga si vede, ma la risposta automatica (W&P, «CQ:») non la sceglie. Vale in tutti i modi; dettagli nel manuale Wait and Pounce;
@@ -3125,7 +3138,7 @@ In alto la pillola **Filtri accesi**. Poi:
 7. **lavorati oggi vale anche per ieri (UTC)**.
 8. **Territori**: fino a quattro territori (nome del paese o una sua parte, come nell'elenco DXCC) da nascondere o evidenziare.
 
-In fondo: **Ripristina** (tutti i continenti visibili; caselle di DXCC, quadrati e parole chiave svuotate; parole chiave, «solo nuovi», «nascondi il mio continente» e «anche Frequenza RX» spenti), **Annulla**, **OK**. L'elenco esclusi si modifica in **File › Liste e database › Modifica elenco esclusi...**.
+In fondo: **Ripristina** (tutti i continenti visibili; caselle di DXCC, quadrati e parole chiave svuotate; parole chiave, «solo nuovi», «nascondi il mio continente» e «anche Frequenza RX» spenti), **Annulla**, **OK**. L'elenco esclusi si modifica in **File › Liste e database › Modifica elenco esclusi...**. Dalla versione dopo la 1.12.0, sugli schermi bassi il contenuto si scorre con la rotella e questi pulsanti restano sempre in vista.
 
 **Esempio.** Sei IZ7NLJ, in FT8 sui 20 m la sera, e cerchi solo il Nord America. Nella finestra Filtri lasci accesa solo la pillola NA, premi **OK** e accendi **Filtri accesi**. Le stazioni europee spariscono da Attività di banda ma restano in ALL.TXT. Se un'europea ti chiama, la sua riga si vede lo stesso.
 

@@ -518,6 +518,21 @@ private Q_SLOTS:
         "if (nbm::listen::keptByCqOnly (decodedText.string (), messageWords, m_config->highlight_73 ()))"));
   }
 
+  // voce 597, seguito: il periodo si conta fuori dalla riga vuota, nei due percorsi delle righe (radio; meteor scatter e secondo
+  // canale). Che cosa fa il conto e' in test_displaytext, il programma intero in test_wsjtx_wait_features
+  void periodsAreCountedApartFromTheBlankLine ()
+  {
+    auto const main = source ("widgets/mainwindow.cpp");
+    int const line = main.indexOf ("if (!decodeContext.diskData) ui->decodedTextBrowser->nbmPeriodLine (line_read);");
+    int const blank = main.indexOf ("if ((m_config.insert_blank () or m_config.alert_Enabled()) && (line_read.left(ntime) != m_tBlankLine)");
+    QVERIFY (line > 0 && line < blank);
+    int const fast = main.indexOf ("if (!m_nbmLateLine && !m_diskData) ui->decodedTextBrowser->nbmPeriodLine (text);");
+    int const fastBlank = main.indexOf ("if (!m_nbmLateLine && (m_config.insert_blank() or m_config.alert_Enabled()) && !BlankLineInserted");
+    QVERIFY (fast > 0 && fast < fastBlank);
+    for (int const from : {blank, fastBlank})
+      QVERIFY (!main.mid (from, 400).contains ("ui->decodedTextBrowser->new_period ();"));
+  }
+
   // voce 576: ogni punto passa dalla regola. Il comportamento col programma intero e' in test_wsjtx_wait_features
   void everyChoiceOfACallAsksThePill ()
   {

@@ -735,9 +735,8 @@ namespace
             }
             current["Common/NDepth"] = settings->value ("Common/NDepth", 3);
             current["NBM/Wanted"] = settings->value ("NBM/Wanted");   // voce 465: le liste Wanted si aggiungono
-            // revisione 465: Filtri e Avvisi si accendono solo se non riaccendono altro di gia' impostato
-            for (auto const& k : nbm::jtdxFull::otherFilterKeys () + nbm::jtdxFull::otherAlertKeys ()
-                                 + QStringList {"NBM/Filter/On", "Configuration/alert_Enabled"})
+            // revisione 465: i Filtri si accendono solo se non riaccendono altro di gia' impostato
+            for (auto const& k : nbm::jtdxFull::otherFilterKeys () + QStringList {"NBM/Filter/On"})
               if (settings->contains (k)) current[k] = settings->value (k);
             // IC8TEM-Claude (17/12, voce 465, risposte di IC8TEM): l'elenco ignorati di adesso (niente doppioni) e il
             // cty.dat che usa il programma (quello aggiornato nella cartella dei dati, se c'e'), per i paesi di JTDX

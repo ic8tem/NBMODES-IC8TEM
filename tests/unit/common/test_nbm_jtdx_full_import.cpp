@@ -256,21 +256,32 @@ private Q_SLOTS:
     QCOMPARE (target (res2, "NBM/Filter/On").toBool (), true);       // niente altro impostato: si accendono
   }
 
-  void voce465Alerts ()
+  // IC8TEM-Claude (22/12, voce 597, IC8TEM: «avvisi sonori mai»): gli avvisi sonori di JTDX non si portano piu'. Dalla
+  // voce 465 accendevano le caselle della linguetta «Avvisi sonori», che non faceva suonare niente e ora non c'e' piu'
+  void alertSoundsOfJtdxStayOut ()
   {
-    QVariantMap const on {{"Configuration/AlertOnNewDXCCOB", "true"}, {"Configuration/AlertOnNewPx", "true"}};
-    auto const res = jtdxFull::convert (on, on.keys ());
-    QCOMPARE (target (res, "Configuration/alert_DXCCOB").toBool (), true);
-    QCOMPARE (target (res, "Configuration/alert_Enabled").toBool (), true);   // se no non suona
-    QVERIFY (res.unavailable.contains ("Configuration/AlertOnNewPx"));        // NBMODES non ha l'avviso prefisso
-    QVariantMap const off {{"Configuration/AlertOnMyCall", "false"}};
-    auto const res2 = jtdxFull::convert (off, off.keys ());
-    QCOMPARE (target (res2, "Configuration/alert_MyCall").toBool (), false);
-    QVERIFY (!target (res2, "Configuration/alert_Enabled").isValid ());      // spento: l'interruttore non si tocca
-    // revisione 465: avvisi spenti con l'avviso CQ di NBMODES preparato: l'interruttore resta com'e'
-    auto const res3 = jtdxFull::convert (on, on.keys (), {{"Configuration/alert_Enabled", "false"}, {"Configuration/alert_CQ", "true"}});
-    QCOMPARE (target (res3, "Configuration/alert_DXCCOB").toBool (), true);
-    QVERIFY (!target (res3, "Configuration/alert_Enabled").isValid ());
+    QStringList const keys {
+      "Configuration/AlertOnMyCall", "Configuration/AlertOnDXCall", "Configuration/AlertOnNewDXCC",
+      "Configuration/AlertOnNewDXCCOB", "Configuration/AlertOnNewGrid", "Configuration/AlertOnNewGridOB",
+      "Configuration/AlertOnNewCQZ", "Configuration/AlertOnNewCQZOB", "Configuration/AlertOnNewITUZ",
+      "Configuration/AlertOnNewITUZOB", "Configuration/AlertOnNewPx", "Configuration/AlertOnNewPxOB"};
+    QVariantMap on;
+    for (auto const& k : keys) on[k] = "true";
+    for (auto const& current : QList<QVariantMap> {
+             {}, {{"Configuration/alert_Enabled", "false"}, {"Configuration/alert_CQ", "true"}}})
+      {
+        auto const res = jtdxFull::convert (on, keys, current);
+        QVERIFY (res.changes.isEmpty ());   // nessuna casella accesa, e nemmeno l'interruttore generale
+        QVERIFY (res.skipped.isEmpty ());   // nessun consiglio di accendere a mano una linguetta che non c'e'
+        for (auto const& k : keys)
+          {
+            QVERIFY2 (res.never.contains (k), qPrintable (k));          // di proposito, come le password
+            QVERIFY2 (!res.unavailable.contains (k), qPrintable (k));   // non «manca ancora»: non arrivera'
+          }
+      }
+    // nessun'altra chiave di JTDX accende gli avvisi sonori di NBMODES
+    for (auto const& m : jtdxFull::table ())
+      QVERIFY2 (!QString::fromLatin1 (m.nbm).contains ("alert_"), m.jtdx);
   }
 
   // voce 465: il locatore di JTDX si importa a 4, 6 e 8 caratteri (JN70CN83), non a 5, 7 o 9

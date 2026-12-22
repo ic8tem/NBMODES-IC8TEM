@@ -51,7 +51,7 @@
   - **602** FATTA il 22/12 (stesso ramo, `test_nbm_late_batch`): sui PC lenti Decodium salta i primi 4 periodi dopo l'avvio. Resta la prova su un PC vecchio.
   - **596** (bassa, alla 557): Spot a PSK Reporter sulla banda sbagliata (I/Q diretto dell'IC-7610, copia in solo ascolto, TCI caduto); I/Q che non parte con la radio accesa da NBMODES. FATTA il 22/12 (dalla 557), per il terzo giro di prova.
 - **Trovati dalla 561 lavorando sulle segnalazioni di IK0NHT** (22/12), alla 561:
-  - **597**: la linguetta «Avvisi sonori» delle Impostazioni promette suoni che non arrivano mai (dal 5/12, IC8TEM: «avvisi sonori mai»): si toglie. DA FARE.
+  - **597**: la linguetta «Avvisi sonori» delle Impostazioni promette suoni che non arrivano mai (dal 5/12, IC8TEM: «avvisi sonori mai»): si toglie. FATTA il 22/12 (ramo claude/v561-ik0nht-11fdcb).
   - **598**: manuale italiano: Alt+C cancella le righe e Alt+R cerca il nominativo, non quello che c'è scritto. I tasti restano come sono. FATTA il 22/12 (manuale, ramo claude/v561-ik0nht-11fdcb).
   - **599**: finestra Filtri: «passa sempre» non salva una stazione da paesi, quadrati e continenti. FATTA il 22/12 (ramo claude/v561-ik0nht-11fdcb).
   - **600**: finestra Filtri: con i continenti scelti spariscono anche le stazioni senza paese noto (marittimi mobili, prefissi nuovi). FATTA il 22/12 (ramo claude/v561-ik0nht-11fdcb).

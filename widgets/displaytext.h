@@ -75,6 +75,23 @@ namespace nbm
     QList<CallsMeEntry> m_entries;
   };
 
+  // IC8TEM-Claude (22/12, voce 597, seguito): la prima riga di ogni periodo, una volta sola. Prima il periodo lo contava la
+  // riga vuota: mai con «Riga vuota tra i periodi di decodifica» spenta; una volta per ogni riga nascosta dai filtri, fino
+  // alla prima visibile, con la scelta accesa (di serie). La striscia «chi mi chiama» restava ferma o spariva subito
+  class PeriodStart
+  {
+  public:
+    static constexpr int kLateSecs {600};   // una riga piu' vecchia, fino a qui, e' arrivata tardi: non comincia un periodo
+    bool operator () (int secs)             // secondi del giorno dell'ora in testa alla riga (callsMeLineSecs)
+    {
+      if (secs < 0 || (m_now >= 0 && (m_now - secs + 86400) % 86400 < kLateSecs)) return false;
+      m_now = secs;
+      return true;
+    }
+  private:
+    int m_now {-1};
+  };
+
   // IC8TEM-Claude (9/12, voce 40, bozzetto MiChiama A): righe di chi mi chiama sotto il riquadro «TX 00/30»
   // secondi del giorno dell'ora in testa alla riga (hhmmss o hhmm), -1 se la riga non comincia con un'ora
   int callsMeLineSecs (QString const& text);
@@ -134,6 +151,7 @@ public:
   void displayHoundToBeCalled(QString t, bool bAtTop=false, QColor bg = QColor {}, QColor fg = QColor {});
   void setHighlightedHoundText(QString text);
   void new_period ();
+  void nbmPeriodLine (QString const& line);   // voce 597: riga decodificata, visibile o no; la prima del periodo chiama new_period ()
   // IC8TEM-Claude (19/12, voce 533): controllo di Attivita' di banda (ogni 15 s dal timer; pubblico per le prove)
   void nbmCheckBandActivity ();
   void setNbmBandActivityChecks (bool on, bool timer = true);
@@ -253,6 +271,7 @@ private:
   // IC8TEM-Claude (9/12, voce 8): «chi mi chiama» sempre visibile
   nbm::CallsMeList m_nbmCallsMe;
   int m_nbmPeriodCount {0};
+  nbm::PeriodStart m_nbmPeriodStart;   // voce 597
   // IC8TEM-Claude (19/12, voce 533, IK0NHT: «Attivita' di banda non scrive piu' le decodifiche»): controllo periodico
   // (ogni 15 s) e righe nel registro (solo Attivita' di banda). Il registro di IK0NHT non diceva se la vista era ferma, spostata o
   // non ridisegnata: ora si

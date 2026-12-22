@@ -64,7 +64,7 @@ Stato: **importata** = c'era già (7/12, voce 122); **nuova** = aggiunta con la 
 | `MainWindow/WantedPrefixCommaList` | Wanted: prefissi | elenco Ricercati, con l'asterisco (`DU7` → `DU7*`) | **nuova** |
 | `MainWindow/WantedGridCommaList` | Wanted: locatori | elenco Ricercati (4 caratteri, solo locatori validi) | **nuova** |
 | `Common/ClearWCallAtLog` | togli il Wanted dopo il log | `NBM/WantedClearAtLog` (in NBMODES toglie nominativo, paese e locatore insieme) | **nuova** |
-| `AlertOnMyCall`, `AlertOnDXCall`, `AlertOnNewDXCC(OB)`, `AlertOnNewGrid(OB)`, `AlertOnNewCQZ(OB)`, `AlertOnNewITUZ(OB)` | scheda Alerts di rc9 (OB = sulla banda) | Avvisi sonori, `alert_*`; un avviso acceso accende anche `alert_Enabled`, ma non se gli avvisi sono spenti con altri avvisi di NBMODES preparati (CQ, continente, Ricercati, QSY) | **nuova** |
+| `AlertOnMyCall`, `AlertOnDXCall`, `AlertOnNewDXCC(OB)`, `AlertOnNewGrid(OB)`, `AlertOnNewCQZ(OB)`, `AlertOnNewITUZ(OB)` | scheda Alerts di rc9 (OB = sulla banda) | nessuno: dal 22/12 (voce 597) non si portano più, perché NBMODES non suona mai (IC8TEM: «avvisi sonori mai»). Dalla 465 finivano nella linguetta Avvisi sonori, tolta con la 597 | **mai** |
 | `HideMsgsWith2ndCallAsHash`, `HideMsgsWithUnknownDXCC`, `ShowCQRRR73MsgsOnly`, `SeqHaltTxReplyOther`, `StrictDirectionalCQ`, `hide<Continente>` | filtri e sequenza | voci 251-252 e filtri per continente | importata |
 | `countryName` | mostra il paese | `DXCCEntity` | importata |
 | tutte le altre della tabella della voce 122 (stazione, decoder, cascata, cambio banda, log, radio) | — | `NbmJtdxFullImport.hpp` | importata |
@@ -83,7 +83,7 @@ Stato: **importata** = c'era già (7/12, voce 122); **nuova** = aggiunta con la 
 | `countryPrefix`, `stateName` | prefisso al posto del nome; stato USA dal locatore | **fatte**: prefisso accanto al nome (`NBM/PrefixBesideCountry`), stato = `MapGridEntity` |
 | `callsignLogFiltering`, `gridLogFiltering`, `timeFromLogFiltering` | «già lavorato» calcolato dal log a partire da una data | manca (NBMODES guarda tutto il log) |
 | `differentBackground`, `cyanBackground`, `yellowBackground` | colore di fondo della finestra della frequenza RX (solo rc9) | da capire in JTDX rc9 (non nel codice pubblico) |
-| `AlertOnNewPx`, `AlertOnNewPxOB` | avviso sonoro per prefisso nuovo | NBMODES non ha l'avviso prefisso |
+| `AlertOnNewPx`, `AlertOnNewPxOB` | avviso sonoro per prefisso nuovo | **mai**, come gli altri avvisi sonori (voce 597) |
 | `SeqAnswerCQCount(Value)`, `SeqAnswerInCallCount(Value)`, `SeqSentRReportCount(Value)`, `SeqSentRR7373Count(Value)` | limiti di ripetizione della sequenza | mancano |
 | `UseSchedBands`, `Sched_hh/mm/band/mix_1..5` | bande programmate per orario | mancano (JTDX-2) |
 | `Common/AnswerWorkedB4`, `CallWorkedB4`, `CallPriorityCQ`, `MaxDistance`, `CallHigherNewCall`, `SingleShotQSO`, `ReportMessagePriority` | risposte automatiche di JTDX | NBMODES ha le sue regole (Multi Answer, Best S+P): significati diversi, non si traducono |

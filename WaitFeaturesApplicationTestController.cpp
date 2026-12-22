@@ -579,6 +579,35 @@ bool WaitFeaturesApplicationTestController::correctionScenarios ()
                   "Choosing continents hid a station whose country is unknown.")) return false;
   }
 
+  // voce 597, seguito: la striscia «chi mi chiama» resta 4 periodi. Qui i filtri nascondono tutte le altre righe: con la riga
+  // vuota accesa ognuna contava come un periodo, con la riga vuota spenta i periodi non si contavano mai
+  {
+    QScopedValueRollback<nbm::DecodeFilter> const keepFilter {window_->m_nbmFilter};
+    auto const inStrip = [this] {
+      auto const& callers = window_->ui->decodedTextBrowser->nbmCallsMe ().entries ();
+      return std::any_of (callers.begin (), callers.end (), [] (nbm::CallsMeEntry const& e) {return e.sender == "W1AW";});
+    };
+    for (bool const blank : {false, true}) {   // si finisce con la scelta di serie
+      if (!startReception ("FT8", blank ? "a caller stays in the strip for four periods, blank line on"
+                                        : "a caller stays in the strip for four periods, blank line off")) return false;
+      if (!setOption ("insert_blank_check_box", blank)) return false;
+      window_->m_nbmFilter = nbm::DecodeFilter {};
+      window_->m_nbmFilter.enabled = true;
+      window_->m_nbmFilter.continents = QSet<QString> {"EU", "NA", "SA", "AF", "OC", "AN"};
+      window_->m_dateTimeSeqStart = QDateTime {QDate {2026, 11, 8}, QTime {blank ? 20 : 18, 0}, Qt::UTC};
+      if (!nextReception ()) return false;
+      record ("K1ABC W1AW R-10");
+      if (!require (inStrip (), "A station calling me did not reach the strip.")) return false;
+      for (int period = 1; period <= nbm::CallsMeList::kKeepPeriods; ++period) {
+        if (!nextReception ()) return false;
+        for (auto const * call : {"JA1ABC", "JA2ABC", "JA3ABC", "JA4ABC", "JA5ABC"})
+          record (QString {"CQ %1 PM95"}.arg (call));
+        if (!require (inStrip () == (period < nbm::CallsMeList::kKeepPeriods),
+                      QString {"The strip was wrong after %1 periods of hidden lines."}.arg (period))) return false;
+      }
+    }
+  }
+
   if (!startReception ("FT8", "a rejected current-period First candidate remains eligible")) return false;
   selectPolicy (AutoRespondPolicy::First);
   window_->m_QSOProgress = QsoProgress::Calling;

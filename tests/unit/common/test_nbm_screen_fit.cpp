@@ -1,10 +1,11 @@
 // IC8TEM-Claude (18/12, voce 496, IC8TEM: «La riporto sullo schermo»): finestra fuori dallo schermo all'avvio
-// (widgets/NbmScreenFit.hpp)
+// (widgets/NbmScreenFit.hpp) e finestre piu' alte dello schermo (voce 561, seguito)
 #include <QtTest>
 
 #include "widgets/NbmScreenFit.hpp"
 
 using nbm::screenfit::fit;
+using nbm::screenfit::scrollingDialog;
 
 namespace
 {
@@ -102,6 +103,28 @@ private Q_SLOTS:
     auto const f = fit ({-1000, 100, 800, 600}, {kMain}, kMain);
     QVERIFY (f.change);
     QVERIFY (kMain.contains (f.frame));
+  }
+
+  // IC8TEM-Claude (22/12, voce 561, seguito): la finestra Filtri e' alta circa 750 px. Su uno schermo da 768 righe Annulla e
+  // OK finivano sotto la barra di Windows: ora il contenuto scorre e la finestra non supera mai il posto che c'e'
+  void contenutoCheScorreEPulsantiFermi ()
+  {
+    QSize const content {1001, 715};
+    int const buttons = 36, bar = 14;
+    // 1440x900: tutto in vista, senza barre
+    QCOMPARE (scrollingDialog (content, buttons, {1424, 813}, bar), QSize (1001, 751));
+    // 1366x768: piu' bassa, con il posto della barra a destra
+    QCOMPARE (scrollingDialog (content, buttons, {1350, 681}, bar), QSize (1015, 681));
+    // 1024x768 con testi piu' lunghi: si ferma ai bordi dello schermo
+    QCOMPARE (scrollingDialog ({1099, 715}, buttons, {1008, 681}, bar), QSize (1008, 681));
+    // larga ma bassa: resta il posto della barra in fondo
+    QCOMPARE (scrollingDialog ({1099, 400}, buttons, {1008, 681}, bar), QSize (1008, 450));
+    for (int w = 300; w <= 2000; w += 100)
+      for (int h = 300; h <= 1200; h += 100)
+        {
+          auto const s = scrollingDialog ({w, h}, buttons, {1008, 681}, bar);
+          QVERIFY (s.width () <= 1008 && s.height () <= 681);
+        }
   }
 };
 

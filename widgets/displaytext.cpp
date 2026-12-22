@@ -1385,6 +1385,11 @@ void DisplayText::extend_vertical_scrollbar (int min, int max)
     }
 }
 
+void DisplayText::nbmPeriodLine (QString const& line)
+{
+  if (m_nbmPeriodStart (nbm::callsMeLineSecs (line))) new_period ();
+}
+
 void DisplayText::new_period ()
 {
   auto const preserve_view = stickyScrollEnabled () && !following_live_activity_;

@@ -808,6 +808,54 @@ private slots:
     style = nbm::WorkedStyle {};
   }
 
+  // IC8TEM-Claude (22/12, voce 597, seguito): un periodo si conta una volta sola, quante che siano le sue righe
+  void periodStartsOnce ()
+  {
+    nbm::PeriodStart starts;
+    QVERIFY (!starts (-1));            // riga senza ora
+    QVERIFY (starts (43200));
+    QVERIFY (!starts (43200));         // stesso periodo
+    QVERIFY (starts (43215));
+    QVERIFY (!starts (43200));         // riga arrivata tardi, dal periodo di prima
+    QVERIFY (!starts (43215));         // e quello in corso non ricomincia
+    QVERIFY (starts (43230));
+    QVERIFY (starts (86385));
+    QVERIFY (starts (0));              // mezzanotte
+    QVERIFY (!starts (86385));         // riga arrivata tardi, a cavallo della mezzanotte
+    QVERIFY (starts (15));
+    QVERIFY (starts (86400 + 15 - nbm::PeriodStart::kLateSecs));   // orologio rimesso indietro: si riparte da li'
+  }
+
+  // la striscia «chi mi chiama» resta kKeepPeriods periodi anche quando i filtri nascondono tutto il resto
+  void callsMeOutlivesHiddenLines ()
+  {
+    createConfiguration (false);
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    auto& style = nbm::workedStyle ();
+    style = nbm::WorkedStyle {};
+    style.n2Mode = 0;
+    DisplayText display;
+    display.set_configuration (configuration_.get (), true);
+    display.nbmPeriodLine ("060500 -10  0.3  815 ~  W1AAA K1ABC FN42");
+    QVERIFY (display.displayDecodedText (DecodedText {"060500 -10  0.3  815 ~  W1AAA K1ABC FN42"},
+                                         "W1AAA", "FT8", true, logbook, "20m"));
+    QCOMPARE (display.nbmCallsMe ().entries ().size (), 1);
+    auto const hidden = [&display] (int period) {   // un periodo di 30 righe, tutte nascoste dai filtri
+        auto const at = QTime {6, 5}.addSecs (15 * period).toString ("hhmmss");
+        for (int i = 0; i < 30; ++i) display.nbmPeriodLine (at + QString {" -12  0.1 %1 ~  CQ DL1ABC JO62"}.arg (300 + 80 * i, 4));
+      };
+    for (int p = 1; p < nbm::CallsMeList::kKeepPeriods; ++p)
+      {
+        hidden (p);
+        QCOMPARE (display.nbmCallsMe ().entries ().size (), 1);
+      }
+    hidden (nbm::CallsMeList::kKeepPeriods);
+    QCOMPARE (display.nbmCallsMe ().entries ().size (), 0);
+    style = nbm::WorkedStyle {};
+  }
+
   // IC8TEM-Claude (10/12, voce 132, IC8TEM 1.7.0): righe di Attivita' di banda piu' larghe del pannello. Dopo righe
   // nuove, un nuovo periodo e un'evidenza la barra orizzontale torna a sinistra (ora e dB si vedono), e la striscia
   // «mi chiamano», figlia della vista, non scorre con il testo.
