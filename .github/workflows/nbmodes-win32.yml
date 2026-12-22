@@ -147,6 +147,8 @@ jobs:
     env:
       NBM_VERSION: ${{ inputs.version || '1.12.0' }}
       NBM_FORTRAN_VARIANTS: ${{ inputs.fortran_variants || 'AUTO' }}
+      # voce 706: INTERRUTTORE DI QMAP. Per fare il pacchetto senza QMAP scrivere 'ON': basta questa riga
+      WSJT_SKIP_QMAP: 'OFF'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -299,8 +301,9 @@ jobs:
             -DWSJT_SKIP_MANPAGES=ON \
             -DWSJT_BUILD_UTILS=OFF \
             -DWSJT_SKIP_BUNDLE_FIXUP=ON \
+            -DWSJT_SKIP_QMAP="$WSJT_SKIP_QMAP" \
             -Wno-dev
-          cmake --build build -j"$(nproc)" -- -k 0 2>&1 | tee build.log
+          bash .github/scripts/compila-qmap.sh build "$MXE_TARGET-cmake" -j"$(nproc)" -- -k 0 2>&1 | tee build.log
 
       - name: Registro della compilazione (anche se fallisce)
         if: always()
@@ -336,7 +339,9 @@ jobs:
           payload="$(dirname "$(dirname "$exe")")"
           echo "payload: $payload"
           # voce 706: MAP65 e QMAP accanto a nbmodes.exe, dove li cerca la finestra «MAP65 / QMAP dall'SDR»
-          for p in map65 qmap; do [ -f "$payload/bin/$p.exe" ] || { echo "::error::manca $p.exe nel pacchetto"; exit 1; }; done
+          # senza MAP65 ci si ferma; senza QMAP il pacchetto esce lo stesso (interruttore, oppure ripiego di compila-qmap.sh)
+          [ -f "$payload/bin/map65.exe" ] || { echo "::error::manca map65.exe nel pacchetto"; exit 1; }
+          [ -f "$payload/bin/qmap.exe" ] || echo "::warning::pacchetto senza QMAP"
           python3 "$GITHUB_WORKSPACE/.github/scripts/make-nbm-update-pkg.py" "$payload" \
             "../out/NBMODES-IC8TEM-$NBM_VERSION-windows-x86-update.nbmpkg2"
           cd ../out
@@ -364,7 +369,9 @@ jobs:
           export PATH="$PWD/mxe/usr/bin:$PATH"
           S="$PWD/mxe/usr/$MXE_TARGET"
           W="-D_WIN32_WINNT=0x0601 -DWINVER=0x0601"
-          PROVE="test_nbm_version_compare test_nbm_multianswer_sim test_rig_frequency_change_policy test_nbm_tx_window test_nbm_pe_machine test_linrad_sequence test_nbm_iq_launch test_qmap_ipc test_nbm_iq_qmap"
+          PROVE="test_nbm_version_compare test_nbm_multianswer_sim test_rig_frequency_change_policy test_nbm_tx_window test_nbm_pe_machine test_linrad_sequence test_nbm_iq_launch"
+          # le due prove che usano QMAP, solo se QMAP e' nel pacchetto (l'albero delle prove segue quello del pacchetto)
+          if [ -n "$(find build/_CPack_Packages -type f -path '*/bin/qmap.exe')" ]; then PROVE="$PROVE test_qmap_ipc test_nbm_iq_qmap"; else WSJT_SKIP_QMAP=ON; fi
           # stesse opzioni della «Compilazione», con le prove accese
           "$MXE_TARGET-cmake" -S . -B build-test -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
@@ -389,6 +396,7 @@ jobs:
             -DWSJT_SKIP_MANPAGES=ON \
             -DWSJT_BUILD_UTILS=OFF \
             -DWSJT_SKIP_BUNDLE_FIXUP=ON \
+            -DWSJT_SKIP_QMAP="$WSJT_SKIP_QMAP" \
             -Wno-dev
           # -k 0: se una prova non si compila le altre girano lo stesso (il passo con Wine segna quella che manca)
           # shellcheck disable=SC2086
@@ -412,7 +420,9 @@ jobs:
         run: |
           set -euo pipefail
           S="$PWD/mxe/usr/$MXE_TARGET"
-          PROVE="test_nbm_version_compare test_nbm_multianswer_sim test_rig_frequency_change_policy test_nbm_tx_window test_nbm_pe_machine test_linrad_sequence test_nbm_iq_launch test_qmap_ipc test_nbm_iq_qmap"
+          PROVE="test_nbm_version_compare test_nbm_multianswer_sim test_rig_frequency_change_policy test_nbm_tx_window test_nbm_pe_machine test_linrad_sequence test_nbm_iq_launch"
+          # le due prove che usano QMAP, solo se QMAP e' nel pacchetto (come nella compilazione)
+          if [ -n "$(find build/_CPack_Packages -type f -path '*/bin/qmap.exe')" ]; then PROVE="$PROVE test_qmap_ipc test_nbm_iq_qmap"; fi
           # niente Mono e Gecko: chiederebbero di scaricarli e non servono a prove da console. err+module: una DLL
           # mancante si legge nel registro; QT_FORCE_STDERR_LOGGING: i messaggi di Qt su stderr e non nel debugger
           export WINEARCH=win32 WINEPREFIX="$RUNNER_TEMP/wine32" WINEDEBUG=-all,err+module WINEDLLOVERRIDES="mscoree,mshtml="
@@ -434,6 +444,12 @@ jobs:
           done
           # voce 706: il QMAP del pacchetto si apre come fa NBMODES, con le sole DLL che ha accanto (WINEPATH vuoto)
           qmap="$(find build/_CPack_Packages -type f -path '*/bin/qmap.exe' | head -n 1)"
+          if [ -z "$qmap" ]; then
+            if [ "$WSJT_SKIP_QMAP" = ON ]; then echo "QMAP spento con l'interruttore: niente da provare"
+            else echo "::error::QMAP non e' nel pacchetto (NBMODES si'): vedere il registro della compilazione"; ko=1; fi
+            wineserver -k || true
+            exit $ko
+          fi
           # qui non c'e' uno schermo: si usa la piattaforma finta di Qt che c'e' nel pacchetto, detta come argomento
           # perche' Wine a QMAP non passa QT_QPA_PLATFORM
           finta=offscreen; [ -f "$(dirname "$qmap")/platforms/qoffscreen.dll" ] || finta=minimal

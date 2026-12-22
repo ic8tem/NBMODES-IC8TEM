@@ -31,6 +31,8 @@ source=("$pkgname-$pkgver.tar.gz::https://github.com/ic8tem/NBMODES-IC8TEM/archi
         "nbmodes.sh" "LEGGIMI-portatile.txt" "qt5-build.sh")
 sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
 _prefix=/opt/nbmodes-ic8tem
+# voce 706: INTERRUTTORE DI QMAP. Per fare il pacchetto senza QMAP scrivere ON: basta questa riga
+_skip_qmap=OFF
 
 build() {
   # Qt 5.15 propria: gia' pronta in NBM_QT5_PREFIX (la CI la tiene in cache) oppure compilata qui (1-2 ore)
@@ -66,8 +68,10 @@ build() {
     -DWSJT_SKIP_MANPAGES=ON \
     -DWSJT_BUILD_UTILS=OFF \
     -DWSJT_SKIP_BUNDLE_FIXUP=ON \
+    -DWSJT_SKIP_QMAP="$_skip_qmap" \
     -DNBM_WERROR=OFF
-  cmake --build build
+  # se non si compila riprova senza QMAP, cosi' NBMODES esce lo stesso
+  bash "$src/.github/scripts/compila-qmap.sh" build cmake
 }
 
 package() {
@@ -85,8 +89,9 @@ package() {
   printf '[Paths]\nPrefix = ../qt5\n' > "$pkgdir$_prefix/bin/qt.conf"
   DESTDIR="$pkgdir" cmake --install build
   # voce 706: MAP65 e QMAP accanto a nbmodes, dove li cerca la finestra «MAP65 / QMAP dall'SDR»
-  local p
-  for p in map65 qmap; do [ -x "$pkgdir$_prefix/bin/$p" ] || { echo "manca $p nel pacchetto" >&2; return 1; }; done
+  # senza MAP65 ci si ferma; senza QMAP il pacchetto esce lo stesso (interruttore, oppure ripiego di compila-qmap.sh)
+  [ -x "$pkgdir$_prefix/bin/map65" ] || { echo "manca map65 nel pacchetto" >&2; return 1; }
+  [ -x "$pkgdir$_prefix/bin/qmap" ] || echo "::warning::pacchetto senza QMAP"
   # niente intestazioni e librerie statiche di Hamlib nel pacchetto
   rm -rf "$pkgdir$_prefix/include" "$pkgdir$_prefix/lib/pkgconfig" "$pkgdir$_prefix/share/aclocal"
   find "$pkgdir$_prefix/lib" -name '*.la' -delete
