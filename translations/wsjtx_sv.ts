@@ -28111,6 +28111,10 @@ Den skadade filen har sparats som:
         <source>Trusted for this session: %1</source>
         <translation>Betrodda i denna session: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>När Bypass är på visas en kvarhållen avkodning direkt med markeringen [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

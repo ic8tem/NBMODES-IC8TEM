@@ -28130,6 +28130,10 @@ Bozuk dosya şu adla saklandı:
         <source>Trusted for this session: %1</source>
         <translation>Bu oturumda güvenilen: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Bypass açıkken, bekletilen bir kod çözümü [BYP] işaretiyle hemen gösterilir.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

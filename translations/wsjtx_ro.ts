@@ -23106,6 +23106,10 @@ Alege Reîncearcă după ce închizi cealaltă instanță.</translation>
         <source>Trusted for this session: %1</source>
         <translation>De încredere pentru această sesiune: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Cu «Ocolire» pornită, o decodare reținută este afișată imediat cu marcajul [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

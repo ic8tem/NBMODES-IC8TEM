@@ -23104,6 +23104,10 @@ Veldu Reyna aftur eftir að hafa lokað hinu tilvikinu.</translation>
         <source>Trusted for this session: %1</source>
         <translation>Treyst fyrir þessa lotu: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Þegar «Sniðganga» er virk er haldin afkóðun sýnd strax með merkinu [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

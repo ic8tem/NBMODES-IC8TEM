@@ -23104,6 +23104,10 @@ Kies Opnieuw proberen nadat je de andere instantie hebt gesloten.</translation>
         <source>Trusted for this session: %1</source>
         <translation>Vertrouwd voor deze sessie: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Met «Omzeilen» aan wordt een vastgehouden decode direct getoond met de markering [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

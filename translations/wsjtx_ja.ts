@@ -29297,6 +29297,10 @@ The damaged file is kept as:
         <source>Trusted for this session: %1</source>
         <translation>このセッションで信頼: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Bypass がオンのとき、保留中のデコードはマーク [BYP] 付きですぐ表示されます。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

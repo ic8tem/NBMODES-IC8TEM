@@ -23106,6 +23106,10 @@ Po zavření druhé instance zvolte Opakovat.</translation>
         <source>Trusted for this session: %1</source>
         <translation>Důvěryhodné pro tuto relaci: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Se zapnutým Bypass se zadržené dekódování zobrazí hned, se značkou [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

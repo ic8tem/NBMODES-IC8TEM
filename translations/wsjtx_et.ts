@@ -28161,6 +28161,10 @@ Kahjustatud fail on säilitatud nimega:
         <source>Trusted for this session: %1</source>
         <translation>Usaldatud selles seansis: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Kui Bypass on sees, näidatakse kinni hoitud dekodeeringut kohe märgiga [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

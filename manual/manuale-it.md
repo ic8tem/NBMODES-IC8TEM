@@ -2671,7 +2671,8 @@ Dove sta: nella vista normale e classica nella scheda **Opzioni ascolto**; nella
 - **Grigio con ✓** = acceso, ma in questo modo senza effetto.
 - **NB2** è un pulsante solo: in FT8, FT4 e Q65 è «NB2 con e senza», in MSK144 «NB2 che risparmia i ping».
 - **Bypass** fa passare tutte le righe: accendendolo si spengono Filtri e CQ/73, e viceversa. Dalla 1.11.0 c'è anche
-  un pulsante **Bypass** nella testata di **Attività di banda**, in tutte le viste e sempre visibile (vedi «Filtri»).
+  un pulsante **Bypass** nella testata di **Attività di banda**, in tutte le viste e sempre visibile (vedi «Filtri»). Dalla versione
+  dopo la 1.12.0 fa vedere subito anche le decodifiche a priori trattenute, con la marca **[BYP]** (vedi «Decodifiche a priori»).
 - Il pulsante della profondità mostra la scelta in uso: **Veloce ▾**, **Normale ▾** o **Profondo ▾**.
 - **Clic destro su Filtri**: Finestra Filtri…, Solo stazioni LoTW, Nascondi già lavorati, Lavorato = gruppo di bande, Solo nuovi.
 - **Altro (n)**: apre il pannello; **n** dice quante scelte del pannello sono diverse da quelle di serie.
@@ -2951,6 +2952,8 @@ Il filtro trattiene le decodifiche AP più deboli finché non sono confermate. S
 - **Trattieni solo le decodifiche a priori più deboli di** [−22 dB di serie]: quelle più forti si mostrano subito; 30 dB = trattienile tutte;
 - **Anche dai 50 MHz in su (6 m, 4 m, 2 m e oltre)**: spenta di serie, quindi da 50 MHz in su le AP si mostrano subito come senza filtro.
 
+Le prime due scelte sono anche nel pannello **Altro…** del blocco di ascolto: la riga **Trattieni le AP deboli non confermate** e la soglia accanto, da −30 a +30 dB. Nei modi senza AP, e dai 50 MHz in su se la terza scelta è spenta, la riga è grigia perché lì il filtro non fa niente: il fumetto dice il motivo.
+
 ### Cosa succede a una decodifica trattenuta
 
 1. Va solo in ALL.TXT: non arriva ad Attività di banda, Frequenza RX, auto-sequenza, Multi Answer, spot.
@@ -2958,6 +2961,7 @@ Il filtro trattiene le decodifiche AP più deboli finché non sono confermate. S
    - **[PSK]**: il mittente risulta attivo su PSK Reporter sulla banda negli ultimi 5 minuti;
    - **[BIS]**: lo stesso messaggio torna in un periodo successivo.
 3. I messaggi **per te** della stazione con cui sei in QSO (e, con la Multi Answer, delle stazioni negli slot) si mostrano **sempre subito**.
+4. Con **Bypass** acceso si vede **subito**, con la marca **[BYP]** (dalla versione dopo la 1.12.0). È solo per leggerla: resta trattenuta, quindi niente auto-sequenza, Multi Answer e spot. Quando arriva la conferma, la riga che hai già visto non viene scritta di nuovo.
 
 La stessa risposta di PSK Reporter, senza richieste in più, conferma anche le AP della banda larga SDR e le righe deboli (−20 dB o meno) della fase tardiva. È sempre e solo una conferma: un mittente assente non viene mai scartato per questo. Con `--test-mode` il programma non invia spot a PSK Reporter.
 
@@ -2974,7 +2978,7 @@ La stessa risposta di PSK Reporter, senza richieste in più, conferma anche le A
 ### Errori comuni
 
 - «Le righe AP arrivano in ritardo»: è il filtro. Se ti dà fastidio alza la soglia (per esempio −24 dB) invece di spegnerlo.
-- Rispondere a una riga **[MAN]** aspettandosi l'auto-sequenza: le righe mostrate a mano non la avviano, chiama tu.
+- Rispondere a una riga **[MAN]** o **[BYP]** aspettandosi l'auto-sequenza: queste righe non la avviano, chiama tu.
 
 ## Nominativi composti e hash
 
@@ -3053,6 +3057,7 @@ Altri segni che puoi trovare sulla riga:
 | **(L)** | riga della fase tardiva |
 | **d** a fine riga | recuperata col drift |
 | **[PSK] [BIS] [MAN] [FID] [OFF]** | decodifica a priori confermata o mostrata a mano (vedi «Decodifiche a priori») |
+| **[BYP]** | decodifica a priori ancora trattenuta: la vedi solo perché è acceso Bypass |
 | **✓PSK** | mittente confermato attivo su PSK Reporter |
 
 Il **⚠** viene da una piccola rete che stima le decodifiche false. Il fumetto dice: «⚠ Decodifica dubbia: il controllo delle decodifiche false (N2) giudica questa riga probabilmente falsa…». Nei modi meteor scatter a testo il ⚠ segna una riga con meno di due nominativi, che spesso è rumore. La riga viene solo segnata, mai tolta: controllala prima di rispondere.
@@ -3190,7 +3195,7 @@ In fondo: **Ripristina** (tutti i continenti visibili; caselle di DXCC, quadrati
 - Se una scelta **Nascondi** o una **parola chiave** toglie da Attività di banda una stazione che ti chiama (per esempio perché già lavorata), la vedi in Frequenza RX, e la ricevono anche l'auto-sequenza e la Multi Answer. Il W&P e «CQ: il primo» non la scelgono. Con il W&P armato quella finestra è ferma: allora la riga resta in Attività di banda (dalla versione dopo la 1.12.0; prima le parole chiave la buttavano via del tutto).
 - Una riga del **DX in corso** che non è per te (per esempio quando risponde a un altro), tolta nello stesso modo, in FT8, FT4 e FST4 si vede in Frequenza RX, perché la frequenza RX segue il DX (se spegni **La frequenza RX segue il DX se si sposta**, solo quando lui è entro 10 Hz dalla tua frequenza RX). In JT65, JT4 e JT9 si vede solo entro 10 Hz e senza le funzioni VHF. In Q65, in Hound e con il W&P armato non si vede. L'auto-sequenza la riceve sempre.
 - I filtri per tipo di messaggio non nascondono mai i messaggi col tuo nominativo.
-- Il pulsante **Bypass** li scavalca tutti: con Bypass acceso non nascondono niente nemmeno Solo LoTW, Nascondi già lavorati, continenti, territori, parole chiave e ignorati, anche se restano spuntati.
+- Il pulsante **Bypass** li scavalca tutti: con Bypass acceso non nascondono niente nemmeno Solo LoTW, Nascondi già lavorati, continenti, territori, parole chiave e ignorati, anche se restano spuntati. Si vedono anche le decodifiche a priori trattenute, con **[BYP]**.
 - Nei modi meteor scatter valgono solo i paesi (DXCC mostra solo/nascondi); continenti, quadrati, «solo nuovi» e «nascondi già lavorati» non tolgono righe.
 
 ### Solo stazioni LoTW
@@ -6103,7 +6108,7 @@ Controlla queste cause, dalla più frequente:
 
 ## Righe strane o in ritardo
 
-- **Righe AP che compaiono dopo.** È il filtro a priori: le decodifiche AP più deboli della soglia (di serie −22 dB) restano in ALL.TXT finché una conferma (PSK Reporter o lo stesso messaggio ripetuto) non le fa vedere con **[PSK]** o **[BIS]**. Le righe per te della stazione del QSO in corso escono sempre subito. Soglia e statistiche in **Strumenti › Prove e confronti › Benchmark a priori**.
+- **Righe AP che compaiono dopo.** È il filtro a priori: le decodifiche AP più deboli della soglia (di serie −22 dB) restano in ALL.TXT finché una conferma (PSK Reporter o lo stesso messaggio ripetuto) non le fa vedere con **[PSK]** o **[BIS]**. Per vederle subito accendi **Bypass**: escono con **[BYP]**. Le righe per te della stazione del QSO in corso escono sempre subito. Soglia e statistiche in **Strumenti › Prove e confronti › Benchmark a priori**.
 - **Righe con «(L)».** Vengono dalla fase tardiva, che rilegge l'audio durante il periodo dopo. Si cliccano come le altre.
 - **Righe con «?» in grigio.** In FT8/FT4 vengono dal Motore sensibile, se l'hai acceso: sono segnali che gli altri decoder non hanno letto. Un RR73, RRR o 73 col solo «?» chiude il QSO soltanto se è della stazione che stai lavorando e diretto a te. Se fai doppio clic tu su una riga con «?», NBMODES la tratta come una riga sicura; le scelte automatiche la ignorano. Nei modi meteor scatter come FSK441 le righe incerte escono grigie con «?» o «⚠» e non comandano l'auto-sequenza. Controllale prima di rispondere.
 - **Righe con «⚠».** Col mouse sopra, il fumetto spiega: in FT8/FT4 il controllo delle decodifiche false giudica la riga probabilmente falsa; nei modi meteor scatter a testo una riga con meno di due nominativi spesso è rumore. La riga viene solo segnata, mai tolta.

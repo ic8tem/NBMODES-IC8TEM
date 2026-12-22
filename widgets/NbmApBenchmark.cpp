@@ -68,14 +68,15 @@ namespace nbm
     auto * v = new QVBoxLayout {this};
     enabled_->setToolTip (tr ("When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is "
                               "active on PSKReporter or the same message is decoded again; it is then shown with a mark "
-                              "([PSK], [BIS]). Messages from the station you are in QSO with, addressed to you, are always shown at once."));
+                              "([PSK], [BIS]). Messages from the station you are in QSO with, addressed to you, are always shown at once.")
+                          + QLatin1Char (' ') + tr ("With Bypass on, a held decode is shown at once with the mark [BYP]."));   // voce 646
     v->addWidget (enabled_);
     {
       // IC8TEM-Claude (5/12, soglia a priori): si trattengono solo le a priori piu' deboli della soglia (predefinita -22 dB)
       auto * row = new QHBoxLayout;
       auto * lab = new QLabel {tr ("Hold only a-priori decodes weaker than"), this};
       holdBelow_ = new QSpinBox {this};
-      holdBelow_->setRange (-30, 30);
+      holdBelow_->setRange (kApHoldMinDb, kApHoldMaxDb);
       holdBelow_->setSuffix (QStringLiteral (" dB"));
       holdBelow_->setValue (-22);
       holdBelow_->setToolTip (tr ("A-priori decodes at this level or stronger are shown at once; weaker ones wait for "
@@ -330,6 +331,7 @@ namespace nbm
                                       [] (ApDecode const& x) {return x.dialHz >= kApFilterVhfHz;}),
                     QStringLiteral ("[OFF]"), QStringLiteral ("filtro spento dai 50 MHz in su"));
     refreshSoon ();
+    Q_EMIT settingsChanged ();   // voce 646: nel pannello «Altro» la riga e' grigia dove il filtro non vale
   }
 
   void ApFilterService::setEnabled (bool on)
@@ -366,9 +368,10 @@ namespace nbm
   {
     for (auto const& e : list)
       {
-        LOG_INFO ("AP-filtro: " << why << ", mostrata ora " << mark << ": " << e.d.line.simplified ()
-                  << " · " << e.reason);
-        Q_EMIT released (e, mark);
+        bool const print = e.reprint (mark);   // voce 646
+        LOG_INFO ("AP-filtro: " << why << (print ? ", mostrata ora " + mark : QStringLiteral (", gia' a schermo per il Bypass"))
+                  << ": " << e.d.line.simplified () << " · " << e.reason);
+        if (print) Q_EMIT released (e, mark);
       }
     if (!list.isEmpty ()) refreshSoon ();
   }
@@ -403,7 +406,11 @@ namespace nbm
     if (r.action != ApResult::Action::Hold) return false;
     lastDuplicate_ = r.reason == QLatin1String ("doppione dello stesso periodo");
     if (!lastDuplicate_)
-      LOG_INFO ("AP-filtro: " << d.tag << " trattenuta" << where << ": " << d.line.simplified () << " · " << r.reason);
+      LOG_INFO ("AP-filtro: " << d.tag << " trattenuta" << (ctx.bypass ? ", a schermo per il Bypass" : "") << where << ": "
+                << d.line.simplified () << " · " << r.reason);
+    // voce 646: solo la vista, chi chiama la crede ancora trattenuta
+    if (!lastDuplicate_ && ctx.bypass)
+      if (auto const * e = core_.entry (r.id)) Q_EMIT released (*e, QStringLiteral ("[BYP]"));
     maybeQuery (now);
     if (!tick_->isActive ()) tick_->start ();
     refreshSoon ();
@@ -434,6 +441,7 @@ namespace nbm
   void ApFilterService::refreshWindow ()
   {
     if (!window_ || !window_->isVisible ()) return;
+    window_->setThreshold (holdBelow_);   // voce 646: cambiata dal pannello «Altro» a finestra gia' creata
     window_->refresh (core_, fakeStatus_ ? fake_ : query_->status (), enabled_, QDateTime::currentMSecsSinceEpoch ());
   }
 

@@ -23104,6 +23104,10 @@ Choose Retry after closing the other instance.</source>
         <source>Trusted for this session: %1</source>
         <translation>इस सत्र के लिए विश्वसनीय: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>«बाईपास» चालू होने पर रोका गया डिकोड तुरंत [BYP] चिह्न के साथ दिखाया जाता है।</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

@@ -28298,6 +28298,10 @@ A sérült fájl ezen a néven maradt meg:
         <source>Trusted for this session: %1</source>
         <translation>Megbízható ebben a munkamenetben: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Bekapcsolt Bypass mellett a visszatartott dekódolás azonnal megjelenik a [BYP] jelöléssel.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

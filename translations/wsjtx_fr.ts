@@ -28147,6 +28147,10 @@ Le fichier endommagé est conservé sous le nom :
         <source>Trusted for this session: %1</source>
         <translation>De confiance pour cette session : %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Avec Bypass activé, un décodage retenu est affiché immédiatement avec la marque [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

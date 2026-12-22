@@ -4,6 +4,8 @@
 #include "widgets/NbmApFilter.hpp"
 #include "widgets/NbmPskConfirm.hpp"
 
+#include <QDir>
+#include <QFile>
 #include <QSettings>
 #include <QTemporaryDir>
 #include <QtTest>
@@ -703,6 +705,65 @@ private slots:
     // non in uno slot: trattenuta
     QCOMPARE (c.onDecode (ft8 ("120015", 1300, "IC8TEM VK2ABC -12", "a2"), x, 1000).action, ApResult::Action::Hold);
     QCOMPARE (c.totals ().qsoExempt, 1);
+  }
+
+  // voce 646 (IC8TEM: «bypass supera tutte le filtrazioni a prescindere»): con Bypass la riga trattenuta si vede, ma resta
+  // trattenuta per il resto; la conferma non la scrive una seconda volta
+  void bypassShowsWithoutConfirming ()
+  {
+    auto c = ctx ();
+    c.bypass = true;
+    ApFilterCore core;
+    auto r = core.onDecode (ft8 ("120000", 640, "CQ VK9ZZZ QH70", "a1"), c, 1000);
+    QCOMPARE (int (r.action), int (ApResult::Action::Hold));                 // chi chiama non la usa
+    QVERIFY (core.entry (r.id) && core.entry (r.id)->seen);
+    QCOMPARE (core.waitingCount (), 1);
+    // lo stesso messaggio nel periodo dopo: passa dalla strada normale, la prima riga non si ristampa
+    r = core.onDecode (ft8 ("120030", 642, "CQ VK9ZZZ QH70", "a1"), c, 31000);
+    QCOMPARE (int (r.action), int (ApResult::Action::Show));
+    QCOMPARE (r.released.size (), 1);
+    QVERIFY (!r.released.first ().reprint ("[BIS]"));
+
+    // confermata da PSKReporter dopo che Bypass e' stato spento: gia' vista
+    r = core.onDecode (ft8 ("120100", 900, "CQ F4MAK JN18", "a1"), c, 61000);
+    c.bypass = false;
+    auto const later = core.onDecode (ft8 ("120100", 1500, "CQ 5B4ATR KM64", "a1"), c, 61000);
+    QVERIFY (!core.entry (later.id)->seen);
+    auto const out = core.onPskAnswer ({"F4MAK", "5B4ATR"}, kBand, 62000, 63000);
+    QCOMPARE (out.size (), 2);
+    for (auto const& e : out) QCOMPARE (e.reprint ("[PSK]"), e.parties.sender == "5B4ATR");
+    // chiesta a mano dalla finestra Benchmark si scrive sempre
+    for (auto const& e : out) QVERIFY (e.reprint ("[MAN]"));
+
+    QFile f {QStringLiteral (NBM_SOURCE_DIR "/widgets/mainwindow_apfilter.cpp")};
+    QVERIFY (f.open (QIODevice::ReadOnly));
+    auto const source = f.readAll ();
+    QVERIFY (source.contains ("c.bypass = ui->cbBypass->isChecked ();"));
+    // la fase tardiva deve poter confermare la riga che si vede solo per il Bypass: non e' «gia' vista»
+    QVERIFY (source.contains ("bool const held = mark == QLatin1String (\"[BYP]\");") && source.contains ("if (!held) nbmLateNoteDecode (e.d.message);"));
+  }
+
+  // la marca nuova e' spiegata nella finestra Benchmark, in tutte le lingue
+  void bypassTextInEveryLanguage ()
+  {
+    QByteArray const text {"With Bypass on, a held decode is shown at once with the mark [BYP]."};
+    QFile window {QStringLiteral (NBM_SOURCE_DIR "/widgets/NbmApBenchmark.cpp")};
+    QVERIFY (window.open (QIODevice::ReadOnly) && window.readAll ().contains ("tr (\"" + text + "\")"));
+    QDir const dir {QStringLiteral (NBM_SOURCE_DIR "/translations")};
+    auto files = dir.entryList ({"wsjtx_*.ts"}, QDir::Files);
+    files.removeAll ("wsjtx_en.ts");
+    QVERIFY (files.size () > 30);
+    for (auto const& name : files)
+      {
+        QFile file {dir.filePath (name)};
+        QVERIFY2 (file.open (QIODevice::ReadOnly), qPrintable (name));
+        auto const all = file.readAll ();
+        int const at = all.indexOf ("<source>" + text + "</source>", all.indexOf ("<name>nbm::ApBenchmark</name>"));
+        QVERIFY2 (at > 0, qPrintable (name));
+        int const from = all.indexOf ("<translation>", at) + 13;
+        auto const words = all.mid (from, all.indexOf ("</translation>", from) - from);
+        QVERIFY2 (from - at < 200 && words.contains ("[BYP]") && (words != text || name == "wsjtx_en_GB.ts"), qPrintable (name));
+      }
   }
 
   void releaseAllWhenFilterOff ()

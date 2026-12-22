@@ -23112,6 +23112,10 @@ Choose Retry after closing the other instance.</source>
         <source>Trusted for this session: %1</source>
         <translation>موثوق لهذه الجلسة: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>عند تفعيل «تجاوز» يُعرض فك الترميز المحتجز فوراً مع العلامة [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

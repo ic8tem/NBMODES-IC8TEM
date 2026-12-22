@@ -423,6 +423,7 @@ namespace nbm
     e.key = key;
     e.parties = parties;
     e.outcome = ApOutcome::Waiting;
+    e.seen = ctx.bypass;   // voce 646
     if (parties.hashed) e.reason = QStringLiteral ("mittente <...> non verificabile, si aspetta la ripetizione");
     else if (parties.sender.isEmpty ()) e.reason = QStringLiteral ("mittente non indicato, si aspetta la ripetizione");
     else if (fresh && activeComplete_) e.reason = QStringLiteral ("%1 non attivo su PSKReporter negli ultimi 5 minuti").arg (parties.sender);

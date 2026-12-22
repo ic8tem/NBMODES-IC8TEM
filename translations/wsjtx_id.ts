@@ -23102,6 +23102,10 @@ Pilih Coba lagi setelah menutup instans lainnya.</translation>
         <source>Trusted for this session: %1</source>
         <translation>Dipercaya untuk sesi ini: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Dengan Bypass aktif, dekode yang ditahan langsung ditampilkan dengan tanda [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

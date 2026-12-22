@@ -28578,6 +28578,10 @@ El fitxer malmès es conserva com a:
         <source>Trusted for this session: %1</source>
         <translation>De confiança en aquesta sessió: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Amb el Bypass activat, una descodificació retinguda es mostra de seguida amb la marca [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

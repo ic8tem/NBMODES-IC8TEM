@@ -23106,6 +23106,10 @@ Po zatvorení druhej inštancie zvoľte Opakovať.</translation>
         <source>Trusted for this session: %1</source>
         <translation>Dôveryhodné pre túto reláciu: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Keď je zapnuté «Obísť», pozdržané dekódovanie sa zobrazí hneď, so značkou [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

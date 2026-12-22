@@ -28698,6 +28698,10 @@ Uszkodzony plik zachowano jako:
         <source>Trusted for this session: %1</source>
         <translation>Zaufane w tej sesji: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Gdy Bypass jest włączony, wstrzymane dekodowanie jest pokazywane od razu z oznaczeniem [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

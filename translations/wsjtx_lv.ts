@@ -27849,6 +27849,10 @@ Bojātais fails ir saglabāts kā:
         <source>Trusted for this session: %1</source>
         <translation>Uzticami šajā sesijā: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Ja Bypass ir ieslēgts, aizturēts dekodējums tiek parādīts uzreiz ar atzīmi [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

@@ -29428,6 +29428,10 @@ Den beskadigede fil er gemt som:
         <source>Trusted for this session: %1</source>
         <translation>Betroet i denne session: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Når Bypass er slået til, vises en tilbageholdt dekodning med det samme med mærket [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

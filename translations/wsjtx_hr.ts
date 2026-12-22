@@ -28152,6 +28152,10 @@ Oštećena datoteka sačuvana je kao:
         <source>Trusted for this session: %1</source>
         <translation>Pouzdani u ovoj sesiji: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Kad je Bypass uključen, zadržano dekodiranje prikazuje se odmah s oznakom [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

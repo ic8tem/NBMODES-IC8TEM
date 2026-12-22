@@ -118,7 +118,15 @@ namespace nbm
     // IC8TEM-Claude (5/12, soglia a priori): si trattengono solo le a priori piu' deboli di questa soglia (dB);
     // 100 = tutte (prove automatiche). Il programma usa NBM/ApFilter/HoldBelowSnr, predefinito -22.
     int holdBelowSnr {100};
+    // IC8TEM-Claude (22/12, voce 646, IC8TEM: «bypass supera tutte le filtrazioni a prescindere»): con Bypass la riga
+    // trattenuta si vede subito, con la marca [BYP]. Per tutto il resto resta trattenuta: niente sequenza, risposte e
+    // spot finche' non e' confermata
+    bool bypass {false};
   };
+
+  // voce 646: la stessa soglia nella finestra Benchmark e nel pannello «Altro» (li' andava da -24 a 0)
+  constexpr int kApHoldMinDb = -30;
+  constexpr int kApHoldMaxDb = 30;
 
   struct ApEntry
   {
@@ -131,6 +139,9 @@ namespace nbm
     ApOutcome outcome {ApOutcome::Waiting};
     QString reason;
     bool pskChecked {false};   // una risposta (o un errore) di PSKReporter posteriore alla decodifica e' gia' arrivata
+    bool seen {false};         // voce 646: gia' a schermo per il Bypass
+    // la conferma non la ristampa; chiesta a mano dalla finestra Benchmark si'
+    bool reprint (QString const& mark) const {return !seen || mark == QLatin1String ("[MAN]");}
   };
 
   struct ApCounts

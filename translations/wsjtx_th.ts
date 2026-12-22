@@ -23102,6 +23102,10 @@ Choose Retry after closing the other instance.</source>
         <source>Trusted for this session: %1</source>
         <translation>เชื่อถือสำหรับเซสชันนี้: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>เมื่อเปิด «ข้าม» การถอดรหัสที่ค้างไว้จะแสดงทันทีพร้อมเครื่องหมาย [BYP]</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

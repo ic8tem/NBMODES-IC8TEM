@@ -29156,6 +29156,10 @@ The damaged file is kept as:
         <source>Trusted for this session: %1</source>
         <translation>本次会话中信任:%1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Bypass 开启时，暂扣的解码会立即显示，并带标记 [BYP]。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

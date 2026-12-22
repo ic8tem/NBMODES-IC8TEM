@@ -23104,6 +23104,10 @@ Choose Retry after closing the other instance.</source>
         <source>Trusted for this session: %1</source>
         <translation>Αξιόπιστο για αυτή τη συνεδρία: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Με ενεργό το Bypass, μια κρατημένη αποκωδικοποίηση εμφανίζεται αμέσως με τη σήμανση [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

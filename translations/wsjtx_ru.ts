@@ -28337,6 +28337,10 @@ The damaged file is kept as:
         <source>Trusted for this session: %1</source>
         <translation>Доверенные в этом сеансе: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>При включённом Bypass задержанное декодирование показывается сразу, с отметкой [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

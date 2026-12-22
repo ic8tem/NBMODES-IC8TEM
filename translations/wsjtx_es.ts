@@ -29484,6 +29484,10 @@ El archivo dañado se conserva como:
         <source>Trusted for this session: %1</source>
         <translation>De confianza en esta sesión: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Con Bypass activado, una decodificación retenida se muestra al momento con la marca [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

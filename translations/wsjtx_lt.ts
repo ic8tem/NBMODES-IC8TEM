@@ -23106,6 +23106,10 @@ Uždarę kitą egzempliorių, pasirinkite Bandyti dar kartą.</translation>
         <source>Trusted for this session: %1</source>
         <translation>Patikima šiai sesijai: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Įjungus „Aplenkti“, sulaikytas dekodavimas parodomas iš karto su žyma [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

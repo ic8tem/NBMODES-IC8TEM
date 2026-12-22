@@ -23102,6 +23102,10 @@ WSJT-X가 비정상 종료되었거나 다시 시작되지 않으면 잠금 파�
         <source>Trusted for this session: %1</source>
         <translation>이 세션에서 신뢰함: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>«우회»가 켜져 있으면 보류된 디코딩이 [BYP] 표시와 함께 즉시 나타납니다.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

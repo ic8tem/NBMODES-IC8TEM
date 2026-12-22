@@ -23104,6 +23104,10 @@ Velg Prøv igjen etter å ha lukket den andre instansen.</translation>
         <source>Trusted for this session: %1</source>
         <translation>Klarert for denne økten: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Når «Forbigå» er på, vises en holdt dekoding med en gang med merket [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

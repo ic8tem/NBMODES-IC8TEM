@@ -28603,6 +28603,10 @@ Die beschädigte Datei wurde aufbewahrt als:
         <source>Trusted for this session: %1</source>
         <translation>Vertrauenswürdig in dieser Sitzung: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Mit eingeschaltetem Bypass wird eine zurückgehaltene Dekodierung sofort mit der Markierung [BYP] angezeigt.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>

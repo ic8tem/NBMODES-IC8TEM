@@ -31285,6 +31285,10 @@ Il file rovinato è conservato come:
         <source>Trusted for this session: %1</source>
         <translation>Fidati per questa sessione: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Con Bypass acceso una decodifica trattenuta si vede subito, con la marca [BYP].</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
