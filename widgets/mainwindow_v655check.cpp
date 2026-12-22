@@ -71,11 +71,11 @@ void MainWindow::nbmV655Check (QString const& file)
           QCoreApplication::sendEvent (w, &e);
         }
     };
-  auto grabTo = [this] (QString const& name) {
+  auto grabTo = [this] (QString const& name, QWidget * w = nullptr) {
       auto const dir = qEnvironmentVariable ("NBM_V655_GRAB");
       if (dir.isEmpty ()) return;
       QDir {}.mkpath (dir);
-      grab ().save (QDir {dir}.filePath (name + QStringLiteral (".png")));
+      (w ? w : this)->grab ().save (QDir {dir}.filePath (name + QStringLiteral (".png")));
     };
   // chi schiaccia un comando: altezza e altezza minima di lui e di chi lo contiene, fino alla finestra
   auto heights = [] (QWidget * w) {
@@ -526,6 +526,7 @@ void MainWindow::nbmV655Check (QString const& file)
           bool const top = choose ("nbmActWfLinesTop");
           int const green = line (Qt::green), red = line (Qt::red);
           check (where + QStringLiteral (", linee solo in alto"), top && green >= 20 && green <= 30 && red >= 20 && red <= 30, QStringLiteral ("RX %1 px, TX %2 px").arg (green).arg (red));
+          grabTo (QStringLiteral ("cascata-spettro-") + QString {where}.replace (QStringLiteral (", "), QStringLiteral ("-")), m_wideGraph.data ());
           bool const full = choose ("nbmActWfLinesFull");
           int const greenFull = line (Qt::green), redFull = line (Qt::red);
           check (where + QStringLiteral (", linee intere"), full && greenFull > 40 && greenFull == redFull, QStringLiteral ("RX %1 px, TX %2 px").arg (greenFull).arg (redFull));
