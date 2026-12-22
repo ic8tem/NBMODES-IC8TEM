@@ -7374,7 +7374,7 @@ void MainWindow::nbmRefreshMockup ()
     {
       auto const lotw = m_config.lotw_users ().size ();
       QString text = tr ("PSK %1 · LoTW %2")
-        .arg (m_config.spot_to_psk_reporter () ? tr ("on") : tr ("off"))
+        .arg (m_config.spot_to_psk_reporter_setting () ? tr ("on") : tr ("off"))
         .arg (lotw ? tr ("%L1 users").arg (lotw) : tr ("not loaded")).toHtmlEscaped ();
       // IC8TEM-Claude (7/12, voce 30): errori di rete qui, con l'ora, l'ultimo invio riuscito e «Riconnetti»
       for (auto it = m_nbmNetIssues.cbegin (); it != m_nbmNetIssues.cend (); ++it)
@@ -7388,7 +7388,7 @@ void MainWindow::nbmRefreshMockup ()
       if (!m_nbmNetIssues.isEmpty ()) text += QStringLiteral (" &nbsp;<a href=\"reconnect\">%1</a>").arg (tr ("Reconnect").toHtmlEscaped ());
       if (mk.statusNet->text () != text) mk.statusNet->setText (text);
       mk.statusNet->setToolTip (tr ("PSK Reporter %1 · LoTW %2")
-                                .arg (m_config.spot_to_psk_reporter () ? tr ("on") : tr ("off"))
+                                .arg (m_config.spot_to_psk_reporter_setting () ? tr ("on") : tr ("off"))
                                 .arg (lotw ? tr ("updated (%1 users)").arg (lotw) : tr ("not loaded")));
     }
   if (mk.statusDoppler)
@@ -17217,13 +17217,13 @@ void MainWindow::nbmClusterSpotDialog (QString const& decodedLine, bool dxSummit
       auto const parts = decodedLine.simplified ().split (' ');
       if (dxSummit) kHz = m_operatingFrequency.rx () / 1000.0 + (nbm::fsk441rx::kCenterHz + parts.value (3).toInt ()) / 1000.0;
     }
-  nbmSpotDialog (call, grid, snr, mode, kHz, dxSummit);
+  nbmSpotDialog (call, grid, snr, mode, kHz, dxSummit, nbmRigDialTrue ());
 }
 
 // IC8TEM-Claude (4/12, T2): la stessa finestra di conferma per ogni spot (decodifiche della finestra
 // principale e ascolto a banda larga): nulla parte senza "Send spot"
 void MainWindow::nbmSpotDialog (QString const& call, QString const& grid, QString const& snr, QString const& mode,
-                                double kHz, bool dxSummit)
+                                double kHz, bool dxSummit, bool dialKnown)
 {
   if (!m_nbmCluster) return;   // creato all'avvio (nbmSetupCluster); la finestra ne legge le impostazioni
   QString const destination = dxSummit ? tr ("Spot to DXSummit") : tr ("Spot to DX cluster");
@@ -17244,6 +17244,13 @@ void MainWindow::nbmSpotDialog (QString const& call, QString const& grid, QStrin
   row->addWidget (c);
   row->addWidget (comment, 1);
   v->addLayout (row);
+  // IC8TEM-Claude (22/12, voce 579): lo spot a mano resta possibile, ma chi lo manda sa che la frequenza e' solo ricordata
+  if (!dialKnown)
+    {
+      auto * warning = new QLabel {tr ("The radio is not answering: this is the last frequency used. Check it before sending."), &dlg};
+      warning->setWordWrap (true);
+      v->addWidget (warning);
+    }
   auto * withSnr = new QCheckBox {tr ("add the signal (%1 dB)").arg (snr.isEmpty () ? "?" : snr), &dlg};
   withSnr->setChecked (!snr.isEmpty ());
   withSnr->setEnabled (!snr.isEmpty ());
@@ -18524,7 +18531,7 @@ bool MainWindow::nbmFsk441Pick (QString const& line)
 // (nbm::fsk441::spot). Con --test-mode PSKReporter non manda niente (voce 12)
 void MainWindow::nbmFsk441Spot (DecodedText const& decodedtext)
 {
-  if (m_nbmFskLastNoSpot || m_diskData || !m_config.spot_to_psk_reporter () || !m_nbmPing) return;
+  if (m_nbmFskLastNoSpot || m_diskData || !nbmSpotAllowed (currentDecodeOperatingContext ()) || !m_nbmPing) return;   // voce 579
   QString const msg = nbmFsk441Text (decodedtext.string ());
   if (msg.contains (QChar {0x2605}) || msg.contains ('~')) return;
   auto const sp = nbm::fsk441::spot (msg, m_config.my_callsign ());
@@ -19692,7 +19699,7 @@ void MainWindow::nbmWideWatch ()
       connect (m_nbmWide.data (), &nbm::WideWatch::pskReportingChanged, this, [this] (bool on) {
           m_settings->setValue ("NBM/Wide/PskReporter", on);
           LOG_INFO ("Ascolto a banda larga: segnalazione a PSK Reporter " << (on ? "attivata" : "spenta")
-                    << (on && !m_config.spot_to_psk_reporter () ? " (ma PSK Reporter e' spento nelle Impostazioni)" : ""));
+                    << (on && !m_config.spot_to_psk_reporter_setting () ? " (ma PSK Reporter e' spento nelle Impostazioni)" : ""));
         });
       connect (m_nbmWide.data (), &nbm::WideWatch::dialsChanged, this, [this] (QList<double> d, QString mode) {
           QVariantList mhz;
@@ -19715,7 +19722,7 @@ void MainWindow::nbmWideWatch ()
       // finestra E l'opzione di PSK Reporter accese; stesse regole di pskPost (locatore o CQ, niente auto-spot)
       connect (m_nbmWide.data (), &nbm::WideWatch::spotted, this,
                [this] (QString utc, double rf, int db, QString message, QString mode) {
-          if (!m_nbmWide || !m_nbmWide->pskReporting () || !m_config.spot_to_psk_reporter ()
+          if (!m_nbmWide || !m_nbmWide->pskReporting () || !m_config.psk_reporter_open ()   // voce 579: la frequenza e' dell'SDR, non del CAT
               || qEnvironmentVariableIsSet ("NBM_TEST_GUI")) return;
           // decodifiche incerte (a priori, '?') come isLowConfidence: non si segnalano
           static QRegularExpression const unsure {"\\?|\\sa[0-9]+$"};

@@ -209,7 +209,11 @@ public:
   bool id_after_73 () const;
   bool tx_frequency_corrections_allowed () const;
   bool progressBar_red () const;
+  // IC8TEM-Claude (22/12, voce 579): vero solo se la frequenza e' vera (rig_frequency_known): da chiedere prima di ogni
+  // spot. psk_reporter_open: casella accesa e radio aperta, anche se non ha ancora risposto (dati della stazione, spot
+  // gia' in coda, chiusura del collegamento)
   bool spot_to_psk_reporter () const;
+  bool psk_reporter_open () const;
   bool psk_reporter_tcpip () const;
   bool send_to_eqsl () const;
   QString eqsl_username () const;
@@ -454,6 +458,11 @@ public:
 
   // This method queries if a CAT and PTT connection is operational.
   bool is_transceiver_online () const;
+
+  // IC8TEM-Claude (22/12, voce 579, registro di IK0NHT): la frequenza che si vede e' quella vera? is_transceiver_online e'
+  // vero gia' mentre si tenta il collegamento. Qui serve una frequenza data dalla radio dopo l'apertura; con «None» vale
+  // quella scelta dall'operatore. Da chiedere prima di mandare la frequenza ad altri (spot, WSPRnet)
+  bool rig_frequency_known () const;
 
   // IC8TEM-Claude (16/12, voce 455, IZ1DNQ log 19:01:30): dial RX e dial TX che il prossimo comando (PTT compreso)
   // manda alla radio, tolti offset e taratura; TX 0 = simplex. Per il controllo prima della TX (nbm::txwin)

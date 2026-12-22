@@ -4734,6 +4734,9 @@ chiave non compare mai nei messaggi.
 
 - **Segnalare chi senti**: *Impostazioni › Segnalazione*, **Abilita rilevamento PSK Reporter**. Con `--test-mode` non
   parte nessuno spot.
+  Se usi il CAT, gli spot partono solo quando la radio ha risposto e ha dato la sua frequenza: con la radio spenta o
+  scollegata NBMODES non segnala nulla, per non mandare la frequenza dell'ultima volta. Appena la radio si collega può
+  saltare circa un periodo. Vale anche per WSPRnet. Senza CAT (radio **None**) conta la banda che scegli tu.
 - **Mappa PSK Reporter** (in fondo al menu **Strumenti**): apre nel browser la mappa di chi ha ascoltato il tuo
   nominativo negli ultimi 15 minuti, sulla banda e sul modo attuali. Serve il nominativo nelle Impostazioni.
 - **Accessori › Finestre › Chi mi ascolta (PSK Reporter)…**: la tabella dei paesi che ti hanno ricevuto nell'ultima mezz'ora;

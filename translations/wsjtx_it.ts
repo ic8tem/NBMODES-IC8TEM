@@ -6849,6 +6849,11 @@ Errore (%2):%3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>The radio is not answering: this is the last frequency used. Check it before sending.</source>
+        <translation>La radio non risponde: questa è l'ultima frequenza usata. Controllala prima di mandare lo spot.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
         <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
         <translation>Doppio: %1 è già nel log in %2 %3 (%4 min fa). Il QSO è stato registrato lo stesso.</translation>

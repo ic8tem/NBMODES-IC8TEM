@@ -108,7 +108,7 @@ struct MainWindow::JttyReceiveState {
         return Results::EchoOptions {};
 #endif
       },
-      [&window] { return window.m_config.spot_to_psk_reporter(); }
+      [&window] (DecodeOperatingContext const& context) {return window.nbmSpotAllowed (context);}   // voce 579
     };
     Results::Effects const effects {
       [&window](Results::Pane pane) {
@@ -228,6 +228,7 @@ void MainWindow::updateJttyReceiveContext()
   span.context = currentDecodeOperatingContext();
   span.context.diskData = false;
   span.context.periodFrequency = m_operatingFrequency.rx();
+  span.context.frequencyKnown = nbmRigDialTrue ();   // voce 579
   span.recording.directory = m_config.save_directory().absolutePath();
   span.recording.myCall = m_config.my_callsign(); span.recording.myGrid = m_config.my_grid();
   span.recording.hisCall = m_hisCall; span.recording.hisGrid = m_hisGrid;

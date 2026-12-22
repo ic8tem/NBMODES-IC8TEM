@@ -1685,7 +1685,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
   auto * wavelog_radio_timer = new QTimer {this};
   connect (wavelog_radio_timer, &QTimer::timeout, this, [this] {
     Cloudlog::RadioState state;
-    if (m_config.is_transceiver_online ())
+    if (nbmRigDialTrue ())   // voce 579: non la frequenza ricordata mentre si tenta il collegamento
       {
         state.txFrequency = m_operatingFrequency.tx ();
         state.rxFrequency = m_operatingFrequency.rx ();
@@ -3998,6 +3998,7 @@ void MainWindow::dataSink(qint64 frames)
 
   if(m_ihsym==3*m_hsymStop/4) {
     m_dialFreqRxWSPR=m_operatingFrequency.rx ();
+    m_nbmWsprDialKnown = nbmDialKnown ();   // voce 579
   }
 
   if(m_mode=="FT8") {
@@ -4162,7 +4163,10 @@ void MainWindow::dataSink(qint64 frames)
 
     if(m_mode=="FreqCal") return;
 
-    if(m_dialFreqRxWSPR==0) m_dialFreqRxWSPR=m_operatingFrequency.rx ();
+    if(m_dialFreqRxWSPR==0) {
+      m_dialFreqRxWSPR=m_operatingFrequency.rx ();
+      m_nbmWsprDialKnown = nbmDialKnown ();   // voce 579
+    }
     m_dataAvailable=true;
     dec_data.params.npts8=(m_ihsym*m_nsps)/16;
     dec_data.params.newdat=1;
@@ -5174,7 +5178,7 @@ void MainWindow::nbmProfApplyStation ()
   on_dxGridEntry_textChanged (m_hisGrid);
   // gli spot in coda partono col nominativo di prima; la guardia dei doppioni e' per nominativo DX, e un secondo QSO con la
   // stessa stazione col nominativo nuovo deve andare nel log
-  if (m_config.spot_to_psk_reporter ()) m_psk_Reporter.sendReport ();
+  if (m_config.psk_reporter_open ()) m_psk_Reporter.sendReport ();
   nbmProfSwapGuards ();
   pskSetLocal (nominalRxBand ());
   if (m_nbmPsk) m_nbmPsk->setMyCall (m_config.my_callsign ());   // PSKReporter «chi mi sente»
@@ -5231,7 +5235,7 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
   auto callsign = m_config.my_callsign ();
   auto my_grid = m_config.my_grid ();
   SpecOp nContest0=m_specOp;
-  auto psk_on = m_config.spot_to_psk_reporter ();
+  auto psk_on = m_config.psk_reporter_open ();
   auto const superFox0 = m_config.superFox ();
   // IC8TEM-Claude (4/12, impostazioni e decodifiche): apertura e chiusura nel log, con il secondo del
   // periodo, per legare un periodo senza decodifiche a un'apertura delle Impostazioni
@@ -5278,7 +5282,7 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
     pskSetLocal (nominalRxBand ());
     // this will close the connection to PSKReporter if it has been
     // disabled
-    if (psk_on && !m_config.spot_to_psk_reporter ())
+    if (psk_on && !m_config.psk_reporter_open ())
       {
         m_psk_Reporter.sendReport (true);
       }
@@ -8604,6 +8608,7 @@ DecodeOperatingContext MainWindow::currentDecodeOperatingContext () const
   context.mode = m_mode;
   context.specOp = m_specOp;
   context.periodFrequency = periodFrequency;
+  context.frequencyKnown = !m_diskData && m_freqNominalPeriod ? m_nbmSpotWatch.periodKnown () : nbmDialKnown ();   // voce 579
   context.band = periodBand;
   context.sequenceStart = m_dateTimeSeqStart;
   context.trPeriod = m_TRperiod;
@@ -8806,6 +8811,7 @@ MainWindow::DecodePublishResult MainWindow::publishDecodeRequest (
   if (!m_freqNominalPeriod)
     {
       m_freqNominalPeriod = m_operatingFrequency.rx ();
+      m_nbmSpotWatch.setPeriodKnown (nbmDialKnown ());   // voce 579
       m_currentBandPeriod = m_config.bands ()->find (m_operatingFrequency.rx ());
     }
 
@@ -9256,7 +9262,7 @@ void MainWindow::finishDecodeUi ()
   if ("FST4W" == m_mode)
     {
       if (m_uploadWSPRSpots
-          && m_config.is_transceiver_online ()) { // need working rig control
+          && nbmWsprSpotAllowed ()) { // need working rig control (voce 579)
 #if QT_VERSION >= QT_VERSION_CHECK (5, 15, 0)
         uploadTimer.start(QRandomGenerator::global ()->bounded (0, 20000)); // Upload delay
 #else
@@ -10350,6 +10356,39 @@ void MainWindow::auto_sequence(DecodedText const& message, unsigned start_tolera
                   << " (serve il doppio clic sulla riga)");
     }
 }
+// IC8TEM-Claude (22/12, voce 579, registro di IK0NHT: 169 spot su 3,573 MHz con la radio mai collegata): si spedisce solo
+// se la frequenza e' vera, adesso e nel periodo decodificato (widgets/NbmSpotGate.hpp)
+bool MainWindow::nbmSpotAllowed (DecodeOperatingContext const& context) const
+{
+  return m_config.spot_to_psk_reporter () && nbmRigDialTrue () && (m_config.is_dummy_rig () || context.frequencyKnown);
+}
+
+// La radio risponde, ma puo' non essere sulla frequenza a video: richiesta rimasta in sospeso quando si e' chiusa (punto
+// rosso, voce 479 e «recupero») o banda scelta a radio staccata e non ancora mandata, la stessa che ferma la TX
+bool MainWindow::nbmRigDialTrue () const
+{
+  return m_config.rig_frequency_known ()
+    && (m_config.is_dummy_rig () || (!m_nbmOfflineBand && !m_operatingFrequency.recoveryRequired ()));
+}
+
+bool MainWindow::nbmWsprSpotAllowed () const
+{
+  return nbmRigDialTrue () && (m_config.is_dummy_rig () || m_nbmWsprDialKnown);
+}
+
+bool MainWindow::nbmDialKnown () const
+{
+  return nbmRigDialTrue () && m_nbmSpotWatch.capture (nbm::power::uptimeMs (), qRound64 (m_TRperiod * 1000.));
+}
+
+void MainWindow::nbmSpotWatchTick ()
+{
+  bool const answered = m_nbmSpotWatch.tick (nbmRigDialTrue (), m_config.is_dummy_rig (), nbm::power::uptimeMs (),
+                                             qRound64 (m_TRperiod * 1000.), m_freqNominalPeriod, m_operatingFrequency.rx ());
+  // JTTY riceve di continuo: le righe portano la frequenza presa all'inizio, che ora si puo' prendere dalla radio
+  if (answered && !m_config.is_dummy_rig () && m_mode == "JTTY") updateJttyReceiveContext ();
+}
+
 void MainWindow::pskPost (DecodedText const& decodedtext)
 {
   // IC8TEM-Claude (11/12, voce 178, proposta 14): le righe dei modi MS a caratteri di MSHV (FSK441, JT6M, JTMS, ISCAT)
@@ -10362,7 +10401,7 @@ void MainWindow::pskPost (DecodedText const& decodedtext,
                           DecodeOperatingContext const& context)
 {
   auto const baseCall = Radio::base_callsign (context.myCall);
-  if (context.diskData || !m_config.spot_to_psk_reporter() || decodedtext.isLowConfidence ()
+  if (context.diskData || !nbmSpotAllowed (context) || decodedtext.isLowConfidence ()   // voce 579
       || (decodedtext.string().contains(baseCall) && decodedtext.string().contains(m_config.my_grid().left(4)))) return; // prevent self-spotting when running multiple instances
   auto const qSpotTime = DecodedTime::spotTime(
     decodedtext.string().section(' ', 0, 0),
@@ -11663,6 +11702,7 @@ void MainWindow::guiUpdate()
     }
 
     astroUpdate ();
+    nbmSpotWatchTick ();   // voce 579
 
     if(m_transmitting) {
       char s[42];
@@ -16185,6 +16225,8 @@ void MainWindow::handle_transceiver_update (Transceiver::TransceiverState const&
 
 void MainWindow::handle_transceiver_closing (bool failed)
 {
+  m_nbmSpotWatch.closed ();   // voce 579: alla prossima apertura decide la radio
+  m_nbmWsprDialKnown = false;
   // voce 485: radio chiusa, i tentativi del TCI sono finiti (se e' un guasto riprova la riconnessione del CAT, voce 31)
   if (m_nbmTciLink.isDown ())
     {
@@ -16789,7 +16831,7 @@ bool MainWindow::shortList(QString callsign) const
 
 void MainWindow::pskSetLocal (QString const& rx_band)
 {
-  if (!m_config.spot_to_psk_reporter ()) return;
+  if (!m_config.psk_reporter_open ()) return;   // voce 579: i dati della stazione anche prima che la radio risponda
 
   // find the station row, if any, that matches the band we are on
   auto stations = m_config.stations ();
@@ -17367,7 +17409,7 @@ void MainWindow::p1ReadFromStdout()                        //p1readFromStdout
       ndecodes_label.setText(QString::number(m_nWSPRdecodes));
       m_nWSPRdecodes=0;
       ui->DecodeButton->setChecked (false);
-      if(m_uploadWSPRSpots && m_config.is_transceiver_online()) { // need working rig control
+      if(m_uploadWSPRSpots && nbmWsprSpotAllowed ()) { // need working rig control (voce 579)
 #if QT_VERSION >= QT_VERSION_CHECK (5, 15, 0)
         uploadTimer.start(QRandomGenerator::global ()->bounded (0, 20000)); // Upload delay
 #else
@@ -17522,7 +17564,7 @@ void MainWindow::WSPR_history(Frequency dialFreq, int ndecodes)
 void MainWindow::uploadWSPRSpots (bool direct_post, QString const& decode_text)
 {
   // do not spot if disabled, replays, or if rig control not working
-  if(!m_uploadWSPRSpots || m_diskData || !m_config.is_transceiver_online ()) return;
+  if(!m_uploadWSPRSpots || m_diskData || !nbmWsprSpotAllowed ()) return;   // voce 579
   QString rfreq = QString("%1").arg((m_dialFreqRxWSPR + 1500) / 1e6, 0, 'f', 6);
   QString tfreq = QString("%1").arg((m_dialFreqRxWSPR +
                         ui->TxFreqSpinBox->value()) / 1e6, 0, 'f', 6);
@@ -18451,7 +18493,7 @@ void MainWindow::readWidebandDecodes()
       m_EMECall[dxcall].ready2call=(bCQ);
       Frequency frequency = (m_operatingFrequency.rx ()/1000000) * 1000000 + int(fsked*1000.0);
       bool bFromDisk=qmapcom.nQDecoderDone==2;
-      if(!bFromDisk && m_config.spot_to_psk_reporter ()
+      if(!bFromDisk && m_config.spot_to_psk_reporter () && nbmRigDialTrue ()   // voce 579
           && (m_EMECall[dxcall].grid4.contains(MainWindow::grid_regexp)  or bCQ)) {
         qDebug() << "To PSKreporter:" << dxcall << m_EMECall[dxcall].grid4 << frequency << m_mode << nsnr;
         if (!m_psk_Reporter.addRemoteStation (dxcall, m_EMECall[dxcall].grid4, frequency, m_mode, nsnr, qSpotTime)) {
@@ -18461,7 +18503,7 @@ void MainWindow::readWidebandDecodes()
     }
   }
 
-  if (m_config.spot_to_psk_reporter ()) {
+  if (m_config.psk_reporter_open ()) {
     m_psk_Reporter.sendReport();                // Upload any queued spots
   }
 

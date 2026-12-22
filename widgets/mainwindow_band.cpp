@@ -78,7 +78,7 @@ OperatingBand::Context MainWindow::operatingBandContext () const
       context.rememberTxPower = m_config.pwrBandTxMemory ();
       context.eraseActivity = m_config.erase_BandActivity ();
       context.preserveActivity = not_erase;
-      context.reportingEnabled = m_config.spot_to_psk_reporter ();
+      context.reportingEnabled = m_config.psk_reporter_open ();   // voce 579: manda gli spot gia' in coda
       context.bandButtonsVisible = ui->actionBand_Buttons->isChecked ();
       context.temporaryMskQsy = msk144qsy;
       context.preserveMskBase = keep_msk144_frequency;
@@ -114,6 +114,7 @@ void MainWindow::completeBandReportingTransition (quint64 identity)
   if (!report) return;
   m_bandReportingTimer.stop ();
   m_freqNominalPeriod = report->rx;
+  m_nbmSpotWatch.setPeriodKnown (nbmDialKnown ());   // voce 579
   m_currentBandPeriod = report->band;
   m_displayBand = true;
   no_decodes_to_UDP = false;

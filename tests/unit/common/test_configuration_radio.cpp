@@ -693,6 +693,72 @@ private slots:
     QVERIFY (!s.wrongThread);
   }
 
+  // IC8TEM-Claude (22/12, voce 579, registro di IK0NHT: 169 spot su 3,573 MHz con la radio mai collegata): niente spot
+  // finche' la radio non ha dato una frequenza, anche se il tentativo e' in corso e sono gia' partiti dei comandi
+  void spotsWaitForAFrequencyFromTheRadio ()
+  {
+    session_.reset (new FrequencySession {*configuration_});
+    auto& s = *session_;
+    s.appliedRx = s.appliedTx = FrequencySession::nominal;
+    QVERIFY (s.server.listen ());
+    dialog ().spot_to_psk_reporter_ = true;
+    QVERIFY (!configuration_->spot_to_psk_reporter ());
+    ui ().rig_combo_box->setCurrentText ("TCI-client1");
+    ui ().CAT_port_combo_box->setEditText (QString {"127.0.0.1:%1"}.arg (s.server.port ()));
+    ui ().PTT_CAT_radio_button->setChecked (true);
+    ui ().split_rig_radio_button->setChecked (true);
+    ui ().tci_audio_check_box->setChecked (false);
+    ui ().CAT_poll_interval_spin_box->setValue (0);
+    dialog ().rig_params_ = dialog ().gather_rig_data ();
+    dialog ().rig_is_dummy_ = false;
+    QVERIFY (dialog ().open_rig ());
+    // il tentativo e' partito, la risposta non puo' essere ancora arrivata alla finestra
+    QVERIFY (configuration_->is_transceiver_online ());
+    QVERIFY (configuration_->psk_reporter_open ());
+    QVERIFY (!configuration_->rig_frequency_known ());
+    QVERIFY (!configuration_->spot_to_psk_reporter ());
+    // un comando mette «in linea» lo stato in cache, ma la radio non ha risposto
+    dialog ().transceiver_mode (Transceiver::USB);
+    QVERIFY (dialog ().cached_rig_state_.online ());
+    QVERIFY (!configuration_->spot_to_psk_reporter ());
+
+    QVERIFY (s.server.wait_for ([&] { return configuration_->spot_to_psk_reporter () || !s.failures.isEmpty (); }, 7000));
+    QVERIFY (s.failures.isEmpty ());
+    QVERIFY (configuration_->rig_frequency_known ());
+    dialog ().spot_to_psk_reporter_ = false;
+    QVERIFY (!configuration_->spot_to_psk_reporter ());
+    dialog ().spot_to_psk_reporter_ = true;
+
+    configuration_->transceiver_offline ();
+    QVERIFY (!configuration_->rig_frequency_known ());
+    QVERIFY (!configuration_->spot_to_psk_reporter ());
+    QVERIFY (s.server.wait_for ([&] { return s.server.client_disconnected (); }, 3000));
+  }
+
+  // rigctld con la radio spenta risponde 0 Hz (IK0NHT, 14/12); con «None» la frequenza e' quella dell'operatore
+  void zeroHertzIsNotAnAnswerAndNoneNeedsNone ()
+  {
+    auto& d = dialog ();
+    nbm::cat::openTiming ().finish (false);   // e' una sola per tutto il programma: chiusa se una prova l'ha lasciata aperta
+    d.spot_to_psk_reporter_ = true;
+    d.rig_is_dummy_ = false;
+    d.rig_active_ = true;
+    Transceiver::TransceiverState state;
+    state.online (true);
+    state.frequency (0);
+    d.handle_transceiver_update (state, d.transceiver_command_number_);
+    QVERIFY (!configuration_->spot_to_psk_reporter ());
+    state.frequency (7074000);
+    d.handle_transceiver_update (state, d.transceiver_command_number_);
+    QVERIFY (configuration_->spot_to_psk_reporter ());
+    d.mark_rig_offline ();
+    QVERIFY (!configuration_->spot_to_psk_reporter ());
+    d.rig_is_dummy_ = true;
+    QVERIFY (configuration_->spot_to_psk_reporter ());
+    d.rig_active_ = false;
+    QVERIFY (!configuration_->spot_to_psk_reporter ());
+  }
+
   // IC8TEM-Claude (22/12, voce 556): il testo del Test CAT sparisce cambiando radio, i messaggi degli altri no
   void testCatTextGoesAwayWithTheOldChoice ()
   {

@@ -4401,6 +4401,9 @@ messages.
 
 - **Reporting who you hear**: *Settings › Reporting*, **Enable PSK Reporter Spotting**. With `--test-mode` no spot is
   sent.
+  With CAT control, spots are sent only once the radio has answered and given its frequency: with the radio off or
+  disconnected NBMODES reports nothing, so that it does not send the frequency used last time. Right after the radio
+  connects it may skip about one period. The same applies to WSPRnet. Without CAT (rig **None**) the band you choose counts.
 - **PSK Reporter map** (at the bottom of the **Tools** menu): opens in the browser the map of who has heard your callsign
   in the last 15 minutes, on the current band and mode. You need your callsign in the Settings.
 - **Accessories › Windows › Who hears me (PSK Reporter)…**: the table of the countries that received you in the last half
