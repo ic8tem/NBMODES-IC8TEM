@@ -137,6 +137,7 @@
 #include "widgets/NbmWavelogQueue.hpp"   // IC8TEM-Claude (10/12, voce 203)
 #include "widgets/NbmApFilter.hpp"   // IC8TEM-Claude (5/12, filtro a priori, revisione)
 #include "widgets/NbmQ65Presets.hpp"   // IC8TEM-Claude (11/12, voce 193): preimpostazioni Q65 per uso
+#include "widgets/NbmQ65Windows.hpp"   // IC8TEM-Claude (22/12, voce 564): Q65, FTOL multiplo a finestre strette
 #include "widgets/NbmEmeDt.hpp"     // IC8TEM-Claude (11/12, voce 192): DT sospetto in EME
 #include "widgets/NbmQ65Eme.hpp"     // IC8TEM-Claude (10/12, voce 190, Q65 EME: RRR e Tx fino al 73)
 #include "widgets/NbmDxccAlert.hpp"   // IC8TEM-Claude (9/12, voce 34)
@@ -8093,6 +8094,15 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
   if(nbmSuperFoxProbeWanted () && dec_data.params.nzhsym == m_hsymStop) dec_data.params.nexp_decode |= (1 << 25);
   // IC8TEM-Claude (11/12, voce MSHV 233): JT65, massimo di decodifiche per periodo (bit 16-18; Decodifica › JT65)
   if(m_mode == "JT65") dec_data.params.nexp_decode |= nbmJt65CapBits ();
+  // IC8TEM-Claude (22/12, voce 564): Q65, FTOL multiplo a finestre strette (bit 16) con il suo tempo massimo (bit 17-23):
+  // se dopo puo' toccare a me trasmettere, il decoder si ferma prima dell'inizio del periodo
+  if(nbmQ65MultiFtol ()) {
+    bool const mayAnswer = nbm::q65win::txMayFollow (m_auto, m_nbmMaOn, m_nbmCallArm.armed (),
+                                                     m_config.Wait_features_enabled (), !m_hisCall.isEmpty ());
+    dec_data.params.nexp_decode |= nbm::q65win::decodeBits (
+      nbm::q65win::maxTenths (int (m_TRperiod), m_config.decode_at_52s (), mayAnswer, m_diskData));
+  }
+  if(m_mode == "Q65") nbmQ65WindowsView ();   // senza la scheda (vista classica) si aggiorna qui, una volta a periodo
   dec_data.params.max_drift=ui->sbMaxDrift->value();
   QString hisGrid;
   hisGrid=ui->dxGridEntry->text ();
@@ -9333,6 +9343,7 @@ void MainWindow::beginDecoderDiagnostic(
   m_decoderDiagOverrunLogged=false;
   m_decoderDiagHardHangLogged=false;
   m_decoderDiagAbnormalClear=false;
+  m_nbmQ65WindowsMs=0;   // voce 564
 }
 
 void MainWindow::markDecoderProgress()
@@ -9607,6 +9618,7 @@ void MainWindow::refreshPileupList()
         t+=t0;
       }
       nbmShowPileup (t.split ('\n'));   // NBMODES (D3): anche nella scheda Q65 Pile-up
+      nbmQ65WindowsView ();              // voce 564: finestre strette sui chiamanti nuovi
       if (!m_ActiveStationsWidget) return;
       m_ActiveStationsWidget->setClickOK(false);
       m_ActiveStationsWidget->displayRecentStations(ActiveStations::DisplayMode::Q65Pileup,t);
@@ -9854,6 +9866,8 @@ bool MainWindow::handleDecoderOutput (DecoderBackend::Output const& output,
           qInfo () << "Discarding obsolete decoder output"
                    << "request:" << output.request;
         }
+      // voce 564: anche se la decodifica e' da scartare, il tempo delle finestre serve al regolatore dei PC lenti
+      if (nbmQ65WindowsSummary (output.text)) return true;
       return m_activeJt9Decode.obsolete;
     }
 
@@ -13910,6 +13924,28 @@ bool MainWindow::send_rr73_for_tx4 () const
                                   || (!m_nbmRr73Partner.isEmpty () && Radio::base_callsign (m_hisCall) == m_nbmRr73Partner)));
 }
 
+// IC8TEM-Claude (22/12, voce 564): con «Single decode» il decoder guarda solo la frequenza RX: le finestre non lavorano
+bool MainWindow::nbmQ65MultiFtol () const
+{
+  return "Q65" == m_mode && m_nbmQ65MultiAct && m_nbmQ65MultiAct->isChecked () && !m_config.single_decode ();
+}
+
+// IC8TEM-Claude (22/12, voce 564): riepilogo delle finestre strette, prima della fine della decodifica. Non e' una
+// decodifica: solo registro, e il tempo speso li' non conta per il regolatore dei PC lenti
+bool MainWindow::nbmQ65WindowsSummary (QByteArray const& line)
+{
+  if (!nbm::q65win::isSummary (line.constData ())) return false;
+  nbm::q65win::Summary summary;
+  if (nbm::q65win::parseSummary (line.constData (), &summary))
+    {
+      m_nbmQ65WindowsMs = summary.ms;
+      LOG_INFO ("Q65 finestre strette: provate " << summary.done << ", saltate " << summary.skipped
+                << " per il tempo, " << summary.ms << " ms");
+    }
+  else LOG_WARN ("Q65 finestre strette: riepilogo del decoder non leggibile: " << line.trimmed ().toStdString ());
+  return true;
+}
+
 bool MainWindow::nbmQ65Eme () const
 {
   return nbm::q65eme::active (m_mode, m_config.enable_VHF_features (), m_config.decode_at_52s ());
@@ -17632,6 +17668,7 @@ void MainWindow::on_sbSubmode_valueChanged(int n)
   if(m_transmitting and m_bFast9 and m_nSubMode>=4) transmit (99.0);
   if (m_mode == "JT65") VHF_features_enabled (nbmJt65Vhf ());   // voce 148: medie e AP del JT65 VHF anche con B/C
   if (m_mode !="Q65") ui->TxFreqSpinBox->setStyleSheet("");
+  nbmQ65WindowsView ();   // voce 564: la larghezza delle finestre dipende da periodo e sottomodo
   statusUpdate ();
   check_button_color();
   // save last used parameters
@@ -22784,6 +22821,9 @@ void MainWindow::nbmObserveDecodeTime (QString const& mode, qint64 elapsedMs, do
   // sensibile: girava col livello vecchio e senza motore, non dice niente sul livello 0
   if (m_nbmLoadResetAtMs && QDateTime::currentMSecsSinceEpoch () - elapsedMs < m_nbmLoadResetAtMs) return;
   m_nbmLoadResetAtMs = 0;
+  // IC8TEM-Claude (22/12, voce 564): le finestre strette del Q65 hanno il loro tempo massimo e si fermano da sole: si
+  // giudica solo il resto, se no il regolatore toglierebbe profondita' alla decodifica normale per colpa loro
+  if ("Q65" == mode) elapsedMs = qMax<qint64> (0, elapsedMs - m_nbmQ65WindowsMs);
   bool const mtd = nbmUsesFt8Mtd ();
   // IC8TEM-Claude (5/12, D11): gradini dei candidati solo con la riduzione Automatica
   int const thinSteps = nbm::ft8_thin_steps (m_settings->value ("NBM/CandThin", 0).toInt ());

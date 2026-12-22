@@ -141,6 +141,7 @@ module decoder_engine
      integer(c_int) :: search_low_hz=0,search_high_hz=0,depth=0,max_drift_symbol_rates=0
      integer(c_int) :: qso_progress=0,contest=0,averaging=0,auto_clear=0,single_decode=0
      integer(c_int) :: extended_eme_search=0,pileup=0,ap_cq_only=0,now_seconds=0
+     integer(c_int) :: windows=0,window_budget_ms=0   ! voce 564: finestre strette multiple e loro tempo massimo
      character(c_char) :: mycall(12)=' ',hiscall(12)=' ',hisgrid(6)=' '
   end type
   type, bind(C) :: engine_q65_caller
@@ -1324,16 +1325,19 @@ contains
     else if(options%contest<0.or.options%contest>7) then
        problem=option_problem('contest','from 0 to 7')
     else if(any([options%averaging,options%auto_clear,options%single_decode,options%extended_eme_search, &
-         options%pileup,options%ap_cq_only]<0).or. &
+         options%pileup,options%ap_cq_only,options%windows]<0).or. &
          any([options%averaging,options%auto_clear,options%single_decode,options%extended_eme_search, &
-         options%pileup,options%ap_cq_only]>1)) then
+         options%pileup,options%ap_cq_only,options%windows]>1)) then
        problem=option_problem('flags','0 or 1')
+    else if(options%window_budget_ms<0) then
+       problem=option_problem('window_budget_ms','0 or more')
     else if(check_utc.and..not.valid_hhmmss(options%utc)) then
        problem=option_problem('utc','a valid time of day')
     endif
   end function
 
   subroutine run_q65_attempt(options,phase,sample_count,callback_context,progress,status)
+    use, intrinsic :: iso_fortran_env, only: output_unit
     type(engine_q65_options), intent(in) :: options
     integer, intent(in) :: phase,sample_count,progress
     type(decoder_callback_context), intent(in) :: callback_context
@@ -1341,6 +1345,7 @@ contains
     type(decoder_callback_context) :: context
     type(q65_options) :: kernel_options
     integer :: kernel_status,even_count,odd_count,count,nb_blk,nb_status
+    integer :: windows_done,windows_skipped,windows_ms
     real :: df,dt,empty_current(0),empty_average(0)
 
     context=callback_context
@@ -1372,6 +1377,12 @@ contains
     kernel_options%eme=options%extended_eme_search/=0
     kernel_options%pileup=options%pileup/=0
     kernel_options%ap_cq_only=options%ap_cq_only/=0
+    ! IC8TEM-Claude (22/12, voce 564): finestre strette multiple; il tempo massimo si conta da qui, NB2 compreso
+    kernel_options%windows=options%windows/=0
+    kernel_options%window_budget_ms=options%window_budget_ms
+    call system_clock(kernel_options%window_start)
+    ! se dopo c'e' il passaggio NB2, il secondo giro delle finestre gli lascia il suo tempo
+    if(phase/=3.and..not.kernel_options%average.and.nbm_blank_enabled()) kernel_options%searches_after=1
     kernel_options%mycall=transfer(options%mycall,kernel_options%mycall)
     kernel_options%hiscall=transfer(options%hiscall,kernel_options%hiscall)
     kernel_options%hisgrid=transfer(options%hisgrid,kernel_options%hisgrid)
@@ -1381,6 +1392,9 @@ contains
     call session%q65%decode_pcm(q65_decoded,session%audio,sample_count,kernel_options, &
          session%input_id,kernel_status)
     call timer('dec_q65 ',1)
+    windows_done=session%q65%windows_done
+    windows_skipped=session%q65%windows_skipped
+    windows_ms=session%q65%windows_ms
     ! IC8TEM-Claude (12/12, voce 370): NB2 «con e senza» anche per Q65, come in FT8 (vedi run_ft4_attempt).
     ! Secondo passaggio solo se ci sono impulsi, con un input_id diverso (gli spettri in cache del primo passaggio non
     ! valgono per l'audio ripulito); alla fine release_input, cosi' una ripetizione (phase 3) rifa' gli spettri
@@ -1389,10 +1403,15 @@ contains
     if(kernel_status==0.and.phase/=3.and..not.kernel_options%average.and.nbm_blank_enabled()) then
        if(nbm_blank_copy(session%audio,size(session%audio),sample_count,nb_audio,nb_blk)) then
           session%q65%only_new=.true.
+          kernel_options%searches_after=0
+          kernel_options%window_spent_ms=windows_ms
           call timer('q65nb2  ',0)
           call session%q65%decode_pcm(q65_decoded,nb_audio,sample_count,kernel_options, &
                session%input_id+1,nb_status)
           call timer('q65nb2  ',1)
+          windows_done=windows_done+session%q65%windows_done
+          windows_skipped=windows_skipped+session%q65%windows_skipped
+          windows_ms=windows_ms+session%q65%windows_ms
           session%q65%only_new=.false.
           call session%q65%release_input()
        endif
@@ -1400,6 +1419,11 @@ contains
     if(context%render_legacy) call write_q65_curves(session%q65,kernel_options)
     if(context%ios13==0) close(13)
     nullify(session%q65%diagnostic)
+    ! voce 564: quante finestre fatte e saltate, e il loro tempo: la grafica lo scrive nel registro
+    if(windows_done+windows_skipped>0.and.context%render_legacy.and..not.streaming_emit_enabled()) then
+       write(output_unit,'(a,i0,a,i0,a,i0)') '<Q65Windows> done=',windows_done,' skipped=',windows_skipped,' ms=',windows_ms
+       flush(output_unit)
+    endif
     call session%q65%get_curves(even_count,odd_count,df,dt,empty_current,empty_average,count)
     call set_decode_completion(session%completion,0,session%q65%decoded,1000*even_count+odd_count)
     call write_decode_progress(progress)
@@ -1802,6 +1826,11 @@ contains
        request%q65%single_decode=merge(1,0,iand(params%nexp_decode,32)/=0)
        request%q65%extended_eme_search=merge(1,0,params%emedelay>0)
        request%q65%pileup=merge(1,0,iand(params%nexp_decode,128)/=0)
+! IC8TEM-Claude (22/12, voce 564): bit 16 di nexp_decode = finestre strette multiple; bit 17-23 = tempo massimo in
+! decimi di secondo dall'inizio della decodifica (0 = senza limite). Li mette MainWindow::decode (NbmQ65Windows.hpp).
+! Nei bit 8-15 lo streaming puo' lasciare il livello del noise blanker (streaming_control.f90): li' non si guarda.
+       request%q65%windows=merge(1,0,btest(params%nexp_decode,16))
+       request%q65%window_budget_ms=100*ibits(params%nexp_decode,17,7)
        request%q65%ap_cq_only=merge(1,0,params%lapcqonly)
        if(present(now_seconds)) then
           request%q65%now_seconds=now_seconds

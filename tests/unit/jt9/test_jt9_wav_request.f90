@@ -43,7 +43,8 @@ contains
     call check_size(c_sizeof(request%jt9),32_c_size_t,'jt9')
     ! IC8TEM-Claude (12/12): 108 dalla voce MSHV 233 (max_decodes in engine_jt65_options e decoder_jt65_options, 1.9.0)
     call check_size(c_sizeof(request%jt65),108_c_size_t,'jt65')
-    call check_size(c_sizeof(request%q65),104_c_size_t,'q65')
+    ! IC8TEM-Claude (22/12, voce 564): 112 con windows e window_budget_ms (engine_q65_options e decoder_q65_options)
+    call check_size(c_sizeof(request%q65),112_c_size_t,'q65')
     call check_size(c_sizeof(request%fst4),80_c_size_t,'fst4')
     call check_size(c_sizeof(request%jt4),68_c_size_t,'jt4')
     call check_size(c_sizeof(request%wspr),20_c_size_t,'wspr')
@@ -98,6 +99,8 @@ contains
         options%ndepth=3
         options%nrxfreq=1000
         if(period==60.d0) options%nsubmode=3
+        if(period==30.d0) options%nexp_decode=7+128+768                  ! voce 564: qui il blanker, non le finestre
+        if(period==60.d0) options%nexp_decode=ior(ishft(1,16),ishft(32,17))   ! finestre strette, al massimo 3,2 s
       case(240)
         options%ndepth=3
         options%nrxfreq=1331
@@ -226,6 +229,13 @@ contains
       call check(actual%q65%pileup == expected%q65%pileup, 'q65%pileup')
       call check(actual%q65%ap_cq_only == expected%q65%ap_cq_only, 'q65%ap_cq_only')
       call check(actual%q65%now_seconds == expected%q65%now_seconds, 'q65%now_seconds')
+      call check(actual%q65%windows == expected%q65%windows, 'q65%windows')
+      call check(actual%q65%window_budget_ms == expected%q65%window_budget_ms, 'q65%window_budget_ms')
+      if(variant==2.and.period==60.d0) then
+        call check(actual%q65%windows==1.and.actual%q65%window_budget_ms==3200, 'finestre strette del Q65')
+      else
+        call check(actual%q65%windows==0.and.actual%q65%window_budget_ms==0, 'finestre strette del Q65 spente')
+      endif
       call check(all(actual%q65%mycall == expected%q65%mycall), 'q65%mycall')
       call check(all(actual%q65%hiscall == expected%q65%hiscall), 'q65%hiscall')
       call check(all(actual%q65%hisgrid == expected%q65%hisgrid), 'q65%hisgrid')

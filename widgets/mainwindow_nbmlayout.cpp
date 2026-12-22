@@ -234,6 +234,7 @@
 #include "Audio/NbmSdrCal.hpp"          // voce 392: calibrazione in ppm dell'SDR
 #include <QFormLayout>
 #include "widgets/NbmQsyMsg.hpp"   // IC8TEM-Claude (11/12, voce 260)
+#include "widgets/NbmQ65Windows.hpp"   // IC8TEM-Claude (22/12, voce 564)
 #include <QDoubleSpinBox>
 #include <QScrollArea>
 #include <QFileDialog>
@@ -5894,6 +5895,19 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         refreshPileupList ();
       });
     ui->menuDecode->addAction (act);
+    // IC8TEM-Claude (22/12, voce 564, IC8TEM: «abbassare l'ftol al minimo e creare un ascolto multiplo di spettro audio
+    // spezzettato»): Q65, FTOL multiplo. Spento di serie; si puo' accendere anche negli altri modi (vale solo in Q65)
+    m_nbmQ65MultiAct = new QAction {tr ("Q65 multiple FTOL (narrow windows)"), this};
+    m_nbmQ65MultiAct->setObjectName (QStringLiteral ("nbmActQ65MultiFtol"));
+    m_nbmQ65MultiAct->setCheckable (true);
+    m_nbmQ65MultiAct->setChecked (m_settings->value (nbm::q65win::settingsKey (), false).toBool ());
+    connect (m_nbmQ65MultiAct, &QAction::toggled, this, [this] (bool on) {
+        m_settings->setValue (nbm::q65win::settingsKey (), on);
+        LOG_INFO ("Q65 finestre strette (FTOL multiplo) " << (on ? "accese" : "spente") << " dal menu Decodifica");
+        nbmQ65WindowsView ();
+        nbmRefreshMockup ();   // nota dei comandi nascosti (F Tol)
+      });
+    ui->menuDecode->addAction (m_nbmQ65MultiAct);
     // Multi Answer (M1, M2, M4) e le sue opzioni
     m_nbmMa.load (m_settings);
     m_nbmMaAct = new QAction {tr ("Multi Answer"), this};
@@ -7288,8 +7302,10 @@ void MainWindow::nbmRefreshHiddenNote ()
   if (mk.g19 || mk.jtdxView)
     {
       auto hidden = [] (QWidget * w) {return w && nbm::shown (w) && !w->isVisible ();};
-      // in Q65 con le code la scheda mostra gia' «FTOL ±N Hz» (revisione): niente doppione
-      if (hidden (ui->sbFtol) && !(mk.q65Ftol && mk.q65Ftol->isVisible ())) items << tr ("F Tol %1").arg (ui->sbFtol->value ());
+      // in Q65 con le code la scheda mostra gia' «FTOL ±N Hz» (revisione): niente doppione. Voce 564: con le finestre
+      // strette la scheda dice la loro larghezza, non piu' l'F Tol
+      if (hidden (ui->sbFtol) && (!(mk.q65Ftol && mk.q65Ftol->isVisible ()) || nbmQ65MultiFtol ()))
+        items << tr ("F Tol %1").arg (ui->sbFtol->value ());
       if (hidden (ui->sbTR)) items << tr ("T/R %1 s").arg (ui->sbTR->value ());
       if (hidden (ui->sbSubmode)) items << tr ("Submode %1").arg (ui->sbSubmode->text ());
       if (hidden (ui->cbFast9) && ui->cbFast9->isChecked ()) items << QStringLiteral ("Fast9");
@@ -7504,8 +7520,7 @@ void MainWindow::nbmRefreshMockup ()
     }
   {
     bool const pileup = m_mode == "Q65" && m_config.special_op_id () == SpecOp::Q65_PILEUP;
-    if (mk.q65Ftol)
-      mk.q65Ftol->setText ((pileup ? tr ("multiple FTOL ±%1 Hz") : tr ("FTOL ±%1 Hz")).arg (ui->sbFtol->value ()));
+    nbmQ65WindowsView ();   // voce 564: «FTOL ±N Hz» della scheda e finestre strette sulla cascata
     bool const fox = m_config.special_op_id () == SpecOp::FOX;
     bool const ma = m_nbmMaOn && !fox && !pileup;
     // IC8TEM-Claude (6/12, vista compatta): nella colonna destra la scheda c'e' solo quando serve; a Multi
@@ -20512,6 +20527,27 @@ void MainWindow::nbmFsk441MsWindow ()
   auto const w = nbm::fsk441rx::dfWindow (nbm::fsk441rx::kDfTolMax);
   if (fsk) m_wideGraph->setNbmMsWindow (w.lowHz, w.highHz, tr ("FSK441 DF ±%1 Hz").arg (nbm::fsk441rx::kDfTolMax));
   else m_wideGraph->setNbmMsWindow (0, 0, {});
+}
+
+// IC8TEM-Claude (22/12, voce 564): Q65, FTOL multiplo. Scritta della scheda: nel Pile-up diceva «multiple FTOL» anche se
+// dietro non c'era niente; ora solo con le finestre strette accese, con la loro larghezza vera. Cascata (bozzetto Spettro):
+// il decoder cerca su tutta la banda, qui si segnano le finestre che contano, RX e chiamanti dell'elenco Pile-up. La
+// chiamano il giro dei 2 s, periodo, sottomodo, scelta, elenco e decodifica: se niente e' cambiato sono solo confronti
+void MainWindow::nbmQ65WindowsView ()
+{
+  int const half = nbmQ65MultiFtol () ? q65_window_half_hz (int (m_TRperiod), m_nSubMode) : 0;
+  auto const narrow = half > 0 ? tr ("multiple FTOL ±%1 Hz").arg (half) : QString {};
+  if (m_nbmMock && m_nbmMock->q65Ftol)
+    m_nbmMock->q65Ftol->setText (half > 0 ? narrow : tr ("FTOL ±%1 Hz").arg (ui->sbFtol->value ()));
+  if (!m_wideGraph) return;
+  if (half <= 0)
+    {
+      m_wideGraph->setNbmQ65Windows ({}, 0, {});
+      return;
+    }
+  bool const pileup = m_config.special_op_id () == SpecOp::Q65_PILEUP;
+  auto const callers = pileup ? nbm::q65win::recentCallers (m_callers) : QVector<int> {};
+  m_wideGraph->setNbmQ65Windows (callers, half, pileup ? tr ("multiple FTOL: narrow windows on Pile-up and RX") : narrow);
 }
 
 

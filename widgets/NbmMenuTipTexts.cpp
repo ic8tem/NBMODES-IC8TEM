@@ -227,6 +227,8 @@ namespace nbm
         {"actionDisable_clicks_on_waterfall", QT_TRANSLATE_NOOP ("NbmMenuTips", "A click on the waterfall no longer moves the RX and TX frequencies."), nullptr, false, false},
         {"actionFull_Duplex_Mode", QT_TRANSLATE_NOOP ("NbmMenuTips", "Keeps receiving while you transmit: for satellites or two antennas."), nullptr, false, false},
         {"nbmActQ65Pileup", QT_TRANSLATE_NOOP ("NbmMenuTips", "For an EME DXpedition: queues the Q65 stations that call."), nullptr, false, false},
+        // IC8TEM-Claude (22/12, voce 564)
+        {"nbmActQ65MultiFtol", QT_TRANSLATE_NOOP ("NbmMenuTips", "Q65 only: searches the band in many narrow windows, to hear more weak callers in the Pile-up. It stops in time for your answer."), nullptr, false, false},
         {"nbmQ65PresetsMenu", QT_TRANSLATE_NOOP ("NbmMenuTips", "Sets Q65 with one click for each use: EME, ionoscatter, tropo, aircraft. The radio frequency does not change."), nullptr, true, false},
         {"nbmMenuJt65Max", QT_TRANSLATE_NOOP ("NbmMenuTips", "Largest number of JT65 stations per period: on slow PCs the decoder finishes in time."), nullptr, true, false},
         {"nbmMenuFt8", QT_TRANSLATE_NOOP ("NbmMenuTips", "Activity, several answers, wanted stations and band schedule for FT8 and FT4."), nullptr, false, false},

@@ -508,6 +508,7 @@ set (wsjt_FSRCS
   lib/q65_codec.f90
   lib/qra/q65/q65_callers.F90
   lib/qra/q65/q65.f90
+  lib/qra/q65/q65_windows.f90
   lib/q65_decode.f90
   lib/q65_host_support.f90
   lib/readwav.f90
@@ -903,6 +904,7 @@ set (qra_CSRCS
   lib/qra/q65/qra15_65_64_irr_e23.c
   lib/qra/q65/q65.c
   lib/qra/q65/q65_subs.c
+  lib/qra/q65/q65_window_plan.c
   )
 
 set (wsjt_CSRCS
