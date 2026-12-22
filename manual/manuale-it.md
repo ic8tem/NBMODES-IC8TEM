@@ -273,6 +273,10 @@ Vedi «Registro e LoTW» nel capitolo **Impostazioni**.
   la pillola appena spenta restava blu, come se fosse ancora accesa, e il pulsante QO-100 restava sullo schermo anche
   senza la spunta. Ora QO-100 si accende e si spegne come ogni altra banda, in tutte le viste. Se **Usa QO-100** è spento
   il pulsante QO-100 non c'è più: per averlo lo stesso, accendi la sua pillola.
+- **Tx1 saltato resta saltato** (voce 658, CE3SX), come **SkipTx1** di JTDX: col doppio clic su **Tx1** il QSO parte dal
+  rapporto, ma Tx1 poteva tornare da solo (con la Multi Answer, uscendo da Hound, cambiando contest o nominativo) e coi temi
+  di NBMODES non si vedeva se era saltato. Ora la scelta resta anche dopo **Esc** e al riavvio, finché non la togli tu, e si
+  vede in ogni vista: la scritta «Tx1» è barrata. La trovi anche in **☰ › Automatismi › Salta Tx1: i QSO partono dal rapporto**.
 
 Vedi «Disposizione della vista normale e schermi piccoli» e «Pillole dei modi e delle bande» nel capitolo **La finestra
 principale** e il capitolo **Scorciatoie utili**.
@@ -3313,7 +3317,9 @@ Il doppio clic su una decodifica prepara il QSO. Puoi scegliere come partire:
 - **dal Tx1** (nominativi e locatore): è la scelta di serie;
 - **direttamente dal rapporto** (Tx2): si risparmia un periodo.
 
-La scelta fissa si cambia con un **doppio clic sul pulsante del Tx1** (o sul suo pallino), come in WSJT-X. Nella vista JTDX lo stesso comando è la casella **SkipTx1**. Il fumetto del pulsante dice come è impostato adesso: «Adesso: i QSO iniziano col Tx1 (locatore).» oppure «Adesso: i QSO iniziano col rapporto (Tx2).».
+La scelta fissa si cambia con un **doppio clic sul pulsante del Tx1** (o sul suo pallino), come in WSJT-X, oppure con **☰ › Automatismi › Salta Tx1: i QSO partono dal rapporto**, che c'è in ogni vista. Nella vista JTDX lo stesso comando è la casella **SkipTx1**. Quando Tx1 è saltato si vede: la scritta «Tx1» sul pulsante è barrata, il messaggio ha il bordo tratteggiato e, se è vuoto, dice «saltato». Il fumetto del pulsante dice come è impostato adesso: «Adesso: i QSO iniziano col Tx1 (locatore).» oppure «Adesso: i QSO iniziano col rapporto (Tx2).».
+
+**Tx1 saltato resta saltato** (dalla 1.13.0, come in JTDX): dopo **Esc**, dopo **F4** che svuota il DX, con un DX nuovo, a fine QSO, cambiando banda o modo e al riavvio, finché non lo rimetti tu. Vale anche nella Multi Answer. Dove Tx1 serve per forza (Hound, nominativo composto o non standard, contest EU VHF) si usa lo stesso; finita l'eccezione torna la tua scelta.
 
 **Solo per un QSO.** Fai **clic destro** su una riga di Attività di banda o di Frequenza RX e scegli:
 
@@ -3580,7 +3586,7 @@ Con «novità, poi il più lontano» l'ordine è:
 
 | Dove | Azione | Effetto |
 |---|---|---|
-| Attività di banda | doppio clic su una riga | la stazione va in coda; se non ti stava chiamando (per esempio un CQ), il QSO parte dal **Tx1** |
+| Attività di banda | doppio clic su una riga | la stazione va in coda; se non ti stava chiamando (per esempio un CQ), il QSO parte dal **Tx1**, o dal rapporto se Tx1 è saltato |
 | Attività di banda, con la TX ferma | doppio clic | vale come **Abilita TX** e azzera il watchdog |
 | elenco Multi Answer / coda della vista compatta | doppio clic su una riga della coda | **rispondi subito** |
 | elenco / coda | **Ctrl+clic** | la toglie dalla coda |

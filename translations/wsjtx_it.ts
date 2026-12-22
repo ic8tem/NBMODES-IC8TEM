@@ -20162,6 +20162,14 @@ Finché il file non torna, la decodifica non parte.</translation>
         <translation>tutti quelli che mi chiamano</translation>
     </message>
     <message>
+        <source>Skip Tx1: QSOs start with the report</source>
+        <translation>Salta Tx1: i QSO partono dal rapporto</translation>
+    </message>
+    <message>
+        <source>skipped</source>
+        <translation>saltato</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="196"/>
         <source>When I call CQ, answer everyone (also already in the log, on this or other bands)</source>
         <translation>Quando chiamo CQ, rispondi a tutti (anche già a log, su questa o altre bande)</translation>

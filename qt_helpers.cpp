@@ -95,7 +95,9 @@ QString main_window_style_sheet (QString const& base_style_sheet,
   else if (font.pixelSize () > 0) prominentFont.setPixelSize (qRound (font.pixelSize () * 1.6));
   auto styleSheet = application_style_sheet (
     base_style_sheet, dark_style_sheet, dark, font)
-    + "\nQLabel#labDialFreq, QLabel#labUTC {" + font_as_stylesheet (prominentFont) + '}';
+    + "\nQLabel#labDialFreq, QLabel#labUTC {" + font_as_stylesheet (prominentFont) + '}'
+    // IC8TEM-Claude (22/12, voce 658, CE3SX): Tx1 saltato, «Tx1» barrato in ogni tema (nbm::tx1::show)
+    + "\nQPushButton#txb1[nbmSkipped=\"true\"] {text-decoration: line-through;}";
 #ifdef Q_OS_MAC
   if (!dark)
     {

@@ -772,8 +772,7 @@ void MainWindow::setupQ65()
         on_contest_log_action_triggered();
     } else {
         if(ui->txrb1->isChecked()) on_txb2_clicked();
-        ui->tx1->setEnabled(true);
-        ui->txb1->setEnabled(true);
+        nbmApplyTx1 ();   // voce 658
     }
   }
   if (m_config.decode_at_52s() && m_config.auto_astro() && !ui->actionAstronomical_data->isChecked())
