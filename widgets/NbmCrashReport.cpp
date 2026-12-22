@@ -345,6 +345,14 @@ namespace nbm
 #endif
     }
 
+    void noDialogFromNow ()
+    {
+#ifdef Q_OS_WIN
+      // il gestore onException gira comunque: Windows guarda SEM_NOGPFAULTERRORBOX solo dopo
+      SetErrorMode (SetErrorMode (0) | SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
+#endif
+    }
+
     void install (QString const& dir, QString const& version)
     {
       QDir {}.mkpath (dir);
