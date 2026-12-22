@@ -18518,7 +18518,9 @@ RigFrequencyChangePolicy::Activity MainWindow::rigFrequencyActivity () const
     g_iptt == 1,
     m_tx_when_ready,
     m_transmitting,
-    m_tune,
+    // voce 660: Tune premuto mentre una frequenza nuova e' in fila non trasmette ancora, la aspetta (nbmCrossbandTxOk): se la
+    // fermasse, si aspetterebbero a vicenda
+    m_tune && (g_iptt == 1 || !m_operatingFrequency.queued ()),
     m_jttyTxLifecycle.active (),
     ptt1Timer.isActive (),
     ptt0Timer.isActive (),
