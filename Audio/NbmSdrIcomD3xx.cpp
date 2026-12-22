@@ -109,6 +109,7 @@ namespace nbm
       void setRadioCenterHz (double hz) override {center_ = hz;}
       // in TX l'I/Q puo' fermarsi: il flusso non si giudica (e per 3 s dopo)
       void setTransmitting (bool on) override {tx_ = on;}
+      bool keepsTrying () const override {return true;}      // voce 607: reopen (), finche' non la si chiude
 
       bool open (QVariantMap const& config, QString * error) override
       {

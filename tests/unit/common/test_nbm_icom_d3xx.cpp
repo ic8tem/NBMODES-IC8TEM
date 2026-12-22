@@ -2,8 +2,10 @@
 // IC8TEM-Claude (22/12, voce 557, IK0NHT, IC-7610): la sorgente SDR vera (nbm::SdrAudioInput, motore «ic7610») con una
 // FTD3XX.dll finta (nbm_fake_d3xx.cpp): audio giusto da letture spezzate, centro solo dalla frequenza della radio, cavo
 // staccato detto e ripresa da sola, risposta NG, nessun comando a un dispositivo che non e' la 7610. Niente radio.
+#include "Audio/AudioDevice.hpp"
 #include "Audio/NbmSdrInput.hpp"
 
+#include <QAudioDeviceInfo>
 #include <QFile>
 #include <QLibrary>
 #include <QScopeGuard>
@@ -16,6 +18,13 @@ class TestNbmIcomD3xx : public QObject
   Q_OBJECT
 
 private:
+  // chi riceverebbe l'audio della scheda: nelle prove la scheda e' vuota e non ne arriva
+  struct Receiver final : AudioDevice
+  {
+    qint64 readData (char *, qint64) override {return 0;}
+    qint64 writeData (char const *, qint64 n) override {return n;}
+  };
+
   QLibrary dll_ {QStringLiteral (FAKE_D3XX_DLL)};
   void (* set_) (int, int, int) {};
   void (* clear_) () {};
@@ -183,6 +192,51 @@ private Q_SLOTS:
     QCOMPARE (errors, QStringList {});
     set_ (1, 0xfb, 0);
     QTRY_VERIFY_WITH_TIMEOUT (samples > 12000, 40000);           // 5 s di attesa e 1 s di audio: largo per un PC carico
+  }
+
+  // voce 607: si accende la radio con NBMODES aperto, e la sua scheda USB torna (e fa ripartire la ricezione) prima che la porta
+  // [USB 2] risponda. Il motore che aspettava resta aperto e ci riprova: prima si chiudeva, il nuovo provava una volta sola e
+  // l'I/Q restava spento
+  void cardComesBackBeforeTheRadioAnswers ()
+  {
+    set_ (0, 0xfb, 0);
+    nbm::SdrAudioInput sdr;
+    Receiver receiver;
+    QStringList errors;
+    qint64 samples = 0;
+    connect (&sdr, &nbm::SdrAudioInput::sdrError, this, [&] (QString t) {errors << t;});
+    connect (&sdr, &nbm::SdrAudioInput::wideChannel, this, [&] (int, QVector<short> x, qint64) {samples += x.size ();});
+    sdr.setConfig (config ());
+    sdr.setDial (14074000.0);
+    sdr.start (QAudioDeviceInfo {}, 1024, &receiver, 4);
+    QTest::qWait (11000);                                        // piu' di 10 s senza I/Q
+    set_ (1, 0, 0);                                              // in elenco, ma non risponde ancora
+    sdr.start (QAudioDeviceInfo {}, 1024, &receiver, 4);
+    QTest::qWait (500);
+    set_ (1, 0xfb, 0);
+    QTRY_VERIFY_WITH_TIMEOUT (samples > 12000, 40000);
+    QCOMPARE (errors, QStringList {});
+  }
+
+  // voce 607: riaccendendo il Monitor la scheda puo' riaprirsi per nome (start, senza resume): il secondo canale acceso dopo
+  // riceve. Prima l'SDR restava in pausa dal Monitor spento
+  void secondChannelAfterTheMonitor ()
+  {
+    nbm::SdrAudioInput sdr;
+    Receiver receiver;
+    qint64 samples = 0;
+    connect (&sdr, &nbm::SdrAudioInput::secondChannel, this, [&] (QVector<short> x, qint64) {samples += x.size ();});
+    auto c = config ();
+    c.remove ("wideDials");
+    sdr.setConfig (c);
+    sdr.setDial (14074000.0);
+    sdr.start (QAudioDeviceInfo {}, 1024, &receiver, 4);
+    sdr.suspend ();
+    sdr.start (QAudioDeviceInfo {}, 1024, &receiver, 4);
+    c["ch2Enabled"] = true;
+    c["ch2DialHz"] = 14074000.0;
+    sdr.setConfig (c);
+    QTRY_VERIFY_WITH_TIMEOUT (samples > 12000, 20000);
   }
 
   // voce 596: lo stesso con la sola FTD3XXWU.dll (driver WinUSB) e la radio accesa dopo da NBMODES (voce 413). Prima

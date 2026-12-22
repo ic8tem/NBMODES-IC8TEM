@@ -348,9 +348,9 @@ private:
           {
             if (auto * button = top->findChild<QAbstractButton *> (words.value (1)))
               {
-                // accendi: solo se e' spento
-                if (QLatin1String ("clic") == words.at (0) || !button->isChecked ())
-                  QTimer::singleShot (0, button, &QAbstractButton::click);
+                // accendi: solo se e' spento, e lo si guarda al momento del clic (il programma puo' accenderlo da solo intanto)
+                bool const always = QLatin1String ("clic") == words.at (0);
+                QTimer::singleShot (0, button, [button, always] {if (always || !button->isChecked ()) button->click ();});
                 return;
               }
           }
