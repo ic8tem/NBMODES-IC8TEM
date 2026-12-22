@@ -392,7 +392,11 @@ void DecoderFt8::gen_ft8cwaveRx(int *i4tone,double f_tx,double complex *cwave)
         if (i<0) 	 i=0;
         if (i>65535) i=65535;
         cwave[j]=ctab8_[i];
-        phi=fmod(phi+dphi[j+nsps]+ofs,twopi);
+        // IC8TEM-Claude (22/12, voce 566, punto 5): fmod solo quando serve. Fra twopi e 2*twopi la sottrazione e' esatta
+        // come fmod: stessi bit in uscita
+        double t=phi+dphi[j+nsps]+ofs;
+        if (t>=twopi || t<=-twopi) t=(t>0.0 && t<2.0*twopi) ? t-twopi : fmod(t,twopi);
+        phi=t;
     }
 
     int nramp=(int)((double)nsps/8.0);
@@ -499,7 +503,10 @@ void DecoderFt8::subtractft8(double *dd,int *itone,double f0,double dt,bool lref
     //pomAll.zero_double_beg_end(dd66,0,180005);
     //double *dd66 = new double[180100];  // <- slow w10
 
-    pomAll.zero_double_comp_beg_end(cfilt,0,(NMAX+25));
+    // IC8TEM-Claude (22/12, voce 566, punto 7): cfilt si riempie tutto qui sotto quando il segnale sta intero nei 15 s
+    // (campioni 0-180000); si azzera solo se ne resta fuori un pezzo
+    int const first=(int)(dt*DEC_SAMPLE_RATE+1.0+(lrefinedt ? -90 : 0))-1;
+    if (first<0 || first+NFRAME>NMAX) pomAll.zero_double_comp_beg_end(cfilt,0,(NMAX+25));
     //pomAll.zero_double_comp_beg_end(cref,0,NFRAME+25);
     gen_ft8cwaveRx(itone,f0,cref);
 
@@ -605,6 +612,26 @@ bool DecoderFt8::ft8_downs_sync_bmet(double *dd,bool ap7,bool &newdat,double &f1
     //! Now peak up in frequency
     //i0=int(xdt2*fs2);
     smax=0.0;//0.0;
+    // IC8TEM-Claude (22/12, voce 566, punto 6): le 21 correzioni di frequenza sono sempre le stesse: seni e coseni una volta
+    // sola. Il C++ costruisce la tabella una volta anche con piu' thread, poi si legge e basta
+    struct Tweaks
+    {
+        double complex c[21][32];
+        Tweaks(double twopi,double dt2)
+        {
+            for (int ifr = -10; ifr <= 10; ++ifr)
+            {
+                double dphi=twopi*((double)ifr*0.25)*dt2;
+                double phi=0.0;
+                for (int i = 0; i < 32; ++i)
+                {//do i=1,32
+                    c[ifr+10][i]=cos(phi)+sin(phi)*I;
+                    phi=fmod(phi+dphi,twopi);
+                }
+            }
+        }
+    };
+    static Tweaks const tweaks(twopi,dt2);
     for (int ifr = -10; ifr <= 10; ++ifr)
         //for (int ifr = -20; ifr <= 20; ++ifr)
         //for (int ifr = -5; ifr <= 5; ifr++)
@@ -612,13 +639,8 @@ bool DecoderFt8::ft8_downs_sync_bmet(double *dd,bool ap7,bool &newdat,double &f1
         double delf=(double)ifr*0.25;
         //double delf=(double)ifr*0.125;
         //double delf=(double)ifr*0.5;
-        double dphi=twopi*delf*dt2;
-        double phi=0.0; //qDebug()<<"2-ft8b delfbest="<<delf;
-        for (int i = 0; i < 32; ++i)
-        {//do i=1,32
-            ctwk[i]=cos(phi)+sin(phi)*I;
-            phi=fmod(phi+dphi,twopi);
-        }
+        //qDebug()<<"2-ft8b delfbest="<<delf;
+        for (int i = 0; i < 32; ++i) ctwk[i]=tweaks.c[ifr+10][i];
         sync8d(cd0,ibest,ctwk,1,sync);//sync8d(cd0,i0,ctwk,1,sync);
         if (sync>smax)
         {
@@ -1446,7 +1468,8 @@ void DecoderFt8::get_spectrum_baseline(double *dd,int nfa,int nfb,double *sbase)
         {//do i=1,NH1
             //ss_[j][i]=cabs(cx[i])*cabs(cx[i]);//fin s(1:NH1,j)=abs(cx(1:NH1))**2
             //savg[i]+=ss_[j][i];//savg=savg + s(1:NH1,j)                   //!Average spectrum
-            savg[i]+=cabs(cx[i])*cabs(cx[i]);
+            double const m=cabs(cx[i]);   // voce 566, punto 6: una volta sola
+            savg[i]+=m*m;
         }
     }
     /*qDebug()<<"-------------------------------------";
@@ -1736,21 +1759,8 @@ void DecoderFt8::sync8(double *dd,double nfa,double nfb,double syncmin,double nf
         }
     }
 
-    double maxval_s = s_[0][0];
-    for (int i = 0; i < 372; ++i)//maxval -> s_[372+20][1920+20]
-    {
-        for (int j = 0; j < 1920; ++j)//maxval(s)
-        {
-            if (s_[i][j]>maxval_s) maxval_s = s_[i][j];
-        }
-    }
-    if (maxval_s<=0.001) maxval_s = 0.001;//2.68 0.001, 2.66 0.01 no devide by zero
-
-    fac=20.0/maxval_s;
-    for (int i = 0; i < 372; ++i)//maxval -> s_[372+20][1920+20]
-    {
-        for (int j = 0; j < 1920; ++j) s_[i][j]=fac*s_[i][j];
-    }
+    // IC8TEM-Claude (22/12, voce 566, punto 6): tolta la normalizzazione di s_ (massimo e 714.000 prodotti a passata): da qui
+    // in poi non la legge nessuno, e la passata dopo la riscrive tutta
 
     //! Sort by sync
     //!  call indexx(candidate0(3,1:ncand),ncand,indx)
