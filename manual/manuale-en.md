@@ -834,7 +834,7 @@ The other programs' files are first copied and then read from the copy: nothing 
 - the JTDX «hide transmitted messages», which turns on **Hide partially transmitted messages**;
 - the number of FT8 passes (from 1 to 3): `NFT8Passes` of JTDX counts (from rc8), or else `NFT8Cycles` in the files of
   older versions;
-- the JTDX alerts, which go into **Settings › Alert sounds** and really play there (see «Beeps and alert sounds» in
+- the JTDX alerts, which go into **Settings › Alert sounds** but today they do not play (see «Beeps and alert sounds» in
   the **Colors, notifications and filters** chapter);
 - with the JTDX TCI audio, **TCI audio RX** and **TCI audio TX** are turned on together (before, the radio did not
   modulate).
@@ -2460,10 +2460,10 @@ The **RR73/73** box next to the table decides whether lines with RR73 or 73 also
 - **Highlight other standard messages** (checks for novelties also on reports, RRR and 73) and **Inverse text/background color**;
 - **Markers**: **red / my call in message**, **blue / my call at QSO**, **Hide hint char**, **Other standard messages** (a mark at the end of the line instead of the background color). By default only **red / my call in message** is on (and the mark for the other standard messages); **blue / my call at QSO** is off.
 
-> **Beeps and alert sounds: two different things.**
+> **Beeps and alert sounds: NBMODES never plays them.**
 >
 > - The boxes **Beep as well**, **Beep on my call** and **Beep on 1st decoded message** of this tab never sound, by design: they stay for compatibility with the JTDX settings, and instead the log writes a line «BIP (senza suono…)» (beep, without sound).
-> - The **Settings › Alert sounds** tab instead **really plays** WAV files (my callsign, DX, new DXCC, grid, zones…) when the **Enable Audio Alerts** button is on (off by default). The sound comes out of the Windows default sound card: do not turn it on if the radio is connected to that card. Since 1.11.0 the import from JTDX brings the JTDX alerts there and, if it finds some that are on, it also turns on this button. If however you had already ticked other alerts (CQ, continent, Wanted, QSY), the button stays off and the final message of the import tells you to turn it on by hand.
+> - The **Settings › Alert sounds** tab (my callsign, DX, new DXCC, grid, zones…) **does not play** either today, not even with the **Enable Audio Alerts** button on: the alerts are only on the screen, with the colors of the lines. The choices of the tab stay saved, and since 1.11.0 the import from JTDX brings the JTDX ones there too. This is why the **Filters** window no longer has the «sound alerts» pill, which had no effect.
 
 ### Desktop notification for DXCC
 
@@ -2501,7 +2501,7 @@ The **More…** panel also has **Only LoTW stations** and **Hide worked before**
 
 At the top the **Filters on** pill. Then:
 
-1. **Applies to**: **decodes**, **cluster**, **Wait and Pounce**, **sound alerts**; **only new (band)**; the pill **only for W&P and CQ: First (everything is shown)** uses the filters only to choose whom to call, while Band Activity still shows everything; the pill **Rx Frequency too** (after 1.12.0, off by default) removes the hidden lines from that window as well. In the **Worked:** row there is the band group pill.
+1. **Applies to**: **decodes**, **cluster**, **Wait and Pounce** (off by default; from the version after 1.12.0, when it is on W&P, Best S+P and Hunt W&P+ do not call the stations hidden by these filters; when it is off they can also call a station you do not see in Band Activity; whoever calls you, the current DX, the hunt queue, the Wanted and the call lock do not change); **only new (band)**; the pill **only for W&P and CQ: First (everything is shown)** uses the filters only to choose whom to call, while Band Activity still shows everything (from the version after 1.12.0 also for countries, grids and continents, and also for the late lines and the AP lines confirmed later); the pill **Rx Frequency too** (after 1.12.0, off by default) removes the hidden lines from that window as well. In the **Worked:** row there is the band group pill.
 2. **Continents**: one pill per continent (on = shown) and the pill **hide my continent** (taken from your callsign, as in JTDX).
 3. **DXCC** and **Grids**: for each a **show only** row and a **hide** row. DXCC by name, by prefix or with the short name you see on the right of the line (since 1.11.0 «Germany» works for «Fed. Rep. of Germany»; e.g. «Italy, OH, SP»), grids with 4 or 6 characters with `*` as a wildcard (e.g. «JN*, KN05, JO6*»). Since 1.11.0 all the text boxes of the filters (DXCC, grids, keywords, territories) **have no length limit**: before, they stopped at 32767 characters without warning.
 4. **Keywords (callsign or words of the message)**: **hide**, **show only**, **always pass**, words separated by commas (e.g. «TEST, /QRP»); **look only at the callsign of the calling station** applies the words only to the sender.
@@ -5104,7 +5104,7 @@ Shortcuts save time, above all during a pile-up. The full WSJT-X list is in **He
 | Key | What it does |
 |---|---|
 | Esc | Stops TX, aborts the QSO and clears the next call |
-| Alt+H | Halt Tx |
+| Alt+H | Halt Tx. From the version after 1.12.0 it always works: in every language, view and window of NBMODES, even while you type in a field (before, in English, German, Spanish and other languages it opened a menu, and with the cursor in a field it typed an «h»). The only exception is a window that blocks the program and uses the H for itself, such as Settings › Radio (the «Hardware» choice) |
 | Alt+1 … Alt+6 | Switches at once to message Tx1…Tx6 |
 | Ctrl+1 … Ctrl+6 | Chooses message Tx1…Tx6 for the next transmission |
 | Alt+G | Generates the standard messages |
@@ -5140,6 +5140,9 @@ Shortcuts save time, above all during a pile-up. The full WSJT-X list is in **He
 | Alt+Z | Restarts the stuck decoder |
 | Ctrl+O | Opens a WAV file |
 | Ctrl+X / Alt+X | Next file in the folder / decodes the remaining files |
+| Alt+F, Alt+V, Alt+D, Alt+A, Alt+T, Alt+P | With the bar at the top (normal and JTDX views) they open File, View, Decode, Accessories, Tools, Profiles |
+
+**If the letter also belongs to a command, the command wins** (from the version after 1.12.0, in every language). Alt+H halts the TX: Help opens from ☰. In Q65 Alt+A clears the list of active stations.
 
 In the manual window (**Help › NBMODES manual…**): **Ctrl+F** goes to the search line, **Esc** closes the list of results and then the window.
 

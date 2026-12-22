@@ -959,7 +959,7 @@ I file degli altri programmi vengono prima copiati e poi letti dalla copia: non 
 - «nascondi i messaggi trasmessi» di JTDX, che accende **Nascondi le TX interrotte**;
 - il numero di passate FT8 (da 1 a 3): vale `NFT8Passes` di JTDX (da rc8), oppure `NFT8Cycles` nei file delle versioni
   precedenti;
-- gli avvisi di JTDX, che vanno in **Impostazioni › Avvisi sonori** e lì suonano davvero (vedi «Bip e avvisi sonori»
+- gli avvisi di JTDX, che vanno in **Impostazioni › Avvisi sonori** ma oggi non suonano (vedi «Bip e avvisi sonori»
   nel capitolo **Colori, notifiche e filtri**);
 - con l'audio TCI di JTDX si accendono insieme **Audio RX via TCI** e **Audio TX via TCI** (prima la radio non
   modulava).
@@ -2622,10 +2622,10 @@ La casella **RR73/73** accanto alla tabella decide se anche le righe con RR73 o 
 - **Evidenzia anche gli altri messaggi standard** (controlla le novità anche su rapporti, RRR e 73) e **Inverti colore testo/sfondo**;
 - **Segni**: **rosso = ti chiama**, **blu = il tuo DX**, **Nascondi la sigla di aiuto**, **Altri messaggi standard** (segno a fine riga invece del colore di sfondo). Di serie è acceso solo **rosso = ti chiama** (e il segno per gli altri messaggi standard); **blu = il tuo DX** è spento.
 
-> **Bip e avvisi sonori: due cose diverse.**
+> **Bip e avvisi sonori: NBMODES non suona mai.**
 >
 > - Le caselle **anche bip**, **Bip col mio nominativo** e **Bip alla prima decodifica** di questa scheda non suonano mai, per scelta: restano per compatibilità con le impostazioni di JTDX, e al loro posto il registro scrive una riga «BIP (senza suono…)».
-> - La scheda **Impostazioni › Avvisi sonori** invece **suona davvero** dei file WAV (nominativo mio, DX, DXCC nuovo, quadrato, zone…) quando è acceso il pulsante **Abilita Notifiche sonore** (spento di serie). Il suono esce dalla scheda audio predefinita di Windows: non accenderlo se la radio è collegata a quella scheda. Dalla 1.11.0 l'importazione da JTDX porta lì gli avvisi di JTDX e, se ne trova di accesi, accende anche questo pulsante. Se però avevi già spuntato altri avvisi (CQ, continente, Ricercati, QSY), il pulsante resta spento e il messaggio finale dell'importazione ti dice di accenderlo a mano.
+> - Anche la scheda **Impostazioni › Avvisi sonori** (nominativo mio, DX, DXCC nuovo, quadrato, zone…) oggi **non suona**, nemmeno col pulsante **Abilita Notifiche sonore** acceso: gli avvisi si vedono solo a schermo, con i colori delle righe. Le scelte della scheda restano salvate, e dalla 1.11.0 l'importazione da JTDX ci porta anche quelle di JTDX. Per questo nella finestra **Filtri** non c'è più la pillola «avvisi sonori», che non aveva effetto.
 
 ### Notifica del desktop per i DXCC
 
@@ -2663,7 +2663,7 @@ Nel pannello **Altro…** ci sono anche **Solo stazioni LoTW** e **Nascondi già
 
 In alto la pillola **Filtri accesi**. Poi:
 
-1. **Si applica a**: **decodifiche**, **cluster**, **Wait and Pounce**, **avvisi sonori**; **solo nuovi (banda)**; la pillola **solo per W&P e CQ: il primo (si vede tutto)** usa i filtri solo per scegliere chi chiamare, mentre Attività di banda mostra comunque tutto; la pillola **anche Frequenza RX** (dopo la 1.12.0, spenta di serie) toglie le righe nascoste anche da quella finestra. Nella riga **Lavorati:** c'è la pillola del gruppo di bande.
+1. **Si applica a**: **decodifiche**, **cluster**, **Wait and Pounce** (spenta di serie; dalla versione dopo la 1.12.0, se è accesa, il W&P, il Best S+P e la Caccia W&P+ non chiamano le stazioni nascoste da questi filtri; se è spenta possono chiamare anche una stazione che non vedi in Attività di banda; chi chiama te, il DX in corso, la coda della Caccia, i Ricercati e l'aggancio non cambiano); **solo nuovi (banda)**; la pillola **solo per W&P e CQ: il primo (si vede tutto)** usa i filtri solo per scegliere chi chiamare, mentre Attività di banda mostra comunque tutto (dalla versione dopo la 1.12.0 anche per paesi, quadrati e continenti, e anche per le righe tardive e per quelle a priori confermate dopo); la pillola **anche Frequenza RX** (dopo la 1.12.0, spenta di serie) toglie le righe nascoste anche da quella finestra. Nella riga **Lavorati:** c'è la pillola del gruppo di bande.
 2. **Continenti**: una pillola per continente (accesa = si vede) e la pillola **nascondi il mio continente** (preso dal tuo nominativo, come in JTDX).
 3. **DXCC** e **Quadrati**: per ognuno una riga **mostra solo** e una **nascondi**. DXCC per nome, per prefisso o col nome breve che si vede a destra della riga (dalla 1.11.0 «Germany» vale per «Fed. Rep. of Germany»; es. «Italy, OH, SP»), quadrati a 4 o 6 caratteri con `*` come jolly (es. «JN*, KN05, JO6*»). Dalla 1.11.0 tutte le caselle di testo dei filtri (DXCC, quadrati, parole chiave, territori) **non hanno limite di lunghezza**: prima si fermavano a 32767 caratteri senza avvisare.
 4. **Parole chiave (nominativo o parole del messaggio)**: **nascondi**, **mostra solo**, **passa sempre**, parole separate da virgole (es. «TEST, /QRP»); **guarda solo il nominativo di chi chiama** applica le parole solo al mittente.
@@ -5460,7 +5460,7 @@ Le scorciatoie fanno risparmiare tempo soprattutto durante un pile-up. L'elenco 
 | Tasto | Cosa fa |
 |---|---|
 | Esc | Ferma la TX, interrompe il QSO e svuota la prossima chiamata |
-| Alt+H | Arresta Tx |
+| Alt+H | Arresta Tx. Dalla versione dopo la 1.12.0 vale sempre: in ogni lingua, vista e finestra di NBMODES, anche mentre scrivi in un campo (prima in inglese, tedesco, spagnolo e altre lingue apriva un menu, e con il cursore in un campo ci scriveva una «h»). Fa eccezione solo una finestra che blocca il programma e usa la H per sé, come Impostazioni › Radio (scelta «Hardware») |
 | Alt+1 … Alt+6 | Passa subito al messaggio Tx1…Tx6 |
 | Ctrl+1 … Ctrl+6 | Sceglie il messaggio Tx1…Tx6 per la prossima trasmissione |
 | Alt+G | Genera i messaggi standard |
@@ -5496,6 +5496,9 @@ Le scorciatoie fanno risparmiare tempo soprattutto durante un pile-up. L'elenco 
 | Alt+Z | Fa ripartire il decoder bloccato |
 | Ctrl+O | Apre un file WAV |
 | Ctrl+X / Alt+X | File successivo nella cartella / decodifica i file rimasti |
+| Alt+F, Alt+V, Alt+D, Alt+A, Alt+P | Con la barra in alto (viste normale e JTDX) aprono File, Vista, Decodifica, Accessori, Profili; Alt+A la volta dopo apre Aiuto |
+
+**Se la lettera è anche di un comando, vale il comando** (dalla versione dopo la 1.12.0, in tutte le lingue). In italiano Alt+S è il pulsante Stop: Strumenti si apre da ☰. In Q65 Alt+A svuota l'elenco delle stazioni attive.
 
 Nella finestra del manuale (**Aiuto › Manuale NBMODES…**): **Ctrl+F** va alla riga di ricerca, **Esc** chiude l'elenco dei risultati e poi la finestra.
 

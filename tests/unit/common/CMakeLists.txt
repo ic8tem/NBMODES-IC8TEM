@@ -1861,9 +1861,18 @@ set_tests_properties (test_nbm_alc_guard PROPERTIES TIMEOUT 30)
 # persa o doppia, scorciatoie dei sottomenu
 add_executable (test_nbm_main_menu test_nbm_main_menu.cpp)
 target_include_directories (test_nbm_main_menu PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_main_menu PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
 target_link_libraries (test_nbm_main_menu Qt5::Widgets Qt5::Test)
 add_test (NAME test_nbm_main_menu COMMAND test_nbm_main_menu)
 set_tests_properties (test_nbm_main_menu PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+# IC8TEM-Claude (22/12, voce 578): Alt+H ferma sempre la TX (widgets/NbmHaltKey.hpp), prima di menu, pulsanti e campi
+add_executable (test_nbm_halt_key test_nbm_halt_key.cpp)
+target_include_directories (test_nbm_halt_key PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_halt_key PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+target_link_libraries (test_nbm_halt_key Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_halt_key COMMAND test_nbm_halt_key)
+set_tests_properties (test_nbm_halt_key PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 # IC8TEM-Claude (16/12, voce 402): una sola scelta Fox/Hound (widgets/NbmDxped.hpp): menu, pulsanti, avvisi
 add_executable (test_nbm_dxped test_nbm_dxped.cpp)

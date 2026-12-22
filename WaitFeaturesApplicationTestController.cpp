@@ -13,6 +13,7 @@
 #include <QDateTime>
 #include <QDialog>
 #include <QEventLoop>
+#include <QKeyEvent>
 #include <QLineEdit>
 #include <QMessageBox>
 #include <QMouseEvent>
@@ -395,6 +396,18 @@ bool WaitFeaturesApplicationTestController::run ()
                 && !window_->m_waitCallAttempt,
                 "The replacement calling deadline did not complete its own attempt.")) return false;
 
+  // IC8TEM-Claude (22/12, voce 578): Alt+H ferma la TX anche col cursore in un campo, e nel campo non resta una «h»
+  if (!startReception ("FT8", "Alt+H halts the transmission from a text field")) return false;
+  record ("K1ABC W1AW -10");
+  if (!require (enableTxIs (true), "The reply before Alt+H did not enable transmission.")) return false;
+  {
+    QKeyEvent press {QEvent::KeyPress, Qt::Key_H, Qt::AltModifier, QStringLiteral ("h")};
+    QCoreApplication::sendEvent (window_->ui->dxCallEntry, &press);
+  }
+  if (!require (!window_->m_auto && !window_->ui->autoButton->isChecked ()
+                && window_->ui->dxCallEntry->text () == "W1AW",
+                "Alt+H in the DX Call field did not halt the transmission or typed a letter.")) return false;
+
   if (!startReception ("FT8", "Halt Tx cancels the old retry before rearming")) return false;
   record ("K1ABC W1AW -10");
   if (!require (bool (window_->m_waitReplyAttempt), "The initial reply did not create retry state.")) return false;
@@ -509,6 +522,41 @@ bool WaitFeaturesApplicationTestController::correctionScenarios ()
     if (!require (window_->m_auto && window_->m_hisCall == "JA1ABC"
                   && window_->m_waitCallAttempt && window_->stopWCTimer.isActive (),
                   "The same candidate remained blocked after rig Tune ended.")) return false;
+  }
+
+  // IC8TEM-Claude (22/12, voce 576): pillola «Wait and Pounce» della finestra Filtri. Accesa, il W&P non chiama il Giappone
+  // nascosto e prende il CQ dopo; spenta (di serie) sceglie come prima; chi chiama me ha sempre risposta
+  {
+    QScopedValueRollback<nbm::DecodeFilter> const keepFilter {window_->m_nbmFilter};
+    nbm::DecodeFilter withoutAsia;
+    withoutAsia.enabled = true;
+    withoutAsia.continents = QSet<QString> {"EU", "NA", "SA", "AF", "OC", "AN"};
+    for (bool const limited : {true, false}) {
+      if (!startReception ("FT8", limited ? "the Filters window limits Wait and Pounce"
+                                         : "the Filters window leaves Wait and Pounce alone")) return false;
+      window_->m_nbmFilter = withoutAsia;
+      window_->m_nbmFilter.forWaitPounce = limited;
+      selectPolicy (AutoRespondPolicy::First);
+      pounce = true;
+      filtered = ignored = false;
+      window_->m_autoRespondScores.reset ();
+      candidate ("CQ JA1ABC PM95");
+      if (!require (limited ? !window_->m_auto && window_->m_hisCall == "W1AW" && !window_->m_waitCallAttempt
+                              && !window_->m_autoRespondSelectionLatch.isSelected ()
+                            : window_->m_auto && window_->m_hisCall == "JA1ABC",
+                    "The Wait and Pounce pill did not decide whether a hidden station is called.")) return false;
+      if (!limited) continue;
+      candidate ("CQ LU1ABC GF05");
+      if (!require (window_->m_auto && window_->m_hisCall == "LU1ABC" && window_->m_waitCallAttempt,
+                    "A station the filters show was not called after a hidden one.")) return false;
+    }
+    if (!startReception ("FT8", "the Filters window never hides an answer to me")) return false;
+    window_->m_nbmFilter = withoutAsia;
+    window_->m_nbmFilter.continents = QSet<QString> {"AS"};
+    window_->m_nbmFilter.forWaitPounce = true;
+    record ("K1ABC W1AW R-10");
+    if (!require (enableTxIs (true) && window_->m_ntx == 4,
+                  "A filtered continent blocked the reply to a station calling me.")) return false;
   }
 
   if (!startReception ("FT8", "a rejected current-period First candidate remains eligible")) return false;
