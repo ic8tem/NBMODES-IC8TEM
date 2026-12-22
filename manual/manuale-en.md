@@ -137,7 +137,7 @@ The manual exists in 21 languages. If your language has no manual, the English o
 
 In this manual commands are written as they appear in English: *Menu › Submenu › Item*. Example: **File › Log › Log…** means: open the File menu, then the Log submenu, then click the «Log…» item.
 
-- **Since 1.11.0 there is a single menu, ☰, in every view.** In the normal and JTDX views the bar at the top has only **☰ Menu** (the words File, View, Decode… are no longer there); in the compact and MSHV views it is the **☰** button of the top strip. **Ctrl+Shift+M** opens it in every view. Inside you find, at the top, **Automation** (Multi Answer, Hunt W&P+, Wait and Pounce, answer to CQs, DXpedition Fox/Hound, Locators and DXCC) and then, as before, **File**, **View**, **Decode**, **Accessories**, **Tools**, **Profiles** and **Help**. When the manual writes **File › Log › Log…** it means **☰ › File › Log › Log…**. The keyboard shortcuts (also Alt+letter) stay the same.
+- **Since 1.11.0 there is a single menu, ☰, in every view.** In the normal and JTDX views the bar at the top has only **☰ Menu** (the words File, View, Decode… are no longer there); in the compact and MSHV views it is the **☰** button of the top strip. **Ctrl+Shift+M** opens it in every view. Inside you find, at the top, **Automation** (Multi Answer, Hunt W&P+, Wait and Pounce, answer to CQs, DXpedition Fox/Hound, Locators and DXCC) and then, as before, **File**, **View**, **Decode**, **Accessories**, **Tools**, **Profiles** and **Help**. When the manual writes **File › Log › Log…** it means **☰ › File › Log › Log…**. The keyboard shortcuts stay the same. From the version after 1.12.0 only a few Alt+letters of the menus change: if the same letter belongs to a command, the command wins, and Alt+H always halts the TX (tables in **Useful shortcuts**).
 - If you stop the mouse on a menu item a **tooltip** appears: it says what the item does, whether it makes you transmit and why it is grey. You turn them off with **☰ › View › Menu tooltips** (on by default).
 - The language is chosen in **Settings › General**, «Display» box, **Language (requires restart):** field, or at start-up with `--language <code>` (for example `nbmodes.exe --language it`), which takes precedence. There are 37 translation files (English has two, American and British); Arabic, Hebrew and Urdu are read from right to left. The standard buttons (OK, Cancel, Yes, No) are translated where Qt has the translation.
 - If you use another language the names change, but the position of the commands stays the same.
@@ -424,7 +424,7 @@ Full description in the **The main window** chapter.
 - **Whoever calls you is always red** (item 442): red background and black text in every view and window.
 - **Filter boxes without a length limit** (item 444), and the short country name also works in the DXCC filters («Germany»).
 - «Only CQ/73» also filters in the SWL view and on the confirmed AP lines (item 460).
-- **No red background on the DX and blue on its locator** (item 502): the **red** (DX callsign) and **blue** (DX locator) highlights inherited from WSJT-X Improved are removed in every view; the two boxes are no longer in the Settings. The DX sound alert and the highlights sent over UDP by JTAlert and GridTracker stay.
+- **No red background on the DX and blue on its locator** (item 502): the **red** (DX callsign) and **blue** (DX locator) highlights inherited from WSJT-X Improved are removed in every view; the two boxes are no longer in the Settings. The highlights sent over UDP by JTAlert and GridTracker stay.
 
 Full description in the **Colors, notifications and filters** chapter.
 
@@ -1679,7 +1679,7 @@ same order; rows without data are hidden.
 | **Network** | PSK Reporter on or off, how many LoTW users are loaded; network errors with the time and the **Reconnect** link |
 | **Audio** | input audio level: ideally between about 20 and 45 dB on a quiet band; red if too low or too high |
 
-**Automatic reconnection.** If CAT drops (the radio stops answering), or if audio does not arrive for more than 10
+**Automatic reconnection.** If CAT drops (the radio stops answering), or if audio does not arrive for more than 5
 seconds, the warning appears in the red box and in the Radio or Audio row, not in a window that blocks you. NBMODES tries
 again by itself:
 
@@ -2115,7 +2115,7 @@ Other boxes in the tab:
 
 **Vol RX and Vol TX.** The two volume sliders are in the controls card of the main window (where exactly depends on the view and on the window width). The dB value can also be typed by hand. Vol RX sets the level that reaches the decoder; Vol TX the level sent to the radio. Set Vol TX so that the radio's ALC barely moves, or not at all.
 
-**The audio indicator.** In the Status card an indicator shows the input level. If in receive no audio arrives for more than 10 s, the red box **«No receive audio»** appears, which says where it should have come from (the sound card, the radio's TCI audio or the SDR) and sends you to check *Settings › Audio*. With a normal sound card NBMODES restarts it by itself every 5 s until audio comes back. If instead the audio arrives but is completely silent, the indicator says «silent: radio off, wrong or muted input?» and, after a whole period of listening (at least 20 s), the box **«Receive audio is silent»** appears.
+**The audio indicator.** In the Status card an indicator shows the input level. If in receive no audio arrives for more than 5 s, the red box **«No receive audio»** appears, which says where it should have come from (the sound card, the radio's TCI audio or the SDR) and sends you to check *Settings › Audio*. TX stops and **Enable TX** goes off: when the audio is back, you switch it on again. With a normal sound card NBMODES restarts it by itself every 5 s until audio comes back. If instead the audio arrives but is completely silent, the indicator says «silent: radio off, wrong or muted input?» and, after a whole period of listening (at least 20 s), the box **«Receive audio is silent»** appears.
 
 **Power.** Next to Vol TX the **Power** slider (0–100 %) appears only if the radio, connected via CAT through Hamlib, lets NBMODES read and change the RF power. When the radio is opened NBMODES reads the power and shows it; it changes it only when you move the slider (one single command when the slider stops) and then reads back the value the radio actually took. With radios that do not offer it (or with CAT «None», OmniRig, TCI) the slider stays hidden.
 
@@ -2709,7 +2709,7 @@ Colors follow JTDX: **the color always applies to the whole line**.
 - **Worked before**: by default the line has a **green background** («Worked before» color); in **View › Appearance › Worked before** you can choose **Strikethrough** or **Underline** instead.
 - By default the novelty colors apply only to the lines to work (CQ, 73 and who calls you), so Band Activity does not turn into a harlequin. To color reports, R-xx, RRR and RR73 too, switch on **View › Appearance › Worked before › Colour every line (CQ, reports, RRR, 73)**: it is the same choice as **Highlight other standard messages** in **Settings › Notifications**.
 
-**No red on the DX and no blue on the locator** (since 1.11.0, item 502). The **red** (on the DX callsign) and **blue** (on its locator) highlights that NBMODES inherited from WSJT-X Improved are gone, in every view: the two boxes have disappeared from the Settings, so no colour covers those of NBMODES. The DX sound alert and the highlights that JTAlert or GridTracker send over UDP stay.
+**No red on the DX and no blue on the locator** (since 1.11.0, item 502). The **red** (on the DX callsign) and **blue** (on its locator) highlights that NBMODES inherited from WSJT-X Improved are gone, in every view: the two boxes have disappeared from the Settings, so no colour covers those of NBMODES. The highlights that JTAlert or GridTracker send over UDP stay.
 
 Other marks you may find on the line:
 
@@ -2837,9 +2837,9 @@ The **More…** panel also has **Only LoTW stations** and **Hide worked before**
 At the top the **Filters on** pill. Then:
 
 1. **Applies to**: **decodes**, **cluster**, **Wait and Pounce** (off by default; from the version after 1.12.0, when it is on W&P, Best S+P and Hunt W&P+ do not call the stations hidden by these filters; when it is off they can also call a station you do not see in Band Activity; whoever calls you, the current DX, the hunt queue, the Wanted, the call lock and the **always pass** words do not change); **only new (band)**; the pill **only for W&P and CQ: First (everything is shown)** uses the filters only to choose whom to call, while Band Activity still shows everything (from the version after 1.12.0 also for countries, grids and continents, and also for the late lines and the AP lines confirmed later); the pill **Rx Frequency too** (after 1.12.0, off by default) removes the hidden lines from that window as well. In the **Worked:** row there is the band group pill.
-2. **Continents**: one pill per continent (on = shown) and the pill **hide my continent** (taken from your callsign, as in JTDX).
+2. **Continents**: one pill per continent (on = shown) and the pill **hide my continent** (taken from your callsign, as in JTDX). A station whose country NBMODES does not know (maritime mobile `/MM`, aircraft `/AM`, a new prefix) belongs to no continent: these pills do not hide it (from the version after 1.12.0). If you do not want it, switch on **unknown DXCC** in **Hide messages**.
 3. **DXCC** and **Grids**: for each a **show only** row and a **hide** row. DXCC by name, by prefix or with the short name you see on the right of the line (since 1.11.0 «Germany» works for «Fed. Rep. of Germany»; e.g. «Italy, OH, SP»), grids with 4 or 6 characters with `*` as a wildcard (e.g. «JN*, KN05, JO6*»). Since 1.11.0 all the text boxes of the filters (DXCC, grids, keywords, territories) **have no length limit**: before, they stopped at 32767 characters without warning.
-4. **Keywords (callsign or words of the message)**: **hide**, **show only**, **always pass**, words separated by commas (e.g. «TEST, /QRP»); **look only at the callsign of the calling station** applies the words only to the sender.
+4. **Keywords (callsign or words of the message)**: **hide**, **show only**, **always pass**, words separated by commas (e.g. «TEST, /QRP»); **look only at the callsign of the calling station** applies the words only to the sender. **always pass** wins over the other two lists, over the territories and over **worked before**; from the version after 1.12.0 it also wins over countries, grids, continents and «only new», for the cluster spots too (there the callsign counts). It does not win over the ignore list, **worked today**, **not on LoTW**, the free text, contest and telemetry messages, nor over **CQ/73**. It does not apply in contests and in Fox/Hound.
 5. **Worked and ignored stations**: a table with three rows and three columns (**worked before**, **worked today**, **ignore list**):
    - **Hide**: the line is not shown; in addition the **not on LoTW** pill;
    - **Ignore**: the line is shown, but the automatic answer (W&P, «CQ:») does not pick it. It applies in all modes; details in the **[Wait and Pounce manual](manual_wp-en.html)**;
@@ -2856,6 +2856,7 @@ At the bottom: **Reset** (all continents visible; DXCC, grid and keyword boxes e
 
 ### What always passes
 
+- Lines with an **always pass** word: see point 4 above.
 - Lines **for you** (also with the base callsign: «IZ7NLJ» if you use «IZ7NLJ/P») and those of the **DX in progress** always pass the filters of the window.
 - If a **Hide** choice removes from Band Activity a station that calls you (for example because already worked), you see it in Rx Frequency. While W&P is armed that window stands still: then the line stays in Band Activity (from the version after 1.12.0).
 - Message type filters never hide messages with your callsign.
@@ -4312,7 +4313,7 @@ is not checked, so no false reds appear.
 - **64-bit ExtIO with the 32-bit NBMODES**: it cannot be opened. Install the 64-bit NBMODES, or use the 32-bit DLL.
 - **«SDR source error»**: the SDR did not open. The red box gives the reason and adds «Check File › SDR receive source.
   The sound card is not involved.»
-- **No audio**: after 10 seconds without data the **«No receive audio»** box appears, saying which source is missing (for
+- **No audio**: after 5 seconds without data the **«No receive audio»** box appears, saying which source is missing (for
   example «the SDR»).
 
 ## Frequency correction (ppm)
@@ -5345,7 +5346,7 @@ The check only reads: it does not change settings, does not open ports and does 
 
 ## No audio: no decodes
 
-**What you see.** After 10 seconds of reception without audio the red box **«No receive audio»** appears, for example: «No audio has arrived from sound card «USB Audio CODEC» for 12 s. Check the input in Settings › Audio and that the radio or the virtual cable is sending audio.» If the source is a normal sound card, below it there is also «NBMODES restarts the sound card by itself every 5 s.» (never while you transmit).
+**What you see.** After 5 seconds of reception without audio the red box **«No receive audio»** appears, for example: «No audio has arrived from sound card «USB Audio CODEC» for 6 s. Check the input in Settings › Audio and that the radio or the virtual cable is sending audio.» If the source is a normal sound card, below it there is also «NBMODES restarts the sound card by itself every 5 s.» (never while you transmit). TX stops and **Enable TX** goes off: when the audio is back, you switch it on again.
 
 **Silent audio.** Sometimes the card works and sends data, but there is no sound in it: the radio is off or its squelch is closed, the cable is unplugged, the virtual channel is the wrong one or empty, the input is muted in Windows, or Vol RX or AGC is at minimum. It also happens if Windows 10 or 11 does not let programs use the microphone (Windows Settings, *Privacy › Microphone*: desktop apps must be allowed to use it). In this case the box **«Receive audio is silent»** appears, with the source and for how many seconds it has lasted. It comes after a whole period of listening without sound, never before 20 s (65 s with one-minute periods); the time you spend transmitting, or the radio spends transmitting for another program, does not count. TX is not stopped. If the box already shows another error, for example the CAT one, the warning is added below it and does not cover it. When the sound comes back the warning disappears by itself; if you close it, it does not return until the next silence. The case came from IK0NHT's log.
 
@@ -5540,7 +5541,7 @@ Shortcuts save time, above all during a pile-up. The full WSJT-X list is in **He
 | Key | What it does |
 |---|---|
 | Esc | Stops TX, aborts the QSO and clears the next call |
-| Alt+H | Halt Tx. From the version after 1.12.0 it always works: in every language, view and window of NBMODES, even while you type in a field (before, in English, German, Spanish and other languages it opened a menu, and with the cursor in a field it typed an «h»). The only exception is a window that blocks the program and uses the H for itself, such as Settings › Radio (the «Hardware» choice) |
+| Alt+H | Halt Tx. From the version after 1.12.0 it always works: in every language, view and window of NBMODES, even while you type in a field (before, in English, German, Spanish and other languages it opened a menu, and with the cursor in a field it typed an «h»). The exceptions are the Windows dialogs for choosing a file or a folder, and a window that blocks the program and uses the H for itself, such as Settings › Radio (the «Hardware» choice) |
 | Alt+1 … Alt+6 | Switches at once to message Tx1…Tx6 |
 | Ctrl+1 … Ctrl+6 | Chooses message Tx1…Tx6 for the next transmission |
 | Alt+G | Generates the standard messages |
@@ -5578,7 +5579,7 @@ Shortcuts save time, above all during a pile-up. The full WSJT-X list is in **He
 | Ctrl+X / Alt+X | Next file in the folder / decodes the remaining files |
 | Alt+F, Alt+V, Alt+D, Alt+A, Alt+T, Alt+P | With the bar at the top (normal and JTDX views) they open File, View, Decode, Accessories, Tools, Profiles |
 
-**If the letter also belongs to a command, the command wins** (from the version after 1.12.0, in every language). Between two menus with the same letter, the first one has it. Alt+H halts the TX: Help opens from ☰. In Q65 Alt+A clears the list of active stations.
+**If the letter of a menu also belongs to a command or to a button, the menu leaves it to them** (from the version after 1.12.0, in every language). Between two menus with the same letter, the first one has it. Alt+H halts the TX: Help opens from ☰. In Q65 Alt+A clears the list of active stations.
 
 In the manual window (**Help › NBMODES manual…**): **Ctrl+F** goes to the search line, **Esc** closes the list of results and then the window.
 

@@ -209,6 +209,10 @@ namespace DecodeOutputPlan
   PreparedLine prepareLine(QByteArray const& rawLine, PreparationContext const& context);
   ExperimentalFilterDecision decideExperimentalFilter(DecodedText const& message,
                                                       ExperimentalFilterContext const& context);
+  // IC8TEM-Claude (22/12, voce 599): una parola di «passa sempre» e' nella riga? La regola delle parole chiave, da sola:
+  // la usa anche la finestra Filtri per paesi, quadrati e continenti, che prima non la guardavano
+  bool alwaysPasses(DecodedText const& message, KeywordFilterContext const& context);
+
   KeywordFilterDecision decideKeywordFilter(DecodedText const& message,
                                             KeywordFilterContext const& context);
   VisibilityFilterDecision decideVisibilityFilter(DecodedText const& message,

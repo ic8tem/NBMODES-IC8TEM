@@ -2563,6 +2563,8 @@ private:
   bool nbmFilterAccepts (DecodedText const&);
   bool nbmFilterAlwaysShown (DecodedText const&) const;   // per me o del DX in corso
   bool nbmFilterHides (DecodedText const&);               // voce 576: la finestra Filtri toglie la riga dalla vista
+  bool nbmAlwaysPassWord (DecodedText const&) const;      // voce 599: nella riga c'e' una parola di «passa sempre»
+  bool nbmAlwaysPassCall (QString const& call) const;     // voce 599: ... o nel nominativo di uno spot del cluster
   bool nbmFilterSkipsCall (DecodedText const&, char const * who);   // voce 576: ... e da chi si chiama da solo
   nbm::LineView nbmLineView (DecodedText const&);         // voce 576: righe tardive e a priori confermate
   bool nbmRxFrequencyHides (DecodedText const&, bool hiddenByVisibility, bool averaged, bool forUs);   // voce 561

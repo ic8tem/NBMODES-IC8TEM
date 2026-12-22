@@ -139,7 +139,7 @@ Il manuale c'è in 21 lingue. Se la tua lingua non ha il manuale, si apre quello
 
 In questo manuale i comandi sono scritti come appaiono in italiano: *Menu › Sottomenu › Voce*. Esempio: **File › Log › Log…** vuol dire: apri il menu File, poi il sottomenu Log, poi clicca la voce «Log…».
 
-- **Dalla 1.11.0 c'è un solo menu, ☰, in tutte le viste.** Nelle viste normale e JTDX la barra in alto ha solo **☰ Menu** (le parole File, Vista, Decodifica… non ci sono più); nelle viste compatta e MSHV è il pulsante **☰** della fascia in alto. **Ctrl+Maiusc+M** lo apre in ogni vista. Dentro trovi, in cima, **Automatismi** (Multi Answer, Caccia W&P+, Wait and Pounce, risposta ai CQ, DXpedition Fox/Hound, Locatori e DXCC) e poi, come prima, **File**, **Vista**, **Decodifica**, **Accessori**, **Strumenti**, **Profili** e **Aiuto**. Quando il manuale scrive **File › Log › Log…** intende **☰ › File › Log › Log…**. Le scorciatoie da tastiera (anche Alt+lettera) restano le stesse.
+- **Dalla 1.11.0 c'è un solo menu, ☰, in tutte le viste.** Nelle viste normale e JTDX la barra in alto ha solo **☰ Menu** (le parole File, Vista, Decodifica… non ci sono più); nelle viste compatta e MSHV è il pulsante **☰** della fascia in alto. **Ctrl+Maiusc+M** lo apre in ogni vista. Dentro trovi, in cima, **Automatismi** (Multi Answer, Caccia W&P+, Wait and Pounce, risposta ai CQ, DXpedition Fox/Hound, Locatori e DXCC) e poi, come prima, **File**, **Vista**, **Decodifica**, **Accessori**, **Strumenti**, **Profili** e **Aiuto**. Quando il manuale scrive **File › Log › Log…** intende **☰ › File › Log › Log…**. Le scorciatoie da tastiera restano le stesse. Dalla versione dopo la 1.12.0 cambia solo qualche lettera Alt+ dei menu: se la stessa lettera è di un comando vale il comando, e Alt+H ferma sempre la TX (tabelle in **Scorciatoie utili**).
 - Fermando il mouse su una voce di menu compare un **fumetto** che dice cosa fa, se fa trasmettere e perché è grigia. Si spengono con **☰ › Vista › Fumetti nei menu** (accesi di serie).
 - La lingua si sceglie in **Impostazioni › Generale**, riquadro «Grafica», casella **Lingua (serve il riavvio):**, oppure all'avvio con `--language <codice>` (per esempio `nbmodes.exe --language en`), che ha la precedenza. I file di traduzione sono 37 (l'inglese ne ha due, americano e britannico); arabo, ebraico e urdu si leggono da destra a sinistra. I pulsanti standard (OK, Annulla, Sì, No) sono tradotti dove Qt ha la traduzione.
 - Se usi un'altra lingua i nomi cambiano, ma la posizione dei comandi resta la stessa.
@@ -597,7 +597,7 @@ capitolo **Fare un QSO**.
 - «Solo CQ/73» filtra anche nella vista SWL e sulle righe AP confermate (voce 460).
 - **Niente fondo rosso sul DX e blu sul suo locatore** (voce 502): le evidenze **rossa** (nominativo del DX) e **blu**
   (locatore del DX), ereditate da WSJT-X Improved, sono tolte in ogni vista; le due caselle non ci sono più nelle
-  Impostazioni. Restano l'avviso sonoro del DX e le evidenze mandate via UDP da JTAlert e GridTracker.
+  Impostazioni. Restano le evidenze mandate via UDP da JTAlert e GridTracker.
 
 Descrizione completa nel capitolo **Colori, notifiche e filtri**.
 
@@ -1939,7 +1939,7 @@ stesso ordine; le righe senza dati si nascondono.
 | **Audio** | livello dell'audio in ingresso: ideale fra circa 20 e 45 dB a banda tranquilla; rosso se troppo basso o troppo alto |
 
 **Riconnessione automatica.** Se il CAT si interrompe (la radio smette di rispondere), oppure se l'audio non arriva
-per più di 10 secondi, l'avviso compare nel riquadro rosso e nella riga Radio o Audio, non in una finestra che blocca.
+per più di 5 secondi, l'avviso compare nel riquadro rosso e nella riga Radio o Audio, non in una finestra che blocca.
 NBMODES riprova da solo:
 
 - la scheda audio ogni 5 secondi (solo una scheda audio vera: non l'SDR);
@@ -2389,7 +2389,7 @@ Altre caselle della scheda:
 
 **Vol RX e Vol TX.** I due cursori del volume sono nella scheda dei comandi della finestra principale (dove esattamente dipende dalla vista e dalla larghezza della finestra). Il valore in dB si può anche scrivere a mano. Vol RX regola il livello che arriva al decoder; Vol TX il livello mandato alla radio. Regola Vol TX in modo che l'ALC della radio si muova appena, o niente.
 
-**La spia dell'audio.** Nella scheda Stato una spia indica il livello di ingresso. Se in ricezione non arriva audio per più di 10 s compare il riquadro rosso **«Nessun audio in ricezione»**, che dice da dove doveva arrivare (la scheda audio, l'audio TCI della radio o l'SDR) e ti manda a controllare *Impostazioni › Audio*. Con una normale scheda audio NBMODES la riavvia da solo ogni 5 s finché l'audio torna. Se invece l'audio arriva ma è tutto muto, la spia scrive «muto: radio spenta, ingresso sbagliato o silenziato?» e, dopo un periodo intero di ascolto (almeno 20 s), compare il riquadro **«Audio di ricezione muto»**.
+**La spia dell'audio.** Nella scheda Stato una spia indica il livello di ingresso. Se in ricezione non arriva audio per più di 5 s compare il riquadro rosso **«Nessun audio in ricezione»**, che dice da dove doveva arrivare (la scheda audio, l'audio TCI della radio o l'SDR) e ti manda a controllare *Impostazioni › Audio*. La TX si ferma e **Abilita TX** si spegne: quando l'audio torna lo riaccendi tu. Con una normale scheda audio NBMODES la riavvia da solo ogni 5 s finché l'audio torna. Se invece l'audio arriva ma è tutto muto, la spia scrive «muto: radio spenta, ingresso sbagliato o silenziato?» e, dopo un periodo intero di ascolto (almeno 20 s), compare il riquadro **«Audio di ricezione muto»**.
 
 **Potenza.** Accanto a Vol TX compare il cursore **Potenza** (0–100 %) solo se la radio, collegata via CAT con Hamlib, permette di leggere e cambiare la potenza RF. All'apertura della radio NBMODES legge la potenza e la mostra; la cambia soltanto quando muovi il cursore (un solo comando quando il cursore si ferma) e poi rilegge il valore preso davvero dalla radio. Con le radio che non la offrono (o con CAT «None», OmniRig, TCI) il cursore resta nascosto.
 
@@ -2985,7 +2985,7 @@ I colori seguono JTDX: **il colore riguarda sempre l'intera riga**.
 
 **Niente rosso sul DX e blu sul locatore** (dalla 1.11.0, voce 502). Le evidenze **rossa** (sul nominativo del DX) e
 **blu** (sul suo locatore) che NBMODES ereditava da WSJT-X Improved non ci sono più, in nessuna vista: le due caselle
-sono sparite dalle Impostazioni, così nessun colore copre quelli di NBMODES. L'avviso sonoro del DX e le evidenze che
+sono sparite dalle Impostazioni, così nessun colore copre quelli di NBMODES. Le evidenze che
 JTAlert o GridTracker mandano via UDP restano.
 
 Altri segni che puoi trovare sulla riga:
@@ -3114,9 +3114,9 @@ Nel pannello **Altro…** ci sono anche **Solo stazioni LoTW** e **Nascondi già
 In alto la pillola **Filtri accesi**. Poi:
 
 1. **Si applica a**: **decodifiche**, **cluster**, **Wait and Pounce** (spenta di serie; dalla versione dopo la 1.12.0, se è accesa, il W&P, il Best S+P e la Caccia W&P+ non chiamano le stazioni nascoste da questi filtri; se è spenta possono chiamare anche una stazione che non vedi in Attività di banda; chi chiama te, il DX in corso, la coda della Caccia, i Ricercati, l'aggancio e le parole di **passa sempre** non cambiano); **solo nuovi (banda)**; la pillola **solo per W&P e CQ: il primo (si vede tutto)** usa i filtri solo per scegliere chi chiamare, mentre Attività di banda mostra comunque tutto (dalla versione dopo la 1.12.0 anche per paesi, quadrati e continenti, e anche per le righe tardive e per quelle a priori confermate dopo); la pillola **anche Frequenza RX** (dopo la 1.12.0, spenta di serie) toglie le righe nascoste anche da quella finestra. Nella riga **Lavorati:** c'è la pillola del gruppo di bande.
-2. **Continenti**: una pillola per continente (accesa = si vede) e la pillola **nascondi il mio continente** (preso dal tuo nominativo, come in JTDX).
+2. **Continenti**: una pillola per continente (accesa = si vede) e la pillola **nascondi il mio continente** (preso dal tuo nominativo, come in JTDX). Una stazione di cui NBMODES non conosce il paese (marittimo mobile `/MM`, aereo `/AM`, prefisso nuovo) non è di nessun continente: queste pillole non la nascondono (dalla versione dopo la 1.12.0). Se non la vuoi, accendi **DXCC sconosciuti** in **Nascondi messaggi**.
 3. **DXCC** e **Quadrati**: per ognuno una riga **mostra solo** e una **nascondi**. DXCC per nome, per prefisso o col nome breve che si vede a destra della riga (dalla 1.11.0 «Germany» vale per «Fed. Rep. of Germany»; es. «Italy, OH, SP»), quadrati a 4 o 6 caratteri con `*` come jolly (es. «JN*, KN05, JO6*»). Dalla 1.11.0 tutte le caselle di testo dei filtri (DXCC, quadrati, parole chiave, territori) **non hanno limite di lunghezza**: prima si fermavano a 32767 caratteri senza avvisare.
-4. **Parole chiave (nominativo o parole del messaggio)**: **nascondi**, **mostra solo**, **passa sempre**, parole separate da virgole (es. «TEST, /QRP»); **guarda solo il nominativo di chi chiama** applica le parole solo al mittente.
+4. **Parole chiave (nominativo o parole del messaggio)**: **nascondi**, **mostra solo**, **passa sempre**, parole separate da virgole (es. «TEST, /QRP»); **guarda solo il nominativo di chi chiama** applica le parole solo al mittente. **passa sempre** vince sulle altre due liste, sui territori e su **lavorati prima**; dalla versione dopo la 1.12.0 vince anche su paesi, quadrati, continenti e «solo nuovi», pure per gli spot del cluster (lì conta il nominativo). Non vince sull'elenco esclusi, su **lavorati oggi**, su **non su LoTW**, sui messaggi liberi, di contest e di telemetria, né su **CQ/73**. Non vale nei contest e in Fox/Hound.
 5. **Stazioni lavorate e ignorate**: una tabella con tre righe e tre colonne (**lavorati prima**, **lavorati oggi**, **elenco esclusi**):
    - **Nascondi**: la riga non si vede; in più la pillola **non su LoTW**;
    - **Ignora**: la riga si vede, ma la risposta automatica (W&P, «CQ:») non la sceglie. Vale in tutti i modi; dettagli nel manuale Wait and Pounce;
@@ -3133,6 +3133,7 @@ In fondo: **Ripristina** (tutti i continenti visibili; caselle di DXCC, quadrati
 
 ### Cosa passa sempre
 
+- Le righe con una parola di **passa sempre**: vedi il punto 4 qui sopra.
 - Le righe **per te** (anche col nominativo base: «IZ7NLJ» se usi «IZ7NLJ/P») e quelle del **DX in corso** passano sempre i filtri della finestra.
 - Se una scelta **Nascondi** toglie da Attività di banda una stazione che ti chiama (per esempio perché già lavorata), la vedi in Frequenza RX. Con il W&P armato quella finestra è ferma: allora la riga resta in Attività di banda (dalla versione dopo la 1.12.0).
 - I filtri per tipo di messaggio non nascondono mai i messaggi col tuo nominativo.
@@ -4768,7 +4769,7 @@ controlla, così non compaiono rossi falsi.
 - **ExtIO a 64 bit con NBMODES a 32 bit**: non si può aprire. Installa il NBMODES a 64 bit, oppure usa la DLL a 32 bit.
 - **«Errore della sorgente SDR»**: l'SDR non si è aperto. Il riquadro rosso dice il motivo e aggiunge «Controlla File ›
   Sorgente SDR in ricezione. La scheda audio non c'entra.»
-- **Nessun audio**: dopo 10 secondi senza dati compare il riquadro **«Nessun audio in ricezione»**, che dice da quale
+- **Nessun audio**: dopo 5 secondi senza dati compare il riquadro **«Nessun audio in ricezione»**, che dice da quale
   sorgente manca (per esempio «l'SDR»).
 
 ## Correzione di frequenza (ppm)
@@ -5826,7 +5827,7 @@ Il controllo legge soltanto: non cambia impostazioni, non apre porte e non chiud
 
 ## Audio assente: nessuna decodifica
 
-**Cosa si vede.** Dopo 10 secondi di ricezione senza audio compare il riquadro rosso **«Nessun audio in ricezione»**, per esempio: «Da 12 s non arriva audio (sorgente: scheda audio «USB Audio CODEC»). Controlla in Impostazioni › Audio l'ingresso e che la radio o il cavo virtuale stiano inviando audio.» Se la sorgente è una scheda audio normale, sotto c'è anche «NBMODES riavvia da solo la scheda audio ogni 5 s.» (mai mentre trasmetti).
+**Cosa si vede.** Dopo 5 secondi di ricezione senza audio compare il riquadro rosso **«Nessun audio in ricezione»**, per esempio: «Da 6 s non arriva audio (sorgente: scheda audio «USB Audio CODEC»). Controlla in Impostazioni › Audio l'ingresso e che la radio o il cavo virtuale stiano inviando audio.» Se la sorgente è una scheda audio normale, sotto c'è anche «NBMODES riavvia da solo la scheda audio ogni 5 s.» (mai mentre trasmetti). La TX si ferma e **Abilita TX** si spegne: quando l'audio torna lo riaccendi tu.
 
 **Audio muto.** A volte la scheda funziona e manda dati, ma dentro non c'è nessun suono: la radio è spenta o ha lo squelch chiuso, il cavo è staccato, il canale virtuale è quello sbagliato o vuoto, l'ingresso è silenziato in Windows, oppure Vol RX o AGC sono al minimo. Succede anche se Windows 10 o 11 non lascia usare il microfono ai programmi (Impostazioni di Windows, *Privacy › Microfono*: le app desktop devono poterlo usare). In questo caso compare il riquadro **«Audio di ricezione muto»**, con la sorgente e da quanti secondi dura. Arriva dopo un periodo intero di ascolto senza suoni, mai prima di 20 s (65 s con i periodi da un minuto); il tempo in cui trasmetti, o in cui la radio trasmette per un altro programma, non conta. La TX non viene fermata. Se nel riquadro c'è già un altro errore, per esempio quello del CAT, l'avviso si aggiunge sotto e non lo copre. Quando il suono torna l'avviso sparisce da solo; se lo chiudi tu, non ricompare fino al silenzio seguente. Il caso è venuto dal registro di IK0NHT.
 
@@ -6022,20 +6023,20 @@ Le scorciatoie fanno risparmiare tempo soprattutto durante un pile-up. L'elenco 
 | Tasto | Cosa fa |
 |---|---|
 | Esc | Ferma la TX, interrompe il QSO e svuota la prossima chiamata |
-| Alt+H | Arresta Tx. Dalla versione dopo la 1.12.0 vale sempre: in ogni lingua, vista e finestra di NBMODES, anche mentre scrivi in un campo (prima in inglese, tedesco, spagnolo e altre lingue apriva un menu, e con il cursore in un campo ci scriveva una «h»). Fa eccezione solo una finestra che blocca il programma e usa la H per sé, come Impostazioni › Radio (scelta «Hardware») |
+| Alt+H | Arresta Tx. Dalla versione dopo la 1.12.0 vale sempre: in ogni lingua, vista e finestra di NBMODES, anche mentre scrivi in un campo (prima in inglese, tedesco, spagnolo e altre lingue apriva un menu, e con il cursore in un campo ci scriveva una «h»). Fanno eccezione le finestre di Windows per scegliere un file o una cartella, e una finestra che blocca il programma e usa la H per sé, come Impostazioni › Radio (scelta «Hardware») |
 | Alt+1 … Alt+6 | Passa subito al messaggio Tx1…Tx6 |
 | Ctrl+1 … Ctrl+6 | Sceglie il messaggio Tx1…Tx6 per la prossima trasmissione |
 | Alt+G | Genera i messaggi standard |
-| Alt+R / Ctrl+R | Tx4 con RR73 / con RRR (RRR non in FT4) |
+| Alt+R / Ctrl+R | Tx4 con RR73 / con RRR (RRR non in FT4). In italiano Alt+R preme il pulsante **Ricerca**, se si vede: per RR73 fai doppio clic su Tx4 |
 | Ctrl+E / Maiusc+E | Accende / spegne «Tx pari/1º» (non in Fox e Hound) |
-| Alt+C | Cambia la scelta della tendina «CQ:» |
+| Alt+C | Cambia la scelta della tendina «CQ:». In italiano preme il pulsante **Cancella**, se si vede: usa la tendina |
 | Alt+B | Accende o spegne Best S+P (solo FT4) |
 | Ctrl+F | Va al messaggio libero (Tx5) e lo svuota, nella scheda dei messaggi standard |
 | Ctrl+L | Cerca il nominativo nel database e genera i messaggi (dalla 1.11.0 trova il locatore anche oltre il milione di righe di CALL3.TXT) |
 | Ctrl+I | Aggiunge il Nominativo DX all'elenco esclusi |
 | Alt+O | Cambia operatore |
 
-**Esempio.** Chiami CQ, K1ABC risponde e ti manda R+rapporto, ma il QSO si impunta: K1ABC ripete R+rapporto perché non ha ricevuto il tuo RRR. Premi Alt+R per avere RR73 in Tx4 al posto di RRR, poi Alt+4 per trasmetterlo subito.
+**Esempio.** Chiami CQ, K1ABC risponde e ti manda R+rapporto, ma il QSO si impunta: K1ABC ripete R+rapporto perché non ha ricevuto il tuo RRR. Fai doppio clic su Tx4 per avere RR73 al posto di RRR, poi premi Alt+4 per trasmetterlo subito.
 
 ## Frequenze
 
@@ -6060,7 +6061,7 @@ Le scorciatoie fanno risparmiare tempo soprattutto durante un pile-up. L'elenco 
 | Ctrl+X / Alt+X | File successivo nella cartella / decodifica i file rimasti |
 | Alt+F, Alt+V, Alt+D, Alt+A, Alt+P | Con la barra in alto (viste normale e JTDX) aprono File, Vista, Decodifica, Accessori, Profili |
 
-**Se la lettera è anche di un comando, vale il comando** (dalla versione dopo la 1.12.0, in tutte le lingue). Fra due menu con la stessa lettera vale il primo. In italiano Alt+S è il pulsante Stop e Alt+A apre Accessori: Strumenti e Aiuto si aprono da ☰. In Q65 Alt+A svuota l'elenco delle stazioni attive.
+**Se la lettera di un menu è anche di un comando o di un pulsante, il menu la lascia a loro** (dalla versione dopo la 1.12.0, in tutte le lingue). Fra due menu con la stessa lettera vale il primo. In italiano Alt+S è il pulsante Stop e Alt+A apre Accessori: Strumenti e Aiuto si aprono da ☰. In Q65 Alt+A svuota l'elenco delle stazioni attive.
 
 Nella finestra del manuale (**Aiuto › Manuale NBMODES…**): **Ctrl+F** va alla riga di ricerca, **Esc** chiude l'elenco dei risultati e poi la finestra.
 

@@ -1943,7 +1943,7 @@ set_tests_properties (test_nbm_alc_guard PROPERTIES TIMEOUT 30)
 
 # IC8TEM-Claude (16/12, voce 400): un solo menu ☰ in tutte le viste (widgets/NbmMainMenu.hpp): ordine, nessuna voce
 # persa o doppia, scorciatoie dei sottomenu
-add_executable (test_nbm_main_menu test_nbm_main_menu.cpp)
+add_executable (test_nbm_main_menu test_nbm_main_menu.cpp ${CMAKE_SOURCE_DIR}/HelpText.cpp)   # voce 578: anche le lettere dell'aiuto F3
 target_include_directories (test_nbm_main_menu PRIVATE ${CMAKE_SOURCE_DIR})
 target_compile_definitions (test_nbm_main_menu PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
 target_link_libraries (test_nbm_main_menu Qt5::Widgets Qt5::Test)
