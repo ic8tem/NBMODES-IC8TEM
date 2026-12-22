@@ -5383,6 +5383,10 @@ Error: %2 - %3</translation>
         <source>Icom LAN: the radio refused to transmit</source>
         <translation>Icom LAN: la radio se negó a transmitir</translation>
     </message>
+    <message>
+        <source>Icom LAN: split is on at the radio and it refuses to switch it off</source>
+        <translation>Icom LAN: el split está activado en la radio y la radio se niega a desactivarlo</translation>
+    </message>
 </context>
 <context>
     <name>JttyMacroEditor</name>
@@ -30371,6 +30375,10 @@ El PTT va por CAT.</translation>
         <source>(saved in the system keychain)</source>
         <translation>(guardada en el llavero del sistema)</translation>
     </message>
+    <message>
+        <source>On the radio set the modulation input of the DATA mode in use to LAN (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD, factory setting ACC), otherwise it transmits without audio.</source>
+        <translation>En la radio hay que poner en LAN la entrada de modulación del modo DATA en uso (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD, de fábrica ACC); si no, transmite sin audio.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanCore</name>
@@ -33200,6 +33208,38 @@ En rojo si no es una fecha válida: entonces no se filtra nada</translation>
         <source>sdrplay_api_Init: stream not started</source>
         <translation>sdrplay_api_Init: flujo no iniciado</translation>
     </message>
+    <message>
+        <source>Windows does not see the IC-7610 on the [USB 2] port: turn the radio on and connect its [USB 2] port directly to a USB 3 port of the PC, without a hub.</source>
+        <translation>Windows no ve el IC-7610 en el puerto [USB 2]: enciende la radio y conecta su puerto [USB 2] directamente a un puerto USB 3 del PC, sin concentrador.</translation>
+    </message>
+    <message>
+        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
+        <translation>Windows ve el IC-7610 en el puerto [USB 2] pero no tiene su driver. Apaga la radio, desconecta el cable [USB 2], instala el paquete USB I/Q de Icom (setup64.exe, o setup32.exe en Windows de 32 bits, en la carpeta drivers\icom-ic7610-usb-iq de NBMODES), vuelve a conectar el cable y enciende la radio.</translation>
+    </message>
+    <message>
+        <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>Biblioteca FTDI D3XX no encontrada: descárgala para este sistema del sitio de FTDI (página D3XX Drivers) y copia %1 en /usr/local/lib, o indica su ruta en Archivo o DLL de la fuente SDR en recepción.</translation>
+    </message>
+    <message>
+        <source>close HDSDR or any other program that uses the I/Q of the IC-7610.</source>
+        <translation>cierra HDSDR o cualquier otro programa que use el I/Q del IC-7610.</translation>
+    </message>
+    <message>
+        <source>the radio answered NG.</source>
+        <translation>la radio respondió NG.</translation>
+    </message>
+    <message>
+        <source>no answer; the IC-7610 needs firmware 1.20 or later.</source>
+        <translation>sin respuesta; el IC-7610 necesita el firmware 1.20 o posterior.</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q has stopped (radio off or USB cable unplugged?). NBMODES tries again every 5 seconds.</source>
+        <translation>IC-7610: el I/Q se ha detenido (¿radio apagada o cable USB desconectado?). NBMODES lo intenta de nuevo cada 5 segundos.</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q is back.</source>
+        <translation>IC-7610: el I/Q ha vuelto.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -34333,6 +34373,10 @@ Archivo › Ajustes › Frecuencias (haz clic aquí para abrirlo).</translation>
         <source>mode</source>
         <translation>modo</translation>
     </message>
+    <message>
+        <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
+        <translation>Con el IC-7610 el centro es la banda Main de la radio y la frecuencia de muestreo es fija: sintoniza la radio cerca de los canales, o quítalos de la lista.</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>
@@ -34360,6 +34404,10 @@ Archivo › Ajustes › Frecuencias (haz clic aquí para abrirlo).</translation>
     <message>
         <source>native CAT: split on the radio is not supported, choose Split Operation &quot;Fake It&quot;</source>
         <translation>CAT nativo: el split en la radio no está soportado, elige Operación Split "Fake It"</translation>
+    </message>
+    <message>
+        <source>native CAT: split is on at the radio and it refuses to switch it off</source>
+        <translation>CAT nativo: el split está activado en la radio y la radio se niega a desactivarlo</translation>
     </message>
 </context>
 <context>

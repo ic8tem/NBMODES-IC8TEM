@@ -5376,6 +5376,10 @@ Error: %2 - %3</source>
         <source>Icom LAN: the radio refused to transmit</source>
         <translation>Icom LAN: 無線機が送信を拒否しました</translation>
     </message>
+    <message>
+        <source>Icom LAN: split is on at the radio and it refuses to switch it off</source>
+        <translation>Icom LAN: 無線機のスプリットがオンになっており、無線機がオフにすることを拒否しています</translation>
+    </message>
 </context>
 <context>
     <name>JttyMacroEditor</name>
@@ -30184,6 +30188,10 @@ PTT は CAT 経由です。</translation>
         <source>(saved in the system keychain)</source>
         <translation>(システムのキーチェーンに保存済み)</translation>
     </message>
+    <message>
+        <source>On the radio set the modulation input of the DATA mode in use to LAN (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD, factory setting ACC), otherwise it transmits without audio.</source>
+        <translation>無線機側で、使用中の DATA モードの変調入力を LAN に設定してください (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD、工場出荷時は ACC)。設定しないと音声なしで送信されます。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanCore</name>
@@ -33012,6 +33020,38 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>sdrplay_api_Init: stream not started</source>
         <translation>sdrplay_api_Init: ストリームが開始されません</translation>
     </message>
+    <message>
+        <source>Windows does not see the IC-7610 on the [USB 2] port: turn the radio on and connect its [USB 2] port directly to a USB 3 port of the PC, without a hub.</source>
+        <translation>Windows が [USB 2] ポートの IC-7610 を認識していません: 無線機の電源を入れ、その [USB 2] ポートをハブを使わずに PC の USB 3 ポートへ直接接続してください。</translation>
+    </message>
+    <message>
+        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
+        <translation>Windows は [USB 2] ポートの IC-7610 を認識していますが、ドライバーがありません。無線機の電源を切り、[USB 2] ケーブルを抜いて、Icom の USB I/Q パッケージ (NBMODES のフォルダー drivers\icom-ic7610-usb-iq にある setup64.exe、32 ビット版 Windows では setup32.exe) をインストールし、ケーブルを接続し直してから無線機の電源を入れてください。</translation>
+    </message>
+    <message>
+        <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>FTDI D3XX ライブラリが見つかりません: FTDI サイト (D3XX Drivers ページ) からこのシステム用のものをダウンロードして %1 を /usr/local/lib にコピーするか、SDR 受信ソースの「ファイルまたは DLL」にそのパスを指定してください。</translation>
+    </message>
+    <message>
+        <source>close HDSDR or any other program that uses the I/Q of the IC-7610.</source>
+        <translation>HDSDR など、IC-7610 の I/Q を使用しているプログラムを終了してください。</translation>
+    </message>
+    <message>
+        <source>the radio answered NG.</source>
+        <translation>無線機が NG を返しました。</translation>
+    </message>
+    <message>
+        <source>no answer; the IC-7610 needs firmware 1.20 or later.</source>
+        <translation>応答がありません。IC-7610 にはファームウェア 1.20 以降が必要です。</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q has stopped (radio off or USB cable unplugged?). NBMODES tries again every 5 seconds.</source>
+        <translation>IC-7610: I/Q が停止しました (無線機の電源が切れているか、USB ケーブルが抜けていませんか?)。NBMODES は 5 秒ごとに再試行します。</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q is back.</source>
+        <translation>IC-7610: I/Q が復帰しました。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -34143,6 +34183,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>mode</source>
         <translation>モード</translation>
     </message>
+    <message>
+        <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
+        <translation>IC-7610 では中心は無線機の Main バンドで、サンプルレートは固定です: 無線機をチャンネルの近くに合わせるか、チャンネルをリストから削除してください。</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>
@@ -34170,6 +34214,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>native CAT: split on the radio is not supported, choose Split Operation &quot;Fake It&quot;</source>
         <translation>ネイティブ CAT: 無線機でのスプリットはサポートされていません。スプリットで "Fake It" を選んでください</translation>
+    </message>
+    <message>
+        <source>native CAT: split is on at the radio and it refuses to switch it off</source>
+        <translation>ネイティブ CAT: 無線機のスプリットがオンになっており、無線機がオフにすることを拒否しています</translation>
     </message>
 </context>
 <context>

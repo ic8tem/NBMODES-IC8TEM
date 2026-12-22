@@ -5281,6 +5281,10 @@ Hiba: %2 - %3</translation>
         <source>Icom LAN: the radio refused to transmit</source>
         <translation>Icom LAN: a rádió megtagadta az adást</translation>
     </message>
+    <message>
+        <source>Icom LAN: split is on at the radio and it refuses to switch it off</source>
+        <translation>Icom LAN: a split be van kapcsolva a rádión, és a rádió megtagadja a kikapcsolását</translation>
+    </message>
 </context>
 <context>
     <name>JttyMacroEditor</name>
@@ -29185,6 +29189,10 @@ A PTT a CAT-on keresztül megy.</translation>
         <source>(saved in the system keychain)</source>
         <translation>(a rendszer kulcstartójában mentve)</translation>
     </message>
+    <message>
+        <source>On the radio set the modulation input of the DATA mode in use to LAN (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD, factory setting ACC), otherwise it transmits without audio.</source>
+        <translation>A rádión állítsa LAN-ra a használt DATA mód modulációs bemenetét (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD, gyári beállítás: ACC), különben hang nélkül ad.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanCore</name>
@@ -32013,6 +32021,38 @@ Pirossal jelenik meg, ha nem érvényes dátum: ekkor nincs szűrés</translatio
         <source>sdrplay_api_Init: stream not started</source>
         <translation>sdrplay_api_Init: az adatfolyam nem indult el</translation>
     </message>
+    <message>
+        <source>Windows does not see the IC-7610 on the [USB 2] port: turn the radio on and connect its [USB 2] port directly to a USB 3 port of the PC, without a hub.</source>
+        <translation>A Windows nem látja az IC-7610-et az [USB 2] porton: kapcsolja be a rádiót, és csatlakoztassa az [USB 2] portját közvetlenül a PC egyik USB 3 portjához, elosztó nélkül.</translation>
+    </message>
+    <message>
+        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
+        <translation>A Windows látja az IC-7610-et az [USB 2] porton, de nincs hozzá meghajtója. Kapcsolja ki a rádiót, húzza ki az [USB 2] kábelt, telepítse az Icom USB I/Q csomagot (setup64.exe, 32 bites Windowson setup32.exe, az NBMODES drivers\icom-ic7610-usb-iq mappájában), dugja vissza a kábelt, és kapcsolja be a rádiót.</translation>
+    </message>
+    <message>
+        <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>Az FTDI D3XX könyvtár nem található: töltse le ehhez a rendszerhez az FTDI oldaláról (D3XX Drivers oldal), és másolja a(z) %1 fájlt ide: /usr/local/lib, vagy adja meg az útvonalát az SDR vételi forrás Fájl vagy DLL mezőjében.</translation>
+    </message>
+    <message>
+        <source>close HDSDR or any other program that uses the I/Q of the IC-7610.</source>
+        <translation>zárja be a HDSDR-t vagy bármely más programot, amely az IC-7610 I/Q jelét használja.</translation>
+    </message>
+    <message>
+        <source>the radio answered NG.</source>
+        <translation>a rádió NG választ adott.</translation>
+    </message>
+    <message>
+        <source>no answer; the IC-7610 needs firmware 1.20 or later.</source>
+        <translation>nincs válasz; az IC-7610-hez 1.20-as vagy újabb firmware szükséges.</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q has stopped (radio off or USB cable unplugged?). NBMODES tries again every 5 seconds.</source>
+        <translation>IC-7610: az I/Q leállt (kikapcsolták a rádiót, vagy kihúzták az USB-kábelt?). Az NBMODES 5 másodpercenként újra próbálkozik.</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q is back.</source>
+        <translation>IC-7610: az I/Q visszatért.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -33144,6 +33184,10 @@ Fájl › Beállítások › Frekvenciák lapról jön (kattintson ide a megnyit
         <source>mode</source>
         <translation>mód</translation>
     </message>
+    <message>
+        <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
+        <translation>Az IC-7610-nél a középfrekvencia a rádió Main sávja, és a mintavételi frekvencia rögzített: hangolja a rádiót a csatornák közelébe, vagy távolítsa el őket a listából.</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>
@@ -33171,6 +33215,10 @@ Fájl › Beállítások › Frekvenciák lapról jön (kattintson ide a megnyit
     <message>
         <source>native CAT: split on the radio is not supported, choose Split Operation &quot;Fake It&quot;</source>
         <translation>natív CAT: a rádión lévő split nem támogatott, válassza az Osztott (Split) működésnél a "Szimulál" lehetőséget</translation>
+    </message>
+    <message>
+        <source>native CAT: split is on at the radio and it refuses to switch it off</source>
+        <translation>natív CAT: a split be van kapcsolva a rádión, és a rádió megtagadja a kikapcsolását</translation>
     </message>
 </context>
 <context>
