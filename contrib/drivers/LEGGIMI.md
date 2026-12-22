@@ -18,6 +18,9 @@ programma, non dentro. NBMODES non avvia da solo nessun installatore di driver.
 | `icom-ic7610-usb-iq` | «IC-7610 USB I/Q Package for HDSDR» di Icom (setup32.exe, setup64.exe, InstallShield) | 1.00, `Ic7610_usb_iq_ver100.zip` | `drivers/` (Windows), da avviare a mano |
 | `icom-cp210x` | driver Silicon Labs CP210x della porta seriale (CAT) delle radio Icom, `Win7_81_10` (6.7.5) e `Win10` (10.1.2) | CD-301501-004 di Icom | `drivers/` (Windows), da avviare a mano |
 
+Dalla voce 566 (22/12/2026) il pacchetto Windows a 64 bit non installa i driver a 32 bit (`setup32.exe`,
+`CP210xVCPInstaller_x86.exe`, cartelle `x86`): gira solo su Windows a 64 bit. Quello a 32 bit li ha tutti.
+
 Non inclusi: `d3xx-osx.1.1.8.dmg` (macOS: da questo PC Windows non si apre il .dmg senza installare altri programmi) e
 `CD-301501-003.zip` (stesso driver CP210x, versione 6.6.1 del 2012, sostituita dalla 004).
 

@@ -4773,7 +4773,8 @@ essere vicina al 100 %. *Ancora da provare con la radio vera.*
 driver **WinUSB** di Windows) della stessa larghezza di NBMODES; nella cartella `drivers` di NBMODES ci sono il
 pacchetto **USB I/Q di Icom** per l'IC-7610 (`icom-ic7610-usb-iq\setup64.exe` e `setup32.exe`), il driver **CP210x** della
 porta seriale (CAT) delle radio Icom (`icom-cp210x\Win7_81_10` per Windows 7 e 8.1, `icom-cp210x\Win10` per Windows
-10 e 11) e le licenze. NBMODES non li installa da solo: avvia tu il programma di installazione che ti serve. Attenzione:
+10 e 11) e le licenze. Dalla 1.13.0 l'installatore a 64 bit ha solo i driver a 64 bit; quello a 32 bit li ha tutti e due.
+NBMODES non li installa da solo: avvia tu il programma di installazione che ti serve. Attenzione:
 
 - con il driver del pacchetto Icom (il caso normale) serve la FTD3XX.dll classica, come spiegato sopra: la FTD3XXWU.dll
   è fatta per il driver WinUSB di FTDI, che di serie non riconosce l'IC-7610; con l'IC-7610 non è stata provata.
