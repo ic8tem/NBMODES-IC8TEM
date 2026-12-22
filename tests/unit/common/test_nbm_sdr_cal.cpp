@@ -153,6 +153,28 @@ private Q_SLOTS:
     QVERIFY (!txNotifyNeeded (sent, false));
   }
 
+  // voce 635: la propria TX da togliere dall'I/Q per MAP65 e QMAP
+  void own_transmission_in_the_output_data ()
+  {
+    QTest::addColumn<double> ("lo");
+    QTest::addColumn<double> ("shown");
+    QTest::addColumn<double> ("radio");
+    QTest::addColumn<bool> ("own");
+    QTest::newRow ("senza transverter") << 0.0 << 144.120e6 << 144.120e6 << true;
+    QTest::newRow ("transverter nelle Impostazioni") << 116.0e6 << 144.120e6 << 28.120e6 << true;
+    QTest::newRow ("transverter solo nella finestra") << 116.0e6 << 28.120e6 << 28.120e6 << true;
+    QTest::newRow ("FT8 sui 10 m, transverter fermo") << 116.0e6 << 28.074e6 << 28.074e6 << false;
+    QTest::newRow ("TX sui 20 m") << 116.0e6 << 14.074e6 << 14.074e6 << false;
+    QTest::newRow ("TX sui 6 m, SDR sui 2 m") << 0.0 << 50.313e6 << 50.313e6 << false;
+  }
+  void own_transmission_in_the_output ()
+  {
+    QFETCH (double, lo);
+    QFETCH (double, shown);
+    QFETCH (double, radio);
+    QTEST (txInOutput (144.125e6, lo, shown, radio), "own");
+  }
+
   // voci 633 e 638: clic su una stazione che QMAP sente a 144,130 MHz, con l'oscillatore del transverter scritto nella sua finestra
   void dial_for_a_qmap_station_data ()
   {

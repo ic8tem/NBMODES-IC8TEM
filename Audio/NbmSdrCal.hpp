@@ -53,6 +53,14 @@ namespace nbm
       return std::abs (channelRfHz - radioRfHz) < tol;
     }
 
+    // IC8TEM-Claude (22/12, voce 635): la propria TX cade nell'uscita I/Q? Si', se la radio sta sulla banda dell'uscita, o se col
+    // transverter scritto solo nella finestra MAP65 e QMAP sta sulla frequenza intermedia che il ricevitore ascolta (28 MHz per i
+    // 144): dentro i 96 kHz del flusso, non in tutti i 10 m, dove si puo' trasmettere anche senza transverter
+    inline bool txInOutput (double outRfHz, double outLoHz, double shownHz, double radioHz)
+    {
+      return sameBand (outRfHz, shownHz) || std::abs (outRfHz - outLoHz - radioHz) < 50000.0;
+    }
+
     // IC8TEM-Claude (22/12, voci 633 e 638): la frequenza da chiedere alla radio per una stazione che MAP65 o QMAP sente a rfHz.
     // Col transverter scritto solo nella loro finestra (oscillatore loHz) NBMODES sta sulla frequenza intermedia: chiedendo i
     // 144 MHz veri la radio, che non li ha, rifiutava. shownHz: la frequenza mostrata adesso, che dice dove sta NBMODES

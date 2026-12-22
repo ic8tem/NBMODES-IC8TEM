@@ -1464,7 +1464,7 @@ namespace nbm
         iq.swap (pendingIq_);
       }
       // voce 565: a ogni giro, anche senza campioni (il silenzio lo mette LinradStream) e a Monitor spento
-      sendIqOut (iq, txMute && nbm::sdrcal::sameBand (iqOutRf_, dialRf_));
+      sendIqOut (iq, txMute && nbm::sdrcal::txInOutput (iqOutRf_, iqLo (), dialRf_, dialRf_ + radioShift_));
     }
     // IC8TEM-Claude (11/12, voce 13): senza canale principale (secondo canale, banda larga) nel registro non c'era
     // niente sul flusso: ora si contano i campioni I/Q ogni minuto e si scrive subito un minuto vuoto (flusso fermo),

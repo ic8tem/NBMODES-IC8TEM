@@ -395,6 +395,15 @@ private Q_SLOTS:
     QTRY_VERIFY_WITH_TIMEOUT (qmap.heard (96000), 10000);
     QVERIFY2 (std::abs (qmap.toneRf () - 144122200.0) < 2, qPrintable (QString::number (qmap.toneRf (), 'f', 1)));
 
+    // voce 635: la propria TX diventa silenzio in tutti e tre i casi, se no MAP65 la decodifica come una stazione
+    sdr.setTransmitting (true);
+    QTest::qWait (700);
+    qmap.clear ();
+    QTRY_VERIFY_WITH_TIMEOUT (qmap.iq.size () > 24000, 5000);
+    QCOMPARE (qmap.live, 0);
+    sdr.setTransmitting (false);
+    QTRY_VERIFY_WITH_TIMEOUT (qmap.live > 0, 5000);
+
     // la radio va lontano (oltre 914 kHz): fuori banda, e si torna da soli
     sdr.setDial (dial + 1080000.0);
     QTRY_COMPARE_WITH_TIMEOUT (status.state, int (nbm::SdrAudioInput::IqOutOutOfBand), 5000);
