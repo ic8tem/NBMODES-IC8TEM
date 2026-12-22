@@ -335,6 +335,7 @@ void MainWindow::on_ClrAvgButton_clicked()
 {
   m_nclearave=1;
   if (m_mode == "Q65") m_q65ClearAveragesPending = true;
+  if (m_mode == "JT65") m_jt65ClearAveragesPending = true;   // voce 558: vale anche se la prossima decodifica salta
   if(m_mode=="Echo") {
     echocom_.nsum=0;
     m_echoGraph->clearAvg();

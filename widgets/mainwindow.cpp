@@ -5386,7 +5386,7 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
       LOG_INFO ("CQ su altra frequenza spento: Split operation e' «Nessuno» (Impostazioni › Radio)");
       ui->cbCQTx->setChecked(false);
     }
-    if(!m_config.enable_VHF_features()) {
+    if(!nbmJt65Vhf ()) {   // voce 558: JT65 B, C o short senza funzioni VHF tiene medie e deep search (voce 148)
       ui->actionInclude_averaging->setVisible(false);
       ui->actionInclude_correlation->setVisible (false);
       ui->actionInclude_averaging->setChecked(false);
@@ -16877,6 +16877,8 @@ void::MainWindow::VHF_features_enabled(bool b)
   ui->actionInclude_correlation->setVisible (b && m_mode!="Q65");
   ui->actionMessage_averaging->setEnabled(b && (m_mode=="JT4" or m_mode=="JT65"));
   ui->actionEnable_AP_JT65->setVisible (b && m_mode=="JT65");
+  // voce 558: JT65 B, C o short senza funzioni VHF fa le medie (voce 148) e deve poterle azzerare
+  if (m_mode=="JT65" && !m_config.enable_VHF_features ()) ui->ClrAvgButton->setVisible (b);
 
   if(!b && m_msgAvgWidget and (SpecOp::FOX != m_specOp) and !m_config.autoLog()) {
     if(m_msgAvgWidget->isVisible() and m_mode!="JT4" and m_mode!="JT9" and m_mode!="JT65") {
