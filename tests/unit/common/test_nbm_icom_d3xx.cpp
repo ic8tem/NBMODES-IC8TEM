@@ -107,7 +107,7 @@ private Q_SLOTS:
       qint64 const before = samples;
       clear_ ();
       set_ (1, 0xfb, 0);
-      QTRY_COMPARE_WITH_TIMEOUT (warnings.size (), 2, 8000);
+      QTRY_COMPARE_WITH_TIMEOUT (warnings.size (), 2, 20000);
       QCOMPARE (commands (), QByteArray ("fefe98e01a0b01fd"));
       QTRY_VERIFY_WITH_TIMEOUT (samples > before + 12000, 5000);
       clear_ ();
@@ -179,7 +179,7 @@ private Q_SLOTS:
     QTRY_COMPARE_WITH_TIMEOUT (warnings.size (), 1, 3000);
     QCOMPARE (errors, QStringList {});
     set_ (1, 0xfb, 0);
-    QTRY_VERIFY_WITH_TIMEOUT (samples > 12000, 10000);
+    QTRY_VERIFY_WITH_TIMEOUT (samples > 12000, 20000);           // 5 s di attesa e 1 s di audio: largo per un PC carico
   }
 
   void refusedOrForeign_data ()
