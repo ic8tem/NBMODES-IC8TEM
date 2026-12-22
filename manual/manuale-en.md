@@ -1100,8 +1100,9 @@ Not taken: passwords, tokens and keys; the sound alerts, because NBMODES never p
 **Colors, notifications and filters** chapter); the «Wanted» states; the word filter; «CQ only», the timed bands, the automatic answer rules, the contest profiles and
 the other JTDX decoder settings (for example `Aggressive` and `nTrials`, which have a different scale). In the detailed
 log one line says how many keys were in the file, how many were imported and
-how many ignored. To read why a value was dropped, rest the mouse on the **JTDX values out of range for NBMODES** row of the window
-(since the version after 1.12.0 in the language of the program).
+how many ignored. To see which values were dropped, rest the mouse on the **JTDX values out of range for NBMODES** row of the
+window; for countries it also says why. What you have to switch on yourself (the Filters, the ignore list) is written with a ⚠
+in the row of its group (since the version after 1.12.0, in the language of the program).
 
 > **Warning:** if you close the welcome window with **Later**, the imported values that were meant to go into the
 > Settings are discarded.

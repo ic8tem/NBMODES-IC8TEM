@@ -368,6 +368,7 @@ namespace nbm
       QString jtdxText;     // valore in JTDX, come testo
       QVariantMap nbm;      // chiavi NBMODES -> valore nuovo (una conversione puo' toccarne piu' d'una)
       Group group;
+      QString advice;       // voce 645, revisione: importata, ma l'interruttore lo accende l'operatore
     };
 
     struct Result
@@ -500,7 +501,7 @@ namespace nbm
               c.nbm[to] = isTrue (v);
               if (isTrue (v) && !filterOn)
                 {
-                  if (otherFilters) r.skipped << key + ": " + filtersOffText ();
+                  if (otherFilters) c.advice = filtersOffText ();
                   else c.nbm["NBM/Filter/On"] = true;
                 }
               break;
@@ -536,15 +537,14 @@ namespace nbm
                 if (calls && !isTrue (current.value (QStringLiteral ("Common/HideIgnored"))))
                   {
                     if (nowList.isEmpty ()) c.nbm["Common/HideIgnored"] = true;
-                    else r.skipped << key + ": "
-                      + QCoreApplication::translate ("nbm::SettingsImportDialog",
-                                                     "the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself")
-                          .arg (nowList.size ());
+                    else c.advice = QCoreApplication::translate ("nbm::SettingsImportDialog",
+                                                                 "the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself")
+                                      .arg (nowList.size ());
                   }
                 else if (!calls && !filterOn)   // voce 461: mai per il filtro nominativi (Nascondi gia' acceso)
                   {
                     // come «nascondi il mio continente»: DXCC no vale solo coi Filtri accesi
-                    if (otherFilters) r.skipped << key + ": " + filtersOffText ();
+                    if (otherFilters) c.advice = filtersOffText ();
                     else c.nbm["NBM/Filter/On"] = true;
                   }
                 break;

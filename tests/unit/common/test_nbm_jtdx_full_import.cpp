@@ -18,6 +18,13 @@ class TestNbmJtdxFullImport : public QObject
 
   QTemporaryDir dir_;
 
+  // voce 645, revisione: importata, ma l'interruttore lo accende l'operatore
+  static QString advice (jtdxFull::Result const& r, QString const& jtdxKey)
+  {
+    for (auto const& c : r.changes) if (c.jtdxKey == jtdxKey) return c.advice;
+    return {};
+  }
+
   QString writeIni (QByteArray const& text)
   {
     auto const p = dir_.filePath ("JTDX.ini");
@@ -291,7 +298,8 @@ private Q_SLOTS:
     auto const res = jtdxFull::convert (vals, vals.keys (), {{"NBM/Filter/On", "false"}, {"NBM/Filter/DxccNo", "OH, SP"}});
     QCOMPARE (target (res, "NBM/Filter/HideMyContinent").toBool (), true);
     QVERIFY (!target (res, "NBM/Filter/On").isValid ());
-    QCOMPARE (res.skipped.size (), 1);
+    QVERIFY (res.skipped.isEmpty ());   // voce 645, revisione: la scelta e' importata, resta da accendere l'interruttore
+    QCOMPARE (advice (res, "Configuration/HideMsgsWithOwnContinent"), QString {"the Filters are off and other filters are set: switch them on yourself"});
     auto const res2 = jtdxFull::convert (vals, vals.keys (), {{"NBM/Filter/On", "false"}, {"NBM/Filter/OnlyNew", "false"},
                                                               {"NBM/Filter/Continents", QStringList {}}});
     QCOMPARE (target (res2, "NBM/Filter/On").toBool (), true);       // niente altro impostato: si accendono
@@ -476,7 +484,7 @@ private Q_SLOTS:
     QCOMPARE (target (res, "NBM/IgnoreList+").toStringList (), (QStringList {"N0AAA", "N0BBB/P"}));
     // voce 461: Nascondi gia' acceso e Filtri spenti: il filtro nominativi non tocca i Filtri e non avvisa
     QVERIFY (!target (res, "NBM/Filter/On").isValid ());
-    for (auto const& s : res.skipped) QVERIFY2 (!s.contains ("the Filters are off"), qPrintable (s));
+    for (auto const& c : res.changes) QVERIFY2 (!c.advice.contains ("the Filters are off"), qPrintable (c.jtdxKey));
     QVERIFY (res.skipped.contains ("Configuration/CallsignFilterList: THIS IS TEXT"));
     QVERIFY (!res.unavailable.contains ("Configuration/EnableCallsignFilter"));
     // filtro spento in JTDX: niente in NBMODES (nasconderebbe subito), detto nell'elenco
@@ -484,9 +492,11 @@ private Q_SLOTS:
     res = jtdxFull::convert (vals, vals.keys (), {{"NBM/IgnoreList", QStringList {"N0ZZZ"}}});
     QCOMPARE (target (res, "NBM/IgnoreList+").toStringList (), (QStringList {"N0AAA", "N0BBB/P", "N0CCC"}));
     QVERIFY (!target (res, "Common/HideIgnored").isValid ());
-    QVERIFY (res.skipped.contains ("Configuration/CallsignFilterList: the ignore list already has callsigns (1): switch on «Hide › ignore list» yourself"));
+    // i nominativi sono copiati: l'avviso sta con loro, non fra i valori «non importati»
+    QCOMPARE (advice (res, "Configuration/CallsignFilterList"), QString {"the ignore list already has callsigns (1): switch on «Hide › ignore list» yourself"});
+    QCOMPARE (res.skipped, QStringList {"Configuration/CallsignFilterList: THIS IS TEXT"});
     res = jtdxFull::convert (vals, vals.keys (), {{"NBM/IgnoreList", QStringList {"N0ZZZ"}}, {"Common/HideIgnored", "true"}});
-    QVERIFY (!res.skipped.contains ("Configuration/CallsignFilterList: the ignore list already has callsigns (1): switch on «Hide › ignore list» yourself"));
+    QVERIFY (advice (res, "Configuration/CallsignFilterList").isEmpty ());
     vals["Configuration/EnableCallsignFilter"] = "false";
     res = jtdxFull::convert (vals, vals.keys ());
     QVERIFY (!target (res, "NBM/IgnoreList+").isValid ());
@@ -505,7 +515,8 @@ private Q_SLOTS:
     auto res = jtdxFull::convert (vals, vals.keys (), {{"NBM/Filter/DxccNo", "I, OH"}}, &t);
     QCOMPARE (target (res, "NBM/Filter/DxccNo+").toStringList (), (QStringList {"IS", "JD/O"}));   // «I» c'era gia'
     QVERIFY (!target (res, "NBM/Filter/On").isValid ());   // DxccNo gia' impostato = altri filtri: non li riaccende
-    QVERIFY (res.skipped.contains ("Configuration/CountryFilterList: the Filters are off and other filters are set: switch them on yourself"));
+    QCOMPARE (advice (res, "Configuration/CountryFilterList"), QString {"the Filters are off and other filters are set: switch them on yourself"});
+    QVERIFY (res.skipped.isEmpty ());   // i paesi sono copiati
     res = jtdxFull::convert (vals, vals.keys (), {}, &t);
     QCOMPARE (target (res, "NBM/Filter/On").toBool (), true);
     res = jtdxFull::convert (vals, vals.keys (), {{"NBM/Filter/On", "true"}}, &t);

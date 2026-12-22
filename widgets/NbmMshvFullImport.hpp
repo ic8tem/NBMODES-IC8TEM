@@ -172,7 +172,7 @@ namespace nbm
                 {
                   QVariantMap m {{"Common/Mode", t.mode}};
                   if (!t.subKey.isEmpty ()) m[t.subKey] = t.sub;
-                  add ("mod_identifaer", Decoder, m, t.msPill ? mode + " -> MSK144 (MS pill)" : mode);
+                  add ("mod_identifaer", Decoder, m, t.msPill ? mode + " -> MSK144 (MS)" : mode);
                 }
             }
           else skip ("mod_identifaer", val ("mod_identifaer"));
@@ -310,7 +310,7 @@ namespace nbm
           else
             {
               used.insert ("tx_watchdog_parms");
-              r.unavailable << "tx_watchdog_parms (" + val ("tx_watchdog_parms") + "): watchdog counted in TX periods";
+              r.unavailable << "tx_watchdog_parms = " + val ("tx_watchdog_parms");   // voce 645, revisione: era in inglese
             }
         }
       if (has ("vd_rx_tx_freq") || has ("static_tx_parms"))

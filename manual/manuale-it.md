@@ -1375,8 +1375,10 @@ Non si prendono: password, token e chiavi; gli avvisi sonori, perché NBMODES no
 capitolo **Colori, notifiche e filtri**); gli stati «Wanted»; il filtro di parole; «solo CQ», le bande a orario, le
 regole di risposta automatica, i profili contest e le altre impostazioni del decoder di JTDX (per esempio
 `Aggressive` e `nTrials`, che hanno una scala diversa). Nel registro dettagliato una riga dice quante chiavi c'erano nel
-file, quante sono state importate e quante ignorate. Il perché di ogni valore scartato si legge fermando il mouse sulla riga
-**Valori JTDX fuori dall'intervallo di NBMODES** della finestra (dalla versione dopo la 1.12.0 nella lingua del programma).
+file, quante sono state importate e quante ignorate. I valori scartati si leggono fermando il mouse sulla riga
+**Valori JTDX fuori dall'intervallo di NBMODES** della finestra; per i paesi c'è scritto anche il perché. Quello che devi
+accendere tu (i Filtri, l'elenco esclusi) è scritto col ⚠ nella riga del suo gruppo (dalla versione dopo la 1.12.0, nella
+lingua del programma).
 
 > **Attenzione:** se chiudi la finestra di benvenuto con **Più tardi**, i valori importati che dovevano finire nelle
 > Impostazioni vengono scartati.

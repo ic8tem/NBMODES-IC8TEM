@@ -11,6 +11,7 @@
 #define NBM_IMPORT_PENDING_HPP
 
 #include <QByteArray>
+#include <QCoreApplication>
 #include <QDateTime>
 #include <QDir>
 #include <QFile>
@@ -57,7 +58,8 @@ namespace nbm
       QFile in {iniPath};
       if (!in.open (QIODevice::ReadOnly))
         {
-          if (err) *err = QStringLiteral ("Could not read %1").arg (QDir::toNativeSeparators (iniPath));
+          // voce 645, revisione: testi gia' tradotti della finestra di importazione
+          if (err) *err = QCoreApplication::translate ("nbm::SettingsImportDialog", "Could not read %1").arg (QDir::toNativeSeparators (iniPath));
           return false;
         }
       QMap<QByteArray, QByteArray> bySection;   // sezione -> righe
@@ -84,7 +86,7 @@ namespace nbm
       QFile o {outPath};
       if (!o.open (QIODevice::WriteOnly | QIODevice::Truncate) || o.write (out) != out.size ())
         {
-          if (err) *err = QStringLiteral ("Could not write %1").arg (QDir::toNativeSeparators (outPath));
+          if (err) *err = QCoreApplication::translate ("nbm::SettingsImportDialog", "Could not write %1").arg (QDir::toNativeSeparators (outPath));
           return false;
         }
       return true;
