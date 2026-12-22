@@ -3,6 +3,7 @@
 #define NBM_TX_WINDOW_HPP
 
 #include <QtGlobal>
+#include <optional>
 
 // IC8TEM-Claude (16/12, voce 455, IC8TEM: «il programma va in trasmissione su sub-banda cw e non in su vfo giusto della
 // ricezione», IZ1DNQ log 19:01:30): ultimo controllo prima del PTT. Con lo split («Radio» o «Fake It») la dial di
@@ -32,6 +33,14 @@ namespace nbm
       qint64 deltaHz = 0;   // dial TX - dial RX
       qint64 limitHz = 0;   // massimo ammesso attorno al centro (kWindowHz)
     };
+
+    // IC8TEM-Claude (23/12, voce 675): correzione Doppler che sta davvero nella dial. Col Monitor acceso e' quella voluta, che
+    // alla radio arriva di continuo. A Monitor spento (Echo ripartito) quella voluta torna a 0 ma la radio tiene l'ultima
+    // mandata: col Tx Shift la dial TX giusta sembrava lontana, si rimandava senza lo spostamento o la TX non partiva
+    inline qint64 dialCorrection (bool monitor, qint64 wanted, std::optional<qint64> sent)
+    {
+      return monitor ? wanted : sent.value_or (wanted);
+    }
 
     inline qint64 absHz (qint64 v) { return v < 0 ? -v : v; }
 

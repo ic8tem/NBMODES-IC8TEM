@@ -1453,8 +1453,9 @@ add_test (NAME test_nbm_cq_directed COMMAND test_nbm_cq_directed)
 set_tests_properties (test_nbm_cq_directed PROPERTIES TIMEOUT 30)
 
 # IC8TEM-Claude (16/12, voce 455, IZ1DNQ): dial TX vicina alla RX prima del PTT
-add_executable (test_nbm_tx_window test_nbm_tx_window.cpp)
-target_include_directories (test_nbm_tx_window PRIVATE ${CMAKE_SOURCE_DIR})
+add_executable (test_nbm_tx_window test_nbm_tx_window.cpp ${CMAKE_SOURCE_DIR}/OperatingFrequency.cpp)   # voce 675
+target_include_directories (test_nbm_tx_window PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_BINARY_DIR})
+target_compile_definitions (test_nbm_tx_window PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
 target_link_libraries (test_nbm_tx_window Qt5::Test)
 add_test (NAME test_nbm_tx_window COMMAND test_nbm_tx_window)
 set_tests_properties (test_nbm_tx_window PROPERTIES TIMEOUT 30)
@@ -1518,7 +1519,7 @@ set_tests_properties (test_nbm_native_cat PROPERTIES TIMEOUT 120)
 # sui toni veri di ft8code/ft4code
 add_executable (test_nbm_tx_switch test_nbm_tx_switch.cpp ${CMAKE_SOURCE_DIR}/Radio.cpp)
 target_include_directories (test_nbm_tx_switch PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_BINARY_DIR})
-target_compile_definitions (test_nbm_tx_switch PRIVATE UDP_STATIC_DEFINE)
+target_compile_definitions (test_nbm_tx_switch PRIVATE UDP_STATIC_DEFINE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")   # voce 674: punti di chiamata
 target_link_libraries (test_nbm_tx_switch Qt5::Test)
 add_test (NAME test_nbm_tx_switch COMMAND test_nbm_tx_switch)
 set_tests_properties (test_nbm_tx_switch PROPERTIES TIMEOUT 30)

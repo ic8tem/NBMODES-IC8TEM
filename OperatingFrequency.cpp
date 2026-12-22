@@ -26,6 +26,14 @@ bool OperatingFrequency::deferred (Path path) const
     && s.deferred->nominal == (path == Path::Rx ? rx_ : tx_) && s.deferred->correction == s.desiredCorrection;
 }
 
+std::optional<OperatingFrequency::Delta> OperatingFrequency::sentCorrection (Path path) const
+{
+  auto const& s = state (path);
+  auto const& last = s.pending ? s.pending : s.deferred ? s.deferred : s.established;
+  if (!last || last->nominal != (path == Path::Rx ? rx_ : tx_)) return std::nullopt;
+  return last->correction;
+}
+
 bool OperatingFrequency::queued () const
 {
   return (rxState_.pending && rxState_.pending->queued) || (txState_.pending && txState_.pending->queued);

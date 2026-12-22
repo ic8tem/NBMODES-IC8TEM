@@ -254,9 +254,18 @@ nbm::txswitch::Kind MainWindow::nbmTxSwitchInAir (QString const& previous, int c
 // (il rapporto ricevuto vale solo se la riga cliccata lo portava a me; quello mandato lo riscrive guiUpdate)
 void MainWindow::nbmTxSwitchNewStation (QString const& previousCall, DecodedText const& clicked)
 {
-  if (m_tune || (m_mode != "FT8" && m_mode != "FT4") || SpecOp::FOX == m_specOp || SpecOp::HOUND == m_specOp) return;
+  if (SpecOp::FOX == m_specOp || SpecOp::HOUND == m_specOp) return;
   auto const base = Radio::base_callsign (m_hisCall);
   if (base.isEmpty () || Radio::base_callsign (previousCall) == base) return;
+  // voce 674: col campo DX call il rapporto della stazione di prima e' gia' andato via; se la riga cliccata porta il suo a me, e'
+  // quello del QSO nuovo (quando e' arrivata, nel campo c'era un altro e non e' stato preso). In tutti i modi
+  if (!previousCall.isEmpty ())
+    {
+      auto const report = nbm::txswitch::reportFromDx (clicked.message (), m_config.my_callsign (),
+                                                       Radio::base_callsign (m_config.my_callsign ()), base);
+      if (!report.isEmpty ()) m_rptRcvd = report;
+    }
+  if (m_tune || (m_mode != "FT8" && m_mode != "FT4")) return;
   auto const now = QDateTime::currentMSecsSinceEpoch ();
   // si torna su una stazione lasciata poco fa: il rapporto che le avevo mandato (se ne mando un altro lo riscrive guiUpdate)
   auto const back = m_nbmTxSwitchSentRpt.value (base).forCall (base, now);
