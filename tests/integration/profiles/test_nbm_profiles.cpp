@@ -9,6 +9,8 @@
 //  - frequencyStaysOnTheSameRadio: stessa radio e stesso modo, la frequenza non si muove; con un'altra radio vale la sua.
 //  - oldConfigurationsFound: le Configurazioni di una versione vecchia sono tutte nel menu e restano intere nel .ini.
 //  - startWithConfig: --config insieme a --rig-name, anche con altre maiuscole; se il nome non c'e' si apre il profilo di prima.
+//  - qsoToLogIsKept: con la finestra Log QSO aperta non si cambia; il QSO confermato e' nel log, una volta sola, e poi si cambia.
+//  - newRenameDelete: la finestra «Nuovo, rinomina, elimina…» come la usa l'operatore, e che cosa resta nel .ini dopo ogni passo.
 //  - tenSwitches: dieci cambi di fila, con la durata e la memoria di ognuno; niente radio, schede o decoder lasciati aperti.
 // NBM_AUDIO_PROGRAM, NBM_AUDIO_PLUGIN, NBM_AUDIO_APP e NBM_AUDIO_KEEP: come in test_nbm_audio_card
 #include <QtTest>
@@ -464,6 +466,20 @@ namespace
       return process_.waitForFinished (seconds * 1000) && QProcess::NormalExit == process_.exitStatus () && 0 == process_.exitCode ();
     }
 
+    // un comando e quello che deve comparire a video
+    bool shows (QString const& line, QString const& text)
+    {
+      int const from = log ().size ();
+      return done (line) && wait (text, 60, from);
+    }
+
+    // il log dei QSO di questa prova
+    QString adif () const
+    {
+      QFile file {QDir {QStandardPaths::writableLocation (QStandardPaths::AppLocalDataLocation)}.filePath (QStringLiteral ("nbmodes_log.adi"))};
+      return file.open (QIODevice::ReadOnly) ? QString::fromUtf8 (file.readAll ()) : QString {};
+    }
+
     // il .ini: un valore, o un profilo intero fra quelli non in uso
     static QString groupOf (QString const& profile) {return QStringLiteral ("MultiSettings/%1/").arg (profile);}
     QString saved (QString const& key) const
@@ -779,6 +795,113 @@ private Q_SLOTS:
         SAME (s.saved (Station::groupOf (there ? kHome : satellite) + QStringLiteral ("Configuration/MyCall")),
               (there ? QStringLiteral ("IU8TST") : QStringLiteral ("IU8TSV")));
       }
+  }
+
+  void qsoToLogIsKept ()
+  {
+    Station s {QStringLiteral ("PROFQSO")};
+    CHECK (s.start (profile (QStringLiteral ("IU8TST"), QStringLiteral ("JN70"), kCardA, 0, 14074000),
+                    {{kSecond, profile (QStringLiteral ("IU8TSU"), QStringLiteral ("JN61"), kCardB, 0, 14074000)}}));
+    CHECK (s.wait (kListening + kInputA, 120));
+    CHECK (s.ready ());
+    CHECK (s.done (QStringLiteral ("scrivi dxCallEntry K1ABC")));
+    CHECK (s.done (QStringLiteral ("clic logQSOButton")));
+    CHECK (s.done (QStringLiteral ("aspetta LogQSO")));
+
+    auto const position = s.verboseEnd ();
+    CHECK (s.shows (QStringLiteral ("profilo ") + kSecond, QStringLiteral ("FINESTRA QMessageBox ")));
+    CHECK (s.waitFor ([&] {return !s.verbose (position).filter (kFull + QStringLiteral ("cambio a %1 rifiutato: finestra Log QSO aperta").arg (kSecond)).isEmpty ();}, 30));
+    CHECK (s.shows (QStringLiteral ("ok"), QStringLiteral ("FINESTRA chiusa")));
+    CHECK (s.done (QStringLiteral ("aspetta LogQSO")));   // e' ancora li'
+    CHECK (!s.adif ().contains (QStringLiteral ("K1ABC")));
+
+    CHECK (s.done (QStringLiteral ("conferma LogQSO")));
+    CHECK (s.waitFor ([&] {return s.adif ().contains (QStringLiteral ("K1ABC"));}, 30));
+    int const from = s.log ().size ();
+    CHECK (!s.switchTo (kSecond).isEmpty ());
+    CHECK (s.wait (kListening + kInputB, 60, from));
+    CHECK (s.silent ());
+    CHECK (s.close ());
+    SAME (s.adif ().count (QRegularExpression {QStringLiteral ("<call:5>K1ABC"), QRegularExpression::CaseInsensitiveOption}), 1);
+  }
+
+  void newRenameDelete ()
+  {
+    QString const list = QStringLiteral ("[nbmFullProfilesDialog]"), nameWindow = QStringLiteral ("[nbmFullProfName]");
+    QString const pick = QStringLiteral ("voce nbmFullProfilesList "), type = QStringLiteral ("scrivi nbmFullProfNameEdit ");
+    QString const third = QStringLiteral ("Terzo"), home = QStringLiteral ("Casa nuova");
+    QString const renamed = QStringLiteral ("Radio & due"), stored = QStringLiteral ("Radio && due");   // nel .ini, come WSJT-X
+    QString const call = QStringLiteral ("Configuration/MyCall"), current = QStringLiteral ("MultiSettings/CurrentName");
+    auto const a = profile (QStringLiteral ("IU8TST"), QStringLiteral ("JN70"), kCardA, 0, 14074000);
+    Station s {QStringLiteral ("PROFFINESTRA")};
+    CHECK (s.start (a, {}));
+    CHECK (s.wait (kListening + kInputA, 120));
+    CHECK (s.ready ());
+    SAME (s.profiles (), QStringList {kHome + QLatin1Char ('*')});
+    CHECK (s.shows (QStringLiteral ("azione nbmActProfManage"), list));
+
+    // nuovo: una copia di quello in uso; senza la spunta non ci si passa
+    auto const create = [&] (QString const& name) {
+        return s.shows (QStringLiteral ("clic nbmFullProfNew"), nameWindow) && s.done (type + name)
+          && s.done (QStringLiteral ("clic nbmFullProfNow")) && s.shows (QStringLiteral ("ok"), list);
+      };
+    CHECK (create (kSecond));
+    auto const copy = s.savedProfile (kSecond);
+    for (auto i = a.cbegin (); i != a.cend (); ++i)
+      if (copy.value (i.key ()).toString () != i.value ().toString ()) QFAIL (qPrintable (i.key () + QStringLiteral (" non copiata")));
+    SAME (s.saved (current), kHome);
+
+    // un nome gia' usato, anche con altre maiuscole, non passa: la finestra resta aperta
+    CHECK (s.shows (QStringLiteral ("clic nbmFullProfNew"), nameWindow));
+    CHECK (s.done (type + kHome.toUpper ()));
+    int const refused = s.log ().size ();
+    CHECK (s.done (QStringLiteral ("ok")));
+    s.listen (2);
+    SAME (s.count (QStringLiteral ("FINESTRA"), refused), 0);
+    CHECK (s.shows (QStringLiteral ("annulla"), list));
+    CHECK (s.savedProfile (kHome.toUpper ()).isEmpty ());
+
+    // rinomina: le impostazioni ci sono tutte, col nome nuovo
+    CHECK (s.done (pick + kSecond));
+    CHECK (s.shows (QStringLiteral ("clic nbmFullProfRename"), nameWindow));
+    CHECK (s.done (type + renamed));
+    CHECK (s.shows (QStringLiteral ("ok"), list));
+    CHECK (s.savedProfile (kSecond).isEmpty ());
+    SAME (s.savedProfile (stored), copy);
+
+    // elimina: con «No» resta, con «Si'» sparisce solo lui
+    CHECK (create (third));
+    CHECK (s.shows (QStringLiteral ("clic nbmFullProfDelete"), QStringLiteral ("FINESTRA QMessageBox ")));
+    CHECK (s.shows (QStringLiteral ("rispondi no"), list));
+    SAME (s.savedProfile (third).value (call).toString (), QStringLiteral ("IU8TST"));
+    CHECK (s.shows (QStringLiteral ("clic nbmFullProfDelete"), QStringLiteral ("FINESTRA QMessageBox ")));
+    CHECK (s.shows (QStringLiteral ("rispondi si"), list));
+    CHECK (s.savedProfile (third).isEmpty ());
+    SAME (s.savedProfile (stored), copy);
+
+    // quello in uso non si elimina, ma si rinomina
+    CHECK (s.done (pick + kHome));
+    int const inUse = s.log ().size ();
+    CHECK (s.done (QStringLiteral ("clic nbmFullProfDelete")));
+    s.listen (2);
+    SAME (s.count (QStringLiteral ("FINESTRA"), inUse), 0);
+    CHECK (s.shows (QStringLiteral ("clic nbmFullProfRename"), nameWindow));
+    CHECK (s.done (type + home));
+    CHECK (s.shows (QStringLiteral ("ok"), list));
+    SAME (s.saved (current), home);
+    SAME (s.saved (call), QStringLiteral ("IU8TST"));
+
+    // e da qui si passa a un altro
+    CHECK (s.done (pick + renamed));
+    auto const position = s.verboseEnd ();
+    CHECK (s.done (QStringLiteral ("clic nbmFullProfSwitch")));
+    CHECK (s.waitFor ([&] {return !s.verbose (position).filter (kFull + renamed + QStringLiteral (" pronto in ")).isEmpty ();}, 120));
+    SAME (s.profiles (), (QStringList {home, stored + QLatin1Char ('*')}));
+    CHECK (s.silent ());
+    CHECK (s.close ());
+    SAME (s.saved (current), stored);
+    SAME (s.saved (Station::groupOf (home) + call), QStringLiteral ("IU8TST"));
+    SAME (s.saved (Station::groupOf (home) + kUnknown), QStringLiteral ("IU8TST"));
   }
 
   void tenSwitches ()

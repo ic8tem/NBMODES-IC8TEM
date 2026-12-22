@@ -8,7 +8,8 @@
 // IC8TEM-Claude (22/12, voce 650): comandi per i profili completi (tests/integration/profiles), sempre sulla finestra principale a
 // video: «profilo NOME» sceglie dal menu dei profili; «profili» scrive «PROFILI a|b*|c», * = in uso; «riga banda TESTO» e «riga rx
 // TESTO» aggiungono una riga ad Attivita' di banda o a Frequenza RX, «testo banda» e «testo rx» le rileggono («TESTO banda ...»);
-// «ascolto» scrive le schede d'ingresso aperte adesso
+// «ascolto» scrive le schede d'ingresso aperte adesso. Per le finestre: «aspetta FINESTRA» finche' non e' a video; «scrivi CAMPO TESTO»;
+// «voce ELENCO TESTO» sceglie una riga; «conferma FINESTRA» preme OK in una finestra non modale; «rispondi si» e «rispondi no»
 #include <QtMultimedia/qaudiosystem.h>
 #include <QtMultimedia/qaudiosystemplugin.h>
 
@@ -22,6 +23,7 @@
 #include <QFile>
 #include <QIODevice>
 #include <QLabel>
+#include <QLineEdit>
 #include <QMap>
 #include <QMenu>
 #include <QMessageBox>
@@ -33,6 +35,7 @@
 #include <QThread>
 #include <QTimer>
 #include <QToolButton>
+#include <QTreeWidget>
 
 namespace
 {
@@ -119,6 +122,48 @@ namespace
           }
       }
     return profiles;
+  }
+
+  // voce 650: l'oggetto a video con questo nome, in qualunque finestra
+  template<typename T> T * shown (QString const& name)
+  {
+    for (auto * widget : QApplication::allWidgets ())
+      if (name == widget->objectName () && widget->isVisible ())
+        if (auto * found = qobject_cast<T *> (widget)) return found;
+    return nullptr;
+  }
+
+  // voce 650: un comando per una finestra; falso = non e' ancora a video, e si aspetta
+  bool onWindow (QWidget * modal, QString const& what, QString const& rest)
+  {
+    auto const name = rest.section (QLatin1Char (' '), 0, 0), text = rest.section (QLatin1Char (' '), 1);
+    if (QLatin1String ("aspetta") == what) return shown<QWidget> (name);
+    if (QLatin1String ("scrivi") == what)
+      {
+        auto * field = shown<QLineEdit> (name);
+        if (field) field->setText (text);
+        return field;
+      }
+    if (QLatin1String ("voce") == what)
+      {
+        auto * list = shown<QTreeWidget> (name);
+        auto const rows = list ? list->findItems (text, Qt::MatchExactly) : QList<QTreeWidgetItem *> {};
+        if (!rows.isEmpty ()) list->setCurrentItem (rows.first ());
+        return !rows.isEmpty ();
+      }
+    QAbstractButton * button {nullptr};
+    if (QLatin1String ("conferma") == what)
+      {
+        auto * window = shown<QWidget> (name);
+        auto * box = window ? window->findChild<QDialogButtonBox *> () : nullptr;
+        if (box) button = box->button (QDialogButtonBox::Ok);
+      }
+    else if (auto * question = qobject_cast<QMessageBox *> (modal))
+      {
+        button = question->button (QLatin1String ("si") == name ? QMessageBox::Yes : QMessageBox::No);
+      }
+    if (button) QTimer::singleShot (0, button, &QAbstractButton::click);
+    return button;
   }
 
   // voce 650: un comando sulla finestra principale; falso = quello che serve non c'e'
@@ -374,6 +419,7 @@ private:
     auto * modal = QApplication::activeModalWidget ();
     if (modal) window = QString::fromLatin1 (modal->metaObject ()->className ()) + QLatin1Char (' ') + modal->windowTitle ();
     if (auto * box = qobject_cast<QMessageBox *> (modal)) window += QStringLiteral (": ") + box->text () + QLatin1Char (' ') + box->informativeText ();
+    else if (modal && !modal->objectName ().isEmpty ()) window += QStringLiteral (" [") + modal->objectName () + QLatin1Char (']');   // voce 650
     if (window != window_) note (window.isEmpty () ? QStringLiteral ("FINESTRA chiusa") : QStringLiteral ("FINESTRA ") + window);
     window_ = window;
 
@@ -407,6 +453,16 @@ private:
               combo->hidePopup ();
             }
       }
+    // voce 650
+    for (auto const * name : {"aspetta", "scrivi", "voce", "conferma", "rispondi"})
+      if (QLatin1String (name) == words.at (0))
+        {
+          auto const command = commands.at (done_);
+          if (!onWindow (modal, words.at (0), command.section (QLatin1Char (' '), 1))) return;
+          ++done_;
+          note (QStringLiteral ("COMANDO ") + command);
+          return;
+        }
     // voce 650: durante un cambio di profilo si aspetta la finestra nuova
     for (auto const * name : {"profilo", "profili", "riga", "testo", "ascolto"})
       if (QLatin1String (name) == words.at (0))

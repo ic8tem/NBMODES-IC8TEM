@@ -231,6 +231,7 @@ namespace
                       : QCoreApplication::translate ("MainWindow", "Rename profile"));
     auto * form = new QFormLayout {&d};
     auto * name = new QLineEdit {nbm::fullprof::shown (renaming), &d};
+    name->setObjectName (QStringLiteral ("nbmFullProfNameEdit"));
     name->setMaxLength (nbm::fullprof::kMaxName);
     name->setMinimumWidth (260);
     form->addRow (QCoreApplication::translate ("MainWindow", "Profile name"), name);
