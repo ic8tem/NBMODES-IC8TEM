@@ -1951,13 +1951,8 @@ MainWindow::MainWindow(QDir const& temp_directory,
   // IC8TEM-Claude (22/12, voce 650): con «this» come contesto. Senza, il collegamento restava anche a finestra distrutta, e dal secondo
   // cambio di profilo in poi questo codice girava su una finestra che non c'era piu'
   connect (m_multi_settings, &MultiSettings::configurationNameChanged, this, [this] (QString const& name) {
-      if ("Default" != name) {
-        config_label.setText (name);
-        config_label.show ();
-      }
-      else {
-        config_label.hide ();
-      }
+      config_label.setText (name);   // voce 650: nascosta quando c'e' il pulsante dei profili, che ha gia' il nome (nbmProfSetup)
+      config_label.setVisible (!m_nbmProfBtn && "Default" != name);
       if (!programStart) {    // set programStart to true for 2 seconds when changing Configurations
         programStart = true;
         QTimer::singleShot (2000, this, [=] {programStart=false;});

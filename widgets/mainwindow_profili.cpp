@@ -905,6 +905,7 @@ void MainWindow::nbmProfSetup ()
   m_nbmProfBtn->setAutoRaise (true);
   m_nbmProfBtn->setStyleSheet (QStringLiteral ("QToolButton {padding: 0 8px; font-weight: bold;} QToolButton::menu-indicator {image: none;}"));
   statusBar ()->insertPermanentWidget (0, m_nbmProfBtn);
+  config_label.hide ();   // voce 650: il nome del profilo completo sta gia' nel pulsante
   m_nbmProfBtn->setPopupMode (QToolButton::InstantPopup);
   m_nbmProfBtn->setMenu (new QMenu {m_nbmProfBtn});
   m_nbmProfBtn->setFocusPolicy (Qt::NoFocus);

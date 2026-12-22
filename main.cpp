@@ -1482,7 +1482,9 @@ int main(int argc, char *argv[])
           auto const ini = [&a] {return QDir {QStandardPaths::writableLocation (QStandardPaths::ConfigLocation)}
                                  .absoluteFilePath (a.applicationName () + ".ini");};   // la cartella dipende dal nome dell'applicazione
           auto const mine = ini ();
-          a.setApplicationName (QString {instance}.remove (instance.indexOf (" - " + rig), rig.size () + 3));
+          int const at = instance.indexOf (" - " + rig);
+          if (at < 0) return;
+          a.setApplicationName (QString {instance}.remove (at, rig.size () + 3));
           auto const main_ini = ini ();
           a.setApplicationName (instance);
           if (nbm::fullprof::borrow (main_ini, mine, nbm_profile))

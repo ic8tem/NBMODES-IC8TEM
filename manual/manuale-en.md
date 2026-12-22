@@ -150,7 +150,7 @@ The chapters that follow tell what changed version by version, from the newest t
 
 # What is new in 1.13.0
 
-1.13.0 lets you change station on the fly in FT8, lets you choose how the Multi Answer logs its QSOs, reads the ADIF of another program for «worked before» and moves the NBMODES settings into the WSJT-X tabs. It also makes NBMODES more robust when the radio or the audio do not answer, fixes Q65, the IC-7610 and the Mac, and gives more room to the decodes. The new options are off by default; the changes you notice at once are the saved WAV files (read below), the window arrangement at 1024×768 and, with the Filters on, a few more stations shown.
+1.13.0 lets you change station on the fly in FT8, brings back the profiles with radio, audio and all the settings, lets you choose how the Multi Answer logs its QSOs, reads the ADIF of another program for «worked before» and moves the NBMODES settings into the WSJT-X tabs. It also makes NBMODES more robust when the radio or the audio do not answer, fixes Q65, the IC-7610 and the Mac, and gives more room to the decodes. The new options are off by default; the changes you notice at once are the saved WAV files (read below), the window arrangement at 1024×768 and, with the Filters on, a few more stations shown.
 
 ## How to move to 1.13.0 (read this first)
 
@@ -191,6 +191,19 @@ The **Alert sounds** tab is gone (item 597): it promised sounds that NBMODES nev
 The menu entries stay where they were: the menu item and the box in the Settings are the same choice. If you press **OK** without changing anything, nothing is written.
 
 See «The tabs at a glance» in the **Settings** chapter.
+
+## Profiles with radio, audio and all the settings
+
+Next to the profiles that change only callsign and locator, the ones that change **everything** are back, like the configurations of WSJT-X (item 650, asked for by Luca IZ5MMT and Maurizio IU1MJS, and before them by IT9RWB).
+
+- **One menu, two groups**: «Callsign and grid locator» and «Radio, audio and settings». It is the same in the profile pill, in the «▾» button, in the drop-down and in **☰ › Profiles**, in every view.
+- **One click changes radio, audio and settings**: the window closes and opens again in a few seconds, with the notice «Changing profile». The decodes on the screen stay. Never during a transmission or a QSO.
+- **New, rename, delete…** opens a single window. A new profile is a copy of the one in use.
+- **If you already had several configurations** you find them all there, with their names.
+- **A desktop shortcut for each profile**, with `--config="NAME"`, also together with `--rig-name`.
+- The list of the «Callsign and grid locator» profiles is now a single one for all of them.
+
+See «Full profiles: radio, audio and settings» in the **Installation and first start** chapter.
 
 ## Change station on the fly in FT8
 
@@ -275,11 +288,10 @@ See «Choosing the radio, step by step», «When CAT drops» and «Icom LAN» in
 - **Closing during the late phase** (item 559, IU1DOF, IK0NHT): the program could crash and stay half open («NBMODES is already open»), also during an update. Now the decoders stop before closing.
 - **Update check** (item 563, IK0NHT) 90 seconds after every start and then every 24 hours; after an error it tries again after one hour. Before, only at start-up and at most once a day. With 1.11.0 and 1.12.0 use **☰ › Help › Automatic updates…** › **Check now**.
 - **More stable on every system** (item 551): two MSHV decoders together no longer crash the program when you change mode, and an error of the MSHV decoder loses only that period. An error in the background jobs (log, WAV, CALL3, locators…) or a full disk no longer closes NBMODES. On closing, the MSHV decodes in progress are waited for at most 3 seconds.
-- **Configurations** (item 569, found during review): when you switch configuration, «Reset» it or copy into the current one, answering «No» to the closing question now cancels everything. Before, the next closing reopened the program with the other configuration or, after a «Reset», deleted the settings.
-- **Renaming a configuration** (item 570, found during review): with the «Rename» window open, the settings saved meanwhile are no longer lost.
+- **Changing configuration** (items 569 and 570, found during review): if you answered «No» to the closing question, the next closing reopened the program with the other configuration; with the «Rename» window open, the settings saved meanwhile were lost. This no longer happens. The configurations are now the profiles with radio, audio and settings (see above).
 - **Detailed log archive** (item 519, IW2DNI): it no longer loses or doubles lines (done together with item 549).
 
-See «Automatic updates» in the **Checking tools** chapter and «The old «Profiles» menu (Configurations)» in the **Installation and first start** chapter.
+See «Automatic updates» in the **Checking tools** chapter.
 
 ## Still to be tried on the air
 
@@ -1134,9 +1146,10 @@ at once**, one per radio. Each has its own settings, its own log and its own col
 The instance name is shown in the top strip of the compact and MSHV views, with a dot in its color. The color is chosen
 in **View › Instance color…**.
 
-> **Instances or sub-profiles?** An instance is for when the station changes (radio, audio, CAT). If only the callsign
-> changes (home, portable, club) with the same radio, use the **sub-profiles** described further on: they are lighter
-> and do not open a second program, which matters on PCs with 4 GB of RAM.
+> **Instances or profiles?** An instance is a second program: you need it to use **two radios at the same time**. If you
+> use them one at a time, a **full profile** (radio, audio and all the settings) is enough; if only the callsign changes
+> (home, portable, club) with the same radio, use the **sub-profiles**. Both are described below: they do not open a
+> second program, which matters on PCs with 4 GB of RAM.
 
 ## Checking the installation without opening the program
 
@@ -1163,17 +1176,18 @@ the text goes into the file. The details are in the «Checking tools» chapter.
 
 ## Station profiles
 
-In NBMODES there are **two different things** called «Profiles». It is good not to mix them up:
+Profiles take the station from one situation to another with one click. There are **two kinds**, in the same menu:
 
-| | Sub-profiles per callsign (new in 1.10.0) | «Profiles» menu on the menu bar (old) |
+| | «Callsign and grid locator» (sub-profiles, since 1.10.0) | «Radio, audio and settings» (full profiles, since 1.13.0) |
 |---|---|---|
-| What changes | **only** callsign and locator | the whole WSJT-X configuration: radio, audio, every setting |
-| Where | profile pill in the blue bar, drop-down or button with the profile name and «▾», depending on the view | **☰ › Profiles** |
-| The window | stays open, the decodes stay | closes and reopens with the new configuration |
-| When to use it | same station, different callsigns (home, /P, club) | different stations in one program (instances are better) |
+| What changes | **only** callsign and locator | **everything**: radio, CAT, audio, mode, every setting, and callsign and locator too |
+| The window | stays open: the change is immediate | closes and opens again in a few seconds |
+| The decodes on the screen | stay | stay |
+| When to use it | same radio, different callsigns (home, /P, club) | different radios or sound cards, one at a time |
 
-In NBMODES the WSJT-X configuration is meant to stay **a single one**: sub-profiles only change who you are on the air,
-not how the station is built.
+The menu is the same everywhere: the profile pill in the blue bar, the button with the profile name and «▾», the
+drop-down and **☰ › Profiles**. To use two radios **at the same time** you need two instances (see «Several radios on the
+same PC: instances»).
 
 ## Sub-profiles per callsign (new in 1.10.0)
 
@@ -1201,8 +1215,10 @@ On the pill and on the button with the name the tooltip says «Profile: …» wi
 
 In every view, at any time, the profiles can also be chosen from **☰ › Profiles**.
 
-In the menu of the pill and of the button there are the profiles (the tick is on the active one) and three items: **New profile…**, **Edit
-this profile…** and **Delete this profile…** (the last one only if there are at least two profiles).
+In the menu, under the title **«Callsign and grid locator»**, there are the sub-profiles (the tick is on the active one) and three
+items: **New profile…**, **Edit this profile…** and **Delete this profile…** (the last one only if there are at least two profiles).
+Further down, under **«Radio, audio and settings»**, there are the full profiles, described below. If there is more than one full
+profile, the pill and the button show both names, for example «Portable · IC-9700».
 
 ### The first profile
 
@@ -1335,17 +1351,98 @@ callsign.
   (status bar in the JTDX view, bottom strip in the normal view); in any case there is **☰ › Profiles**.
 - **«Switching is refused even though I am not transmitting»:** probably Enable Tx is on, or the Log QSO window is open,
   or there is a DX call with the QSO half done. Read the reason in the «Profiles» window.
-- **«I expected a different radio and audio»:** sub-profiles do not change them. For a different station use another
-  instance (`--rig-name`).
+- **«I expected a different radio and audio»:** sub-profiles do not change them. Use a full profile, in the «Radio, audio
+  and settings» group of the same menu.
 
-## The old «Profiles» menu (Configurations)
+## Full profiles: radio, audio and settings (new in 1.13.0)
 
-**☰ › Profiles** still has the **Profiles** menu of earlier versions. It lists the WSJT-X **configurations**: the one in use
-is ticked and grey; with a single configuration the item at the bottom is **Create more profiles from
-Configurations…**, with several configurations **Manage profiles (Configurations)…**. Choosing another configuration
-changes radio, audio and all the settings, and the main window closes and reopens: the decodes on screen are lost.
+**What they are for.** If you use several radios or sound cards, **one at a time**, each full profile keeps everything
+about one station: radio and CAT, audio, SDR, mode and frequency, colors, filters, decoding, callsign and locator. One
+click takes you from one to the other without doing the settings again. They are the configurations of WSJT-X, back in the
+profiles menu (item 650, asked for by Luca IZ5MMT and Maurizio IU1MJS, and before them by IT9RWB).
 
-For different callsigns with the same radio use sub-profiles; for different radios, one instance per radio is better.
+**If you already had some** (made with an old version of NBMODES, or arrived with the settings file of WSJT-X) you find
+them all in the menu, under **«Radio, audio and settings»**, with their names. There is nothing to do again.
+
+### Creating a full profile
+
+1. Open the profiles menu (the pill, the «▾» button or **☰ › Profiles**) and choose **New, rename, delete…**.
+2. Press **New…** and type the name, for example «IC-9700». The new profile is a **copy** of the one in use.
+3. Leave the tick on **«Switch to it now, then choose its radio and audio in Settings»** and press **OK**.
+4. When the window is open again go to **File › Settings**, choose radio, port and sound cards, then press **OK**. From
+   now on what you change in the Settings applies only to this profile.
+
+### Switching from one full profile to another
+
+Choose the name in the menu, under **«Radio, audio and settings»**. The notice **«Changing profile»** appears: NBMODES
+closes the radio and the audio of before, opens those of the chosen profile and in a few seconds it is listening again
+(old PCs take longer). You can also do it from the window **«Profiles: radio, audio and settings»**, with the **Switch to
+this profile** button or a double click on the name.
+
+| What | What happens |
+|---|---|
+| Radio, audio, SDR, cluster, servers for other programs | those of before are closed, those of the chosen profile are opened |
+| Decodes in Band activity and RX Frequency | they stay (the last 1000 lines of each pane); a line with the profile name marks the change |
+| Frequency | with the same radio and the same mode it stays where it is; otherwise the one of the chosen profile applies |
+| Callsign and locator | those of the chosen profile |
+| Sub-profiles («Callsign and grid locator») | there is a single list for all; the tick goes to the one with the callsign of the chosen profile (if it is missing, it is added) |
+| Log file (ADIF) | the same for all, unless you chose another one in one profile |
+| QSOs waiting to go to Wavelog, QRZ or Club Log | they go as usual if address and callsign are the same in the chosen profile; otherwise they wait in their own profile and go when you come back to it |
+| MAP65 and QMAP | they stay open; if the chosen profile does not send them the signal, a notice says so |
+
+The detailed log keeps a line `PROFILO COMPLETO: da … a …`.
+
+### When a full switch is refused
+
+The rules of the sub-profiles apply: never while transmitting, with Enable Tx or Tune on, during a QSO or with a QSO still
+to be logged. You also have to wait for, or turn off:
+
+- the **antenna tuner** of the radio, if it is working;
+- the **Multi Answer** that is working some stations, the **Hunt W&P+** and the **call lock**;
+- an **import of QSOs** in progress.
+
+The **«Profiles»** window gives the reason and changes nothing. The same applies if another program asks for the change via
+UDP: in that case the reason is shown in the status bar.
+
+### Renaming or deleting a full profile
+
+**New, rename, delete…** shows the list, with callsign, radio and audio input of each profile.
+
+- **Rename…** changes only the name. If you have a desktop shortcut with that name, correct that too.
+- **Delete…** asks for confirmation: the radio, the audio and the settings of that profile are lost and there is no way
+  back. The QSOs in the log are not touched. The profile in use cannot be deleted: switch to another one first.
+
+### A desktop shortcut for each profile
+
+1. Make a copy of the NBMODES shortcut on your desktop and call it, for example, «NBMODES IC-9700».
+2. Right click › **Properties**: at the end of the **Target** field (after the quotes, if there are any) leave a space and
+   add `--config="IC-9700"`. The line ends like this: `nbmodes.exe --config="IC-9700"`.
+3. With a double click NBMODES opens with that profile.
+
+- Capital and small letters do not matter. If the name does not exist, NBMODES opens with the last profile used and a
+  notice says so.
+- The shortcut does **not** change the profile of an NBMODES that is already open: use the menu for that.
+- **Together with `--rig-name`** it opens the profile in a second instance, to use two radios at the same time:
+  `nbmodes.exe --rig-name="IC-9700" --config="IC-9700"`. If that instance does not have the profile, NBMODES copies it
+  from the main program: radio and audio are already set.
+
+### Example: one radio for HF and one for 2 metres
+
+1. The profile that is already there is called «Default»: with **Rename…** it becomes «HF».
+2. With **New…** you create «IC-9700». NBMODES switches to it, and in the Settings you choose the radio, the CAT port and
+   the sound card of the IC-9700.
+3. In the evening just choose «IC-9700» from the menu: in a few seconds NBMODES listens on 2 metres. The HF decodes are
+   still there, above the line `=== IC-9700 ===`.
+4. If Enable Tx was still on, the «Profiles» window tells you to turn it off and changes nothing.
+
+### Common mistakes with full profiles
+
+- **«The callsign changed but not the radio»:** you chose a name of the first group. Those that change the radio are under
+  «Radio, audio and settings».
+- **«I would like to use the two radios at the same time»:** profiles are used one at a time. You need two instances
+  (`--rig-name`).
+- **«The import from WSJT-X brought only one configuration»:** it takes the one in use in WSJT-X. For another one: choose it
+  in WSJT-X and close it, then in NBMODES create a full profile, switch to it and repeat the import.
 
 # The main window
 
@@ -1833,7 +1930,7 @@ If you open the Settings in the last seconds of a receive period, the window app
 
 > **Menu items and Settings.** Some choices are also in the menus: *Tools › TX power and SWR*, *Tools › Lock TX between instances…*, *Tools › Servers for other programs*, *Tools › Rotator (rotctld)…*, *Accessories › FT8/FT4 › Send 73 after RR73*, *View › Appearance › Theme*. The menu items stay, and they are the same choice as the box in the Settings: change one and the other follows. If you press **OK** without changing anything, NBMODES writes nothing.
 
-> **Sub-profiles.** If you use more than one callsign (for example IC8TEM and IC8TEM/P) you do not need to change the Settings every time: use the **sub-profiles** (profile pill in the blue bar, drop-down list or button, depending on the view), described in «Sub-profiles per callsign» in the chapter «Installation and first start». If you change callsign or grid here in the Settings, the active sub-profile follows them.
+> **Sub-profiles.** If you use more than one callsign (for example IC8TEM and IC8TEM/P) you do not need to change the Settings every time: use the **sub-profiles** (profile pill in the blue bar, drop-down list or button, depending on the view), described in «Sub-profiles per callsign» in the chapter «Installation and first start». If you change callsign or grid here in the Settings, the active sub-profile follows them. If instead you change radio or sound card depending on the use, make a **full profile** for each: see «Full profiles: radio, audio and settings» in the same chapter.
 
 ## Radio (CAT)
 
@@ -5551,7 +5648,7 @@ Check these causes, from the most frequent:
 
 > **Common mistake.** Thinking that TX is «stuck» when it is only waiting for the call lock: with a right click on **Enable Tx** (orange frame) NBMODES waits until the DX is decoded and only then calls. The **[Wait and Pounce manual](manual_wp-en.html)** explains the difference well.
 
-**Profiles.** Changing sub-profile can also be refused, with a small «Profiles» window that says why: «Stop transmitting before changing profile», «Turn off Enable Tx and Tune before changing profile», «A QSO is in progress: finish it or clear the DX call before changing profile», «Close the Log QSO window before changing profile», «Log the finished QSO before changing profile».
+**Profiles.** Changing sub-profile can also be refused, with a small «Profiles» window that says why: «Stop transmitting before changing profile», «Turn off Enable Tx and Tune before changing profile», «A QSO is in progress: finish it or clear the DX call before changing profile», «Close the Log QSO window before changing profile», «Log the finished QSO before changing profile». A full profile (radio, audio and settings) also waits for the antenna tuner, the Multi Answer, the Hunt W&P+, the call lock and an import of QSOs.
 
 ## Strange or late lines
 
