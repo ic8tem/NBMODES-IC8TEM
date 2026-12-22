@@ -5,6 +5,7 @@
 #include <QTimer>
 
 #include "Transceiver/TransceiverBase.hpp"
+#include "Transceiver/NbmRigStateLog.hpp"
 #include "FrequencyAdapter.hpp"
 #include "RadioModePolicy.hpp"
 
@@ -1109,6 +1110,112 @@ private Q_SLOTS:
     rig.set (state, 2);
     QCOMPARE (rig.tx_commands, 0);
     QCOMPARE (rig.ptt_on_commands, 1);
+  }
+
+  // IC8TEM-Claude (22/12, voce 522, dal registro di IW2DNI del 19/12): la riga dello stato della radio nel registro
+  // verboso, a ogni cambio vero e non a ogni lettura degli strumenti
+  void state_line_only_when_something_changes ()
+  {
+    nbm::RigStateLog log;
+    State s;
+    s.online (true);
+    s.frequency (14074000);
+    s.mode (Transceiver::DIG_U);
+    QVERIFY (log.worthALine (s, 1, false));    // la prima sempre
+    QVERIFY (!log.worthALine (s, 1, false));   // uguale
+    s.level (-73);
+    QVERIFY (!log.worthALine (s, 1, false));   // S-meter
+    QVERIFY (log.worthALine (s, 2, false));    // un comando ha risposto
+    std::function<void ()> const changes[] {
+      [&s] {s.frequency (14074100);}, [&s] {s.tx_frequency (14075000);}, [&s] {s.split (true);},
+      [&s] {s.mode (Transceiver::USB);}, [&s] {s.tune (true);}, [&s] {s.tune (false);}, [&s] {s.ptt (true);},
+      [&s] {s.ptt (false);}, [&s] {s.online (false);}, [&s] {s.online (true);}};
+    int n = 0;
+    for (auto const& change : changes)
+      {
+        change ();
+        QVERIFY2 (log.worthALine (s, 2, true), qPrintable (QString::number (n)));
+        QVERIFY2 (!log.worthALine (s, 2, true), qPrintable (QString::number (n)));
+        ++n;
+      }
+  }
+
+  void meters_go_in_one_line_when_the_transmission_ends ()
+  {
+    nbm::RigStateLog log;
+    State s;
+    s.online (true);
+    // radio che non da' misure: niente riga a fine TX
+    s.ptt (true);
+    QVERIFY (log.worthALine (s, 1, true));
+    s.ptt (false);
+    QVERIFY (log.worthALine (s, 1, false));
+    QCOMPARE (log.finishedTx (), QString {});
+
+    s.ptt (true);
+    QVERIFY (log.worthALine (s, 1, true));
+    QCOMPARE (log.finishedTx (), QString {});
+    // potenza (mW), ROS (centesimi), ALC (millesimi): dalle letture vere, con la portante che sale e scende
+    unsigned const readings[][3] {{40000, 110, 200}, {98000, 130, 400}, {96000, 120, 300}, {0, 0, 0}};
+    for (auto const& r : readings)
+      {
+        s.power (r[0]);
+        s.swr (r[1]);
+        s.alc (r[2]);
+        QCOMPARE (log.worthALine (s, 1, true), !r[0]);   // potenza caduta a zero: riga con l'ora
+        QCOMPARE (log.finishedTx (), QString {});
+      }
+    s.ptt (false);
+    QVERIFY (log.worthALine (s, 1, false));
+    QCOMPARE (log.finishedTx (), QStringLiteral ("TX finita: potenza media 78.0 W, massima 98.0 W; ROS medio 1.20, massimo 1.30; "
+                                                 "ALC medio 30%, massimo 40%; 5 letture"));
+    QCOMPARE (log.finishedTx (), QString {});   // una volta sola
+
+    // PTT letto acceso dopo la fine (IC-9700) o premuto a mano: niente misure, non e' una TX a 0 W
+    s.ptt (true);
+    QVERIFY (log.worthALine (s, 1, false));
+    s.ptt (false);
+    QVERIFY (log.worthALine (s, 1, false));
+    QCOMPARE (log.finishedTx (), QString {});
+
+    // TX fermata prima della prima lettura: c'e' solo l'eco del PTT, della potenza non si sa niente
+    s.ptt (true);
+    QVERIFY (log.worthALine (s, 1, true));
+    s.ptt (false);
+    QVERIFY (log.worthALine (s, 1, false));
+    QCOMPARE (log.finishedTx (), QString {});
+
+    // la TX dopo riparte da zero; la radio le misure le da', quindi una TX chiesta e uscita a 0 W si vede
+    s.ptt (true);
+    QVERIFY (log.worthALine (s, 1, true));
+    QVERIFY (!log.worthALine (s, 1, true));
+    s.ptt (false);
+    QVERIFY (log.worthALine (s, 1, false));
+    QCOMPARE (log.finishedTx (), QStringLiteral ("TX finita: potenza media 0.0 W, massima 0.0 W; 2 letture"));
+  }
+
+  // il CAT cade in TX (rientro di RF): lo stato col PTT spento non arriva mai, le misure prima del guasto si scrivono li'
+  void meters_are_kept_when_the_radio_drops ()
+  {
+    nbm::RigStateLog log;
+    State s;
+    s.online (true);
+    s.ptt (true);
+    s.power (50000);
+    s.swr (290);
+    log.worthALine (s, 1, true);
+    QCOMPARE (log.closed (), QStringLiteral ("TX finita: potenza media 50.0 W, massima 50.0 W; ROS medio 2.90, massimo 2.90; 1 letture"));
+    QCOMPARE (log.closed (), QString {});
+    // radio riaperta, o un'altra che non da' misure: si riparte da capo
+    State other;
+    other.online (true);
+    QVERIFY (log.worthALine (other, 1, false));
+    QCOMPARE (log.finishedTx (), QString {});
+    other.ptt (true);
+    log.worthALine (other, 1, true);
+    other.ptt (false);
+    log.worthALine (other, 1, false);
+    QCOMPARE (log.finishedTx (), QString {});
   }
 };
 

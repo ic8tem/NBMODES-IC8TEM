@@ -155,7 +155,8 @@ void MainWindow::nbmLateMaybeStart ()
   qint64 const finalMs = now - m_nbmLateSnapMs;
   nbmLateHourLog (false);   // voce 516
   auto skip = [this] (QString const& why) {
-      LOG_INFO ("FASE TARDIVA " << m_nbmLateUtc.toStdString () << ": saltata (" << why.toStdString () << ")");
+      LOG_INFO ("FASE TARDIVA " << m_nbmLateUtc.toStdString () << ": saltata (" << why.toStdString () << ")"
+                << m_nbmLatePeriodLine.outcome ().toStdString ());   // voce 522
       m_nbmLateBuf.clear ();
     };
   if (m_nbmLateSkip > 0) {--m_nbmLateSkip; skip ("regolatore: PC al limite, pausa ancora " + QString::number (m_nbmLateSkip) + " periodi"); return;}
@@ -184,6 +185,7 @@ void MainWindow::nbmLateMaybeStart ()
   auto const wav = tmp.filePath (nbm::clockfix::periodDate (nbmDecodeClockMs (), m_nbmLateUtc) + "_" + m_nbmLateUtc + ".wav");   // voce 590
   bool const ft4 = m_nbmLateMode == "FT4";
   if (!writeWav (wav, m_nbmLateBuf, ft4 ? 90000 : kLateSamples)) {skip ("non riesco a scrivere " + wav); return;}
+  QStringList sources;   // voce 522: fonti partite, per la riga del periodo
   // 1.0.3: seconda fonte, il decoder FT8 di MSHV (LZ2HV, GPLv3) gia' dentro NBMODES: sui 350 periodi del 1/12
   // aggiunge altre righe (+2,1%) rispetto a multithread + beta8 a una passata
   if (m_settings->value ("NBM/Late/Mshv", true).toBool ())
@@ -217,6 +219,7 @@ void MainWindow::nbmLateMaybeStart ()
           m_nbmLateMshvStartMs = now;
           m_nbmLateMshv->setDecodeHighHz (m_nbmDecodeNfb);   // voce 483 seguito: come il decoder principale
           m_nbmLateMshv->decodePeriod (m_nbmLateBuf.constData (), m_nbmLateBuf.size (), m_nbmLateUtc);
+          sources << QStringLiteral ("MSHV");
         }
     }
   // 1.0.4 (D10): terza fonte, il jt9 di Decodium 4.0 Core Shannon (IU8LMC, GPLv3) compilato con Qt6 e installato
@@ -349,6 +352,7 @@ void MainWindow::nbmLateMaybeStart ()
 #ifdef Q_OS_WIN
           SetErrorMode (oldErrMode);
 #endif
+          if (m_nbmLateDecProc->state () != QProcess::NotRunning) sources << QStringLiteral ("Decodium");
         }
     }
   m_nbmLateBuf.clear ();
@@ -413,8 +417,10 @@ void MainWindow::nbmLateMaybeStart ()
   SetErrorMode (oldLateErrMode);
 #endif
   nbmPriorityLateChild (m_nbmLateProc.data ());   // voce 232: sotto il normale (solo con l'opzione)
-  LOG_INFO ("FASE TARDIVA " << m_nbmLateUtc.toStdString () << ": avviata (finale in " << finalMs << " ms, "
-            << m_nbmLateSeen.size () << " righe note)");
+  // IC8TEM-Claude (22/12, voce 522): l'unica riga di un periodo senza novita', con l'esito di quello prima
+  sources << QStringLiteral ("beta8");
+  LOG_INFO (m_nbmLatePeriodLine.begin (m_nbmLateUtc, QStringLiteral ("finale in %1 ms, %2 righe note")
+                                       .arg (finalMs).arg (m_nbmLateSeen.size ()), sources).toStdString ());
 }
 
 // IC8TEM-Claude (22/12, voce 516, IC8TEM: «Sì, segnale»): Decodium solo quando serve (nbm::late::decodiumDue). Le righe
@@ -536,6 +542,8 @@ void MainWindow::nbmLateShutdown ()
 {
   m_nbmLatePending = false;
   nbmLateHourLog (true);   // voce 516: anche l'ora incompleta
+  auto const rest = m_nbmLatePeriodLine.outcome ();   // voce 522
+  if (!rest.isEmpty ()) LOG_INFO ("FASE TARDIVA: chiusura" << rest.toStdString ());
   using namespace nbm::childproc;
   auto const beta8 = stopSilently (m_nbmLateProc.data ());
   auto const decodium = stopSilently (m_nbmLateDecProc.data ());
@@ -575,6 +583,10 @@ void MainWindow::nbmLateFinished ()
 // rende le righe trovate solo da questa fonte (mostrate o nascoste dai filtri), -1 se il lotto e' scartato
 int MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, QString const& src, qint64 ms)
 {
+  auto const sourceDone = [&] (QString const& quiet) {   // voce 522: esito nella riga del periodo dopo
+      auto const line = m_nbmLatePeriodLine.done (utc, src, quiet);
+      if (!line.isEmpty ()) LOG_INFO (line.toStdString ());
+    };
   QRegularExpression const re {R"(^(\d{6})\s+(-?\d+)\s+(-?[\d.]+)\s+(\d+)\s+[~+]\s+(.*)$)"};
   // IC8TEM-Claude (17/12, voce 484, IC8TEM: «in vista compatta si esaltano le decodifiche tardive false»; «anche in
   // vista jtdx»): protezione di riserva oltre alla cartella per istanza. Se la fonte tardiva ritrova meno del 40% delle
@@ -595,6 +607,7 @@ int MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, 
         m_nbmLateRejected += c.lines - c.known;
         LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): " << ms << " ms, lotto scartato: "
                   << c.lines << " righe ma solo " << c.known << " gia' viste, non e' l'audio di questo periodo");
+        sourceDone (QString {});
         return -1;
       }
   }
@@ -697,9 +710,13 @@ int MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, 
       m_nbmLateLine = false;
       m_nbmSecondChannelLine = false;
     }
-  LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): " << ms << " ms, " << lines << " righe, " << known << " gia' viste, "
-            << added << " nuove, " << hidden << " nascoste dai filtri, " << rejected << " scartate; in sessione " << m_nbmLateAdded << " nuove in "
-            << m_nbmLatePeriods << " periodi, " << m_nbmLateRejected << " scartate");
+  // IC8TEM-Claude (22/12, voce 522, log di IW2DNI del 19/12): la riga della fonte solo se le sue righe non erano tutte
+  // gia' viste (nuove, nascoste, scartate o trattenute dal filtro a priori)
+  if (known != lines)
+    LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): " << ms << " ms, " << lines << " righe, " << known << " gia' viste, "
+              << added << " nuove, " << hidden << " nascoste dai filtri, " << rejected << " scartate; in sessione " << m_nbmLateAdded << " nuove in "
+              << m_nbmLatePeriods << " periodi, " << m_nbmLateRejected << " scartate");
+  sourceDone (known == lines ? QStringLiteral ("%1 ms, %2 righe").arg (ms).arg (lines) : QString {});
   if (src != QLatin1String ("Decodium")) m_nbmLateTrial.other (utc, added + hidden);   // voce 601
   return added + hidden;
 }

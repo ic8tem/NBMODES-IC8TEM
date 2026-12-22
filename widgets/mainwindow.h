@@ -90,6 +90,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "widgets/NbmMshvSettings.hpp"   // IC8TEM-Claude (11/12, voce 224)
 #include "widgets/NbmLateBatch.hpp"    // voce 516
 #include "widgets/NbmLateCallDb.hpp"   // IC8TEM-Claude (12/12, voce 390 A1)
+#include "widgets/NbmLateBatch.hpp"    // voce 522: nbm::late::PeriodLine
 #include "widgets/NbmHotSpot.hpp"   // voce 403: punti HOT A/B del meteor scatter per il rotore
 #include "widgets/NbmDiversity.hpp"   // IC8TEM-Claude (16/12, voce 450): doppio ascolto misurabile
 #include "widgets/NbmTxGap.hpp"     // IC8TEM-Claude (10/12, voce 181): TX nel buco libero
@@ -1726,6 +1727,7 @@ private:
   int m_nbmLatePeriods {0};
   int m_nbmLateAdded {0};
   int m_nbmLateRejected {0};
+  nbm::late::PeriodLine m_nbmLatePeriodLine;   // voce 522: una riga del registro a periodo
   QHash<QString, qint64> m_nbmLateSeen;
   QHash<QString, qint64> m_nbmLateCalls;
   nbm::late::CallDb m_nbmLateDb;   // IC8TEM-Claude (12/12, voce 390 A1): hash a 64 bit, non QSet<QString> (-120 MB)

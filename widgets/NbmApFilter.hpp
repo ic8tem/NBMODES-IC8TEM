@@ -89,6 +89,9 @@ namespace nbm
     ReleasedByHand    // mostrata a mano dalla finestra Benchmark
   };
   QString apOutcomeName (ApOutcome);         // nome italiano per il registro
+  // IC8TEM-Claude (22/12, voce 522, registri di IW2DNI e IK0NHT): «filtro spento» vuol dire che il filtro non si e'
+  // occupato della riga (spento, o segnale sopra la soglia): 3550 righe su 5140 del filtro, che non dicono niente
+  inline bool apWorthALine (ApOutcome o) {return ApOutcome::FilterOff != o;}
 
   struct ApDecode
   {

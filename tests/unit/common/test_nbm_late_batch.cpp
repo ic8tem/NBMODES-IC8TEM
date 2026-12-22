@@ -500,6 +500,50 @@ private slots:
     t.pass (b, 0);
     QCOMPARE (t.lines, 55);
   }
+
+  // IC8TEM-Claude (22/12, voce 522, dal registro di IW2DNI del 19/12): niente di nuovo = una riga sola a periodo, scritta
+  // alla partenza (se il programma si chiude di colpo si vede che la fase tardiva era partita), con l'esito di quello prima
+  void oneLineForAQuietPeriod ()
+  {
+    nbm::late::PeriodLine p;
+    QCOMPARE (p.begin ("080515", "finale in 2858 ms, 11 righe note", {"MSHV", "Decodium", "beta8"}),
+              QStringLiteral ("FASE TARDIVA 080515: avviata (finale in 2858 ms, 11 righe note; MSHV, Decodium, beta8)"));
+    QCOMPARE (p.done ("080515", "MSHV", "3721 ms, 9 righe"), QString {});
+    QCOMPARE (p.done ("080515", "beta8", "5590 ms, 11 righe"), QString {});
+    QCOMPARE (p.done ("080515", "Decodium", "8832 ms, 10 righe"), QString {});
+    QCOMPARE (p.begin ("080530", "finale in 1900 ms, 14 righe note", {"beta8"}),
+              QStringLiteral ("FASE TARDIVA 080530: avviata (finale in 1900 ms, 14 righe note; beta8); prima, 080515: niente di "
+                              "nuovo da MSHV (3721 ms, 9 righe), beta8 (5590 ms, 11 righe), Decodium (8832 ms, 10 righe)"));
+  }
+
+  void newsKeepTheirOwnLine ()
+  {
+    nbm::late::PeriodLine p;
+    p.begin ("134345", "finale in 2144 ms, 41 righe note", {"MSHV", "beta8"});
+    QCOMPARE (p.done ("134345", "beta8", {}), QString {});   // ha gia' scritto la sua riga
+    p.done ("134345", "MSHV", "2698 ms, 29 righe");
+    QCOMPARE (p.begin ("134400", "finale in 2000 ms, 50 righe note", {"beta8"}),
+              QStringLiteral ("FASE TARDIVA 134400: avviata (finale in 2000 ms, 50 righe note; beta8); prima, 134345: niente di "
+                              "nuovo da MSHV (2698 ms, 29 righe)"));
+    p.done ("134400", "beta8", {});   // novita' da tutte: niente da aggiungere
+    QCOMPARE (p.outcome (), QString {});
+  }
+
+  void aSourceThatNeverEndsIsNamed ()
+  {
+    nbm::late::PeriodLine p;
+    p.begin ("220845", "finale in 2144 ms, 41 righe note", {"MSHV", "Decodium", "beta8"});
+    p.done ("220845", "beta8", "3327 ms, 40 righe");
+    QVERIFY (p.begin ("220900", "finale in 2200 ms, 43 righe note", {"MSHV", "beta8"})
+             .endsWith ("; prima, 220845: niente di nuovo da beta8 (3327 ms, 40 righe); senza esito MSHV, Decodium"));
+    // quella di prima arriva adesso: una riga sua, e il periodo in corso non ne risente
+    QCOMPARE (p.done ("220845", "Decodium", "16000 ms, 40 righe"),
+              QStringLiteral ("FASE TARDIVA 220845 (Decodium): 16000 ms, 40 righe, niente di nuovo"));
+    QCOMPARE (p.done ("220845", "MSHV", {}), QString {});
+    // chiusura o periodo saltato: l'esito esce lo stesso, una volta sola
+    QCOMPARE (p.outcome (), QStringLiteral ("; prima, 220900: senza esito MSHV, beta8"));
+    QCOMPARE (p.outcome (), QString {});
+  }
 };
 
 QTEST_GUILESS_MAIN (TestNbmLateBatch)

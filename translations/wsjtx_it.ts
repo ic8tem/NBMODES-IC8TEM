@@ -37117,8 +37117,16 @@ Metti subito la radio in ricezione a mano (o spegnila).</translation>
         <translation>opzioni del registro verboso</translation>
     </message>
     <message>
-        <source>memory snapshot of a crash (what the program was doing at that moment); the only file that cannot be filtered</source>
-        <translation>copia della memoria di un crash (cosa stava facendo il programma in quel momento); è l'unico file che non si può filtrare</translation>
+        <source>memory snapshot of a crash (what the program was doing at that moment)</source>
+        <translation>copia della memoria di un crash (cosa stava facendo il programma in quel momento)</translation>
+    </message>
+    <message>
+        <source>The memory snapshot is the exception: it cannot be filtered and may contain pieces of what was in memory, passwords included.</source>
+        <translation>La copia della memoria è l'eccezione: non si può filtrare e può contenere pezzi di quello che c'era in memoria, password comprese.</translation>
+    </message>
+    <message>
+        <source>Include the memory snapshot of the crash (it may contain passwords)</source>
+        <translation>Includi la copia della memoria del crash (può contenere password)</translation>
     </message>
     <message>
         <source>crash report</source>

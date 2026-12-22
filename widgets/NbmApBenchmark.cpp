@@ -308,7 +308,8 @@ namespace nbm
         tick ();
       });
     LOG_INFO ("AP-filtro: filtro delle decodifiche a priori " << (enabled_ ? "acceso" : "spento")
-              << ", dai 50 MHz in su " << (vhf_ ? "acceso" : "spento"));
+              << ", dai 50 MHz in su " << (vhf_ ? "acceso" : "spento")
+              << ", si trattengono solo le a priori sotto " << holdBelow_ << " dB");   // voce 522: le altre non hanno piu' la riga
   }
 
   // revisione 6/12: lo stato «dai 50 MHz» si decide riga per riga con la frequenza del suo periodo (e per ogni
@@ -393,8 +394,9 @@ namespace nbm
     QString const where = late ? QStringLiteral (" (fase tardiva)") : QString {};
     if (r.action == ApResult::Action::Show)
       {
-        LOG_INFO ("AP-filtro: " << d.tag << " " << apOutcomeName (r.outcome) << where << ": " << d.line.simplified ()
-                  << " · " << r.reason);
+        if (apWorthALine (r.outcome))   // voce 522
+          LOG_INFO ("AP-filtro: " << d.tag << " " << apOutcomeName (r.outcome) << where << ": " << d.line.simplified ()
+                    << " · " << r.reason);
         refreshSoon ();
         return false;
       }

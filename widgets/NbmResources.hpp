@@ -51,6 +51,26 @@ namespace nbm
   // IC8TEM-Claude (17/12, voce 481): memoria impegnata del solo programma in MB (Windows); -1 se non nota
   double ownCommitMB ();
 
+  // IC8TEM-Claude (22/12, voce 522, dal registro di IW2DNI del 19/12): 245 MB in piu' poco dopo un LOG QSO e nessuna riga
+  // che dicesse chi li aveva presi. «MEMORIA: +N MB in <fase>» alla fine della fase, solo da 50 MB in su; dove la misura
+  // non c'e' (Linux) non si scrive niente. Una chiamata a Windows all'inizio, una alla fine e una per sample (). E' la
+  // memoria di tutto il programma: va messa dove gli altri thread di solito non ne prendono (non all'avvio)
+  QString memoryStepText (double beforeMB, double peakMB, double afterMB, QString const& phase);
+  class MemoryStep
+  {
+  public:
+    explicit MemoryStep (char const * phase);
+    ~MemoryStep ();
+    MemoryStep (MemoryStep const&) = delete;
+    MemoryStep& operator = (MemoryStep const&) = delete;
+    void sample ();           // nel punto piu' pesante: alla fine la memoria di solito e' gia' stata resa
+    QString text () const;
+  private:
+    char const * phase_;
+    double before_;
+    double peak_;
+  };
+
   // IC8TEM-Claude (4/12, risorse): mette ogni processo avviato da 'p' (a ogni start) nel Job Object dei decoder
   // (Windows; senza limiti e senza chiusura dei figli alla fine), così la CPU dei decoder che vivono pochi
   // secondi per periodo si misura anche dopo la loro fine. Su Windows 7 non va se NBMODES è già in un Job

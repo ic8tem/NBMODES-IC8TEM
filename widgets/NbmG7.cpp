@@ -4,6 +4,7 @@
 #include "Logger.hpp"
 #include "NbmNetLearn.hpp"
 #include "NbmLogTally.hpp"
+#include "NbmResources.hpp"   // voce 522: nbm::MemoryStep
 
 #include <QCryptographicHash>
 #include <QFile>
@@ -353,6 +354,8 @@ namespace
         }
     }
     // via vecchia (file non nella forma attesa); dal 18/12 legge i segnaposto come Call3Updater::merge (voce 492 seguito)
+    nbm::MemoryStep memory {"via completa di CALL3"};   // IC8TEM-Claude (22/12, voce 522, log di IW2DNI del 19/12: +245 MB)
+    int rows = 0;
     auto const text = QString::fromLatin1 (data);
     data = QByteArray {};
     // voce 492 seguito: blocchi riconosciuti anche col testo dopo il segnaposto (block_marker), blocco dei locatori fissi
@@ -372,6 +375,7 @@ namespace
     QString call, grid;
     for (auto raw : text.split ('\n'))
       {
+        if (!(++rows & 0xffff)) memory.sample ();   // ogni 65536 righe: il testo diviso in righe sparisce a fine ciclo
         if (raw.endsWith ('\r')) raw.chop (1);
         auto const t = raw.trimmed ();
         if (int const m = block_marker (t))
@@ -439,6 +443,7 @@ namespace
         line (it.key () + ',' + it.value () + ",,,");
       }
     for (; b != bare.cend (); ++b) line (b.value ());
+    memory.sample ();
     if (!save_call3 (path, out)) return -1;
     return n;
   }
