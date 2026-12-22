@@ -425,6 +425,7 @@ private:
     QVERIFY (jtty >= 0 && jtty < from);
     auto const layout = source ("widgets/mainwindow_nbmlayout.cpp").simplified ();
     QVERIFY (layout.contains ("root->addAction (manual);"));
+    QVERIFY (layout.contains ("for (auto * menu : {root, ui->menuHelp}) connect (menu, &QMenu::aboutToShow, this, [this, manual]"));
     QVERIFY (!layout.contains ("manual->setShortcut"));
   }
 

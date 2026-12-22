@@ -14711,10 +14711,12 @@ void MainWindow::nbmBuildMainMenu ()
     {
       root->addSeparator ();
       root->addAction (manual);
-      connect (root, &QMenu::aboutToShow, this, [this, manual] {
-          bool const f1 = !m_config.alternate_bindings () && m_mode != "JTTY";
-          manual->setText (tr ("NBMODES manual…") + (f1 ? QStringLiteral ("\tF1") : QString {}));
-        });
+      // anche da Aiuto: col menu in orizzontale (voce 568) si apre senza passare da ☰
+      for (auto * menu : {root, ui->menuHelp})
+        connect (menu, &QMenu::aboutToShow, this, [this, manual] {
+            bool const f1 = !m_config.alternate_bindings () && m_mode != "JTTY";
+            manual->setText (tr ("NBMODES manual…") + (f1 ? QStringLiteral ("\tF1") : QString {}));
+          });
     }
   connect (automation, &QMenu::aboutToShow, this, fill);
   fill ();
