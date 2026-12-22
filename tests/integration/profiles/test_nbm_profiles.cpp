@@ -11,7 +11,8 @@
 //  - oldConfigurationsFound: le Configurazioni di una versione vecchia sono tutte nel menu e restano intere nel .ini.
 //  - startWithConfig: --config insieme a --rig-name, anche con altre maiuscole; se il nome non c'e' si apre il profilo di prima.
 //  - qsoToLogIsKept: con la finestra Log QSO aperta non si cambia; il QSO confermato e' nel log, una volta sola, e poi si cambia.
-//  - everyView: in ogni vista c'e' a video un pulsante coi profili completi, e ☰ › Profili dice le stesse cose.
+//  - everyView: in ogni vista c'e' a video un pulsante coi profili completi (nella 1024 no, non c'e' posto) e ☰ › Profili dice le stesse
+//    cose.
 //  - newRenameDelete: la finestra «Nuovo, rinomina, elimina…» come la usa l'operatore, e che cosa resta nel .ini dopo ogni passo.
 //  - tenSwitches: dieci cambi di fila, con la durata e la memoria di ognuno; niente radio, schede o decoder lasciati aperti.
 // NBM_AUDIO_PROGRAM, NBM_AUDIO_PLUGIN, NBM_AUDIO_APP e NBM_AUDIO_KEEP: come in test_nbm_audio_card
@@ -923,7 +924,8 @@ private Q_SLOTS:
         auto const places = s.places ();
         qInfo ("vista %s: %s", qPrintable (name), qPrintable (places.keys ().join (QLatin1Char (' '))));
         CHECK (places.contains (QStringLiteral ("menu")));
-        CHECK (places.size () > 1);
+        // la vista 1024 tiene solo l'essenziale (voci 528 e 562): niente fascia in basso e in quella in alto non c'e' posto, resta ☰
+        CHECK (places.size () > (QStringLiteral ("1024") == name ? 0 : 1));
         for (auto const& names : places) SAME (names, expected);
       }
     CHECK (s.silent ());

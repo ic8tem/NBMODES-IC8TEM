@@ -1209,6 +1209,7 @@ It depends on the view you use:
 | **Compact view** | a **drop-down** in the top strip, if there is room, and (since 1.11.0) a **button with the profile name and «▾»** in the bottom strip, always visible | from the drop-down or from the button's menu |
 | **JTDX view** | the **profile pill** in the blue bar at the top, as in the normal view; if there is no room, a **button with the profile name and «▾»** in the status bar at the bottom | from the menu of the pill or of the button |
 | **MSHV view** | the drop-down in the top strip, if there is room, and the button with the profile name in the bottom strip | from the drop-down or from the button's menu |
+| **1024 view** | no button: this view keeps only the essentials and there is no room in the strip | from **☰ › Profiles** |
 | **Bands and modes on the right** | the pill in the blue bar, as in the normal view | from the pill's menu |
 
 On the pill and on the button with the name the tooltip says «Profile: …» with the active profile; on the button, names longer than 14 characters are shortened.
