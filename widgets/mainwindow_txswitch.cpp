@@ -715,6 +715,9 @@ void MainWindow::nbmTxSwitchTxEnded (bool halted)
 void MainWindow::nbmLogHeldQsosNow ()
 {
   QScopedValueRollback<bool> atClose {m_nbmLogAtClose, true};
+  // voce 622: lui ha gia' mandato RR73 e il mio 73 non partira' piu': il QSO e' finito (voce 587) e va nel log. Prima di
+  // TxEnded: se il 73 e' gia' in aria, entrato a periodo iniziato, ci pensa quella
+  nbmTxSwitchOweConfirmed ();
   // la TX si interrompe qui: false = se i simboli dati erano gia' tutti in aria il messaggio vale come arrivato
   nbmTxSwitchTxEnded (false);
   nbmTxSwitchMaDrop ();

@@ -465,6 +465,32 @@ private Q_SLOTS:
     QCOMPARE (again.log, (QStringList {"FT8|20m", "FT8|15m"}));
   }
 
+  // Voce 622: chiusura del programma prima del mio 73, o col 73 gia' in aria: sempre un QSO
+  void closingBeforeMy73LogsOnce ()
+  {
+    SimStation s;
+    s.sendReport ();
+    s.rr73 ();
+    s.close ();
+    QCOMPARE (s.log, QStringList {"FT8|20m"});
+    s.close ();                                       // Windows si spegne, poi closeEvent
+    QCOMPARE (s.log.size (), 1);
+
+    SimStation inAir;
+    inAir.sendReport ();
+    inAir.rr73 ();
+    inAir.my73InAir = true;
+    inAir.close ();
+    QCOMPARE (inAir.log, QStringList {"FT8|20m"});
+
+    SimStation moved;
+    moved.sendReport ();
+    moved.rr73 ();
+    moved.change ("FT8|15m");
+    moved.close ();
+    QCOMPARE (moved.log, QStringList {"FT8|20m"});
+  }
+
   // Voce 588: la fase tardiva accende insieme i due segni (mainwindow_late.cpp); il secondo canale SDR solo il suo
   void lateConfirmationIsHeard ()
   {
