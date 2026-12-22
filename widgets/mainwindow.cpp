@@ -2218,7 +2218,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
   setDecodeHeadings(t, t);
   ui_initialize.finish ();
   PerformanceTrace::Phase settings_restore {m_startup_trace_run, "mainwindow.settings_restore"};
-  nbmFullKeepDial ();        // voce 650: dopo un cambio di profilo, stessa radio e stesso modo: resta la frequenza di adesso
+  nbmFullOpen ();            // voce 650: dopo un cambio di profilo, stessa radio e stesso modo: resta la frequenza di adesso
   readSettings();            //Restore user's setup parameters
   nbmUpdateTx1Tip ();        // IC8TEM-Claude (5/12, Tx1 dal clic destro): suggerimento del Tx1 con la preferenza letta
   nbmCqReturnSetup ();       // IC8TEM-Claude (11/12, voce 350): pulsante «Rientro CQ» e CQ memorizzato
@@ -16070,7 +16070,7 @@ bool MainWindow::requestBandButtonFrequency (Frequency lookup_frequency,
     {
       ui->sbTR->setValue (msk144_tr_period);
       programStart = true;
-      QTimer::singleShot (250, [=] {programStart = false;});
+      QTimer::singleShot (250, this, [=] {programStart = false;});   // voce 650: con la finestra come contesto
     }
 
   auto const frequencies = m_config.frequencies ();
@@ -19744,7 +19744,7 @@ bool MainWindow::foxTxSequencer()
           writeFoxQSO(QString {" Log:  %1 %2 %3 %4 %5"}.arg(m_hisCall).arg(m_hisGrid)
                       .arg(m_rptSent).arg(m_rptRcvd).arg(processedOperatingBand ()));
           on_logQSOButton_clicked();
-          QTimer::singleShot(13000, [=] {
+          QTimer::singleShot(13000, this, [=] {
             m_foxQSOinProgress.removeOne(houndCall);
             updateFoxQSOsInProgressDisplay();
           });

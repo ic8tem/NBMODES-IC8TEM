@@ -841,9 +841,9 @@ void MainWindow::on_cbFast9_clicked(bool b)
     if (!(m_modeSetupActive && (m_modeSetupMode == "FreqCal" || m_modeSetupMode == "JT65"))) {
       blocked=true;   // needed to prevent a loop
       on_actionJT9_triggered();
-      QTimer::singleShot (50, [=] {blocked = false;});   // needed to prevent a loop
+      QTimer::singleShot (50, this, [=] {blocked = false;});   // needed to prevent a loop
     }
-    QTimer::singleShot (200, [=] {
+    QTimer::singleShot (200, this, [=] {
       if(m_mode=="JT9") m_settings->setValue("JT9_Fast",m_bFast9);
     });
   }

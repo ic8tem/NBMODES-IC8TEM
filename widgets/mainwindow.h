@@ -2274,7 +2274,7 @@ private:
   void nbmFullSwitch (QString const& name, bool byProgram = false);   // byProgram: chiesto via UDP, nessuna finestra
   void nbmFullDialog ();                 // nuovo, rinomina, elimina, passa a
   void nbmFullTake ();                   // in closeEvent: righe dei pannelli, radio, modo e frequenza alla finestra che nasce
-  void nbmFullKeepDial ();               // prima di readSettings: stessa radio e stesso modo, resta la frequenza di adesso
+  void nbmFullOpen ();                   // prima di readSettings: stessa radio e stesso modo, resta la frequenza di adesso
   void nbmFullPut ();                    // a finestra nuova pronta: righe rimesse, avviso tolto
   bool m_nbmSettingsDeferred {false};    // Impostazioni in attesa dell'inizio del periodo (4/12)
   bool nbmProfRefuse ();                 // se occupato: avviso visibile con la causa, true

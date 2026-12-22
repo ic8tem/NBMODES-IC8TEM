@@ -8,10 +8,13 @@
 #ifndef NBM_FULL_PROFILES_HPP__
 #define NBM_FULL_PROFILES_HPP__
 
+#include <QByteArray>
+#include <QFile>
 #include <QFileInfo>
 #include <QSettings>
 #include <QString>
 #include <QStringList>
+#include <QUuid>
 #include <QVariant>
 #include <QVariantMap>
 
@@ -183,6 +186,43 @@ namespace nbm
                           , QVariant const& dial)
     {
       return dial.toULongLong () > 0 && !modeBefore.isEmpty () && modeBefore == modeNow && rigBefore == rigNow;
+    }
+
+    // QSO ancora da mandare a Wavelog, QRZ o Club Log: partono con indirizzo, chiave e nominativo del profilo in uso. Se nel profilo
+    // nuovo sono altri, quelli in coda aspettano nelle impostazioni del loro (chiave «key») e tornano nel file quando si riapre
+    inline void holdQueue (QSettings& s, QString const& key, QString const& path)
+    {
+      QFile f {path};
+      if (!f.open (QIODevice::ReadOnly)) return;
+      auto const text = f.readAll ();
+      f.close ();
+      if (text.trimmed ().isEmpty ()) return;
+      s.setValue (key, s.value (key).toByteArray () + text);
+      s.sync ();
+      if (QSettings::NoError == s.status ()) f.remove ();   // prima al sicuro di la', poi si toglie di qua
+    }
+
+    inline void releaseQueue (QSettings& s, QString const& key, QString const& path)
+    {
+      auto const text = s.value (key).toByteArray ();
+      if (text.isEmpty ()) return;
+      QFile f {path};
+      if (!f.open (QIODevice::Append) || text.size () != f.write (text) || !f.flush ()) return;   // restano nelle impostazioni
+      f.close ();
+      s.remove (key);
+      s.sync ();
+    }
+
+    // posto del portachiavi per un segreto di questo profilo («key» = dove sta scritto quale), prima di metterne uno nuovo: se un
+    // altro profilo usa lo stesso posto se ne prende un altro, se no il segreto di quel profilo andrebbe perso
+    inline QString ownSecretAccount (QSettings& s, QString const& key, QString const& common)
+    {
+      auto const mine = s.value (key, common).toString ();
+      auto const current = currentName (s);
+      for (auto const& n : names (s))
+        if (n != current && s.value (groupOf (n) + QLatin1Char ('/') + key, common).toString () == mine)
+          return common + QLatin1Char ('/') + QUuid::createUuid ().toString (QUuid::WithoutBraces);
+      return mine;
     }
 
     // --config=<nome> insieme a --rig-name=<istanza>: se quell'istanza non ha il profilo ma l'istanza principale si', se ne fa una

@@ -116,7 +116,7 @@ AbstractLogWindow::AbstractLogWindow (QString const& settings_key, QSettings * s
                 (void) (parent); // UNUSED
                 (void) (first);  // UNUSED
                 (void) (last);   // UNUSED
-                QTimer::singleShot(0, [=] {
+                QTimer::singleShot(0, this, [=] {
                     // if we're sorting by the date, then show the most-recently logged contact.
                     // Otherwise, leave the scroll alone
                     auto horizontal_header = m_->log_view_->horizontalHeader ();

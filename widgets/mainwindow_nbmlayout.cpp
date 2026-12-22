@@ -18268,7 +18268,9 @@ void MainWindow::nbmClusterSettings ()
     {
       auto const account = call->text ().trimmed ().toUpper ();
       bool stored {false};
-      if (pass->text ().isEmpty ()) nbm::keychain::remove ("NBMODES-IC8TEM/DX cluster", account);
+      // IC8TEM-Claude (22/12, voce 650): solo se l'operatore l'ha cancellata. In un profilo nuovo il campo si apre vuoto anche se la
+      // password di questo nominativo c'e': l'OK toglieva quella degli altri profili
+      if (pass->text ().isEmpty ()) {if (pass->isModified ()) nbm::keychain::remove ("NBMODES-IC8TEM/DX cluster", account);}
       else stored = nbm::keychain::store ("NBMODES-IC8TEM/DX cluster", account, pass->text ());
       m_settings->setValue ("NBM/Cluster/PasswordInKeychain", stored);
       LOG_INFO ("DX cluster: password " << (pass->text ().isEmpty () ? "tolta dal" : (stored ? "salvata nel" : "NON salvata nel"))

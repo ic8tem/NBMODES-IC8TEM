@@ -234,6 +234,153 @@ private slots:
     QVERIFY (!groups.contains ("Casa"));                 // nessuna configurazione finta
   }
 
+  // ---- voce 650: profili completi ----
+  QStringList groups ()
+  {
+    QSettings s {ini_, QSettings::IniFormat};
+    s.beginGroup ("MultiSettings");
+    return s.childGroups ();
+  }
+  QVariant onDisk (QString const& key)
+  {
+    QSettings s {ini_, QSettings::IniFormat};
+    return s.value (key);
+  }
+
+  void copyRenameRemove ()
+  {
+    MultiSettings ms {QString {}, ini_};
+    Window w {&ms};
+    QCOMPARE (ms.configurations (), (QStringList {"Contest", "Default", "Terza"}));
+    QCOMPARE (ms.configuration_value ("Contest", "Configuration/MyCall").toString (), QStringLiteral ("K1ABC/P"));
+    QCOMPARE (ms.configuration_value ("Default", "Configuration/MyCall").toString (), QStringLiteral ("K1ABC"));
+    ms.settings ()->setValue ("NbmMultiSettingsShared/SubProfiles/Ready", true);
+
+    // nuovo: copia di quello in uso, che resta in uso; il gruppo comune e gli altri profili non finiscono dentro
+    ms.settings ()->beginGroup ("NBM");                  // il programma puo' avere un gruppo aperto
+    QVERIFY (ms.copy_configuration ("QO-100"));
+    QCOMPARE (ms.settings ()->group (), QStringLiteral ("NBM"));
+    ms.settings ()->endGroup ();
+    QCOMPARE (ms.configuration_name (), QStringLiteral ("Default"));
+    QCOMPARE (onDisk ("MultiSettings/QO-100/Configuration/MyCall").toString (), QStringLiteral ("K1ABC"));
+    QVERIFY (!onDisk ("MultiSettings/QO-100/NbmMultiSettingsShared/SubProfiles/Ready").isValid ());
+    QVERIFY (!onDisk ("MultiSettings/QO-100/MultiSettings/Contest/Configuration/MyCall").isValid ());
+    QVERIFY (!ms.copy_configuration ("qo-100"));         // nome gia' usato
+    QVERIFY (!ms.copy_configuration ("a/b"));
+    QCOMPARE (ms.name_problem ("contest"), QStringLiteral ("used"));
+    QCOMPARE (ms.name_problem ("CurrentName"), QStringLiteral ("used"));
+
+    // rinomina: un altro, solo le maiuscole, e quello in uso
+    QVERIFY (ms.rename_configuration ("Contest", "Gara & co"));   // nome da mostrare: nel .ini lo scrive chi chiama
+    QCOMPARE (onDisk ("MultiSettings/Gara & co/Configuration/MyCall").toString (), QStringLiteral ("K1ABC/P"));
+    QVERIFY (!groups ().contains ("Contest"));
+    QVERIFY (ms.rename_configuration ("Terza", "TERZA"));
+    QCOMPARE (onDisk ("MultiSettings/TERZA/Configuration/MyCall").toString (), QStringLiteral ("K1ABC/M"));
+    QVERIFY (groups ().contains ("TERZA"));
+    QVERIFY (!groups ().contains ("Terza"));
+    QStringList names;
+    connect (&ms, &MultiSettings::configurationNameChanged, this, [&names] (QString const& n) {names << n;});
+    QVERIFY (ms.rename_configuration ("Default", "Casa"));
+    QCOMPARE (names, QStringList {"Casa"});
+    QCOMPARE (ms.configuration_name (), QStringLiteral ("Casa"));
+    QCOMPARE (onDisk ("MultiSettings/CurrentName").toString (), QStringLiteral ("Casa"));
+    QCOMPARE (call (ms), QStringLiteral ("K1ABC"));
+    QVERIFY (!ms.rename_configuration ("Casa", "qo-100"));
+    QVERIFY (!ms.rename_configuration ("Mai vista", "Altra"));
+
+    // elimina: mai quello in uso
+    QVERIFY (!ms.remove_configuration ("Casa"));
+    QVERIFY (!ms.remove_configuration ("casa"));
+    QVERIFY (!ms.remove_configuration (""));
+    QVERIFY (!ms.remove_configuration ("Mai vista"));
+    QVERIFY (ms.remove_configuration ("TERZA"));
+    QVERIFY (!groups ().contains ("TERZA"));
+    QCOMPARE (ms.configurations (), (QStringList {"Casa", "Gara & co", "QO-100"}));
+    QCOMPARE (call (ms), QStringLiteral ("K1ABC"));
+
+    // i nomi nuovi si aprono
+    ms.select_configuration ("QO-100");
+    QVERIFY (!ms.exit ());
+    QCOMPARE (ms.configuration_name (), QStringLiteral ("QO-100"));
+    QCOMPARE (onDisk ("MultiSettings/Casa/Configuration/MyCall").toString (), QStringLiteral ("K1ABC"));
+    QVERIFY (onDisk ("NbmMultiSettingsShared/SubProfiles/Ready").toBool ());   // il gruppo comune resta dov'e'
+  }
+
+  // durante un cambio gia' avviato la finestra si sta chiudendo: i profili non si toccano
+  void nothingWhileSwitching ()
+  {
+    MultiSettings ms {QString {}, ini_};
+    Window w {&ms};
+    w.answer = Answer::Later;
+    ms.select_configuration ("Contest");
+    QVERIFY (!ms.copy_configuration ("Nuovo"));
+    QVERIFY (!ms.rename_configuration ("Terza", "Altra"));
+    QVERIFY (!ms.remove_configuration ("Terza"));
+    QVERIFY (!ms.exit ());
+    QCOMPARE (call (ms), QStringLiteral ("K1ABC/P"));
+  }
+
+  // dieci cambi di fila: ogni profilo ritrova tutte le sue impostazioni
+  void tenSwitches ()
+  {
+    MultiSettings ms {QString {}, ini_};
+    for (int i = 0; i < 10; ++i)
+      {
+        Window w {&ms};
+        ms.settings ()->setValue ("Prova/Giro", i);
+        ms.settings ()->setValue (QString {"Solo/%1"}.arg (ms.configuration_name ()), true);
+        ms.select_configuration (i % 2 ? "Default" : "Contest");
+        QVERIFY (!ms.exit ());
+      }
+    QCOMPARE (ms.configuration_name (), QStringLiteral ("Default"));
+    QCOMPARE (call (ms), QStringLiteral ("K1ABC"));
+    QCOMPARE (ms.settings ()->value ("Prova/Giro").toInt (), 8);
+    QVERIFY (ms.settings ()->contains ("Solo/Default"));
+    QVERIFY (!ms.settings ()->contains ("Solo/Contest"));
+    QCOMPARE (onDisk ("MultiSettings/Contest/Prova/Giro").toInt (), 9);
+    QCOMPARE (onDisk ("MultiSettings/Contest/Configuration/MyCall").toString (), QStringLiteral ("K1ABC/P"));
+    QCOMPARE (onDisk ("MultiSettings/Terza/Configuration/MyCall").toString (), QStringLiteral ("K1ABC/M"));
+  }
+
+  // --config: anche con maiuscole diverse; un nome che non c'e' si dice e non cambia niente
+  void startWithConfig ()
+  {
+    {
+      MultiSettings ms {"contest", ini_};
+      QCOMPARE (ms.configuration_name (), QStringLiteral ("Contest"));
+      QCOMPARE (call (ms), QStringLiteral ("K1ABC/P"));
+      QVERIFY (ms.missing_configuration ().isEmpty ());
+    }
+    QCOMPARE (onDisk ("MultiSettings/Default/Configuration/MyCall").toString (), QStringLiteral ("K1ABC"));
+    {
+      MultiSettings ms {"Nessuna", ini_};
+      QCOMPARE (ms.missing_configuration (), QStringLiteral ("Nessuna"));
+      QCOMPARE (ms.configuration_name (), QStringLiteral ("Contest"));
+      QCOMPARE (call (ms), QStringLiteral ("K1ABC/P"));
+    }
+    MultiSettings ms {"Contest", ini_};                  // gia' in uso: niente da fare
+    QVERIFY (ms.missing_configuration ().isEmpty ());
+    QCOMPARE (call (ms), QStringLiteral ("K1ABC/P"));
+  }
+
+  // l'istanza era aperta quando il .ini e' stato letto (main.cpp): il profilo si apre dopo, su quello che l'altra ha lasciato
+  void openAfterTheOtherCopy ()
+  {
+    MultiSettings ms {QString {}, ini_};
+    {
+      QSettings other {ini_, QSettings::IniFormat};      // l'altra copia, chiudendosi, salva
+      other.setValue ("Configuration/MyCall", "K1ABC/QRP");
+    }
+    ms.open_configuration ("Terza");
+    QCOMPARE (ms.configuration_name (), QStringLiteral ("Terza"));
+    QCOMPARE (call (ms), QStringLiteral ("K1ABC/M"));
+    QCOMPARE (onDisk ("MultiSettings/Default/Configuration/MyCall").toString (), QStringLiteral ("K1ABC/QRP"));
+    QVERIFY (ms.exit ());                                // non e' un cambio in sospeso
+    ms.open_configuration ("Nessuna");
+    QCOMPARE (ms.missing_configuration (), QStringLiteral ("Nessuna"));
+    QCOMPARE (call (ms), QStringLiteral ("K1ABC/M"));
+  }
+
   void ordinaryNo ()
   {
     MultiSettings ms {QString {}, ini_};

@@ -69,6 +69,68 @@ private Q_SLOTS:
     QCOMPARE (loadActive (&s, 2), 0);   // indice fuori elenco: il primo
     QCOMPARE (loadActive (&s, 0), 0);
   }
+  // ---- voce 650: un elenco solo per tutti i profili completi ----
+  // .ini di una versione di prima con due Configurazioni, ognuna col suo elenco: si uniscono, senza doppioni e senza perderne
+  void oneListForAll ()
+  {
+    QTemporaryDir dir;
+    QVERIFY (dir.isValid ());
+    QSettings s {dir.filePath ("p.ini"), QSettings::IniFormat};
+    auto const other = QStringLiteral ("MultiSettings/QO-100/NBM/SubProfiles");
+    QList<Profile> const here {{"Casa", "IC8TEM", "JN35"}, {"Club", "IU1TKT", "JN45"}};
+    saveListAt (&s, kGroup, here);
+    s.setValue ("NBM/SubProfiles/Active", 1);
+    saveListAt (&s, other, {{"casa mia", "ic8tem", "jn35"}, {"Club", "IC8TEM/P", "JN44"}, {"Vuoto", "", ""}});
+    QVERIFY (!sharedReady (&s));
+    QCOMPARE (loadList (&s), here);                     // prima di unirli: come nella versione di prima
+    QVERIFY (shareLists (&s, {"QO-100"}));
+    QVERIFY (sharedReady (&s));
+    QList<Profile> const all {{"Casa", "IC8TEM", "JN35"}, {"Club", "IU1TKT", "JN45"}, {"Club (2)", "IC8TEM/P", "JN44"}};
+    QCOMPARE (loadList (&s), all);
+    QCOMPARE (loadActive (&s, all.size ()), 1);         // l'attivo resta lui
+    QCOMPARE (loadListAt (&s, kGroup), here);           // quelli di prima restano per chi torna a una versione vecchia
+    QCOMPARE (loadListAt (&s, other).size (), 3);
+    QVERIFY (!shareLists (&s, {"QO-100"}));             // al giro dopo niente di nuovo
+    QCOMPARE (loadList (&s), all);
+
+    // uno tolto non torna fuori dall'elenco dell'altro profilo
+    saveAll (&s, all.mid (0, 2), 0);
+    QVERIFY (!shareLists (&s, {"QO-100"}));
+    QCOMPARE (loadList (&s), all.mid (0, 2));
+    // uno aggiunto con una versione vecchia, che scrive solo in NBM/SubProfiles, entra
+    saveListAt (&s, kGroup, {{"Casa", "IC8TEM", "JN35"}, {"Club", "IU1TKT", "JN45"}, {"Nuovo", "IK1XYZ", "JN44"}});
+    QVERIFY (shareLists (&s, {"QO-100"}));
+    QCOMPARE (loadList (&s).size (), 3);
+    QCOMPARE (loadList (&s).last ().call, QString {"IK1XYZ"});
+  }
+  void firstList ()
+  {
+    QTemporaryDir dir;
+    QVERIFY (dir.isValid ());
+    QSettings s {dir.filePath ("p.ini"), QSettings::IniFormat};
+    QVERIFY (!shareLists (&s, {}));                     // primo avvio: niente da unire e niente da scrivere
+    QVERIFY (!sharedReady (&s));
+    // un profilo senza nominativo e' il primo di chi non ha ancora scritto il suo: resta
+    saveListAt (&s, kGroup, {{"Profilo 1", "", ""}});
+    QVERIFY (shareLists (&s, {}));
+    QCOMPARE (loadList (&s).size (), 1);
+    // quello che si salva dopo va in tutti e due i posti
+    saveAll (&s, {{"Casa", "IC8TEM", "JN35"}}, 0);
+    QCOMPARE (loadListAt (&s, kGroup), loadListAt (&s, kShared));
+    QVERIFY (!shareLists (&s, {}));
+  }
+  void findAndName ()
+  {
+    QList<Profile> const all {{"Casa", "IC8TEM", "JN35"}, {"Bis", "IC8TEM", "JN35"}, {"Club", "IU1TKT", "JN45"}};
+    QCOMPARE (find (all, "ic8tem", "jn35"), 0);
+    QCOMPARE (find (all, "IC8TEM", "JN35", 1), 1);      // due uguali: resta quello in uso
+    QCOMPARE (find (all, "IU1TKT", "JN45", 0), 2);
+    QCOMPARE (find (all, "IU1TKT", "JN46"), -1);        // altro locatore: e' un altro profilo
+    QCOMPARE (find (all, "IU1TKT", "JN45", 7), 2);
+    QCOMPARE (freeName (all, "Nuovo"), QString {"Nuovo"});
+    QCOMPARE (freeName (all, "casa"), QString {"casa (2)"});
+    QCOMPARE (freeName ({{"Casa", "", ""}, {"casa (2)", "", ""}}, "Casa"), QString {"Casa (3)"});
+  }
   void removal ()
   {
     QCOMPARE (activeAfterRemove (1, 0), -1);

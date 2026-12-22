@@ -7,6 +7,7 @@
 #include "widgets/NbmExtrasPage.hpp"      // voci 230-237 (idee da Decodium 4): scheda «Varie»
 #include "widgets/NbmCpuLoadPage.hpp"     // voce 531: linguetta «CPU LOAD»
 #include "widgets/NbmCfgMore.hpp"        // voce 526: impostazioni NBMODES nelle linguette di WSJT-X
+#include "widgets/NbmFullProfiles.hpp"   // voce 650: chiave Wavelog di ogni profilo completo
 #include <QOperatingSystemVersion>       // voce 526: Decodium solo da Windows 10
 #include <memory>
 #include "widgets/NbmSettingsSearch.hpp"  // voce 233: «Cerca nelle impostazioni»
@@ -1442,6 +1443,10 @@ private:
   QString cloudLogApiKey_;
   QString cloudLogApiKeyStored_;   // voce 203: ultima chiave scritta nel portachiavi
   bool cloudLogApiKeyInKeychain_ {false};   // voce 203: vero solo se la chiave attuale e' davvero nel portachiavi
+  // IC8TEM-Claude (22/12, voce 650): il suo posto nel portachiavi. Era uno solo: la chiave scritta in un profilo completo cancellava
+  // quella degli altri. Resta quello comune finche' un altro profilo non ne mette una diversa
+  QString cloudLogKeyAccount_;
+  void own_cloudlog_account ();
   QString cloudLogRadioName_;
   QDir voice_directory_;
   bool send_to_eqsl_;
@@ -1638,6 +1643,11 @@ void Configuration::set_secret_store (SecretLoad load, SecretStore store)
 {
   g_secret_load = load;
   g_secret_store = store;
+}
+
+void Configuration::forget_secret (QString const& account)
+{
+  if (g_secret_store && !account.isEmpty ()) g_secret_store (account, {});
 }
 
 Configuration::Configuration (QNetworkAccessManager * network_manager, QDir const& temp_directory,
@@ -5446,6 +5456,15 @@ void Configuration::impl::done (int r)
   QDialog::done (r);
 }
 
+void Configuration::impl::own_cloudlog_account ()   // voce 650: con il gruppo «Configuration» aperto
+{
+  QSettings all {settings_->fileName (), QSettings::IniFormat};
+  auto const account = nbm::fullprof::ownSecretAccount (all, QStringLiteral ("Configuration/CloudLogKeyAccount"), QStringLiteral ("wavelog-api-key"));
+  if (account == cloudLogKeyAccount_) return;
+  cloudLogKeyAccount_ = account;
+  settings_->setValue ("CloudLogKeyAccount", account);
+}
+
 void Configuration::impl::read_settings ()
 {
   SettingsGroup g {settings_, "Configuration"};
@@ -5881,6 +5900,7 @@ void Configuration::impl::read_settings ()
   // (versioni prima della 203) si sposta nel portachiavi e si toglie dal .ini, se il portachiavi la accetta
   {
     auto const iniKey = settings_->value ("CloudLogApiKey", QString {}).toString ();
+    cloudLogKeyAccount_ = settings_->value ("CloudLogKeyAccount", QStringLiteral ("wavelog-api-key")).toString ();   // voce 650
     if (g_secret_load)
       {
         // una chiave nel .ini e' sempre la piu' recente (con il portachiavi che funziona NBMODES non la scrive
@@ -5888,12 +5908,13 @@ void Configuration::impl::read_settings ()
         if (!iniKey.isEmpty ())
           {
             cloudLogApiKey_ = iniKey;
-            cloudLogApiKeyInKeychain_ = g_secret_store && g_secret_store (QStringLiteral ("wavelog-api-key"), iniKey);
+            own_cloudlog_account ();
+            cloudLogApiKeyInKeychain_ = g_secret_store && g_secret_store (cloudLogKeyAccount_, iniKey);
             if (cloudLogApiKeyInKeychain_) settings_->remove ("CloudLogApiKey");
           }
         else
           {
-            cloudLogApiKey_ = g_secret_load (QStringLiteral ("wavelog-api-key"));
+            cloudLogApiKey_ = g_secret_load (cloudLogKeyAccount_);
             cloudLogApiKeyInKeychain_ = true;
           }
         cloudLogApiKeyStored_ = cloudLogApiKey_;
@@ -6258,7 +6279,7 @@ void Configuration::impl::write_settings ()
     {
       // gia' nel portachiavi: nulla da scrivere
     }
-  else if (g_secret_store && g_secret_store (QStringLiteral ("wavelog-api-key"), cloudLogApiKey_))
+  else if (g_secret_store && (own_cloudlog_account (), g_secret_store (cloudLogKeyAccount_, cloudLogApiKey_)))
     {
       cloudLogApiKeyStored_ = cloudLogApiKey_;
       cloudLogApiKeyInKeychain_ = true;

@@ -97,6 +97,7 @@ public:
   using SecretLoad = QString (*) (QString const& account);
   using SecretStore = bool (*) (QString const& account, QString const& secret);   // secret vuoto = togli
   static void set_secret_store (SecretLoad load, SecretStore store);
+  static void forget_secret (QString const& account);   // IC8TEM-Claude (22/12, voce 650): profilo completo eliminato
   enum Type2MsgGen {type_2_msg_1_full, type_2_msg_3_full, type_2_msg_5_only};
   Q_ENUM (Type2MsgGen)
 

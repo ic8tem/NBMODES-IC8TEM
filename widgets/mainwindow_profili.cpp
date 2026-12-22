@@ -31,6 +31,10 @@
 #include "widgets/NbmMap65Window.hpp"
 #include "widgets/NbmResources.hpp"
 #include "MultiSettings.hpp"
+#include "logbook/WorkedBefore.hpp"
+#include "logbook/NbmClubLogDxcc.hpp"
+#include "widgets/NbmLogUpload.hpp"
+#include "widgets/NbmWavelogQueue.hpp"
 #include "widgets/NbmCompactBarFit.hpp"
 #include "widgets/logqso.h"
 #include <QCoreApplication>
@@ -38,6 +42,7 @@
 #include <QApplication>
 #include <QCheckBox>
 #include <QComboBox>
+#include <QDir>
 #include <QDialog>
 #include <QDialogButtonBox>
 #include <QElapsedTimer>
@@ -53,6 +58,7 @@
 #include <QPushButton>
 #include <QSettings>
 #include <QStandardItemModel>
+#include <QStandardPaths>
 #include <QTextDocument>
 #include <QToolButton>
 #include <QTimer>
@@ -60,6 +66,14 @@
 #include <QVBoxLayout>
 
 extern qint32 g_iptt;   // widgets/mainwindow.cpp: PTT acceso
+// widgets/mainwindow.cpp: stati del programma, non della finestra (vedi nbmFullTake)
+extern bool pounce;
+extern bool keepTx5;
+extern bool no_logging;
+extern bool m_txing;
+extern bool first_Fox_alert;
+extern bool second_Fox_alert;
+extern bool no_Fox_alert;
 
 namespace
 {
@@ -105,6 +119,16 @@ namespace
   constexpr int kKeptRows = 1000;   // righe rimesse in ogni pannello dopo un cambio (il pannello ne tiene 5000, 2000 con 4 GB)
   constexpr char const * kLastFull = "NbmMultiSettingsShared/LastFull";   // completo per cui vale il leggero in uso
   QString const kFullItem {QStringLiteral ("full:")};   // voci dei completi nella tendina della vista compatta
+
+  // QSO ancora da mandare fuori (NbmFullProfiles.hpp, holdQueue): file nella cartella dei dati e chiave dove aspettano
+  constexpr char const * kWavelogFile = "wavelog-in-coda.adi";
+  constexpr char const * kWavelogHeld = "NBM/Held/Wavelog";
+  constexpr char const * kUploadsFile = "uploads-in-coda.adi";
+  constexpr char const * kUploadsHeld = "NBM/Held/Uploads";
+  QString dataFile (char const * name)
+  {
+    return QDir {QStandardPaths::writableLocation (QStandardPaths::DataLocation)}.absoluteFilePath (QLatin1String {name});
+  }
 
   // dalla finestra che si chiude a quella che si apre, nello stesso programma. Mai distrutto: un QTextDocument non deve
   // sopravvivere a QApplication
@@ -360,7 +384,7 @@ namespace
       case Busy::Tuner: return MainWindow::tr ("The antenna tuner is working: wait until it finishes before changing profile");
       case Busy::MultiAnswer: return MainWindow::tr ("Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile");
       case Busy::Hunt: return MainWindow::tr ("Turn off Hunt W&P+ before changing profile");
-      case Busy::CallArm: return MainWindow::tr ("The program is waiting for a station to call it: turn that off before changing profile");
+      case Busy::CallArm: return MainWindow::tr ("Turn off the call lock before changing profile");
       case Busy::Qso: return MainWindow::tr ("A QSO is in progress: finish it or clear the DX call before changing profile");
       case Busy::LogWindow: return MainWindow::tr ("Close the Log QSO window before changing profile");
       case Busy::LogQueue: return MainWindow::tr ("Log the finished QSO before changing profile");
@@ -515,7 +539,13 @@ void MainWindow::nbmFullDialog ()
       if (QMessageBox::question (&d, tr ("Delete profile"),
                                  tr ("Delete the profile %1, with its radio, its audio and all its settings?\nThis cannot be undone.").arg (shown (name)),
                                  QMessageBox::Yes | QMessageBox::No, QMessageBox::No) != QMessageBox::Yes) return;
+      QString const secret {QStringLiteral ("Configuration/CloudLogKeyAccount")};
+      auto const account = m_multi_settings->configuration_value (name, secret).toString ();
       if (!m_multi_settings->remove_configuration (name)) {failed (); return;}
+      // la sua chiave Wavelog nel portachiavi, se era solo sua
+      bool used {account.isEmpty ()};
+      for (auto const& other : m_multi_settings->configurations ()) used |= m_multi_settings->configuration_value (other, secret).toString () == account;
+      if (!used) Configuration::forget_secret (account);
       LOG_INFO ("PROFILO COMPLETO: eliminato " << shown (name).toStdString ());
       fill (inUse ());
     });
@@ -542,11 +572,35 @@ void MainWindow::nbmFullTake ()
   h.rx = ui->decodedTextBrowser2->nbmTakeLines (kKeptRows);
   // gli spot in attesa sono di questo nominativo (come nel cambio dei leggeri)
   if (m_config.psk_reporter_open ()) m_psk_Reporter.sendReport (true);
+  // QSO ancora in coda per Wavelog, QRZ e Club Log: se nel profilo nuovo l'indirizzo, la chiave o il nominativo sono altri
+  // finirebbero nel log sbagliato: aspettano nelle impostazioni di questo. Con gli stessi continuano a partire
+  delete m_nbmWavelogQueue;
+  delete m_nbmLogUpload;
+  auto const to = nbm::fullprof::groupOf (m_multi_settings->configuration_name ()) + '/';
+  auto const hold = [this, to] (char const * key, char const * file, QStringList const& same) {
+      for (auto const& k : same)
+        if (m_settings->value (k).toString () != m_settings->value (to + k).toString ())
+          {
+            nbm::fullprof::holdQueue (*m_settings, QLatin1String {key}, dataFile (file));
+            return;
+          }
+    };
+  hold (kWavelogHeld, kWavelogFile, {"Configuration/CloudLog", "Configuration/CloudLogApiUrl", "Configuration/CloudLogStationID"
+                                     , "Configuration/CloudLogKeyAccount"});
+  hold (kUploadsHeld, kUploadsFile, {"Configuration/MyCall", "NBM/Upload/Qrz", "NBM/Upload/ClubLog"});
+  // stati che nel programma sono uno solo e che la finestra nuova troverebbe accesi: con Wait & Pounce armato avrebbe chiamato da
+  // sola il primo CQ, col nominativo e la radio dell'altro profilo
+  pounce = keepTx5 = no_logging = m_txing = no_Fox_alert = false;
+  first_Fox_alert = second_Fox_alert = true;
+  nbm::setWorkedCutoffUtc ({});         // «gia' lavorato» dall'inizio della serata: lo rimette chi ha FT8 Activity accesa
+  nbm::clublog::current ().clear ();    // tabella DXCC di Club Log: la rilegge chi ce l'ha accesa
   SwitchNotice::step (tr ("Opening the profile…"));
 }
 
-void MainWindow::nbmFullKeepDial ()
+void MainWindow::nbmFullOpen ()
 {
+  nbm::fullprof::releaseQueue (*m_settings, QLatin1String {kWavelogHeld}, dataFile (kWavelogFile));
+  nbm::fullprof::releaseQueue (*m_settings, QLatin1String {kUploadsHeld}, dataFile (kUploadsFile));
   auto& h = handover ();
   if (!h.valid) return;
   h.dialKept = nbm::fullprof::keepDial (h.rig, h.mode, nbm::fullprof::rigOf (*m_settings)

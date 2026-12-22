@@ -414,7 +414,7 @@ void MainWindow::readSettings()
     ui->sbSubmode->setValue(m_nSubMode);
     ui->sbFtol->setValue (m_settings->value("Ftol_JT9", 50).toInt());
     ui->sbTR->setValue (m_settings->value ("TRPeriod", 15).toInt());
-    QTimer::singleShot (50, [=] {blocked = false;});
+    QTimer::singleShot (50, this, [=] {blocked = false;});
   }
   if (m_mode=="FT8") {
     ui->sbFtol->setValue (m_settings->value("Ftol_SF", 50).toInt());
@@ -441,7 +441,7 @@ void MainWindow::readSettings()
     m_msk144_tr2=m_settings->value ("TRPeriod_MSK144_2m", 30).toInt();
     m_msk144_tr6=m_settings->value ("TRPeriod_MSK144_6m", 15).toInt();
     m_msk144_tr=m_settings->value ("TRPeriod_MSK144", 30).toInt();
-    QTimer::singleShot (3000, [=] {
+    QTimer::singleShot (3000, this, [=] {
       if (nominalRxBand ()=="2m") ui->sbTR->setValue (m_msk144_tr2);
       else if (nominalRxBand ()=="6m" or nominalRxBand ()=="4m") ui->sbTR->setValue (m_msk144_tr6);
       else ui->sbTR->setValue (m_msk144_tr);
@@ -580,7 +580,7 @@ void MainWindow::readSettings()
   m_operatingFrequency.loadRemembered (m_settings->value ("DialFreq",
     QVariant::fromValue<Frequency> (default_frequency)).value<Frequency> ());
   m_skedFreq=m_settings->value("SkedFreq",1296.065).toDouble();
-  QTimer::singleShot (1000, [=] {if (m_astroWidget) m_astroWidget->setSkedFreq(m_skedFreq);});
+  QTimer::singleShot (1000, this, [=] {if (m_astroWidget) m_astroWidget->setSkedFreq(m_skedFreq);});
   if(m_mode=="MSK144") m_msk144basefreq = m_operatingFrequency.remembered ();  // MSK144 QSY
   ui->WSPRfreqSpinBox->setValue(0); // ensure a change is signaled
   ui->WSPRfreqSpinBox->setValue(m_settings->value("WSPRfreq",1500).toInt());

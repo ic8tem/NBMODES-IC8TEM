@@ -1660,12 +1660,18 @@ int main(int argc, char *argv[])
 
       // IC8TEM-Claude (10/12, voce 122): valori importati da JTDX messi da parte con il programma aperto;
       // si applicano qui, con il blocco d'istanza preso e prima che Configuration e MainWindow li leggano
-      {
+      auto const nbm_apply_import = [&multi_settings] {
         auto const pending_file = nbm::importPending::path (QStandardPaths::writableLocation (QStandardPaths::DataLocation));
         auto const applied = nbm::importPending::apply (multi_settings.settings (), pending_file);
         if (!applied.isEmpty ())
           LOG_INFO ("Importazione impostazioni: applicati al riavvio " << applied.size () << " valori in attesa (" << applied.join (", ") << ")");
-      }
+      };
+      nbm_apply_import ();
+      // IC8TEM-Claude (22/12, voce 650): anche a un cambio di profilo, finche' in cima al .ini c'e' ancora quello in cui si e' importato
+      auto const nbm_leave_window = [&] {
+        if (multi_settings.restarting ()) nbm_apply_import ();
+        return multi_settings.exit ();
+      };
 
       // Release the mapping before the instance lock, including on startup failure.
       DecoderIpc::Session decoderSession;
@@ -1789,9 +1795,10 @@ int main(int argc, char *argv[])
       auto const original_style_sheet = a.styleSheet ();
       // NBMODES-IC8TEM: carattere Inter al 90% come nei bozzetti (non nelle prove automatiche)
       auto const original_font = (QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI")) ? a.font () : nbm::defaultUiFont (a.font ());
-      // IC8TEM-Claude (5/12): Schermo automatico / piccolo / normale (Impostazioni), prima del tema e della finestra
-      nbm::setScreenSizeMode (multi_settings.settings ()->value ("NBM/ScreenSize", 0).toInt ());
       auto const apply_application_appearance = [&] {
+        // IC8TEM-Claude (5/12): Schermo automatico / piccolo / normale (Impostazioni), prima del tema e della finestra
+        // voce 650: a ogni finestra, ogni profilo completo ha la sua scelta (prima solo quella dell'avvio)
+        nbm::setScreenSizeMode (multi_settings.settings ()->value ("NBM/ScreenSize", 0).toInt ());
         auto font = original_font;
         if (!font.fromString (multi_settings.settings ()->value (
                               "Configuration/Font", original_font.toString ()).toString ()))
@@ -2326,7 +2333,7 @@ int main(int argc, char *argv[])
 #endif
 
         }
-      while (!multi_settings.exit () && !result && !automated_test);
+      while (!nbm_leave_window () && !result && !automated_test);
       nbm::guiwatch::stop ();   // IC8TEM-Claude (17/12, voce 487)
       // IC8TEM-Claude (17/12, voce 487, revisione): la scrittura di CALL3.TXT partita alla chiusura finisce prima che il
       // blocco dell'istanza si tolga (una copia avviata subito dopo non la incrocia); la finestra e' gia' sparita.
