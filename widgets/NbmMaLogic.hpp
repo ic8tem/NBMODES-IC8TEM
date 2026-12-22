@@ -66,6 +66,8 @@ namespace nbm
     inline bool rogerHasReport (QString const& w) {return w.startsWith ('R') && isReport (w);}
 
     // QSO registrato negli ultimi 10 minuti (nominativo base: «/P» e simili contano come lo stesso)
+    // IC8TEM-Claude (22/12, voce 624): il programma non le usa piu' (la MA legge la guardia dei 10 minuti con nominativo,
+    // banda e modo, nbm::logguard); restano per il simulatore di test_nbm_multianswer_sim, che gira su una banda sola
     inline bool recentlyLogged (QHash<QString, qint64> const& logged, QString const& call, qint64 nowMs)
     {
       auto const it = logged.constFind (Radio::base_callsign (call));

@@ -404,7 +404,8 @@ private Q_SLOTS:
     QCOMPARE (duplicateAgeMs (g2, "IK0ABC", "20m", "FT4", tailNow), qint64 (4 * minute));
   }
 
-  // voce 512: riempimento delle due guardie (10 minuti e Multi Answer) come lo fa MainWindow all'avvio: solo la mia
+  // voce 512: riempimento della guardia dei 10 minuti (dalla voce 624 vale anche per la Multi Answer) come lo fa
+  // MainWindow all'avvio: solo la mia
   // stazione, banda dalla frequenza, vince l'ora piu' recente fra il log e il file della Multi Answer
   void seedGuardsFromTail ()
   {
@@ -416,21 +417,47 @@ private Q_SLOTS:
     auto qsos = nbm::logtail::recentQsos (log + other + noStation, true, tailNow, kWindowMs);
     QCOMPARE (qsos.size (), 4);
     QCOMPARE (qsos.at (0).station, QStringLiteral ("IC8TEM"));
-    QHash<QString, qint64> guard, ma;
+    QHash<QString, qint64> guard;
     int const n = nbm::logtail::seedGuards (qsos, "IC8TEM/P", [] (nbm::logtail::RecentQso const& q) {
         return q.freqMHz > 14 && q.freqMHz < 14.35 ? QStringLiteral ("20m") : QString {};
-      }, guard, ma);
+      }, guard);
     QCOMPARE (n, 3);   // DL1AAA e' di IZ8XXX
     QVERIFY (!allowLog (guard, true, "IK0ABC", "20m", "FT8", tailNow));
     QCOMPARE (duplicateAgeMs (guard, "IK0ABC", "20m", "FT8", tailNow), qint64 (4 * minute));   // l'ultimo, 08:26
     QVERIFY (allowLog (guard, true, "DL1AAA", "20m", "FT8", tailNow));
     QVERIFY (!allowLog (guard, true, "G4ABC", "20m", "FT8", tailNow));   // senza FREQ: campo BAND
-    QCOMPARE (ma.value ("IK0ABC"), tailNow - 4 * minute);
-    QVERIFY (!ma.contains ("DL1AAA"));
     // un QSO gia' nella guardia con un'ora piu' recente resta com'e'
     guard.insert (key ("IK0ABC", "20m", "FT8"), tailNow);
-    nbm::logtail::seedGuards (qsos, "IC8TEM", {}, guard, ma);
+    nbm::logtail::seedGuards (qsos, "IC8TEM", {}, guard);
     QCOMPARE (guard.value (key ("IK0ABC", "20m", "FT8")), tailNow);
+  }
+
+  // IC8TEM-Claude (22/12, voce 624, seconda revisione delle voci unite): la guardia che la Multi Answer a slot consulta
+  // (nbmMaRecentlyLogged: sl.logged in slotStep, slotStart e lateLine) guarda nominativo, banda e modo. Caso: K1ABC fatto
+  // in 20 m FT8, riavvio (guardia rimessa dalla coda del log), entro 10 minuti K1ABC mi segue in 15 m e manda R-10: prima
+  // (solo nominativo) RR73 in aria e QSO non registrato; adesso registrato. Stessa banda e modo: uno solo
+  void maGuardBandAndMode ()
+  {
+    QByteArray const log = adifHeader + adifField ("call", "K1ABC") + adifField ("mode", "FT8") + adifField ("qso_date", "20261222")
+      + adifField ("time_on", "082500") + adifField ("freq", "14.075500") + adifField ("station_callsign", "IC8TEM") + "<eor>\n";
+    auto const qsos = nbm::logtail::recentQsos (log, true, tailNow, kWindowMs);
+    QCOMPARE (qsos.size (), 1);
+    auto const bandOf = [] (nbm::logtail::RecentQso const& q) {
+        return q.freqMHz > 14 && q.freqMHz < 14.35 ? QStringLiteral ("20m") : QStringLiteral ("15m");
+      };
+    QHash<QString, qint64> guard;   // MainWindow::m_nbmLogGuard dopo il riavvio
+    QCOMPARE (nbm::logtail::seedGuards (qsos, "IC8TEM", bandOf, guard), 1);
+    qint64 const later = tailNow + minute;   // 6 minuti dopo il QSO
+    QVERIFY (!recentlyLogged (guard, "K1ABC", "15m", "FT8", later));     // altra banda: si registra
+    QVERIFY (!recentlyLogged (guard, "K1ABC", "20m", "FT4", later));     // altro modo: si registra
+    QVERIFY (recentlyLogged (guard, "K1ABC", "20m", "FT8", later));      // stessa banda e modo: no
+    QVERIFY (recentlyLogged (guard, "K1ABC/P", "20m", "FT8", later));    // nominativo base, come prima
+    QVERIFY (!recentlyLogged (guard, "K1ABC", "20m", "FT8", tailNow + 6 * minute));   // dopo 10 minuti si'
+    // nella stessa sessione: il QSO in 15 m entra nella guardia (acceptQSO) e ferma solo il doppione in 15 m
+    noteLogged (guard, "K1ABC", "15m", "FT8", later);
+    QVERIFY (recentlyLogged (guard, "K1ABC", "15m", "FT8", later + 30000));
+    QVERIFY (recentlyLogged (guard, "K1ABC", "20m", "FT8", later + 30000));
+    QVERIFY (!recentlyLogged (guard, "K1ABC", "40m", "FT8", later + 30000));
   }
 };
 

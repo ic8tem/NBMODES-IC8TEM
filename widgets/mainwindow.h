@@ -1034,6 +1034,9 @@ private:
   void applyLogCompletionEffects (QsoLogRequest const&);
   bool ownsQsoContact (QsoLogRequest const&) const;
   QsoLogData captureLogQso ();
+  nbm::crossband::LogFrequencies nbmLogFrequencies () const;   // voce 624: FREQ/FREQ_RX/SAT del log adesso
+  QString nbmLogBandNow () const;                              // voce 624: banda e modo del log adesso
+  QString nbmLogModeNow () const;
   std::shared_ptr<QsoCompletion> currentQsoCompletion ();
   bool repeatIsCurrent (std::shared_ptr<QsoCompletion> const&) const;
   bool repeatContextIsCurrent (std::shared_ptr<QsoCompletion> const&) const;
@@ -1822,7 +1825,6 @@ private:
   QHash<QString, QString> m_nbmMaSlotRx;               // nel periodo: nominativo dello slot -> terza parola
   // IC8TEM-Claude (4/12, log 12:25 G3TKT): ultimo QSO registrato (da qualunque percorso) e quando:
   // uno slot nuovo che parte dall'RR73 non lo registra di nuovo
-  QHash<QString, qint64> m_nbmMaLogged;               // nominativo base -> ora della registrazione (doppioni)
   QHash<QString, qint64> m_nbmLogGuard;               // IC8TEM-Claude (9/12, V11): nominativo+banda+modo -> ora del log
   bool nbmMaRecentlyLogged (QString const& call) const;
   QList<QPair<QString, int>> m_nbmMaTxMsgs;            // messaggi del prossimo periodo e frequenza audio
@@ -2225,7 +2227,7 @@ private:
   // unica sempre»): i sottoprofili (nome, nominativo, locatore) stanno nel .ini, in NBM/SubProfiles. Cambiare
   // profilo cambia solo nominativo e locatore, senza ricreare la finestra (widgets/mainwindow_profili.cpp)
   QString m_nbmProfGuardCall;            // nominativo a cui appartengono le guardie dei doppioni in uso
-  QHash<QString, QPair<QHash<QString, qint64>, QHash<QString, qint64>>> m_nbmProfGuards;   // guardie degli altri nominativi
+  QHash<QString, QHash<QString, qint64>> m_nbmProfGuards;   // guardie degli altri nominativi
   QString m_nbmQsoMyCall, m_nbmQsoMyGrid;   // nominativo e locatore all'inizio dell'ultimo QSO (registrazione a mano dopo un cambio)
   QPointer<QComboBox> m_nbmProfCombo;       // nella fascia compatta, accanto a DXCC… (compatta e MSHV)
   QPointer<QToolButton> m_nbmProfBtn;        // nella barra dei menu, a sinistra di Apri spettro (JTDX e fasce in colonna): solo «▾»

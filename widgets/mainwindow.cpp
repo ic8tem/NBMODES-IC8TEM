@@ -5219,10 +5219,9 @@ void MainWindow::nbmProfSwapGuards ()
 {
   auto const mine = m_config.my_callsign ().trimmed ().toUpper ();
   if (mine == m_nbmProfGuardCall) return;
-  m_nbmProfGuards[m_nbmProfGuardCall] = {m_nbmLogGuard, m_nbmMaLogged};
-  auto const g = m_nbmProfGuards.take (mine);
-  m_nbmLogGuard = g.first;
-  m_nbmMaLogged = g.second;
+  // voce 624: una guardia sola (nominativo, banda e modo), anche per la Multi Answer
+  m_nbmProfGuards[m_nbmProfGuardCall] = m_nbmLogGuard;
+  m_nbmLogGuard = m_nbmProfGuards.take (mine);
   m_nbmProfGuardCall = mine;
   // stato della Multi Answer come in nbmMaSet: a fine QSO nbmMaComplete riaccende la TX da sola e risponderebbe col
   // nominativo nuovo a chi aveva chiamato il vecchio
