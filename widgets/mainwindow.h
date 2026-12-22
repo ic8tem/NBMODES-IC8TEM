@@ -1271,7 +1271,8 @@ private:
   int m_rx_audio_buffer_frames_active {0};    // size the capture stream was last opened with
   bool m_rx_audio_buffer_restart_pending {false};
   int m_tx_audio_buffer_frames;
-  QThread m_audioThread;
+  // voce 652: nello heap: un filo fermo nel driver della scheda si abbandona, e ~QThread col filo vivo chiuderebbe NBMODES con un errore
+  QThread& m_audioThread {*new QThread};
 
   qint64  m_msErase;
   qint64  m_secBandChanged;

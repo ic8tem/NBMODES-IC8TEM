@@ -30844,8 +30844,43 @@ Per usare un&apos;altra radio insieme, dai un nome a questa istanza (es. IC9700)
     </message>
     <message>
         <location filename="../main.cpp" line="1"/>
+        <source>%1 is still closing: it may be saving its files or finishing a QSO import.</source>
+        <translation>%1 si sta ancora chiudendo: forse sta salvando i suoi file o finendo un&apos;importazione di QSO.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Wait a minute, then start it again. Closing it by force now could leave the log half written.</source>
+        <translation>Aspetta un minuto, poi avvialo di nuovo. Chiuderlo di forza adesso può lasciare il log scritto a metà.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
         <source>«Close the stuck copy and start normally» closes it as Task Manager would and starts with your usual settings.</source>
         <translation>«Chiudi la copia bloccata e riparti normalmente» la chiude come farebbe Gestione attività e riparte con le tue impostazioni di sempre.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>«Close the stuck copy and start normally» closes it and starts with your usual settings.</source>
+        <translation>«Chiudi la copia bloccata e riparti normalmente» la chiude e riparte con le tue impostazioni di sempre.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>The stuck copy could not be closed. Restart the computer, then start %1 again.</source>
+        <translation>Non è stato possibile chiudere la copia bloccata. Riavvia il computer, poi avvia di nuovo %1.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, end %1 (process %2) in Task Manager and start %3 again.</source>
+        <translation>Se non vedi la finestra della copia già aperta, aspetta un minuto: forse si sta ancora aprendo. Se non compare niente, chiudi questo messaggio, termina %1 (processo %2) da Gestione attività e avvia di nuovo %3.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, press Option-Command-Esc, choose %1 in the list, click Force Quit and start it again.</source>
+        <translation>Se non vedi la finestra della copia già aperta, aspetta un minuto: forse si sta ancora aprendo. Se non compare niente, chiudi questo messaggio, premi Opzione-Comando-Esc, scegli %1 nell&apos;elenco, clicca Uscita forzata e avvialo di nuovo.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, close process %1 (system monitor, or kill -9 %1) and start %2 again.</source>
+        <translation>Se non vedi la finestra della copia già aperta, aspetta un minuto: forse si sta ancora aprendo. Se non compare niente, chiudi questo messaggio, chiudi il processo %1 (monitor di sistema, oppure kill -9 %1) e avvia di nuovo %2.</translation>
     </message>
     <message>
         <location filename="../main.cpp" line="1"/>

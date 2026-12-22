@@ -506,6 +506,9 @@ public:
 
   // Close down connection to rig.
   void transceiver_offline ();
+  // IC8TEM-Claude (22/12, voce 652): scrive subito le impostazioni sul disco, come il distruttore. Alla chiusura, prima delle
+  // attese che possono non finire: il distruttore viene dopo
+  void save_settings_now ();
   // IC8TEM-Claude (16/12, voce 413, IZ0BTV): come transceiver_offline, ma alla chiusura normale di NBMODES,
   // con «Spegni la radio alla chiusura» spuntata, prima spegne la radio via CAT. Mai se tx_busy (TX, Tune o
   // TX abilitata), se shared (NBMODES fa da server Rigctl/TCI per altri programmi), con la radio scollegata

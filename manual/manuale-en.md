@@ -277,6 +277,7 @@ See «Choosing the radio, step by step», «When CAT drops» and «Icom LAN» in
 
 - **Settings safe during updates** (item 546, IU1DOF): they are set aside before the update and, if at the first start they are missing, damaged or without a callsign, they are put back by themselves. After the update a second, empty copy never starts. If after 4 minutes the old version has not closed, nothing is copied and NBMODES starts again. This applies to updates that start from 1.13.0 onwards.
 - **Closing during the late phase** (item 559, IU1DOF, IK0NHT): the program could crash and stay half open («NBMODES is already open»), also during an update. Now the decoders stop before closing.
+- **NBMODES closed but still running without windows** (item 652): if the sound card or the SDR does not answer, closing now waits 5 seconds instead of forever, and the whole closing has a limit of one minute. If a Windows driver holds it, it may stay in Task Manager, but NBMODES starts again all the same. The «is already open» message says what to do if that copy has no window left.
 - **Update check** (item 563, IK0NHT) 90 seconds after every start and then every 24 hours; after an error it tries again after one hour. Before, only at start-up and at most once a day. With 1.11.0 and 1.12.0 use **☰ › Help › Automatic updates…** › **Check now**.
 - **More stable on every system** (item 551): two MSHV decoders together no longer crash the program when you change mode, and an error of the MSHV decoder loses only that period. An error in the background jobs (log, WAV, CALL3, locators…) or a full disk no longer closes NBMODES. On closing, the MSHV decodes in progress are waited for at most 3 seconds.
 - **Configurations** (item 569, found during review): when you switch configuration, «Reset» it or copy into the current one, answering «No» to the closing question now cancels everything. Before, the next closing reopened the program with the other configuration or, after a «Reset», deleted the settings.
@@ -2027,12 +2028,16 @@ To find out what is wrong:
 - **Help › Station check…** runs a check that changes nothing: COM ports, sound cards, other radio programs open, Windows clock, UDP to the log, and what changed compared with a session that worked.
 - **File › Verbose log › Radio CAT in detail (larger log)** writes every exchange with the radio in the detailed log. Turn it on only to look for a problem and then turn it off: the file grows fast.
 
-**Closing and stuck copy** (since 1.11.0). On closing NBMODES waits for the radio at most 10 seconds, then saves and exits even if the driver of the port is stuck. If at the next start it finds a copy of NBMODES still open:
+**Closing and stuck copy** (since 1.11.0). On closing NBMODES waits for the radio at most 10 seconds, then saves and exits even if the driver of the port is stuck. After 1.12.0 (item 652) the same holds for the sound card and the SDR (at most 5 seconds) and for the whole closing (at most one minute); QSOs, log and settings are saved before these waits. Only a QSO import still running is always waited for, before that minute, so that the log is not left half written. On Windows a copy stuck inside the driver of a port may stay in Task Manager even after that: NBMODES starts again all the same. If at the next start it finds a copy of NBMODES still open:
 
-- if that copy is still closing, it says «The previous … is still closing: waiting for it to finish...» (up to 15 seconds, with the **Don't wait** button);
+- if that copy is still closing, it says «The previous … is still closing: waiting for it to finish...» (usually a few seconds, at most a little over a minute, with the **Don't wait** button);
+- if it is still closing after that wait, it says that it may be saving its files or finishing a QSO import: leave **Cancel** and try again after a minute, because closing it by force can leave the log half written;
 - if that copy does not respond, it says «… is already running, but that copy does not respond (it may have got stuck while closing).» with the **Close the stuck copy and start normally** button;
 - if not even Windows manages to close it, the copy is stuck inside the driver of the radio's port: unplug the radio's USB cable for a few seconds;
-- a lock left by a copy that no longer exists is removed by itself, without questions.
+- a lock left by a copy that no longer exists is removed by itself, without questions;
+- if it says «… is already open», first look for that copy in the taskbar (in the Dock on the Mac): it may only be minimized. If it has no window at all, the message explains how to close it: from Task Manager on Windows, with Option-Command-Esc and **Force Quit** on the Mac.
+
+On the Mac, a double click on an NBMODES left running without windows shows nothing, not even a message: press **Option-Command-Esc**, choose NBMODES, click **Force Quit** and open it again.
 
 ### Transverter offsets
 

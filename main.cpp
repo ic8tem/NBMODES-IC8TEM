@@ -34,6 +34,7 @@
 #include <QTextStream>
 #include <QLockFile>
 #include <QInputDialog>
+#include <QLabel>
 #include <QLineEdit>
 #include <QSplashScreen>
 #include <QCommandLineParser>
@@ -93,6 +94,8 @@
 #include <boost/log/core.hpp>
 #include "widgets/NbmInstance.hpp"   // IC8TEM-Claude (10/12, voce 118): gruppo della barra delle applicazioni
 #include "widgets/NbmInstanceLock.hpp"   // IC8TEM-Claude (17/12, voce 479): copia appesa, blocco orfano, seconda istanza
+#include "widgets/NbmCloseOrder.hpp"     // voce 652: nessuna attesa senza fine alla chiusura
+#include "widgets/NbmCloseGuard.hpp"     // voce 652
 #include <QElapsedTimer>
 #include <QThread>
 #include "widgets/NbmKeychain.hpp"   // IC8TEM-Claude (10/12, voce 203): chiave Wavelog nel portachiavi
@@ -105,6 +108,12 @@
 #define WIN32_LEAN_AND_MEAN
 #endif
 #include <windows.h>
+#else
+#include <cerrno>     // voce 652: la copia rimasta viva dopo la chiusura, su Mac e Linux
+#include <csignal>
+#ifdef Q_OS_MACOS
+#include <libproc.h>
+#endif
 #endif
 #include "widgets/mainwindow.h"
 #include "Audio/AudioInputSource.hpp"
@@ -312,8 +321,13 @@ namespace
     return {false, QCoreApplication::translate ("main", "Remove error: %1").arg (lock_file.errorString ())};
   }
 
+  QString no_window_hint (nbm::instance::LockOwner const& owner, qint64 pid);
+  nbm::instance::LockOwner probe_lock_owner (QLockFile const& lock, QString const& lockPath, qint64& pid);
+
   LockFileAction query_lock_file_recovery (QLockFile const& lock, QString const& path)
   {
+    qint64 pid = 0;
+    auto const owner = probe_lock_owner (lock, path, pid);
     MessageBox message_box {MessageBox::Question
       , QCoreApplication::translate ("main", "Another instance may be running")
       , MessageBox::NoButton};
@@ -321,7 +335,8 @@ namespace
                                                                  "\n\nIf another WSJT-X window is still running, choose No. "
                                                                  "\nUse a unique rig name to run more than one instance. "
                                                                  "\n\nIf WSJT-X crashed or will not restart, choose Remove Lock File. "
-                                                                 "\nChoose Retry after closing the other instance."));
+                                                                 "\nChoose Retry after closing the other instance.")
+                                    + no_window_hint (owner, pid));
     message_box.setDetailedText (lock_file_details (lock, path));
 
     auto remove_button = message_box.addButton (QCoreApplication::translate ("main", "Remove Lock File"), MessageBox::ActionRole);
@@ -393,17 +408,36 @@ namespace
     DWORD n = sizeof buf / sizeof buf[0];
     return QueryFullProcessImageNameW (h, 0, buf, &n) ? QString::fromWCharArray (buf, int (n)) : QString {};
   }
+#else
+  bool nbm_process_alive (qint64 pid)
+  {
+    return pid > 0 && (::kill (static_cast<pid_t> (pid), 0) == 0 || EPERM == errno);
+  }
+
+  QString nbm_process_path (qint64 pid)
+  {
+#ifdef Q_OS_MACOS
+    char buf[PROC_PIDPATHINFO_MAXSIZE];
+    return proc_pidpath (static_cast<int> (pid), buf, sizeof buf) > 0 ? QFile::decodeName (buf) : QString {};
+#else
+    auto path = QFile::symLinkTarget (QStringLiteral ("/proc/%1/exe").arg (pid));
+    auto const gone = QStringLiteral (" (deleted)");   // pacchetto aggiornato con NBMODES aperto
+    if (path.endsWith (gone)) path.chop (gone.size ());
+    return path;
+#endif
+  }
 #endif
 
-  nbm::instance::LockOwner probe_lock_owner (QLockFile const& lock, qint64& pid)
+  nbm::instance::LockOwner probe_lock_owner (QLockFile const& lock, QString const& lockPath, qint64& pid)
   {
     nbm::instance::LockOwner o;
     QString host, app;
     pid = 0;
     if (!lock.getLockInfo (&pid, &host, &app) || pid <= 0) return o;
     o.infoKnown = true;
-    o.sameHost = host.isEmpty () || host == QSysInfo::machineHostName ();
+    o.sameHost = nbm::instance::sameComputer (host, QSysInfo::machineHostName ());
     if (!o.sameHost) return o;
+    o.saidClosing = nbm::instance::saidClosing (lockPath, pid);   // voce 652
 #ifdef Q_OS_WIN
     HANDLE h = OpenProcess (PROCESS_QUERY_LIMITED_INFORMATION | SYNCHRONIZE, FALSE, DWORD (pid));
     if (!h)
@@ -422,6 +456,8 @@ namespace
           auto const ticks = [] (FILETIME const& f) {return (qint64 (f.dwHighDateTime) << 32) | f.dwLowDateTime;};
           o.ageMs = (ticks (now) - ticks (created)) / 10000;   // unita' da 100 ns
           if (o.ageMs < 0) o.ageMs = -1;
+          auto const taken = QFileInfo {lockPath}.lastModified ();   // voce 652
+          if (taken.isValid ()) o.ageMs = nbm::instance::openingAgeMs (o.ageMs, taken.msecsTo (QDateTime::currentDateTime ()));
         }
     }
     auto const path = nbm_process_path (h);
@@ -435,19 +471,27 @@ namespace
         o.responds = scan.responds;
       }
 #else
-    // fuori da Windows QLockFile toglie gia' da solo i blocchi dei processi morti: qui restano quelli vivi
-    o.alive = true;
-    o.sameProgram = true;
+    // fuori da Windows QLockFile toglie gia' da solo i blocchi dei processi morti: qui restano quelli vivi (voce 652: ma uno
+    // puo' morire mentre lo si aspetta)
+    o.alive = nbm_process_alive (pid);
+    auto const path = nbm_process_path (pid);
+    o.sameProgram = path.isEmpty () || nbm::instance::sameProgramName (path, QCoreApplication::applicationFilePath ());
 #endif
     return o;
   }
 
-  // aspetta che la copia senza finestre finisca di chiudersi da sola (con una finestrella e «Non aspettare»)
-  bool wait_owner_exit (qint64 pid, int ms)
+  // aspetta che la copia senza finestre finisca di chiudersi da sola (con una finestrella e «Non aspettare»). Basta che
+  // lasci il blocco: il processo puo' restare a dire dov'e' il file della Multi Answer (NbmFarewellAtExit)
+  // Revisione: finisce anche se la copia si riprende la finestra (cambio di configurazione: il foglietto sparisce)
+  bool wait_owner_exit (qint64 pid, QString const& lockPath, int ms, bool saidClosing)
   {
 #ifdef Q_OS_WIN
     HANDLE h = OpenProcess (SYNCHRONIZE, FALSE, DWORD (pid));
     if (!h) return true;
+    auto const ended = [h] {return WaitForSingleObject (h, 200) == WAIT_OBJECT_0;};
+#else
+    auto const ended = [pid] {QThread::msleep (200); return !nbm_process_alive (pid);};
+#endif
     QProgressDialog progress {QCoreApplication::translate ("main", "The previous %1 is still closing: waiting for it to finish...")
                                 .arg (NBM_APP_LABEL),
                               QCoreApplication::translate ("main", "Don't wait"), 0, ms};
@@ -459,17 +503,15 @@ namespace
     bool gone = false;
     while (!gone && t.elapsed () < ms && !progress.wasCanceled ())
       {
-        gone = WaitForSingleObject (h, 200) == WAIT_OBJECT_0;
+        gone = ended () || !QFile::exists (lockPath);
+        if (!gone && saidClosing && !nbm::instance::saidClosing (lockPath, pid)) break;
         progress.setValue (int (std::min<qint64> (t.elapsed (), ms)));
         QCoreApplication::processEvents ();
       }
+#ifdef Q_OS_WIN
     CloseHandle (h);
-    return gone;
-#else
-    Q_UNUSED (pid);
-    Q_UNUSED (ms);
-    return false;
 #endif
+    return gone;
   }
 
   // chiude la copia bloccata (come da Gestione attivita'), solo se e' davvero il nostro eseguibile
@@ -496,30 +538,96 @@ namespace
     CloseHandle (h);
     return ok;
 #else
-    Q_UNUSED (pid);
-    why = QStringLiteral ("non disponibile su questo sistema");
+    // «why» va solo nel registro: a video uscirebbe in italiano dentro un messaggio tradotto
+    auto const path = nbm_process_path (pid);
+    if (nbm_process_alive (pid) && !nbm::instance::sameProgramName (path, QCoreApplication::applicationFilePath ()))
+      {
+        why = path.isEmpty () ? QStringLiteral ("il PID %1 e' di un altro utente").arg (pid)
+                              : QStringLiteral ("il PID %1 non e' questo programma (%2)").arg (pid).arg (QFileInfo {path}.fileName ());
+        return false;
+      }
+    if (::kill (static_cast<pid_t> (pid), SIGKILL) && ESRCH != errno)
+      {
+        why = qt_error_string (errno);
+        return false;
+      }
+    for (int i = 0; i < 50 && nbm_process_alive (pid); ++i) QThread::msleep (200);   // 10 s, come sopra
+    if (!nbm_process_alive (pid)) return true;
+    why = QStringLiteral ("processo non uscito entro 10 s");
     return false;
 #endif
   }
 
-  BusyLock ask_about_stuck_copy (qint64 pid, bool offerSecond, QStringList& notes)
+  // voce 652: che cosa fare se dell'altra copia non si vede nessuna finestra (nbm::instance::mayHaveNoWindow)
+  // «close this message»: nell'elenco dei programmi se no ce ne sono due uguali, e uno e' questo
+  QString no_window_hint (nbm::instance::LockOwner const& owner, qint64 pid)
   {
+    if (!nbm::instance::mayHaveNoWindow (owner)) return {};
+#if defined (Q_OS_WIN)
+    return QStringLiteral ("\n\n") + QCoreApplication::translate ("main", "If you do not see the window of the copy already open, "
+                                                                  "wait a minute: it may still be starting. If nothing appears, "
+                                                                  "close this message, end %1 (process %2) in Task Manager and "
+                                                                  "start %3 again.")
+      .arg (QFileInfo {QCoreApplication::applicationFilePath ()}.fileName ()).arg (pid).arg (NBM_APP_LABEL);
+#elif defined (Q_OS_MACOS)
+    Q_UNUSED (pid);
+    return QStringLiteral ("\n\n") + QCoreApplication::translate ("main", "If you do not see the window of the copy already open, "
+                                                                  "wait a minute: it may still be starting. If nothing appears, "
+                                                                  "close this message, press Option-Command-Esc, choose %1 "
+                                                                  "in the list, click Force Quit and start it again.")
+      .arg (NBM_APP_LABEL);
+#else
+    return QStringLiteral ("\n\n") + QCoreApplication::translate ("main", "If you do not see the window of the copy already open, "
+                                                                  "wait a minute: it may still be starting. If nothing appears, "
+                                                                  "close this message, close process %1 (system monitor, or "
+                                                                  "kill -9 %1) and start %2 again.")
+      .arg (pid).arg (NBM_APP_LABEL);
+#endif
+  }
+
+  BusyLock ask_about_stuck_copy (QLockFile& lock, QString const& path, qint64 pid, bool said, bool offerSecond, QStringList& notes)
+  {
+    // voce 652: col foglietto e' quasi sempre una copia sana che salva o finisce un'importazione di QSO (la chiusura l'aspetta
+    // senza limite), o l'operatore non ha voluto aspettare: lo si dice, e Invio non la uccide mentre scrive il log. Per una
+    // copia bloccata il pulsante di serie resta quello della voce 479
     QMessageBox box {QMessageBox::Warning, NBM_APP_LABEL,
-                     QCoreApplication::translate ("main", "%1 is already running, but that copy does not respond "
-                                                          "(it may have got stuck while closing).").arg (NBM_APP_LABEL)};
-    box.setInformativeText (QCoreApplication::translate ("main", "«Close the stuck copy and start normally» closes it as "
-                                                                 "Task Manager would and starts with your usual settings."));
+                     (said ? QCoreApplication::translate ("main", "%1 is still closing: it may be saving its files or "
+                                                                  "finishing a QSO import.")
+                           : QCoreApplication::translate ("main", "%1 is already running, but that copy does not respond "
+                                                                  "(it may have got stuck while closing).")).arg (NBM_APP_LABEL)};
+    if (said)
+      {
+        box.setInformativeText (QCoreApplication::translate ("main", "Wait a minute, then start it again. Closing it by force "
+                                                                     "now could leave the log half written."));
+      }
+    else
+      {
+#ifdef Q_OS_WIN
+        box.setInformativeText (QCoreApplication::translate ("main", "«Close the stuck copy and start normally» closes it as "
+                                                                     "Task Manager would and starts with your usual settings."));
+#else
+        box.setInformativeText (QCoreApplication::translate ("main", "«Close the stuck copy and start normally» closes it and "
+                                                                     "starts with your usual settings."));
+#endif
+      }
     auto * close_button = box.addButton (QCoreApplication::translate ("main", "Close the stuck copy and start normally"),
                                          QMessageBox::AcceptRole);
     QPushButton * second_button = offerSecond
       ? box.addButton (QCoreApplication::translate ("main", "Second instance for another radio..."), QMessageBox::ActionRole)
       : nullptr;
     auto * cancel_button = box.addButton (QMessageBox::Cancel);
-    box.setDefaultButton (close_button);
+    box.setDefaultButton (said ? cancel_button : close_button);
     box.setEscapeButton (cancel_button);
     box.exec ();
     if (box.clickedButton () == close_button)
       {
+        // voce 652, revisione: mentre il messaggio era a video quella copia puo' essersi chiusa, o avere di nuovo la finestra
+        // (cambio di configurazione) e trasmettere: si guarda ancora, e si uccide solo se e' bloccata adesso
+        qint64 pid_now = 0;
+        auto const now = probe_lock_owner (lock, path, pid_now);
+        auto const verdict = pid_now == pid ? nbm::instance::afterWait (now, said) : nbm::instance::LockVerdict::Orphan;
+        if (verdict == nbm::instance::LockVerdict::Running) return BusyLock::Ask;
+        if (verdict != nbm::instance::LockVerdict::Hung) return BusyLock::Retry;
         QString why;
         if (terminate_owner (pid, why))
           {
@@ -528,6 +636,11 @@ namespace
             return BusyLock::Retry;
           }
         notes << QStringLiteral ("Avvio: la copia bloccata (PID %1) non si e' potuta chiudere: %2").arg (pid).arg (why);
+#ifndef Q_OS_WIN
+        QMessageBox::warning (nullptr, NBM_APP_LABEL,
+                              QCoreApplication::translate ("main", "The stuck copy could not be closed. Restart the "
+                                                                   "computer, then start %1 again.").arg (NBM_APP_LABEL));
+#else
         // IC8TEM-Claude (17/12, voce 479, IK0LYL: «impossibile chiudere da gestione attività in windows»): se nemmeno
         // TerminateProcess la chiude, la copia e' ferma dentro il driver della porta della radio (USB-seriale): Windows
         // la chiude solo quando il driver molla la chiamata, e di solito basta staccare il cavo USB della radio
@@ -537,6 +650,7 @@ namespace
                                                                    "Unplug the radio's USB cable for a few seconds (or "
                                                                    "switch the radio off), plug it in again and start %2 "
                                                                    "again. If it is still stuck, restart Windows.").arg (why, NBM_APP_LABEL));
+#endif
         return BusyLock::Quit;
       }
     if (second_button && box.clickedButton () == second_button) return BusyLock::SecondInstance;
@@ -546,16 +660,20 @@ namespace
   BusyLock resolve_busy_lock (QLockFile& lock, QString const& path, bool offerSecond, QStringList& notes)
   {
     qint64 pid = 0;
-    auto owner = probe_lock_owner (lock, pid);
+    auto owner = probe_lock_owner (lock, path, pid);
     auto verdict = nbm::instance::judge (owner);
-    if (verdict == nbm::instance::LockVerdict::Closing)
+    bool const waited = verdict == nbm::instance::LockVerdict::Closing;
+    if (waited)
       {
+        auto const wait = nbm::instance::closingWaitMs (owner);
+        bool const said = owner.saidClosing;
         notes << QStringLiteral ("Avvio: la copia precedente (PID %1) e' viva senza finestre, si aspetta che finisca di "
-                                 "chiudersi (al massimo %2 s)").arg (pid).arg (nbm::instance::kClosingWaitMs / 1000);
-        wait_owner_exit (pid, nbm::instance::kClosingWaitMs);
-        owner = probe_lock_owner (lock, pid);
-        verdict = owner.infoKnown ? nbm::instance::afterWait (owner) : nbm::instance::LockVerdict::Orphan;
+                                 "chiudersi (al massimo %2 s)").arg (pid).arg (wait / 1000);
+        wait_owner_exit (pid, path, wait, said);
+        owner = probe_lock_owner (lock, path, pid);
+        verdict = owner.infoKnown ? nbm::instance::afterWait (owner, said) : nbm::instance::LockVerdict::Orphan;
       }
+    auto const holder = pid;
     switch (verdict)
       {
       case nbm::instance::LockVerdict::Orphan:
@@ -571,13 +689,19 @@ namespace
         for (int again = 0; again < 2 && owner.windows > 0 && !owner.responds; ++again)
           {
             QThread::msleep (3000);
-            owner = probe_lock_owner (lock, pid);
+            owner = probe_lock_owner (lock, path, pid);
+            // voce 652: la finestra era ferma dentro la chiusura, e adesso non c'e' piu': al giro dopo la si aspetta
+            if (!waited && nbm::instance::judge (owner) == nbm::instance::LockVerdict::Closing) return BusyLock::Retry;
           }
         if (!owner.infoKnown || !owner.alive) return BusyLock::Retry;   // si e' chiusa nel frattempo
+        // voce 652, terza revisione: con due doppi clic il blocco puo' averlo preso l'altro NBMODES nuovo, ancora alla schermata
+        // d'avvio: non e' lui che non risponde
+        if (pid != holder) return BusyLock::Retry;
         if (owner.windows > 0 && owner.responds) return BusyLock::Ask;
         notes << QStringLiteral ("Avvio: la copia precedente (PID %1, finestre visibili %2) non risponde").arg (pid).arg (owner.windows);
-        return ask_about_stuck_copy (pid, offerSecond, notes);
-      case nbm::instance::LockVerdict::Closing:   // non arriva qui (afterWait), per il compilatore
+        return ask_about_stuck_copy (lock, path, pid, owner.saidClosing, offerSecond, notes);
+      case nbm::instance::LockVerdict::Closing:   // voce 652: ha cominciato a chiudersi mentre si aspettava: ancora un giro
+        return BusyLock::Retry;
       case nbm::instance::LockVerdict::Running:
         break;
       }
@@ -615,8 +739,10 @@ namespace
           box.setDefaultButton (close);
           box.setEscapeButton (close);
           box.setTextInteractionFlags (Qt::TextSelectableByMouse);
+          nbm::closing::guard ().stop ();   // voce 652: qui si aspetta l'operatore
           box.exec ();
           if (box.clickedButton () == open) QDesktopServices::openUrl (QUrl::fromLocalFile (bye.dir));
+          nbm::closing::guard ().start ();
         }
       catch (...) {}
     }
@@ -1191,7 +1317,7 @@ int main(int argc, char *argv[])
           if (busy == BusyLock::Ask && nbm_update_restart.active)
             {
               qint64 owner_pid = 0;
-              auto const owner = probe_lock_owner (probe, owner_pid);
+              auto const owner = probe_lock_owner (probe, probe_path, owner_pid);
               // revisione: solo se e' davvero un NBMODES vivo su questo PC (un PID riusato da un altro programma no)
               if (owner.infoKnown && owner.sameHost && owner.alive && owner.sameProgram)
                 {
@@ -1204,14 +1330,27 @@ int main(int argc, char *argv[])
             }
           if (busy == BusyLock::Ask || busy == BusyLock::SecondInstance)
             {
-              bool ok = false;
-              auto const name = QInputDialog::getText (nullptr, NBM_APP_LABEL,
+              qint64 owner_pid = 0;
+              auto const owner = busy == BusyLock::Ask ? probe_lock_owner (probe, probe_path, owner_pid)
+                                                       : nbm::instance::LockOwner {};
+              QInputDialog second;
+              second.setWindowTitle (NBM_APP_LABEL);
+              second.setLabelText (
                   a.translate ("main", "%1 is already open.\n\n"
                                        "To use another radio at the same time, give this instance a name "
                                        "(e.g. IC9700). It starts with a copy of your settings, without the radio: "
                                        "choose its radio in Settings › Radio. Next time you can start it directly "
-                                       "with  -r <name>.").arg (NBM_APP_LABEL),
-                  QLineEdit::Normal, "IC9700", &ok).trimmed ();
+                                       "with  -r <name>.").arg (NBM_APP_LABEL) + no_window_hint (owner, owner_pid));
+              second.setTextValue ("IC9700");
+              // voce 652, terza revisione: la scritta di QInputDialog non va a capo: su uno schermo piccolo la fine delle righe
+              // (che cosa fare se non si vede nessuna finestra) e i pulsanti restavano fuori
+              if (auto * label = second.findChild<QLabel *> ())
+                {
+                  label->setWordWrap (true);
+                  label->setMinimumWidth (label->fontMetrics ().averageCharWidth () * 85);
+                }
+              bool const ok = QDialog::Accepted == second.exec ();
+              auto const name = second.textValue ().trimmed ();
               if (!ok || name.isEmpty () || name.contains (QRegularExpression {R"([\\/,])"}))
                 return 0;
               // voce 479: la seconda istanza nuova parte dalle impostazioni della principale (senza la radio), non da un
@@ -1535,6 +1674,14 @@ int main(int argc, char *argv[])
       // disallow multiple instances with same instance key
       NbmFarewellAtExit nbm_farewell;   // voce 584: prima di instance_lock e decoderSession
       auto const instance_lock_path = temp_dir.absoluteFilePath (a.applicationName () + ".lock");
+      // voce 652: il foglietto «mi sto chiudendo» sparisce subito dopo il blocco. Revisione: solo se il blocco e' nostro. Una
+      // seconda copia a cui si risponde «Annulla» cancellava quello della prima, che al tentativo dopo sembrava aperta
+      struct NbmClosingNote
+      {
+        QString path;
+        bool ours;
+        ~NbmClosingNote () {if (ours) nbm::instance::forgetClosing (path);}
+      } nbm_closing_note {instance_lock_path, false};
       QLockFile instance_lock {instance_lock_path};
       instance_lock.setStaleLockTime (0);
       int nbm_lock_rounds = 0;
@@ -1556,7 +1703,7 @@ int main(int argc, char *argv[])
                   // (antivirus sul file) va alla finestra di sempre, l'operatore non resta senza programma
                   qint64 owner_pid = 0;
                   auto const owner = busy == BusyLock::Ask && nbm_update_restart.active
-                    ? probe_lock_owner (instance_lock, owner_pid) : nbm::instance::LockOwner {};
+                    ? probe_lock_owner (instance_lock, instance_lock_path, owner_pid) : nbm::instance::LockOwner {};
                   if (owner.infoKnown && owner.sameHost && owner.alive && owner.sameProgram)
                     {
                       LOG_INFO ("Avvio: riavvio dopo l'aggiornamento, " << a.applicationName ().toStdString ()
@@ -1600,13 +1747,60 @@ int main(int argc, char *argv[])
             }
         }
 
+      nbm_closing_note.ours = true;
+
       // IC8TEM-Claude (17/12, voce 479, IK0LYL): se alla chiusura il thread della radio resta fermo nel driver,
       // Configuration esce di forza; prima toglie questo blocco (il processo puo' restare vivo finche' il driver tiene
       // la porta, e Gestione attivita' non lo chiude). La guardia stacca l'aggancio prima che il blocco sparisca
       // IC8TEM-Claude (17/12, voce 487, revisione): prima la scrittura di CALL3.TXT della chiusura (al massimo 10 s)
-      nbm::instance::beforeForcedExit () = [&instance_lock] {nbm::G7Locator::waitCloseWrite (10000); instance_lock.unlock ();};
-      struct NbmForcedExitGuard {~NbmForcedExitGuard () {nbm::instance::beforeForcedExit () = nullptr;}} nbm_forced_exit_guard;
+      nbm::instance::beforeForcedExit () = [&instance_lock, instance_lock_path] {
+        nbm::G7Locator::waitCloseWrite (10000);
+        instance_lock.unlock ();
+        nbm::instance::forgetClosing (instance_lock_path);   // voce 652
+      };
+      // voce 652: lo stesso a tempo scaduto (qui sotto), ma senza aspettare CALL3.TXT
+      nbm::closing::guard ().release ("istanza", [&instance_lock, instance_lock_path] {
+        instance_lock.unlock ();
+        nbm::instance::forgetClosing (instance_lock_path);
+      });
+      struct NbmForcedExitGuard
+      {
+        ~NbmForcedExitGuard ()
+        {
+          nbm::instance::beforeForcedExit () = nullptr;
+          nbm::instance::closingStarted () = nullptr;
+          nbm::closing::guard ().release ("istanza", {});
+        }
+      } nbm_forced_exit_guard;
       Q_UNUSED (nbm_forced_exit_guard);
+
+      // IC8TEM-Claude (22/12, voce 652, revisione): limite di tutta la chiusura (NbmCloseGuard.hpp). A tempo scaduto QSO e log
+      // sono gia' scritti: il processo esce e basta. La riga nel registro in un filo suo: con il disco fermo si ferma anche lei,
+      // e NBMODES deve finire lo stesso
+      nbm::closing::guard ().whenLate ([automated_test] {
+          try
+            {
+              std::thread {[] {
+                  LOG_ERROR ("Chiusura: non finita entro " << nbm::closing::kWholeMs / 1000 << " s (un disco, una scheda o un"
+                             " driver che non risponde): QSO e log sono gia' scritti, NBMODES esce lo stesso");
+                  boost::log::core::get ()->flush ();
+                }}.detach ();
+            }
+          catch (...) {}
+          QThread::msleep (2000);
+          int const code = automated_test ? EXIT_FAILURE : EXIT_SUCCESS;
+#ifdef Q_OS_WIN
+          TerminateProcess (GetCurrentProcess (), static_cast<UINT> (code));
+#endif
+          std::_Exit (code);
+        });
+      // lo scrive closeEvent appena la chiusura e' decisa, e aboutToQuit per le altre strade: da li' NBMODES non ha piu'
+      // finestre. Prima di chi ferma la Icom in rete, che puo' aspettare il DNS (stesso segnale)
+      auto const nbm_note_closing = [instance_lock_path] {
+        nbm::instance::noteClosing (instance_lock_path, QCoreApplication::applicationPid ());
+      };
+      nbm::instance::closingStarted () = nbm_note_closing;
+      QObject::connect (&a, &QCoreApplication::aboutToQuit, nbm_note_closing);
 
       // IC8TEM-Claude (10/12, voce 122): valori importati da JTDX messi da parte con il programma aperto;
       // si applicano qui, con il blocco d'istanza preso e prima che Configuration e MainWindow li leggano
@@ -1782,21 +1976,22 @@ int main(int argc, char *argv[])
         if (a.styleSheet () != style_sheet) a.setStyleSheet (style_sheet);
       };
       // IC8TEM-Claude (17/12, voce 487, IC8TEM: «30 giorni» per i registri verbosi vecchi e «Sì, al primo avvio» per
-      // %TEMP%\NBMODES-tardiva): pulizie in sottofondo, una volta per processo (widgets/NbmHousekeeping.hpp)
-      QFuture<void> housekeeping;
+      // %TEMP%\NBMODES-tardiva): pulizie in sottofondo, una volta per processo (widgets/NbmHousekeeping.hpp). Alla fine le
+      // aspetta QThreadPool::waitForDone, prima di togliere i blocchi
       if (!automated_test)
         {
           auto old_late = QDir::temp ().absoluteFilePath (QStringLiteral ("NBMODES-tardiva"));
           if (QStandardPaths::isTestModeEnabled ())   // prove: mai la cartella vera, solo quella data
             old_late = qEnvironmentVariable ("NBM_TEST_OLD_LATE_DIR", QStringLiteral ("<nessuna>"));
           QDir const housekeeping_data {QStandardPaths::writableLocation (QStandardPaths::AppLocalDataLocation)};
-          housekeeping = QtConcurrent::run ([housekeeping_data, old_late] {
+          QtConcurrent::run ([housekeeping_data, old_late] {
               for (auto const& line : nbm::housekeeping::runAtStart (housekeeping_data, old_late, QDateTime::currentDateTime ()))
                 LOG_INFO (line.toStdString ());
             });
         }
       do
         {
+          nbm::closing::guard ().stop ();   // voce 652: la finestra c'e', o torna (cambio di configurazione)
           PerformanceTrace::Phase runtime_prepare {"runtime.prepare"};
           // dump settings
           auto sys_lg = sys::get ();
@@ -2227,6 +2422,8 @@ int main(int argc, char *argv[])
               QObject::connect (nbm_gui_beat, &QTimer::timeout, &w, [&w] {nbm::guiwatch::beat (w.decoderBusy (), QApplication::activeModalWidget () != nullptr);});
               nbm_gui_beat->start (1000);
             }
+          // voce 652: solo adesso la finestra nuova c'e' e risponde. Nel cambio di configurazione rifarla puo' durare mezzo minuto
+          nbm::instance::forgetClosing (instance_lock_path);
           result = a.exec();
           nbm::guiwatch::disarm ();
           PerformanceTrace::milestone ("event_loop.exit");
@@ -2289,6 +2486,7 @@ int main(int argc, char *argv[])
           boost::log::core::get ()->flush ();
           std::fflush (nullptr);
           instance_lock.unlock ();
+          nbm::instance::forgetClosing (instance_lock_path);   // voce 652
 #ifdef Q_OS_WIN
           TerminateProcess (GetCurrentProcess (), static_cast<UINT> (result));
 #endif
@@ -2297,7 +2495,9 @@ int main(int argc, char *argv[])
 
       // IC8TEM-Claude (22/12, voce 549, revisione): anche la pulizia dei registri finisce prima che i blocchi si tolgano:
       // una copia avviata subito dopo accorcerebbe gli stessi file. ~QApplication aspettava gia' questo thread
-      try {housekeeping.waitForFinished ();} catch (...) {}
+      // Voce 652: con lei tutti i lavori in sottofondo, e non piu' senza limite: uno fermo (disco di rete o iCloud che non
+      // risponde, portachiavi del Mac) teneva acceso NBMODES senza finestre. Qui ~QApplication li aspettava gia'
+      bool const poolDone = QThreadPool::globalInstance ()->waitForDone (nbm::closing::kPoolWaitMs);
 
       // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Copia di sicurezza»): dopo l'ultimo salvataggio della chiusura, se il
       // .ini e' sano diventa la copia di sicurezza (durante la sessione lo fa MainWindow una volta al minuto)
@@ -2309,17 +2509,21 @@ int main(int argc, char *argv[])
         }
 
       // clean up lazily initialized resources
-      jtty_release_fft_resources ();
-      {
-        int nfft {-1};
-        int ndim {1};
-        int isign {1};
-        int iform {1};
-        // free FFT plan resources
-        four2a_ (nullptr, &nfft, &ndim, &isign, &iform, 0);
-      }
-      fftwf_forget_wisdom ();
-      fftwf_cleanup ();
+      // voce 652, revisione: non sotto un lavoro che non ha finito (decodifica veloce: usa queste FFT). Si esce diretti, qui sotto
+      if (!nbm::closing::exitDirect (0, nbm::closing::abandonedThreads (), poolDone))
+        {
+          jtty_release_fft_resources ();
+          {
+            int nfft {-1};
+            int ndim {1};
+            int isign {1};
+            int iform {1};
+            // free FFT plan resources
+            four2a_ (nullptr, &nfft, &ndim, &isign, &iform, 0);
+          }
+          fftwf_forget_wisdom ();
+          fftwf_cleanup ();
+        }
 
       temp_dir.removeRecursively (); // clean up temp files
       if (startup_smoke_test && !result)
@@ -2335,16 +2539,17 @@ int main(int argc, char *argv[])
       QElapsedTimer mshvWait;
       mshvWait.start ();
       while (nbm::MshvEngine::liveThreads () > 0 && mshvWait.elapsed () < 3000) QThread::msleep (20);
-      if (nbm::MshvEngine::liveThreads () > 0)
+      // voce 652: lo stesso con il filo dell'audio abbandonato da ~MainWindow e con un lavoro in sottofondo che non finisce
+      if (nbm::closing::exitDirect (nbm::MshvEngine::liveThreads (), nbm::closing::abandonedThreads (), poolDone))
         {
-          LOG_WARN ("Chiusura: decodifica di MSHV ancora in corso dopo 3 s, uscita diretta");
-          // i file che scrive il pool (copia del registro, WAV della segnalazione) li aspettava ~QCoreApplication, che da
-          // qui non passa. Di solito non ce ne sono e si esce subito
-          QThreadPool::globalInstance ()->waitForDone (5000);
+          if (nbm::MshvEngine::liveThreads () > 0) LOG_WARN ("Chiusura: decodifica di MSHV ancora in corso dopo 3 s, uscita diretta");
+          if (nbm::closing::abandonedThreads () > 0) LOG_WARN ("Chiusura: filo dell'audio ancora fermo, uscita diretta");
+          if (!poolDone) LOG_WARN ("Chiusura: un lavoro in sottofondo non finisce, uscita diretta");
           multi_settings.settings ()->sync ();
           boost::log::core::get ()->flush ();
           std::fflush (nullptr);
           instance_lock.unlock ();
+          nbm::instance::forgetClosing (instance_lock_path);
 #ifdef Q_OS_WIN
           TerminateProcess (GetCurrentProcess (), static_cast<UINT> (result));
 #endif
@@ -2354,6 +2559,7 @@ int main(int argc, char *argv[])
     }
   catch (std::exception const& e)
     {
+      nbm::closing::guard ().stop ();   // voce 652: il messaggio aspetta l'operatore
       if (!automated_test)
         {
           MessageBox::critical_message (nullptr, "Fatal error", e.what ());
@@ -2362,6 +2568,7 @@ int main(int argc, char *argv[])
     }
   catch (...)
     {
+      nbm::closing::guard ().stop ();
       if (!automated_test)
         {
           MessageBox::critical_message (nullptr, "Unexpected fatal error");

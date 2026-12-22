@@ -9,6 +9,8 @@
 #include "NbmTwoNonStd.hpp"   // IC8TEM-Claude (12/12, voce 261)
 #include "NbmHostDialogs.hpp"
 #include "NbmCloseOrder.hpp"   // voci 584 e 585
+#include "NbmCloseGuard.hpp"   // voce 652
+#include "NbmInstanceLock.hpp"   // voce 652
 #include "NbmLogWindow.hpp"   // voce 405: refreshIfIdle dopo ogni QSO
 #include "NbmListenOptions.hpp"   // voce 460: «Solo CQ/73» anche nella vista SWL
 #include "NbmCallLists.hpp"
@@ -3127,6 +3129,7 @@ MainWindow::~MainWindow()
   nbmLateShutdown ();     // voce 559: idem
   nbm::childproc::stopSilently (&p1);
   p3.disconnect ();       // user_hardware: ~QProcess lo ferma come prima, ma non avvisa piu' la finestra smontata
+  m_settings->sync ();    // voce 652: spettro e altre finestre salvano la loro posizione chiudendosi, dopo closeEvent
   m_footswitch.disconnect (this);
   m_footswitch.stop ();
   m_config.set_frequency_activity_provider ({});
@@ -3151,7 +3154,15 @@ MainWindow::~MainWindow()
   {
     PerformanceTrace::Phase audio_shutdown {"audio_thread.shutdown"};
     m_audioThread.quit ();
-    m_audioThread.wait ();
+    // IC8TEM-Claude (22/12, voce 652): qui si aspettava senza limite. QSO, log e impostazioni li ha gia' scritti closeEvent
+    if (m_audioThread.wait (nbm::closing::kAudioWaitMs)) delete &m_audioThread;
+    else
+      {
+        LOG_ERROR ("Chiusura: il filo dell'audio non si e' fermato entro " << nbm::closing::kAudioWaitMs / 1000
+                   << " s (scheda audio staccata, driver o SDR bloccato): NBMODES si chiude lo stesso, senza aspettarlo");
+        m_jttyTxQueue.take ();   // la legge ancora quel filo
+        ++nbm::closing::abandonedThreads ();
+      }
   }
   {
     PerformanceTrace::Phase wav_save_wait {"wav_save.shutdown_wait"};
@@ -7041,6 +7052,9 @@ void MainWindow::closeEvent(QCloseEvent * e)
   // Windows «ha smesso di funzionare»: finche' resta aperta la copia vecchia e' viva, tiene il blocco dell'istanza e ferma
   // lo script di aggiornamento. Non nel cambio di configurazione, dove questo stesso processo continua
   if (!(m_multi_settings && m_multi_settings->restarting ())) nbm::crash::noDialogFromNow ();
+  // IC8TEM-Claude (22/12, voce 652, terza revisione): lo si scrive subito per chi fa doppio clic adesso: da qui in poi la
+  // finestra puo' restare ferma parecchi secondi. Anche nel cambio di configurazione: main lo toglie quando la finestra torna
+  if (auto const& note = nbm::instance::closingStarted ()) note ();
   m_decoderBackend->prepareForClose ();
   drainJttyReceive();
   auto const active_run = PerformanceTrace::current_run ();
@@ -7069,10 +7083,18 @@ void MainWindow::closeEvent(QCloseEvent * e)
   // cominciata), cosi' il log non resta a meta' e il thread non lavora piu' a finestra chiusa. Voce 626: solo qui, a TX
   // ferma e radio lasciata, perche' da un disco lento o di rete l'attesa puo' essere lunga
   nbmImportStopAndWait ();
+  // IC8TEM-Claude (22/12, voce 652, revisione): QSO e log sono scritti: da qui un'attesa che non finisce (disco delle
+  // impostazioni, decoder, audio, WAV, porta del pedale) non tiene piu' acceso NBMODES. Non prima: l'importazione puo' star
+  // finendo di scrivere il log
+  nbm::closing::guard ().start ();
+  m_nbmUdpPortsLock.reset ();   // se il processo resta fermo in un driver, il NBMODES dopo non deve trovare le sue porte occupate
   {
     PerformanceTrace::Phase settings_write {"mainwindow.settings_write"};
     writeSettings ();
     if (windowsSession) m_settings->sync ();   // voce 585: Windows puo' uccidere il processo prima che QSettings scriva
+    // voce 652: il .ini si scrive adesso, prima delle attese. Lo scriveva ~Configuration, dopo tutte: chi chiudeva di forza un
+    // NBMODES rimasto acceso ritrovava le impostazioni di prima
+    m_config.save_settings_now ();
   }
   // IC8TEM-Claude (17/12, voce 487): le fasi della chiusura nel registro (PERF shutdown), per vedere chi la ferma
   {

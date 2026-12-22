@@ -2365,7 +2365,7 @@ set_tests_properties (test_nbm_multi_settings PROPERTIES TIMEOUT 60 ENVIRONMENT 
 add_executable (test_nbm_close_order test_nbm_close_order.cpp)
 target_include_directories (test_nbm_close_order PRIVATE ${CMAKE_SOURCE_DIR})
 target_compile_definitions (test_nbm_close_order PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
-target_link_libraries (test_nbm_close_order Qt5::Core Qt5::Test)
+target_link_libraries (test_nbm_close_order Qt5::Core Qt5::Test Threads::Threads)
 add_test (NAME test_nbm_close_order COMMAND test_nbm_close_order)
 set_tests_properties (test_nbm_close_order PROPERTIES TIMEOUT 60)
 # IC8TEM-Claude (19/12, voce 524): scheda Multi Answer nascosta dall'operatore (NbmMaCardShow.hpp)
