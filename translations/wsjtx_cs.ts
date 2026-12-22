@@ -6399,7 +6399,7 @@ Chyba: %2 - %3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1328"/>
         <source>&amp;Lookup</source>
-        <translation>Vy&amp;hledat</translation>
+        <translation>Vyh&amp;ledat</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1344"/>

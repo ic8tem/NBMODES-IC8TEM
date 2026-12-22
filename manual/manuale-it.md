@@ -267,7 +267,8 @@ Vedi «Registro e LoTW» nel capitolo **Impostazioni**.
   di Windows per scegliere un file o una cartella e una finestra che blocca il programma e usa la H per sé, come *Impostazioni › Radio*.
   Nessun menu prende più la lettera di un comando: in italiano Alt+S è il pulsante Stop, Strumenti e Aiuto si aprono da ☰.
 - **Pulsanti con la stessa lettera** (voce 620): in tedesco, greco, polacco, danese, svedese e portoghese del Brasile due
-  pulsanti della finestra principale avevano la stessa lettera Alt e non ne scattava nessuno. Ora ognuno ha la sua.
+  pulsanti della finestra principale avevano la stessa lettera Alt e non ne scattava nessuno. In ceco e in indonesiano
+  uno aveva la H, che ferma la trasmissione. Ora ognuno ha la sua.
 
 Vedi «Disposizione della vista normale e schermi piccoli» nel capitolo **La finestra principale** e il capitolo
 **Scorciatoie utili**.
@@ -285,15 +286,18 @@ Vedi «Disposizione della vista normale e schermi piccoli» nel capitolo **La fi
   negli spot del cluster. Prima una stazione scritta lì restava nascosta da quelle scelte.
 - **Con le parole chiave chi ti chiama si vede sempre** (voce 616, trovata in revisione). **nascondi** e **mostra solo**
   buttavano via anche le righe per te, quelle del DX in corso e il suo «TNX 73 GL», pure per l'auto-sequenza e la Multi
-  Answer. Ora le tolgono solo da Attività di banda: le vedi in Frequenza RX.
+  Answer. Ora le righe per te si vedono sempre, di solito in Frequenza RX, e quelle del DX in corso arrivano sempre
+  all'auto-sequenza. In Q65 con **Abilita Media** accesa, quando chiami CQ, NBMODES non risponde più da solo a chi i
+  filtri nascondono o ignorano; chi ti ripete il rapporto a fine QSO ha sempre risposta.
 - **«guarda solo il nominativo di chi chiama» legge il nominativo giusto** (voce 617, trovata in revisione). In «CQ POTA» o
   «CQ TEST» guardava la sigla, e nei CQ in Q65 e FST4 da 60 secondi in su il locatore.
 - **Con i continenti scelti si vede anche chi non ha un paese noto** (voce 600, trovata in revisione): `/MM`, `/AM` e
-  prefissi nuovi. Se non li vuoi, accendi **DXCC sconosciuti** in **Nascondi messaggi**.
+  prefissi nuovi. Se non li vuoi, accendi **DXCC sconosciuti** in **Nascondi messaggi**: con **Filtri accesi** toglie
+  anche i loro spot dal cluster.
 - **La finestra Filtri sta sempre nello schermo** (voce 561, IK0NHT): sugli schermi alti 768 o 800 punti e a 1600×900
   **Annulla** e **OK** finivano sotto la barra delle applicazioni. Ora restano in vista e il resto si scorre con la
   rotella. Le pillole non si tagliano più in nessuna lingua.
-- **La striscia «chi mi chiama» resta davvero 4 periodi** (voce 597, trovata in revisione). Con i filtri che nascondono
+- **La striscia «chi mi chiama» resta davvero 4 periodi** (voce 618, trovata in revisione). Con i filtri che nascondono
   molte righe spariva prima, a volte subito. Con **Riga vuota tra i periodi di decodifica** spenta non spariva più, e
   **Nuovo periodo in alto** non funzionava.
 
@@ -3155,9 +3159,9 @@ Nel pannello **Altro…** ci sono anche **Solo stazioni LoTW** e **Nascondi già
 In alto la pillola **Filtri accesi**. Poi:
 
 1. **Si applica a**: **decodifiche**, **cluster**, **Wait and Pounce** (spenta di serie; dalla versione dopo la 1.12.0, se è accesa, il W&P, il Best S+P e la Caccia W&P+ non chiamano le stazioni nascoste da questi filtri; se è spenta possono chiamare anche una stazione che non vedi in Attività di banda; chi chiama te, il DX in corso, la coda della Caccia, i Ricercati, l'aggancio e le parole di **passa sempre** non cambiano); **solo nuovi (banda)**; la pillola **solo per W&P e CQ: il primo (si vede tutto)** usa i filtri solo per scegliere chi chiamare, mentre Attività di banda mostra comunque tutto (dalla versione dopo la 1.12.0 anche per paesi, quadrati e continenti, e anche per le righe tardive e per quelle a priori confermate dopo); la pillola **anche Frequenza RX** (dopo la 1.12.0, spenta di serie) toglie le righe nascoste anche da quella finestra. Nella riga **Lavorati:** c'è la pillola del gruppo di bande.
-2. **Continenti**: una pillola per continente (accesa = si vede) e la pillola **nascondi il mio continente** (preso dal tuo nominativo, come in JTDX). Una stazione di cui NBMODES non conosce il paese (marittimo mobile `/MM`, aereo `/AM`, prefisso nuovo) non è di nessun continente: queste pillole non la nascondono (dalla versione dopo la 1.12.0). Se non la vuoi, accendi **DXCC sconosciuti** in **Nascondi messaggi**: vale anche per gli spot del cluster.
+2. **Continenti**: una pillola per continente (accesa = si vede) e la pillola **nascondi il mio continente** (preso dal tuo nominativo, come in JTDX). Una stazione di cui NBMODES non conosce il paese (marittimo mobile `/MM`, aereo `/AM`, prefisso nuovo) non è di nessun continente: queste pillole non la nascondono (dalla versione dopo la 1.12.0). Se non la vuoi, accendi **DXCC sconosciuti** in **Nascondi messaggi**: con **Filtri accesi** e la pillola **cluster** vale anche per gli spot del cluster.
 3. **DXCC** e **Quadrati**: per ognuno una riga **mostra solo** e una **nascondi**. DXCC per nome, per prefisso o col nome breve che si vede a destra della riga (dalla 1.11.0 «Germany» vale per «Fed. Rep. of Germany»; es. «Italy, OH, SP»), quadrati a 4 o 6 caratteri con `*` come jolly (es. «JN*, KN05, JO6*»). Dalla 1.11.0 tutte le caselle di testo dei filtri (DXCC, quadrati, parole chiave, territori) **non hanno limite di lunghezza**: prima si fermavano a 32767 caratteri senza avvisare.
-4. **Parole chiave (nominativo o parole del messaggio)**: **nascondi**, **mostra solo**, **passa sempre**, parole separate da virgole (es. «TEST, /QRP»); **guarda solo il nominativo di chi chiama** guarda solo l'inizio del nominativo di chi trasmette, in tutte e tre le liste. **nascondi** e **mostra solo** non tolgono mai del tutto le righe per te e quelle del DX in corso: vedi «Cosa passa sempre». **passa sempre** vince sulle altre due liste, sui territori, su **lavorati prima**, **nominativi <...>**, **DXCC sconosciuti** e **solo CQ/RR73/73**; dalla versione dopo la 1.12.0 vince anche su paesi, quadrati, continenti e «solo nuovi», pure per gli spot del cluster (lì conta il nominativo). Non vince sull'elenco esclusi, su **lavorati oggi**, su **non su LoTW**, sui messaggi liberi, di contest e di telemetria, né su **CQ/73**. Non vale nei contest e in Fox/Hound. In **passa sempre** scrivi nominativi interi. Per un prefisso, per esempio 9A, accendi anche **guarda solo il nominativo di chi chiama**: senza, passa anche DL9ABC. Non scriverci parole come «CQ»: passerebbero tutte le righe che le contengono, anche quelle nascoste da paesi e continenti.
+4. **Parole chiave (nominativo o parole del messaggio)**: **nascondi**, **mostra solo**, **passa sempre**, parole separate da virgole (es. «TEST, /QRP»); **guarda solo il nominativo di chi chiama** guarda solo l'inizio del nominativo di chi trasmette, in tutte e tre le liste. Anche quando **nascondi** o **mostra solo** le tolgono da Attività di banda, le righe per te si vedono sempre e quelle del DX in corso arrivano sempre all'auto-sequenza: vedi «Cosa passa sempre». **passa sempre** vince sulle altre due liste, sui territori, su **lavorati prima**, **nominativi <...>**, **DXCC sconosciuti** e **solo CQ/RR73/73**; dalla versione dopo la 1.12.0 vince anche su paesi, quadrati, continenti e «solo nuovi», pure per gli spot del cluster (lì conta il nominativo). Non vince sull'elenco esclusi, su **lavorati oggi**, su **non su LoTW**, sui messaggi liberi, di contest e di telemetria, né su **CQ/73**. Non vale nei contest e in Fox/Hound. In **passa sempre** scrivi nominativi interi. Per un prefisso, per esempio 9A, accendi anche **guarda solo il nominativo di chi chiama**: senza, passa anche DL9ABC. Non scriverci parole come «CQ»: passerebbero tutte le righe che le contengono, anche quelle nascoste da paesi e continenti.
 5. **Stazioni lavorate e ignorate**: una tabella con tre righe e tre colonne (**lavorati prima**, **lavorati oggi**, **elenco esclusi**):
    - **Nascondi**: la riga non si vede; in più la pillola **non su LoTW**;
    - **Ignora**: la riga si vede, ma la risposta automatica (W&P, «CQ:») non la sceglie. Vale in tutti i modi; dettagli nel manuale Wait and Pounce;
@@ -3177,6 +3181,7 @@ In fondo: **Ripristina** (tutti i continenti visibili; caselle di DXCC, quadrati
 - Le righe con una parola di **passa sempre**: vedi il punto 4 qui sopra.
 - Le righe **per te** (anche col nominativo base: «IZ7NLJ» se usi «IZ7NLJ/P») e quelle del **DX in corso** passano sempre i filtri della finestra.
 - Se una scelta **Nascondi** o una **parola chiave** toglie da Attività di banda una stazione che ti chiama (per esempio perché già lavorata), la vedi in Frequenza RX, e la ricevono anche l'auto-sequenza e la Multi Answer. Il W&P e «CQ: il primo» non la scelgono. Con il W&P armato quella finestra è ferma: allora la riga resta in Attività di banda (dalla versione dopo la 1.12.0; prima le parole chiave la buttavano via del tutto).
+- Una riga del **DX in corso** che non è per te (per esempio quando risponde a un altro), tolta nello stesso modo, in FT8, FT4 e FST4 si vede in Frequenza RX, perché la frequenza RX segue il DX (se spegni **La frequenza RX segue il DX se si sposta**, solo quando lui è entro 10 Hz dalla tua frequenza RX). In JT65, JT4 e JT9 si vede solo entro 10 Hz e senza le funzioni VHF. In Q65, in Hound e con il W&P armato non si vede. L'auto-sequenza la riceve sempre.
 - I filtri per tipo di messaggio non nascondono mai i messaggi col tuo nominativo.
 - Il pulsante **Bypass** li scavalca tutti: con Bypass acceso non nascondono niente nemmeno Solo LoTW, Nascondi già lavorati, continenti, territori, parole chiave e ignorati, anche se restano spuntati.
 - Nei modi meteor scatter valgono solo i paesi (DXCC mostra solo/nascondi); continenti, quadrati, «solo nuovi» e «nascondi già lavorati» non tolgono righe.
@@ -3232,6 +3237,8 @@ JTAlert, GridTracker e gli altri programmi collegati via UDP ricevono le decodif
 
 - **Non mandare via UDP le decodifiche incerte (?)**: le righe con «?» si vedono in NBMODES ma non partono via UDP;
 - **Manda via UDP solo i CQ e i messaggi per me**: partono solo CQ (e QRZ) e i messaggi col tuo nominativo; le altre decodifiche restano in NBMODES.
+
+Le righe che una scelta **Nascondi** o una **parola chiave** toglie da Attività di banda non partono via UDP, nemmeno quelle per te.
 
 ### Errori comuni
 

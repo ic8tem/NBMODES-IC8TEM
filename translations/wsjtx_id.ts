@@ -6275,7 +6275,7 @@ Kesalahan: %2 - %3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="996"/>
         <source>&amp;Erase</source>
-        <translation>&amp;Hapus</translation>
+        <translation>Hap&amp;us</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1012"/>

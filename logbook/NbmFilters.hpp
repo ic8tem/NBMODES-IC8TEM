@@ -168,22 +168,17 @@ namespace nbm
   }
 
   // IC8TEM-Claude (10/12, voce 114, regola ferma di IC8TEM: i messaggi per me non si nascondono MAI).
-  // La riga e' per me se contiene il mio nominativo (com'era prima) o una parola che, senza <> e senza
-  // prefissi/suffissi, e' il mio nominativo base: «IC8TEM/P» vede anche «K1ABC IC8TEM -10» e «<IC8TEM>».
+  // La riga e' per me se una sua parola, senza <> e senza prefissi/suffissi, e' il mio nominativo base: «IC8TEM/P»
+  // vede anche «K1ABC IC8TEM -10» e «<IC8TEM>». Dal 22/12 (voce 616, revisione) si guardano solo parole intere: a «K1AB»
+  // passavano come sue anche le righe di «K1ABC» e «OK1AB».
   inline bool addressedToMe (QString const& message, QString const& myCall,
                              QString (*baseOf) (QString const&))
   {
-    auto const me = myCall.trimmed ().toUpper ();
-    if (me.isEmpty ()) return false;
-    if (message.toUpper ().contains (me)) return true;
-    auto const myBase = baseOf (me);
+    auto const myBase = baseOf (myCall.trimmed ().toUpper ());
     if (myBase.isEmpty ()) return false;
-    static QRegularExpression const brackets {"[<>]"};
-    for (auto word : message.toUpper ().split (' ', Qt::SkipEmptyParts))
-      {
-        word.remove (brackets);
-        if (!word.isEmpty () && baseOf (word) == myBase) return true;
-      }
+    static QRegularExpression const notCall {"[^A-Z0-9/]+"};   // spazi, <>, «;», «?»
+    for (auto const& word : message.toUpper ().split (notCall, Qt::SkipEmptyParts))
+      if (baseOf (word) == myBase) return true;
     return false;
   }
 
@@ -214,6 +209,16 @@ namespace nbm
     if (!filter.forRxFrequency || line.averaged || line.alwaysShown || line.freeTextInQso) return false;
     if (line.hiddenByVisibility || line.hiddenByCqOnly) return true;
     return filter.hidesLines (line.onlyForPounce) && !accepts ();
+  }
+
+  // IC8TEM-Claude (22/12, voci 599 e 600): uno spot si toglie dall'elenco del cluster? Solo coi Filtri accesi (Bypass li spegne)
+  // e la pillola «cluster». accepts () = passa paesi, quadrati e continenti. Chi non ha un paese (/MM, prefisso nuovo) non e' di
+  // nessun continente: lo toglie «DXCC sconosciuti». alwaysPass () = una parola di «passa sempre», che vince su tutto
+  template<typename Accepts, typename AlwaysPass>
+  bool hidesClusterSpot (DecodeFilter const& filter, bool noCountry, bool hideUnknownDxcc, Accepts accepts, AlwaysPass alwaysPass)
+  {
+    if (!filter.enabled || !filter.forCluster) return false;
+    return ((noCountry && hideUnknownDxcc) || !accepts ()) && !alwaysPass ();
   }
 
   // IC8TEM-Claude (22/12, voce 576): dove va una riga che non arriva insieme al suo periodo, cioe' tardiva «(L)» o a

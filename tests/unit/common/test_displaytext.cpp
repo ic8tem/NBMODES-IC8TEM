@@ -812,18 +812,43 @@ private slots:
   void periodStartsOnce ()
   {
     nbm::PeriodStart starts;
-    QVERIFY (!starts (-1));            // riga senza ora
-    QVERIFY (starts (43200));
-    QVERIFY (!starts (43200));         // stesso periodo
-    QVERIFY (starts (43215));
-    QVERIFY (!starts (43200));         // riga arrivata tardi, dal periodo di prima
-    QVERIFY (!starts (43215));         // e quello in corso non ricomincia
-    QVERIFY (starts (43230));
-    QVERIFY (starts (86385));
-    QVERIFY (starts (0));              // mezzanotte
-    QVERIFY (!starts (86385));         // riga arrivata tardi, a cavallo della mezzanotte
-    QVERIFY (starts (15));
-    QVERIFY (starts (86400 + 15 - nbm::PeriodStart::kLateSecs));   // orologio rimesso indietro: si riparte da li'
+    auto const at = [&starts] (int secs, double tr = 15, qint64 sinceMs = 15000) {return starts.at (secs, tr, sinceMs);};
+    QVERIFY (!at (-1));                // riga senza ora
+    QVERIFY (at (43200));
+    QVERIFY (!at (43200));             // stesso periodo
+    QVERIFY (at (43215));
+    QVERIFY (!at (43200));             // riga arrivata tardi, dal periodo di prima
+    QVERIFY (!at (43215));             // e quello in corso non ricomincia
+    // il secondo canale scrive l'ora di un ping o di un clic: 12:00:17, 12:00:20, 12:00:29 sono dello stesso periodo della radio
+    for (int const ping : {43217, 43220, 43229}) QVERIFY (!at (ping));
+    QVERIFY (at (43232));              // 12:00:32: periodo nuovo, anche se la radio non ha ancora scritto
+    QVERIFY (!at (43230));
+    QVERIFY (at (86385));
+    QVERIFY (at (0));                  // mezzanotte
+    QVERIFY (!at (86385));             // riga arrivata tardi, a cavallo della mezzanotte
+    QVERIFY (at (15));
+    // orologio rimesso indietro di 2 minuti, o ricevitore riacceso il giorno dopo un po' prima dell'ora di ieri: si riparte da li'
+    QVERIFY (at (86400 + 15 - 120));
+    QVERIFY (!at (86400 + 15 - 180));
+    QVERIFY (at (86400 + 15 - 180, 15, nbm::PeriodStart::lateMs (15)));
+    // l'operatore vero misura il tempo da solo: qui sono passati pochi millisecondi
+    QVERIFY (!starts (86400 + 15 - 180, 15));
+    QVERIFY (starts (86400 + 15 - 165, 15));
+  }
+
+  // i periodi di FT4 (7,5 s) hanno l'ora troncata; un secondo canale a 30 s non ne aggiunge a una radio in Q65-60
+  void periodsOfOtherLengths ()
+  {
+    nbm::PeriodStart ft4;
+    for (int const secs : {0, 7, 15, 22, 30, 37, 45, 52, 60}) QVERIFY2 (ft4.at (secs, 7.5, 7500), qPrintable (QString::number (secs)));
+    QVERIFY (!ft4.at (52, 7.5, 7500));
+    nbm::PeriodStart q65;
+    QVERIFY (q65.at (21900, 60, 60000));    // 0605
+    QVERIFY (!q65.at (21930, 60, 30000));   // 060530, dal secondo canale
+    QVERIFY (q65.at (21960, 60, 60000));
+    QVERIFY (!q65.at (21930, 60, 60000));
+    QCOMPARE (nbm::PeriodStart::lateMs (15), qint64 {120000});
+    QCOMPARE (nbm::PeriodStart::lateMs (300), qint64 {600000});
   }
 
   // la striscia «chi mi chiama» resta kKeepPeriods periodi, che i filtri nascondano tutto il resto o niente; e un periodo di
@@ -848,12 +873,12 @@ private slots:
             return QTime {6, 5}.addSecs (15 * period).toString ("hhmmss") + QString {" -12  0.1 %1 ~  CQ DL1ABC JO62"}.arg (300 + 40 * i, 4);
           };
         QString const mine {"060500 -10  0.3  815 ~  W1AAA K1ABC FN42"};
-        display.nbmPeriodHeard (mine);
-        display.nbmPeriodLine (mine);
+        display.nbmPeriodHeard (mine, 15);
+        display.nbmPeriodLine (mine, 15);
         QVERIFY (display.displayDecodedText (DecodedText {mine}, "W1AAA", "FT8", true, logbook, "20m"));
         for (int i = 0; i < 40; ++i) display.insertText (row (0, i));
-        display.nbmPeriodHeard (row (1, 0));   // il periodo dopo comincia in cima: chi mi chiama esce dalla vista
-        display.nbmPeriodLine (row (1, 0));
+        display.nbmPeriodHeard (row (1, 0), 15);   // il periodo dopo comincia in cima: chi mi chiama esce dalla vista
+        display.nbmPeriodLine (row (1, 0), 15);
         display.insertText (row (1, 0));
         QApplication::processEvents ();
         QCOMPARE (display.nbmCallsMe ().entries ().size (), 1);
@@ -864,8 +889,8 @@ private slots:
           {
             for (int i = 0; i < 30; ++i)
               {
-                display.nbmPeriodHeard (row (p, i));
-                if (visible) display.nbmPeriodLine (row (p, i));
+                display.nbmPeriodHeard (row (p, i), 15);
+                if (visible) display.nbmPeriodLine (row (p, i), 15);
               }
             QCOMPARE (display.nbmCallsMe ().entries ().size (), p < nbm::CallsMeList::kKeepPeriods ? 1 : 0);
             QCOMPARE (display.nbmCallsMeStrip ()->isVisible (), p < nbm::CallsMeList::kKeepPeriods);

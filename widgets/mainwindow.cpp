@@ -4748,7 +4748,7 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
     }
 
   QString text = decodedtext.string().replace("<","").replace(">","");   // for Wait features
-  if (!m_nbmLateLine && !m_diskData) ui->decodedTextBrowser->nbmPeriodHeard (text);   // voce 597: prima dei filtri
+  if (!m_nbmLateLine && !m_diskData) ui->decodedTextBrowser->nbmPeriodHeard (text, m_TRperiod);   // voce 597: prima dei filtri
 
   // Filtering for MSK144
   MessageFilterLogic::FilterContext ctx;
@@ -4937,12 +4937,15 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
       // mute audible alerts when callsign is on the Ignored List for MSK144
       if (m_config.alert_Enabled() && !ui->cbBypass->isChecked() && deCall!="" && nbm_ignore_has(ignoreList, deCall)) m_muted = true;
 
-      if (!m_nbmLateLine && !m_diskData) ui->decodedTextBrowser->nbmPeriodLine (text);   // voce 597: come le righe normali
+      // voce 597: come le righe normali. Anche una riga tardiva puo' essere la prima che si vede del suo periodo, se i filtri
+      // hanno tolto le altre: con «Nuovo periodo in alto» si scriveva sotto la parte visibile
+      bool const writtenLeft = !nbmCqOnlyHides (decodedtext);
+      if (!m_diskData && writtenLeft) ui->decodedTextBrowser->nbmPeriodLine (text, m_TRperiod);
 
       // insert blank line for MSK144
       int ntime=6;
       if (!m_nbmLateLine && (m_config.insert_blank() or m_config.alert_Enabled()) && !BlankLineInserted && (text.left(ntime) != m_tBlankLine) && text.left(4).contains(four_digit_regexp) && !m_diskData) {
-        if (m_config.insert_blank () && (!hiddenLeft or m_config.filters_for_Wait_and_Pounce_only())) {
+        if (m_config.insert_blank () && writtenLeft) {
           QString band;
           if(((QDateTime::currentMSecsSinceEpoch() / 1000 - m_secBandChanged) > 4*int(m_TRperiod)/4) or m_displayBand) {
             band = ' ' + m_config.bands ()->find (m_operatingFrequency.rx ());
@@ -10197,7 +10200,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
         nbmClockDtLine (decodedtext);   // IC8TEM-Claude (17/12, voce 476): DT delle righe affidabili per l'orologio
         nbmTxGapNote (decodedtext);   // IC8TEM-Claude (10/12, voce 181): frequenze occupate, anche dalle righe nascoste
         // voce 597, seguito: il periodo conta anche se i filtri ne tolgono ogni riga
-        if (!decodeContext.diskData) ui->decodedTextBrowser->nbmPeriodHeard (line_read);
+        if (!decodeContext.diskData) ui->decodedTextBrowser->nbmPeriodHeard (line_read, decodeContext.trPeriod);
         bool const goOn = applyFiltering(decodedtext, hiddenByFilters, &classification);
         filtered = filtered || hiddenByFilters;
         if (!goOn) return;
@@ -10212,10 +10215,15 @@ void MainWindow::readFromStdout()                             //readFromStdout
         // scrive (W&P armato...), resta in Attivita' di banda. Cambia solo la vista
         bool const hiddenLeft = filtered && !nbmMineOnlyLeft (decodedtext0);
 
+        // IC8TEM-Claude (22/12, voce 597, revisione): la riga si scrivera' davvero? La finestra Filtri e «CQ/73» la tolgono piu'
+        // sotto: un periodo tutto nascosto da loro spostava la vista e scriveva il separatore, fino a vuotare il pannello
+        bool const keptLeft = !hiddenLeft || m_config.filters_for_Wait_and_Pounce_only ();
+        bool const hiddenByWindow = keptLeft && nbmFilterHides (decodedtext1);
+        bool const writtenLeft = keptLeft && !hiddenByWindow && !nbmCqOnlyHides (decodedtext1);
+
         // IC8TEM-Claude (22/12, voce 597, seguito): il periodo si conta una volta sola, anche con la riga vuota spenta o con
         // la sua prima riga nascosta: «Nuovo periodo in alto» funziona sempre, e un periodo tutto nascosto non svuota la vista
-        if (!decodeContext.diskData && (!hiddenLeft || m_config.filters_for_Wait_and_Pounce_only ()))
-          ui->decodedTextBrowser->nbmPeriodLine (line_read);
+        if (!decodeContext.diskData && writtenLeft) ui->decodedTextBrowser->nbmPeriodLine (line_read, decodeContext.trPeriod);
 
         // insert blank line, but only if not filtered and no decodes
         int ntime=6;
@@ -10225,7 +10233,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
             m_ActiveStationsWidget->clearStations();
             m_ActiveStationsWidget->displayRecentStations(ActiveStations::DisplayMode::Fox, "");
           }
-          if (SpecOp::FOX != m_specOp && (!hiddenLeft or m_config.filters_for_Wait_and_Pounce_only()) && m_config.insert_blank ()) {
+          if (SpecOp::FOX != m_specOp && writtenLeft && m_config.insert_blank ()) {
             QString band;
             if(((QDateTime::currentMSecsSinceEpoch() / 1000 - m_secBandChanged) > 4*int(m_TRperiod)/4) or m_displayBand) {
               band = ' ' + decodeContext.band;
@@ -10265,7 +10273,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
                                                 decodeContext.specOp, hiddenLeft,
                                                 m_config.filters_for_Wait_and_Pounce_only())) {
           QString distance = calculateDistanceAndBearing(decodedtext);
-          displayDecodedTextLine(decodedtext1, line_read, distance, haveFSpread, fSpread, bDisplayPoints, classification);
+          displayDecodedTextLine(decodedtext1, line_read, distance, haveFSpread, fSpread, bDisplayPoints, classification, hiddenByWindow);
           if(m_position != 0) ui->decodedTextBrowser->horizontalScrollBar()->setValue(m_position);
         }
         if (m_mode=="FT8" && ((m_multithreadFT8 && m_ft8DecoderStart<2) or m_operatingFrequency.rx ()>45000000)) earlyDecodes.append(line_read); //ft8md
@@ -10373,7 +10381,10 @@ void MainWindow::readFromStdout()                             //readFromStdout
       nbmJtdxSeqNoteDecode (decodedtext.message (), decodedtext.string ().left (6));  // voci 250-251: il DX e' vivo? sta lavorando un altro?
 
       // Reply also to averaged messages that are only displayed in the right window
-      if(m_bCallingCQ && !m_bAutoReply && for_us && m_specOp!=SpecOp::FOX && m_specOp!=SpecOp::HOUND
+      // IC8TEM-Claude (22/12, voce 616, revisione): qui passano anche le righe normali del Q65. Chi e' nascosto o «Ignora»
+      // updateRespondTarget l'ha gia' lasciato stare: niente risposta automatica nemmeno da qui. Le medie non passano dai filtri
+      bool const noAutomaticAnswer = DecodeOutputPlan::withoutAutomaticAnswer (decodedtext, filtered, ignored);
+      if(m_bCallingCQ && !m_bAutoReply && for_us && !noAutomaticAnswer && m_specOp!=SpecOp::FOX && m_specOp!=SpecOp::HOUND
           && ui->actionInclude_averaging->isVisible() && ui->actionInclude_averaging->isChecked()) {
         bool bProcessMsgNormally=autoRespondPolicy () != AutoRespondPolicy::None or
                                    (m_ActiveStationsWidget!=NULL and !m_ActiveStationsWidget->isVisible());
@@ -10523,10 +10534,10 @@ void MainWindow::readFromStdout()                             //readFromStdout
               auto const text = cm.captured (1) + (first ? cm.captured (2) : cm.captured (3)) + ' ' + cm.captured (4)
                 + ' ' + (first ? QStringLiteral ("RR73") : cm.captured (5));
               LOG_INFO ("DXpedition: messaggio composto letto come «" << text.mid (cm.captured (1).size ()).toStdString () << "»");
-              auto_sequence (DecodedText {text}, 25, 50);
+              auto_sequence (DecodedText {text}, 25, 50, noAutomaticAnswer);
             }
           else
-            auto_sequence (decodedtext, 25, 50);
+            auto_sequence (decodedtext, 25, 50, noAutomaticAnswer);
           if (!nbmRestartBefore) nbmTxSwitchLate (nbmOnAir);
         }
 
@@ -10633,9 +10644,12 @@ void MainWindow::readFromStdout()                             //readFromStdout
 //                  +/- this value of the reply to another caller
 //
 void MainWindow::auto_sequence(DecodedText const& message, unsigned start_tolerance,
-                               unsigned stop_tolerance)
+                               unsigned stop_tolerance, bool noAutomaticAnswer)
 {
-  auto const snapshot = qsoReactionSnapshot();
+  auto snapshot = qsoReactionSnapshot();
+  // IC8TEM-Claude (22/12, voce 616, revisione): m_bAutoReply resta acceso fino alla prossima Abilita TX, e chiamando di nuovo CQ
+  // rispondeva a chiunque, anche a chi e' nascosto o «Ignora». Il QSO in corso va avanti come sempre
+  if (noAutomaticAnswer) snapshot.autoReply = false;
   // NBMODES-IC8TEM (30/11): ogni messaggio indirizzato a me finisce nel registro con l'esito
   // dell'auto-sequenza, cosi' una risposta non seguita si vede nel verbose
   auto const words = message.messageWords ();
@@ -22035,9 +22049,9 @@ bool MainWindow::applyFiltering(const DecodedText& decodedtext, bool& filtered,
     }
   auto const decision = decodeFilterDecision (decodedtext, filtered, classification);
   filtered = decision.filtered;
-  // voce 616: per chi legge il registro di un tester, perche' la riga e' solo in Frequenza RX
+  // voce 616: per chi legge il registro di un tester. In che finestra finisce lo decide chi chiama
   if (decision.continueProcessing && filtered && !decision.reason.isEmpty () && !m_config.filters_for_Wait_and_Pounce_only ())
-    LOG_INFO ("Parole chiave (" << decision.reason.toStdString () << "): riga per me o del DX in corso, tolta solo da Attivita' di banda: "
+    LOG_INFO ("Parole chiave (" << decision.reason.toStdString () << "): nascosta, ma continua per auto-sequenza e Multi Answer: "
               << decodedtext.string ().simplified ().toStdString ());
   if (decision.resetPounceScores) m_autoRespondScores.reset ();
   return decision.continueProcessing;
@@ -22639,7 +22653,7 @@ QString MainWindow::calculateDistanceAndBearing(const DecodedText& decodedtext)
 
 void MainWindow::displayDecodedTextLine(const DecodedText& decodedtext, const QByteArray& line_read, const QString& distance,
                                        bool haveFSpread, float fSpread, bool bDisplayPoints,
-                                       DecodeClassification const& classification)
+                                       DecodeClassification const& classification, bool hiddenByFilters)
 {
   if (m_mode == "FT8" || m_mode == "FT4") nbmLateNoteDecode (decodedtext.message ());   // D9: righe gia' viste e storico dei nominativi
   // G4 popup 13: righe filtrate (DXCC, quadrati, continenti) solo in ALL.TXT
@@ -22648,7 +22662,8 @@ void MainWindow::displayDecodedTextLine(const DecodedText& decodedtext, const QB
   // meteor scatter saltavano anche la finestra Filtri, che l'operatore accende apposta (di serie e' spenta). Ora vale
   // anche in MSK144/FSK441/...; le righe per me e quelle del DX in corso passano sempre (nbmFilterAccepts) e «solo
   // nuovi» resta spento nei modi MS, come «nascondi gia' lavorati».
-  if (nbmFilterHides (decodedtext)) return;
+  // hiddenByFilters = nbmFilterHides (), gia' calcolato da chi chiama: sui PC lenti la ricerca del paese non si fa due volte
+  if (hiddenByFilters) return;
   bool displayed;
   if ((m_mode == "JT65" or m_mode == "JT9" or m_mode == "JT4") && m_config.DXCC()) {
     DecodedText decodedtextJT {((QString::fromUtf8(line_read.left(44).constData())) + (QString::fromUtf8(line_read.mid(62, 2).constData())))};

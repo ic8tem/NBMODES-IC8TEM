@@ -446,8 +446,9 @@ private slots:
           if (audio->currentIndex () < 0) audio->addItem ("Test");
         ui ().rig_combo_box->setCurrentText ("None");
         d.rig_params_ = d.gather_rig_data ();
-        d.accept ();
-        d.write_settings ();
+        d.setResult (QDialog::Rejected);
+        d.accept ();                          // e' l'OK a scriverle, non la prova
+        QCOMPARE (d.result (), int (QDialog::Accepted));
         for (int i = 0; i < keys.size (); ++i)
           {
             QVERIFY2 (settings_->contains (saved (keys[i])), qPrintable (keys[i]));

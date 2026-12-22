@@ -317,7 +317,7 @@ namespace DecodeOutputPlan
   // la parola che decide con «guarda solo il nominativo di chi chiama». IC8TEM-Claude (22/12, voce 617): il mittente lo legge
   // DecodedText, come nel resto del programma. Prima qui si contavano colonne e parole, e usciva «POTA» da «CQ POTA W1AW FN31»,
   // il locatore dai CQ in Q65 e FST4 da 60 s in su (ora di 4 cifre: il messaggio comincia due colonne prima) e «579» da
-  // «TU; K1ABC W9XYZ 579 PA». Vuota se il testo non dice chi parla: nessuna parola la trova
+  // «TU; K1ABC W9XYZ 579 PA». Da un testo libero puo' uscire una parola qualunque («73» da «TNX 73 GL»), come prima
   static QString callerWord(DecodedText const& message)
   {
     QString call;
@@ -391,6 +391,13 @@ namespace DecodeOutputPlan
     QString line = message.string ();
     line.replace (line.lastIndexOf ('?'), 1, ' ');
     return classifyMessageKind (DecodedText {line}) == MessageKind::FreeText;
+  }
+
+  bool withoutAutomaticAnswer(DecodedText const& message, bool filtered, bool ignored)
+  {
+    if (!filtered && !ignored) return false;
+    static QRegularExpression const continuesQso {QStringLiteral ("^(?:R|RO|R[-+]\\d+|RRR|RR73|73)$")};
+    return !continuesQso.match (parseDecodedMessage (message.message ()).exchange).hasMatch ();
   }
 
   MessageKind classifyMessageKind(DecodedText const& message)

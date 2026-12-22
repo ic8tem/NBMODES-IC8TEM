@@ -402,11 +402,21 @@ int nbm::callsMeLineSecs (QString const& text)
   return h * 3600 + m * 60 + s;
 }
 
+static qint64 nbmPeriodMs (double trPeriod)
+{
+  return qMax<qint64> (1000, qint64 (std::lround (trPeriod * 1000.0)));
+}
+
+qint64 nbm::periodStartMs (int secs, double trPeriod)
+{
+  auto const tr = nbmPeriodMs (trPeriod);
+  return (qint64 (secs) * 1000 + 999) / tr * tr;
+}
+
 QList<nbm::CallsMeEntry> nbm::callsMeLastPeriod (QList<CallsMeEntry> const& entries, int nowSecs, double trPeriod)
 {
-  // in millisecondi: FT4 ha periodi di 7,5 s e l'ora della riga e' troncata al secondo (074607 = 07:46:07,5)
-  qint64 const tr = qMax<qint64> (1000, qint64 (std::lround (trPeriod * 1000.0)));
-  auto const start = [tr] (int secs) {return (qint64 (secs) * 1000 + 500) / tr * tr;};
+  auto const tr = nbmPeriodMs (trPeriod);
+  auto const start = [trPeriod] (int secs) {return periodStartMs (secs, trPeriod);};
   auto const age = [nowSecs] (qint64 ms) {return ((qint64 (nowSecs) * 1000 - ms) % 86400000 + 86400000) % 86400000;};
   // inizio del periodo piu' recente fra le righe (vicino ad «adesso», anche a cavallo della mezzanotte)
   qint64 newest {-1};
@@ -1385,17 +1395,17 @@ void DisplayText::extend_vertical_scrollbar (int min, int max)
     }
 }
 
-void DisplayText::nbmPeriodHeard (QString const& line)
+void DisplayText::nbmPeriodHeard (QString const& line, double trPeriod)
 {
-  if (!m_nbmPeriodHeard (nbm::callsMeLineSecs (line))) return;
+  if (!m_nbmPeriodHeard (nbm::callsMeLineSecs (line), trPeriod)) return;
   int const before = m_nbmCallsMe.entries ().size ();
   m_nbmCallsMe.expire (++m_nbmPeriodCount);
   if (m_nbmCallsMe.entries ().size () != before) nbmUpdateCallsMeStrip ();   // se il periodo e' tutto nascosto non la ridisegna nessuno
 }
 
-void DisplayText::nbmPeriodLine (QString const& line)
+void DisplayText::nbmPeriodLine (QString const& line, double trPeriod)
 {
-  if (m_nbmPeriodStart (nbm::callsMeLineSecs (line))) nbmPeriodView ();
+  if (m_nbmPeriodStart (nbm::callsMeLineSecs (line), trPeriod)) nbmPeriodView ();
 }
 
 void DisplayText::new_period ()

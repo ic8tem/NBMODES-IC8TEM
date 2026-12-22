@@ -601,27 +601,80 @@ bool WaitFeaturesApplicationTestController::correctionScenarios ()
                   && rxFrequency.contains ("K1ABC W1AW R-10") && !band.contains ("K1ABC W1AW R-10")
                   && enableTxIs (true) && window_->m_ntx == 4,
                   "The show only list dropped a line for me.")) return false;
+
+    // con Abilita TX gia' accesa l'attesa della risposta resta fuori: qui il QSO lo porta avanti solo l'auto-sequenza
+    if (!startReception ("FT8", "the keyword lists leave the auto sequence alone")) return false;
+    window_->ui->cbAutoSeq->setVisible (true);
+    window_->ui->cbAutoSeq->setEnabled (true);
+    window_->auto_tx_mode (true);
+    window_->m_config.set_keyword_filters (onlyCq);
+    record ("K1ABC W1AW R-10");
+    int const afterReport = window_->m_ntx;
+    record ("TNX 73 GL");
+    int const afterFreeText = window_->m_ntx;
+    window_->m_config.set_keyword_filters (words);
+    if (!require (afterReport == 4 && afterFreeText == 5 && !window_->m_waitReplyAttempt,
+                  QString {"The auto sequence lost a hidden line: Tx%1 after the report, Tx%2 after the free text."}
+                    .arg (afterReport).arg (afterFreeText))) return false;
+
+    // voce 616 (revisione): in Q65 con le medie accese al mio CQ rispondeva un altro punto del programma, che i filtri non li guardava
+    if (!startReception ("Q65", "CQ: First does not answer a caller the keywords hide, Q65 averaging on")) return false;
+    auto * const averaging = window_->ui->actionInclude_averaging;
+    bool const wasVisible = averaging->isVisible ();
+    bool const wasChecked = averaging->isChecked ();
+    averaging->setVisible (true);
+    averaging->setChecked (true);
+    selectPolicy (AutoRespondPolicy::First);
+    window_->m_QSOProgress = QsoProgress::Calling;
+    window_->m_bCallingCQ = true;
+    window_->setTxMsg (6);
+    window_->auto_tx_mode (true);
+    auto notW9 = words;
+    notW9.blacklisted = true;
+    notW9.black = QStringList {"W9XYZ"};
+    window_->m_config.set_keyword_filters (notW9);
+    record ("K1ABC W9XYZ EN37");
+    QString const hiddenPartner = window_->m_hisCall;
+    window_->m_config.set_keyword_filters (words);
+    bool const next = nextReception ();
+    if (next) record ("K1ABC W9XYZ EN37");
+    QString const shownPartner = window_->m_hisCall;
+    averaging->setChecked (wasChecked);
+    averaging->setVisible (wasVisible);
+    if (!next) return false;
+    if (!require (hiddenPartner == "W1AW" && shownPartner == "W9XYZ",
+                  "The Q65 answer to my CQ was wrong: " + hiddenPartner + " while hidden, " + shownPartner + " after.")) return false;
   }
 
-  // voce 597, seguito: la striscia «chi mi chiama» resta 4 periodi. Qui i filtri nascondono tutte le altre righe: con la riga
-  // vuota accesa ognuna contava come un periodo, con la riga vuota spenta i periodi non si contavano mai
+  // voce 597: la striscia «chi mi chiama» resta 4 periodi, comunque i filtri tolgano le altre righe. Con la riga vuota accesa ogni riga
+  // tolta da «Nascondi» contava come un periodo; con la riga vuota spenta, o con le parole chiave, i periodi non si contavano. Un
+  // periodo tutto nascosto non scrive niente in Attivita' di banda, nemmeno il separatore
   {
+    enum class By {FiltersWindow, HideAsia, ShowOnly};
     QScopedValueRollback<nbm::DecodeFilter> const keepFilter {window_->m_nbmFilter};
+    auto * const hideAsia = window_->ui->actionHideAS;
+    bool const wasHidden = hideAsia->isChecked ();
+    auto const words = window_->m_config.keyword_filters ();
+    auto onlyW1 = words;
+    onlyW1.whitelisted = true;
+    onlyW1.white = QStringList {"W1AW"};
     auto const inStrip = [this] {
       auto const& callers = window_->ui->decodedTextBrowser->nbmCallsMe ().entries ();
       return std::any_of (callers.begin (), callers.end (), [] (nbm::CallsMeEntry const& e) {return e.sender == "W1AW";});
     };
-    for (bool const blank : {false, true}) {   // si finisce con la scelta di serie
-      if (!startReception ("FT8", blank ? "a caller stays in the strip for four periods, blank line on"
-                                        : "a caller stays in the strip for four periods, blank line off")) return false;
-      if (!setOption ("insert_blank_check_box", blank)) return false;
+    auto const hiddenPeriods = [&] (By by, bool blank, int hour) {
+      if (!startReception ("FT8", QString {"a caller stays in the strip for four periods, blank line %1, hidden by %2"}
+                                    .arg (blank ? "on" : "off").arg (int (by)))) return false;
       window_->m_nbmFilter = nbm::DecodeFilter {};
-      window_->m_nbmFilter.enabled = true;
+      window_->m_nbmFilter.enabled = by == By::FiltersWindow;
       window_->m_nbmFilter.continents = QSet<QString> {"EU", "NA", "SA", "AF", "OC", "AN"};
-      window_->m_dateTimeSeqStart = QDateTime {QDate {2026, 11, 8}, QTime {blank ? 20 : 18, 0}, Qt::UTC};
+      hideAsia->setChecked (by == By::HideAsia);
+      window_->m_config.set_keyword_filters (by == By::ShowOnly ? onlyW1 : words);
+      window_->m_dateTimeSeqStart = QDateTime {QDate {2026, 11, 8}, QTime {hour, 0}, Qt::UTC};
       if (!nextReception ()) return false;
       record ("K1ABC W1AW R-10");
       if (!require (inStrip (), "A station calling me did not reach the strip.")) return false;
+      auto const written = window_->ui->decodedTextBrowser->toPlainText ();
       for (int period = 1; period <= nbm::CallsMeList::kKeepPeriods; ++period) {
         if (!nextReception ()) return false;
         for (auto const * call : {"JA1ABC", "JA2ABC", "JA3ABC", "JA4ABC", "JA5ABC"})
@@ -629,7 +682,18 @@ bool WaitFeaturesApplicationTestController::correctionScenarios ()
         if (!require (inStrip () == (period < nbm::CallsMeList::kKeepPeriods),
                       QString {"The strip was wrong after %1 periods of hidden lines."}.arg (period))) return false;
       }
+      return require (window_->ui->decodedTextBrowser->toPlainText () == written,
+                      "Hidden periods wrote something in Band Activity.");
+    };
+    int hour = 13;
+    bool good = true;
+    for (bool const blank : {false, true}) {   // si finisce con la scelta di serie
+      good = good && setOption ("insert_blank_check_box", blank);
+      for (By const by : {By::FiltersWindow, By::HideAsia, By::ShowOnly}) good = good && hiddenPeriods (by, blank, hour++);
     }
+    hideAsia->setChecked (wasHidden);
+    window_->m_config.set_keyword_filters (words);
+    if (!good) return false;
   }
 
   if (!startReception ("FT8", "a rejected current-period First candidate remains eligible")) return false;
