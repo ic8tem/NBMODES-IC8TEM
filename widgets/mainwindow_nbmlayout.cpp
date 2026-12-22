@@ -3285,20 +3285,34 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           }
         // parametri del modo (Tx, frecce, Rx, Rapporto) su due righe nella scheda stretta (voce 320), ma su una se entrano
         // accanto a frequenza, DX e Tx1-Tx6 affiancati: a destra restava mezza scheda vuota
-        if (tight)   // altrove decide nbmSetCardCompact
-        {
-          bool two = true;
-          if (wide && m.modeForm && m.infoRowW)
-            {
-              int need = 0, n = 0;
-              for (int i = 0; i < m.modeForm->count (); ++i)
-                if (auto * it = m.modeForm->itemAt (i))
-                  if (!it->isEmpty ()) {need += it->minimumSize ().width (); ++n;}
-              need += std::max (0, m.modeForm->horizontalSpacing ()) * std::max (0, n - 1);
-              if (need + 60 <= nbmMeasureMinWidth (m.infoRowW)) two = false;   // 60: rientro del riquadro e margini
-            }
-          nbm::card::regridForm (m.modeForm, two, 5);
-        }
+        // IC8TEM-Claude (22/12, voce 554, IW1ACL: «troppo spazio perso nella gui principale»): nella scheda stretta le righe dei
+        // comandi erano sempre spezzate (casella «Blocca la Freq Tx» da sola, «Menu'» da solo, Log QSO e gli altri sotto
+        // Auto Seq) anche quando accanto c'era posto: tre righe in meno per le decodifiche. Si confronta con il minimo
+        // che la riga di Tx1-Tx6 impone comunque alla scheda, mai con la larghezza vera: la scheda non diventa piu'
+        // larga e il separatore resta libero come prima
+        bool const rowsFit = m.volLevel >= 4 && !m.mshvView;   // altrove decide nbmSetCardCompact
+        if (rowsFit && m.infoRowW)
+          {
+            int const avail = nbmMeasureMinWidth (m.infoRowW) - 60;   // 60: rientro del riquadro e margini
+            if (m.modeForm && m.modePanelLayout)
+              {
+                int checks = 0;
+                for (int i = 0; i < m.modePanelLayout->count (); ++i)
+                  if (auto * it = m.modePanelLayout->itemAt (i))
+                    if (it->widget () != m.modeForm->parentWidget ()) checks += nbm::card::itemNeed (it);
+                auto const fit = nbm::card::modeRows (avail, checks, nbm::card::formNeed (m.modeForm, false, 5),
+                                                      nbm::card::formNeed (m.modeForm, true, 5), std::max (0, m.modePanelLayout->spacing ()));
+                auto const d = fit.beside ? QBoxLayout::LeftToRight : QBoxLayout::TopToBottom;
+                if (m.modePanelLayout->direction () != d) m.modePanelLayout->setDirection (d);
+                nbm::card::regridForm (m.modeForm, fit.twoRows, 5);
+              }
+            // «Menu'» in testa ai pulsanti dopo «Genera messaggi standard»; poi tutti sulla riga di Auto Seq, se entrano
+            if (m.cmdRow3 && m.cmdRow3->indexOf (ui->cbMenus) >= 0) nbmMoveInto (ui->cbMenus, m.cmdRow2b, 0);
+            int const all = nbm::card::itemNeed (m.cmdRow2) + nbm::card::itemNeed (m.cmdRow2b) + 2 * std::max (0, m.cmdRow2->spacing ());
+            nbm::card::splitRow (m.cmdRow2, m.cmdRow2b, ui->genStdMsgsPushButton, nbmCmdOrder (), all > avail);
+          }
+        else if (m.cmdRow3 && m.cmdRow2 && m.cmdRow2b && (m.cmdRow2->indexOf (ui->cbMenus) >= 0 || m.cmdRow2b->indexOf (ui->cbMenus) >= 0))
+          nbmMoveInto (ui->cbMenus, m.cmdRow3, 0);
         // margini e spaziature un po' piu' stretti nelle varianti basse (circa 35 px in meno)
         bool const two = m.tall >= 1 || tight;   // 13/12: anche la scheda stretta a tutta altezza
         int const sp = two ? 6 : 10;
@@ -3415,7 +3429,13 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
             if (row1->indexOf (cqGroup) < 0) row1->addLayout (cqGroup);
             cqGroup->addItem (it);
           }
-        else row1->addItem (it);
+        else
+          {
+            // voce 554: la molla verticale di WSJT-X (20x40) nella riga in fila la teneva alta 40 px: ~20 px vuoti sempre
+            if (auto * sp = it->spacerItem ())
+              if (sp->expandingDirections () & Qt::Vertical) sp->changeSize (0, 0, QSizePolicy::Fixed, QSizePolicy::Fixed);
+            row1->addItem (it);
+          }
       }
     if (row1->indexOf (cqGroup) < 0) row1->insertLayout (0, cqGroup);   // non dovrebbe succedere: resta vuoto
     row1->addStretch (1);
@@ -6326,7 +6346,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     ui->menuHelp->insertAction (ui->menuHelp->actions ().value (0), act);
     connect (act, &QAction::triggered, this, [this] {nbmRunSelfTest (true);});
     if (m_settings->value ("NBM/SelfTestVersion").toString () != QStringLiteral (NBM_VERSION_STR)
-        && !(QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI")))
+        && !(QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI"))
+        && !(QStandardPaths::isTestModeEnabled () && qEnvironmentVariableIsSet ("NBM_SPACE_CHECK")))   // voce 554: il suo avviso falsa le misure
       QTimer::singleShot (8000, this, [this] {nbmRunSelfTest (false);});
   }
 
@@ -6799,6 +6820,99 @@ void MainWindow::nbmApplyTooltips ()
                       .arg (below ? QStringLiteral ("sotto il titolo") : QStringLiteral ("accanto al titolo"));
                     (*step) (i + 1);
                   });
+              });
+          };
+        (*step) (0);
+      });
+
+  // IC8TEM-Claude (22/12, voce 554, IC8TEM: «iw1acl segnala su linux e mac troppo spazio perso nella gui principale»): prova
+  // senza schermo (ctest test_wsjtx_space_*). NBM_TEST_GUI + NBM_SPACE_CHECK=<file.txt>: vista normale a NBM_SPACE_CHECK_SIZE,
+  // con i pulsanti delle bande e senza. La riga delle bande c'e' solo se ha pulsanti; i campi della scheda sono alti almeno
+  // quanto il testo; nessun comando tagliato; nessuna barra di scorrimento nella scheda; la riga «Tx/Rx» senza vuoti sopra e
+  // sotto; in Frequenza RX almeno NBM_SPACE_CHECK_ROWS righe. Scrive OK/ERRORE ed esce con 1 se qualcosa non va.
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_SPACE_CHECK"))
+    QTimer::singleShot (6000, this, [this] {
+        int w = 1366, h = 768;
+        auto const sz = qEnvironmentVariable ("NBM_SPACE_CHECK_SIZE").split (QLatin1Char ('x'));
+        if (sz.size () == 2 && sz[0].toInt () > 0 && sz[1].toInt () > 0) {w = sz[0].toInt (); h = sz[1].toInt ();}
+        if (isMaximized ()) showNormal ();
+        resize (w, h);
+        if (m_nbmMock && m_nbmMock->viewNormalAct && !m_nbmMock->viewNormalAct->isChecked ()) m_nbmMock->viewNormalAct->trigger ();
+        auto lines = std::make_shared<QStringList> ();
+        auto errors = std::make_shared<int> (0);
+        auto step = std::make_shared<std::function<void (int)>> ();
+        *step = [this, w, h, lines, errors, step] (int pass) {
+            if (pass >= 3)
+              {
+                *lines << QStringLiteral ("errori: %1").arg (*errors);
+                QFile f {qEnvironmentVariable ("NBM_SPACE_CHECK")};
+                if (f.open (QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text))
+                  f.write ((lines->join (QLatin1Char ('\n')) + QLatin1Char ('\n')).toUtf8 ());
+                QCoreApplication::exit (*errors ? 1 : 0);
+                return;
+              }
+            // terzo giro: dalla MSHV di nuovo alla normale (le righe dei comandi si disfano e si rifanno), pulsanti accesi
+            bool const bandsOn = pass != 1;
+            if (pass == 2 && m_nbmMock && m_nbmMock->viewMshvAct && m_nbmMock->viewNormalAct)
+              {
+                m_nbmMock->viewMshvAct->trigger ();
+                QTimer::singleShot (2500, this, [this] {if (m_nbmMock) m_nbmMock->viewNormalAct->trigger ();});
+              }
+            if (ui->actionBand_Buttons->isChecked () != bandsOn) ui->actionBand_Buttons->trigger ();
+            if (width () != w || height () != h) resize (w, h);
+            // gli avvisi dei test di collaudo e dell'audio che manca (configurazione di prova nuova) toglierebbero righe alle
+            // decodifiche; uscendo dalla MSHV la finestra puo' restare alta quanto quella vista: la si rimette alla misura
+            QTimer::singleShot (pass == 2 ? 5500 : 2500, this, [this, w, h] {
+                if (m_nbmMock && m_nbmMock->errorBanner) m_nbmMock->errorBanner->hide ();
+                if (width () != w || height () != h) resize (w, h);
+              });
+            QTimer::singleShot (pass == 2 ? 8000 : 5000, this, [this, w, h, lines, errors, step, pass, bandsOn] {
+                auto check = [&] (bool ok, QString const& what) {
+                    if (!ok) ++*errors;
+                    *lines << (ok ? QStringLiteral ("OK     ") : QStringLiteral ("ERRORE ")) + what;
+                  };
+                if (!m_nbmMock || !m_nbmMock->qsoCard || !m_nbmMock->qsoScroll) {check (false, QStringLiteral ("scheda dei comandi assente")); (*step) (3); return;}
+                auto& mk = *m_nbmMock;
+                *lines << QStringLiteral ("-- %1x%2 (finestra %3x%4), pulsanti delle bande %5: carattere %6 %7 pt, compattazione %8, variante %9")
+                  .arg (w).arg (h).arg (width ()).arg (height ()).arg (bandsOn ? QStringLiteral ("accesi") : QStringLiteral ("spenti"))
+                  .arg (qApp->font ().family ()).arg (qApp->font ().pointSizeF ()).arg (mk.compact).arg (mk.tall);
+                check (width () == w && height () == h, QStringLiteral ("finestra %1x%2, chiesta %3x%4").arg (width ()).arg (height ()).arg (w).arg (h));
+                // la misura vera del testo la da' il foglio di stile, non qApp->font (): una etichetta della scheda
+                *lines << QStringLiteral ("       etichetta «Tx»: %1 %2 pt").arg (m_txFrequencyLabel ? m_txFrequencyLabel->font ().family () : QString {}).arg (m_txFrequencyLabel ? m_txFrequencyLabel->font ().pointSizeF () : -1);
+                check (ui->cbMenus->isVisible () && !ui->cbMenus->visibleRegion ().isEmpty (), QStringLiteral ("«Menu'» visibile"));
+                check (!ui->ignoreButton->isVisible () || ui->ignoreButton->width () >= ui->ignoreButton->fontMetrics ().horizontalAdvance (ui->ignoreButton->text ().remove (QLatin1Char ('&'))) + 4,
+                       QStringLiteral ("«Ignora» largo %1 px").arg (ui->ignoreButton->width ()));
+                auto * strip = findChild<QWidget *> (QStringLiteral ("nbmBandStrip"));
+                int bands = 0;
+                if (strip)
+                  for (auto * b : strip->findChildren<QPushButton *> ())
+                    if (!b->isHidden () && b->objectName () != QLatin1String ("nbmStatusButton")) ++bands;
+                check (strip && (bands > 0) == bandsOn && (!strip->isVisible () || bands > 0),
+                       QStringLiteral ("riga delle bande %1, pulsanti %2").arg (strip && strip->isVisible () ? QStringLiteral ("visibile") : QStringLiteral ("nascosta")).arg (bands));
+                QStringList low;
+                for (auto * f : mk.qsoCard->findChildren<QWidget *> ())
+                  // la casella dentro una tendina (Tx5) perde il bordo della tendina: 2 px in meno non tagliano le lettere
+                  if ((qobject_cast<QLineEdit *> (f) || qobject_cast<QAbstractSpinBox *> (f)) && f->isVisible ()
+                      && f->height () < f->fontMetrics ().height () - (qobject_cast<QComboBox *> (f->parentWidget ()) ? 2 : 0))
+                    low << QStringLiteral ("%1/%2(%3<%4)").arg (f->parentWidget () ? f->parentWidget ()->objectName () : QString {}, f->objectName ()).arg (f->height ()).arg (f->fontMetrics ().height ());
+                check (low.isEmpty (), QStringLiteral ("campi schiacciati: %1").arg (low.isEmpty () ? QStringLiteral ("nessuno") : low.join (QLatin1Char (' '))));
+                auto const cut = nbm::card::clipped (mk.qsoCard);
+                check (cut.isEmpty (), QStringLiteral ("comandi tagliati: %1").arg (cut.isEmpty () ? QStringLiteral ("nessuno") : cut.join (QLatin1Char (' '))));
+                check (!mk.qsoScroll->verticalScrollBar ()->isVisible () && !mk.qsoScroll->horizontalScrollBar ()->isVisible (),
+                       QStringLiteral ("barra di scorrimento della scheda: contenuto %1 px, vista %2 px")
+                         .arg (mk.qsoScroll->widget () ? mk.qsoScroll->widget ()->height () : -1).arg (mk.qsoScroll->viewport ()->height ()));
+                // altezza della riga dei parametri del modo contro quella del suo comando piu' alto, per riga
+                auto * form = findChild<QWidget *> (QStringLiteral ("modeParameterForm"));
+                auto * panel = findChild<QWidget *> (QStringLiteral ("modeParameterPanel"));
+                int const spare = panel && form ? panel->height () - panel->sizeHint ().height () : -1;
+                check (panel && spare <= 4, QStringLiteral ("vuoto nella riga Tx/Rx: %1 px").arg (spare));
+                QFontMetrics const fm {ui->decodedTextBrowser2->contentFont ()};
+                int const rows = ui->decodedTextBrowser2->viewport ()->height () / std::max (1, fm.lineSpacing ());
+                int const rowsBand = ui->decodedTextBrowser->viewport ()->height () / std::max (1, fm.lineSpacing ());
+                check (rows >= qEnvironmentVariableIntValue ("NBM_SPACE_CHECK_ROWS"),
+                       QStringLiteral ("Frequenza RX %1 righe, Attivita' di banda %2 righe larghe %3 px; scheda %4x%5")
+                         .arg (rows).arg (rowsBand).arg (ui->decodedTextBrowser->viewport ()->width ()).arg (mk.qsoCard->width ()).arg (mk.qsoCard->height ()));
+                (*step) (pass + 1);
               });
           };
         (*step) (0);
@@ -12863,6 +12977,7 @@ void MainWindow::nbmFitMainArrangement ()
   }
   QString const key = keyBase + (mk.msCard.side ? QStringLiteral ("|ms") : QStringLiteral ("|-"))
       + (mk.listenRow && !mk.listenRow->isHidden () ? QStringLiteral ("|ascolto") : QString {})   // voce 407
+      + (m_nbmCqDirCombo && !m_nbmCqDirCombo->isHidden () ? QStringLiteral ("|cq-dir") : QString {})   // voce 554: conta nella riga di Auto Seq
       + (mk.volsAsideOk () ? QStringLiteral ("|volumi-a-parte") : QString {});   // voce 523: scheda misurata senza volumi
   int const huge = std::numeric_limits<int>::max () / 4;
   // IC8TEM-Claude (12/12, voce 322, revisione delle foto della voce 321): le misure valgono per modo/pagina/carattere/vista,
@@ -13475,8 +13590,9 @@ void MainWindow::nbmFitMainArrangement ()
       });
   bool const column = colOk && tall < 2 && !mk.msCard.side;
   mk.bandNarrow = narrow;   // IC8TEM-Claude (5/12, scelta disposizione): prima di spostare la scheda (minimo della banda)
+  bool const columnWas = mk.txColumn;
   nbmSetMainArrangement (right, column);
-  if (changed && mk.placeVolRows) mk.placeVolRows ();   // 13/12 (revisione): con Tx1-Tx6 gia' al loro posto, come nella misura
+  if ((changed || columnWas != mk.txColumn) && mk.placeVolRows) mk.placeVolRows ();   // 13/12 (revisione): con Tx1-Tx6 gia' al loro posto, come nella misura
   // IC8TEM-Claude (4/12, layout banda a tutta altezza): il minimo del pannello segue il carattere
   // delle decodifiche anche se cambia dopo il passaggio a tutta altezza
   // IC8TEM-Claude (4/12, layout 1.3.13): anche nella classica l'Attivita' di banda non scende sotto una
@@ -13812,6 +13928,17 @@ void MainWindow::nbmPlaceSideExtra (NbmMockup& mk, bool volsSide)
   // niente riga di registro: nbmFitMainArrangement prova i livelli uno dopo l'altro e qui si passa molte volte
 }
 
+// I pulsanti della riga di Auto Seq dopo «Genera messaggi standard», nell'ordine: quelli che nella scheda stretta vanno sulla
+// seconda riga. «Menu'» ne fa parte solo quando placeVolRows ce l'ha portato (voce 554); splitRow sposta solo chi c'e'
+QList<QWidget *> MainWindow::nbmCmdOrder () const
+{
+  auto const& mk = *m_nbmMock;
+  return {ui->cbMenus,
+          mk.qsoCard ? mk.qsoCard->findChild<QPushButton *> (QStringLiteral ("nbmMsMacrosButton")) : nullptr,
+          m_nbmCqDirCombo.data (),   // voce 529: il CQ selettivo segue «Macro»
+          ui->logQSOButton, ui->EraseButton, ui->ignoreButton, ui->ClrAvgButton, ui->sbEchoAvg};
+}
+
 void MainWindow::nbmSetCardCompact (int level)
 {
   // IC8TEM-Claude (4/12, layout 1.3.13): scheda dei comandi piu' stretta senza togliere nulla
@@ -13955,7 +14082,9 @@ void MainWindow::nbmSetCardCompact (int level)
   // comandi piu' stretti: due gruppi messi in colonna invece che in fila
   // voce 95: con i comandi a destra di Tx1-Tx6 si stringono gia' dal livello 1 (i volumi non si spostano)
   auto const dir = level >= (mk.msCard.side ? 1 : 3) ? QBoxLayout::TopToBottom : QBoxLayout::LeftToRight;
-  if (mk.modePanelLayout && mk.modePanelLayout->direction () != dir) mk.modePanelLayout->setDirection (dir);
+  // voce 554: nella scheda stretta della vista normale decide placeVolRows (qui le righe andrebbero avanti e indietro a ogni misura)
+  bool const rowsFit = level >= 4 && !mk.mshvView && mk.placeVolRows;
+  if (!rowsFit && mk.modePanelLayout && mk.modePanelLayout->direction () != dir) mk.modePanelLayout->setDirection (dir);
   // voce 407: nella scheda stretta (4) il resto della riga va a capo, quindi Auto Seq e risposta al CQ stanno di fianco:
   // una sopra l'altra la riga non le dava altezza e la tendina «CQ» si riduceva a un filo
   auto const seqDir = level >= 4 ? QBoxLayout::LeftToRight : dir;
@@ -13963,12 +14092,8 @@ void MainWindow::nbmSetCardCompact (int level)
   // IC8TEM-Claude (11/12, voce 320): scheda stretta, le due righe dei comandi piu' larghe vanno a capo. Si chiama
   // anche per gli altri livelli: rimette tutto com'era (e l'ordine dei pulsanti, se una vista li aveva prestati)
   bool const narrow = level >= 4;
-  nbm::card::splitRow (mk.cmdRow2, mk.cmdRow2b, ui->genStdMsgsPushButton,
-                       {mk.qsoCard->findChild<QPushButton *> (QStringLiteral ("nbmMsMacrosButton")),
-                        m_nbmCqDirCombo.data (),   // voce 529: il CQ selettivo segue «Macro»
-                        ui->logQSOButton, ui->EraseButton,
-                        ui->ignoreButton, ui->ClrAvgButton, ui->sbEchoAvg}, narrow);
-  nbm::card::regridForm (mk.modeForm, narrow, 5);   // (scheda stretta della vista normale: l'ultima parola e' di placeVolRows)
+  if (!rowsFit) nbm::card::splitRow (mk.cmdRow2, mk.cmdRow2b, ui->genStdMsgsPushButton, nbmCmdOrder (), narrow);
+  if (!rowsFit) nbm::card::regridForm (mk.modeForm, narrow, 5);   // (scheda stretta della vista normale: l'ultima parola e' di placeVolRows)
   // voce 321: Tx CQ / Rientro CQ / SWL su una riga propria (in MSK144 la riga 1 era la piu' larga della scheda)
   nbm::card::moveItem (mk.cmdRow1, mk.cmdRow1b, mk.cqGroup, 0, narrow);   // Tx, sottomodo, frecce, F Tol, deriva | Rx, Rapporto, opzioni, T/R, sync
   // IC8TEM-Claude (12/12, voce 322, IC8TEM: «correggi anche il tedesco a 1024»): in tedesco i pulsanti grandi
@@ -14042,7 +14167,7 @@ void MainWindow::nbmSetCardCompact (int level)
   mk.compact = level;
   nbmPlaceSideExtra (mk, want == 2 || want == 3 || want == 4);   // voce 111; voce 320: restano sotto i volumi anche sotto Tx1-Tx6; voce 523: e nella colonna
   if (want != 4 && mk.wrapSideWd) mk.wrapSideWd (false);   // IC8TEM-Claude (19/12, voce 536, IK0NHT): fuori dalla colonna Watchdog TX non va a capo
-  if (want == 3 && mk.placeVolRows) mk.placeVolRows ();   // 13/12: i comandi appena arrivati sotto i volumi (scheda stretta)
+  if ((want == 3 || rowsFit) && mk.placeVolRows) mk.placeVolRows ();   // 13/12: i comandi appena arrivati sotto i volumi (scheda stretta)
   mk.qsoCard->updateGeometry ();
 }
 

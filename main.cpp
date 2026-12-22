@@ -63,6 +63,7 @@
 #include "widgets/displaytext.h"
 #include <cstring>
 #include "widgets/NbmTheme.hpp"
+#include "widgets/NbmUiMetrics.hpp"   // IC8TEM-Claude 22/12 voce 554: margini compatti uguali sui tre sistemi
 #include "widgets/NbmToolTipWrap.hpp"   // IC8TEM-Claude 9/12 voce 88: fumetti su piu' righe
 #include "widgets/NbmWheelGuard.hpp"     // IC8TEM-Claude 10/12 voce 113: rotella su caselle e tendine solo dopo un clic
 #include "MetaDataRegistry.hpp"
@@ -646,6 +647,9 @@ int main(int argc, char *argv[])
   // revisione: il menu Vista scrive lo stesso file letto qui (le prove automatiche accendono il modo prova dopo)
   a.setProperty ("nbmFontTestMode", test_mode_requested (argc, argv));
 #endif
+  // IC8TEM-Claude (22/12, voce 554, IW1ACL: «troppo spazio perso» su Linux e Mac): margini, spazi e barre compatti come su
+  // Windows, qualunque sia lo stile del sistema; prima dei fogli di stile, che si appoggiano a questo stile
+  nbm::uimetrics::install (a, test_mode_requested (argc, argv));
   nbm::installToolTipWrap (&a);   // IC8TEM-Claude 9/12 voce 88: fumetti lunghi a capo in tutto il programma
   nbm::installWheelGuard (&a);     // IC8TEM-Claude 10/12 voce 113: rotella su caselle e tendine solo dopo un clic
   bool startup_smoke_test {false};
@@ -1700,6 +1704,7 @@ int main(int argc, char *argv[])
           {
             font = original_font;
           }
+        font = nbm::portableUiFont (font);   // voce 554: MS Shell Dlg 2 esiste solo su Windows
 
         // 1/12: chi aveva acceso lo stile scuro di WSJT-X e non ha mai scelto un tema NBMODES parte con il tema Notte
         if (!multi_settings.settings ()->contains ("NBM/Theme")

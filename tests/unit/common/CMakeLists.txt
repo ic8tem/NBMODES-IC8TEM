@@ -672,6 +672,14 @@ set_tests_properties (test_nbm_jtdx_tx_rows PROPERTIES
   ENVIRONMENT "${_nbm_jtdx_env}"
   TIMEOUT 60)
 
+# IC8TEM-Claude (22/12, voce 554, IW1ACL): spazio perso su Linux e Mac: carattere, margini, riga delle bande, righe dei comandi
+add_executable (test_nbm_ui_space test_nbm_ui_space.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmStrips.cpp ${CMAKE_SOURCE_DIR}/Logger.cpp)
+target_include_directories (test_nbm_ui_space PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_ui_space wsjt_qt wsjt_cxx Qt5::Widgets Qt5::Test Boost::log_setup)
+set_target_properties (test_nbm_ui_space PROPERTIES AUTOMOC ON)
+add_test (NAME test_nbm_ui_space COMMAND test_nbm_ui_space)
+set_tests_properties (test_nbm_ui_space PROPERTIES ENVIRONMENT "${_nbm_jtdx_env}" TIMEOUT 60)
+
 # IC8TEM-Claude (19/12, voce 530, IT9SVJ): pulsanti e campi della finestra principale alti quanto il testo piu' poco
 # (non un minimo fisso), mai sotto 20 px, anche a scala 125% e 150%
 add_executable (test_nbm_button_height test_nbm_button_height.cpp)
