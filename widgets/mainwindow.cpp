@@ -5560,6 +5560,19 @@ void MainWindow::on_actionAbout_triggered()                  //Display "About"
 }
 
 
+// voce 520: finite le ripetizioni senza risposta (NBM/AutoSeqRepeats, «poi CQ» spento) la TX si ferma come col watchdog
+// (Abilita TX spento, il DX resta: osservazione O10); nel registro c'e' il motivo vero
+void MainWindow::nbmRepeatLimitStop (QString const& message, int repeats)
+{
+  LOG_INFO ("TX: \"" << message.simplified ().toStdString () << "\" ripetuto " << repeats
+            << " volte senza risposta: TX fermata (\"poi CQ\" spento)");
+  {
+    QScopedValueRollback<bool> reason {m_nbmRepeatLimitStop, true};
+    requestTxStop (TxEvidence::TxStopReason::Watchdog);
+  }
+  if (m_auto) auto_tx_mode (false);
+}
+
 void MainWindow::on_sbTxPercent_valueChanged (int n)
 {
   update_dynamic_property (ui->sbTxPercent, "notx", !n);
@@ -10689,6 +10702,27 @@ void MainWindow::guiUpdate()
         }
     }
 
+  // voci 101 e 520: condizioni delle ripetizioni senza risposta, le stesse prima del PTT e a TX partita
+  auto const nbmRepeatContext = [this] {
+      nbm::repeat::Context rc;
+      rc.maxRepeats = m_settings->value ("NBM/AutoSeqRepeats", 4).toInt ();
+      rc.thenCq = m_settings->value ("NBM/AutoSeqRepeatsCq", false).toBool ();
+      rc.txEnabled = m_auto;
+      rc.autoSeq = nbm::shown (ui->cbAutoSeq) && ui->cbAutoSeq->isEnabled () && ui->cbAutoSeq->isChecked ();
+      rc.tune = m_tune;
+      rc.multiAnswer = m_nbmMaOn;
+      rc.specialOperation = SpecOp::NONE != m_specOp;
+      rc.mode = m_mode;
+      rc.ntx = m_ntx;
+      rc.callArmCalling = m_nbmCallArm.state () == nbm::CallArmState::Calling
+        && nbm::CallArm::sameCall (m_hisCall, m_nbmCallArm.call ());
+      // senza watchdog non ci sarebbe un tetto: allora si contano tutte
+      rc.dxBusy = m_config.watchdog () > 0
+        && nbm::jtdxseq::workingOther (m_nbmDxBusy, Radio::base_callsign (ui->dxCallEntry->text ().trimmed ().toUpper ()),
+                                       QDateTime::currentMSecsSinceEpoch (), m_TRperiod);
+      return rc;
+    };
+
   bool const nominalTransmitPeriod = m_txFirst ? t2p < m_TRperiod : t2p >= m_TRperiod;
   auto const periodStart = qt_truncate_date_time_to(nowUtc, qRound(m_TRperiod * 1000.0));
   if (m_autoRespondPeriodState.observePeriod(periodStart, !nominalTransmitPeriod,
@@ -10805,10 +10839,21 @@ void MainWindow::guiUpdate()
     // IC8TEM-Claude (10/12, voce 101): prove a vista dell'aggancio e di W&P (solo --test-mode con NBM_TEST_NO_TX):
     // Abilita TX si accende come sempre, la trasmissione non parte mai (niente PTT, niente audio verso la radio)
     static bool const nbmTestNoTx = QStandardPaths::isTestModeEnabled () && qEnvironmentVariableIsSet ("NBM_TEST_NO_TX");
+    // IC8TEM-Claude (22/12, voce 520, dal registro di IW2DNI): ripetizioni senza risposta finite? Si guarda quando la
+    // TX sta per partire, prima del blocco fra istanze e del PTT, e si ferma li'. Il clic a periodo iniziato (voce 555) non conta
+    auto const nbmRepeatsOver = [&] {
+        if (nbmLateClick || m_nbmRepeatCount <= 0) return false;
+        auto const rc = nbmRepeatContext ();
+        nbm::repeat::State const rs {m_nbmRepeatMsg, m_nbmRepeatCount, m_nbmRepeatLastMs, m_nbmRepeatText};
+        if (!nbm::repeat::wouldStop (rc, expandTxMacros (txMsg), QDateTime::currentMSecsSinceEpoch (), m_TRperiod, rs)) return false;
+        nbmRepeatLimitStop (m_nbmRepeatMsg, rc.maxRepeats);
+        return true;
+      };
     // IC8TEM-Claude (10/12, voce 202): con l'ascolto a rotazione (solo RX) la TX non parte mai, qualunque cosa
     // abbia acceso Abilita TX o Tune (ultimo controllo, oltre a quelli dei pulsanti)
     if(g_iptt==0 && !nbmTestNoTx && !nbmLateStart && !nbm::rxhop::txBlocked (m_nbmRxHopOn) && m_config.radio_mode_ready ()
        && can_start_transmit (m_mode, m_bTxTime, fTR, msgLength, m_tune)
+       && !nbmRepeatsOver ()        // voce 520: ripetizioni finite, la TX si ferma qui (prima del blocco fra istanze e del PTT)
        && nbmCrossbandTxOk (true)   // IC8TEM-Claude (5/12, B2): crossband, mai TX sulla frequenza sbagliata
        && nbmTxLockOk ()            // IC8TEM-Claude (10/12, voce 212): mai insieme a un'altra istanza del gruppo
        && nbmTxWindowOk (ms / qint64 (1000.0 * m_TRperiod))   // voce 455 (IZ1DNQ): mai una dial TX lontana dalla RX
@@ -11409,36 +11454,28 @@ void MainWindow::guiUpdate()
       // IC8TEM-Claude (10/12, voce 101): la regola e' in widgets/NbmAutoSeqRepeat.hpp (provata da test_nbm_wp_collaudo);
       // non vale mentre l'aggancio della voce 90 chiama il suo DX (li' conta il watchdog)
       auto const bare = current_message.simplified ();
-      int const maxRep = m_settings->value ("NBM/AutoSeqRepeats", 4).toInt ();
-      nbm::repeat::Context rc;
-      rc.maxRepeats = maxRep;
-      rc.thenCq = m_settings->value ("NBM/AutoSeqRepeatsCq", false).toBool ();
-      rc.txEnabled = m_auto;
-      rc.autoSeq = nbm::shown (ui->cbAutoSeq) && ui->cbAutoSeq->isEnabled () && ui->cbAutoSeq->isChecked ();
-      rc.tune = m_tune;
-      rc.multiAnswer = m_nbmMaOn;
-      rc.specialOperation = SpecOp::NONE != m_specOp;
-      rc.mode = m_mode;
-      rc.ntx = m_ntx;
-      rc.callArmCalling = m_nbmCallArm.state () == nbm::CallArmState::Calling
-        && nbm::CallArm::sameCall (m_hisCall, m_nbmCallArm.call ());
-      nbm::repeat::State rs {m_nbmRepeatMsg, m_nbmRepeatCount, m_nbmRepeatLastMs};
-      auto const outcome = nbm::repeat::onTxStart (rc, current_message, QDateTime::currentMSecsSinceEpoch (), m_TRperiod, rs);
+      auto const rc = nbmRepeatContext ();
+      int const maxRep = rc.maxRepeats;
+      // la regola vale solo per Tx1..Tx3
+      QString const txBoxText = m_ntx == 1 ? ui->tx1->text () : m_ntx == 2 ? ui->tx2->text () : m_ntx == 3 ? ui->tx3->text () : QString {};
+      nbm::repeat::State rs {m_nbmRepeatMsg, m_nbmRepeatCount, m_nbmRepeatLastMs, m_nbmRepeatText};
+      auto const outcome = nbm::repeat::onTxStart (rc, current_message, QDateTime::currentMSecsSinceEpoch (), m_TRperiod, rs, expandTxMacros (txBoxText));
       m_nbmRepeatMsg = rs.message;
       m_nbmRepeatCount = rs.count;
       m_nbmRepeatLastMs = rs.lastMs;
+      m_nbmRepeatText = rs.text;
+      if (nbm::repeat::callNotCounted (rc) && outcome == nbm::repeat::Outcome::Counted)
+        LOG_INFO ("TX: " << m_nbmDxBusy.dx.toStdString () << " sta lavorando " << m_nbmDxBusy.other.toStdString ()
+                  << ", questa chiamata non conta fra le ripetizioni senza risposta (" << rs.count << "/" << maxRep << ")");
       if (rc.callArmCalling && maxRep > 0 && m_auto)
         LOG_INFO ("TX: \"" << bare.toStdString () << "\" dell'aggancio a " << m_nbmCallArm.call ().toStdString ()
                   << ": ripetizioni senza risposta non contate, vale il watchdog");
       // IC8TEM-Claude (9/12, osservazione O10): con «poi CQ» spento (di serie) finite le ripetizioni si ferma la TX
-      // (come il watchdog: Enable TX spento, il DX resta), senza passare al CQ
+      // (come il watchdog: Enable TX spento, il DX resta), senza passare al CQ. Voce 520: di norma si e' gia' fermata
+      // prima del PTT (nbmRepeatsOver); qui solo se la casella Tx e' cambiata ma il messaggio in aria e' lo stesso
       if (outcome == nbm::repeat::Outcome::Stop)
         {
-          LOG_INFO ("TX: \"" << bare.toStdString () << "\" ripetuto " << maxRep << " volte senza risposta: TX fermata (\"poi CQ\" spento)");
-          QTimer::singleShot (0, this, [this] {
-              requestTxStop (TxEvidence::TxStopReason::Watchdog);
-              if (m_auto) auto_tx_mode (false);
-            });
+          QTimer::singleShot (0, this, [this, bare, maxRep] {nbmRepeatLimitStop (bare, maxRep);});
           nbmRepeatStop = true;
         }
       else if (outcome == nbm::repeat::Outcome::BackToCq)
@@ -12186,8 +12223,9 @@ void MainWindow::noteTxStopReason (TxEvidence::TxStopReason reason)
   bool const active = g_iptt == 1 || m_transmitting || m_auto || m_tune;
   if (reason != TxEvidence::TxStopReason::NormalEnd && active)
     // IC8TEM-Claude (4/12, log IK0NHT): aggiunto il motivo 5 (arresto automatico anti-QRM)
-    LOG_WARN ("TX: motivo di arresto " << int (reason) << " (1 operatore, 2 watchdog, 3 errore, 4 cambio modo, "
-              << "5 DX in QSO con un altro sulla mia frequenza TX), "
+    LOG_WARN ("TX: motivo di arresto " << int (reason)
+              << (m_nbmRepeatLimitStop ? ", watchdog (limite di ripetizioni), "   // voce 520: non il tempo del watchdog
+                                       : " (1 operatore, 2 watchdog, 3 errore, 4 cambio modo, 5 DX in QSO con un altro sulla mia frequenza TX), ")
               << "g_iptt " << g_iptt << " trasmissione " << m_transmitting << " auto " << m_auto << " tune " << m_tune);
   if (m_pendingTxStopReason == TxEvidence::TxStopReason::NormalEnd &&
       reason != TxEvidence::TxStopReason::NormalEnd)

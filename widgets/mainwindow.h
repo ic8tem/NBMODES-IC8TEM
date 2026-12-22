@@ -2855,7 +2855,10 @@ private:
   QString m_nbmRepeatMsg;      // IC8TEM-Claude (5/12 notte): ultimo messaggio trasmesso e quante volte di fila
   int m_nbmRepeatCount {0};
   qint64 m_nbmRepeatLastMs {0};  // ora dell'ultima TX contata (solo ripetizioni di fila)
-  void nbmRepeatReset () {m_nbmRepeatMsg.clear (); m_nbmRepeatCount = 0; m_nbmRepeatLastMs = 0;}
+  QString m_nbmRepeatText;       // voce 520: testo della casella Tx di quella TX (per decidere lo stop prima del PTT)
+  bool m_nbmRepeatLimitStop {false};   // voce 520: lo stop in corso viene dal limite di ripetizioni (solo per il registro)
+  void nbmRepeatReset () {m_nbmRepeatMsg.clear (); m_nbmRepeatCount = 0; m_nbmRepeatLastMs = 0; m_nbmRepeatText.clear ();}
+  void nbmRepeatLimitStop (QString const& message, int repeats);
   // IC8TEM-Claude (6/12, voce 9b): QSO random nei modi MS, rinuncia dopo N minuti senza ping del corrispondente
   QString m_nbmMsQsoCall;        // nominativo del QSO in corso (base)
   qint64 m_nbmMsQsoStartMs {0};  // prima TX verso di lui
