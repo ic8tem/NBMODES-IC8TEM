@@ -471,7 +471,15 @@ private Q_SLOTS:
     if (!f.open (QIODevice::ReadOnly | QIODevice::Text)) return {};
     // i commenti non contano: una chiamata solo commentata non deve sembrare codice
     static QRegularExpression const comment {QStringLiteral ("(?:^|(?<=[\\s;{}),]))//[^\\n]*")};
-    return QString::fromUtf8 (f.readAll ()).remove (comment).simplified ();
+    auto code = QString::fromUtf8 (f.readAll ()).remove (comment).simplified ();
+    // voce 659: la mia eco dal satellite si vede sempre e salta i filtri. Qui si guarda la regola di tutte le altre righe
+    static QVector<QPair<QString, QString>> const echo {
+      {"= nbmEcho || applyFiltering", "= applyFiltering"},
+      {"filtered = !nbmEcho && (filtered || hiddenByFilters);", "filtered = filtered || hiddenByFilters;"},
+      {"keptLeft && !nbmEcho && nbmFilterHides", "keptLeft && nbmFilterHides"},
+      {"(nbmEcho || !nbmCqOnlyHides (decodedtext1))", "!nbmCqOnlyHides (decodedtext1)"}};
+    for (auto const& e : echo) code.replace (e.first, e.second);
+    return code;
   }
 
   // seconda revisione: il cambio della scelta va nel registro («OPZIONE nome: prima -> dopo»). L'elenco delle chiavi da
