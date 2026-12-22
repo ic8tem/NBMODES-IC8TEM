@@ -225,6 +225,10 @@ namespace DecodedMessageReaction
     bool txOnDxFrequencyKept {false};
   };
 
+  // IC8TEM-Claude (22/12, voce 575): riga col «?» senza sigla (Motore sensibile): il «?» resta nel testo e il messaggio non
+  // risulta standard. Quelle a priori («? a3») sono standard e si seguono come in WSJT-X.
+  bool isDoubtfulText(DecodedText const& message);
+
   bool shouldDeferAutoTxStopAfterRrr(QString const& mode, bool repeatTx, bool sendRr73);
   void applyAutoTxStopAfterLogging(QString const& mode, bool repeatTx, bool sendRr73,
                                    std::function<void()> stopAutoTx);

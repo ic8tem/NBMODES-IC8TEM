@@ -469,10 +469,13 @@ private slots:
     QTest::newRow("free-text") << "TNX QSO 73" << "?" << false;
     QTest::newRow("mine-73") << "K1ABC W1AW 73" << "?" << false;
     QTest::newRow("mine-rr73") << "K1ABC W1AW RR73" << "?" << false;
-    QTest::newRow("mine-rr73-ap") << "K1ABC W1AW RR73" << "? a4" << false;
-    QTest::newRow("mine-rrr-ap") << "K1ABC W1AW RRR" << "? a3" << false;
-    QTest::newRow("mine-rr73-hash") << "K1ABC <W1AW/P> RR73" << "? a4" << false;
-    QTest::newRow("mine-dual-ap") << "K1ABC RR73; W2XX <W1AW> -10" << "? a3" << false;
+    QTest::newRow("mine-dual") << "K1ABC RR73; W2XX <W1AW> -10" << "?" << false;
+    // a priori con «?» («IK0NHT IU2SMA RR73 ? a3», 14/12 18:58:29, vero): messaggio standard, si segue come in WSJT-X
+    QTest::newRow("ap-rr73") << "K1ABC W1AW RR73" << "? a3" << true;
+    QTest::newRow("ap-rrr") << "K1ABC W1AW RRR" << "? a3" << true;
+    QTest::newRow("ap-rr73-hash") << "K1ABC <W1AW/P> RR73" << "? a4" << true;
+    QTest::newRow("ap-dual") << "K1ABC RR73; W2XX <W1AW> -10" << "? a3" << true;
+    QTest::newRow("ap-third-party") << "EA8TST DL1TST 73" << "? a3" << false;
     // controprove: le righe sicure come prima
     QTest::newRow("sure-third-party") << "EA8TST DL1TST 73" << "" << false;
     QTest::newRow("sure-third-party-hash") << "<EA8/DL1TST> F5ABC 73" << "" << false;
@@ -509,7 +512,7 @@ private slots:
                             || hasEffect(reaction, Effect::Kind::RequestLogQso)), closes);
       if (!closes) {
         // anche se arriva al piano per altra via (Multi Answer, Caccia): niente chiusura, niente registro
-        QVERIFY(!line.isLowConfidence() || reaction.effects.isEmpty());
+        QVERIFY(!DecodedMessageReaction::isDoubtfulText(line) || reaction.effects.isEmpty());
         QVERIFY(!hasEffect(reaction, Effect::Kind::RequestLogQso));
       }
     }

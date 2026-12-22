@@ -223,16 +223,13 @@ namespace
           || messageContainsCall(messageWords, snapshot.hisCall));
   }
 
-  // IC8TEM-Claude (22/12, voce 575): riga con «?» (Motore sensibile, o decodifica a priori incerta) che chiuderebbe un QSO.
-  // Col «?» in colonna 37 il messaggio non risulta standard: «EA8TST DL1TST 73 ... ?», di terzi, passava per un testo
-  // libero di saluto e chiudeva il mio QSO. Una riga dubbia non chiude e non registra mai da sola; se l'RR73 era vero il
-  // DX lo ripete. Il clic dell'operatore resta com'era.
-  bool isDoubtfulSignoff(DecodedText const& message, QStringList const& messageWords,
-                         QsoReactionSnapshot const& snapshot)
+  // IC8TEM-Claude (22/12, voce 575): riga del Motore sensibile, «?» in colonna 37, che chiuderebbe un QSO. Il messaggio non
+  // risulta standard: «EA8TST DL1TST 73 ... ?», di terzi, passava per un testo libero di saluto e chiudeva il mio QSO.
+  // Non chiude e non registra mai da sola; se l'RR73 era vero il DX lo ripete. Il clic dell'operatore resta com'era.
+  bool isDoubtfulSignoff(DecodedText const& message, QStringList const& messageWords)
   {
-    static QRegularExpression const signoff {"^(73|RR73|RRR)$"};
-    return message.isLowConfidence()
-      && (messageWords.indexOf(signoff) >= 0 || sameStation(messageWords.value(1), snapshot.baseCall));   // «IO RR73; B <DX> -10»
+    static QRegularExpression const signoff {"^(73|RR73;?|RRR)$"};
+    return DecodedMessageReaction::isDoubtfulText(message) && messageWords.indexOf(signoff) >= 0;
   }
 
   bool isAcceptableFreeText73(DecodedText const& message, QStringList const& messageWords,
@@ -510,6 +507,11 @@ namespace
 
 namespace DecodedMessageReaction
 {
+  bool isDoubtfulText(DecodedText const& message)
+  {
+    return message.isLowConfidence() && !message.isStandardMessage();
+  }
+
   bool shouldDeferAutoTxStopAfterRrr(QString const& mode, bool repeatTx, bool sendRr73)
   {
     return !sendRr73 && (mode == "MSK144" || (mode == "Q65" && repeatTx));
@@ -535,7 +537,7 @@ namespace DecodedMessageReaction
     }
 
     if (!isExplicitStationSelection(snapshot.selectionOrigin)
-        && isDoubtfulSignoff(message, analysis.messageWords, snapshot)) {
+        && isDoubtfulSignoff(message, analysis.messageWords)) {
       plan.effects.clear();
       plan.reason = "uncertain decode never ends a QSO";
       return plan;
@@ -968,7 +970,7 @@ namespace DecodedMessageReaction
       return plan;
     }
 
-    if (isDoubtfulSignoff(message, messageWords, snapshot)) {
+    if (isDoubtfulSignoff(message, messageWords)) {
       plan.reason = "uncertain decode never ends a QSO";
       return plan;
     }

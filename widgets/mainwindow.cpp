@@ -10140,7 +10140,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
           QStringList w=text.mid(24).split(" ",SkipEmptyParts);
           if(w.size() >= 5) {
             // IC8TEM-Claude (22/12, voce 575): una riga dubbia («?») non chiude e non registra
-            if(!decodedtext.isLowConfidence () and
+            if(!DecodedMessageReaction::isDoubtfulText (decodedtext) and
                (w.at(0)==m_config.my_callsign() or w.at(0)==Radio::base_callsign(m_config.my_callsign()))) {
               ui->stopTxButton->click ();
               scheduleLogQso();
@@ -10161,7 +10161,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
             if((w.at(0)==m_config.my_callsign() or w.at(0)==Radio::base_callsign(m_config.my_callsign())) and
                ui->tx3->text().length()>0) {
               if(w.at(2)=="RR73") {
-                if (!decodedtext.isLowConfidence ()) {   // voce 575
+                if (!DecodedMessageReaction::isDoubtfulText (decodedtext)) {   // voce 575
                   ui->stopTxButton->click ();
                   scheduleLogQso();
                 }
