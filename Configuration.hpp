@@ -470,6 +470,10 @@ public:
   // quella scelta dall'operatore. Da chiedere prima di mandare la frequenza ad altri (spot, WSPRnet)
   bool rig_frequency_known () const;
 
+  // IC8TEM-Claude (22/12, voce 591): radio vera che non ha ancora dato la sua frequenza (chiusa, in apertura, caduta): la TX
+  // non deve partire, andrebbe sulla frequenza della radio e non su quella a video. Falso con «None»
+  bool rig_awaits_frequency () const;
+
   // IC8TEM-Claude (16/12, voce 455, IZ1DNQ log 19:01:30): dial RX e dial TX che il prossimo comando (PTT compreso)
   // manda alla radio, tolti offset e taratura; TX 0 = simplex. Per il controllo prima della TX (nbm::txwin)
   void outgoing_dials (Frequency * rx, Frequency * tx) const;
@@ -674,6 +678,8 @@ public:
   Q_SIGNAL void transceiver_rf_power_level (bool available, int percent) const;
   // IC8TEM-Claude (17/12, voce 485): collegamento TCI perso / tornato, la radio resta aperta (MainWindow: avviso, niente TX)
   Q_SIGNAL void transceiver_link_changed (bool up, bool stale) const;
+  // IC8TEM-Claude (22/12, voce 509): radio in TX senza richiesta di NBMODES (TCI): avviso, stop mandato, finita
+  Q_SIGNAL void transceiver_foreign_tx (Transceiver::ForeignTxPhase phase) const;
   Q_SIGNAL void transceiver_TCIframesWritten (qint64) const;
   Q_SIGNAL void transceiverReceiveAudio (ReceiveAudio) const;
   Q_SIGNAL void continuousAudioAvailable (JttyReceiveMailboxPtr) const;

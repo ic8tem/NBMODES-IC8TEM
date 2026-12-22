@@ -276,6 +276,7 @@
 #include "Transceiver/NbmCatWatch.hpp"   // IC8TEM-Claude (17/12, voce 479)
 #include "Transceiver/NbmCatTiming.hpp"   // IC8TEM-Claude (22/12, voce 556): durata di ogni passaggio dell'apertura
 #include "widgets/NbmSpotGate.hpp"       // IC8TEM-Claude (22/12, voce 579): spot solo con una frequenza vera
+#include "widgets/NbmNoRigTx.hpp"        // IC8TEM-Claude (22/12, voce 591): niente PTT finche' la radio non risponde
 #include "widgets/NbmRigModeFix.hpp"     // IC8TEM-Claude (22/12, voce 510): lettura di USB con DATA nelle Impostazioni
 #include "widgets/NbmGuiWatch.hpp"       // IC8TEM-Claude (17/12, voce 487): PTT chiesto e arresto della radio
 #include "Transceiver/NbmRigShare.hpp"   // IC8TEM-Claude (17/12, voce 485): una radio, un solo NBMODES
@@ -1345,6 +1346,11 @@ private:
   TransceiverFactory::Capabilities::PortType last_port_type_;
   bool rig_is_dummy_;
   bool rig_answered_ {false};   // voce 579: la radio ha dato una frequenza da quando e' stata aperta
+  bool rig_opened_none_ {false};   // voce 591: la radio aperta adesso e' «None» (rig_is_dummy_ e' quella confermata con OK)
+  bool rig_awaits_frequency () const   // voce 591
+  {
+    return nbm::norigtx::awaitsFrequency (rig_active_, rig_opened_none_, rig_is_dummy_, rig_answered_);
+  }
   RigFrequency::Ranges rig_tuning_ranges_;
   bool rig_ranges_known_ {false};      // set by the rig's own online update
   bool rig_ranges_fixed_ {false};      // tests only: ranges set by hand
@@ -2080,6 +2086,11 @@ bool Configuration::rig_frequency_known () const
 {
   return nbm::spotgate::rigFrequencyKnown (m_->rig_active_, m_->rig_is_dummy_, m_->rig_answered_,
                                            !m_->is_tci_ && cat_thread_stuck ());
+}
+
+bool Configuration::rig_awaits_frequency () const
+{
+  return m_->rig_awaits_frequency ();
 }
 
 void Configuration::outgoing_dials (Frequency * rx, Frequency * tx) const
@@ -8147,6 +8158,11 @@ void Configuration::impl::reject ()
       flex_dax_applied_ = false;
     }
 
+  // IC8TEM-Claude (22/12, voce 592, revisione): una casella della taratura cambiata (anche da initialize_models) mette
+  // rig_active_ falso senza fermare la radio. Con Annulla la taratura torna quella con cui la radio e' aperta: se la radio
+  // risponde ancora si tiene, se no resterebbe «chiusa» e dalla 591 la TX non partirebbe piu'
+  if (!rig_active_ && rig_answered_ && !rig_connections_.isEmpty ()) rig_active_ = true;
+
   // check if the Transceiver instance changed, in which case we need
   // to re open any prior Transceiver type
   if (rig_changed_)
@@ -9222,7 +9238,12 @@ void Configuration::impl::on_test_PTT_push_button_clicked (bool checked)
 
   if (open_rig ())
     {
-      if (self_->radio_mode_ready ())
+      if (rig_awaits_frequency ())   // voce 591: radio appena riaperta con impostazioni nuove
+        {
+          set_test_ptt_state (TestPttState::Idle,
+            tr ("The radio has not given its frequency yet: wait for Test CAT to turn green, or choose a band in the main window, then press Test PTT again."));
+        }
+      else if (self_->radio_mode_ready ())
         {
           set_test_ptt_state (TestPttState::Active);
           self_->transceiver_ptt (true);
@@ -9272,6 +9293,7 @@ void Configuration::impl::finish_test_ptt_preparation ()
       return;
     }
   if (!self_->radio_mode_ready ()) return;
+  if (rig_active_ && rig_awaits_frequency ()) return;   // voce 591: ci torna handle_transceiver_update
   if (!isVisible () || !rig_active_ || !cached_rig_state_.online () || tx_inhibit_active_
       || rig_restart_required (gather_rig_data (), false)
       || !frequency_change_allowed (RigFrequencyChangePolicy::ChangeKind::NominalQsy))
@@ -10659,6 +10681,7 @@ bool Configuration::impl::open_rig (bool force)
           auto create_data = rig_data;
           // IC8TEM-Claude (17/12, voce 485): radio gia' comandata da un altro NBMODES -> «None» per questa sessione
           rig_share_apply (create_data);
+          rig_opened_none_ = TransceiverFactory::basic_transceiver_name_ == create_data.rig_name;   // voce 591
           if (!power_on_done_ || power_on_now_)
             {
               power_on_done_ = true;
@@ -10755,6 +10778,10 @@ bool Configuration::impl::open_rig (bool force)
               bool const discovery = !evidence.generation && !evidence.operation;
               if (discovery) evidence.generation = frequency_generation;
               handle_frequency_observation (evidence, discovery);
+            });
+          rig_connections_ << connect (rig.get (), &Transceiver::foreign_tx, this,       // voce 509
+            [this, frequency_generation] (Transceiver::ForeignTxPhase phase) {
+              if (rig_active_ && frequency_generation == frequency_adapter_.generation ()) Q_EMIT self_->transceiver_foreign_tx (phase);
             });
           rig_connections_ << connect (rig.get (), &Transceiver::failure, this,
             [this, frequency_generation] (QString const& reason) {
@@ -10992,7 +11019,7 @@ void Configuration::impl::apply_mode_status (Transceiver::ModeStatus const& stat
     observed_mode_ = status.mode;
   else if (status.kind == Transceiver::ModeStatusKind::Unavailable)
     observed_mode_ = Transceiver::UNK;
-  LOG_INFO ("Modo della radio: stato " << int (status.kind) << " (0 preparo, 1 non disponibile, 2 applicato, 3 letto)"
+  LOG_INFO ("Modo della radio: stato " << int (status.kind) << " (0 preparo, 1 letto, 2 applicato, 3 non disponibile)"
             << " modo " << int (status.mode) << " atteso " << int (configured_mode ())
             << " -> controllo " << int (radio_mode_policy_.state ()) << " (0 gestito, 1 preparo, 2 ceduto) seq " << sequence);
   if (radio_mode_policy_.ready () && status.mode == configured_mode ()
@@ -11179,6 +11206,11 @@ void Configuration::impl::transceiver_ptt (bool on)
       return;
     }
   if (on && !self_->radio_mode_ready ()) return;
+  if (on && rig_awaits_frequency ())   // voce 591: resterebbe in coda e partirebbe sulla frequenza della radio
+    {
+      LOG_WARN ("PTT rifiutato: la radio non ha ancora dato la sua frequenza (voce 591)");
+      return;
+    }
   cached_rig_state_.online (true); // we want the rig online
   cached_rig_state_.ptt (on);
   nbm::guiwatch::setTxRequested (cached_rig_state_.ptt () || cached_rig_state_.tune ());   // voce 487
@@ -11211,6 +11243,11 @@ void Configuration::impl::transceiver_tune (bool on)
       return;
     }
   if (on && !self_->radio_mode_ready ()) return;
+  if (on && rig_awaits_frequency ())   // voce 591: come transceiver_ptt
+    {
+      LOG_WARN ("Tune rifiutato: la radio non ha ancora dato la sua frequenza (voce 591)");
+      return;
+    }
   cached_rig_state_.online (true); // we want the rig online
   //cached_rig_state_.ptt (on);
   cached_rig_state_.tune (on);
@@ -11441,6 +11478,13 @@ void Configuration::impl::handle_transceiver_update (TransceiverState const& sta
             frequency_adapter_.resume_deferred ();
           dispatch_frequencies ();
         }
+      if (rig_answered_) finish_test_ptt_preparation ();   // voce 591: modo confermato prima della frequenza
+      // IC8TEM-Claude (22/12, voce 515): modo ceduto solo perche' la radio si era chiusa per un guasto, una volta sola
+      if (rig_answered_ && generation == frequency_adapter_.generation () && radio_mode_policy_.restore_after_reopen ())
+        {
+          if (prepare_radio_mode ())
+            LOG_INFO ("Modo della radio: ceduto solo per la chiusura della radio, lo richiedo dopo la riapertura (voce 515)");
+        }
     }
 }
 
@@ -11664,6 +11708,7 @@ void Configuration::impl::close_rig (bool failed)
       Q_EMIT self_->transceiver_rf_power_level (false, 0);   // NBMODES (voce 47): cursore Potenza nascosto
     }
   mark_rig_offline ();
+  radio_mode_policy_.closing (failed);   // voce 515
   // Frequency owners must record an interrupted request before mode yield cancels it.
   if (radio_mode_policy_.state () == RadioModePolicy::State::Preparing)
     handle_mode_status ({Transceiver::UNK, Transceiver::ModeStatusKind::Unavailable}, transceiver_command_number_);

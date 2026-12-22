@@ -84,6 +84,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "widgets/NbmWantedCall.hpp"   // IC8TEM-Claude (9/12, voce 6)
 #include "widgets/NbmMemGuard.hpp"     // IC8TEM-Claude (18/12, voce 497): memoria della x86
 #include "widgets/NbmTxSwitch.hpp"  // IC8TEM-Claude (22/12, voce 555): cambio della TX in corsa
+#include "widgets/NbmTxDefer.hpp"   // IC8TEM-Claude (22/12, voce 521): TX rimandata da un doppio clic tardivo
 #include "widgets/NbmMaLogic.hpp"   // IC8TEM-Claude (10/12, voce 182): andamento dell'SNR (nbm::ma::SnrTrend)
 #include "widgets/NbmSwrGuard.hpp"  // IC8TEM-Claude (10/12, voce 184): protezione SWR
 #include "widgets/NbmMshvSettings.hpp"   // IC8TEM-Claude (11/12, voce 224)
@@ -1620,14 +1621,16 @@ private:
   Frequency m_nbmLastGoodDial {0};          // ultima frequenza accettata o letta dalla radio
   bool m_nbmFreqFailurePending {false};     // il prossimo rigFailure viene da una frequenza rifiutata
   Frequency m_nbmOfflineBand {0};            // voce 479: banda scelta col CAT in riconnessione, da mandare al ritorno
-  void nbmApplyOfflineBand (char const * why);
+  void nbmApplyOfflineBand (char const * why, int attempt = 0);
   // IC8TEM-Claude (22/12, voce 572, IK0NHT): Monitor acceso anche se la radio non risponde all'avvio
   nbm::monitornorig::Flag m_nbmMonitorNoRig;
   bool m_nbmMonitorNoRigRetry {false};   // riprova fra 10 s gia' in coda (WAV o TX in corso)
   bool m_nbmNoRigTxShown {false};        // «radio non collegata» nel riquadro rosso, da togliere al collegamento
   void nbmMonitorWithoutRig (char const * why);
   bool nbmMonitorForRig () const {return m_nbmMonitorNoRig.forRig (m_monitoring);}   // il Monitor per i comandi alla radio
-  bool nbmNoRigTxNote ();   // «radio non collegata» nel riquadro rosso; falso se la radio c'e'
+  bool nbmNoRigTxNote (bool front = true);   // «radio non collegata» nel riquadro rosso; falso se la radio c'e'
+  bool nbmNoRigBlocksTx (bool byOperator = false);   // voce 591: radio che non ha ancora dato la sua frequenza, niente TX
+  void nbmTciAudioNote (bool on);   // voce 521: «anche l'audio arriva dal TCI» nell'avviso del guasto
   void nbmRxAudioSeen (short const * samples, int count);   // voce 574: un blocco di ricezione e' arrivato
   void nbmSilenceCheck (qint64 now, bool flowing, QString const& source, char const * sourceKind, bool soundcard);
   // IC8TEM-Claude (22/12, voce 579): m_freqNominalPeriod e m_dialFreqRxWSPR erano vere quando sono state prese?
@@ -1846,6 +1849,14 @@ private:
   qint64 m_nbmTxClickPeriod {-1};         // voce 555: periodo (FT8) in cui l'operatore ha cliccato: la TX parte anche oltre 4,5 s
   bool m_nbmTxStartedLate {false};        // voce 555: questa TX e' partita dal clic oltre il limite: non conta come trasmessa
   void nbmTxNoteClick (char const * what);
+  // IC8TEM-Claude (22/12, voce 521): TX rimandata da un doppio clic tardivo, «TX in N s» su Abilita TX (mainwindow_txswitch.cpp)
+  nbm::txdefer::Pending m_nbmTxDefer;
+  nbm::txdefer::Context nbmTxDeferContext () const;
+  void nbmTxDeferClicked (QString const& line, Qt::KeyboardModifiers modifiers);   // dopo un doppio clic accettato
+  bool nbmTxDeferRepeated (QString const& line, Qt::KeyboardModifiers modifiers);  // stesso doppio clic: da ignorare
+  void nbmTxDeferLate (qint64 period);         // guiUpdate: in questo periodo la TX non parte piu'
+  void nbmTxDeferTick ();                      // una volta al secondo
+  void nbmTxDeferEnd (char const * why);
   QsoLogData m_nbmTxSwitchData;           // voce 555: dati del QSO in attesa, presi quando il suo RR73/73 entra in aria
   std::shared_ptr<QsoCompletion> m_nbmTxSwitchContext;
   void nbmTxSwitchHoldLog (bool noDialog);   // mette in attesa la registrazione del QSO in corso

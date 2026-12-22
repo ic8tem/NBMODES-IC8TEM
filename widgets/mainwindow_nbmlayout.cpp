@@ -16,6 +16,7 @@
 #include "NbmWaitPounce.hpp"
 #include "NbmMainMenu.hpp"   // IC8TEM-Claude 16/12, voce 400: un solo menu ☰ in tutte le viste
 #include "NbmCfgWrite.hpp"   // IC8TEM-Claude 19/12, voce 542: file nbm_*.cfg riscritti solo se cambiano
+#include "NbmTciAudioNote.hpp"   // IC8TEM-Claude (22/12, voce 521): audio dal TCI con il TCI giu', un riquadro solo
 #include "NbmDxped.hpp"   // IC8TEM-Claude (16/12, voce 402)
 #include "NbmEmeDt.hpp"   // IC8TEM-Claude (22/12, voce 558): righe JT65 di solo sincronismo fuori dal conto
 #include "nbm_eme_trx.hpp"
@@ -590,6 +591,9 @@ struct MainWindow::NbmMockup
   QPointer<QLabel> rxGainValue;   // O4 (9/12): valore dB sotto l'etichetta (doppio clic, rotella), non piu' casella
   bool noAudioWarned {false};
   QString audioSource;          // voce 594: sorgente di ricezione dell'ultimo controllo
+  bool tciWasDown {false};      // IC8TEM-Claude (22/12, voce 521): audio dal TCI e collegamento giu' al giro prima
+  QString tciAudioNote;         // voce 521: frase sotto l'avviso del guasto (vuota: niente), e da quando
+  qint64 tciAudioNoteMs {0};
   nbm::audiostall::Silence silence;   // IC8TEM-Claude (22/12, voce 574): l'audio arriva ma e' muto
   bool catMeterWarned {false};   // IC8TEM-Claude (5/12): avviso letture CAT mancanti, una volta per sessione
   qint64 monitorSince {0};
@@ -3062,7 +3066,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     // IC8TEM-Claude (22/12, voce 578): Tune teneva la lettera («&Accorda») fino al primo Halt. Tolta quella lettera ai menu,
     // in italiano Alt+A accendeva la portante invece di aprire Accessori (Alt+T in inglese: Tools)
     ui->tuneButton->setText (tr ("Tune"));
-    for (auto * b : {ui->autoButton, ui->stopTxButton, ui->monitorButton, ui->DecodeButton})
+    for (QPushButton * b : std::initializer_list<QPushButton *> {ui->autoButton, ui->stopTxButton, ui->monitorButton, ui->DecodeButton})
       {
         detach (b);
         b->setProperty ("nbmBig", true);
@@ -7648,6 +7652,7 @@ void MainWindow::nbmRefreshMockup ()
   // la corregge da sola (NTP o DT medio) e un salto avanti di 5 s fermava la TX per «audio fermo».
   {
     qint64 const now = nbm::power::uptimeMs ();
+    if (m_auto) nbmClearAlert (QStringLiteral ("txaudio"));   // voce 521: TX riaccesa dall'operatore
     if (!m_monitoring || m_diskData || m_transmitting)
       {
         mk.monitorSince = 0;
@@ -7660,6 +7665,7 @@ void MainWindow::nbmRefreshMockup ()
             mk.noAudioWarned = false;
             nbmClearAlert (QStringLiteral ("silent"));
             nbmClearAlert (QStringLiteral ("audio"));
+            nbmTciAudioNote (false);
             // Monitor spento dall'operatore (in TX m_monitoring e' falso ma non si passa di qui): nessuno riavvia la scheda
             if (!m_monitoring) nbmClearAlert (QStringLiteral ("soundin"));
           }
@@ -7673,6 +7679,25 @@ void MainWindow::nbmRefreshMockup ()
     // audio perso (riquadro «da N s» con N = durata dello standby e scheda riavviata mentre l'USB riparte)
     if (nbm::audiostall::checkGap (now, m_nbmAudioCheckMs)) mk.monitorSince = now;
     m_nbmAudioCheckMs = now;
+    // IC8TEM-Claude (22/12, voce 521): audio dal TCI e TCI giu' = un guasto solo (NbmTciAudioNote.hpp)
+    nbm::tciaudio::Inputs tci;
+    tci.tciAudio = m_tci_audio;
+    if (m_tci_audio)
+      {
+        tci.faultKnown = m_nbmTciLink.isDown () || m_nbmCatReconnect.retrying ();
+        tci.rigOnline = m_config.rig_frequency_known ();   // e non «in apertura»: il TCI non e' ancora tornato
+        tci.faultShown = nbm::tciaudio::faultListed (mk.alerts);
+      }
+    bool const tciDown = nbm::tciaudio::linkDown (tci);
+    if (mk.tciWasDown && !tciDown)
+      {
+        // collegamento tornato: l'audio ha di nuovo i suoi 5 s, se no «nessun audio» comparirebbe subito
+        mk.monitorSince = now;
+        mk.noAudioWarned = false;
+        nbmClearAlert (QStringLiteral ("audio"));   // comparso prima che il guasto fosse noto
+        nbmTciAudioNote (false);
+      }
+    mk.tciWasDown = tciDown;
     qint64 const last = qMax (m_nbmLastRxAudioMono, mk.monitorSince);
     auto * sdrIn = qobject_cast<nbm::SdrAudioInput *> (m_soundInput);
     // IC8TEM-Claude (12/12, IC8TEM: «iw2dni è utente sunsdr, ed usa protocollo tci: se attiva la sorgente sdr in ricezione, come fa ad accorgersi che sta realmente ricevendo la seconda fonte?»): la sorgente si
@@ -7705,6 +7730,7 @@ void MainWindow::nbmRefreshMockup ()
           {
             mk.noAudioWarned = false;
             mk.monitorSince = now;
+            nbmTciAudioNote (false);
             nbmClearAlert (QStringLiteral ("audio"));
             if (qint64 const since = mk.alerts.raisedMs (QStringLiteral ("soundin")); since >= 0 && now - since > 3000)
               nbmClearAlert (QStringLiteral ("soundin"));
@@ -7712,6 +7738,8 @@ void MainWindow::nbmRefreshMockup ()
           }
       }
     auto const stall = nbm::audiostall::decide (now, last, soundcard, mk.noAudioWarned);
+    tci.stalled = stall.stalled;
+    auto const show = nbm::tciaudio::show (tci);   // voce 521
     if (stall.stalled)
       {
         if (stall.restartSoundcard) m_nbmAudioReconnect.failed (now);
@@ -7719,6 +7747,10 @@ void MainWindow::nbmRefreshMockup ()
           {
             mk.noAudioWarned = true;
             QString const txOff = nbmAudioStalled (now - last);   // voce 495: TX ferma e «Abilita TX» spento
+            // voce 521: col TCI gli avvisi del guasto e dell'audio vanno e vengono da soli; che la TX e' stata fermata e' un fatto
+            // e aspetta il suo turno nell'elenco, finche' l'operatore non lo chiude o non la riaccende
+            if (m_tci_audio && !txOff.isEmpty ())
+              nbmShowAlert (QStringLiteral ("txaudio"), nbm::alerts::Rank::Info, nbm::alerts::Kind::Once, tr ("Transmission stopped"), txOff);
             QString const source = sourceName ();
             LOG_WARN ("Nessun audio in ricezione da " << (now - last) / 1000 << " s: sorgente "
                       << (m_tci_audio ? "TCI" : sdr ? "SDR" : "scheda audio") << ", ingresso \""
@@ -7730,14 +7762,22 @@ void MainWindow::nbmRefreshMockup ()
             // voce 594: se l'errore della scheda o dell'SDR e' gia' in elenco il motivo vero e' quello: un avviso solo, non due
             // per lo stesso guasto. Che la TX e' stata fermata si dice comunque
             bool const known = sdr ? mk.alerts.has (QStringLiteral ("sdr")) : !m_tci_audio && mk.alerts.has (QStringLiteral ("soundin"));
-            if (!known)
+            if (show == nbm::tciaudio::Show::Note)
+              LOG_INFO ("Nessun audio: il collegamento TCI e' giu', niente avviso a parte (l'audio torna col TCI)");
+            else if (!known)
               nbmShowAlert (QStringLiteral ("audio"), nbm::alerts::Rank::NoAudio, nbm::alerts::Kind::State, tr ("No receive audio"), text);
             else if (!txOff.isEmpty ()) nbmShowError (tr ("No receive audio"), txOff);
           }
+        // a ogni giro: il guasto puo' essere noto dopo «nessun audio», o risolversi con l'audio ancora fermo
+        bool const note = show == nbm::tciaudio::Show::Note;
+        if (note) nbmClearAlert (QStringLiteral ("audio"));
+        else if (!mk.tciAudioNote.isEmpty ()) mk.noAudioWarned = false;   // guasto tolto, radio assente: al prossimo giro lo dice
+        nbmTciAudioNote (note);
       }
     // voce 594: dopo una TX, un Tune o uno standby il conto dei 5 s riparte, ma l'audio non e' tornato: il riquadro spariva
     // per qualche secondo e il registro diceva «tornato». Vale solo un blocco arrivato dopo l'avviso
-    else if (qint64 const since = mk.alerts.raisedMs (QStringLiteral ("audio")); since >= 0 && m_nbmLastRxAudioMono <= since)
+    else if (qint64 const since = mk.tciAudioNote.isEmpty () ? mk.alerts.raisedMs (QStringLiteral ("audio")) : mk.tciAudioNoteMs;
+             since >= 0 && m_nbmLastRxAudioMono <= since)
       mk.noAudioWarned = false;
     else if (mk.noAudioWarned || since >= 0)
       {
@@ -7748,6 +7788,7 @@ void MainWindow::nbmRefreshMockup ()
           LOG_INFO ("Audio in ricezione tornato"   // voce 574: i blocchi possono tornare tutti a zero
                     << (now - m_nbmLastRxSoundMono > nbm::audiostall::kStallMs ? ", per ora muto" : ""));
         nbmClearAlert (QStringLiteral ("audio"));
+        nbmTciAudioNote (false);
       }
     // voce 594: errore della scheda di ricezione superato, da qualunque sorgente arrivi adesso l'audio (1 s: i blocchi gia'
     // in coda quando la scheda e' caduta non contano)
@@ -8439,6 +8480,24 @@ void MainWindow::nbmClearAlert (QString const& key, bool retry)
   if (m_nbmMock->alerts.clear (key)) nbmRefreshAlerts ();
 }
 
+// IC8TEM-Claude (22/12, voce 521): con l'audio dal TCI e il TCI giu' il guasto e' uno solo: una frase nel suo avviso
+void MainWindow::nbmTciAudioNote (bool on)
+{
+  if (!m_nbmMock) return;
+  auto& mk = *m_nbmMock;
+  QString note;
+  if (on)
+    {
+      note = tr ("The audio also comes from TCI: it will be back by itself.");
+      // voce 495: Abilita TX resta spento, va detto anche mentre il guasto e' davanti a «Trasmissione fermata»
+      if (mk.alerts.has (QStringLiteral ("txaudio"))) note += QLatin1Char (' ') + tr ("Transmission stopped: enable it again when the audio is back.");
+    }
+  if (note == mk.tciAudioNote) return;
+  if (on) mk.tciAudioNoteMs = nbm::power::uptimeMs ();
+  mk.tciAudioNote = note;
+  nbmRefreshAlerts ();
+}
+
 void MainWindow::nbmCloseShownAlert ()
 {
   if (!m_nbmMock) return;
@@ -8473,6 +8532,7 @@ void MainWindow::nbmRefreshAlerts ()
     }
   auto t = a->text;
   if (t.size () > 400) t = t.left (400) + QStringLiteral ("…");
+  t = nbm::tciaudio::withNote (a->key, t, mk.tciAudioNote);   // voce 521: dopo il taglio, si deve leggere tutta
   auto const link = [] (char const * to, QString const& label) {
     return QStringLiteral (" &nbsp;&nbsp;<a href=\"%1\">").arg (QLatin1String (to)) + label.toHtmlEscaped () + QStringLiteral ("</a>");
   };
@@ -14272,8 +14332,8 @@ void MainWindow::nbmSetCardCompact (int level)
         b->style ()->polish (b);
         b->setMinimumWidth (w);
       };
-    for (auto * b : {ui->autoButton, ui->stopTxButton, ui->monitorButton, ui->DecodeButton})
-      fit (b, b->text (), small ? 8 : 10, narrow ? 12 : small ? 18 : 20);   // come alla costruzione
+    for (QPushButton * b : std::initializer_list<QPushButton *> {ui->autoButton, ui->stopTxButton, ui->monitorButton, ui->DecodeButton})
+      fit (b, b == ui->autoButton ? ui->autoButton->normalText () : b->text (), small ? 8 : 10, narrow ? 12 : small ? 18 : 20);   // come alla costruzione
     fit (ui->tuneButton, tr ("Tune"), 10, narrow ? 12 : 20);
     fit (ui->stopButton, ui->stopButton->text (), 10, narrow ? 12 : 20);
     mk.bigRow->setSpacing (mk.mshvView ? 2 : narrow ? 6 : 8);   // voce 323: nella MSHV 2 px (nbmMshvTighten)

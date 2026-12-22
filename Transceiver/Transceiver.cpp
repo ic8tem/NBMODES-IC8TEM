@@ -12,6 +12,7 @@ Transceiver::Transceiver (logger_type * logger, QObject * parent)
   qRegisterMetaType<RigFrequency::Result> ("RigFrequency::Result");
   qRegisterMetaType<RigFrequency::Evidence> ("RigFrequency::Evidence");
   qRegisterMetaType<ModeStatus> ("Transceiver::ModeStatus");
+  qRegisterMetaType<ForeignTxPhase> ("Transceiver::ForeignTxPhase");   // voce 509
 }
 
 #if !defined (QT_NO_DEBUG_STREAM)

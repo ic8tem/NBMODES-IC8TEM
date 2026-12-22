@@ -2602,6 +2602,10 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
         <translation>Non riesco a preparare il modo della radio per la prova del PTT. Controlla il CAT, aspetta che la trasmissione finisca e riprova.</translation>
     </message>
     <message>
+        <source>The radio has not given its frequency yet: wait for Test CAT to turn green, or choose a band in the main window, then press Test PTT again.</source>
+        <translation>La radio non ha ancora dato la sua frequenza: aspetta che Test CAT diventi verde, o scegli una banda nella finestra principale, poi premi di nuovo Prova PTT.</translation>
+    </message>
+    <message>
         <location filename="../Configuration.cpp" line="7421"/>
         <source>Cancel PTT test</source>
         <translation>Annulla prova PTT</translation>
@@ -7407,6 +7411,36 @@ Errore (%2):%3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8406"/>
+        <source>The audio also comes from TCI: it will be back by itself.</source>
+        <translation>Anche l&apos;audio arriva dal TCI: torna da solo.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="361"/>
+        <source>TX in %1 s</source>
+        <translation>TX tra %1 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1880"/>
+        <source>The radio is transmitting but NBMODES is not</source>
+        <translation>La radio è in TX ma NBMODES non trasmette</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1882"/>
+        <source>MOX left on, or another program? If it goes on, NBMODES stops the transmission after 20 seconds.</source>
+        <translation>MOX rimasto acceso, o un altro programma? Se continua, NBMODES ferma la trasmissione dopo 20 secondi.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1884"/>
+        <source>NBMODES has sent the stop to the radio.</source>
+        <translation>NBMODES ha mandato lo stop alla radio.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1885"/>
+        <source>The radio does not obey the stop: put it back to receive by hand.</source>
+        <translation>La radio non obbedisce allo stop: rimettila in ricezione a mano.</translation>
+    </message>
+    <message>
         <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
         <translation>Comandi del modo: Tx/Rx Hz, Rapporto, F Tol, T/R, CQ</translation>
     </message>
@@ -7437,6 +7471,10 @@ Errore (%2):%3</translation>
         <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
         <source>the radio is not connected. Check that it is switched on and the settings in Settings › Radio.</source>
         <translation>radio non collegata. Controlla che sia accesa e i dati in Impostazioni › Radio.</translation>
+    </message>
+    <message>
+        <source>the radio is connected but does not give its frequency: choose the band.</source>
+        <translation>la radio è collegata ma non dà la sua frequenza: scegli la banda.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1"/>
@@ -26563,14 +26601,14 @@ Esempio: radio a 144 MHz per mostrare 10368 MHz → offset −10224 MHz.</transl
         <translation>Errore websocket TCI: %1</translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="566"/>
-        <source>TCI SDR could not be switched on</source>
-        <translation>Non è stato possibile accendere TCI SDR</translation>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="392"/>
+        <source>The TCI server at %1 accepts the connection and closes it at once: check the TCI port in ExpertSDR/Thetis, or whether another program is using it</source>
+        <translation>Il server TCI su %1 accetta il collegamento e lo chiude subito: controlla la porta TCI in ExpertSDR/Thetis, o se un altro programma la sta usando</translation>
     </message>
     <message>
-        <location filename="../Transceiver/TCITransceiver.cpp" line="567"/>
-        <source>TCI SDR is not switched on</source>
-        <translation>TCI SDR non è acceso</translation>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="566"/>
+        <source>TCI: the SDR program could not be started (press Start/Power in ExpertSDR/Thetis)</source>
+        <translation>TCI: non è stato possibile avviare il programma SDR (premi Start/Power in ExpertSDR/Thetis)</translation>
     </message>
     <message>
         <location filename="../Transceiver/TCITransceiver.cpp" line="575"/>

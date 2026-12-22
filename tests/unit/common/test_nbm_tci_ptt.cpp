@@ -3,6 +3,7 @@
 // Prova le due decisioni pure di Transceiver/NbmTciPtt.hpp; la sequenza completa col websocket non e' simulata.
 #include <QtTest>
 #include "Transceiver/NbmTciPtt.hpp"
+#include "Transceiver/NbmTciStart.hpp"
 
 namespace tp = nbm::tciptt;
 
@@ -52,6 +53,96 @@ class TestNbmTciPtt : public QObject
     QVERIFY (!tp::resendOff (true, false, true, 260, 0));
     QVERIFY (!tp::resendOff (true, true, false, 260, 0));
     QVERIFY (!tp::resendOff (false, false, false, 260, 0));
+  }
+
+  // IC8TEM-Claude (22/12, voce 509): avviso a 10 s, stop a 20 s, ripetuto al massimo tre volte
+  Q_SLOT void foreign_tx_warns_at_10_s_and_stops_at_20_s ()
+  {
+    using A = tp::ForeignTx::Action;
+    tp::ForeignTx f;
+    QCOMPARE (f.update (1000, true, false), A::None);
+    QCOMPARE (f.waitMs (1000), qint64 {10000});
+    QCOMPARE (f.update (10999, true, false), A::None);
+    QCOMPARE (f.update (11000, true, false), A::Warn);
+    QCOMPARE (f.update (11001, true, false), A::None);
+    QCOMPARE (f.update (20999, true, false), A::None);
+    QCOMPARE (f.update (21000, true, false), A::Stop);
+    QCOMPARE (f.update (21500, true, false), A::None);
+    QCOMPARE (f.update (23000, true, false), A::Stop);
+    QCOMPARE (f.update (25000, true, false), A::Stop);
+    QCOMPARE (f.update (27000, true, false), A::GiveUp);
+    QCOMPARE (f.waitMs (27000), qint64 {-1});
+    QCOMPARE (f.update (99000, true, false), A::None);
+  }
+
+  // PC in standby con la radio in TX: al risveglio prima l'avviso, lo stop dopo altri 10 s
+  Q_SLOT void a_late_warning_still_leaves_time_before_the_stop ()
+  {
+    using A = tp::ForeignTx::Action;
+    tp::ForeignTx f;
+    f.update (0, true, false);
+    QCOMPARE (f.update (60000, true, false), A::Warn);
+    QCOMPARE (f.update (69999, true, false), A::None);
+    QCOMPARE (f.update (70000, true, false), A::Stop);
+  }
+
+  Q_SLOT void a_new_episode_starts_from_zero ()
+  {
+    using A = tp::ForeignTx::Action;
+    tp::ForeignTx f;
+    f.update (0, true, false);
+    QCOMPARE (f.update (9000, false, false), A::None);
+    QVERIFY (!f.active ());
+    f.update (9500, true, false);
+    QCOMPARE (f.update (19000, true, false), A::None);
+    QCOMPARE (f.update (19500, true, false), A::Warn);
+  }
+
+  // una TX di NBMODES chiude l'episodio, qualunque sia il motivo per cui e' sua
+  Q_SLOT void nbmodes_tx_is_never_foreign_data ()
+  {
+    QTest::addColumn<bool> ("viaCat");
+    QTest::addColumn<bool> ("requested");
+    QTest::addColumn<bool> ("busy");
+    QTest::addColumn<bool> ("modulating");
+    QTest::addColumn<bool> ("tuning");
+    QTest::newRow ("PTT chiesto (messaggio, Multi Answer, CW, JTTY)") << true << true << false << false << false;
+    QTest::newRow ("PTT in corso") << true << false << true << false << false;
+    QTest::newRow ("modulatore attivo") << true << false << false << true << false;
+    QTest::newRow ("Tune") << true << false << false << false << true;
+    QTest::newRow ("PTT non via CAT") << false << false << false << false << false;
+  }
+
+  Q_SLOT void nbmodes_tx_is_never_foreign ()
+  {
+    QFETCH (bool, viaCat);
+    QFETCH (bool, requested);
+    QFETCH (bool, busy);
+    QFETCH (bool, modulating);
+    QFETCH (bool, tuning);
+    bool const own = tp::ownTx ({viaCat, requested, busy, modulating, tuning});
+    QVERIFY (own);
+    tp::ForeignTx f;
+    f.update (0, true, false);
+    f.update (10000, true, false);
+    for (qint64 t = 10001; t < 200000; t += 500) QCOMPARE (f.update (t, true, own), tp::ForeignTx::Action::None);
+    QVERIFY (!f.active ());
+  }
+
+  Q_SLOT void nothing_requested_is_foreign () {QVERIFY (!tp::ownTx ({}));}
+
+  // voce 521: il testo con l'indirizzo al terzo collegamento di fila chiuso dal server, sullo stesso indirizzo
+  Q_SLOT void third_closed_opening_in_a_row ()
+  {
+    nbm::tcistart::Openings o;
+    QVERIFY (!o.closed ("localhost:40001"));
+    QVERIFY (!o.closed ("localhost:40001"));
+    QVERIFY (o.closed ("localhost:40001"));
+    QVERIFY (o.closed ("localhost:40001"));
+    QVERIFY (!o.closed ("localhost:50001"));
+    QVERIFY (!o.closed ("localhost:50001"));
+    o.other ();
+    QVERIFY (!o.closed ("localhost:50001"));
   }
 };
 

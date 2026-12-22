@@ -219,13 +219,33 @@ void MainWindow::nbmMonitorWithoutRig (char const * why)
 
 // La TX rifiutata, o partita a vuoto, perche' la radio non risponde: detto dove si vede (la barra di stato e' nascosta).
 // Con il thread della radio fermo nel driver c'e' gia' l'avviso della voce 479
-bool MainWindow::nbmNoRigTxNote ()
+// IC8TEM-Claude (22/12, voce 591): da chiedere prima di ogni TX. In guiUpdate gira 10 volte al secondo: riquadro e registro al
+// massimo ogni 30 s; a un comando dell'operatore (Tune, JTTY) il riquadro esce sempre
+bool MainWindow::nbmNoRigBlocksTx (bool byOperator)
 {
-  if (m_config.is_dummy_rig () || m_config.rig_frequency_known () || m_config.cat_thread_stuck ()) return false;
+  if (!m_config.rig_awaits_frequency ()) return false;
+  static qint64 lastNoteMs = 0;
+  qint64 const nowMs = QDateTime::currentMSecsSinceEpoch ();
+  if (byOperator || !m_nbmNoRigTxShown || qAbs (nowMs - lastNoteMs) > 30000)
+    {
+      lastNoteMs = nowMs;
+      LOG_WARN ("TX non avviata: la radio non e' collegata o non ha ancora dato la sua frequenza");
+      nbmNoRigTxNote (byOperator || !m_nbmNoRigTxShown);
+    }
+  return true;
+}
+
+bool MainWindow::nbmNoRigTxNote (bool front)
+{
+  if (!m_config.rig_awaits_frequency ()) return false;   // voce 591: la stessa domanda che ferma la TX
   m_nbmNoRigTxShown = true;
   showStatusMessage (tr ("Transmission not started: the radio is not connected."));
+  // voce 594: davanti al guasto del CAT solo quando risponde a un comando, non a ogni ripetizione dei 30 s
   nbmShowAlert (QStringLiteral ("tx"), nbm::alerts::Rank::Info, nbm::alerts::Kind::Reply, tr ("Transmission not started"),
-                tr ("the radio is not connected. Check that it is switched on and the settings in Settings › Radio."), nbm::alerts::kFrontMs);
+                m_config.is_transceiver_online () && m_rigState.online () && !m_rigState.frequency ()
+                ? tr ("the radio is connected but does not give its frequency: choose the band.")   // voce 591
+                : tr ("the radio is not connected. Check that it is switched on and the settings in Settings › Radio."),
+                front ? nbm::alerts::kFrontMs : 0);
   return true;
 }
 

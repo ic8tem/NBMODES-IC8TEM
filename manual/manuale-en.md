@@ -1890,6 +1890,7 @@ Things to know in 1.10.0:
 - **None with the IC-9700 (and similar radios).** With «None», VFO B read at opening no longer becomes the transmit frequency, and if the radio has split left on, NBMODES switches it off before PTT. Before, you could call on 144.360 and transmit on 144.277.
 - **Native CAT:** the radio's split is not available; if you choose «Rig» the warning «choose Split Operation "Fake It"» appears.
 - **ExpertSDR** (TCI) sometimes switches split back on by itself when changing band: if NBMODES did not ask for it, it switches it off again at once.
+- **ExpertSDR with «Rig» split** (since 1.13): when changing band ExpertSDR switches split off by itself. NBMODES switches it back on and waits up to half a second for the confirmation, with a second attempt; before, it closed the radio with «Rig Control Error». If the radio closes because of a fault just while NBMODES was setting its mode, the mode is set again by itself when the radio reopens (before, it could stay in LSB, with no decodes).
 
 New things in 1.11.0:
 
@@ -1916,6 +1917,8 @@ With TCI, more options appear in the **CAT Control** box:
 
 **If the TCI link drops** (the SDR program closes or the network drops) NBMODES retries by itself every 5 s, with no dialogs, and when it is back it restores audio and frequency. If the link drops while you transmit, transmission stops and stays stopped until you enable TX again yourself.
 
+**If the TCI server closes the connection at once** (since 1.13). At the third attempt in a row the red box gives the address and says what to check: «The TCI server at localhost:40001 accepts the connection and closes it at once: check the TCI port in ExpertSDR/Thetis, or whether another program is using it». If the SDR program is open but stopped, you read «TCI: the SDR program is not started (press Start/Power in ExpertSDR/Thetis)». With the audio from TCI, while the link is down a second «No receive audio» box no longer appears: the fault box adds «The audio also comes from TCI: it will be back by itself.».
+
 **When the TCI connection stops** (since 1.11.0). Sometimes the SDR program stays stuck with the connection still open (program frozen, SunSDR losing the network, PC waking up from sleep). Now NBMODES notices it:
 
 - after 5 seconds without messages it sends a test to the SDR program;
@@ -1925,6 +1928,8 @@ With TCI, more options appear in the **CAT Control** box:
 The **«TCI connection lost»** box appears with «The SDR program (ExpertSDR, Thetis...) stopped answering with the TCI connection still open.» (or «…closed the TCI connection.») and «NBMODES reconnects by itself every 5 s; nothing is transmitted until the connection is back.». In the status bar you read «TCI: no connection with the SDR program for … s» and, when it is back, «TCI: connected again to the SDR program after … s.»
 
 > **Where they come from.** The TCI link recovery takes the idea from JTDX-VU by Manoj Kumar R, VU2CPL (GPLv3). **TX audio buffer:**, **Audio at 12 kHz** and the gain remembered per band in the AGC come from ideas in JTDX 2.2.160 (JTDX team of UA3DJY and ES1JA, GPLv3).
+
+**Radio transmitting without NBMODES** (since 1.13, TCI only). If the radio transmits but NBMODES did not ask for it (MOX left pressed, another program, a lost command), after **10 seconds** the red box **«The radio is transmitting but NBMODES is not»** appears. After **20 seconds** NBMODES sends the stop to the radio and writes it in the log. If the radio does not obey, it repeats the stop twice more, then tells you to put it back to receive by hand. A short manual MOX is left alone, and NBMODES's own transmissions (messages, Multi Answer, Tune, CW, JTTY) are never stopped by this check. **Warning:** if you transmit with another program on the same SDR receiver for more than 20 seconds in a row (for example WSPR or phone), NBMODES stops it: in that case close NBMODES or use the other receiver.
 
 **Frequency refused.** If the SDR does not accept a frequency, this appears: «The SDR did not accept the frequency via TCI. The TCI connection stays open: choose another frequency or band.» The window goes back by itself to the SDR's real frequency, so you do not decode on the wrong band.
 
@@ -1988,7 +1993,7 @@ itself during transmission. Use the dummy load or a tuned antenna.
 It happens: the radio switches off, the USB cable comes loose, another program takes the port. NBMODES behaves like this:
 
 - **It reconnects by itself**, with no dialogs: one attempt every 5 s for the first minute, then one every 30 s. Never during transmission, and not while the Settings are open.
-- **Radio off at start** (since 1.13): if the radio does not answer, after a few seconds **Monitor** turns on anyway: waterfall and decodes work. Until the radio answers NBMODES sends it no commands and reports no spots; once it connects everything is back to normal. Monitor stays off if you chose «Monitor off at startup» in the Settings, if the audio comes from TCI, in Echo and in FreqCal, or if you have already pressed **Monitor** or **Stop**. If you try to transmit, the red box says «Transmission not started: the radio is not connected».
+- **Radio off at start** (since 1.13): if the radio does not answer, after a few seconds **Monitor** turns on anyway: waterfall and decodes work. Until the radio answers NBMODES sends it no commands, reports no spots and **does not transmit** (not even Tune and JTTY): a box says that the radio is not connected. If you choose a frequency, the radio goes there as soon as it answers; once it connects everything is back to normal. Monitor stays off if you chose «Monitor off at startup» in the Settings, if the audio comes from TCI, in Echo and in FreqCal, or if you have already pressed **Monitor** or **Stop**. If you try to transmit, the red box says «Transmission not started: the radio is not connected».
 - In the main window the red box «Rig Control Error» appears with the reason and the sentence «NBMODES reconnects by itself every 5 s; transmission stays off until you enable it again. After the first minute it tries every 30 s.» The box has the links **Settings**, **Find CAT settings...** and (since 1.11.0) **Details**, which opens the last Hamlib messages (also in the detailed log) or says «Hamlib gave no further details.».
 - Since 1.11.0 the box shows only the last sentence of the Hamlib error, the one that matters. If the port is busy («Access denied» or port already open) it adds: «The radio's port is held by another program, or by a copy of NBMODES that did not close: unplug the radio's USB cable for a few seconds (or restart Windows).»
 - **Radio stuck inside the driver** (since 1.11.0): sometimes the connection stays stuck inside the driver of the port and the radio no longer receives the commands. NBMODES checks every 5 seconds; if after 45 seconds the radio has still not answered, the box and a message in the status bar appear: «The radio does not answer: the connection has been blocked inside the driver of its port for … s, so band and frequency changes cannot reach it. Unplug the radio's USB cable for a few seconds (or switch the radio off and on): NBMODES reconnects by itself.» When it is back: «The radio answers again.»
@@ -3123,7 +3128,7 @@ is always visible, in the compact and MSHV views only when they are on.
 
 ## Common mistakes in QSOs
 
-- **TX does not start after the double-click.** Look at the status bar: if it says «Tx not started», you were past about 11 s (FT8) or 1.8 s (FT4); it starts in the next period. If it says nothing, check **Double-click on call sets Tx enable**.
+- **TX does not start after the double-click.** Look at the status bar: if it says «Tx not started», you were past about 11 s (FT8) or 1.8 s (FT4); it starts in the next period. Since 1.13, after a double-click that came too late, **Enable Tx** shows «TX in … s»: the call is already booked, and a second double-click on the same line changes nothing. If it says nothing, check **Double-click on call sets Tx enable**.
 - **The Tx1/Tx2 items of the right-click menu are grey.** Read the tooltip: nonstandard callsign, Fox/Hound, contest or Multi Answer on.
 - **The QSO is not in the log.** If you sent 73 (not RR73) with **Prompt me to log QSO** and **Log automatically** off, the QSO is not logged: press **Log QSO**.
 - **A second QSO with the same station is not logged.** This is the 10-minute protection: use **Log QSO**.

@@ -302,6 +302,10 @@ public:
   // IC8TEM-Claude (17/12, voce 485): collegamento col programma della radio (TCI) perso / tornato mentre la radio resta
   // aperta e si riprova da soli ogni 5 s; stale: il server non rispondeva piu' con il collegamento aperto
   Q_SIGNAL void link_state_changed (bool up, bool stale) const;
+  // IC8TEM-Claude (22/12, voce 509): la radio e' in TX senza richiesta di NBMODES (solo TCI, nbm::tciptt::ForeignTx)
+  enum class ForeignTxPhase {Ended, Warned, Stopped, NotStopped};
+  Q_ENUM (ForeignTxPhase)
+  Q_SIGNAL void foreign_tx (Transceiver::ForeignTxPhase phase) const;
   // IC8TEM-Claude (16/12, voce 413, IZ0BTV): spegne la radio via CAT. Lo chiede solo Configuration alla
   // chiusura normale di NBMODES, subito prima di stop (mai per un riavvio del CAT o un errore). Ogni motore
   // controlla da se' di essere collegato e fuori dalla TX; di serie non fa nulla (motore senza comando).
