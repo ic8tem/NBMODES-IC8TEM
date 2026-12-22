@@ -140,6 +140,9 @@ namespace nbm
     QString reason;
     bool pskChecked {false};   // una risposta (o un errore) di PSKReporter posteriore alla decodifica e' gia' arrivata
     bool seen {false};         // voce 646: mandata a schermo, in grigio, per il Bypass
+    // voce 597, seguito: puo' essere la prima riga che si vede del suo periodo. Confermata dopo piu' di un minuto no: con «Nuovo
+    // periodo in alto» la vista ripartirebbe da lei, e il periodo in corso sparirebbe
+    bool startsPeriod (qint64 nowMs) const {return nowMs - heldMs < 60000;}
   };
 
   struct ApCounts

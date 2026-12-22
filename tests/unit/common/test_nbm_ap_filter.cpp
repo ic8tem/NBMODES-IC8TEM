@@ -744,6 +744,9 @@ private slots:
     auto const out = core.onPskAnswer ({"F4MAK", "5B4ATR"}, kBand, 62000, 63000);
     QCOMPARE (out.size (), 2);
     for (auto const& e : out) QCOMPARE (e.seen, e.parties.sender == "F4MAK");
+    // voce 597, seguito: PSK Reporter puo' rispondere dopo 5 minuti, e la riga di allora non comincia un periodo
+    QVERIFY (out.first ().startsPeriod (63000) && out.first ().startsPeriod (120999));
+    QVERIFY (!out.first ().startsPeriod (121000) && !out.first ().startsPeriod (61000 + 3600000));
 
     QFile f {QStringLiteral (NBM_SOURCE_DIR "/widgets/mainwindow_apfilter.cpp")};
     QVERIFY (f.open (QIODevice::ReadOnly));
