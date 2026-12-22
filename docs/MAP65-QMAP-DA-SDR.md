@@ -65,7 +65,8 @@ provati tutti e tre, la frequenza esce giusta.
 Dove sta l'IC-7610 NBMODES lo sa solo dal CAT. Finché la radio non risponde NBMODES non manda niente a MAP65 e QMAP e la finestra lo
 dice in rosso: MAP65 segnala da solo a PSK Reporter, di serie, e gli spot uscirebbero sulla frequenza sbagliata (è la regola della
 voce 579). Il ricevitore resta aperto e l'invio riparte da solo quando la radio risponde. Con la radio «None» vale la frequenza
-scritta in NBMODES: si manda, e la finestra avvisa che può essere sbagliata.
+scritta in NBMODES: si manda, e la finestra avvisa che può essere sbagliata. Col TCI il centro lo dice il server (`dds`): si aspetta
+che arrivi.
 
 ## Le DLL ExtIO a 32 bit: il ponte
 

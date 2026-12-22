@@ -214,6 +214,39 @@ private Q_SLOTS:
     QTRY_VERIFY_WITH_TIMEOUT (!server.connectedClient (), 5000);
   }
 
+  // un server TCI che non dice dove sta il ricevitore (dds): il centro della finestra e' quello che si vorrebbe, non quello
+  // vero, e MAP65 segnalerebbe frequenze sbagliate. Si aspetta
+  void tciWaitsForItsCentre ()
+  {
+    FakeTciServer server {192000, 20300.0};
+    server.dds0 = 0;                            // «dds:0,0»: come se non l'avesse detto
+    QVERIFY (server.listen ());
+    Program qmap, map65;
+    QVERIFY (qmap.open () && map65.open ());
+    Status status;
+    nbm::SdrAudioInput sdr;
+    watch (sdr, status);
+    auto c = output (qmap, map65);
+    c["backend"] = "tci";
+    c["tciControl"] = server.address ();
+    c["tciControlRx"] = 0;
+    c["rate"] = 192000;
+    c["centerHz"] = 144125000.0;
+    c["tciTickMs"] = 100;
+    c["tciRetryMinMs"] = 200;
+    sdr.setConfig (c);
+    sdr.startSecondOnly ();
+    QTRY_VERIFY_WITH_TIMEOUT (server.pairsSent > 192000, 15000);
+    QVERIFY2 (qmap.iq.empty () && map65.iq.empty (), "I/Q mandato senza sapere dov'e' il ricevitore");
+    QVERIFY (status.state != nbm::SdrAudioInput::IqOutSending);
+
+    server.dds0 = 144125700.0;
+    server.dropClient ();                       // si ricollega, e questa volta il server lo dice
+    QTRY_VERIFY_WITH_TIMEOUT (qmap.heard (96000) && map65.heard (96000), 20000);
+    QVERIFY2 (std::abs (qmap.toneRf () - 144146000.0) < 2, qPrintable (QString::number (qmap.toneRf (), 'f', 1)));
+    QTRY_COMPARE_WITH_TIMEOUT (status.state, int (nbm::SdrAudioInput::IqOutSending), 5000);
+  }
+
   // il DDS del SunSDR lontano dal centro chiesto, campionamento troppo basso, indirizzo che non e' un IP
   void statusSaysWhatIsWrong_data ()
   {

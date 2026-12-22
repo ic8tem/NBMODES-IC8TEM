@@ -479,7 +479,10 @@ namespace nbm
     // tabelle da 512 KB sotto il mutex).
     {
       double const rf = LinradStream::roundCenter (config_.value ("iqOutCenterHz").toDouble ());   // voce 565: kHz interi
-      bool const on = config_.value ("iqOut").toBool () && !config_.value ("iqOutWait").toBool () && rf > 0;
+      // MAP65 segnala da solo a PSK Reporter: si manda solo col centro vero. L'IC-7610 lo sa dal CAT (iqOutWait), il TCI dal
+      // dds del server; tutti gli altri lo decidono loro
+      bool const on = config_.value ("iqOut").toBool () && !config_.value ("iqOutWait").toBool ()
+        && backend_->centerKnown () && rf > 0;
       QString const key = on ? QString::number (qRound64 (backend_->sampleRate ())) : QString {};
       if (key != iqOutKey_ || rf != iqOutRf_)
         {
