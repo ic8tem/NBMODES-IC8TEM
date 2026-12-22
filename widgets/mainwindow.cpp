@@ -3063,6 +3063,13 @@ MainWindow::MainWindow(QDir const& temp_directory,
     m_nbmDaily->start (60 * 60 * 1000);
     QTimer::singleShot (20000, this, &MainWindow::nbmDxcalAuto);
     // voce 566, punto 8: CALL3.TXT e LoTW solo a log ADIF e LoTW caricati (NbmDailyStart.hpp), una volta sola; poi ogni ora
+    {
+      // voce 566: dopo una chiusura brusca i locatori imparati nell'ultima ora sono in CALL3-imparati.txt (scritto subito) e
+      // non in CALL3.TXT (scritto ogni ora e alla chiusura): li rimette solo la fusione, che allora si fa intera
+      QDir const data {QStandardPaths::writableLocation (QStandardPaths::DataLocation)};
+      QFileInfo const call3 {data.absoluteFilePath ("CALL3.TXT")}, learned {data.absoluteFilePath ("CALL3-imparati.txt")};
+      m_nbmCall3Whole = learned.exists () && call3.exists () && call3.lastModified ().secsTo (learned.lastModified ()) > 60;
+    }
     auto * const first_daily = new QTimer {this};
     QElapsedTimer since_start;
     since_start.start ();
@@ -22500,6 +22507,19 @@ void MainWindow::nbmUpdateCall3 (bool interactive)
           if (m_nbmCall3->outOfMemory ()) m_nbmCall3NoMemory.start ();   // voce 551: vedi nbmDailyUpdates
           else m_nbmCall3NoMemory.invalidate ();
           if (ok) m_settings->setValue ("NBM/Call3FixedRev", nbm::Call3Updater::fixedRevision ());
+          if (ok && m_nbmCall3->unchanged ())   // voce 566: le fonti sono quelle dell'ultima fusione, il file non si tocca
+            {
+              LOG_INFO ("CALL3.TXT: fonti uguali all'ultima fusione, il file resta com'e'");
+              return;
+            }
+          if (ok)
+            {
+              // i nomi cominciano per Call3Last: come quella, non passano da un profilo all'altro
+              m_settings->setValue ("NBM/Call3LastKey", m_nbmCall3->mergedKey ());
+              m_settings->setValue ("NBM/Call3LastSize", m_nbmCall3->mergedSize ());
+              m_settings->setValue ("NBM/Call3LastFull", QDateTime::currentDateTimeUtc ());
+              m_nbmCall3Whole = false;
+            }
           if (ok && m_nbmG7) m_nbmG7->reloadIndex ();
           m_config.read_CALL3_version ();
           showStatusMessage ((ok ? tr ("CALL3.TXT updated: ") : tr ("CALL3.TXT not updated: ")) + summary);
@@ -22517,6 +22537,14 @@ void MainWindow::nbmUpdateCall3 (bool interactive)
       return;
     }
   m_nbmCall3Interactive = interactive;
+  {
+    // voce 566: dal menu, e comunque ogni 30 giorni, la fusione si fa sempre intera
+    auto const full = m_settings->value ("NBM/Call3LastFull").toDateTime ();
+    qint64 const days = full.isValid () ? full.daysTo (QDateTime::currentDateTimeUtc ()) : -1;
+    bool const maySkip = !interactive && !m_nbmCall3Whole && days >= 0 && days < 30;
+    m_nbmCall3->setLastMerge (maySkip ? m_settings->value ("NBM/Call3LastKey").toString () : QString {},
+                              m_settings->value ("NBM/Call3LastSize").toLongLong ());
+  }
   showStatusMessage (tr ("Updating CALL3.TXT..."));
   m_nbmCall3->start ();
 }

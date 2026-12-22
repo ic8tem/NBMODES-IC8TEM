@@ -3,6 +3,7 @@
 
 #include <QDataStream>
 #include <QCoreApplication>
+#include <QCryptographicHash>   // voce 566
 #include <QDateTime>
 #include <QFile>
 #include <QFileInfo>
@@ -617,25 +618,71 @@ namespace nbm
       });
   }
 
+  QString Call3Updater::sourcesKey (QList<QByteArray> const& data, QString const& installed)
+  {
+    if (data.size () != sources ().size ()) return {};
+    QCryptographicHash hash {QCryptographicHash::Sha1};
+    for (auto const& d : data)
+      {
+        if (d.isEmpty ()) return {};   // una fonte non scaricata: si fonde come sempre
+        hash.addData (QByteArray::number (d.size ()) + '|');
+        hash.addData (d);
+      }
+    QFileInfo const fi {installed};
+    return QStringLiteral ("1|%1|%2|%3|%4").arg (fixedRevision ()).arg (fi.exists () ? fi.size () : -1)
+      .arg (fi.exists () ? fi.lastModified ().toMSecsSinceEpoch () : -1).arg (QString::fromLatin1 (hash.result ().toHex ()));
+  }
+
+  QString Call3Updater::mergeKey (QString const& sources, QByteArray const& call3)
+  {
+    if (sources.isEmpty ()) return {};
+    return sources + '|' + QString::fromLatin1 (call3.left (qMax (0, call3.indexOf ('\n'))).trimmed ());
+  }
+
+  namespace
+  {
+    struct Outcome   // voce 566
+    {
+      bool ok {false};
+      QString text {};
+      bool unchanged {false};
+      QString key {};
+      qint64 size {0};
+    };
+  }
+
   void Call3Updater::done ()
   {
     // unione e scrittura in un thread a parte: con un milione di nominativi servono alcuni secondi
     auto const path = path_;
     auto const installed = installed_;
     auto const data = data_;
+    auto const lastKey = lastKey_;
+    auto const lastSize = lastSize_;
     data_.clear ();
-    auto * watcher = new QFutureWatcher<QPair<bool, QString>> {this};
-    connect (watcher, &QFutureWatcher<QPair<bool, QString>>::finished, this, [this, watcher] {
+    auto * watcher = new QFutureWatcher<Outcome> {this};
+    connect (watcher, &QFutureWatcher<Outcome>::finished, this, [this, watcher] {
         // IC8TEM-Claude (20/12, voce 551): la fusione tiene centinaia di MB per qualche secondo; se la memoria manca
         // l'aggiornamento non riesce (si riprova dopo 24 ore, MainWindow::nbmDailyUpdates) invece di chiudere il programma
-        auto const r = nbm::safeResult (*watcher, qMakePair (false, nbm::noMemoryText ()),
+        auto const r = nbm::safeResult (*watcher, Outcome {false, nbm::noMemoryText ()},
                                         "Aggiornamento quotidiano di CALL3.TXT", &outOfMemory_);
         watcher->deleteLater ();
         busy_ = false;
         write_ = {};
-        Q_EMIT finished (r.first, r.second);
+        unchanged_ = r.unchanged;
+        mergedKey_ = r.key;
+        mergedSize_ = r.size;
+        Q_EMIT finished (r.ok, r.text);
       });
-    watcher->setFuture (QtConcurrent::run ([path, installed, data] () -> QPair<bool, QString> {
+    watcher->setFuture (QtConcurrent::run ([path, installed, data, lastKey, lastSize] () -> Outcome {
+        auto const key = sourcesKey (data, installed);
+        {
+          QFile f {path};
+          QByteArray first;
+          if (f.open (QIODevice::ReadOnly)) first = f.read (1000);
+          auto const now = mergeKey (key, first);
+          if (sameAsLast (now, lastKey, f.size (), lastSize)) return Outcome {true, {}, true, now, lastSize};
+        }
         QByteArray previous;
         {
           QFile f {path};
@@ -666,7 +713,7 @@ namespace nbm
               }
           }
         auto const r = merge (sources (), data, previous, learned, fixed, installedBytes);
-        if (!r.ok) return {false, r.summary};
+        if (!r.ok) return Outcome {false, r.summary};
         if (!previous.isEmpty ())
           {
             QFileInfo fi {path};
@@ -677,8 +724,9 @@ namespace nbm
         QFile::setPermissions (path, QFile::permissions (path) | QFileDevice::WriteOwner);
         QSaveFile out {path};
         if (!out.open (QIODevice::WriteOnly) || out.write (r.text) != r.text.size () || !out.commit ())
-          return {false, QCoreApplication::translate ("nbm::Call3Updater", "writing CALL3.TXT failed")};
-        return {true, QCoreApplication::translate ("nbm::Call3Updater", "%1 callsigns — %2. The previous one is in CALL3.bak.").arg (num (r.count), r.summary)};
+          return Outcome {false, QCoreApplication::translate ("nbm::Call3Updater", "writing CALL3.TXT failed")};
+        return Outcome {true, QCoreApplication::translate ("nbm::Call3Updater", "%1 callsigns — %2. The previous one is in CALL3.bak.").arg (num (r.count), r.summary),
+                        false, mergeKey (key, r.text.left (1000)), r.text.size ()};
       }));
     write_ = QFuture<void> {watcher->future ()};   // voce 486: per la chiusura (G7Locator::flushAtClose)
   }
