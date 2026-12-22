@@ -19386,29 +19386,42 @@ void MainWindow::nbmRestoreFamilyWindows (QString const& family)
 // ---------------------------------------------------------------- P2: WAV salvati conservati per N giorni
 void MainWindow::nbmPruneSavedWav ()
 {
+  // IC8TEM-Claude (22/12, voce 566, punto 2): i file si cercano e si tolgono in sottofondo (NbmWavPrune.hpp); qui solo le
+  // impostazioni, che si leggono nel thread della finestra. Una scelta nuova del menu ferma la pulizia in corso
+  if (m_nbmWavPruneWatch && m_nbmWavPruneWatch->isRunning ())
+    {
+      m_nbmWavPruneAgain = true;
+      m_nbmWavPruner.stop ();
+      return;
+    }
   int const days = m_settings->value ("NBM/WavKeepDays", 0).toInt ();
   if (days <= 0) return;
   if (nbm::savedfiles::pruneWaits (*m_settings, QDate::currentDate ())) return;   // voce 514
-  auto const dir = m_config.save_directory ();
-  auto const limit = QDateTime::currentDateTime ().addDays (-days);
-  int removed = 0, kept = 0;
-  qint64 bytes = 0;
+  if (m_nbmLowDiskWatch && m_nbmLowDiskWatch->isRunning ())   // mai insieme alla pulizia del disco quasi pieno
+    {
+      QTimer::singleShot (5000, this, [this] {nbmPruneSavedWav ();});
+      return;
+    }
   // IC8TEM-Claude (17/12, voce 474: «cancella anche i WAV che non sono di WSJT-X», rischio di perdere file
   // dell'operatore): solo i file che il programma salva da solo (NbmSavedFiles.hpp), mai Salva 1/2 del Display MS,
   // WAV dell'operatore, JTTY o di altri programmi; niente ordinamento, niente collegamenti
-  QDir unsorted {dir};
-  unsorted.setSorting (QDir::Unsorted);
-  auto const now = QDateTime::currentDateTime ();
-  for (auto const& fi : unsorted.entryInfoList ({"*.wav", "*.c2"}, QDir::Files | QDir::Writable | QDir::NoSymLinks))
+  if (!m_nbmWavPruneWatch)
     {
-      auto const modified = fi.lastModified ();
-      if (!modified.isValid () || !(modified < limit)) continue;
-      if (!nbm::savedfiles::removableAutomatic (fi.fileName (), modified, now, days)) {++kept; continue;}
-      auto const size = fi.size ();
-      if (QFile::remove (fi.absoluteFilePath ())) {++removed; bytes += size;}
+      m_nbmWavPruneWatch = new QFutureWatcher<nbm::savedfiles::Pruned> {this};
+      connect (m_nbmWavPruneWatch, &QFutureWatcher<nbm::savedfiles::Pruned>::finished, this, [this] {
+          auto const r = nbm::safeResult (*m_nbmWavPruneWatch, nbm::savedfiles::Pruned {}, "Pulizia dei WAV salvati");
+          if (r.removed || r.kept)
+            LOG_INFO ("WAV salvati: tolti " << r.removed << " file piu' vecchi di " << r.days << " giorni (" << r.bytes / 1048576 << " MB) da "
+                      << r.dir << ", lasciati " << r.kept << " *.wav/*.c2 vecchi non salvati dal programma"
+                      << (r.stopped ? "; fermata prima della fine" : ""));
+          if (m_nbmWavPruneAgain)
+            {
+              m_nbmWavPruneAgain = false;
+              nbmPruneSavedWav ();
+            }
+        });
     }
-  if (removed || kept) LOG_INFO ("WAV salvati: tolti " << removed << " file piu' vecchi di " << days << " giorni (" << bytes / 1048576 << " MB) da "
-                                 << dir.absolutePath () << ", lasciati " << kept << " *.wav/*.c2 vecchi non salvati dal programma");
+  m_nbmWavPruneWatch->setFuture (m_nbmWavPruner.start (m_config.save_directory ().absolutePath (), days, QDateTime::currentDateTime ()));
 }
 
 // ---------------------------------------------------------------- T1: misura delle risorse

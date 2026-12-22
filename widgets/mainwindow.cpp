@@ -2260,6 +2260,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
     // e registro, mai la finestra: il risultato torna qui con il QFutureWatcher (figlio della finestra). Uno alla volta
     using LowDisk = nbm::housekeeping::LowDisk;
     auto * const low_disk_watcher = new QFutureWatcher<LowDisk> {this};
+    m_nbmLowDiskWatch = low_disk_watcher;   // voce 566
     connect (low_disk_watcher, &QFutureWatcher<LowDisk>::finished, this, [this, low_disk_watcher] {
         auto const d = nbm::safeResult (*low_disk_watcher, LowDisk {}, "Controllo del disco");   // voce 551
         auto const mb = [] (qint64 b) {return QString::number (b / (1024.0 * 1024.0), 'f', 0);};
@@ -2295,6 +2296,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
     auto * const low_disk_timer = new QTimer {this};
     connect (low_disk_timer, &QTimer::timeout, this, [this, low_disk_watcher] {
         if (low_disk_watcher->isRunning ()) return;
+        if (m_nbmWavPruneWatch && m_nbmWavPruneWatch->isRunning ()) return;   // voce 566: sta gia' togliendo WAV vecchi
         QString const save_dir = m_config.save_directory ().absolutePath ();
         QString const in_use = m_fnameWE.isEmpty () ? QString {} : m_fnameWE + QStringLiteral (".wav");
         low_disk_watcher->setFuture (QtConcurrent::run ([save_dir, in_use] {
@@ -7140,6 +7142,8 @@ void MainWindow::closeEvent(QCloseEvent * e)
   {
     PerformanceTrace::Phase late_shutdown {"late_decoder.shutdown"};
     nbmLateShutdown ();   // voce 559
+    m_nbmWavPruneAgain = false;
+    m_nbmWavPruner.stop ();   // voce 566: la pulizia dei WAV si ferma al file in corso, il resto la prossima volta
     p1Timer.stop ();                      // revisione: startP1 non lo rilancia dopo
     nbm::childproc::stopSilently (&p1);   // WSPR: wsprd e' un membro, stesso rischio
   }
