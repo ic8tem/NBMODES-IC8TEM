@@ -598,6 +598,11 @@ Sul Mac la causa di alcune chiusure improvvise non è ancora certa: chi le vede 
 - **Trasmissione ferma prima dei messaggi di guasto** (voce 651): con il decoder mancante, la scheda audio o la radio in
   errore la trasmissione poteva continuare dietro il messaggio, che copriva **Ferma TX**. E dopo un guasto o lo standby la
   riaccendi solo tu: prima potevano farlo da sole le funzioni di attesa (Wait), il modo Hound, l'aggancio o JTAlert.
+- **Niente trasmissioni a vuoto o inattese** (voce 699): aprire un WAV dal menu File, o premere **Stop**, spegne davvero
+  «Abilita TX»; prima si spegneva solo il pulsante e la TX partiva al suo periodo. Se la scheda audio di trasmissione non
+  c'è, il PTT non sale più. Se si ferma a trasmissione partita (cavo USB staccato), NBMODES ferma la TX dopo circa 6
+  secondi, anche col Tune. Se la radio non risponde più, la TX si ferma e non riparte finché la radio non torna. In tutti
+  questi casi la riaccendi tu con **Abilita TX**.
 - **Decoder MSHV e lavori in sottofondo** (voce 551): due decoder MSHV insieme non fanno più cadere il programma al
   cambio di modo, e un errore del decoder MSHV fa perdere solo quel periodo. Un errore nei lavori in sottofondo (log,
   WAV, CALL3, locatori…) o un disco pieno non chiudono più NBMODES.

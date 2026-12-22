@@ -7,6 +7,7 @@
 #include "ui_mainwindow.h"
 #include "NbmPowerEvents.hpp"
 #include "Audio/NbmIcomLan.hpp"
+#include "Audio/NbmIcomLanAudio.hpp"
 #include "Audio/NbmSdrInput.hpp"
 
 #include <QApplication>
@@ -492,6 +493,83 @@ void MainWindow::nbmCheckTxCard ()
   if (nbmReopenTxCard ())
     LOG_INFO ("Scheda audio di trasmissione: \"" << nbmCardName (QAudio::AudioOutput).toStdString ()
               << "\" presente, la usa la prossima TX");
+}
+
+// IC8TEM-Claude (23/12, voce 699): dal TCI, dalla rete (Icom LAN) o dalla scheda finta delle prove la scheda non c'entra.
+// In JTTY decide la strada scelta all'inizio della trasmissione (dispatchTxRequest)
+bool MainWindow::nbmTxUsesCard (bool jtty) const
+{
+  bool const tci = jtty ? m_jttyTxLifecycle.backend () == JttyTxLifecycle::Backend::Tci : m_tci_tx_audio;
+  return !tci && !nbm::icomlan::audioRouted () && qobject_cast<nbm::IcomLanAudioOutput *> (m_soundOutput);
+}
+
+// Un attimo prima del PTT. La scheda si cerca adesso (voce 608); se non c'e', o non se n'e' scelta una, prima il PTT saliva lo
+// stesso e la TX si fermava subito dopo con un errore. Siamo dentro guiUpdate: niente finestre, basta il riquadro rosso, che
+// nbmReconnectTick toglie quando la scheda torna. La TX la riaccende l'operatore, come dopo ogni guasto (voce 651)
+bool MainWindow::nbmTxCardBlocksTx ()
+{
+  nbmCheckTxCard ();
+  QString const name = nbmCardName (QAudio::AudioOutput);
+  if (!nbm::txidle::cardMissing (nbmTxUsesCard (m_jttyTxLifecycle.active () && !m_tune), !name.isEmpty (), m_nbmTxCardLost))
+    return false;
+  LOG_WARN ("TX non avviata, niente PTT: " << (name.isEmpty () ? std::string {"nessuna scheda di trasmissione scelta"}
+                                               : "la scheda di trasmissione \"" + name.toStdString () + "\" non c'e'")
+            << "; «Abilita TX» spento (la riaccende l'operatore)");
+  nbmFaultTxHold ();
+  requestTxStop (TxEvidence::TxStopReason::Error);
+  QString const text = name.isEmpty ()
+    ? tr ("Transmission stopped: no output sound card is chosen. Choose it in Settings › Audio, then press Enable Tx.")
+    : tr ("Transmission stopped: the output sound card \"%1\" is not there. Connect it again, then press Enable Tx.").arg (name);
+  nbmShowAlert (QStringLiteral ("soundout"), nbm::alerts::Rank::Info, nbm::alerts::Kind::State, tr ("Error in Sound Output"),
+                text, nbm::alerts::kFrontMs);
+  nbmRefuse (text, 15000);
+  return true;
+}
+
+// Thread della radio fermo nel driver della porta (voce 479): i comandi restano in coda, e alla ripresa il PTT partirebbe a
+// periodo finito. Anche col VOX: non si sa piu' su che banda e' la radio (come nbmOfflineBandBlocksTx)
+bool MainWindow::nbmRadioStuckBlocksTx ()
+{
+  if (!nbm::txidle::radioStuck (m_config.is_tci (), m_config.cat_thread_stuck ())) return false;
+  static qint64 lastNoteMs = -30000;
+  qint64 const now = nbm::power::uptimeMs ();
+  if (now - lastNoteMs >= 30000)
+    {
+      lastNoteMs = now;
+      LOG_WARN ("TX non avviata: il thread della radio e' fermo nel driver della porta");
+      nbmRefuse (tr ("TX not started: the radio does not answer."), 15000);
+    }
+  return true;
+}
+
+// «Abilita TX» restava acceso: ogni periodo un PTT in piu' in coda, tutti alla radio quando si sbloccava
+bool MainWindow::nbmRadioStuckStopTx ()
+{
+  if (!nbm::txidle::radioStuck (m_config.is_tci (), m_config.cat_thread_stuck ()) || !nbmTxOnOrStarting ()) return false;
+  LOG_WARN ("CAT: thread della radio fermo, TX fermata e «Abilita TX» spento (la riaccende l'operatore)");
+  nbmFaultTxHold ();
+  requestTxStop (TxEvidence::TxStopReason::Error);
+  return true;
+}
+
+void MainWindow::nbmTxCardWatchStart (bool jtty)
+{
+  if (nbmTxUsesCard (jtty)) m_nbmTxCardWatch.start (nbm::power::uptimeMs ());
+  else m_nbmTxCardWatch.stop ();
+}
+
+// Scheda ferma a TX partita, senza un errore: come se l'errore lo avesse dato lei (TX fermata, scheda cercata per nome, avviso)
+void MainWindow::nbmTxCardWatchTick (qint64 now)
+{
+  if (!m_nbmTxCardWatch.stalled (now)) return;
+  LOG_ERROR ("Scheda audio di trasmissione: \"" << nbmCardName (QAudio::AudioOutput).toStdString ()
+             << "\" ferma a TX partita, senza un errore");
+  TxEvidence::TxPlaybackContext const context {m_txEvidenceSession, m_txEvidenceGeneration};
+  // al giro dopo: il messaggio si apre fuori da nbmReconnectTick
+  QTimer::singleShot (0, this, [this, context] {
+      showSoundOutError ({context, TxEvidence::TxBackendError::Io,
+                          tr ("The output sound card stopped during the transmission: transmission stopped. Check its cable, then press Enable Tx.")});
+    });
 }
 
 // IC8TEM-Claude (18/12, voce 495, IC8TEM: «popup con richiesta nuove porte o ricerca altre»): due NBMODES aperti sullo

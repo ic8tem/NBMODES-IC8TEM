@@ -1870,6 +1870,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
   // lo diceva nessuno (niente errore, niente riconnessione): la finestra sembrava non rispondere ai pulsanti delle bande
   connect (&m_config, &Configuration::cat_thread_stuck_changed, this, [this] (bool stuck, qint64 waitingMs) {
       if (m_closing) return;
+      bool const txStopped = stuck && nbmRadioStuckStopTx ();   // voce 699
       // IC8TEM-Claude (18/12, voce 499): porta gia' data per sparita (cavo staccato): l'avviso giusto e' gia' fuori
       if (stuck && m_nbmCatPort.missing ())
         {
@@ -1878,10 +1879,12 @@ MainWindow::MainWindow(QDir const& temp_directory,
         }
       if (stuck)
         {
-          QString const text = tr ("The radio does not answer: the connection has been blocked inside the driver of its "
+          QString text = tr ("The radio does not answer: the connection has been blocked inside the driver of its "
                                    "port for %1 s, so band and frequency changes cannot reach it. Unplug the radio's USB "
                                    "cable for a few seconds (or switch the radio off and on): NBMODES reconnects by "
                                    "itself.").arg (waitingMs / 1000);
+          if (txStopped)
+            text += QLatin1Char (' ') + tr ("Transmission has been stopped: check that the radio is back in receive, then press Enable Tx when it answers.");
           nbmShowAlert (QStringLiteral ("catstuck"), nbm::alerts::Rank::Cat, nbm::alerts::Kind::State, tr ("Rig Control Error"), text);
           nbmRefuse (text, 30000);
         }
@@ -7672,6 +7675,7 @@ void MainWindow::on_actionOpen_triggered()                     //Open File
 {
   if (decoderBusy () || m_wav_load_coordinator.isLoading ()) return;
   monitor (false);
+  nbmTxOffForStop ("File > Apri");   // voce 699: prima della finestra di scelta, che copre Halt TX a ricezione gia' ferma
 
   QString fname;
   fname=QFileDialog::getOpenFileName(this, "Open File", m_path,
@@ -7831,6 +7835,7 @@ void MainWindow::on_actionOpen_next_in_directory_triggered()   //Open Next
       tx_status_label.setStyleSheet("QLabel{color: #000000; background-color: #99ffff}");
       tx_status_label.setText(" " + baseName + " ");
       m_diskData=true;
+      nbmTxOffForStop ("File > Apri il successivo");   // voce 699: qui non si passa da on_stopButton_clicked
       read_wav_file (fname);
       if(m_loopall and (i==list.size()-2)) {
         m_loopall=false;
@@ -11257,11 +11262,12 @@ void MainWindow::guiUpdate()
        && nbmTxWindowOk (ms / qint64 (1000.0 * m_TRperiod))   // voce 455 (IZ1DNQ): mai una dial TX lontana dalla RX
        && !nbmOfflineBandBlocksTx ()                          // voce 479: mai TX con la banda non ancora sulla radio
        && !nbmTciLinkBlocksTx ()                              // voce 485: mai TX con il collegamento TCI giu'
-       && !nbmListenOnlyBlocksTx ()) {                        // voce 485: mai TX con la radio di un altro NBMODES
+       && !nbmListenOnlyBlocksTx ()                           // voce 485: mai TX con la radio di un altro NBMODES
+       && !nbmRadioStuckBlocksTx ()                           // voce 699: mai TX con il thread della radio fermo
+       && !nbmTxCardBlocksTx ()) {                            // voci 608 e 699: mai PTT senza la scheda giusta (per ultima: la cerca)
       setBestSPArmed (false);
       //### Allow late starts
       icw[0]=m_ncw;
-      nbmCheckTxCard ();   // voce 608: mai da un'altra scheda, nemmeno se i numeri di Windows sono appena cambiati
       g_iptt = 1;
       nbmTxDeferEnd ("TX partita");   // voce 521
       m_nbmTxStartedLate = nbmLateClick;   // voce 555
@@ -12480,7 +12486,7 @@ bool MainWindow::startTx2()
   // IC8TEM-Claude (11/12, revisione voce 212): stesso avvio diretto (JTTY, PTT a VOX): anche il blocco della TX fra
   // istanze, che altrimenti si controlla solo in guiUpdate
   if (g_iptt == 0 && !nbmTxLockOk ()) return false;
-  if (g_iptt == 0) nbmCheckTxCard ();   // voce 608, stesso avvio diretto
+  if (g_iptt == 0 && (nbmRadioStuckBlocksTx () || nbmTxCardBlocksTx ())) return false;   // voci 608 e 699, stesso avvio diretto
   if (!m_config.radio_mode_ready () && (g_iptt != 1 || m_config.radio_mode_yielded ()))
     {
       LOG_WARN ("TX: audio non avviato, la radio non e' pronta (controllo del modo in corso o ceduto)");
@@ -12615,6 +12621,9 @@ void MainWindow::recordTxSourceCommit (TxEvidence::TxStartSnapshot const& snapsh
 void MainWindow::recordRawTxPlayout (TxEvidence::TxRawPlayoutSnapshot const& snapshot)
 {
   m_txPlaybackDiagnostics.observe (snapshot);
+  // voce 699: solo l'audio di questa trasmissione, non la coda di quella prima
+  if (snapshot.context == TxEvidence::TxPlaybackContext {m_txEvidenceSession, m_txEvidenceGeneration})
+    m_nbmTxCardWatch.seen (TxEvidence::TxBackendState::Active == snapshot.state, snapshot.processed_usecs, nbm::power::uptimeMs ());
 }
 
 void MainWindow::noteTxStopReason (TxEvidence::TxStopReason reason)
@@ -12691,6 +12700,7 @@ int MainWindow::txStopTailMs (bool tciAudio) const
 
 void MainWindow::stopTxEvidence (int tailMs)
 {
+  m_nbmTxCardWatch.stop ();   // voce 699
   if (!m_txEvidenceSession.isValid ()) return;
   if (!m_txEvidenceGeneration.isValid () ||
       m_txEvidenceSourceSession != m_txEvidenceSession)
@@ -17159,6 +17169,7 @@ void MainWindow::transmit (double snr)
   beginTxEvidenceGeneration (jttyTx
                                ? jttyCommittedSamples - 1 : -1,
                              false);
+  nbmTxCardWatchStart (jttyTx);   // voce 699
   auto const txSessionId = m_txEvidenceSourceSession;
   auto const txGeneration = m_txEvidenceGeneration;
   TxEvidence::TxRequest request;

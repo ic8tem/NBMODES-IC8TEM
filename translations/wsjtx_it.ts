@@ -23806,6 +23806,31 @@ Migliore adesso per le meteore sporadiche: lato %9 = HOT %10. Al rotore: %11°.<
         <translation>La radio risponde di nuovo.</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Transmission has been stopped: check that the radio is back in receive, then press Enable Tx when it answers.</source>
+        <translation>La trasmissione è stata fermata: controlla che la radio sia tornata in ricezione, poi premi Abilita TX quando risponde.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Transmission stopped: no output sound card is chosen. Choose it in Settings › Audio, then press Enable Tx.</source>
+        <translation>Trasmissione fermata: non è scelta nessuna scheda audio di uscita. Sceglila in Impostazioni › Audio, poi premi Abilita TX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Transmission stopped: the output sound card &quot;%1&quot; is not there. Connect it again, then press Enable Tx.</source>
+        <translation>Trasmissione fermata: la scheda audio di uscita &quot;%1&quot; non c&apos;è. Ricollegala, poi premi Abilita TX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>TX not started: the radio does not answer.</source>
+        <translation>TX non avviata: la radio non risponde.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>The output sound card stopped during the transmission: transmission stopped. Check its cable, then press Enable Tx.</source>
+        <translation>La scheda audio di uscita si è fermata durante la trasmissione: trasmissione fermata. Controlla il suo cavo, poi premi Abilita TX.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
         <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
         <translation>La porta %1 della radio è sparita (cavo USB staccato o radio spenta?). NBMODES controlla ogni 5 s e si ricollega da solo appena la porta torna; la trasmissione resta spenta finché non la riattivi.</translation>
