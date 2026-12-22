@@ -141,7 +141,7 @@ In questo manuale i comandi sono scritti come appaiono in italiano: *Menu › So
 
 - **Dalla 1.11.0 c'è un solo menu, ☰, in tutte le viste.** Nelle viste normale e JTDX la barra in alto ha solo **☰ Menu** (le parole File, Vista, Decodifica… non ci sono più); nelle viste compatta e MSHV è il pulsante **☰** della fascia in alto. **Ctrl+Maiusc+M** lo apre in ogni vista. Dentro trovi, in cima, **Automatismi** (Multi Answer, Caccia W&P+, Wait and Pounce, risposta ai CQ, DXpedition Fox/Hound, Locatori e DXCC) e poi, come prima, **File**, **Vista**, **Decodifica**, **Accessori**, **Strumenti**, **Profili** e **Aiuto**. Quando il manuale scrive **File › Log › Log…** intende **☰ › File › Log › Log…**. Le scorciatoie da tastiera (anche Alt+lettera) restano le stesse.
 - Fermando il mouse su una voce di menu compare un **fumetto** che dice cosa fa, se fa trasmettere e perché è grigia. Si spengono con **☰ › Vista › Fumetti nei menu** (accesi di serie).
-- La lingua si sceglie in **Impostazioni › Generale**, riquadro «Display», casella **Lingua (serve il riavvio):**, oppure all'avvio con `--language <codice>` (per esempio `nbmodes.exe --language en`), che ha la precedenza. I file di traduzione sono 37 (l'inglese ne ha due, americano e britannico); arabo, ebraico e urdu si leggono da destra a sinistra. I pulsanti standard (OK, Annulla, Sì, No) sono tradotti dove Qt ha la traduzione.
+- La lingua si sceglie in **Impostazioni › Generale**, riquadro «Grafica», casella **Lingua (serve il riavvio):**, oppure all'avvio con `--language <codice>` (per esempio `nbmodes.exe --language en`), che ha la precedenza. I file di traduzione sono 37 (l'inglese ne ha due, americano e britannico); arabo, ebraico e urdu si leggono da destra a sinistra. I pulsanti standard (OK, Annulla, Sì, No) sono tradotti dove Qt ha la traduzione.
 - Se usi un'altra lingua i nomi cambiano, ma la posizione dei comandi resta la stessa.
 - Nelle 15 lingue aggiunte per ultime (arabo, ceco, greco, ebraico, hindi, indonesiano, islandese, coreano, lituano, norvegese, olandese, rumeno, slovacco, tailandese, urdu) dalla 1.10.0 sono tradotti anche i testi originali di WSJT-X; alcune finestre nuove di NBMODES restano in inglese, e il manuale è quello inglese.
 
@@ -1514,7 +1514,7 @@ vale quando torni alla vista normale.
 
 ### Schermo piccolo
 
-Per gli schermi sotto 1600×900, in **File › Impostazioni › Generale**, riquadro **Display**, c'è **Schermo (dal prossimo
+Per gli schermi sotto 1600×900, in **File › Impostazioni › Generale**, riquadro **Grafica**, c'è **Schermo (dal prossimo
 avvio):** con tre scelte:
 
 - **Automatico (piccolo sotto 1600x900)**: decide il programma all'avvio;
@@ -1698,7 +1698,7 @@ Nelle Impostazioni dici a NBMODES chi sei (nominativo e locatore), quale radio u
 **Come si aprono**
 
 1. Menu **File › Impostazioni...**, oppure il tasto **F2**.
-2. Si apre una finestra con le schede in alto (Generale, Radio, Audio…).
+2. Si apre una finestra con le schede (linguette) in alto: Generale, Radio, Audio, Tx Macros, Segnalazione, Frequenze, QO-100, Notifiche, Registro e LoTW, Avanzate, Varie, CPU LOAD.
 3. Cambia quello che ti serve e premi **OK** per salvare. **Annulla** chiude senza salvare niente.
 
 Se apri le Impostazioni negli ultimi secondi di un periodo di ricezione, la finestra compare all'inizio del periodo dopo: così la decodifica finale del periodo in corso parte lo stesso e non perdi le righe. A finestra aperta le decodifiche continuano a comparire in Attività di banda.
@@ -1707,7 +1707,7 @@ Se apri le Impostazioni negli ultimi secondi di un periodo di ricezione, la fine
 
 > **La rotella sui campi.** Una casella numerica o una tendina cambia valore con la rotella **solo dopo un clic sul campo**. Senza clic, la rotella fa scorrere la pagina: così non cambi niente per sbaglio mentre scorri.
 
-**Aspetto.** Con un tema NBMODES (*Vista › Aspetto › Tema*) la finestra prende lo stile del resto del programma: linguette a pillola, riquadri con gli angoli tondi e **OK** col colore del tema. Le impostazioni sono le stesse e negli stessi posti. Col tema «WSJT-X classico» la finestra resta come in WSJT-X. Sugli schermi piccoli la finestra resta dentro lo schermo e ogni scheda scorre.
+**Aspetto.** Con un tema NBMODES (*Vista › Aspetto › Tema*, oppure **Tema:** in *Impostazioni › Generale › Grafica*) la finestra prende lo stile del resto del programma: linguette a pillola, riquadri con gli angoli tondi e **OK** col colore del tema. Le impostazioni sono le stesse e negli stessi posti. Col tema «WSJT-X classico» la finestra resta come in WSJT-X. Sugli schermi piccoli la finestra resta dentro lo schermo e ogni scheda scorre.
 
 **Altri modi per riempire le impostazioni**
 
@@ -1719,18 +1719,22 @@ Se apri le Impostazioni negli ultimi secondi di un periodo di ricezione, la fine
 
 | Scheda | Cosa contiene | Dove se ne parla |
 |---|---|---|
-| **Generale** | nominativo, locatore, lingua, schermo, comportamento dell'auto-sequenza, filtro del log | qui sotto, «Generale: auto-sequenza» |
-| **Radio** | radio e CAT, PTT, split, TCI, Icom LAN, ROS, pedale | qui sotto, «Radio (CAT)» |
-| **Audio** | schede audio, audio via TCI, DAX dei Flex, cartelle | qui sotto, «Audio» |
+| **Generale** | nominativo, locatore, filtro del log, grafica (lingua, schermo, tema), comportamento dell'auto-sequenza, fine del QSO (73 dopo RR73, RR73 ai deboli), modi non ancora collaudati | qui sotto, «Generale: auto-sequenza» |
+| **Radio** | radio e CAT, split, modo, pedale, PTT e blocco della TX fra istanze, Hamlib, ROS, ALC e potenza, taratura dell'ALC | qui sotto, «Radio (CAT)» |
+| **Audio** | schede audio, audio via TCI, DAX dei Flex, livello di ricezione, cartelle, potenza per banda | qui sotto, «Audio» |
 | **Tx Macros** | i messaggi liberi già pronti | — |
-| **Segnalazione** | log automatico, PSK Reporter, UDP verso altri programmi | qui sotto e in «Log e servizi in rete» |
-| **Frequenze** | bande mostrate, frequenze di lavoro, offset dei transverter | qui sotto («Offset dei transverter») |
+| **Segnalazione** | log automatico, copia giornaliera del log, PSK Reporter, UDP verso altri programmi e destinatari UDP in più, server TCI, rigctld e DX cluster, uscita ADIF | qui sotto e in «Log e servizi in rete» |
+| **Frequenze** | frequenze di lavoro, bande mostrate, offset dei transverter, limiti TX per banda | qui sotto («Offset dei transverter») |
 | **QO-100** | impostazioni del satellite QO-100 | «Satelliti e crossband» |
 | **Notifiche** | colori e segni delle righe | «Colori, notifiche e filtri» |
-| **Registro e LoTW** | già lavorati, fonti del log, utenti LoTW, CTY e CALL3 | qui sotto |
-| **Avanzate** | Best S+P, Cloudlog/Wavelog, eQSL, spaziatura dei toni, parametri JT65, attività speciali (contest, Fox/Hound) | «Decodifica», «Log e servizi in rete» |
-| **Avvisi sonori** | i suoni degli avvisi | «Colori, notifiche e filtri» |
-| **Varie** | priorità sui PC lenti, livello RX, taratura ALC, UDP in più, RR73 ai deboli | qui sotto, «Varie» |
+| **Registro e LoTW** | già lavorati, fonti del log, utenti LoTW, TQSL e scarichi giornalieri, CTY e CALL3 | qui sotto |
+| **Avanzate** | Best S+P, Cloudlog/Wavelog, invio del log a QRZ e Club Log, orologio, cascata, motori della fase tardiva, parametri JT65, eQSL, attività speciali (contest, Fox/Hound) | qui sotto, «Avanzate» |
+| **Varie** | righe Modo e Banda, priorità sui PC lenti, rotore | qui sotto, «Varie» |
+| **CPU LOAD** | tutte le opzioni che pesano su CPU e RAM in un posto solo, con il carico stimato e quello misurato; pulsante **Profilo leggero per PC vecchi…** | — |
+
+Le caselle della linguetta **CPU LOAD** sono le stesse del loro posto di sempre: quello che cambi lì va al suo posto quando premi **OK**.
+
+> **Menu e Impostazioni sono la stessa scelta.** Alcune voci di menu sono rimaste dove erano e comandano le stesse caselle delle Impostazioni: *Strumenti › Potenza TX e ROS*, *Strumenti › Blocco della TX fra istanze…*, *Strumenti › Server per altri programmi*, *Strumenti › Rotore (PstRotator o rotctld)…*, *Accessori › FT8/FT4 › Invia 73 dopo RR73*, *Vista › Aspetto › Tema*. Cambi da una parte e si vede anche dall'altra. Un **OK** senza aver cambiato niente non scrive niente nel file delle impostazioni.
 
 > **Sottoprofili.** Se usi più nominativi (per esempio IC8TEM e IC8TEM/P) non serve cambiare ogni volta le Impostazioni: usa i **sottoprofili** (pillola del profilo nella barra blu, tendina o pulsante, secondo la vista), descritti in «Sottoprofili per nominativo» nel capitolo «Installazione e primo avvio». Se cambi nominativo o locatore qui nelle Impostazioni, il sottoprofilo attivo li segue.
 
@@ -1868,8 +1872,25 @@ radio › Accendi la radio** e **Spegni la radio…**. Lo spegnimento chiede sem
 trasmissione o con Abilita TX acceso; dopo uno spegnimento a mano il CAT non si riapre da solo. Funziona con le radio
 Hamlib che lo permettono e col CAT nativo Kenwood e Yaesu; con le Icom solo lo spegnimento, col TCI solo l'accensione.
 
-**ALC e Vol TX.** Con **☰ › Strumenti › Potenza TX e ROS › Abbassa Vol TX quando lavora l'ALC della radio** (accesa di
-serie) NBMODES abbassa il Vol TX quando l'ALC della radio lavora troppo, al massimo di 6 dB sotto il valore che hai
+**ALC e potenza.** Sotto il ROS, nello stesso riquadro **Dati del RIG**:
+
+- **Abbassa Vol TX quando lavora l'ALC della radio** (accesa di serie): vedi «ALC e Vol TX» qui sotto.
+- **Avvisa se l'ALC resta sopra metà scala** (spenta di serie): se in trasmissione l'ALC resta sopra il 50 % per 3
+  secondi, la barra di stato avvisa una volta per trasmissione. Abbassa Vol TX: nei modi digitali l'ALC non deve lavorare.
+- **Avvisa se la potenza scende sotto la metà** (spenta di serie): se in trasmissione la potenza letta resta per 3 secondi
+  sotto la metà di quella della trasmissione precedente sulla stessa banda, la barra di stato avvisa una volta. Controlla
+  antenna, amplificatore e cavi.
+
+I due avvisi vogliono potenza e ROS letti dal CAT.
+
+**Taratura dell'ALC col Tune › ALC voluto:** (riquadro sotto le caselle). È la lettura dell'ALC che vuoi alla fine della
+taratura (da 5 a 25 %, di serie 20 %). La taratura si avvia da **Strumenti › Taratura dell'ALC col Tune…**: chiede
+conferma, **trasmette una portante** (Accorda) per al massimo 25 s e muove Vol TX finché l'ALC della radio arriva al
+valore voluto. Serve una radio che manda l'ALC via CAT. Resta sotto il 30 %: sopra, NBMODES abbassa Vol TX da solo
+durante la trasmissione. Usa il carico fittizio o un'antenna accordata.
+
+**ALC e Vol TX.** Con **Abbassa Vol TX quando lavora l'ALC della radio** (accesa di serie; è la stessa casella di
+**☰ › Strumenti › Potenza TX e ROS**) NBMODES abbassa il Vol TX quando l'ALC della radio lavora troppo, al massimo di 6 dB sotto il valore che hai
 scelto tu, e lo dice nella barra di stato. Dalla 1.11.0 quel limite resta fermo (prima scendeva un po' a ogni riavvio,
 Tune o cambio di banda) e il Vol TX non cala più con le radio che mandano l'ALC solo come 0 o 100 % (per esempio
 l'Elecraft K4). Il limite si azzera quando muovi tu il Vol TX o fai la taratura ALC.
@@ -1913,6 +1934,8 @@ Con un transverter (per esempio radio a 144 MHz per lavorare a 10368 MHz) NBMODE
 
 Nella stessa scheda, il riquadro **Bande mostrate** ti fa spegnere le bande che non usi, come in MSHV: spariscono dalle pillole e dagli elenchi delle bande, ma le loro frequenze restano nell'elenco.
 
+**Limiti TX per banda.** Sotto **Informazioni Stazione** c'è il riquadro **Limiti TX per banda**: scegli la **Banda:** e scrivi i limiti **da** … **a** … in MHz. Di serie vale tutta la banda (ADIF); restringili alla tua licenza. **Banda di serie** torna a tutta la banda. Se stai per trasmettere fuori dai limiti, NBMODES lo chiede prima con la finestra «Trasmissione fuori dai limiti di banda»: **Annulla**, **Trasmetti comunque** oppure **Correggi limiti**. È solo un avviso: decidi tu.
+
 ### Pedale T/R
 
 Il riquadro **Pedale T/R** (casella **Usa il pedale**, **Porta:** e **Ingresso:**) serve a passare in trasmissione con un pedale collegato a una linea di stato di una porta seriale, come Accorda ma senza tono. È pensato per l'EME in CW manuale con la correzione Doppler. Usa una porta che non serve né al CAT né al PTT; le trasmissioni col pedale si fermano dopo 3 minuti.
@@ -1924,7 +1947,7 @@ Spesso il log (Log4OM, N1MM, un programma per il rotore…) vuole leggere la fre
 - **Strumenti › Server per altri programmi › Server rigctld per altri programmi (127.0.0.1:4532)**: gli altri programmi scelgono la radio Hamlib «NET rigctl» (modello 2) con indirizzo `127.0.0.1:4532`. Leggono e impostano la frequenza di NBMODES senza aprire la porta CAT della radio. Il PTT resta a NBMODES.
 - **Strumenti › Server per altri programmi › Server TCI per gli altri programmi (ws://127.0.0.1:41001)**: per i programmi che parlano TCI (log, pannelli, skimmer). Ricevono l'audio RX e lo stato CAT; la trasmissione resta a NBMODES. I dettagli sono in «Il server TCI per gli altri programmi», qui sotto.
 
-Le due voci sono spente di serie; una spunta le accende e la scelta resta al prossimo avvio. Se la porta è già occupata la voce si spegne e compare un avviso: per il server rigctld «La porta 4532 è già in uso (c'è un altro rigctld avviato?)», per il server TCI «La porta 41001 è già in uso».
+Le due voci sono spente di serie; una spunta le accende e la scelta resta al prossimo avvio. Le stesse scelte sono in **Impostazioni › Segnalazione**: casella **Server TCI acceso** nel riquadro **Server TCI per gli altri programmi**, e **Server rigctld (Hamlib NET rigctl), porta** nel riquadro **Altri server per gli altri programmi**. Lì puoi cambiare la porta del server rigctld (di serie 4532): la porta nuova vale dal prossimo avvio di NBMODES. Se la porta è già occupata la voce si spegne e compare un avviso: per il server rigctld «La porta 4532 è già in uso (c'è un altro rigctld avviato?)», per il server TCI «La porta 41001 è già in uso».
 
 **Esempio.** IZ7NLJ usa NBMODES e un programma di log sullo stesso PC. In NBMODES accende il server rigctld. Nel programma di log sceglie la radio Hamlib «NET rigctl», indirizzo `127.0.0.1:4532`. Ora il log segue la frequenza di NBMODES e nessuno dei due litiga per la porta COM.
 
@@ -1934,7 +1957,7 @@ Le due voci sono spente di serie; una spunta le accende e la scelta resta al pro
 
 Il server TCI fa passare l'audio e il CAT di NBMODES ai programmi che parlano TCI, per esempio uno skimmer, un pannello o un log su questo PC o su un altro PC di casa.
 
-**Come si accende.** Spunta **Strumenti › Server per altri programmi › Server TCI per gli altri programmi**. Il testo della voce dice l'indirizzo vero a cui collegarsi, per esempio `ws://127.0.0.1:41001`, oppure `ws://192.168.1.10:41001` con la rete locale. Nel programma esterno scegli una radio TCI con quell'indirizzo.
+**Come si accende.** Spunta **Strumenti › Server per altri programmi › Server TCI per gli altri programmi**, oppure **Server TCI acceso** in **Impostazioni › Segnalazione › Server TCI per gli altri programmi** (è lo stesso interruttore). Il testo della voce dice l'indirizzo vero a cui collegarsi, per esempio `ws://127.0.0.1:41001`, oppure `ws://192.168.1.10:41001` con la rete locale. Nel programma esterno scegli una radio TCI con quell'indirizzo.
 
 **I parametri.** Si cambiano da **Strumenti › Server per altri programmi › Parametri del server TCI…**. Gli stessi campi sono anche in **Impostazioni › Segnalazione**, nel riquadro **Server TCI per gli altri programmi**. I due posti restano sempre allineati e la scelta si salva nel file di configurazione.
 
@@ -1957,7 +1980,7 @@ Il server TCI fa passare l'audio e il CAT di NBMODES ai programmi che parlano TC
 
 Se apri due o più NBMODES (avviati con `--rig-name`) che condividono un'antenna, un amplificatore o una banda, puoi impedire che trasmettano insieme.
 
-1. In ogni istanza apri **Strumenti › Blocco della TX fra istanze…**.
+1. In ogni istanza apri **Strumenti › Blocco della TX fra istanze…**, oppure **Impostazioni › Radio**, in fondo al riquadro **Metodo PTT** (è la stessa scelta).
 2. Spunta **Blocca la TX se un'altra istanza sta trasmettendo**.
 3. In **Gruppo di blocco:** scrivi lo stesso nome in tutte le istanze che si devono bloccare a vicenda (per esempio `antenna 1`; maiuscole e spazi ai lati non contano).
 4. Premi **OK**.
@@ -2004,6 +2027,11 @@ Altre caselle della scheda:
 - **Ricorda le impostazioni di potenza per banda** › **Trasmetti** e **Accorda**: NBMODES ricorda il livello di Vol TX per ogni banda, separato per la trasmissione e per Accorda.
 - **Cartella di salvataggio** e **Cartella AzEl**: dove vanno i file WAV e il file azel.dat.
 
+**Livello di ricezione** (riquadro subito sotto **Scheda audio**):
+
+- **Regola Vol RX da solo (livello vicino a 30 dB)** (spenta di serie): solo in ricezione, al massimo un passo di 3 dB del cursore Vol RX ogni due periodi, quando la media resta fuori da 24-36 dB. I periodi con trasmissione non contano. Non si usa insieme all'AGC del TCI.
+- **Avvisa quando l'ingresso della scheda audio è saturo** (accesa di serie): un messaggio nella barra di stato (al massimo ogni 5 minuti) quando molti campioni arrivano a fondo scala prima di Vol RX. Vol RX non può rimediare: abbassa l'uscita USB/AF della radio o il livello di registrazione di Windows.
+
 **Vol RX e Vol TX.** I due cursori del volume sono nella scheda dei comandi della finestra principale (dove esattamente dipende dalla vista e dalla larghezza della finestra). Il valore in dB si può anche scrivere a mano. Vol RX regola il livello che arriva al decoder; Vol TX il livello mandato alla radio. Regola Vol TX in modo che l'ALC della radio si muova appena, o niente.
 
 **La spia dell'audio.** Nella scheda Stato una spia indica il livello di ingresso. Se in ricezione non arriva audio per più di 10 s compare il riquadro rosso **«Nessun audio in ricezione»**, che dice da dove doveva arrivare (la scheda audio, l'audio TCI della radio o l'SDR) e ti manda a controllare *Impostazioni › Audio*. Con una normale scheda audio NBMODES la riavvia da solo ogni 5 s finché l'audio torna. Se invece l'audio arriva ma è tutto muto, la spia scrive «muto: radio spenta, ingresso sbagliato o silenziato?» e, dopo un periodo intero di ascolto (almeno 20 s), compare il riquadro **«Audio di ricezione muto»**.
@@ -2028,11 +2056,17 @@ La scheda **Generale** contiene i dati della stazione e il comportamento dell'au
 
 **Dettagli Stazione.** Scrivi **Mio Nominativo:** e **Mio locatore:** (4 o 6 caratteri, per esempio JN70). **Locatore automatico** permette a un programma esterno di cambiare il locatore; **Regione IARU:** serve per le frequenze della tua regione. Questi dati vanno nei messaggi che trasmetti e nel log: controllali con cura.
 
-**Display.** Oltre a lingua (serve il riavvio), caratteri e righe vuote, c'è **Schermo (dal prossimo avvio):**
+**Grafica** (il riquadro che in WSJT-X si chiama «Display»). Oltre a lingua (serve il riavvio), caratteri e righe vuote, c'è **Schermo (dal prossimo avvio):**
 
 - **Automatico (piccolo sotto 1600x900)**: decide il programma all'avvio (scelta di serie);
 - **Schermo piccolo (es. 1440x900, 1366x768)**: pulsanti e campi più sottili, carattere di serie MS Shell Dlg 2 a 10 punti;
 - **Schermo normale**.
+
+Nello stesso riquadro:
+
+- **Tema:** i colori di tutto il programma. Cambia subito, senza riavvio. È la stessa scelta di *Vista › Aspetto › Tema*.
+- **Prefisso del paese accanto al nome** (spenta di serie): nelle righe decodificate scrive il prefisso prima del nome del paese (per esempio «IT9 Sicilia»).
+- **Fumetti dei menu** (accesa di serie): mostra le spiegazioni quando il puntatore si ferma su una voce di menu.
 
 **Modi non ancora collaudati in aria.** Le caselle **Abilita Q65 (sperimentale)**, **Abilita JT65 (sperimentale)** e **Abilita JTTY (sperimentale)** (dalla 1.12.0) sono spente di serie: Q65, JT65 e JTTY non sono ancora stati provati in aria con NBMODES. Spuntandole il modo si può scegliere; togliendo la spunta torna il blocco (e se stavi usando quel modo si torna a FT8 dopo OK).
 
@@ -2060,9 +2094,23 @@ Le ripetizioni e lo stop per DX non decodificato valgono in FT8, FT4 e FT2 con *
 
 Altre caselle utili del riquadro **Comportamento**:
 
-- **Funzioni di attesa (Wait)** (questa sta nel riquadro sotto, **Funzionalità aggiuntive**): deve essere accesa per usare il Wait and Pounce (vedi il manuale W&P, *Aiuto › Manuale NBMODES…*).
+- **Funzioni di attesa (Wait)** (questa sta più in basso, nel riquadro **Funzionalità aggiuntive**): deve essere accesa per usare il Wait and Pounce (vedi il manuale W&P, *Aiuto › Manuale NBMODES…*).
 - **Disabilita Tx dopo l'invio 73**, **Il CQ forza la chiamata nel 1° periodo**, **Watchdog Accordo**: come in WSJT-X.
-- **Secondo decoder FSK441 (N), opzionale**: è la stessa impostazione della casella «2° decoder (N)» del display MS (vedi «Meteor scatter»).
+
+In fondo al riquadro **Comportamento** ci sono tre regole di NBMODES, tutte accese di serie:
+
+- **FSK441 e JT6M: CW ID col 73, anche con «CW ID dopo 73» spento**: in FSK441 e JT6M il messaggio 73 porta il tuo nominativo in CW negli ultimi secondi del periodo. Spenta: il CW ID parte solo se è spuntato «ID CW dopo 73».
+- **La frequenza RX segue il DX se si sposta (FT8, FT4, Q65)**: se la stazione in Nominativo DX trasmette lontano dalla frequenza RX, la frequenza RX va su di lei e la sua riga va nella finestra di destra. La frequenza TX non cambia.
+- **FSK441 random: QSY fra 144,360 e 144,370**: entrando in FSK441 da MSK144 su 144,360 la radio va a 144,370, e torna a 144,360 quando torni a MSK144. Una frequenza diversa (uno sked) non si tocca mai (vedi «Meteor scatter»).
+
+Il **Secondo decoder FSK441 (N), opzionale** non sta più qui: è in **Impostazioni › Avanzate › Miscellanea** (vedi «Avanzate»).
+
+**Fine del QSO (FT8, FT4, FT2).** È il riquadro subito sotto **Comportamento**.
+
+- **Invia 73 dopo RR73** (accesa di serie): dopo il tuo RR73 l'auto-sequenza manda anche un 73, come WSJT-X. Spenta: il QSO finisce con l'RR73. È la stessa scelta di *Accessori › FT8/FT4 › Invia 73 dopo RR73* (vedi «Fare un QSO»).
+- **Ripeti il mio RR73 quando il corrispondente è debole** (spenta di serie). Dopo il primo RR73 (o RRR) a una stazione a cui hai mandato un rapporto uguale o sotto la soglia (**Rapporto mandato uguale o sotto**, di serie −17 dB), Abilita TX resta acceso e l'RR73 si ripete (**RR73 in più:** da 1 a 3). Così un RR73 perso non lascia il QSO a metà. Si ferma subito se la stazione manda 73 o RR73, chiama un altro o fa CQ. Il QSO va nel log una volta sola, al primo RR73. Non con Multi Answer, Fox e Hound.
+
+**Esempio.** Lavori IZ7NLJ che arriva a −20 dB e gli mandi −20. Con la casella accesa e la soglia a −17, dopo il tuo RR73 NBMODES lo ripete una volta al tuo turno di trasmissione successivo, a meno che nel frattempo IZ7NLJ non abbia già mandato il suo 73.
 
 ### Filtro del log
 
@@ -2073,7 +2121,7 @@ Sotto i dati della stazione c'è il riquadro **Filtro del log**, preso da JTDX. 
 
 ## Segnalazione: UDP e programmi di log
 
-La scheda **Segnalazione** dice a NBMODES cosa fare dopo un QSO e con quali altri programmi parlare. Log automatico, PSK Reporter, Club Log e QRZ sono spiegati in «Log e servizi in rete»; qui le opzioni del collegamento **UDP** (riquadro **Connessioni alle applicazioni (UDP WSJT-X)**), quello usato da JTAlert, GridTracker e molti log.
+La scheda **Segnalazione** dice a NBMODES cosa fare dopo un QSO e con quali altri programmi parlare. Log automatico e PSK Reporter sono spiegati in «Log e servizi in rete» (l'invio a Club Log e QRZ sta nella scheda **Avanzate**); qui le opzioni del collegamento **UDP** (riquadro **Connessioni alle applicazioni (UDP WSJT-X)**), quello usato da JTAlert, GridTracker e molti log.
 
 1. In **Indirizzo dell'applicazione:** e **Porta:** scrivi dove ascolta l'altro programma (di solito `127.0.0.1` e 2237).
 2. Spunta **Accetta richieste UDP** se vuoi che l'altro programma possa, per esempio, scegliere una stazione con un clic.
@@ -2086,7 +2134,15 @@ Opzioni di NBMODES:
 - **Manda via UDP solo i CQ e i messaggi per me**: meno traffico verso l'altro programma.
 - **Uscita ADIF (UDP)**: è un riquadro a parte, con la casella **Abilita l'uscita ADIF** e un suo indirizzo. A ogni QSO registrato manda un record ADIF semplice al programma che lo aspetta; non manda decodifiche né stato.
 
-Per mandare gli stessi messaggi a più programmi insieme senza multicast, usa **Destinatari UDP in più** nella scheda **Varie**.
+**Destinatari UDP in più** (riquadro subito sotto quello del server UDP). Fino a 3 programmi in più che ricevono gli stessi messaggi UDP del server principale, senza multicast (per esempio JTAlert, GridTracker e un log insieme). Scrivi indirizzo numerico (o `localhost`), due punti e porta, separati da virgole: `127.0.0.1:2238, 192.168.1.20:2237`. Sotto la casella leggi quali verranno usati e quali sono scartati. Funzionano solo se il server UDP principale è impostato.
+
+**Altre caselle della scheda Segnalazione:**
+
+- **Avvisa se chiami una stazione già collegata (banda e modo)** e **Copia giornaliera del log (ultimi 14 giorni)**, in fondo al riquadro **Registrazione**, accese di serie: sono le stesse voci del menu *File › Log* (vedi «Copie e controlli del log» nel capitolo «Log e servizi in rete»).
+- **Server TCI acceso**, nel riquadro **Server TCI per gli altri programmi**: vedi «Il server TCI per gli altri programmi».
+- Riquadro **Altri server per gli altri programmi**:
+  - **Server rigctld (Hamlib NET rigctl), porta** (spenta di serie, porta 4532): vedi «Più programmi sulla stessa radio». Una porta nuova vale dal prossimo avvio.
+  - **Server DX cluster (telnet), porta** (spenta di serie, porta 7300) e **anche dalla rete**: un piccolo cluster telnet con gli spot «DX de» delle stazioni decodificate. Collega N1MM+, DXLog, Log4OM… a 127.0.0.1 e a questa porta. Vedi «Invia agli altri programmi» in «Ascolto a banda larga HF».
 
 ### Usare JTAlert con NBMODES-IC8TEM
 
@@ -2112,7 +2168,7 @@ Avvertenze:
   («WSJT-X») e JTAlert non vede un programma diverso da quello a cui si è agganciato. Cambiala solo con JTAlert chiuso:
   quando cambia, NBMODES manda «chiuso» col nome vecchio.
 - Se usi `--rig-name`, avvia WSJT-X e NBMODES con **lo stesso** `--rig-name`. Il nome UDP diventa «WSJT-X - <nome>» in tutti e due.
-- Con JTAlert, GridTracker e un log insieme usa il multicast, impostato uguale nei due programmi, oppure la lista «UDP in più» di NBMODES.
+- Con JTAlert, GridTracker e un log insieme usa il multicast, impostato uguale nei due programmi, oppure i **Destinatari UDP in più** di NBMODES (qui sopra, nella stessa scheda).
 - I modi che JTAlert non conosce (per esempio alcuni modi meteor scatter di NBMODES) possono comparire come modo sconosciuto.
 - Le versioni di JTAlert dalla 2.100 in poi non girano su Windows 7 e 8 (vogliono .NET 10). Su Windows 7 si usa un JTAlert precedente,
   con la stessa procedura (non ancora provata da noi).
@@ -2138,33 +2194,55 @@ La scheda **Registro e LoTW** dice a NBMODES dove sono i tuoi QSO (per segnare i
 
 **Utenti LoTW** (riquadro **Convalida dell'utente Logbook of the World**).
 
-- L'elenco degli utenti si scarica dall'indirizzo scritto in **URL del file CSV degli utenti:** con **Scarica ora**. Per averlo sempre aggiornato accendi **File › Liste e database › Aggiorna CALL3.TXT e LoTW ogni giorno**.
+- L'elenco degli utenti si scarica dall'indirizzo scritto in **URL del file CSV degli utenti:** con **Scarica ora**. Per averlo sempre aggiornato accendi **Aggiorna CALL3.TXT e LoTW ogni giorno** (qui sotto, o in **File › Liste e database**).
 - **Utente LoTW se ha caricato negli ultimi:** [365 giorni]: un nominativo conta come utente LoTW se ha caricato il log su LoTW da meno di quei giorni.
 - **oppure dal** [data] (come in MSHV-IC8TEM): se la spunti, al posto dei giorni conta la data. Chi ha l'ultimo caricamento prima di quella data non conta come utente LoTW, e il campo dei giorni si spegne.
 - Il segno **● a fine riga** per gli utenti LoTW si accende o si spegne in **Vista › Aspetto › Già lavorato › Segno LoTW a fine riga** (acceso di serie).
 
+**TQSL e scarichi giornalieri** (riquadro sotto **Convalida dell'utente Logbook of the World**).
+
+- **Programma TQSL:** il file `tqsl.exe` che serve a mandare il log a LoTW. Vuoto: NBMODES lo cerca da solo («trovato da solo»); col pulsante **…** lo scegli tu.
+- **Posizione stazione in TQSL:** il nome della Station Location di TQSL con cui firmare i QSO. Vuoto: te lo chiede al primo invio.
+- **Aggiorna CALL3.TXT e LoTW ogni giorno** e **Completa i locatori mancanti da G7VRD** (accese di serie): sono le stesse voci di *File › Liste e database*.
+
+L'invio a LoTW è spiegato in «Invio di molti QSO insieme (anche LoTW ed eQSL)»; CALL3.TXT e G7VRD in «CALL3.TXT, locatori e utenti LoTW».
+
 **CTY e CALL3.** In fondo alla scheda ci sono **Scarica l'ultimo CTY.dat** (l'elenco dei paesi DXCC) e **Scarica CALL3.TXT per uso terrestre** / **Scarica CALL3.TXT per EME** (l'elenco dei nominativi attivi, che alcuni decoder usano per riconoscere i nominativi veri; la versione per EME va bene per la Deep Search del JT65).
+
+## Avanzate
+
+La scheda **Avanzate** raccoglie le opzioni che servono di rado. Oltre a quelle di WSJT-X (**Best S+P**, **Cloudlog o Wavelog**, **eQSL.cc**, spaziatura dei toni) ci sono queste:
+
+- **Invio del log (QRZ, Club Log)**: **Invia ogni QSO al Logbook di QRZ** e **Invia ogni QSO a Club Log** (spente di serie). Appena salvi un QSO parte da solo. Sono le stesse caselle di *File › Log*: vedi «Invio automatico a QRZ Logbook e Club Log».
+- **Miscellanea** (il riquadro «Miscellaneous» di WSJT-X):
+  - **Server NTP:** il server con cui confrontare l'orologio del PC (di serie `pool.ntp.org`; lo stesso del tasto destro sull'orologio).
+  - **Correggi da solo l'orologio usato da NBMODES** (accesa di serie): corregge l'ora usata da NBMODES, da NTP o dal DT delle decodifiche. L'orologio di Windows non cambia. Vedi «Correzione automatica dell'orologio».
+  - **Disegno della cascata:** **Automatico (GPU se adatta)** (di serie), **Sempre con la GPU**, **Sempre con la CPU**. Cambialo solo se la cascata va a scatti (vedi «Vista › Aspetto»).
+  - **Secondo decoder FSK441 (N), opzionale** (spento di serie): vedi «Secondo decoder FSK441 (N)» nel capitolo «Meteor scatter».
+  - **Fase tardiva: motore MSHV** e **Fase tardiva: motore Decodium** (accese di serie): si usano solo con la fase tardiva accesa (vedi «FT8 e FT4 in tre tempi»). Il motore Decodium va solo da Windows 10 in poi. Spegnerle fa risparmiare CPU sui PC vecchi.
+- **Parametri di decodifica JT65 VHF/UHF/Microonde › JT65: massimo di decodifiche per periodo:** **Tutte** (di serie), 4, 8, 16 o 32. Il JT65 si ferma dopo tante decodifiche in un periodo, come «Max decoded signals» di MSHV: sui PC lenti il decoder finisce in tempo.
+- **Attività operativa speciale**, in fondo: **Hound automatico quando si sente una Fox** (accesa di serie) e **Riconosci SuperFox in FT8 normale** (accesa di serie solo sui PC con almeno 4 processori logici). Sono le stesse voci del menu DXpedition: vedi «Hound automatico e SuperFox».
+
+> **PC vecchi:** se le decodifiche arrivano tardi, prova a spegnere il motore Decodium della fase tardiva e **Riconosci SuperFox in FT8 normale**. Tutte le opzioni pesanti sono anche nella scheda **CPU LOAD**.
 
 ## Varie
 
-La scheda **Varie** raccoglie alcune idee prese da Decodium 4.0 Core Shannon, il programma di Martino Merola IU8LMC (mantenuto con Salvatore Raccampo 9H1SR, licenza GPLv3); in fondo alla scheda lo ricorda la riga «Idee da Decodium 4.0 Core Shannon di IU8LMC (GPLv3).». Tutto è spento di serie, tranne l'avviso di ingresso saturo.
+Nella scheda **Varie** restano tre riquadri. In fondo la riga «Idee da Decodium 4.0 Core Shannon di IU8LMC (GPLv3).» ricorda da dove vengono alcune idee di NBMODES: il programma di Martino Merola IU8LMC (mantenuto con Salvatore Raccampo 9H1SR, licenza GPLv3).
 
-**PC lento › Priorità più alta per NBMODES e i suoi decoder.** NBMODES e il decoder girano a priorità «superiore al normale», la fase tardiva a «inferiore al normale». Così su un PC vecchio una scansione dell'antivirus o il browser non fanno arrivare tardi le decodifiche. Su un PC con 2 core o meno sale solo NBMODES e i decoder restano a priorità normale, perché i programmi CAT non restino senza CPU.
+**Finestra principale › Righe Modo e Banda:** le righe Modo e Banda sotto la barra blu in alto (vista normale). **Automatico (nascoste sotto 1100 px di larghezza della finestra)** (di serie), **Sempre mostrate** oppure **Sempre nascoste**. Nascoste, le decodifiche prendono l'altezza e la barra blu mostra al loro posto le tendine Modo e Banda.
+
+**PC lento › Priorità più alta per NBMODES e i suoi decoder** (spenta di serie). NBMODES e il decoder girano a priorità «superiore al normale», la fase tardiva a «inferiore al normale». Così su un PC vecchio una scansione dell'antivirus o il browser non fanno arrivare tardi le decodifiche. Su un PC con 2 core o meno sale solo NBMODES e i decoder restano a priorità normale, perché i programmi CAT non restino senza CPU.
 
 > **PC vecchi (Windows 7, 4 GB, 2 core):** questa è la prima casella da provare se le decodifiche arrivano tardi. Se il programma di log o il CAT diventano lenti, rispegnila.
 
-**Livello di ricezione.**
+**Rotore.** Tutte le scelte del rotore in un posto solo:
 
-- **Regola Vol RX da solo (livello vicino a 30 dB)**: solo in ricezione, al massimo un passo di 3 dB del cursore Vol RX ogni due periodi, quando la media resta fuori da 24-36 dB. I periodi con trasmissione non contano. Non si usa insieme all'AGC del TCI.
-- **Avvisa quando l'ingresso della scheda audio è saturo** (accesa di serie): un messaggio nella barra di stato (al massimo ogni 5 minuti) quando molti campioni arrivano al fondo scala prima di Vol RX. Vol RX non può rimediare: abbassa l'uscita USB/AF della radio o il livello di registrazione di Windows.
+- **Gira l'antenna col doppio clic su una decodifica** (spenta di serie): il rotore gira l'antenna verso l'azimut della stazione.
+- **Protocollo:** **PstRotator (UDP)** oppure **Hamlib rotctld (TCP)**; **Host:** (di serie `127.0.0.1`) e **Porta:** (di serie 12040 per PstRotator, 4533 per rotctld: cambia da sola col protocollo).
+- **Lobo d'antenna (metà larghezza):** (di serie 25°): dopo la rotazione la barra di stato avvisa se la stazione è fuori dal lobo.
+- **Meteor scatter: manda il rotore su HOT A o HOT B invece che sulla direzione diretta** (spenta di serie), con **Punto HOT:**, **Metodo:** (**Tabella AMS Bulletin 203 (come WSJT-X)** o **Geometrico: distanza dalla linea della tratta**), **Distanza dalla tratta:** (solo col metodo geometrico) e **Quota delle scie:**. Vedi «Rotore sui punti HOT A/B (meteor scatter)».
 
-**Taratura dell'ALC col Tune › ALC voluto:** la lettura dell'ALC che vuoi alla fine della taratura (da 5 a 25 %, di serie 20 %). La taratura si avvia da **Strumenti › Taratura dell'ALC col Tune…**: chiede conferma, **trasmette una portante** (Accorda) per al massimo 25 s e muove Vol TX finché l'ALC della radio arriva al valore voluto. Serve una radio che manda l'ALC via CAT. Resta sotto il 30 %: sopra, NBMODES abbassa Vol TX da solo durante la trasmissione. Usa il carico fittizio o un'antenna accordata.
-
-**Destinatari UDP in più.** Fino a 3 programmi in più che ricevono gli stessi messaggi UDP del server della scheda Segnalazione (per esempio JTAlert, GridTracker e un log insieme). Scrivi indirizzo numerico (o `localhost`), due punti e porta, separati da virgole: `127.0.0.1:2238, 192.168.1.20:2237`. Sotto la casella leggi quali verranno usati e quali sono scartati. Funzionano solo se il server UDP principale è impostato.
-
-**Stazioni deboli (FT8, FT4, FT2) › Ripeti il mio RR73 quando il corrispondente è debole.** Dopo il primo RR73 (o RRR) a una stazione a cui hai mandato un rapporto uguale o sotto la soglia (**Rapporto mandato uguale o sotto**, di serie −17 dB), Abilita TX resta acceso e l'RR73 si ripete (**RR73 in più:** da 1 a 3). Così un RR73 perso non lascia il QSO a metà. Si ferma subito se la stazione manda 73 o RR73, chiama un altro o fa CQ. Il QSO va nel log una volta sola, al primo RR73. Non con Multi Answer, Fox e Hound.
-
-**Esempio.** Lavori IZ7NLJ che arriva a −20 dB e gli mandi −20. Con la casella accesa e la soglia a −17, dopo il tuo RR73 NBMODES lo ripete una volta al tuo turno di trasmissione successivo, a meno che nel frattempo IZ7NLJ non abbia già mandato il suo 73.
+Sono le stesse scelte di *Strumenti › Rotore (PstRotator o rotctld)…*, della linguetta **Rotore** delle opzioni dell'aircraft scatter e della finestra *Strumenti › HOT A/B del meteor scatter per il rotore…* (vedi «Rotore» nel capitolo «VHF: tropo, aerei, chat e rotore»).
 
 # Decodifica
 
@@ -2903,7 +2981,7 @@ che va nel log (la salita, per i satelliti).
 - un'entità DXCC fra virgolette (`"Bouvet"`);
 - un locatore di 4 caratteri (`JN70`).
 
-Le righe che corrispondono prendono il colore **Ricercato** o **DXpedition** (*Impostazioni › Colori*). Nella stessa finestra:
+Le righe che corrispondono prendono il colore **Ricercato** o **DXpedition** (*Impostazioni › Registro e LoTW › Evidenziazione Decodifica*). Nella stessa finestra:
 
 - **Togli una voce dai Ricercati quando il suo QSO viene registrato nel log** (accesa di serie): un ricercato lavorato si toglie da solo; i prefissi con `*` restano. La barra di stato dice «Tolto dai Ricercati: …».
 - **Chiama da solo un Ricercato quando fa CQ** (spenta di serie): NBMODES risponde da solo al CQ di un ricercato, come l'autocall di JTDX. Solo in FT8/FT4, solo con **Abilita TX** già acceso (non lo accende mai), senza QSO in corso, con Caccia W&P+ e Multi Answer spente. Se non risponde lo lascia e non lo richiama per 10 minuti. Le regole complete sono nel manuale W&P.
@@ -3580,7 +3658,7 @@ Spenta = meno CPU, si decodifica solo il modo scelto. In JT6M non gira mai.
 ### Secondo decoder FSK441 (N)
 
 Opzionale, spento di serie. Si accende con la casella **2° decoder (N)** nella riga FSK441 del display MS, oppure in
-**Impostazioni › Generale › Secondo decoder FSK441 (N), opzionale** (sono la stessa impostazione).
+**Impostazioni › Avanzate › Miscellanea › Secondo decoder FSK441 (N), opzionale** (sono la stessa impostazione).
 
 - Lavora dopo MSHV sullo stesso audio, cerca i ping solo sui 4 toni e scarta gli impulsi a larga banda.
 - Le righe che trova solo lui escono con **(N)** nella colonna delle annotazioni; quelle già date da MSHV non si
@@ -4579,7 +4657,7 @@ Nella riga **Invia agli altri programmi:** ci sono tre uscite, tutte **spente di
 | **File ALL_WIDE** | scrive le decodifiche in `ALL_WIDE_aaaammgg.TXT` (un file al giorno) accanto ad ALL.TXT; i file più vecchi di 30 giorni si cancellano | archivio e statistiche |
 
 Il server cluster resta acceso anche a finestra chiusa (spot delle decodifiche della radio) e non annuncia le righe
-incerte. UDP e ALL_WIDE riguardano solo le righe della banda larga. I **Destinatari UDP in più** della scheda *Varie* non
+incerte. UDP e ALL_WIDE riguardano solo le righe della banda larga. I **Destinatari UDP in più** di *Impostazioni › Segnalazione* non
 ricevono queste righe.
 
 **Esempio.** Usi Log4OM: spunta **Server cluster DX, porta** 7300 e in Log4OM aggiungi un cluster su 127.0.0.1 porta
@@ -5431,7 +5509,7 @@ Controlla queste cause, dalla più frequente:
 ## Finestra che non entra nello schermo
 
 1. Scegli **Vista › Disposizione finestra › Automatica**: NBMODES sceglie la disposizione in base a larghezza e altezza della finestra. Se invece ne scegli una a mano e non entra, NBMODES usa la più vicina che entra.
-2. Sotto 1600×900, in **Impostazioni › Generale**, riquadro Display, imposta **«Schermo (dal prossimo avvio):»** su **«Schermo piccolo (es. 1440x900, 1366x768)»**: pulsanti e campi più sottili, carattere MS Shell Dlg 2 a 10 punti. Con «Automatico (piccolo sotto 1600x900)» decide il programma. Vale dal prossimo avvio.
+2. Sotto 1600×900, in **Impostazioni › Generale**, riquadro Grafica, imposta **«Schermo (dal prossimo avvio):»** su **«Schermo piccolo (es. 1440x900, 1366x768)»**: pulsanti e campi più sottili, carattere MS Shell Dlg 2 a 10 punti. Con «Automatico (piccolo sotto 1600x900)» decide il programma. Vale dal prossimo avvio.
 3. Per guadagnare spazio prova la **Vista compatta** (Ctrl+Maiusc+P) o **Vista › Disposizione finestra › Schede Stato e Opzioni ascolto in una finestra separata**.
 
 Nella 1.10.0 la vista normale si stringe da sola fino a circa 600 px di scheda dei comandi, e a 1024×768 non si taglia nulla, anche in tedesco.
