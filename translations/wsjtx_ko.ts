@@ -5953,6 +5953,18 @@ Error: %2 - %3</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>모드 명령: Tx/Rx Hz, 리포트, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>버튼 아래에 간략 보기의 명령 상자를 표시합니다. RX 주파수 창이 짧아집니다</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>클릭하면 버튼 아래에 명령을 표시합니다.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.ui" line="20"/>
         <source>NBMODES-IC8TEM</source>
         <translation>NBMODES-IC8TEM</translation>

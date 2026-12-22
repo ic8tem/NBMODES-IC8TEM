@@ -6809,6 +6809,18 @@ Errore (%2):%3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>Comandi del modo: Tx/Rx Hz, Rapporto, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>Mostra sotto i pulsanti il riquadro Comandi della vista compatta; Frequenza RX si accorcia</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>Clic per mostrare i comandi qui, sotto i pulsanti.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
         <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
         <translation>Doppio: %1 è già nel log in %2 %3 (%4 min fa). Il QSO è stato registrato lo stesso.</translation>

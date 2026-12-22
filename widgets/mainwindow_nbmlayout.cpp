@@ -7086,6 +7086,7 @@ void MainWindow::nbmRefreshHiddenNote ()
       mk.hiddenNote->setMaximumWidth (360);   // revisione: non allarga la finestra sugli schermi piccoli (testo accorciato)
       connect (mk.hiddenNote.data (), &QToolButton::clicked, this, [this] {
           if (!m_nbmMock || !m_nbmMock->hiddenNote) return;
+          if (nbm1024CanOpenCommands () && !nbm1024CommandsOpen ()) {nbm1024SetCommands (true); return;}   // voce 562: nella 1024 il clic apre i comandi
           m_nbmMock->hiddenNoteClosed = m_nbmMock->hiddenNote->property ("nbmSig").toString ();
           m_nbmMock->hiddenNote->hide ();
           LOG_INFO ("Vista: chiusa la scritta dei comandi attivi e non visibili (" << m_nbmMock->hiddenNoteClosed << ")");
@@ -7104,12 +7105,15 @@ void MainWindow::nbmRefreshHiddenNote ()
     }
   if (sig != mk.hiddenNoteClosed) mk.hiddenNoteClosed.clear ();   // valori cambiati: la scritta torna
   bool const want = home && !sig.isEmpty () && mk.hiddenNoteClosed.isEmpty ();
-  if (note.property ("nbmSig").toString () != sig)
+  bool const opens = nbm1024CanOpenCommands () && !nbm1024CommandsOpen ();   // voce 562: nella vista 1024 il clic apre il riquadro Comandi
+  if (note.property ("nbmSig").toString () != sig || note.property ("nbm1024").toBool () != opens)
     {
       note.setProperty ("nbmSig", sig);
+      note.setProperty ("nbm1024", opens);
       auto const full = QStringLiteral ("⚠ ") + tr ("Active, not shown here: %1").arg (sig);
       note.setText (note.fontMetrics ().elidedText (full, Qt::ElideRight, 340));
-      note.setToolTip (full + QStringLiteral ("\n") + tr ("These commands of the normal view are hidden in this view but "
+      if (opens) note.setToolTip (full + QStringLiteral ("\n") + tr ("Click to show the commands here, under the buttons."));
+      else note.setToolTip (full + QStringLiteral ("\n") + tr ("These commands of the normal view are hidden in this view but "
                                                          "still work with these values. Change them in the normal or MSHV "
                                                          "view. Click to hide this note."));
       if (!sig.isEmpty ()) LOG_INFO ("Vista: comandi attivi e non visibili qui: " << sig);
@@ -8455,6 +8459,8 @@ void MainWindow::nbmBuildCompact ()
       parts.inView = [this] (QWidget const * x) {
           if (!m_nbmMock) return true;
           bool const mshv = m_nbmMock->mshvView && !m_nbmMock->compactView;
+          // voce 562: nella vista 1024 W&P e Locatori non sono nella fascia (menu ☰): non si contano e non si rimostrano
+          if (nbm1024On () && (x == m_nbmMock->compactWp.data () || x == m_nbmMock->compactGrid.data ())) return false;
           if (x == m_nbmMock->compactAudio.data ()) return mshv;
           if (x == m_nbmMock->compactLevel.data () || x == m_nbmMock->compactLevelDb.data ()) return !mshv;
           return true;
@@ -10779,7 +10785,10 @@ void MainWindow::nbmApplyCompactSide (bool on)
                 int const bandMin = !band ? 0 : band->minimumWidth () > 0 ? band->minimumWidth () : band->minimumSizeHint ().width ();
                 if (now < user && sz.value (0) <= bandMin) return;
                 // riportata al minimo (o quasi): torna la larghezza di serie, che segue finestra e carattere
-                int const v = now > m.rightCol->minimumWidth () + 4 ? now : 0;
+                int v = now > m.rightCol->minimumWidth () + 4 ? now : 0;
+                // voce 562: nella vista 1024 la larghezza di serie non e' il minimo ma una riga di Frequenza RX: li' vale quella
+                // (se no, stretta al minimo, la colonna tornava larga da sola)
+                if (int const std1024 = nbm1024RightWidth (sz.value (0) + now)) v = std::abs (now - std1024) <= 4 ? 0 : now;
                 if (v == user) return;
                 user = v;
                 // nel .ini una volta sola a trascinamento finito (il divisore e' opaco: un segnale a ogni pixel)
@@ -10977,8 +10986,11 @@ void MainWindow::nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const
           bool const ftx = m_mode == "FT8" || m_mode == "FT4";
           // voce 524: con la scheda Multi Answer nascosta il riquadro torna anche a Multi Answer accesa
           // voce 528 (revisione): nella vista 1024 il riquadro resta nascosto (se no lampeggiava ogni 500 ms con nbm1024Enforce)
-          bool const want = nbm::macardshow::compactCommands (m.g19, m.g19CmdInner, fox, pileup, ftx, m_nbmMaOn, m_nbmMaCardShown)
-              && !nbm1024On ();
+          // voce 562 (IK5AEQ): ora l'operatore lo apre da «Altro…» o dalla scritta «Attivi e non visibili qui»: F Tol, T/R,
+          // Rapporto, Tx/Rx Hz e CQ selettivo non si potevano cambiare senza uscire dalla vista. Li' la scheda Multi Answer
+          // non c'e' mai, quindi il riquadro si apre anche a Multi Answer accesa
+          bool const want = nbm::macardshow::compactCommands (m.g19, m.g19CmdInner, fox, pileup, ftx, m_nbmMaOn, m_nbmMaCardShown && !nbm1024On ())
+              && (!nbm1024On () || nbm1024CommandsOpen ());
           if (m.g19Cmd->isHidden () == want)
             {
               m.g19Cmd->setVisible (want);
@@ -10994,7 +11006,7 @@ void MainWindow::nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const
           nbmListenPlaceG19 (want);   // voce 410
           if (want)
             for (auto const& f : m.g19CmdSyncs) f ();
-          bool const maOn = m.maCard && !m.maCard->isHidden () && !want;
+          bool const maOn = m.maCard && !m.maCard->isHidden () && !want && !nbm1024On ();   // voce 562: nella 1024 l'altezza e' di Frequenza RX
           int const rh = m.rightLayout->indexOf (ui->rh_decodes_widget);
           int const ma = m.maBox ? m.rightLayout->indexOf (m.maBox) : -1;
           if (rh >= 0 && m.rightLayout->stretch (rh) != (maOn ? 0 : 1)) m.rightLayout->setStretch (rh, maOn ? 0 : 1);
@@ -12424,7 +12436,8 @@ void MainWindow::nbmFitMainArrangement ()
               int const tot = s[0] + s[1];
               QWidget * const band = sp->widget (0);
               int const bandMin = !band ? 100 : band->minimumWidth () > 0 ? band->minimumWidth () : band->minimumSizeHint ().width ();
-              int const user = narrowWin ? mk.g19UserWNarrow : mk.g19UserW;
+              int user = narrowWin ? mk.g19UserWNarrow : mk.g19UserW;
+              if (user <= 0) user = nbm1024RightWidth (tot);   // voce 562: nella 1024 una riga intera di Frequenza RX (0 = altra vista)
               int const fit = std::max (w, std::min (std::max (w, user), tot - bandMin));
               if (s[1] != fit) sp->setSizes ({std::max (tot - fit, 100), fit});
             }

@@ -1363,6 +1363,7 @@ basso, che sposta le pillole; nella tabella è messa insieme alle viste perché 
 |---|---|---|
 | **Vista normale** | uso di tutti i giorni, uno schermo per NBMODES | menu, pillole, finestre delle decodifiche e scheda dei comandi complete, colonna delle schede a destra |
 | **Vista compatta** | due NBMODES affiancati su uno schermo, schermi piccoli | una sola riga di comandi al posto di menu e pillole, Attività di banda a tutta altezza, colonna destra stretta |
+| **Vista 1024 (essenziale FT8)** | schermi 1024×768 | Attività di banda a tutta altezza; a destra Frequenza RX, Nominativo DX, Tx1-Tx6 e sei pulsanti. In **Altro…** ci sono Accorda, Decodifica, Cancella, Blocca Freq TX e **Comandi del modo**, che apre sotto i pulsanti Tx/Rx Hz, Rapporto, F Tol, T/R, risposta al CQ e CQ selettivo. Li apre anche un clic su «⚠ Attivi e non visibili qui» |
 | **Vista MSHV** | chi arriva da MSHV, meteor scatter | finestra unica: fascia in alto, display meteor scatter (o spettro) dentro la finestra, decodifiche affiancate, comandi sotto |
 | **Vista JTDX** | chi arriva da JTDX | Attività di banda a sinistra a tutta altezza, comandi sopra e sotto Frequenza RX, colonna stretta a destra con potenza, Accorda, Monitor e Ferma |
 | **Bande e modi a destra** («colonna») | schermi larghi e bassi | come la normale, ma le pillole stanno in colonna sul bordo destro invece che in alto |

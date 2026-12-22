@@ -5953,6 +5953,18 @@ Kesalahan: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>Perintah mode: Tx/Rx Hz, laporan, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>Menampilkan kotak perintah tampilan ringkas di bawah tombol; panel Frekuensi RX menjadi lebih pendek</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>Klik untuk menampilkan perintah di sini, di bawah tombol.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.ui" line="20"/>
         <source>NBMODES-IC8TEM</source>
         <translation>NBMODES-IC8TEM</translation>

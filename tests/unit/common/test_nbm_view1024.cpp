@@ -101,6 +101,30 @@ private Q_SLOTS:
       }
   }
 
+  // voce 562: colonna destra larga quanto una riga intera di Frequenza RX, senza togliere le sue righe ad Attivita' di banda
+  void rxColumnWidth ()
+  {
+    QCOMPARE (v::rxColumnWidth (1006, 8., 316), 47 * 8 + 28);           // 1024 px, Courier New 10
+    QVERIFY (1006 - v::rxColumnWidth (1006, 8., 316) >= 57 * 8 + 28);
+    QCOMPARE (v::rxColumnWidth (800, 8., 316), 800 - (57 * 8 + 28));    // 125%: cede la colonna destra...
+    QCOMPARE (v::rxColumnWidth (700, 8., 316), 316);                    // ...ma non sotto Tx1-Tx6 e pulsanti interi
+    QCOMPARE (v::rxColumnWidth (1920, 8., 316), 47 * 8 + 28);           // finestra larga: il resto alla banda
+    QCOMPARE (v::rxColumnWidth (0, 8., 316), 316);
+    QCOMPARE (v::rxColumnWidth (1006, 0., 316), 316);
+  }
+
+  // voce 562: la finestra torna all'altezza di prima, mai sotto il minimo ne' oltre lo schermo
+  void keepHeight ()
+  {
+    QCOMPARE (v::keepHeight (756, 705, 515, 705), 705);
+    QCOMPARE (v::keepHeight (705, 705, 515, 705), 0);    // gia' a posto
+    QCOMPARE (v::keepHeight (931, 705, 740, 705), 740);  // il minimo della vista vince
+    QCOMPARE (v::keepHeight (900, 0, 515, 705), 705);    // avvio: solo dentro lo schermo
+    QCOMPARE (v::keepHeight (600, 0, 515, 705), 0);
+    QCOMPARE (v::keepHeight (650, 705, 515, 705), 0);    // piu' bassa di prima: non si alza
+    QCOMPARE (v::keepHeight (900, 850, 515, 0), 850);    // schermo ignoto
+  }
+
   // ogni Tx ha il suo posto, nessuna cella usata due volte, nelle due forme
   void txCellsUnique ()
   {

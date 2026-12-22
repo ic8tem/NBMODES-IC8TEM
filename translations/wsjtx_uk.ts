@@ -6583,6 +6583,26 @@ Error: %2 - %3</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>Команди режиму: Tx/Rx Hz, рапорт, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>Показує під кнопками блок команд компактного вигляду; панель частоти RX стає коротшою</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>Клацніть, щоб показати команди тут, під кнопками.</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>Більше…</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>Вигляд 1024 (основне для FT8)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.ui" line="52"/>
         <location filename="../widgets/mainwindow.cpp" line="5356"/>
         <location filename="../widgets/mainwindow.cpp" line="5358"/>

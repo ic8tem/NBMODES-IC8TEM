@@ -6613,6 +6613,26 @@ Hata: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>Mod komutları: Tx/Rx Hz, rapor, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>Düğmelerin altında sıkışık görünümün komut kutusunu gösterir; RX Frekansı kısalır</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>Komutları burada, düğmelerin altında göstermek için tıklayın.</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>Daha fazla…</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>1024 görünümü (temel FT8)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3304"/>
         <source>Audio input level on the WSJT-X scale, averaged over a few seconds. Best on a quiet band: about 20-45 dB. Red: too low (weak signals lost) or too high (overload, decodes lost for everybody).</source>
         <translation>WSJT-X ölçeğinde ses giriş seviyesi, birkaç saniyelik ortalama. Sessiz bir bantta ideal: yaklaşık 20-45 dB. Kırmızı: çok düşük (zayıf sinyaller kaybolur) veya çok yüksek (aşırı yükleme, herkesin kod çözmeleri kaybolur).</translation>

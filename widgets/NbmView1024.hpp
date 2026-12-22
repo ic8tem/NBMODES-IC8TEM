@@ -78,6 +78,31 @@ namespace nbm
       return with (false);
     }
 
+    // IC8TEM-Claude (22/12, voce 562, IK5AEQ): larghezza della colonna destra. Era quella della compatta (316 px): una riga
+    // FT8 di Frequenza RX (24 caratteri di ora, dB, DT, Hz e poi il messaggio) finiva con «…» proprio sul rapporto, mentre
+    // ad Attivita' di banda avanzavano ~240 px vuoti. Ora 47 caratteri interi («IK5AEQ VE3/DL1ABCD/P -12»), se Attivita'
+    // di banda ne tiene 57 (messaggio, pallino e paese). minW: il minimo della compatta (Tx1-Tx6 e pulsanti interi)
+    constexpr int kRxChars = 47, kBandChars = 57;
+    constexpr int kTextSide = 2 + 8 + 18;   // cornice, margine del documento e barra di scorrimento
+
+    inline int rxColumnWidth (int total, double charPx, int minW)
+    {
+      if (charPx <= 0 || total <= 0) return minW;
+      int const rx = int (std::ceil (kRxChars * charPx)) + kTextSide;
+      int const band = int (std::ceil (kBandChars * charPx)) + kTextSide;
+      return std::max (minW, std::min (rx, total - band));
+    }
+
+    // altezza della finestra dopo un cambio di vista: quella di prima, mai sotto il minimo della vista e mai oltre lo
+    // schermo (area utile meno titolo e bordi). 0 = niente da cambiare
+    inline int keepHeight (int now, int before, int minH, int screenH)
+    {
+      int want = before > 0 ? before : now;
+      if (screenH > 0) want = std::min (want, screenH);
+      want = std::max (want, minH);
+      return want < now ? want : 0;
+    }
+
     struct Cell
     {
       int row, col;

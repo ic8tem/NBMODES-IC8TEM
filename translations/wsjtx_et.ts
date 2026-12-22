@@ -6617,6 +6617,26 @@ Viga: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>Režiimi käsud: Tx/Rx Hz, raport, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>Näitab nuppude all kompaktvaate käskude kasti; RX sageduse paneel jääb lühemaks</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>Klõpsake, et näidata käske siin, nuppude all.</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>Veel…</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>1024 vaade (FT8 põhiline)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3304"/>
         <source>Audio input level on the WSJT-X scale, averaged over a few seconds. Best on a quiet band: about 20-45 dB. Red: too low (weak signals lost) or too high (overload, decodes lost for everybody).</source>
         <translation>Sisendheli tase WSJT-X skaalal, keskmistatud mõne sekundi jooksul. Parim vaiksel lainealal: umbes 20-45 dB. Punane: liiga madal (nõrgad signaalid kaovad) või liiga kõrge (ülekoormus, dekodeeringud kaovad kõigil).</translation>

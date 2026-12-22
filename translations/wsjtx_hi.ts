@@ -5954,6 +5954,18 @@ Error: %2 - %3</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>मोड के कमांड: Tx/Rx Hz, रिपोर्ट, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>बटनों के नीचे कॉम्पैक्ट दृश्य का कमांड बॉक्स दिखाता है; RX आवृत्ति पैनल छोटा हो जाता है</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>कमांड यहाँ, बटनों के नीचे दिखाने के लिए क्लिक करें।</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.ui" line="20"/>
         <source>NBMODES-IC8TEM</source>
         <translation>NBMODES-IC8TEM</translation>

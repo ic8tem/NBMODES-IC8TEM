@@ -6562,6 +6562,26 @@ Kļūda: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>Režīma komandas: Tx/Rx Hz, raports, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>Zem pogām rāda kompaktā skata komandu lodziņu; RX frekvences panelis kļūst īsāks</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>Noklikšķiniet, lai rādītu komandas šeit, zem pogām.</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>Vairāk…</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>1024 skats (FT8 pamata)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3304"/>
         <source>Audio input level on the WSJT-X scale, averaged over a few seconds. Best on a quiet band: about 20-45 dB. Red: too low (weak signals lost) or too high (overload, decodes lost for everybody).</source>
         <translation>Ieejas audio līmenis WSJT-X skalā, vidējais dažu sekunžu laikā. Labākais klusā joslā: apmēram 20-45 dB. Sarkans: pārāk zems (vāji signāli zūd) vai pārāk augsts (pārslodze, dekodējumi zūd visiem).</translation>
