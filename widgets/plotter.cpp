@@ -348,25 +348,34 @@ void CPlotter::draw(float swide[], bool bScroll, bool bRed)
     m_pendingJttyRow = {};
   }
   QPainter painter1(&m_WaterfallPixmap);
-  if(m_bFirst or bRed or !m_bQ65_Sync or m_mode!=m_mode0
-     or m_bResized or m_rxFreq!=m_rxFreq0) {
+  // IC8TEM-Claude (20/12, voce 550): nel rifacimento della cascata (m_bReplot, fuori dal Q65) draw () esce dopo la riga
+  // della cascata (sotto, «m_bReplot and m_mode!="Q65"») senza disegnare niente nello spettro: prima pero' copiava lo
+  // strato dello spettro (circa 1 MB) e apriva un QPainter per ognuna delle 400-500 righe rifatte a ogni
+  // ridimensionamento, Gain, Zero o cambio di inizio. Ora lo fa una volta sola alla fine del rifacimento
+  // (nbmReplot2DEnd): lo stato finale e' lo stesso di prima.
+  bool const nbmNeed2D = !(m_bReplot && m_mode != "Q65");
+  if(nbmNeed2D && (m_bFirst or bRed or !m_bQ65_Sync or m_mode!=m_mode0
+     or m_bResized or m_rxFreq!=m_rxFreq0)) {
     m_2DPixmap = m_OverlayPixmap.copy(0,0,m_scale.width(),m_h2);
     m_bFirst=false;
     m_bResized=false;
     m_rxFreq0=m_rxFreq;
   }
-  m_mode0=m_mode;
-  QPainter painter2D(&m_2DPixmap);
-  if(!painter2D.isActive()) return;
+  QPainter painter2D;
   QFont Font = m_nbmFont12;   // voce 397 C9: Arial 12 normale (copia condivisa del carattere fatto nel costruttore)
-  painter2D.setFont(Font);
+  if(nbmNeed2D) {
+    m_mode0=m_mode;
+    painter2D.begin(&m_2DPixmap);
+    if(!painter2D.isActive()) return;
+    painter2D.setFont(Font);
 
-  if(m_bLinearAvg) {
-    painter2D.setPen(Qt::yellow);
-  } else if(m_bReference) {
-    painter2D.setPen(Qt::blue);
-  } else {
-    painter2D.setPen(Qt::green);
+    if(m_bLinearAvg) {
+      painter2D.setPen(Qt::yellow);
+    } else if(m_bReference) {
+      painter2D.setPen(Qt::blue);
+    } else {
+      painter2D.setPen(Qt::green);
+    }
   }
   j=0;
   j0=int(m_scale.startHz()/m_scale.fftBinWidthHz() + 0.5);
@@ -613,6 +622,7 @@ void CPlotter::drawSavedWaterfall()
     plotsave_(m_replotRow.data(),&waterfallWidth,&m_h1,&irow);
     draw(m_replotRow.data(),false,false);
   }
+  if (m_h1 > 0) nbmReplot2DEnd ();   // voce 550: la copia dello strato una volta sola (fuori dal Q65)
   if(m_mode=="Q65" and m_bQ65_Sync) {
     draw(m_replotRow.data(),false,true);
   }
@@ -622,6 +632,22 @@ void CPlotter::drawSavedWaterfall()
   }
   refresh ();                                    //trigger a new paintEvent
   m_bReplot=false;
+}
+
+// IC8TEM-Claude (20/12, voce 550): fine di un rifacimento con m_bReplot. Prima ogni riga rifatta (fuori dal Q65) copiava
+// lo strato dello spettro e consumava i segnali m_bFirst, m_bResized, m_rxFreq0 e m_mode0; alla fine restava la copia
+// dello strato senza curva. Qui la stessa cosa una volta sola, con le stesse condizioni della prima riga di prima.
+void CPlotter::nbmReplot2DEnd ()
+{
+  if (!m_bReplot || m_mode == "Q65") return;   // nel Q65 draw () lo fa ancora a ogni riga, come prima
+  if (m_bFirst or !m_bQ65_Sync or m_mode != m_mode0 or m_bResized or m_rxFreq != m_rxFreq0)
+    {
+      m_2DPixmap = m_OverlayPixmap.copy (0, 0, m_scale.width (), m_h2);
+      m_bFirst = false;
+      m_bResized = false;
+      m_rxFreq0 = m_rxFreq;
+    }
+  m_mode0 = m_mode;
 }
 
 // IC8TEM-Claude (12/12, voce 397 C9, IC8TEM: «Decodifica più leggera»): «nascosta» secondo gli eventi di Qt (hideEvent
@@ -672,6 +698,7 @@ void CPlotter::nbmRebuildAfterHidden (bool redraw2D)
       plotsave_ (m_replotRow.data (), &width, &m_h1, &irow);
       draw (m_replotRow.data (), false, false);
     }
+    nbmReplot2DEnd ();   // voce 550
     m_bReplot = false;
     refresh ();
   } else {
