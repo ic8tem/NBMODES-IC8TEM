@@ -1286,6 +1286,35 @@ namespace nbm
 #endif
   }
 
+  QStringList Updater::programsInUse (QString const& binDir)
+  {
+    QVector<updrestart::RunningProgram> running;
+#ifdef Q_OS_WIN
+    HANDLE snap = CreateToolhelp32Snapshot (TH32CS_SNAPPROCESS, 0);
+    if (snap == INVALID_HANDLE_VALUE) return {};
+    PROCESSENTRY32W pe;
+    pe.dwSize = sizeof pe;
+    if (Process32FirstW (snap, &pe))
+      do
+        {
+          auto const name = QString::fromWCharArray (pe.szExeFile);
+          if (name.compare ("map65.exe", Qt::CaseInsensitive) && name.compare ("qmap.exe", Qt::CaseInsensitive)) continue;
+          QString path;
+          if (HANDLE h = OpenProcess (PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pe.th32ProcessID))   // Windows 7 compreso
+            {
+              wchar_t buf[2048];
+              DWORD n = sizeof buf / sizeof buf[0];
+              if (QueryFullProcessImageNameW (h, 0, buf, &n)) path = QString::fromWCharArray (buf, int (n));
+              CloseHandle (h);
+            }
+          running.append ({name, path});
+        }
+      while (Process32NextW (snap, &pe));
+    CloseHandle (snap);
+#endif
+    return updrestart::programsHoldingFolder (running, binDir);
+  }
+
   bool Updater::applyAndRestart (QStringList const& arguments)
   {
 #ifndef Q_OS_WIN
@@ -1339,6 +1368,15 @@ namespace nbm
     if (runningInstances () > 1)
       {
         setStatus (QCoreApplication::translate ("MainWindow", "Version %1 ready: waiting until the other NBMODES windows are closed").arg (stagedVersion_));
+        return false;
+      }
+    // IC8TEM-Claude (22/12, voce 631): prima dello script e di PendingTries: l'attesa non conta come tentativo fallito e il
+    // controllo della finestra principale riprova da solo
+    auto const inUse = programsInUse (QCoreApplication::applicationDirPath ());
+    if (!inUse.isEmpty ())
+      {
+        LOG_INFO ("AGGIORNAMENTO: pronto, aspetta che si chiudano " << inUse.join (", ").toStdString () << " aperti dalla cartella di NBMODES");
+        setStatus (QCoreApplication::translate ("MainWindow", "Version %1 ready: waiting until MAP65 and QMAP are closed").arg (stagedVersion_));
         return false;
       }
     // IC8TEM-Claude (17/12, voce 454 seguito, sessione generale): sui PC vecchi il disco e' piccolo. Senza spazio per la

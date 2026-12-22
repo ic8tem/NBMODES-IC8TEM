@@ -4754,7 +4754,7 @@ The **File › Log** menu also has a few items taken from MSHV:
 | Open the log copies folder | Apri la cartella delle copie del log | opens `log-copies` |
 | Open the crash reports folder | Apri la cartella dei rapporti di crash | opens `CrashReports` |
 
-To import a whole log from another program use **File › Log › Import QSOs**. The import works in the background: decoding and TX go on, the menu stays disabled and the status bar shows where the QSOs come from until the summary appears. With a QSO in progress or **Enable TX** on, NBMODES asks first. A QSO logged meanwhile stays in the log; if you close the program halfway, the import stops without writing anything.
+To import a whole log from another program use **File › Log › Import QSOs**. The import works in the background: decoding and TX go on, the menu stays disabled and the status bar shows where the QSOs come from until the summary appears. With a QSO in progress or **Enable TX** on, NBMODES asks first. A QSO logged meanwhile stays in the log; if you close the program (or change configuration) halfway, the import stops without writing anything and NBMODES tells you at the next start: run it again.
 
 The double-QSO protection (same callsign, band and mode logged automatically only once in 10 minutes) also works after a restart: at start-up NBMODES reads only the end of the log (also of the Multi Answer file with the separate log) and finds the QSOs of the last 10 minutes again.
 
@@ -5147,7 +5147,8 @@ to one source only.
 - Then NBMODES asks **"Install now?"** («NBMODES update» window). The question never appears while transmitting or on
   top of another dialog window, and it does not take the keyboard: an Enter typed during a QSO installs nothing.
   - **Install now**: the update starts as soon as the station is idle (no TX, **Enable Tx** and Tune off, no dialog
-    or **Log QSO** window open) for at least **2 minutes** in a row. Then NBMODES restarts with the same radio and the same parameters.
+    or **Log QSO** window open, no QSO import running) for at least **2 minutes** in a row. If **MAP65** or **QMAP** are open from the NBMODES folder, the update waits until you close them.
+    Then NBMODES restarts with the same radio and the same parameters.
     Before copying, the files being replaced are set aside in the `.nbm-old` folder inside the installation: if the
     copy stops halfway (for example an antivirus locks a file), the previous version is put back and NBMODES starts as
     before. If the disk does not have enough space, the update does not start and the status bar says how many MB are

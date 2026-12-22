@@ -44,6 +44,9 @@ private Q_SLOTS:
     s.logWindow = false;
     s.logQueue = true;
     QVERIFY (!closing::idleForUpdate (s));
+    s.logQueue = false;
+    s.importing = true;   // voce 627
+    QVERIFY (!closing::idleForUpdate (s));
     for (auto flag : {&closing::Station::transmitting, &closing::Station::autoTx, &closing::Station::tune,
                       &closing::Station::ptt, &closing::Station::modalWindow, &closing::Station::closing})
       {
@@ -62,6 +65,62 @@ private Q_SLOTS:
     QVERIFY (closing::tellAtExit (true, false));
     QVERIFY (!closing::tellAtExit (false, false));   // nessuno alla radio
     QVERIFY (!closing::tellAtExit (true, true));     // cambio di configurazione: lo dice la finestra nuova
+  }
+
+  // voce 627: si dice solo se nel log non e' entrato niente
+  void interruptedImport ()
+  {
+    QVERIFY (closing::importLost (true, true, 0));
+    QVERIFY (closing::importLost (false, true, 0));    // errore o memoria finita
+    QVERIFY (!closing::importLost (false, false, 0));  // finita, niente di nuovo
+    QVERIFY (!closing::importLost (false, false, 120));
+    QVERIFY (!closing::importLost (true, false, 120)); // la scrittura era gia' cominciata ed e' finita
+  }
+
+  // voci 623, 626 e 627: TX giu' prima di tutto, l'importazione si aspetta a radio lasciata, «blocked» spento per la finestra dopo
+  void txFirstAndNothingLeftBehind ()
+  {
+    auto const close = body (source ("widgets/mainwindow.cpp"), QStringLiteral ("void MainWindow::closeEvent"));
+    int const off = close.indexOf (QStringLiteral ("nbmTxOffNow ()"));
+    int const busy = close.indexOf (QStringLiteral ("nbmTxBusyAtClose ="));
+    int const firstQsos = close.indexOf (QStringLiteral ("nbmLogHeldQsosNow ()"));
+    int const lastQsos = close.lastIndexOf (QStringLiteral ("nbmLogHeldQsosNow ()"));
+    int const unblock = close.indexOf (QStringLiteral ("blocked = false"));
+    int const closingFlag = close.indexOf (QStringLiteral ("m_closing = true"));
+    int const rig = close.indexOf (QStringLiteral ("transceiver_offline ()"));
+    int const wait = close.indexOf (QStringLiteral ("nbmImportStopAndWait ()"));
+    int const settings = close.indexOf (QStringLiteral ("writeSettings ()"));
+    QVERIFY2 (off > busy && off < firstQsos, "la TX si ferma per prima, dopo averne letto lo stato (voce 413)");
+    QVERIFY2 (unblock > lastQsos && unblock < closingFlag, "blocked si spegne dopo l'ultimo QSO registrato");
+    QVERIFY2 (wait > rig && wait < settings, "l'importazione si aspetta a radio lasciata");
+    QVERIFY (close.indexOf (QStringLiteral ("*m_nbmImportStop = true")) < firstQsos);
+
+    auto const tx = body (source ("widgets/mainwindow.cpp"), QStringLiteral ("void MainWindow::nbmTxOffNow"));
+    int const decide = tx.indexOf (QStringLiteral ("nbmTxSwitchTxEnded (false)"));
+    QVERIFY2 (decide > 0 && decide < tx.indexOf (QStringLiteral ("stopTx ()")), "prima si decide quali QSO valgono");
+    QVERIFY2 (tx.indexOf (QStringLiteral ("stopTx2 ()")) > tx.indexOf (QStringLiteral ("stopTx ()")), "PTT giu' senza aspettare il timer");
+
+    QVERIFY (tx.contains (QStringLiteral ("finalizeMmttyExternalAbort ()")));
+    QVERIFY2 (close.mid (busy, 200).contains (QStringLiteral ("ptt0Timer.isActive ()")), "voce 413: la coda del PTT e' ancora TX");
+
+    auto const session = body (source ("widgets/mainwindow.cpp"), QStringLiteral ("void MainWindow::nbmWindowsSessionEnds"));
+    QVERIFY (session.indexOf (QStringLiteral ("nbmTxOffNow ()")) > 0);
+    int const alc = session.indexOf (QStringLiteral ("nbmAlcCalAbortNow ()"));
+    QVERIFY (alc > session.indexOf (QStringLiteral ("nbmTxOffNow ()")) && alc < session.indexOf (QStringLiteral ("writeSettings ()")));
+    QVERIFY (session.indexOf (QStringLiteral ("nbmTxOffNow ()")) < session.indexOf (QStringLiteral ("nbmLogHeldQsosNow ()")));
+
+    QVERIFY2 (source ("widgets/mainwindow_slots.cpp").contains (QStringLiteral ("if (blocked && (checked || !m_tune)) return;")),
+              "lo stop di un Tune acceso passa sempre");
+  }
+
+  // voce 625: nessun risultato dell'importazione o della guardia preso senza protezione
+  void backgroundResultsAreSafe ()
+  {
+    auto const layout = source ("widgets/mainwindow_nbmlayout.cpp");
+    QVERIFY (!layout.isEmpty ());
+    QVERIFY (!layout.contains (QStringLiteral ("m_nbmImportWatch->result ()")));
+    QVERIFY (!layout.contains (QStringLiteral ("m_nbmImportWatch->waitForFinished ()")));
+    QVERIFY (!source ("widgets/mainwindow_qso.cpp").contains (QStringLiteral ("watch->result ()")));
   }
 
   void noticeSurvivesTheRestart ()

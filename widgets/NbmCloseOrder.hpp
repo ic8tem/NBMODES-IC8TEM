@@ -1,11 +1,12 @@
 // NBMODES-IC8TEM - ordine della chiusura del programma (GPLv3)
 //
 // IC8TEM-Claude (22/12, voci 584 e 585, dal controllo incrociato di 553, 555, 559 e 563):
-//  - alla chiusura prima i QSO (senza finestre), poi TX, radio e tutto il resto; le finestre che aspettano l'operatore solo
+//  - alla chiusura prima la TX, poi i QSO (senza finestre), la radio e tutto il resto; le finestre che aspettano l'operatore solo
 //    dopo un «Si'» suo, a TX ferma. L'avviso sul file della Multi Answer divisa esce a programma gia' smontato (main.cpp);
 //  - chiusura chiesta da un altro programma, dall'aggiornamento, da un cambio di configurazione o da Windows che si spegne:
 //    nessuna finestra; il file si dice nel registro verboso e al prossimo avvio;
-//  - il riavvio dell'aggiornamento aspetta che la finestra Log QSO sia chiusa e la coda vuota.
+//  - il riavvio dell'aggiornamento aspetta che la finestra Log QSO sia chiusa, la coda vuota e l'importazione finita;
+//  - la TX si ferma subito, prima di scrivere e di aspettare qualunque cosa (voce 626).
 // Solo decisioni pure, cosi' si provano senza la finestra principale (test_nbm_close_order).
 #ifndef NBM_CLOSE_ORDER_HPP
 #define NBM_CLOSE_ORDER_HPP
@@ -24,12 +25,19 @@ namespace nbm
       bool closing {false};
       bool logWindow {false};   // finestra Log QSO aperta (non e' modale: activeModalWidget non la vede)
       bool logQueue {false};    // QSO in coda per il log
+      bool importing {false};   // voce 627: importazione di QSO in corso (il riavvio la butterebbe via)
     };
+
+    // voce 627: che cosa resta di un'importazione fermata dalla chiusura: da dire solo se nel log non e' entrato niente
+    inline bool importLost (bool stopped, bool failed, int written)
+    {
+      return written <= 0 && (stopped || failed);
+    }
 
     inline bool idleForUpdate (Station const& s)
     {
       return !s.transmitting && !s.autoTx && !s.tune && !s.ptt && !s.modalWindow && !s.closing
-        && !s.logWindow && !s.logQueue;
+        && !s.logWindow && !s.logQueue && !s.importing;
     }
 
     // la domanda «Vuoi chiudere?»: mai mentre Windows si spegne (ferma tutto: dopo pochi secondi Windows uccide il

@@ -16414,6 +16414,18 @@ Più tardi: te lo richiedo al prossimo avvio.</translation>
         <translation>Versione %1 pronta: aspetto che si chiudano le altre finestre di NBMODES</translation>
     </message>
     <message>
+        <source>Version %1 ready: waiting until MAP65 and QMAP are closed</source>
+        <translation>Versione %1 pronta: si aspetta che MAP65 e QMAP siano chiusi</translation>
+    </message>
+    <message>
+        <source>The QSO import from %1 was interrupted because NBMODES closed.
+
+Nothing was written to the log: please run the import again.</source>
+        <translation>L'importazione dei QSO da %1 si è interrotta perché NBMODES si è chiuso.
+
+Nel log non è stato scritto niente: rifai l'importazione.</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmUpdater.cpp" line="396"/>
         <source>Cannot write the update script</source>
         <translation>Non riesco a scrivere lo script di aggiornamento</translation>

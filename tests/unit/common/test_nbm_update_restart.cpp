@@ -56,6 +56,37 @@ private slots:
     QVERIFY (!offerSecondInstance (r));   // IU1DOF: mai la finestra della seconda copia dopo l'aggiornamento
   }
 
+  // voce 631: MAP65 e QMAP aperti da questa cartella fermano l'aggiornamento, quelli di WSJT-X no
+  void programsHoldingTheFolder ()
+  {
+    QTemporaryDir dir;
+    QVERIFY (dir.isValid ());
+    QVERIFY (QDir {dir.path ()}.mkpath ("bin") && QDir {dir.path ()}.mkpath ("altro/bin"));
+    auto const bin = dir.filePath ("bin");
+    auto const at = [] (QString const& folder, QString const& exe) {return QDir::toNativeSeparators (folder + '/' + exe);};
+    QVERIFY (programsHoldingFolder ({}, bin).isEmpty ());
+    QVERIFY (programsHoldingFolder ({{"map65.exe", at (dir.filePath ("altro/bin"), "map65.exe")}}, bin).isEmpty ());
+    QVERIFY (programsHoldingFolder ({{"nbmodes.exe", at (bin, "nbmodes.exe")}, {"jt9.exe", at (bin, "jt9.exe")}}, bin).isEmpty ());
+    QCOMPARE (programsHoldingFolder ({{"QMAP.EXE", at (bin.toUpper (), "QMAP.EXE")}, {"map65.exe", at (bin, "map65.exe")},
+                                      {"map65.exe", at (bin, "map65.exe")}}, bin + '/'), (QStringList {"MAP65", "QMAP"}));
+    QCOMPARE (programsHoldingFolder ({{"qmap.exe", {}}}, bin), QStringList {"QMAP"});   // percorso non leggibile: si aspetta
+  }
+
+  // l'attesa viene prima dello script e del conto dei tentativi
+  void waitingIsNotAFailedTry ()
+  {
+    QFile f {QStringLiteral (NBM_SOURCE_DIR "/widgets/NbmUpdater.cpp")};
+    QVERIFY (f.open (QIODevice::ReadOnly));
+    auto const text = QString::fromUtf8 (f.readAll ());
+    int const from = text.indexOf (QStringLiteral ("bool Updater::applyAndRestart"));
+    int const wait = text.indexOf (QStringLiteral ("programsInUse (QCoreApplication::applicationDirPath ())"), from);
+    int const tries = text.indexOf (QStringLiteral ("PendingTries\""), from);
+    int const script = text.indexOf (QStringLiteral ("NBM_UPD_FROM"), from);
+    QVERIFY (from > 0 && wait > from);
+    QVERIFY (script > wait);
+    QVERIFY (tries > wait);
+  }
+
   // le variabili non restano ai processi figli
   void environmentCleared ()
   {

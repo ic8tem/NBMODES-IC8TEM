@@ -25,6 +25,7 @@
 
 #include <QByteArray>
 #include <QDateTime>
+#include <QDir>
 #include <QFile>
 #include <QFileInfo>
 #include <QProcessEnvironment>
@@ -32,6 +33,7 @@
 #include <QSettings>
 #include <QString>
 #include <QStringList>
+#include <QVector>
 
 #include "NbmIniBackup.hpp"
 
@@ -39,6 +41,32 @@ namespace nbm
 {
   namespace updrestart
   {
+    // IC8TEM-Claude (22/12, voce 631): MAP65 e QMAP si aprono dalla finestra di NBMODES (voce 565) e restano aperti quando
+    // NBMODES si chiude: tengono occupate una trentina di DLL della stessa cartella e l'aggiornamento non poteva riuscire
+    // (8-9 minuti di tentativi, poi la versione di prima; alla seconda volta quella nuova non si proponeva piu').
+    // Quelli di un'altra cartella (WSJT-X) non contano; percorso non leggibile = si aspetta, che non rovina niente
+    struct RunningProgram {QString name; QString path;};
+    inline QStringList programsHoldingFolder (QVector<RunningProgram> const& running, QString const& folder)
+    {
+      auto const real = [] (QString const& p) {
+        auto const c = QFileInfo {p}.canonicalFilePath ();
+        return QDir::cleanPath (QDir::fromNativeSeparators (c.isEmpty () ? p : c));
+      };
+      QStringList out;
+      for (auto const& p : running)
+        {
+          QString shown;
+          if (!p.name.compare (QLatin1String ("map65.exe"), Qt::CaseInsensitive)) shown = QStringLiteral ("MAP65");
+          else if (!p.name.compare (QLatin1String ("qmap.exe"), Qt::CaseInsensitive)) shown = QStringLiteral ("QMAP");
+          else continue;
+          if (!p.path.isEmpty ()
+              && real (QFileInfo {QDir::fromNativeSeparators (p.path)}.path ()).compare (real (folder), Qt::CaseInsensitive)) continue;
+          if (!out.contains (shown)) out << shown;
+        }
+      out.sort ();
+      return out;
+    }
+
     // variabili che applyAndRestart passa allo script (e che lo script passa al NBMODES che riavvia)
     inline QStringList envNames ()
     {

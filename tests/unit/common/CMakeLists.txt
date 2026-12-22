@@ -2301,6 +2301,7 @@ set_tests_properties (test_nbm_ini_backup PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (20/12, voce 546, IU1DOF): riavvio dopo l'aggiornamento e impostazioni di prima (NbmUpdateRestart.hpp)
 add_executable (test_nbm_update_restart test_nbm_update_restart.cpp)
 target_include_directories (test_nbm_update_restart PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_update_restart PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")   # voce 631
 target_link_libraries (test_nbm_update_restart Qt5::Core Qt5::Test)
 add_test (NAME test_nbm_update_restart COMMAND test_nbm_update_restart)
 set_tests_properties (test_nbm_update_restart PROPERTIES TIMEOUT 30)

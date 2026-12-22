@@ -1870,6 +1870,7 @@ private:
   bool nbmTxSwitchOwed () const;             // la stazione del campo DX call ha un QSO in sospeso?
   void nbmTxSwitchSettle ();                 // il messaggio finale parte intero: niente piu' in sospeso per lei
   void nbmLogHeldQsosNow ();        // voce 585: QSO in sospeso, in coda o nella finestra Log QSO nel log adesso, senza finestre
+  void nbmTxOffNow ();              // voce 626: PTT, audio e Tune giu' adesso, senza aspettare i timer
   void nbmWindowsSessionEnds ();    // voce 585: Windows si spegne, prima che Qt chiuda le finestre
   static bool nbmAcceptExitPrompt (); // voce 584: risponde «Si'» alla domanda di uscita rimasta a video
   bool m_nbmSwitchByProgram {false}; // voce 584: cambio di configurazione chiesto via UDP, nessuna domanda
@@ -2735,6 +2736,7 @@ private:
   void nbmNotifyBeep (DecodedText const&, std::vector<DecodeHighlightingModel::Highlight> const&);
   nbm::Updater * m_nbmUpdater {nullptr};
   int m_nbmUpdateIdleTicks {0};
+  bool m_nbmUpdateProgramsTold {false};   // voce 631: detto a video che si aspettano MAP65 e QMAP
   bool m_nbmUpdateLogTold {false};   // voce 585: detto nel registro che si aspetta la finestra Log QSO
 
   void nbmSetupUpdater ();
@@ -2783,6 +2785,8 @@ private:
   // IC8TEM-Claude (22/12, voce 517): in un thread a parte; done gira nella finestra a importazione finita (anche fallita)
   void nbmImportQsosFrom (int kind, QString const& path, std::function<void ()> done = {});   // kind: nbm::ImportKind
   void nbmLogGuardFromTail ();   // voce 512: guardie dei doppioni dalla coda del log, all'avvio
+  void nbmImportNoteInterrupted (QString const& source);   // voce 627: importazione buttata via dalla chiusura
+  void nbmImportTellInterrupted ();   // voce 627: detto al prossimo avvio
   void nbmImportStopAndWait ();   // voce 517: alla chiusura, l'importazione smette prima di scrivere
   void nbmOtherAdifWindow (bool proposal, QWidget * over = nullptr);
   void nbmReinitWizard ();   // #18 riconfigurazione guidata a step         // 0 QLog, 1 Log4OM, 2 ADIF   // test di collaudo automatici (log verboso)
