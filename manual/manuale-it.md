@@ -432,6 +432,10 @@ Descrizione completa nel capitolo **Decodifica**.
   di trasmissione la TX si ferma con un errore: NBMODES non ne usa mai un'altra.
 - **Audio dalla rete e SDR** (voci 606, 607, 609 e 630): una scheda USB che manca non spegne più la ricezione dalla
   rete (Icom LAN), il secondo canale, l'ascolto a banda larga e l'uscita I/Q per MAP65 e QMAP.
+- **La sorgente SDR non cambia più da sola** (voce 705): con **SpyServer** o **KiwiSDR** ogni **OK** delle Impostazioni,
+  anche senza toccare niente, la cambiava in **SDRplay**, e un offset del transverter a 0 diventava 9750 MHz. Ora la
+  linguetta **QO-100** conosce tutte le sorgenti e salva solo quello che cambi tu. Se ti è successo, scegli di nuovo la
+  tua sorgente e controlla l'offset in **File › Sorgente SDR in ricezione…**.
 - **Audio muto** (voce 574, IK0NHT): se l'audio arriva ma è tutto muto, dopo un periodo intero di ascolto (almeno 20
   secondi) compare il riquadro rosso «Audio di ricezione muto» e la spia dell'audio scrive «muto: radio spenta,
   ingresso sbagliato o silenziato?». Al primo suono il riquadro va via da solo. La TX non si ferma. Vale per scheda
@@ -4988,7 +4992,8 @@ Se ricevi QO-100 con un SDR sull'illuminatore, c'è la linguetta **Impostazioni 
    La salita è sempre la discesa − 8089,500 MHz.
 4. **Allineamento col beacon**: **«Aggancio automatico continuo al beacon PSK»**, con **Ricerca entro:**, **Correzione
    attuale:**, **Senza beacon:** «tieni l'ultima correzione» o «torna a zero», e il pulsante **Azzera la correzione**.
-5. **Ricevi dall'SDR:** acceso, con le stesse opzioni della Sorgente SDR.
+5. **Ricevi dall'SDR:** acceso, con le stesse opzioni e le stesse sorgenti di **File › Sorgente SDR in ricezione…**.
+   Quello che non tocchi qui resta come l'hai scelto là.
 
 Nella finestra principale, con «FT8 + FT4», ci sono **due liste** sulla stessa frequenza: FT8 sempre a sinistra, FT4 a
 destra. La lista del modo di TX ha la scritta **«TX qui»**; l'altra decodifica in parallelo col decoder di MSHV e dice

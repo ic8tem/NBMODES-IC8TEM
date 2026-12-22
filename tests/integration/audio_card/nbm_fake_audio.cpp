@@ -13,7 +13,9 @@
 // banda o a Frequenza RX, «testo banda» e «testo rx» le rileggono («TESTO banda ...»);
 // «doppio banda TESTO» fa doppio clic sull'ultima riga con quel testo e scrive «DOPPIO dx=... tx=acceso|spento»;
 // «ascolto» scrive le schede d'ingresso aperte adesso. Per le finestre: «aspetta FINESTRA» finche' non e' a video; «scrivi CAMPO TESTO»;
-// «voce ELENCO TESTO» sceglie una riga; «conferma FINESTRA» preme OK in una finestra non modale; «rispondi si» e «rispondi no»
+// «voce ELENCO TESTO» sceglie una riga; «conferma FINESTRA» preme OK in una finestra non modale;
+// «rispondi ok», «rispondi si» e «rispondi no» rispondono a un avviso (ogni altro comando prima lo chiude);
+// «inceppa»: la prossima chiusura si ferma per due minuti e mezzo, come con un driver che non risponde (voce 652)
 #include <QtMultimedia/qaudiosystem.h>
 #include <QtMultimedia/qaudiosystemplugin.h>
 
@@ -193,7 +195,7 @@ namespace
       }
     else if (auto * question = qobject_cast<QMessageBox *> (modal))
       {
-        button = question->button (QLatin1String ("si") == name ? QMessageBox::Yes : QMessageBox::No);
+        button = question->button (QLatin1String ("ok") == name ? QMessageBox::Ok : QLatin1String ("si") == name ? QMessageBox::Yes : QMessageBox::No);
       }
     if (button) QTimer::singleShot (0, button, &QAbstractButton::click);
     return button;
@@ -347,7 +349,7 @@ public:
       }
     first_ = true;
     timer_.start ();
-    openInputs (this, QStringLiteral ("%1 %2").arg (number_).arg (name));
+    openInputs (this, QStringLiteral ("%1 %2").arg (number_).arg (name_));
     become (QAudio::ActiveState, QAudio::NoError);
   }
   QIODevice * start () override {return nullptr;}   // NBMODES da' sempre lui il ricevitore dei dati
@@ -512,7 +514,7 @@ private:
     auto const commands = linesOf ("NBM_FAKE_CMD");
     if (done_ >= commands.size ()) return;
     auto const words = commands.at (done_).split (QLatin1Char (' '));
-    if (qobject_cast<QMessageBox *> (modal))
+    if (qobject_cast<QMessageBox *> (modal) && QLatin1String ("rispondi") != words.at (0))   // voce 650: a «rispondi» serve aperto
       {
         // un avviso sopra le Impostazioni (la radio finta che non risponde): si chiude, e il comando aspetta la sua finestra
         note (QStringLiteral ("AVVISO chiuso"));
@@ -570,6 +572,11 @@ private:
     ++done_;
     note (QStringLiteral ("COMANDO ") + commands.at (done_ - 1));
     if (QLatin1String ("pronta") == words.at (0) || browse || choose) return;
+    if (QLatin1String ("inceppa") == words.at (0))   // voce 650: dopo closeEvent, prima che la finestra sia distrutta
+      {
+        connect (qApp, &QCoreApplication::aboutToQuit, this, [] {QThread::sleep (150);});
+        return;
+      }
     for (auto * top : QApplication::topLevelWidgets ())
       {
         if (QLatin1String ("azione") == words.at (0))
