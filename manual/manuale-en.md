@@ -2109,7 +2109,7 @@ With the multithreaded FT8 decoder the regulator goes down in steps:
 1. first it **reduces the FT8 candidates** to 60%, then to 40%, then to 25%. It keeps the candidates with the strongest sync and the DT closest to 0. In tests 40% saved 13% of the time and lost 0.2% of the lines; 25% saved 26% of the time and lost 0.9%;
 2. only if that is not enough does it lower decoding **sensitivity** and **cycles**.
 
-In FT4 and with the single-thread FT8 decoder it lowers the depth instead (Deep → Normal → Fast). The adaptation works in FT8, FT4 and Q65; in the other modes it does nothing. In Q65 it removes only depth and, if the PC stays at its limit, it suggests you look at F Tol and Max Drift; in EME (with decoding after the EME delay) it reduces nothing, because there sensitivity matters more.
+In FT4 and with the single-thread FT8 decoder it lowers the depth instead (Deep → Normal → Fast). The adaptation works in FT8, FT4 and Q65; in the other modes it does nothing. In Q65 it removes only depth and, if the PC stays at its limit, it suggests you look at F Tol and Max Drift; in EME (with decoding after the EME delay) it reduces nothing, because there sensitivity matters more. The narrow windows of «Q65 multiple FTOL» have a time limit of their own and stop by themselves: the regulator does not count their time and removes nothing because of them.
 
 If you choose a fixed percentage, the regulator skips the candidate steps and always uses that percentage.
 
@@ -3419,7 +3419,7 @@ In the mode strip there is the **EME** pill. One click leaves only the **Q65** a
 
 **Decode › Q65 presets by use ▸** (at the bottom of the menu) sets the right period and submode in one click, for example **EME 6 m and 2 m (60A)**, **EME 70 cm (60B)**, **EME 23 cm (60C)**, **EME 3 cm (60D)**, **EME 1.25 cm (60E)**, as well as ionoscatter, TEP, rain scatter and **Aircraft scatter (15B, Max Drift 50)**. NBMODES warns you if something does not fit, for example «15 s periods are not recommended on EME: use 60 s».
 
-> **Old PCs**: a wide **F Tol** makes Q65 decoding longer. NBMODES says so: «100-200 Hz is usually enough».
+> **Old PCs**: a wide **F Tol** makes Q65 decoding longer. NBMODES says so: «100-200 Hz is usually enough». To listen to the whole band in narrow windows see «Q65 multiple FTOL» further down.
 
 ## Q65 Pile-up (EME DXpedition)
 
@@ -3429,6 +3429,49 @@ It is for whoever runs an EME DXpedition and receives many callers.
 2. If Q65 is locked, the unlock window appears first.
 3. The **«Queues and lists»** card takes the title **«Q65 Pile-up»** and shows the callers.
 4. **Click** on a caller = answer with Tx3 (R + locator); **Ctrl+click** = remove from the list; **#** = has copied you.
+
+To hear more weak callers together turn on «Q65 multiple FTOL» as well, here below.
+
+## Q65 multiple FTOL (narrow windows)
+
+It is an idea of IC8TEM (item 564), useful above all in the **Q65 Pile-up**. Normally Q65 first looks for the strongest signal within **F Tol** of the RX frequency, then tries the strongest peaks of the rest of the band: a weak signal, or one covered by a neighbour, can be left out. For this reason W7GJ advises a narrow F Tol in his EME guides.
+
+With this choice NBMODES cuts the band into many narrow windows, side by side, and searches each one on its own. It starts from the stations you are waiting for: the DX you are working and the callers already in the list, around their last frequency. A signal already read is taken away, so whoever is under it or next to it can be seen too.
+
+**How to turn it on.** **Decode › Q65 multiple FTOL (narrow windows)**, at the bottom of the menu. It is off by default, and when off Q65 works as always. You can also turn it on from another mode: it works only in Q65.
+
+**What you see.**
+- On the waterfall, light blue dashed windows on the RX frequency and, in the Pile-up, on the callers of the list (24 at most, the most recent ones). The decoder still searches the whole band of the waterfall, between 100 and 4900 Hz: only the windows that matter are drawn.
+- In the **«Queues and lists»** card the text **«multiple FTOL ±N Hz»**: N is half the width of the windows and depends on period and submode. With the choice off it says «FTOL ±N Hz», with your F Tol.
+
+**What you gain.** Tests with simulated signals: 60A, 8 callers together (4 already in the list), 128 messages sent.
+
+| Level | Messages read normally | With narrow windows |
+|---|---|---|
+| −24 dB | 114 | 127 |
+| −27 dB | 84 | 113 |
+| −30 dB | 38 | 67 |
+
+The other periods and submodes gain too, and so does a normal QSO: a single station at −30 dB is read in 88 periods out of 120, normally in 17. A weak signal 20-90 Hz away from a strong one is normally never read: with narrow windows it is. False messages: none in more than 2000 periods of noise only. On the air the numbers may differ.
+
+**What it costs.** At the end of the period decoding can last longer, but the windows have a time limit. If you may have to transmit next (**Enable Tx** on, or Multi Answer, the call lock or the W&R and W&P waits, which turn it on by themselves) they stop in time: 1-3 seconds, depending on the period. When only listening they have more time (4-12 seconds). On a slow PC the last ones are skipped: the windows never delay your answer. In the detailed log every period has its line (in Italian): «Q65 finestre strette: provate N, saltate M per il tempo, T ms» = windows tried, skipped because time was over, milliseconds. RAM does not grow. With many weak signals the work is shorter than before (in the tests at −27 dB from 11 to 4 seconds of CPU per period), with strong signals or a single station it lasts 1-3 seconds more.
+
+**How wide they are.** Half width of the windows in Hz, by period and submode:
+
+| Period | A | B | C | D | E |
+|---|---|---|---|---|---|
+| 15 s | 20 | 20 | 50 | 100 | 200 |
+| 30 s | 10 | 10 | 20 | 50 | 100 |
+| 60 s | 5 | 5 | 10 | 20 | 50 |
+| 120 s | 5 | 5 | 5 | 10 | 20 |
+| 300 s | 5 | 5 | 5 | 5 | 10 |
+
+They are the smallest that hold the signal: at least 5 Hz, three times the symbol rate and one and a half times the tone spacing. Neighbouring windows overlap a little, so no signal falls on the edge.
+
+**Limits.**
+- It does not work with **Single decode** (Settings › General) nor when you ask for the decode yourself with the **Decode** button. A WAV file opened by hand does use the windows, with no time limit.
+- If the average is cleared automatically after a decode, only the one of the decoded signal is cleared: the other callers keep theirs.
+- Like all of Q65 in NBMODES, it has to be tried on the air: write to ic8tem@gmail.com how it went.
 
 ## EME window
 

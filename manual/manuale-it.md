@@ -2268,7 +2268,7 @@ Con il decoder FT8 multithread il regolatore scende a gradini:
 1. prima **riduce i candidati FT8** al 60%, poi al 40%, poi al 25%. Si tengono i candidati con il sincronismo più forte e il DT più vicino a 0. Nelle prove il 40% ha tolto il 13% del tempo perdendo lo 0,2% delle righe; il 25% ha tolto il 26% del tempo perdendo lo 0,9%;
 2. solo se non basta abbassa **sensibilità** e **cicli** di decodifica.
 
-In FT4 e con il decoder FT8 a un thread abbassa invece la profondità (Profondo → Normale → Veloce). L'adattamento lavora in FT8, FT4 e Q65; negli altri modi non interviene. In Q65 toglie solo profondità e, se il PC resta al limite, ti suggerisce di guardare F Tol e Max Drift; in EME (con la decodifica dopo il ritardo EME) non riduce niente, perché lì la sensibilità conta di più.
+In FT4 e con il decoder FT8 a un thread abbassa invece la profondità (Profondo → Normale → Veloce). L'adattamento lavora in FT8, FT4 e Q65; negli altri modi non interviene. In Q65 toglie solo profondità e, se il PC resta al limite, ti suggerisce di guardare F Tol e Max Drift; in EME (con la decodifica dopo il ritardo EME) non riduce niente, perché lì la sensibilità conta di più. Le finestre strette di «Q65, FTOL multiplo» hanno un tempo massimo loro e si fermano da sole: il regolatore non conta il loro tempo e non toglie niente per colpa loro.
 
 Se scegli una percentuale fissa, il regolatore salta i gradini dei candidati e usa sempre quella percentuale.
 
@@ -3666,6 +3666,7 @@ oltre a ionoscatter, TEP, rain scatter e **Aircraft scatter (15B, Max Drift 50)*
 per esempio «In EME i periodi da 15 s sono sconsigliati: usa 60 s».
 
 > **PC vecchi**: una **F Tol** larga allunga la decodifica Q65. NBMODES lo dice: «di solito bastano 100-200 Hz».
+> Per ascoltare tutta la banda a finestre strette vedi «Q65, FTOL multiplo» più sotto.
 
 ## Q65 Pile-up (DXpedition EME)
 
@@ -3675,6 +3676,68 @@ Serve a chi fa la DXpedition EME e riceve molti chiamanti.
 2. Se Q65 è bloccato compare prima la finestra di sblocco.
 3. La scheda **«Code e liste»** prende il titolo **«Q65 Pile-up»** e mostra i chiamanti.
 4. **Clic** su un chiamante = rispondi con Tx3 (R + locatore); **Ctrl+clic** = togli dall'elenco; **#** = ti ha ricevuto.
+
+Per sentire più chiamanti deboli insieme accendi anche «Q65, FTOL multiplo», qui sotto.
+
+## Q65, FTOL multiplo (finestre strette)
+
+È un'idea di IC8TEM (voce 564), utile soprattutto nel **Q65 Pile-up**. Di solito il Q65 cerca prima il segnale più forte
+entro **F Tol** dalla frequenza RX, poi prova i picchi più forti del resto della banda: un segnale debole, o coperto da uno
+vicino, può restare fuori. Per questo W7GJ nelle sue guide EME consiglia una F Tol stretta.
+
+Con questa scelta NBMODES taglia la banda in tante finestre strette, una accanto all'altra, e cerca in ognuna per conto
+suo. Comincia da chi aspetti: il DX che stai lavorando e i chiamanti già in elenco, attorno alla loro ultima frequenza.
+Un segnale già letto viene tolto, così si vede anche chi gli sta sotto o accanto.
+
+**Come si accende.** **Decodifica › Q65, FTOL multiplo (finestre strette)**, in fondo al menu. Di serie è spento, e da
+spento il Q65 lavora come sempre. Si può accendere anche da un altro modo: vale solo in Q65.
+
+**Cosa si vede.**
+- Sulla cascata, finestre azzurre tratteggiate sulla frequenza RX e, nel Pile-up, sui chiamanti dell'elenco (al massimo
+  24, i più recenti). Il decoder cerca comunque su tutta la banda della cascata, fra 100 e 4900 Hz: si disegnano solo le
+  finestre che contano.
+- Nella scheda **«Code e liste»** la scritta **«FTOL multiplo ±N Hz»**: N è la mezza larghezza delle finestre e dipende
+  da periodo e sottomodo. Con la scelta spenta c'è «FTOL ±N Hz», con la tua F Tol.
+
+**Quanto si guadagna.** Prove con segnali simulati: 60A, 8 chiamanti insieme (4 già in elenco), 128 messaggi trasmessi.
+
+| Livello | Messaggi letti di solito | Con le finestre strette |
+|---|---|---|
+| −24 dB | 114 | 127 |
+| −27 dB | 84 | 113 |
+| −30 dB | 38 | 67 |
+
+Guadagnano anche gli altri periodi e sottomodi, e il QSO normale: una sola stazione a −30 dB si legge in 88 periodi su
+120, di solito in 17. Un segnale debole a 20-90 Hz da uno forte di solito non si legge mai: con le finestre strette sì.
+Messaggi falsi: nessuno in più di 2000 periodi di solo rumore. In aria i numeri possono cambiare.
+
+**Quanto costa.** A fine periodo la decodifica può durare di più, ma le finestre hanno un tempo massimo. Se poi puoi dover
+trasmettere (**Abilita TX** acceso, oppure Multi Answer, Aggancio o attese W&R e W&P, che la riaccendono da sole) si
+fermano in tempo: 1-3 secondi, secondo il periodo. In solo ascolto hanno più tempo (4-12 secondi). Su un PC lento si
+saltano le ultime: le finestre non fanno tardare la risposta. Nel registro dettagliato ogni periodo ha la sua riga: «Q65
+finestre strette: provate N, saltate M per il tempo, T ms». La RAM non cresce. Con tanti segnali deboli il calcolo è più
+corto di prima (nelle prove a −27 dB da 11 a 4 secondi di CPU per periodo), con segnali forti o una stazione sola dura 1-3
+secondi in più.
+
+**Quanto sono larghe.** Mezza larghezza delle finestre in Hz, secondo periodo e sottomodo:
+
+| Periodo | A | B | C | D | E |
+|---|---|---|---|---|---|
+| 15 s | 20 | 20 | 50 | 100 | 200 |
+| 30 s | 10 | 10 | 20 | 50 | 100 |
+| 60 s | 5 | 5 | 10 | 20 | 50 |
+| 120 s | 5 | 5 | 5 | 10 | 20 |
+| 300 s | 5 | 5 | 5 | 5 | 10 |
+
+Sono il minimo che contiene il segnale: almeno 5 Hz, tre volte la velocità dei simboli e una volta e mezza la distanza fra i
+toni. Due finestre vicine si sovrappongono un poco, così nessun segnale cade sul bordo.
+
+**Limiti.**
+- Non lavora con **Decodifica singola** (Impostazioni › Generale) né quando chiedi tu la decodifica con il pulsante
+  **Decodifica**. Un file WAV aperto a mano invece usa le finestre, e senza limite di tempo.
+- Se la media si cancella da sola dopo la decodifica, si cancella solo quella del segnale letto: gli altri chiamanti
+  tengono la loro.
+- Come tutto il Q65 di NBMODES, è da provare in aria: scrivi com'è andata a ic8tem@gmail.com.
 
 ## Finestra EME
 
