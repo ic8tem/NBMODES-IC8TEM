@@ -5,6 +5,10 @@
 // conta, e un cavo staccato non da' errori: i dati si fermano e basta. Ogni elenco letto e ogni scheda aperta va nel
 // registro (NBM_FAKE_LOG), insieme al riquadro rosso e alle finestre che compaiono. NBM_FAKE_CMD: comandi della prova alla
 // finestra principale, uno per riga. Nessuna scheda vera viene toccata.
+// IC8TEM-Claude (22/12, voce 650): comandi per i profili completi (tests/integration/profiles), sempre sulla finestra principale a
+// video: «profilo NOME» sceglie dal menu dei profili; «profili» scrive «PROFILI a|b*|c», * = in uso; «riga banda TESTO» e «riga rx
+// TESTO» aggiungono una riga ad Attivita' di banda o a Frequenza RX, «testo banda» e «testo rx» le rileggono («TESTO banda ...»);
+// «ascolto» scrive le schede d'ingresso aperte adesso
 #include <QtMultimedia/qaudiosystem.h>
 #include <QtMultimedia/qaudiosystemplugin.h>
 
@@ -18,12 +22,17 @@
 #include <QFile>
 #include <QIODevice>
 #include <QLabel>
+#include <QMap>
+#include <QMenu>
 #include <QMessageBox>
+#include <QMetaObject>
 #include <QMutex>
 #include <QPushButton>
 #include <QStringList>
+#include <QTextEdit>
 #include <QThread>
 #include <QTimer>
+#include <QToolButton>
 
 namespace
 {
@@ -72,6 +81,85 @@ namespace
   }
 
   int numberIn (QByteArray const& handle) {return handle.left (handle.indexOf ('|')).toInt ();}
+
+  // voce 650: le schede d'ingresso aperte adesso. Con un ingresso: aperto su questa scheda, o chiuso se la scheda e' vuota
+  QStringList openInputs (void const * input = nullptr, QString const& card = {})
+  {
+    static QMutex mutex;
+    static QMap<void const *, QString> open;
+    QMutexLocker lock {&mutex};   // le apre e le chiude il thread dell'audio
+    if (card.isEmpty ()) open.remove (input);
+    else open.insert (input, card);
+    return open.values ();
+  }
+
+  // voce 650: la finestra principale a video. Durante un cambio di profilo non c'e': la vecchia e' chiusa, la nuova si costruisce
+  QWidget * stationWindow ()
+  {
+    for (auto * top : QApplication::topLevelWidgets ())
+      if (QLatin1String ("MainWindow") == QLatin1String (top->metaObject ()->className ()) && top->isVisible ()) return top;
+    return nullptr;
+  }
+
+  // voce 650: le voci dei profili completi, come le trova chi apre il menu del pulsante dei profili
+  QList<QAction *> fullProfiles (QWidget * station)
+  {
+    QList<QAction *> profiles;
+    QList<QMenu *> menus;
+    if (auto * button = station->findChild<QToolButton *> (QStringLiteral ("nbmProfStatusBtn")))
+      if (button->menu ()) menus << button->menu ();
+    while (!menus.isEmpty ())
+      {
+        auto * menu = menus.takeFirst ();
+        QMetaObject::invokeMethod (menu, "aboutToShow");   // c'e' chi riempie il menu solo quando si apre
+        for (auto * action : menu->actions ())
+          {
+            if (action->menu ()) menus << action->menu ();
+            else if (QLatin1String ("nbmActConfigSwitch") == action->objectName ()) profiles << action;
+          }
+      }
+    return profiles;
+  }
+
+  // voce 650: un comando sulla finestra principale; falso = quello che serve non c'e'
+  bool onStation (QWidget * station, QString const& command)
+  {
+    auto const what = command.section (QLatin1Char (' '), 0, 0);
+    auto const rest = command.section (QLatin1Char (' '), 1);
+    if (QLatin1String ("ascolto") == what)
+      {
+        note (QStringLiteral ("ASCOLTO ") + openInputs ().join (QLatin1Char ('|')));
+        return true;
+      }
+    if (QLatin1String ("profilo") == what)
+      {
+        for (auto * action : fullProfiles (station))
+          if (action->data ().toString () == rest)
+            {
+              QTimer::singleShot (0, action, &QAction::trigger);
+              return true;
+            }
+        return false;
+      }
+    if (QLatin1String ("profili") == what)
+      {
+        QStringList names;
+        for (auto * action : fullProfiles (station))
+          names << (action->isChecked () ? action->data ().toString () + QLatin1Char ('*') : action->data ().toString ());
+        note (QStringLiteral ("PROFILI ") + names.join (QLatin1Char ('|')));
+        return true;
+      }
+    auto const which = rest.section (QLatin1Char (' '), 0, 0);
+    auto * pane = station->findChild<QTextEdit *> (QLatin1String ("banda") == which ? QStringLiteral ("decodedTextBrowser")
+                                                                                    : QStringLiteral ("decodedTextBrowser2"));
+    if (!pane) return false;
+    if (QLatin1String ("testo") == what)
+      {
+        note (QStringLiteral ("TESTO ") + which + QLatin1Char (' ') + pane->toPlainText ());
+        return true;
+      }
+    return QMetaObject::invokeMethod (pane, "insertText", Q_ARG (QString, rest.section (QLatin1Char (' '), 1)));
+  }
 }
 
 class FakeInfo final
@@ -116,6 +204,7 @@ public:
     timer_.setInterval (85);
     connect (&timer_, &QTimer::timeout, this, &FakeInput::deliver);
   }
+  ~FakeInput () override {openInputs (this);}
 
   void start (QIODevice * sink) override
   {
@@ -129,12 +218,14 @@ public:
       }
     first_ = true;
     timer_.start ();
+    openInputs (this, QStringLiteral ("%1 %2").arg (number_).arg (name));
     become (QAudio::ActiveState, QAudio::NoError);
   }
   QIODevice * start () override {return nullptr;}   // NBMODES da' sempre lui il ricevitore dei dati
   void stop () override
   {
     timer_.stop ();
+    openInputs (this);
     become (QAudio::StoppedState, QAudio::NoError);
   }
   void reset () override {stop ();}
@@ -171,6 +262,7 @@ private:
       {
         note (QStringLiteral ("RX GUASTO %1").arg (number_));
         timer_.stop ();
+        openInputs (this);
         become (QAudio::StoppedState, QAudio::IOError);
         return;
       }
@@ -315,6 +407,17 @@ private:
               combo->hidePopup ();
             }
       }
+    // voce 650: durante un cambio di profilo si aspetta la finestra nuova
+    for (auto const * name : {"profilo", "profili", "riga", "testo", "ascolto"})
+      if (QLatin1String (name) == words.at (0))
+        {
+          auto * station = stationWindow ();
+          if (!station) return;
+          auto const command = commands.at (done_++);
+          note (QStringLiteral ("COMANDO ") + command);
+          if (!onStation (station, command)) note (QStringLiteral ("COMANDO non trovato"));
+          return;
+        }
     ++done_;
     note (QStringLiteral ("COMANDO ") + commands.at (done_ - 1));
     if (QLatin1String ("pronta") == words.at (0) || browse || choose) return;

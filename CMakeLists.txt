@@ -1417,6 +1417,7 @@ if (WSJT_ENABLE_TESTS)
     PROCESSORS 1
     TIMEOUT 60)
   add_subdirectory (tests/integration/audio_card)   # IC8TEM-Claude (22/12, voci 571 e 593): scheda audio finta
+  add_subdirectory (tests/integration/profiles)     # IC8TEM-Claude (22/12, voce 650): profili completi, dopo audio_card (usa il suo plugin)
   # IC8TEM-Claude (19/12, voce 539): il rapporto delle decodifiche (numero, consegna, DT medio) visibile e intero nella
   # testata di Attivita' di banda in ogni vista, a 1024x768 e 1366x768 (schermo piccolo) e a 1920x1080
   foreach (_nbm_stat IN ITEMS "1024x768;1" "1366x768;1" "1920x1080;0")

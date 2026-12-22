@@ -1,0 +1,829 @@
+// NBMODES-IC8TEM - i profili completi (radio, audio e tutte le impostazioni) su NBMODES vero (GPLv3)
+// IC8TEM-Claude (22/12, voce 650, chiesta da Luca IZ5MMT e Maurizio IU1MJS): la prova avvia il programma senza finestre a video
+// (offscreen, --test-mode: impostazioni e registri suoi, mai una TX) con le schede finte di ../audio_card e con radio finte, che
+// stanno qui dentro e rispondono come rigctld. Il profilo si cambia dal menu del pulsante dei profili, come fa l'operatore.
+//  - switchRadioAndAudio: andata e ritorno fra due profili con radio e scheda diverse. C'e' sempre una radio sola collegata e una
+//    scheda sola in ascolto, e nel .ini non si perde niente.
+//  - refusedWhileEnableTx: con Abilita TX acceso non si cambia; una finestra dice perche', radio e audio restano come sono.
+//  - decodesStay: le righe di Attivita' di banda e di Frequenza RX restano, in ordine e una volta sola, anche dopo due cambi.
+//  - frequencyStaysOnTheSameRadio: stessa radio e stesso modo, la frequenza non si muove; con un'altra radio vale la sua.
+//  - oldConfigurationsFound: le Configurazioni di una versione vecchia sono tutte nel menu e restano intere nel .ini.
+//  - startWithConfig: --config insieme a --rig-name, anche con altre maiuscole; se il nome non c'e' si apre il profilo di prima.
+//  - tenSwitches: dieci cambi di fila, con la durata e la memoria di ognuno; niente radio, schede o decoder lasciati aperti.
+// NBM_AUDIO_PROGRAM, NBM_AUDIO_PLUGIN, NBM_AUDIO_APP e NBM_AUDIO_KEEP: come in test_nbm_audio_card
+#include <QtTest>
+
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
+#include <QHostAddress>
+#include <QMap>
+#include <QMutex>
+#include <QProcess>
+#include <QRegularExpression>
+#include <QSaveFile>
+#include <QSemaphore>
+#include <QSettings>
+#include <QStandardPaths>
+#include <QTcpServer>
+#include <QTcpSocket>
+#include <QTemporaryDir>
+#include <QThread>
+#include <QVariantMap>
+#include <QVector>
+
+#ifdef Q_OS_WIN
+#include <qt_windows.h>
+#include <tlhelp32.h>
+#endif
+
+namespace
+{
+  // le schede, col numero che hanno nel file del plugin. La prima e' quella di serie del PC: nessun profilo la vuole
+  QString const kOtherCard = QStringLiteral ("NBM Prova altra scheda");
+  QString const kCardA = QStringLiteral ("NBM Prova scheda A");
+  QString const kCardB = QStringLiteral ("NBM Prova scheda B");
+  QString const kInputA = QStringLiteral ("1 ") + kCardA;
+  QString const kInputB = QStringLiteral ("2 ") + kCardB;
+  QString const kListening = QStringLiteral ("RX AUDIO ");   // dal plugin: arrivano i dati di questa scheda
+
+  QString const kHome = QStringLiteral ("Casa");         // il profilo in uso all'avvio
+  QString const kSecond = QStringLiteral ("Radio due");
+  QString const kFull = QStringLiteral ("PROFILO COMPLETO: ");   // nel registro verboso
+
+  // un'impostazione che nessuna parte del programma conosce: anche lei segue il suo profilo
+  QString const kUnknown = QStringLiteral ("NBM/ProvaProfili");
+
+  // rigctld, protocollo 0: da 150 kHz a 1500 MHz, nessun livello e nessuna funzione da leggere (widgets/NbmRigServer.cpp)
+  char const * const kDumpState =
+    "0\n2\n2\n"
+    "150000.000000 1500000000.000000 0x1ff -1 -1 0x10000003 0x3\n0 0 0 0 0 0 0\n"
+    "150000.000000 1500000000.000000 0x1ff 5000 100000 0x10000003 0x3\n0 0 0 0 0 0 0\n"
+    "0x1ff 1\n0x1ff 0\n0 0\n"
+    "0x1e 2400\n0x2 500\n0x1 8000\n0x1 2400\n0x20 15000\n0x20 8000\n0x40 230000\n0 0\n"
+    "9990\n9990\n10000\n0\n10\n10 20 30\n"
+    "0x0\n0x0\n0x0\n0x0\n0x0\n0x0\n";
+
+  // una radio finta in rete («Hamlib NET rigctl»). Sta in un thread suo: la prova aspetta il programma senza far girare gli eventi
+  class FakeRig final
+    : public QThread
+  {
+  public:
+    explicit FakeRig (quint64 hz)
+      : hz_ {hz}
+    {
+      start ();
+      listening_.acquire ();
+    }
+    ~FakeRig () override
+    {
+      quit ();
+      wait ();
+    }
+
+    quint16 port () const {return port_;}   // 0 = non c'e' una porta libera
+    int opened () const {QMutexLocker lock {&mutex_}; return opened_;}   // collegamenti dall'inizio
+    int open () const {QMutexLocker lock {&mutex_}; return open_;}       // collegamenti aperti adesso
+    int ptt () const {QMutexLocker lock {&mutex_}; return ptt_;}         // volte che il programma ha acceso il PTT
+    int reads () const {QMutexLocker lock {&mutex_}; return reads_;}     // letture della frequenza dall'apertura o dalla manopola
+    quint64 hz () const {QMutexLocker lock {&mutex_}; return hz_;}
+    QList<quint64> asked () const {QMutexLocker lock {&mutex_}; return asked_;}   // frequenze volute dal programma
+    QString story () const {QMutexLocker lock {&mutex_}; return story_.join (QStringLiteral (", "));}
+
+    // l'operatore gira la manopola
+    void turn (quint64 hz)
+    {
+      QMutexLocker lock {&mutex_};
+      hz_ = hz;
+      reads_ = 0;
+      story_ << QStringLiteral ("manopola %1").arg (hz);
+    }
+
+  protected:
+    void run () override
+    {
+      QTcpServer server;
+      connect (&server, &QTcpServer::newConnection, &server, [this, &server] {
+          while (auto * client = server.nextPendingConnection ()) serve (client);
+        });
+      if (server.listen (QHostAddress::LocalHost)) port_ = server.serverPort ();
+      listening_.release ();
+      exec ();
+    }
+
+  private:
+    void serve (QTcpSocket * client)
+    {
+      {
+        QMutexLocker lock {&mutex_};
+        ++opened_;
+        ++open_;
+        reads_ = 0;
+        story_ << QStringLiteral ("collegata");
+      }
+      connect (client, &QTcpSocket::readyRead, client, [this, client] {
+          while (client->canReadLine ()) client->write (answer (QString::fromLatin1 (client->readLine ())).toLatin1 ());
+        });
+      connect (client, &QTcpSocket::disconnected, client, [this, client] {
+          {
+            QMutexLocker lock {&mutex_};
+            --open_;
+            story_ << QStringLiteral ("chiusa");
+          }
+          client->deleteLater ();
+        });
+    }
+
+    QString answer (QString const& line)
+    {
+      auto const words = line.simplified ().split (QLatin1Char (' '));
+      auto const what = words.at (0).startsWith (QLatin1Char ('\\')) ? words.at (0).mid (1) : words.at (0);
+      auto const value = words.value (1);
+      QMutexLocker lock {&mutex_};
+      if (QLatin1String ("f") == what)
+        {
+          ++reads_;
+          return QStringLiteral ("%1\n").arg (hz_);
+        }
+      if (QLatin1String ("m") == what) return mode_ + QStringLiteral ("\n2400\n");
+      if (QLatin1String ("t") == what) return tx_ ? QStringLiteral ("1\n") : QStringLiteral ("0\n");
+      if (QLatin1String ("v") == what) return QStringLiteral ("VFOA\n");
+      if (QLatin1String ("s") == what) return QStringLiteral ("0\nVFOA\n");
+      if (QLatin1String ("chk_vfo") == what) return QStringLiteral ("0\n");
+      if (QLatin1String ("get_powerstat") == what) return QStringLiteral ("1\n");
+      if (QLatin1String ("dump_state") == what) return QString::fromLatin1 (kDumpState);
+      if (QLatin1String ("F") == what)
+        {
+          hz_ = quint64 (value.toDouble () + .5);
+          asked_ << hz_;
+          story_ << QStringLiteral ("F %1").arg (hz_);
+        }
+      else if (QLatin1String ("M") == what)
+        {
+          mode_ = value;
+        }
+      else if (QLatin1String ("T") == what)
+        {
+          tx_ = value.toInt ();   // 1, 2 e 3 sono tutti accesi
+          if (tx_) ++ptt_;
+          if (tx_) story_ << QStringLiteral ("PTT");
+        }
+      else if (QLatin1String ("V") != what && QLatin1String ("S") != what && QLatin1String ("q") != what)
+        {
+          return QStringLiteral ("RPRT -11\n");   // questa radio non lo sa fare
+        }
+      return QStringLiteral ("RPRT 0\n");   // anche a «q»: Hamlib aspetta la risposta e chiude lui
+    }
+
+    mutable QMutex mutex_;
+    QSemaphore listening_;
+    quint16 port_ {0};
+    quint64 hz_;
+    int opened_ {0};
+    int open_ {0};
+    int ptt_ {0};
+    int reads_ {0};
+    int tx_ {0};
+    QString mode_ {QStringLiteral ("USB")};
+    QList<quint64> asked_;
+    QStringList story_;
+  };
+
+  // un profilo completo, come lo salva il programma, che si apre senza le finestre del primo avvio. Porta 0 = senza radio
+  QVariantMap profile (QString const& call, QString const& grid, QString const& card, quint16 port, quint64 hz)
+  {
+    QVariantMap p;
+    auto const set = [&p] (char const * key, QVariant const& value) {p.insert (QLatin1String (key), value);};
+    set ("Configuration/MyCall", call);
+    set ("Configuration/MyGrid", grid);
+    set ("Configuration/Rig", port ? QStringLiteral ("Hamlib NET rigctl") : QStringLiteral ("None"));
+    if (port)
+      {
+        set ("Configuration/CATNetworkPort", QStringLiteral ("127.0.0.1:%1").arg (port));
+        set ("Configuration/PTTMethod", QStringLiteral ("PTT_method_CAT"));
+        set ("Configuration/Polling", 1);
+      }
+    set ("Configuration/MonitorOFF", false);
+    set ("Configuration/MonitorLastUsed", true);   // la frequenza salvata va alla radio quando si collega
+    set ("Configuration/SoundInName", card);
+    set ("Configuration/SoundOutName", card);
+    set ("Configuration/AudioInputChannel", QStringLiteral ("Mono"));
+    set ("Configuration/AudioOutputChannel", QStringLiteral ("Mono"));
+    set ("Common/Mode", QStringLiteral ("FT8"));
+    set ("Common/DialFreq", QVariant::fromValue<quint64> (hz));   // Radio::Frequency
+    set ("NBM/FirstRunDone", true);
+    set ("NBM/Defaults/Revision", 1000000);
+    set ("NBM/SelfTestVersion", QStringLiteral (NBM_VERSION_STR));
+    set ("NBM/OtherAdifAsked", true);
+    p.insert (kUnknown, call);
+    return p;
+  }
+
+  using Profiles = QMap<QString, QVariantMap>;   // i profili non in uso, per nome
+
+  // ogni testo sta in una riga sola, e nell'ordine in cui e' stato scritto
+  bool onceInOrder (QStringList const& rows, QStringList const& texts)
+  {
+    int last {-1};
+    for (auto const& text : texts)
+      {
+        int times {0}, at {-1};
+        for (int i = 0; i < rows.size (); ++i)
+          if (rows.at (i).contains (text))
+            {
+              ++times;
+              at = i;
+            }
+        if (1 != times || at <= last) return false;
+        last = at;
+      }
+    return true;
+  }
+
+  // il programma, coi suoi file e le sue radio. Da test_nbm_audio_card.cpp
+  class Station
+  {
+  public:
+    // col numero del processo: due giri insieme (due cartelle di lavoro) non si cancellano i file
+    explicit Station (QString const& name, QList<FakeRig const *> const& rigs = {})
+      : name_ {name + QLatin1Char ('-') + QString::number (QCoreApplication::applicationPid ())}
+      , app_ {QStringLiteral ("%1 - %2 - test").arg (qEnvironmentVariable ("NBM_AUDIO_APP", QStringLiteral ("NBMODES-IC8TEM")), name_)}
+      , rigs_ {rigs} {}
+    ~Station ()
+    {
+      if (QProcess::NotRunning != process_.state () && !close (20))
+        {
+          process_.kill ();
+          process_.waitForFinished (10000);
+        }
+      if (qEnvironmentVariableIsSet ("NBM_AUDIO_KEEP")) return;
+      for (int i = 0; i < 20 && !cleaned (); ++i) QTest::qSleep (250);   // il decoder si chiude un attimo dopo
+    }
+
+    // il .ini: in cima il profilo in uso (e quello che e' comune a tutti), gli altri nel gruppo col loro nome
+    bool prepare (QVariantMap const& inUse, Profiles const& others)
+    {
+      if (!dir_.isValid ()) return false;
+      QFileInfo const plugin {qEnvironmentVariable ("NBM_AUDIO_PLUGIN")};
+      QDir {dir_.path ()}.mkpath (QStringLiteral ("plugins/audio"));
+      if (!QFile::copy (plugin.absoluteFilePath (), dir_.filePath (QStringLiteral ("plugins/audio/") + plugin.fileName ()))) return false;
+
+      // --test-mode: impostazioni e registri a parte, mai quelli dell'operatore
+      QStandardPaths::setTestModeEnabled (true);
+      QCoreApplication::setApplicationName (app_);
+      cleaned ();
+      QString const config = QStandardPaths::writableLocation (QStandardPaths::ConfigLocation);
+      QDir {}.mkpath (config);
+      ini_ = QDir {config}.absoluteFilePath (app_ + QStringLiteral (".ini"));
+      QSettings s {ini_, QSettings::IniFormat};
+      s.setValue (QStringLiteral ("MultiSettings/CurrentName"), kHome);
+      s.setValue (QStringLiteral ("MultiSettings/NbmNewsSeenForVersion"), QStringLiteral (NBM_VERSION_STR));
+      for (auto i = inUse.cbegin (); i != inUse.cend (); ++i) s.setValue (i.key (), i.value ());
+      for (auto p = others.cbegin (); p != others.cend (); ++p)
+        for (auto i = p.value ().cbegin (); i != p.value ().cend (); ++i) s.setValue (groupOf (p.key ()) + i.key (), i.value ());
+      s.sync ();
+      return QSettings::NoError == s.status ();
+    }
+
+    bool launch (QStringList const& arguments = {})
+    {
+      write (QStringLiteral ("schede"), {QStringLiteral ("in 0 ") + kOtherCard, QStringLiteral ("in ") + kInputA,
+                                         QStringLiteral ("in ") + kInputB, QStringLiteral ("out 0 ") + kOtherCard,
+                                         QStringLiteral ("out ") + kInputA, QStringLiteral ("out ") + kInputB});
+      write (QStringLiteral ("comandi"), {});
+      auto environment = QProcessEnvironment::systemEnvironment ();
+      environment.insert (QStringLiteral ("QT_QPA_PLATFORM"), QStringLiteral ("offscreen"));
+      environment.insert (QStringLiteral ("QT_PLUGIN_PATH"), QDir::toNativeSeparators (dir_.filePath (QStringLiteral ("plugins"))));
+      environment.insert (QStringLiteral ("NBM_TEST_GUI"), QStringLiteral ("1"));
+      environment.insert (QStringLiteral ("NBM_TEST_NO_TX"), QStringLiteral ("1"));
+      environment.insert (QStringLiteral ("NBM_FAKE_AUDIO"), dir_.filePath (QStringLiteral ("schede")));
+      environment.insert (QStringLiteral ("NBM_FAKE_CMD"), dir_.filePath (QStringLiteral ("comandi")));
+      environment.insert (QStringLiteral ("NBM_FAKE_LOG"), dir_.filePath (QStringLiteral ("registro")));
+      environment.insert (QStringLiteral ("WSJT_QMAP_SHARED_MEMORY_KEY"), QStringLiteral ("mem_qmap-") + name_);
+      process_.setProcessEnvironment (environment);
+      process_.setStandardOutputFile (QProcess::nullDevice ());
+      process_.setStandardErrorFile (QProcess::nullDevice ());
+      QFileInfo const program {qEnvironmentVariable ("NBM_AUDIO_PROGRAM")};
+      process_.setWorkingDirectory (program.absolutePath ());
+      process_.start (program.absoluteFilePath (),
+                      QStringList {QStringLiteral ("--test-mode"), QStringLiteral ("--rig-name"), name_} + arguments);
+      return process_.waitForStarted (30000);
+    }
+
+    bool start (QVariantMap const& inUse, Profiles const& others) {return prepare (inUse, others) && launch ();}
+
+    void command (QString const& line)
+    {
+      commands_ << line;
+      write (QStringLiteral ("comandi"), commands_);
+    }
+
+    // un comando, e si aspetta che il programma l'abbia fatto
+    bool done (QString const& line, int seconds = 90)
+    {
+      int const from = log ().size ();
+      command (line);
+      return wait (QStringLiteral ("COMANDO ") + line, seconds, from);
+    }
+
+    // il registro del plugin, da quale riga: con l'ora in testa (raw) o senza (log)
+    QStringList raw (int from = 0) const
+    {
+      QFile file {dir_.filePath (QStringLiteral ("registro"))};
+      if (!file.open (QIODevice::ReadOnly)) return {};
+      return QString::fromUtf8 (file.readAll ()).split (QLatin1Char ('\n'), Qt::SkipEmptyParts).mid (from);
+    }
+    QStringList log (int from = 0) const
+    {
+      auto lines = raw (from);
+      for (auto& line : lines) line = line.section (QLatin1Char (' '), 1);
+      return lines;
+    }
+    int count (QString const& text, int from = 0) const {return log (from).filter (text).size ();}
+    // millisecondi fra due righe del plugin; -1 = ne manca una
+    int between (QString const& first, QString const& then, int from) const
+    {
+      qint64 start {0};
+      for (auto const& line : raw (from))
+        {
+          auto const at = line.section (QLatin1Char (' '), 0, 0).toLongLong ();
+          if (!start && line.contains (first)) start = at;
+          else if (start && line.contains (then)) return int (at - start);
+        }
+      return -1;
+    }
+
+    // il registro verboso di NBMODES, da un certo punto del file
+    QStringList verbose (qint64 from = 0) const
+    {
+      QFile file {verbosePath ()};
+      if (!file.open (QIODevice::ReadOnly) || !file.seek (from)) return {};
+      return QString::fromUtf8 (file.readAll ()).split (QLatin1Char ('\n'));
+    }
+    qint64 verboseEnd () const
+    {
+      QFile file {verbosePath ()};
+      return file.open (QIODevice::ReadOnly) ? file.size () : 0;
+    }
+
+    template<typename Condition> bool waitFor (Condition condition, int seconds)
+    {
+      for (int i = 0; i < seconds * 4; ++i)
+        {
+          if (condition ()) return true;
+          if (process_.waitForFinished (250)) return false;   // chiuso o caduto
+        }
+      return false;
+    }
+    bool wait (QString const& text, int seconds, int from = 0) {return waitFor ([&] {return count (text, from) > 0;}, seconds);}
+    void listen (int seconds) {process_.waitForFinished (seconds * 1000);}
+
+    // avvio finito: la finestra risponde e per 4 s nessuna scheda si apre e nessun elenco si legge
+    bool ready ()
+    {
+      command (QStringLiteral ("pronta"));
+      if (!wait (QStringLiteral ("COMANDO pronta"), 120)) return false;
+      for (int i = 0; i < 30; ++i)
+        {
+          int const lines = log ().size ();
+          listen (4);
+          if (running () && log ().size () == lines) return true;
+        }
+      return false;
+    }
+
+    // la radio e' collegata e a questa frequenza, dopo che il programma l'ha letta piu' volte (una al secondo): appena aperta la
+    // porta la sposta di pochi Hz per provarne la risoluzione
+    bool settled (FakeRig const& rig, quint64 hz, int reads = 5)
+    {
+      if (!waitFor ([&] {return 1 == rig.open () && rig.reads () >= reads && hz == rig.hz ();}, 90)) return false;
+      listen (2);
+      return hz == rig.hz ();
+    }
+
+    // un cambio di profilo dal menu, fino alla riga «pronto» della finestra nuova; vuota = non riuscito
+    QString switchTo (QString const& name)
+    {
+      int const from = log ().size ();
+      auto const position = verboseEnd ();
+      if (!done (QStringLiteral ("profilo ") + name)) return {};
+      QString line;
+      waitFor ([&] {
+          for (auto const& l : verbose (position)) if (l.contains (kFull + name + QStringLiteral (" pronto in "))) line = l.trimmed ();
+          return !line.isEmpty () || count (QStringLiteral ("COMANDO non trovato"), from);
+        }, 120);
+      return line;
+    }
+
+    // i profili completi del menu, in ordine alfabetico; «*» = quello in uso
+    QStringList profiles ()
+    {
+      auto names = asked (QStringLiteral ("profili"), QStringLiteral ("PROFILI ")).split (QLatin1Char ('|'), Qt::SkipEmptyParts);
+      names.sort ();
+      return names;
+    }
+    // le schede d'ingresso aperte adesso
+    QStringList inputs () {return asked (QStringLiteral ("ascolto"), QStringLiteral ("ASCOLTO ")).split (QLatin1Char ('|'), Qt::SkipEmptyParts);}
+    // le righe a video di un pannello: «banda» o «rx»
+    QStringList rows (QString const& pane)
+    {
+      return asked (QStringLiteral ("testo ") + pane, QStringLiteral ("TESTO %1 ").arg (pane)).split (QStringLiteral (" / "));
+    }
+
+    // programmi con questo nome avviati da NBMODES e ancora aperti; -1 = qui non si contano
+    int children (QString const& name) const
+    {
+#ifdef Q_OS_WIN
+      HANDLE const all = CreateToolhelp32Snapshot (TH32CS_SNAPPROCESS, 0);
+      if (INVALID_HANDLE_VALUE == all) return -1;
+      int found {0};
+      PROCESSENTRY32W one {};
+      one.dwSize = sizeof one;
+      for (BOOL more = Process32FirstW (all, &one); more; more = Process32NextW (all, &one))
+        if (one.th32ParentProcessID == DWORD (process_.processId ())
+            && 0 == QString::fromWCharArray (one.szExeFile).compare (name, Qt::CaseInsensitive)) ++found;
+      CloseHandle (all);
+      return found;
+#else
+      Q_UNUSED (name);
+      return -1;
+#endif
+    }
+
+    // mai in aria: nessun PTT alle radio e nessuna scheda di trasmissione aperta
+    bool silent () const
+    {
+      for (auto const * rig : rigs_) if (rig->ptt ()) return false;
+      return 0 == count (QStringLiteral ("TX APERTA"));
+    }
+
+    bool running () const {return QProcess::Running == process_.state ();}
+    bool close (int seconds = 60)
+    {
+      command (QStringLiteral ("chiudi"));
+      return process_.waitForFinished (seconds * 1000) && QProcess::NormalExit == process_.exitStatus () && 0 == process_.exitCode ();
+    }
+
+    // il .ini: un valore, o un profilo intero fra quelli non in uso
+    static QString groupOf (QString const& profile) {return QStringLiteral ("MultiSettings/%1/").arg (profile);}
+    QString saved (QString const& key) const
+    {
+      QSettings const s {ini_, QSettings::IniFormat};
+      return s.value (key).toString ();
+    }
+    QVariantMap savedProfile (QString const& name) const
+    {
+      QSettings const s {ini_, QSettings::IniFormat};
+      QVariantMap all;
+      for (auto const& key : s.allKeys ())
+        if (key.startsWith (groupOf (name))) all.insert (key.mid (groupOf (name).size ()), s.value (key));
+      return all;
+    }
+
+    // a video tutto quello che serve a capire: il plugin, i profili nel registro verboso, le radio
+    void tell () const
+    {
+      qWarning ("%s", qPrintable (log ().join (QLatin1Char ('\n'))));
+      for (auto const& line : verbose ()) if (line.contains (QStringLiteral ("PROFILO"))) qWarning ("%s", qPrintable (line.trimmed ()));
+      for (auto const * rig : rigs_)
+        qWarning ("radio %d: %d collegamenti, %d aperti, %d letture, %d PTT: %s", int (rig->port ()), rig->opened (), rig->open (),
+                  rig->reads (), rig->ptt (), qPrintable (rig->story ()));
+    }
+
+  private:
+    static QString verbosePath ()
+    {
+      return QDir {QStandardPaths::writableLocation (QStandardPaths::AppLocalDataLocation)}.filePath (QStringLiteral ("NBMODES-verbose.log"));
+    }
+    // un comando che risponde con una riga: quello che c'e' dopo «head»
+    QString asked (QString const& line, QString const& head)
+    {
+      int const from = log ().size ();
+      command (line);
+      if (!wait (head, 120, from)) return {};
+      return log (from).filter (head).last ().mid (head.size ());
+    }
+    // vero = non resta niente. Si toglie solo cio' che porta il nome di questa prova: su Linux e Mac la cartella delle
+    // impostazioni di prova e' comune a tutti i programmi
+    bool cleaned () const
+    {
+      bool clean = true;
+      for (auto const where : {QStandardPaths::ConfigLocation, QStandardPaths::AppLocalDataLocation, QStandardPaths::TempLocation})
+        {
+          QFileInfo const place {QStandardPaths::writableLocation (where)};
+          QDir const parent {place.fileName () == app_ ? place.path () : place.filePath ()};
+          for (auto const& entry : parent.entryInfoList ({app_ + QLatin1Char ('*')}, QDir::AllEntries | QDir::Hidden | QDir::NoDotAndDotDot))
+            if (!(entry.isDir () ? QDir {entry.filePath ()}.removeRecursively () : QFile::remove (entry.filePath ()))) clean = false;
+        }
+      return clean;
+    }
+    void write (QString const& name, QStringList const& lines)
+    {
+      // sostituito in un colpo solo: il programma lo legge piu' volte al secondo e non deve mai trovarlo a meta' ne' mancante
+      for (int i = 0; i < 500; ++i)
+        {
+          QSaveFile file {dir_.filePath (name)};
+          if (file.open (QIODevice::WriteOnly) && file.write (lines.join (QLatin1Char ('\n')).toUtf8 ()) >= 0 && file.commit ()) return;
+          QTest::qSleep (10);
+        }
+      qWarning ("file di prova non riscritto");
+    }
+
+    QString name_;
+    QString app_;
+    QList<FakeRig const *> rigs_;
+    QTemporaryDir dir_;
+    QString ini_;
+    QStringList commands_;
+    QProcess process_;
+  };
+}
+
+// i registri vanno a video solo se qualcosa non torna
+#define CHECK(condition) \
+  do {if (!(condition)) {s.tell (); QFAIL (#condition);}} while (false)
+#define SAME(actual, expected) \
+  do {auto const is_ = (actual); if (!(is_ == (expected))) s.tell (); QCOMPARE (is_, (expected));} while (false)
+
+class TestNbmProfiles : public QObject
+{
+  Q_OBJECT
+
+private Q_SLOTS:
+  void initTestCase ()
+  {
+    QVERIFY2 (QFileInfo::exists (qEnvironmentVariable ("NBM_AUDIO_PROGRAM")), "NBM_AUDIO_PROGRAM");
+    QVERIFY2 (QFileInfo::exists (qEnvironmentVariable ("NBM_AUDIO_PLUGIN")), "NBM_AUDIO_PLUGIN");
+  }
+
+  void switchRadioAndAudio ()
+  {
+    FakeRig one {14074000}, two {50313000};
+    QVERIFY (one.port () && two.port ());
+    auto const a = profile (QStringLiteral ("IU8TST"), QStringLiteral ("JN70"), kCardA, one.port (), 14074000);
+    auto const b = profile (QStringLiteral ("IU8TSU"), QStringLiteral ("JN61"), kCardB, two.port (), 50313000);
+    Station s {QStringLiteral ("PROFCAMBIO"), {&one, &two}};
+    CHECK (s.start (a, {{kSecond, b}}));
+    CHECK (s.wait (kListening + kInputA, 120));
+    CHECK (s.ready ());
+    CHECK (s.settled (one, 14074000));
+    SAME (two.opened (), 0);
+
+    // andata e ritorno: ogni volta restano aperte solo la radio e la scheda del profilo in uso
+    for (bool const second : {true, false})
+      {
+        auto const& now = second ? two : one;
+        auto const& left = second ? one : two;
+        auto const input = second ? kInputB : kInputA;
+        auto const name = second ? kSecond : kHome;
+        int const from = s.log ().size ();
+        CHECK (!s.switchTo (name).isEmpty ());
+        CHECK (s.wait (kListening + input, 60, from));
+        CHECK (s.settled (now, second ? 50313000 : 14074000));
+        CHECK (s.waitFor ([&] {return 0 == left.open ();}, 30));
+        SAME (s.count (QStringLiteral ("RX APERTA "), from), s.count (QStringLiteral ("RX APERTA ") + input, from));
+        SAME (s.inputs (), QStringList {input});
+        SAME (s.profiles (), (second ? QStringList {kHome, kSecond + QLatin1Char ('*')} : QStringList {kHome + QLatin1Char ('*'), kSecond}));
+
+        // il .ini: in cima il profilo in uso, nel suo gruppo quello appena lasciato
+        SAME (s.saved (QStringLiteral ("MultiSettings/CurrentName")), name);
+        for (auto const& key : {QStringLiteral ("Configuration/MyCall"), QStringLiteral ("Configuration/MyGrid"),
+                                QStringLiteral ("Configuration/Rig"), QStringLiteral ("Configuration/CATNetworkPort"),
+                                QStringLiteral ("Configuration/SoundInName"), QStringLiteral ("Configuration/SoundOutName"), kUnknown})
+          {
+            SAME (s.saved (key), (second ? b : a).value (key).toString ());
+            SAME (s.saved (Station::groupOf (second ? kHome : kSecond) + key), (second ? a : b).value (key).toString ());
+          }
+      }
+    CHECK (s.silent ());
+    CHECK (s.close ());
+    SAME (s.saved (QStringLiteral ("Configuration/MyCall")), QStringLiteral ("IU8TST"));
+    SAME (s.saved (Station::groupOf (kSecond) + QStringLiteral ("Configuration/MyCall")), QStringLiteral ("IU8TSU"));
+  }
+
+  void refusedWhileEnableTx ()
+  {
+    FakeRig one {14074000}, two {50313000};
+    QVERIFY (one.port () && two.port ());
+    Station s {QStringLiteral ("PROFTX"), {&one, &two}};
+    CHECK (s.start (profile (QStringLiteral ("IU8TST"), QStringLiteral ("JN70"), kCardA, one.port (), 14074000),
+                    {{kSecond, profile (QStringLiteral ("IU8TSU"), QStringLiteral ("JN61"), kCardB, two.port (), 50313000)}}));
+    CHECK (s.wait (kListening + kInputA, 120));
+    CHECK (s.ready ());
+    CHECK (s.settled (one, 14074000));
+
+    int const connections = one.opened ();
+    int const from = s.log ().size ();
+    auto const position = s.verboseEnd ();
+    CHECK (s.done (QStringLiteral ("clic autoButton")));   // Abilita TX
+    CHECK (s.done (QStringLiteral ("profilo ") + kSecond));
+    CHECK (s.wait (QStringLiteral ("FINESTRA QMessageBox "), 30, from));
+    auto const window = s.log (from).filter (QStringLiteral ("FINESTRA QMessageBox ")).first ();
+    CHECK (window.section (QStringLiteral (": "), 1).trimmed ().size () > 10);   // dice perche'
+    // la causa anche nel registro, per chi legge la segnalazione di un operatore
+    QRegularExpression const refused {QRegularExpression::escape (kFull + QStringLiteral ("cambio a ") + kSecond)
+                                      + QStringLiteral (" rifiutato: \\S")};
+    CHECK (s.waitFor ([&] {return !s.verbose (position).filter (refused).isEmpty ();}, 30));
+    CHECK (s.done (QStringLiteral ("ok")));
+    CHECK (s.wait (QStringLiteral ("FINESTRA chiusa"), 30, from));
+    s.listen (3);
+    // tutto com'era: stessa radio mai scollegata, stessa scheda mai riaperta
+    SAME (s.count (QStringLiteral ("RX APERTA"), from), 0);
+    SAME (one.opened (), connections);
+    SAME (one.open (), 1);
+    SAME (two.opened (), 0);
+    SAME (s.profiles (), (QStringList {kHome + QLatin1Char ('*'), kSecond}));
+    SAME (s.saved (QStringLiteral ("MultiSettings/CurrentName")), kHome);
+    CHECK (s.verbose (position).filter (QStringLiteral (" pronto in ")).isEmpty ());
+
+    // spento Abilita TX si cambia
+    int const off = s.log ().size ();
+    CHECK (s.done (QStringLiteral ("clic autoButton")));
+    CHECK (!s.switchTo (kSecond).isEmpty ());
+    CHECK (s.wait (kListening + kInputB, 60, off));
+    CHECK (s.waitFor ([&] {return 1 == two.open () && 0 == one.open ();}, 60));
+    CHECK (s.silent ());
+    CHECK (s.close ());
+  }
+
+  void decodesStay ()
+  {
+    QStringList const band {QStringLiteral ("190000  -3  0.2  634 ~  CQ K1ABC FN42"), QStringLiteral ("190000 -12  0.1 1203 ~  CQ DX W9XYZ EN37"),
+                            QStringLiteral ("190015 -18  0.3 1760 ~  K1ABC W9XYZ EN37"), QStringLiteral ("190015  -9  0.2  634 ~  W9XYZ K1ABC -09"),
+                            QStringLiteral ("190030   2 -0.1 2011 ~  CQ G4ABC IO91")};
+    QStringList const rx {QStringLiteral ("190045  -7  0.2 1500 ~  IU8TST K1ABC FN42"), QStringLiteral ("190115  -5  0.2 1500 ~  IU8TST K1ABC R-10"),
+                          QStringLiteral ("190145  -6  0.2 1500 ~  IU8TST K1ABC 73")};
+    Station s {QStringLiteral ("PROFRIGHE")};
+    CHECK (s.start (profile (QStringLiteral ("IU8TST"), QStringLiteral ("JN70"), kCardA, 0, 14074000),
+                    {{kSecond, profile (QStringLiteral ("IU8TSU"), QStringLiteral ("JN61"), kCardB, 0, 14074000)}}));
+    CHECK (s.wait (kListening + kInputA, 120));
+    CHECK (s.ready ());
+    for (auto const& row : band) CHECK (s.done (QStringLiteral ("riga banda ") + row));
+    for (auto const& row : rx) CHECK (s.done (QStringLiteral ("riga rx ") + row));
+    CHECK (onceInOrder (s.rows (QStringLiteral ("banda")), band));
+    CHECK (onceInOrder (s.rows (QStringLiteral ("rx")), rx));
+
+    for (auto const& name : {kSecond, kHome})
+      {
+        int const from = s.log ().size ();
+        CHECK (!s.switchTo (name).isEmpty ());
+        CHECK (s.wait (kListening + (kHome == name ? kInputA : kInputB), 60, from));
+        CHECK (onceInOrder (s.rows (QStringLiteral ("banda")), band));
+        CHECK (onceInOrder (s.rows (QStringLiteral ("rx")), rx));
+      }
+    CHECK (s.silent ());
+    CHECK (s.close ());
+  }
+
+  void frequencyStaysOnTheSameRadio ()
+  {
+    QString const contest = QStringLiteral ("Contest"), six = QStringLiteral ("Sei metri");
+    FakeRig one {14074000}, two {50100000};
+    QVERIFY (one.port () && two.port ());
+    Station s {QStringLiteral ("PROFFREQ"), {&one, &two}};
+    // Contest: stessa radio e stesso modo, ma l'ultima volta era in 40 m
+    CHECK (s.start (profile (QStringLiteral ("IU8TST"), QStringLiteral ("JN70"), kCardA, one.port (), 14074000),
+                    {{contest, profile (QStringLiteral ("IU8TSU"), QStringLiteral ("JN61"), kCardA, one.port (), 7074000)},
+                     {six, profile (QStringLiteral ("IU8TSV"), QStringLiteral ("JN62"), kCardB, two.port (), 50313000)}}));
+    CHECK (s.wait (kListening + kInputA, 120));
+    CHECK (s.ready ());
+    CHECK (s.settled (one, 14074000));
+    one.turn (14075500);   // l'operatore gira la manopola e il programma lo vede
+    CHECK (s.settled (one, 14075500, 3));
+
+    int const before = one.asked ().size (), connections = one.opened ();
+    auto const kept = s.switchTo (contest);
+    CHECK (kept.contains (QStringLiteral ("frequenza tenuta 14075500 Hz")));
+    CHECK (s.waitFor ([&] {return one.opened () > connections;}, 60));   // la finestra nuova si ricollega
+    CHECK (s.settled (one, 14075500));
+    // mai un salto in 40 m, nemmeno per un attimo: antenna, accordatore e lineare seguono la radio
+    for (auto const hz : one.asked ().mid (before)) SAME (int (hz / 1000000), 14);
+
+    auto const own = s.switchTo (six);
+    CHECK (own.contains (QStringLiteral ("frequenza del profilo 50313000 Hz")));
+    CHECK (s.settled (two, 50313000));
+    SAME (one.hz (), quint64 (14075500));   // la radio lasciata non si tocca
+    CHECK (s.silent ());
+    CHECK (s.close ());
+  }
+
+  void oldConfigurationsFound ()
+  {
+    QString const portable = QStringLiteral ("Portatile"), satellite = QStringLiteral ("QO-100");
+    // il .ini di una versione vecchia: segnaposto di WSJT-X, posizione della finestra, elenco dei profili leggeri di ogni
+    // Configurazione, e un gruppo che non e' una Configurazione (voce 570). Le radio dei due profili non si aprono mai
+    auto now = profile (QStringLiteral ("IU8TST"), QStringLiteral ("JN70"), kCardA, 0, 14074000);
+    now.insert (QStringLiteral ("MultiSettings/CurrentName"), QStringLiteral ("Default"));
+    now.insert (QStringLiteral ("MultiSettings/Splash/OffForVersion"), QStringLiteral ("1.9.0"));
+    Profiles old {{portable, profile (QStringLiteral ("IU8TSU/P"), QStringLiteral ("JN61"), kCardA, 1, 7074000)},
+                  {satellite, profile (QStringLiteral ("IU8TSV"), QStringLiteral ("JN70FP"), kCardB, 1, 10489540000)}};
+    for (auto p = old.begin (); p != old.end (); ++p)
+      {
+        p->insert (QStringLiteral ("MultiSettingsPlaceHolder"), QVariant {});
+        p->insert (QStringLiteral ("MainWindow/geometry"), QByteArray::fromHex ("01d9d0cb0002000000ff"));
+        p->insert (QStringLiteral ("WideGraph/BinsPixel"), 4);
+        p->insert (QStringLiteral ("NBM/SubProfiles/Active"), 0);
+        p->insert (QStringLiteral ("NBM/SubProfiles/List/size"), 1);
+        p->insert (QStringLiteral ("NBM/SubProfiles/List/1/Name"), p.key ());
+        p->insert (QStringLiteral ("NBM/SubProfiles/List/1/Call"), p->value (QStringLiteral ("Configuration/MyCall")));
+        p->insert (QStringLiteral ("NBM/SubProfiles/List/1/Grid"), p->value (QStringLiteral ("Configuration/MyGrid")));
+      }
+    Station s {QStringLiteral ("PROFVECCHI")};
+    CHECK (s.prepare (now, old));
+    Profiles before;
+    for (auto const& name : {portable, satellite})
+      {
+        before.insert (name, s.savedProfile (name));
+        SAME (before.value (name).size (), old.value (name).size ());
+      }
+    CHECK (s.launch ());
+    CHECK (s.ready ());
+    SAME (s.profiles (), (QStringList {QStringLiteral ("Default*"), portable, satellite}));
+    CHECK (s.silent ());
+    CHECK (s.close ());
+    for (auto const& name : {portable, satellite})
+      {
+        auto const after = s.savedProfile (name);
+        auto const& was = before[name];
+        for (auto i = was.cbegin (); i != was.cend (); ++i)
+          if (!after.contains (i.key ()) || after.value (i.key ()) != i.value ())
+            QFAIL (qPrintable (QStringLiteral ("%1: %2 persa o cambiata").arg (name, i.key ())));
+      }
+    SAME (s.saved (QStringLiteral ("MultiSettings/CurrentName")), QStringLiteral ("Default"));
+  }
+
+  void startWithConfig ()
+  {
+    QString const satellite = QStringLiteral ("QO-100");
+    int round {0};
+    for (auto const& asked : {satellite, satellite.toLower (), QStringLiteral ("NonCEra")})
+      {
+        bool const there = round < 2;
+        FakeRig one {14074000}, two {50313000};
+        QVERIFY (one.port () && two.port ());
+        Station s {QStringLiteral ("PROFAVVIO%1").arg (++round), {&one, &two}};
+        CHECK (s.prepare (profile (QStringLiteral ("IU8TST"), QStringLiteral ("JN70"), kCardA, one.port (), 14074000),
+                          {{satellite, profile (QStringLiteral ("IU8TSV"), QStringLiteral ("JN62"), kCardB, two.port (), 50313000)}}));
+        CHECK (s.launch ({QStringLiteral ("--config=") + asked}));
+        CHECK (s.wait (kListening + (there ? kInputB : kInputA), 120));
+        CHECK (s.ready ());
+        SAME (s.profiles (), (there ? QStringList {kHome, satellite + QLatin1Char ('*')} : QStringList {kHome + QLatin1Char ('*'), satellite}));
+        CHECK (s.waitFor ([&] {return 1 == (there ? two : one).open ();}, 60));
+        SAME ((there ? one : two).opened (), 0);   // si apre subito quello chiesto, senza passare dall'altro
+        // un nome sbagliato nel collegamento sul desktop non resta un mistero
+        SAME (s.verbose ().filter (kFull + QStringLiteral ("NonCEra chiesto all'avvio non c'e'")).size (), there ? 0 : 1);
+        CHECK (s.silent ());
+        CHECK (s.close ());
+        SAME (s.saved (QStringLiteral ("MultiSettings/CurrentName")), (there ? satellite : kHome));
+        SAME (s.saved (QStringLiteral ("Configuration/MyCall")), (there ? QStringLiteral ("IU8TSV") : QStringLiteral ("IU8TST")));
+        SAME (s.saved (Station::groupOf (there ? kHome : satellite) + QStringLiteral ("Configuration/MyCall")),
+              (there ? QStringLiteral ("IU8TST") : QStringLiteral ("IU8TSV")));
+      }
+  }
+
+  void tenSwitches ()
+  {
+    FakeRig one {14074000}, two {50313000};
+    QVERIFY (one.port () && two.port ());
+    Station s {QStringLiteral ("PROFDIECI"), {&one, &two}};
+    CHECK (s.start (profile (QStringLiteral ("IU8TST"), QStringLiteral ("JN70"), kCardA, one.port (), 14074000),
+                    {{kSecond, profile (QStringLiteral ("IU8TSU"), QStringLiteral ("JN61"), kCardB, two.port (), 50313000)}}));
+    CHECK (s.wait (kListening + kInputA, 120));
+    CHECK (s.ready ());
+    // i decoder aperti di solito: ogni tanto ce n'e' uno in piu', quello della fase tardiva, che poi finisce
+    QString const decoder = QStringLiteral (NBM_DECODER_EXE ".exe");
+    int decoders = s.children (decoder);
+    s.waitFor ([&] {decoders = qMin (decoders, s.children (decoder)); return false;}, 5);
+    decoders = qMax (1, decoders);
+
+    QRegularExpression const measured {QStringLiteral (" pronto in (\\d+) ms.* memoria (\\d+) MB")};
+    QVector<int> mb;
+    for (int n = 1; n <= 10; ++n)
+      {
+        bool const second = n % 2;
+        auto const& now = second ? two : one;
+        auto const& left = second ? one : two;
+        auto const input = second ? kInputB : kInputA;
+        int const from = s.log ().size ();
+        auto const match = measured.match (s.switchTo (second ? kSecond : kHome));
+        CHECK (match.hasMatch ());
+        CHECK (s.wait (kListening + input, 60, from));
+        CHECK (s.waitFor ([&] {return 1 == now.open () && 0 == left.open ();}, 60));
+        mb << match.captured (2).toInt ();
+        qInfo ("MISURA cambio %d: %d ms, %d MB; di nuovo in ascolto dopo %d ms", n, match.captured (1).toInt (), mb.last (),
+               s.between (QStringLiteral ("COMANDO profilo "), kListening + input, from));
+      }
+    SAME (s.inputs (), QStringList {kInputA});
+    s.listen (8);   // l'ultimo decoder e' partito di sicuro
+    CHECK (s.waitFor ([&] {return s.children (decoder) <= decoders;}, 40));
+    qInfo ("MISURA dal terzo al decimo cambio: %+d MB; decoder aperti: %d prima, %d dopo (-1 = non contati)", mb.at (9) - mb.at (2),
+           decoders, s.children (decoder));
+    CHECK (mb.at (2) > 0 && mb.at (9) - mb.at (2) < 40);
+    CHECK (s.silent ());
+    CHECK (s.close ());
+  }
+};
+
+QTEST_GUILESS_MAIN (TestNbmProfiles)
+
+#include "test_nbm_profiles.moc"
