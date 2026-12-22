@@ -17,6 +17,9 @@ Ogni passo finito lascia una riga con data e commit in `docs/COMMIT-MANCANTI.md`
      - Sul PC non si può: MSYS2 non ha la toolchain mingw32.
      - La run parte col push sul ramo `win32-pacchetti` o a mano da GitHub. È un push, quindi serve il via di
        IC8TEM.
+     - Anche le run di Mac e Linux (`nbmodes-macos.yml`, `nbmodes-linux.yml`, rami `macos-pacchetti` e `linux-pacchetti`)
+       dalla voce 549 fanno girare, dopo il caricamento, quattro prove: decoder rimasto vivo e registro verboso. Il pacchetto
+       c'è anche se il passo è rosso: va guardato prima di pubblicare.
    - **462, misure:** CPU, GPU e RAM confrontate con il giro precedente, con i numeri. Una voce che costa di più sui
      PC vecchi si segnala prima della compilazione finale.
 3. **Correzioni.** I difetti confermati al passo 2 si correggono, ciascuno sulla sua voce, con la revisione
