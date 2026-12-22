@@ -38,12 +38,15 @@ extern "C" {
 }
 
 #include "Logger.hpp"
+#include "MultiSettings.hpp"   // voce 584
 #include "Radio.hpp"
 #include "DecodeClassification.hpp"
 #include "DecodedMessageReaction.hpp"
 #include "Decoder/decodedtext.h"
 #include "logbook/AD1CCty.hpp"
 #include "logbook/NbmMaLogFile.hpp"   // IC8TEM-Claude (22/12, voce 553): log della MA unito o diviso
+#include "widgets/NbmCloseOrder.hpp"    // voce 584
+#include "widgets/NbmHostDialogs.hpp"   // voce 584: interactiveSession
 #include "widgets/NbmHunt.hpp"
 #include "widgets/NbmMaLogic.hpp"   // IC8TEM-Claude (5/12, prove simulate): decisioni pure della coda e degli slot
 #include "widgets/NbmTxSwitch.hpp"  // IC8TEM-Claude (8/12, voce 0): cambio della TX gia' in aria
@@ -557,12 +560,14 @@ bool MainWindow::nbmMaSplitWrite (QString const& call, QString const& grid, QStr
   LOG_INFO ("MULTI ANSWER log diviso: " << call.toStdString () << " nel file della sessione (" << m_nbmMaSplitCount << " QSO)");
   // revisione: QSO della sessione confermato dopo lo spegnimento della MA (finestra Log QSO rimasta aperta): l'avviso di
   // fine sessione e' gia' stato dato, si ridice subito dov'e' il file, se no l'operatore non sa dove sta quel QSO
-  if (!m_nbmMaOn) nbmMaSplitSessionEnd (false);
+  if (!m_nbmMaOn && !m_nbmLogAtClose) nbmMaSplitSessionEnd (false);   // voce 584: alla chiusura lo dice closeEvent
   return true;
 }
 
 // fine della sessione MA col log diviso: dove sta il file e quanti QSO ci sono, con un pulsante per aprire la cartella.
-// closing: chiusura del programma chiesta dall'operatore (finestra modale prima di chiudere); se no non modale
+// closing (voce 584): il programma si chiude e qui non si apre niente. Prima, dopo il «Si'», una finestra modale fermava
+// closeEvent con TX, Multi Answer e radio ancora attive. Il file si scrive fra quelli da dire: main.cpp lo dice a chi ha
+// risposto «Si'» appena la finestra non c'e' piu', se no lo dice il prossimo avvio (nbmMaSplitTellPrevious)
 void MainWindow::nbmMaSplitSessionEnd (bool closing)
 {
   if (m_nbmMaSplitFile.isEmpty () || m_nbmMaSplitCount <= 0) return;
@@ -571,22 +576,54 @@ void MainWindow::nbmMaSplitSessionEnd (bool closing)
   LOG_INFO ("MULTI ANSWER fine sessione, log diviso: " << m_nbmMaSplitCount << " QSO nel file \"" << file.toStdString () << "\"");
   int const n = m_nbmMaSplitCount;
   m_nbmMaSplitCount = 0;   // detto una volta sola; un QSO confermato dopo va ancora nello stesso file
-  if (m_closing && !closing) return;
-  auto * box = new QMessageBox {QMessageBox::Information, tr ("Multi Answer log"),
-                                tr ("Multi Answer session ended: %1 QSOs are in the separate ADIF file\n%2\n\n"
-                                    "They are not in the main log: import the file into your logging program when you want.")
-                                  .arg (n).arg (file),
-                                QMessageBox::NoButton, this};
+  auto const text = nbmMaSplitText (n, file);
+  if (closing)
+    {
+      auto const notice = nbm::malog::noticePath (m_config.writeable_data_dir ().absolutePath ());
+      if (!nbm::malog::addNotice (notice, m_nbmMaSplitFile, n))
+        LOG_WARN ("MULTI ANSWER fine sessione: avviso per il prossimo avvio non scritto in \""
+                  << QDir::toNativeSeparators (notice).toStdString () << "\"");
+      if (nbm::closing::tellAtExit (m_nbmUserExit, m_multi_settings && m_multi_settings->restarting ()))
+        nbm::malog::farewell () = {tr ("Multi Answer log"), text, tr ("Open folder"), tr ("Close"), dir, notice};
+      return;
+    }
+  if (m_closing) return;
+  nbmMaSplitBox (text, dir);
+}
+
+QString MainWindow::nbmMaSplitText (int qsos, QString const& nativeFile)
+{
+  return tr ("Multi Answer session ended: %1 QSOs are in the separate ADIF file\n%2\n\n"
+             "They are not in the main log: import the file into your logging program when you want.")
+    .arg (qsos).arg (nativeFile);
+}
+
+// voce 584: sessioni finite con una chiusura senza operatore (altro programma, aggiornamento, cambio di configurazione,
+// Windows spento): il file si dice adesso, una volta sola
+void MainWindow::nbmMaSplitTellPrevious ()
+{
+  if (m_closing || !nbm::interactiveSession ()) return;
+  auto const path = nbm::malog::noticePath (m_config.writeable_data_dir ().absolutePath ());
+  auto const list = nbm::malog::readNotices (path);
+  if (list.isEmpty ()) return;
+  QStringList texts;
+  for (auto const& n : list)
+    {
+      auto const file = QDir::toNativeSeparators (n.file);
+      LOG_INFO ("MULTI ANSWER, sessione di prima della chiusura: " << n.qsos << " QSO nel file \"" << file.toStdString () << "\"");
+      texts << nbmMaSplitText (n.qsos, file);
+    }
+  nbmMaSplitBox (texts.join (QStringLiteral ("\n\n")), QFileInfo {list.last ().file}.absolutePath ());
+  QFile::remove (path);
+}
+
+void MainWindow::nbmMaSplitBox (QString const& text, QString const& dir)
+{
+  auto * box = new QMessageBox {QMessageBox::Information, tr ("Multi Answer log"), text, QMessageBox::NoButton, this};
   auto * open = box->addButton (tr ("Open folder"), QMessageBox::ActionRole);
   box->addButton (QMessageBox::Close);
   box->setTextInteractionFlags (Qt::TextSelectableByMouse);
   connect (open, &QPushButton::clicked, this, [dir] {QDesktopServices::openUrl (QUrl::fromLocalFile (dir));});
-  if (closing)
-    {
-      box->exec ();
-      delete box;
-      return;
-    }
   box->setAttribute (Qt::WA_DeleteOnClose);
   box->setModal (false);
   box->show ();

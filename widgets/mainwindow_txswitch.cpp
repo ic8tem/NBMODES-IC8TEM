@@ -28,6 +28,7 @@
 #include "widgets/NbmLogGuard.hpp"
 #include "widgets/NbmMaLogic.hpp"
 #include "widgets/NbmTxSwitch.hpp"
+#include "widgets/logqso.h"   // voce 585
 
 extern "C" {
   void genft8_(char* msg, int* i3, int* n3, char* msgsent, char ft8msgbits[],
@@ -596,4 +597,40 @@ void MainWindow::nbmTxSwitchTxEnded (bool halted)
     }
   if (m_nbmTxSwitchMaNext.isEmpty ()) m_nbmTxSwitchMaData.clear ();
   nbmTxSwitchFlushOwed (m_hisCall);
+}
+
+// IC8TEM-Claude (22/12, voce 585): il programma si chiude (operatore, UDP, aggiornamento, cambio di configurazione, Windows
+// che si spegne): i QSO finiti vanno nel log adesso, uno dopo l'altro e senza finestre. Prima si perdevano in silenzio
+// quelli che aspettavano la fine della TX, quelli in coda e quello della finestra Log QSO aperta (chiusa come «Annulla»).
+// Da closeEvent, a finestra ancora intera; la regola resta quella della voce 555: un messaggio finale tagliato vale solo
+// se il corrispondente ha confermato.
+void MainWindow::nbmLogHeldQsosNow ()
+{
+  QScopedValueRollback<bool> atClose {m_nbmLogAtClose, true};
+  // la TX si interrompe qui: false = se i simboli dati erano gia' tutti in aria il messaggio vale come arrivato
+  nbmTxSwitchTxEnded (false);
+  nbmTxSwitchMaDrop ();
+  nbmTxSwitchFlushOwed ({});
+  auto const waiting = m_nbmTxSwitchOwed.waiting ();
+  if (!waiting.isEmpty ())
+    LOG_INFO ("QSO IN SOSPESO: il programma si chiude, non registrati perche' il corrispondente non ha confermato: "
+              << waiting.join (QStringLiteral (", ")).toStdString ());
+  if (!m_logDlg) return;
+  if (m_openLogQso && m_logDlg->isVisible ())
+    {
+      LOG_INFO ("LOG QSO " << m_openLogQso->data.call.toStdString () << ": finestra ancora aperta alla chiusura, si registra");
+      m_logDlg->acceptAtClose ();
+    }
+  // ogni giro ne registra uno; il limite e' solo una cintura se la finestra fosse occupata
+  for (int left = 200; left > 0 && !m_pendingLogQsos.empty () && !m_openLogQso && !m_processingLogRequests; --left)
+    {
+      for (auto& r : m_pendingLogQsos) r.data.nbmNoDialog = true;
+      LOG_INFO ("LOG QSO " << m_pendingLogQsos.front ().data.call.toStdString () << ": in coda alla chiusura, si registra adesso");
+      m_logDlg->setAtClose (true);
+      processLogRequests ();
+      m_logDlg->setAtClose (false);
+    }
+  for (auto const& r : m_pendingLogQsos)
+    LOG_WARN ("LOG QSO " << r.data.call.toStdString () << ": NON registrato alla chiusura, finestra Log QSO occupata");
+  logQSOTimer.stop ();
 }

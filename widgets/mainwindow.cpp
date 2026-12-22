@@ -8,6 +8,7 @@
 #include "NbmTxLogIndex.hpp"   // IC8TEM-Claude (11/12, voce 180 = T1 #21)
 #include "NbmTwoNonStd.hpp"   // IC8TEM-Claude (12/12, voce 261)
 #include "NbmHostDialogs.hpp"
+#include "NbmCloseOrder.hpp"   // voci 584 e 585
 #include "NbmLogWindow.hpp"   // voce 405: refreshIfIdle dopo ogni QSO
 #include "NbmListenOptions.hpp"   // voce 460: «Solo CQ/73» anche nella vista SWL
 #include "NbmCallLists.hpp"
@@ -1317,6 +1318,8 @@ MainWindow::MainWindow(QDir const& temp_directory,
       LOG_WARN ("UDP: chiusura chiesta da fuori (messaggio Close di un programma collegato, es. un logger, oppure server UDP "
                 "senza indirizzo nelle Impostazioni): NBMODES si chiude");
       m_nbmExitConfirmed = true;
+      // voce 584: con la domanda di uscita gia' a video close () qui sotto non fa niente e NBMODES aspettava l'operatore
+      if (nbmAcceptExitPrompt ()) m_nbmExitByProgram = true;
       close ();
     });
   connect (m_messageClient, &MessageClient::replay, this, &MainWindow::replayDecodes);
@@ -1365,7 +1368,19 @@ MainWindow::MainWindow(QDir const& temp_directory,
     });
 
   connect (m_messageClient, &MessageClient::highlight_callsign, ui->decodedTextBrowser, &DisplayText::highlight_callsign);
-  connect (m_messageClient, &MessageClient::switch_configuration, m_multi_settings, &MultiSettings::select_configuration);
+  connect (m_messageClient, &MessageClient::switch_configuration, this, [this] (QString const& name) {
+      // voce 584: a uscita chiesta o gia' confermata un cambio di configurazione faceva riaprire NBMODES invece di farlo uscire
+      auto const * modal = QApplication::activeModalWidget ();
+      if (m_nbmExitConfirmed || m_closing || (modal && modal->objectName () == QLatin1String ("nbmConfirmExit")))
+        LOG_INFO ("UDP: cambio di configurazione \"" << name.toStdString () << "\" ignorato, NBMODES si sta chiudendo");
+      else if (m_multi_settings)
+        {
+          // chiesto da un altro programma: come il Close via UDP non aspetta la risposta di nessuno (dal menu si')
+          m_nbmSwitchByProgram = true;
+          m_multi_settings->select_configuration (name);
+          if (!m_multi_settings->restarting ()) m_nbmSwitchByProgram = false;   // configurazione che non c'e'
+        }
+    });
   connect (m_messageClient, &MessageClient::configure, this, &MainWindow::remote_configure);
   connect (m_messageClient, &MessageClient::annotation_info, this, &MainWindow::annotate_callsign);
 
@@ -1997,6 +2012,9 @@ MainWindow::MainWindow(QDir const& temp_directory,
   p1Timer.setSingleShot(true);
   connect(&p1Timer, &QTimer::timeout, this, &MainWindow::startP1);
 
+#ifdef Q_OS_WIN
+  connect (qApp, &QGuiApplication::commitDataRequest, this, [this] {nbmWindowsSessionEnds ();}, Qt::DirectConnection);   // voce 585
+#endif
   logQSOTimer.setSingleShot(true);
   connect (&logQSOTimer, &QTimer::timeout, this, &MainWindow::processLogRequests);
   m_repeatDeadline.setSingleShot (true);
@@ -6825,10 +6843,40 @@ void MainWindow::nbmRigPowerSetup ()
   ui->menuTools->addMenu (menu);
 }
 
+bool MainWindow::nbmAcceptExitPrompt ()
+{
+  auto * ask = qobject_cast<QDialog *> (QApplication::activeModalWidget ());
+  if (!ask || ask->objectName () != QLatin1String ("nbmConfirmExit")) return false;
+  ask->accept ();
+  return true;
+}
+
+// IC8TEM-Claude (22/12, voce 585, revisione): Qt chiude le finestre una per una e Log QSO, che non ha genitore, poteva
+// chiudersi (come «Annulla») prima della principale; con la domanda di uscita a video la principale si saltava del tutto.
+// Qui si passa prima: QSO nel log, TX ferma, impostazioni sul disco. Il resto lo fa closeEvent, se Windows lascia il tempo
+void MainWindow::nbmWindowsSessionEnds ()
+{
+  if (m_closing) return;
+  LOG_INFO ("Windows si spegne o l'utente esce: QSO in sospeso nel log e impostazioni salvate prima di chiudere");
+  nbmLogHeldQsosNow ();
+  if (m_transmitting || m_auto || m_tune || g_iptt == 1) requestTxStop (TxEvidence::TxStopReason::UserHalt);
+  writeSettings ();
+  m_settings->sync ();
+  if (nbmAcceptExitPrompt ()) m_nbmExitByProgram = true;
+}
+
 void MainWindow::closeEvent(QCloseEvent * e)
 {
   // NBMODES-IC8TEM: popup di chiusura come in YAEC e YA-NEC, solo per le chiusure chieste dall'utente.
-  if (!m_closing && !m_nbmExitConfirmed && m_valid && isVisible () && nbm::interactiveSession ())
+  // voce 585: mentre Windows si spegne niente domanda, ci sono pochi secondi: prima i QSO, poi il resto
+  // (solo Windows: su Linux un «salva sessione» senza spegnimento passa dalla stessa strada e li' la domanda resta)
+#ifdef Q_OS_WIN
+  bool const windowsSession = qApp->isSavingSession ();
+#else
+  bool const windowsSession = false;
+#endif
+  if (windowsSession || m_nbmSwitchByProgram) m_nbmExitConfirmed = true;   // anche se il JTTY rimanda la chiusura
+  if (nbm::closing::askOperator (m_closing, m_nbmExitConfirmed, m_valid, isVisible (), nbm::interactiveSession (), windowsSession))
     {
       // IC8TEM-Claude (8/12, IC8TEM: «se è attiva la ft8 activity del mercoledì: nel popup di chiusura del programma chiedi
       // anche: vuoi l'estratto adif del log da inviare? così gli chiedi dove salvarlo e lo apri»)
@@ -6845,10 +6893,17 @@ void MainWindow::closeEvent(QCloseEvent * e)
           return;
         }
       m_nbmExitConfirmed = true;
-      m_nbmUserExit = true;   // voce 413: solo questa uscita puo' spegnere la radio
-      if (wantExtract) nbmActivityExportExtract ();
-      // IC8TEM-Claude (22/12, voce 553): chiudere col log diviso e QSO non ancora detti e' la fine della sessione MA
-      nbmMaSplitSessionEnd (true);
+      if (m_nbmExitByProgram)
+        {
+          // voce 584: ha risposto un Close via UDP, non l'operatore: si esce e basta (niente altre finestre, radio accesa,
+          // niente cambio di configurazione rimasto in sospeso)
+          if (m_multi_settings && m_multi_settings->cancelRestart ()) m_startup_trace_run = PerformanceTrace::current_run ();
+        }
+      else
+        {
+          m_nbmUserExit = true;   // voce 413: solo questa uscita puo' spegnere la radio
+          m_nbmExtractAtClose = wantExtract;
+        }
     }
   // IC8TEM-Claude (16/12, voce 413): lo stato della TX si prende prima di fermare Tune e taratura ALC: chi
   // chiude mentre trasmette o con la TX abilitata non spegne la radio
@@ -6856,7 +6911,21 @@ void MainWindow::closeEvent(QCloseEvent * e)
   cancelRigTune ();
   if (jttyDrainInProgress()) { closeAfterJttyDrain(); e->ignore(); return; }
   if (m_closing) { e->accept(); return; }
+  // IC8TEM-Claude (22/12, voce 585): per prima cosa i QSO: quelli che aspettano la fine della TX, la coda del log e la
+  // finestra Log QSO aperta. Vale per ogni chiusura (operatore, UDP, aggiornamento, configurazione, Windows che si spegne)
+  nbmLogHeldQsosNow ();
+  if (m_nbmExtractAtClose)
+    {
+      // voce 584: la finestra dell'estratto aspetta l'operatore: prima si fermano TX, Multi Answer e Caccia
+      m_nbmExtractAtClose = false;
+      nbmCallArmHalt ();   // revisione: requestTxStop non spegne l'Aggancio
+      requestTxStop (TxEvidence::TxStopReason::UserHalt);
+      nbmActivityExportExtract ();
+      nbmLogHeldQsosNow ();   // revisione: chi ha confermato mentre la finestra era aperta
+    }
   m_closing = true;
+  // IC8TEM-Claude (22/12, voci 553 e 584): chiudere col log diviso e QSO non ancora detti e' la fine della sessione MA
+  nbmMaSplitSessionEnd (true);
   // IC8TEM-Claude (17/12, voce 487): la chiusura confermata non e' un blocco (aspetta la radio fino a 10 s, voce 479)
   nbm::guiwatch::disarm ();
   // IC8TEM-Claude (22/12, voce 559, IU1DOF): un crash da qui in poi scrive il suo rapporto e finisce, senza la finestra di
@@ -6890,6 +6959,7 @@ void MainWindow::closeEvent(QCloseEvent * e)
   {
     PerformanceTrace::Phase settings_write {"mainwindow.settings_write"};
     writeSettings ();
+    if (windowsSession) m_settings->sync ();   // voce 585: Windows puo' uccidere il processo prima che QSettings scriva
   }
   // IC8TEM-Claude (17/12, voce 487): le fasi della chiusura nel registro (PERF shutdown), per vedere chi la ferma
   {
@@ -14577,8 +14647,10 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
       // IC8TEM-Claude (4/12, log IK0NHT): traccia nel log verboso anche l'errore di scrittura
       LOG_WARN ("LOG QSO " << call.toStdString () << ": impossibile scrivere nel registro \""
                 << m_logBook.path ().toStdString () << "\"");
-      MessageBox::warning_message (this, tr ("Log file error"),
-                                   tr ("Cannot write to \"%1\"").arg (m_logBook.path ()));
+      // voce 585: alla chiusura nessuna finestra; il QSO resta almeno nel registro verboso, da ricopiare
+      if (m_nbmLogAtClose) LOG_WARN ("LOG QSO alla chiusura, riga ADIF da aggiungere a mano: " << ADIF.toStdString ());
+      else MessageBox::warning_message (this, tr ("Log file error"),
+                                        tr ("Cannot write to \"%1\"").arg (m_logBook.path ()));
     }
   else
     {

@@ -284,6 +284,8 @@ The Tx1–Tx7 macros as in MSHV, also for MSK144, FT8, FT4, Q65 and JT65, are in
 ## Closing, hangs and logs
 
 - **No more hang on closing** (items 479 and 487): the radio is waited for at most 10 seconds and CALL3.TXT is written in the background; NBMODES closes even if the radio or a connection does not answer.
+- **No QSO lost on closing** (item 585): before closing, NBMODES logs the finished QSOs that are still waiting: those in the queue, those the other station confirmed while your last message was on the air, and the one in a **Log QSO** window left open (if you do not want it in the log, press **Cancel** in that window before closing).
+- **Windows shutdown** (item 585): if you shut the PC down with NBMODES open, the «Do you want to close?» question does not appear: NBMODES logs the QSOs, saves the settings and closes.
 - **Hang warning** (item 487): if NBMODES stays frozen for 60 seconds, a «NBMODES is not responding» window says so and prepares on the Desktop a support zip file to send to IC8TEM. You can choose **Wait** or **Close**.
 - **«Preparing the callsign list…»** (item 487): this line appears in the status bar while NBMODES reads the callsign list again, so it does not look frozen.
 - **Verbose logs** (item 487): the last 30 days are kept, then they are deleted by themselves. Since item 494 they do not exceed **200 MB in all**.
@@ -2975,7 +2977,9 @@ switching it off), in the **MultiAnswer** folder next to the log (for example `m
 of the first QSO). They do not go into the main log, nor to UDP, N1MM, Club Log, QRZ, Cloudlog or eQSL; they still count
 as worked, also after a restart. When you switch Multi Answer off (or close the program with Multi Answer on) a window
 tells how many QSOs there are and where the file is, with an **Open folder** button: import it into your logging
-program when you want. If the file cannot be written, the QSO goes into the main log (it is not lost).
+program when you want. If the file cannot be written, the QSO goes into the main log (it is not lost). When you close
+NBMODES the window comes last, with transmission and radio already stopped. If NBMODES is closed by another program, an
+update, a configuration change or Windows shutting down, no window holds it back: it tells you at the next start.
 
 ## Limits and unlock
 
@@ -4703,7 +4707,7 @@ to one source only.
 - Then NBMODES asks **"Install now?"** («NBMODES update» window). The question never appears while transmitting or on
   top of another dialog window, and it does not take the keyboard: an Enter typed during a QSO installs nothing.
   - **Install now**: the update starts as soon as the station is idle (no TX, **Enable Tx** and Tune off, no dialog
-    window open) for at least **2 minutes** in a row. Then NBMODES restarts with the same radio and the same parameters.
+    or **Log QSO** window open) for at least **2 minutes** in a row. Then NBMODES restarts with the same radio and the same parameters.
     Before copying, the files being replaced are set aside in the `.nbm-old` folder inside the installation: if the
     copy stops halfway (for example an antivirus locks a file), the previous version is put back and NBMODES starts as
     before. If the disk does not have enough space, the update does not start and the status bar says how many MB are

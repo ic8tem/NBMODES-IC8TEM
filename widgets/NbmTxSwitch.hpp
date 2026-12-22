@@ -345,6 +345,14 @@ namespace nbm
         return out;
       }
 
+      // voce 585: chi resta in sospeso (alla chiusura si scrive nel registro verboso, non si perde in silenzio)
+      QStringList waiting () const
+      {
+        QStringList out;
+        for (auto const& e : m_list) out << e.base;
+        return out;
+      }
+
     private:
       QList<Entry> m_list;
     };
