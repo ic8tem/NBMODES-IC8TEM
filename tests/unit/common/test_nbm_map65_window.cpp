@@ -76,7 +76,7 @@ namespace
     QTemporaryDir dir;
     QSettings settings {dir.filePath ("a.ini"), QSettings::IniFormat};
     QStringList launched;
-    bool launchOk {true}, q65 {true}, testMode {false};
+    bool launchOk {true}, q65 {true}, testMode {false}, radio {true};
     double stationOffset {0};
     std::unique_ptr<Map65Window> w;
     std::unique_ptr<QSignalSpy> applied;
@@ -109,6 +109,7 @@ namespace
       env.programDir = dir.path ();
       env.testMode = testMode;
       env.q65Mode = [this] {return q65;};
+      env.radioKnown = [this] {return radio;};
       env.launch = [this] (QString const& program, QStringList const& args) {
           launched << QFileInfo {program}.fileName () + ' ' + args.join (' ');
           return launchOk;
@@ -613,6 +614,18 @@ private Q_SLOTS:
     QVERIFY (has ({"the radio is on 28.300 MHz", "Tune it to 28.125 MHz", "at most 50 kHz"}, bad));
     status (Sdr::IqOutSending, -140, 552);   // col TCI il livello e' quello della radio: niente avviso
     QVERIFY (has ({"noise -140 dB"}, ok));
+    b.radio = false;                         // il centro lo dice il server TCI, il CAT non c'entra
+    status (Sdr::IqOutSending, -72, 552);
+    QVERIFY (has ({"Running"}, ok));
+    // IC-7610 col CAT scollegato: l'I/Q arriva, ma dove sta la radio non si sa
+    b.choose ("nbmMap65Receiver", "ic7610");
+    status (Sdr::IqOutSending, -72, 552, 1920000);
+    QVERIFY (has ({"Running", "The radio is not connected (CAT)"}, wait));
+    status (Sdr::IqOutOutOfBand, 0, 0, 1920000, 160.1e6);
+    QVERIFY (has ({"Out of band", "The radio is not connected (CAT)"}, bad));
+    b.radio = true;
+    status (Sdr::IqOutSending, -72, 552, 1920000);
+    QVERIFY (has ({"Running"}, ok) && !b.status ().contains ("CAT"));
 
     b.get<QCheckBox> ("nbmMap65Send")->setChecked (false);
     QVERIFY (b.status ().contains ("Off: it starts"));

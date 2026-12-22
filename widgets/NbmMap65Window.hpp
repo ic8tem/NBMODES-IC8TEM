@@ -33,6 +33,7 @@ namespace nbm
       QString programDir;                                    // cartella di map65 e qmap, la stessa di nbmodes
       bool testMode {false};
       std::function<bool ()> q65Mode;                        // NBMODES e' in Q65
+      std::function<bool ()> radioKnown;                     // CAT collegato: dove sta l'IC-7610, e il suo I/Q, si sa solo da li'
       std::function<bool (QString const& program, QStringList const& args)> launch;   // vuota = QProcess::startDetached
     };
 

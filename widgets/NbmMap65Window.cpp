@@ -635,7 +635,10 @@ namespace nbm
       return say (grey, tr ("Ready: the receiver opens together with MAP65 or QMAP."));
     if (!error_.isEmpty ()) return say (bad, error_);
     double const lo = lo_->value () * 1e6;
-    bool const follows = backend_ == QLatin1String ("ic7610") || backend_ == QLatin1String ("tci");   // il centro lo decide la radio
+    bool const icom = backend_ == QLatin1String ("ic7610"), follows = icom || backend_ == QLatin1String ("tci");   // il centro lo decide la radio
+    // col CAT scollegato l'I/Q dell'IC-7610 arriva lo stesso, ma il centro e' solo la frequenza scritta in NBMODES
+    QString const blind = icom && env_.radioKnown && !env_.radioKnown ()
+      ? ' ' + tr ("The radio is not connected (CAT): this frequency may be wrong.") : QString {};
     switch (last_.state)
       {
       case SdrAudioInput::IqOutSending:
@@ -649,7 +652,7 @@ namespace nbm
             : backend_ == QLatin1String ("extio") ? tr ("in the window of the DLL")
             : backend_ == QLatin1String ("rtl_tcp") || backend_ == QLatin1String ("spyserver") ? tr ("gain= in the address") : QString {};
           bool const low = last_.noiseDb < -90, high = last_.noiseDb > -35 && last_.noiseDb != 0;
-          if (where.isEmpty () || (!low && !high)) return say (ok, t);
+          if (where.isEmpty () || (!low && !high)) return say (blind.isEmpty () ? ok : wait, t + blind);
           return say (wait, t + ' ' + (low ? tr ("Noise too low: raise the gain of the receiver (%1).") : tr ("Noise too high: lower the gain of the receiver (%1).")).arg (where));
         }
       case SdrAudioInput::IqOutRateTooLow:
@@ -657,7 +660,7 @@ namespace nbm
       case SdrAudioInput::IqOutOutOfBand:
         if (follows)
           return say (bad, tr ("Out of band: the radio is on %1. Tune it to %2, at most %3 kHz away.")
-                           .arg (mhz (last_.centerRfHz - lo), mhz (last_.outRfHz - lo)).arg (qRound (last_.rateHz / 2e3 - 46)));
+                           .arg (mhz (last_.centerRfHz - lo), mhz (last_.outRfHz - lo)).arg (qRound (last_.rateHz / 2e3 - 46)) + blind);
         return say (bad, tr ("Out of band: the receiver is on %1 and does not reach %2. Either the main reception or the HF wide listening is using it, or the transverter oscillator is missing.")
                          .arg (mhz (last_.centerRfHz), mhz (last_.outRfHz)));
       case SdrAudioInput::IqOutBadAddress:

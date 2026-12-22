@@ -4274,6 +4274,8 @@ send nothing at all, clear the **Send the I/Q** box.
 4. Keep the **Main** band of the radio near the centre: the window tells the frequency and how far you can go (about
    900 kHz below and above). If you go outside, the window says it in red. The Doppler correction that NBMODES gives to the radio is
    already taken into account.
+5. **CAT** must be connected: only from there NBMODES knows where the radio is. If it is not, the I/Q still arrives, but the
+   frequency may be wrong: the window says so.
 
 ### TCI radio
 

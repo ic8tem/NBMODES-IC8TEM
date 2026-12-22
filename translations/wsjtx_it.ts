@@ -35109,6 +35109,10 @@ Clicca per aggiungerle o toglierle: File › Impostazioni › scheda Frequenze.<
         <translation>%1 dà solo %2: a MAP65 e QMAP servono almeno 96 kS/s. Scegli un campionamento più alto.</translation>
     </message>
     <message>
+        <source>The radio is not connected (CAT): this frequency may be wrong.</source>
+        <translation>La radio non è collegata (CAT): questa frequenza può essere sbagliata.</translation>
+    </message>
+    <message>
         <source>Out of band: the radio is on %1. Tune it to %2, at most %3 kHz away.</source>
         <translation>Fuori banda: la radio è su %1. Portala su %2, al massimo a %3 kHz di distanza.</translation>
     </message>

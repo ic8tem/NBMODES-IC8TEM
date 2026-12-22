@@ -19205,6 +19205,7 @@ void MainWindow::nbmShowMap65Window ()
       env.programDir = QCoreApplication::applicationDirPath ();
       env.testMode = QStandardPaths::isTestModeEnabled ();
       env.q65Mode = [this] {return m_mode == "Q65";};
+      env.radioKnown = [this] {return m_config.is_transceiver_online () && !m_config.is_dummy_rig ();};
       env.launch = [] (QString const& program, QStringList const& args) {
           bool const ok = QProcess::startDetached (program, args);
           LOG_INFO ("MAP65 e QMAP: avvio di " << program << ' ' << args.join (' ') << (ok ? "" : " non riuscito"));
