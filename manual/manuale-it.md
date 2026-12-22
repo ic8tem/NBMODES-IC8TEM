@@ -2399,6 +2399,8 @@ Una decodifica a priori (AP) usa quello che il decoder si aspetta di ricevere (i
 
 Le voci di base sono in **Decodifica › AP e media**: **Abilita AP**, **Abilita AP per Nominativo DX**, **Nascondi informazioni AP**. In **Impostazioni › Notifiche › Segni** la casella **Nascondi la sigla di aiuto** toglie la sigla a1…a9 dalla riga (il «?» resta). **Abilita AP** vale per tutti e due i decoder FT8, anche per il multithread (dalla 1.12.0; prima il multithread faceva le AP sempre) ed è accesa di serie: anche chi aggiorna alla 1.12.0 la trova accesa una volta, poi resta come la lasci. Se la spegni i decoder principali non fanno righe a1…a9; le righe della fase tardiva («a7 (L)») possono uscire lo stesso. In Fox e in Hound la casella non si vede e le AP restano sempre accese.
 
+**AP storico** (stesso menu, accesa di serie) vale per l'FT8: il decoder riprova i messaggi sentiti nel periodo pari o dispari di prima, vicino alla stessa frequenza e allo stesso DT. Se la spegni salta questo passaggio e perdi qualche riga debole. Fino alla 1.12.0 la casella non aveva effetto e il passaggio si faceva sempre: chi l'aveva spenta controlli se la vuole ancora così. Gli aiuti sul DX del QSO in corso restano sotto **Abilita AP**, e le righe della fase tardiva («a7 (L)») non dipendono da questa casella.
+
 ### Che cosa vuol dire ogni sigla
 
 La sigla dice **che cosa il decoder ha dato per noto**: quella parte del messaggio non l'ha letta dal segnale, l'ha supposta. Il resto (i «???») l'ha letto davvero. Più parti date per note, più segnali deboli escono, ma più facile è che la riga sia sbagliata.
@@ -2684,6 +2686,7 @@ In fondo: **Ripristina** (tutti i continenti visibili; caselle di DXCC, quadrati
 ### Cosa passa sempre
 
 - Le righe **per te** (anche col nominativo base: «IZ7NLJ» se usi «IZ7NLJ/P») e quelle del **DX in corso** passano sempre i filtri della finestra.
+- Se una scelta **Nascondi** toglie da Attività di banda una stazione che ti chiama (per esempio perché già lavorata), la vedi in Frequenza RX. Con il W&P armato quella finestra è ferma: allora la riga resta in Attività di banda (dalla versione dopo la 1.12.0).
 - I filtri per tipo di messaggio non nascondono mai i messaggi col tuo nominativo.
 - Il pulsante **Bypass** li scavalca tutti: con Bypass acceso non nascondono niente nemmeno Solo LoTW, Nascondi già lavorati, continenti, territori, parole chiave e ignorati, anche se restano spuntati.
 - Nei modi meteor scatter valgono solo i paesi (DXCC mostra solo/nascondi); continenti, quadrati, «solo nuovi» e «nascondi già lavorati» non tolgono righe.
@@ -3134,7 +3137,8 @@ K1ABC è già nel log. Nel periodo dopo, se W9XYZ manda `R-12`, riceve il suo RR
 altri. *Diviso*: vanno solo in un file ADIF loro, uno per sessione della Multi Answer (dall'accensione allo
 spegnimento), nella cartella **MultiAnswer** accanto al log (per esempio `multianswer_20261222_192715Z.adi`, ora UTC del
 primo QSO). Non vanno nel log di sempre, né in UDP, N1MM, Club Log, QRZ, Cloudlog o eQSL; contano lo stesso come
-lavorati, anche dopo un riavvio. Quando spegni la Multi Answer (o chiudi il programma con la Multi Answer accesa) una
+lavorati, anche dopo un riavvio e per le scelte «lavorate oggi». L'estratto ADIF della FT8 Activity li comprende. Quando
+spegni la Multi Answer (o chiudi il programma con la Multi Answer accesa) una
 finestra dice quanti QSO ci sono e dov'è il file, col pulsante **Apri cartella**: lo importi tu nel programma di log
 quando vuoi. Se il file non si può scrivere, il QSO va nel log di sempre (non si perde).
 
@@ -3301,7 +3305,7 @@ A fine orario (entro 6 ore dalla fine, una volta per serata) compare «FT8 Activ
 2. Scegli dove salvare. Il nome proposto è `FT8Activity_<data>_<nominativo>.adi`, per esempio `FT8Activity_2026-12-16_IK0NHT.adi`, nella cartella Documenti (la volta dopo propone l'ultima cartella usata).
 3. Il file si apre da solo: controllalo e invialo.
 
-L'estratto contiene i QSO del log ADIF fatti nell'orario della serata. Se non ce ne sono, compare «Nel log non ci sono QSO della serata FT8 Activity.».
+L'estratto contiene i QSO del log ADIF fatti nell'orario della serata, compresi quelli della Multi Answer col log diviso (cartella **MultiAnswer**); un QSO presente in tutti e due compare una volta sola. Se non ce ne sono, compare «Nel log non ci sono QSO della serata FT8 Activity.».
 
 Se chiudi il programma con la FT8 Activity accesa, la stessa domanda è una casella della finestra di chiusura («Vuoi l'estratto ADIF del log da inviare (FT8 Activity)?»).
 
@@ -5498,9 +5502,9 @@ Le scorciatoie fanno risparmiare tempo soprattutto durante un pile-up. L'elenco 
 | Alt+Z | Fa ripartire il decoder bloccato |
 | Ctrl+O | Apre un file WAV |
 | Ctrl+X / Alt+X | File successivo nella cartella / decodifica i file rimasti |
-| Alt+F, Alt+V, Alt+D, Alt+A, Alt+P | Con la barra in alto (viste normale e JTDX) aprono File, Vista, Decodifica, Accessori, Profili; Alt+A la volta dopo apre Aiuto |
+| Alt+F, Alt+V, Alt+D, Alt+A, Alt+P | Con la barra in alto (viste normale e JTDX) aprono File, Vista, Decodifica, Accessori, Profili |
 
-**Se la lettera è anche di un comando, vale il comando** (dalla versione dopo la 1.12.0, in tutte le lingue). In italiano Alt+S è il pulsante Stop: Strumenti si apre da ☰. In Q65 Alt+A svuota l'elenco delle stazioni attive.
+**Se la lettera è anche di un comando, vale il comando** (dalla versione dopo la 1.12.0, in tutte le lingue). Fra due menu con la stessa lettera vale il primo. In italiano Alt+S è il pulsante Stop e Alt+A apre Accessori: Strumenti e Aiuto si aprono da ☰. In Q65 Alt+A svuota l'elenco delle stazioni attive.
 
 Nella finestra del manuale (**Aiuto › Manuale NBMODES…**): **Ctrl+F** va alla riga di ricerca, **Esc** chiude l'elenco dei risultati e poi la finestra.
 
@@ -5723,6 +5727,10 @@ installato nella cartella `decodium` come `nbmodes-decodium.exe` e gira come **p
 
 **Dove si vede:** **Decodifica › Fase tardiva FT8/FT4 (3ª decodifica: beta8, MSHV, Decodium)**. Le righe trovate così
 hanno «(L)».
+
+**Quando lavora:** è la fonte che impegna di più il processore. Parte quando il decoder principale ha trovato almeno 10
+righe; con la banda tranquilla parte in un periodo su quattro. Con un QSO in corso, la trasmissione abilitata o un
+nominativo nella casella DX parte sempre.
 
 > **Windows 7.** Il `jt9` di Decodium è fatto con Qt6 e vuole **Windows 10 o successivo**. Su Windows 7 la fase
 > tardiva lavora con le altre due fonti (beta8 e MSHV).

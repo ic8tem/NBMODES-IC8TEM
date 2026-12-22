@@ -87,6 +87,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "widgets/NbmMaLogic.hpp"   // IC8TEM-Claude (10/12, voce 182): andamento dell'SNR (nbm::ma::SnrTrend)
 #include "widgets/NbmSwrGuard.hpp"  // IC8TEM-Claude (10/12, voce 184): protezione SWR
 #include "widgets/NbmMshvSettings.hpp"   // IC8TEM-Claude (11/12, voce 224)
+#include "widgets/NbmLateBatch.hpp"    // voce 516
 #include "widgets/NbmLateCallDb.hpp"   // IC8TEM-Claude (12/12, voce 390 A1)
 #include "widgets/NbmHotSpot.hpp"   // voce 403: punti HOT A/B del meteor scatter per il rotore
 #include "widgets/NbmDiversity.hpp"   // IC8TEM-Claude (16/12, voce 450): doppio ascolto misurabile
@@ -669,6 +670,8 @@ private slots:
   void on_genStdMsgsPushButton_clicked();
   void on_logQSOButton_clicked();
   void read_txLog();
+  void nbmMaTxLogAttach (bool fresh);   // voce 595: i QSO del log diviso della MA in fondo a txLog
+  void nbmMaTxLogLoad ();               // voce 595: quelli delle sessioni di prima, letti all'avvio in un thread
   void on_actionErase_Tx_Log_triggered();
   void read_ignoreList();
   void addCallsignToignoreList();
@@ -1675,6 +1678,8 @@ private:
   bool nbmRecoverWithFrequency (Frequency frequency);   // riga tardiva per me nascosta dai filtri: solo finestra a destra
   DecodeOutputPlan::RoutingDecision nbmLateRouting (DecodedText const&) const;
   bool nbmLateShowRight (DecodedText const&) const;
+  bool nbmRightClosed () const;                         // voce 576: Frequenza RX non scrive (W&P armato, Best S+P in FT4)
+  bool nbmMineOnlyLeft (DecodedText const&) const;      // voce 576: per me, e Frequenza RX non la scrive
   QPointer<nbm::MshvEngine> m_nbmLateMshv;
   QStringList m_nbmLateMshvLines;
   QString m_nbmLateMshvUtc;
@@ -1686,6 +1691,7 @@ private:
   QPointer<QProcess> m_nbmLateDecProc;   // D10: jt9 di Decodium (IU8LMC, GPLv3), Qt6, in cartella separata
   qint64 m_nbmLateDecStartMs {0};
   int m_nbmLateDecSkip {0};
+  nbm::late::LateHour m_nbmLateHour;   // voce 516: periodi saltati e avvio dei processi, una riga all'ora
   // IC8TEM-Claude (4/12, log IK0NHT): errori di fila di Decodium, Decodium spento per la sessione,
   // stderr del primo errore gia' scritto nel registro
   int m_nbmLateDecFails {0};
@@ -1790,6 +1796,9 @@ private:
   bool m_nbmMaSlotLogging {false};
   QString m_nbmMaSplitFile;
   int m_nbmMaSplitCount {0};
+  QString m_nbmMaTxLines;       // voce 595: QSO divisi della Multi Answer come righe di wsjtx.log
+  QString m_nbmMaTxAttached;    // voce 595: quelle gia' in fondo a txLog
+  int m_nbmMaTxErased {0};      // voce 595: quante volte «Cancella il log TX» (una lettura partita prima non vale piu')
 
   QHash<QString, QString> m_nbmMaSlotRx;               // nel periodo: nominativo dello slot -> terza parola
   // IC8TEM-Claude (4/12, log 12:25 G3TKT): ultimo QSO registrato (da qualunque percorso) e quando:
@@ -2245,6 +2254,9 @@ private:
   void nbmLateSnapshot (int samples = 0);
   void nbmLateMaybeStart ();
   void nbmLateFinished ();
+  bool nbmLateDecodiumDue () const;   // voce 516: Decodium in questo periodo serve?
+  void nbmLateHourLog (bool closing);
+  bool nbmLateAlreadySeen (QString const& msg) const;
   void nbmLateShutdown ();   // voce 559: ferma i decoder tardivi alla chiusura
   void nbmLateNoteDecode (QString const& message);
   static std::array<QRegularExpression, 4> const& nbmDxCallRegex (QString const& call);   // voce 397 C5
@@ -2310,7 +2322,7 @@ private:
   QPointer<QAction> m_nbmEmeAct;
   bool m_nbmEmeStarting {false};
   QSet<QString> m_nbmRuleWarned;   // IC8TEM-Claude (7/12, voce 16): banda/modo gia' avvisati nella sessione
-  QString nbmActivityWriteExtract ();
+  QString nbmActivityWriteExtract (QStringList * unread);   // unread: file dei QSO che non si sono letti (voce 595)
   // IC8TEM-Claude (8/12): estratto ADIF della serata: chiede dove salvarlo e lo apre; false se annullato o vuoto
   bool nbmActivityExportExtract ();
   int nbmActivityDay () const;                 // giorno dell'attivita' (1 = lunedi' ... 7 = domenica), di serie 3
@@ -2732,11 +2744,11 @@ private:
   void nbmPcSuspending ();                    // Windows avvisa che il PC va in standby: TX ferma
   void nbmPcResumed (char const * how);       // risveglio: «Abilita TX» spento, radio e audio riaperti
   void nbmReopenAfterResume ();
-  // IC8TEM-Claude (22/12, voce 551): schede audio cercate per nome (sul Mac anche quella di trasmissione)
+  // IC8TEM-Claude (22/12, voci 551 e 571): schede audio cercate per nome, anche quella di trasmissione
   static QAudioDeviceInfo nbmPresentDevice (QAudioDeviceInfo const& saved, QAudio::Mode mode, bool * present);
   bool nbmReopenTxCard ();
   bool nbmTxAboutToStart () const;
-  bool m_nbmTxCardLost {false};               // scheda di trasmissione sparita (solo Mac): si cerca ogni 5 s
+  bool m_nbmTxCardLost {false};               // scheda di trasmissione sparita o da ricercare: si cerca ogni 5 s
   qint64 m_nbmTxCardCheckMs {0};
   nbm::resume::Detector m_nbmResume;
   qint64 m_nbmSuspendNoticeMs {0};            // avviso di standby gia' gestito (arriva a ogni finestra)

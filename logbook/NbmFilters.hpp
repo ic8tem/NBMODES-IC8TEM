@@ -222,14 +222,24 @@ namespace nbm
     bool hiddenByFilters {false};      // finestra Filtri: DXCC, quadrati, continenti (mai le righe alwaysShown)
     bool onlyForPounce {false};        // «solo per W&P e CQ: il primo (si vede tutto)»
     bool alwaysShown {false};          // per me o del DX in corso
+    bool mineOnlyLeft {false};         // per me, ma Frequenza RX non la scrive (mineOnlyLeft)
   };
   inline LineView lineView (LineFacts const& line)
   {
     if (line.keywordRejected) return LineView::Nowhere;
     if (line.onlyForPounce) return LineView::Everywhere;
     if (line.hiddenByFilters) return LineView::Nowhere;
-    if (line.hiddenByVisibility) return line.alwaysShown ? LineView::RxFrequencyOnly : LineView::Nowhere;
-    return LineView::Everywhere;
+    if (!line.hiddenByVisibility || line.mineOnlyLeft) return LineView::Everywhere;
+    return line.alwaysShown ? LineView::RxFrequencyOnly : LineView::Nowhere;
+  }
+
+  // IC8TEM-Claude (22/12, voce 576, revisione; regola della voce 114: i messaggi per me non si nascondono MAI): le scelte
+  // «Nascondi» tolgono da Attivita' di banda anche chi chiama me, perche' lo scrive Frequenza RX. Ma quella finestra e'
+  // chiusa mentre il W&P aspetta e con Best S+P armato in FT4 (rightClosed), e non prende un nominativo base fuori dalla
+  // frequenza RX (routedRight falso): allora la riga resta in Attivita' di banda. In Fox le due finestre hanno altri usi
+  inline bool mineOnlyLeft (bool forMe, bool routedRight, bool rightClosed, bool fox)
+  {
+    return forMe && !fox && (rightClosed || !routedRight);
   }
 }
 

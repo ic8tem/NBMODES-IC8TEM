@@ -41,6 +41,10 @@ module ft8_mod1
        lwidedxcsearch,lmultinst,lskiptx1,ltxing
   ! IC8TEM-Claude (20/12, voce 541, IC8TEM: «Scelta A»): casella «Abilita AP» (params%lft8apon) anche nel multithread
   logical(1) :: lapon=.true.
+  ! IC8TEM-Claude (22/12, voce 577): casella «AP storico» (params%nhint). Spenta, get_ft8_period_hint non da' niente e
+  ! ft8bvar non prova i messaggi sentiti nel periodo pari o dispari prima (FT8SD di JTDX). La tabella si riempie lo
+  ! stesso, cosi' riaccendendola riparte subito. Il kernel la scrive prima dei thread. Non tocca il DX in QSO.
+  logical(1) :: lheardhistory=.true.
   logical(1) idtone25_valid(25),idtone56_valid(56),idtone76_valid(76,nmaxthreads)
   logical(1) csyncsd_valid(nmaxthreads),csyncsdcq_valid(nmaxthreads)
 ! IC8TEM-Claude (16/12, voce 439, revisione 1.0): i modelli FT8SD li scrive tonesdvar e li leggono sync8dvar e
@@ -406,6 +410,7 @@ contains
     integer :: i,parity
 
     hint=ft8_period_hint()
+    if(.not.lheardhistory) return   ! voce 577
     if(even_interval) then
        history=>evencopy
        parity=1

@@ -20783,6 +20783,13 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
         <translation>Nel log non ci sono QSO della serata FT8 Activity.</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="20926"/>
+        <source>These files cannot be read: their QSOs are missing from the ADIF extract.
+%1</source>
+        <translation>Questi file non si possono leggere: i loro QSO mancano dall&apos;estratto ADIF.
+%1</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14225"/>
         <source>Save the ADIF extract to send (%1 QSO)</source>
         <translation>Salva l&apos;estratto ADIF da inviare (%1 QSO)</translation>
