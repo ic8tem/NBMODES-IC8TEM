@@ -300,6 +300,8 @@ Vedi «Disposizione della vista normale e schermi piccoli» nel capitolo **La fi
 - **La striscia «chi mi chiama» resta davvero 4 periodi** (voce 618, trovata in revisione). Con i filtri che nascondono
   molte righe spariva prima, a volte subito. Con **Riga vuota tra i periodi di decodifica** spenta non spariva più, e
   **Nuovo periodo in alto** non funzionava.
+- **Quadrati di 6 caratteri nei Filtri** (voce 644): «KN05AB» in **mostra solo** toglieva tutte le righe con un locatore,
+  anche quelle di KN05. Ora vale per tutto KN05.
 
 Vedi «Filtri» nel capitolo **Colori, notifiche e filtri**.
 
