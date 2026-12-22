@@ -23,6 +23,7 @@
 #include "logqso.h"   // IC8TEM-Claude 16/12, voce 443: foto della finestra Log QSO (NBM_GRAB_LOGQSO)
 #include "ui_mainwindow.h"
 #include "nbm_variant.h"   // IC8TEM-Claude 4/12: NBM_COLLAUDO (niente aggiornamenti, finestra Collaudo)
+#include "NbmApFilter.hpp"   // IC8TEM-Claude (22/12, voce 577): «AP storico» riacceso una volta sola
 #include "NbmBypass.hpp"          // IC8TEM-Claude 16/12, voce 399: Bypass in tutte le viste, mai insieme ai Filtri
 #include "NbmKeywordFilters.hpp"   // IC8TEM-Claude 8/12, voce 65: filtri a parole chiave nella finestra Filtri
 #include "NbmJtdxHighlight.hpp"    // 16/12: righe nominativi / locatori / paesi della vista JTDX, da evidenziare
@@ -4041,10 +4042,11 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       auto * ap = new QCheckBox {tr ("AP history"), c};
       ap->setObjectName (QStringLiteral ("nbmApHistoryBox"));   // voce 99: anche nel menu (Decodifica)
       ap->setToolTip (tr ("FT8: a priori decoding with the callsigns already heard (JTDX hint decoding)."));
-      ap->setChecked (m_settings->value ("NBM/ApHistory", true).toBool ());
+      // IC8TEM-Claude (22/12, voce 577): riaccesa una volta sola a chi l'aveva spenta quando non aveva effetto
+      ap->setChecked (nbm::loadApHistorySetting (*m_settings));
       m_hint = ap->isChecked ();
       connect (ap, &QCheckBox::toggled, this, [this] (bool on) {
-          m_settings->setValue ("NBM/ApHistory", on);
+          m_settings->setValue (nbm::apHistoryKey (), on);
           m_hint = on;
           LOG_INFO ("AP storico: " << (on ? "acceso" : "spento"));
         });
