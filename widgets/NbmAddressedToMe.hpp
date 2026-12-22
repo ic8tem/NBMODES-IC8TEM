@@ -8,6 +8,7 @@
 // delle decodifiche.
 
 #include <QColor>
+#include <QRegularExpression>
 #include <QString>
 #include <QStringList>
 
@@ -34,6 +35,22 @@ namespace nbm
     for (int i = 0; i < words.size (); ++i)
       if ((!i || words[i - 1].endsWith (';')) && addressBase (words[i]) == me) return true;
     return false;
+  }
+
+  // IC8TEM-Claude (22/12, voce 643): riga doppia di una DXpedition, o di MSHV con piu' stazioni insieme: in «A RR73; B <LUI>
+  // -10» l'RR73 e' per A e il rapporto per B. Rende la riga del decoder col solo messaggio per me («A LUI RR73» o «B LUI
+  // -10») e «?», «a7» e «(L)» nelle loro colonne; vuota se la riga non e' doppia o non e' per me
+  inline QString dualLineForMe (QString line, QString const& myCall)
+  {
+    if (!line.contains (QLatin1String (" RR73; "))) return {};
+    static QRegularExpression const dual {R"((\S+) RR73; (\S+) <([^<>\s]+)>(?: +([+-]\d\d))?)"};
+    auto const me = addressBase (myCall);
+    auto const m = dual.match (line);
+    if (me.isEmpty () || !m.hasMatch ()) return {};
+    bool const closing = addressBase (m.captured (1)) == me;
+    if (!closing && addressBase (m.captured (2)) != me) return {};
+    auto const text = m.captured (closing ? 1 : 2) + ' ' + m.captured (3) + ' ' + (closing ? QStringLiteral ("RR73") : m.captured (4));
+    return line.replace (m.capturedStart (), m.capturedLength (), text.leftJustified (m.capturedLength ()));
   }
 }
 

@@ -36,6 +36,26 @@ inline QString lateNorm (QString const& msg)
   return w.mid (0, 3).join (' ').remove ('<').remove ('>');
 }
 
+// IC8TEM-Claude (22/12, voci 642 e 643, registri di IK0NHT e di IC8TEM): vero se la parola i di una riga tardiva (w: le tre
+// parole di lateNorm) al suo posto non è un nominativo. Il filtro anti-falsi cerca negli elenchi ogni nominativo della riga;
+// guardava però la terza parola invece della seconda e buttava come «formato» i CQ direzionali («CQ DX MI7XHT IO64»), le
+// righe doppie delle DXpedition («SP2LQR RR73; SP9IML <...> -06») e gli scambi dei contest («K1ABC W9XYZ 3A EMA»).
+// Dopo «CQ DX», «RR73;» e «TU;» la terza parola deve essere un nominativo.
+// «CQ 253 ...» si scarta ancora: su 770.000 righe del decoder principale ce n'è una sola («CQ 250 W1AW/1»), e le due tardive
+// dei registri erano false («CQ 253 TI8AGV JK77», «CQ 018 RA9UFJ NI33»: RA9UFJ era lì davvero, ma chiamava «CQ RA9UFJ NO33»).
+inline bool notACallsign (QStringList const& w, int i)
+{
+  static QRegularExpression const direction {R"(^[A-Z]{1,4}$)"};
+  static QRegularExpression const third {
+    R"(^([A-R]{2}\d\d|R?[+-]\d\d|RR73|RRR|73|[A-Z]{1,4}|\d{1,2}[A-F]|5[2-9]9|5[2-9]\d{4})$)"};   // le ultime tre: Field Day, RTTY, VHF europei
+  auto const x = w.value (i);
+  if (!i) return x == QLatin1String ("CQ") || x == QLatin1String ("QRZ") || x == QLatin1String ("DE") || x == QLatin1String ("TU;");
+  bool const callIsThird = w.size () > 2 && (w[1] == QLatin1String ("RR73;")
+                                             || (w[0] == QLatin1String ("CQ") && direction.match (w[1]).hasMatch ()));
+  if (i == 1) return callIsThird;
+  return !callIsThird && w[0] != QLatin1String ("TU;") && third.match (x).hasMatch ();
+}
+
 struct BatchCount
 {
   int lines {0};   // righe del periodo uscite dalla fonte tardiva

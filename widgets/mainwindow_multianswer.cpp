@@ -56,6 +56,7 @@ extern "C" {
 #include "widgets/NbmMaLogic.hpp"   // IC8TEM-Claude (5/12, prove simulate): decisioni pure della coda e degli slot
 #include "widgets/NbmNoRigTx.hpp"   // voce 591
 #include "widgets/NbmTxSwitch.hpp"  // IC8TEM-Claude (8/12, voce 0): cambio della TX gia' in aria
+#include "widgets/NbmAddressedToMe.hpp"   // voce 643: dualLineForMe
 #include "widgets/NbmDxped.hpp"     // IC8TEM-Claude (16/12, voce 445): Multi Answer spenta col Fox
 #include "widgets/NbmLogGuard.hpp"   // IC8TEM-Claude (22/12, voce 624): guardia della MA con banda e modo
 
@@ -140,8 +141,12 @@ void MainWindow::nbmMaSet (bool on)
 // stale (6/12, IC8TEM: «le decodifiche lente puoi inserirle in coda sempre»): riga tardiva di un periodo che la MA ha
 // gia' superato (fonte lenta finita dopo la decodifica del periodo seguente). Prima si scartava; ora va solo in coda:
 // non cambia il periodo della MA, ne' gli slot, ne' le risposte del periodo (m_nbmMaSlotRx, m_nbmMaToMe)
-void MainWindow::nbmMaCollect (DecodedText const& d, bool stale)
+void MainWindow::nbmMaCollect (DecodedText const& line, bool stale)
 {
+  // IC8TEM-Claude (22/12, voce 643): riga doppia, «IC8TEM RR73; SP9IML <EA8XYZ> -06». Prima chi chiamava era la seconda parola, e
+  // in coda andava la stazione «RR73;»; l'RR73 e il rapporto di EA8XYZ non arrivavano mai allo slot
+  auto const dual = nbm::dualLineForMe (line.string (), m_config.my_callsign ());
+  DecodedText const d {dual.isEmpty () ? line : DecodedText {dual}};
   auto const period = nbm::ma::periodKey (d.string ());   // voce 196: anche «hhmm» del Q65-60/120/300
   if (!stale && period != m_nbmMaPeriod)
     {
