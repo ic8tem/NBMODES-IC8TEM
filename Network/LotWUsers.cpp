@@ -370,6 +370,11 @@ bool LotWUsers::user (QString const& call) const
   return false;
 }
 
+bool LotWUsers::busy () const
+{
+  return m_->loading_ || m_->download_active_;
+}
+
 int LotWUsers::size () const
 {
   return m_->last_uploaded_ ? m_->last_uploaded_->size () : 0;
