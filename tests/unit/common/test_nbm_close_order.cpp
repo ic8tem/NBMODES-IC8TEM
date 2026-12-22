@@ -113,6 +113,22 @@ private Q_SLOTS:
               "lo stop di un Tune acceso passa sempre");
   }
 
+  // voce 650: a un cambio di profilo completo prima vanno a log i QSO in sospeso (voci 585, 621 e 622) e si scrivono le impostazioni,
+  // poi si prendono le righe a video e le code di invio per la finestra nuova; mai in una chiusura vera
+  void profileSwitchLogsFirst ()
+  {
+    auto const close = body (source ("widgets/mainwindow.cpp"), QStringLiteral ("void MainWindow::closeEvent"));
+    int const take = close.indexOf (QStringLiteral ("restarting ()) nbmFullTake ()"));
+    QVERIFY (take > 0);
+    QCOMPARE (close.count (QStringLiteral ("nbmFullTake ()")), 1);
+    QVERIFY2 (close.lastIndexOf (QStringLiteral ("nbmLogHeldQsosNow ()")) < take, "prima i QSO in sospeso");
+    QVERIFY2 (close.indexOf (QStringLiteral ("nbmTxOffNow ()")) < take, "TX giu' molto prima");
+    QVERIFY2 (close.indexOf (QStringLiteral ("writeSettings ()")) < take, "le impostazioni del profilo che si lascia sono gia' scritte");
+    QVERIFY2 (take < close.indexOf (QStringLiteral ("finished ()")), "la finestra nuova nasce dopo");
+    // niente domanda «vuoi uscire?»: il profilo l'ha appena scelto l'operatore
+    QVERIFY (close.contains (QStringLiteral ("|| m_nbmSwitchByProgram) m_nbmExitConfirmed = true")));
+  }
+
   // voce 625: nessun risultato dell'importazione o della guardia preso senza protezione
   void backgroundResultsAreSafe ()
   {
