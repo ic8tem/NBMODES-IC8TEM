@@ -2705,6 +2705,7 @@ private:
   // IC8TEM-Claude (22/12, voce 560, IW1DQS): ADIF di un altro programma, dal menu e come proposta a chi parte senza log
   // IC8TEM-Claude (22/12, voce 517): in un thread a parte; done gira nella finestra a importazione finita (anche fallita)
   void nbmImportQsosFrom (int kind, QString const& path, std::function<void ()> done = {});   // kind: nbm::ImportKind
+  void nbmLogGuardFromTail ();   // voce 512: guardie dei doppioni dalla coda del log, all'avvio
   void nbmImportStopAndWait ();   // voce 517: alla chiusura, l'importazione smette prima di scrivere
   void nbmOtherAdifWindow (bool proposal, QWidget * over = nullptr);
   void nbmReinitWizard ();   // #18 riconfigurazione guidata a step         // 0 QLog, 1 Log4OM, 2 ADIF   // test di collaudo automatici (log verboso)

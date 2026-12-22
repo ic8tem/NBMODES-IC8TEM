@@ -1,5 +1,10 @@
 #include "mainwindow.h"
 #include "logbook/NbmMaLogFile.hpp"   // IC8TEM-Claude (22/12, voce 553)
+#include "logbook/NbmLogTail.hpp"     // IC8TEM-Claude (22/12, voce 512)
+#include "logbook/NbmAdifReserve.hpp"
+#include <QDir>
+#include <QFutureWatcher>
+#include <QtConcurrent/QtConcurrentRun>
 #include "NbmLocatorVote.hpp"
 #include "NbmFsk441Seq.hpp"   // IC8TEM-Claude (10/12, voce 148)
 #include "ui_mainwindow.h"
@@ -470,4 +475,43 @@ void MainWindow::showNextLogQso ()
 void MainWindow::on_logQSOButton_clicked ()
 {
   scheduleLogQso (false);
+}
+
+// IC8TEM-Claude (22/12, voce 512, zone oscure del 18/12, IC8TEM: «QSO doppio dopo un riavvio»): le guardie dei doppioni
+// (10 minuti e Multi Answer) stanno solo in memoria e si svuotavano a ogni avvio: chi richiudeva e riapriva NBMODES subito
+// dopo un QSO lo registrava di nuovo al 73 o all'RR73 ripetuto dall'altro. All'avvio si leggono, in un thread a parte, solo
+// le code (256 KiB) del log ADIF, del file di riserva (voce 496) e dell'ultimo file della Multi Answer col log diviso
+// (voce 553): i QSO degli ultimi 10 minuti tornano nelle guardie. Log da centinaia di MB: mai il file intero
+void MainWindow::nbmLogGuardFromTail ()
+{
+  auto const log = m_config.adif_log_file_path ();
+  auto const ma = nbm::malog::folder (log);
+  auto const reserve = nbm::adifreserve::reservePath (log);
+  using Qsos = QVector<nbm::logtail::RecentQso>;
+  auto * watch = new QFutureWatcher<Qsos> {this};
+  connect (watch, &QFutureWatcherBase::finished, this, [this, watch] {
+      auto const qsos = watch->result ();
+      watch->deleteLater ();
+      if (qsos.isEmpty ()) return;
+      auto const mine = m_nbmProfGuardCall.isEmpty () ? m_config.my_callsign () : m_nbmProfGuardCall;
+      // banda come in scheduleLogQso (Bands::find della frequenza), cosi' la chiave e' la stessa
+      int const n = nbm::logtail::seedGuards (qsos, mine, [this] (nbm::logtail::RecentQso const& q) {
+          return q.freqMHz > 0 ? m_config.bands ()->find (Frequency (std::llround (q.freqMHz * 1e6))) : QString {};
+        }, m_nbmLogGuard, m_nbmMaLogged);
+      if (n) LOG_INFO ("Guardia dei doppioni dopo l'avvio: " << n << " QSO degli ultimi 10 minuti ritrovati in fondo al log");
+    });
+  watch->setFuture (QtConcurrent::run ([log, ma, reserve] {
+      Qsos all;
+      QStringList files {log, reserve};
+      auto const split = QDir {ma}.entryList ({QStringLiteral ("multianswer_*.adi")}, QDir::Files, QDir::Name);
+      if (!split.isEmpty ()) files << QDir {ma}.filePath (split.last ());   // il nome ha l'ora d'inizio: l'ultimo e' il piu' nuovo
+      auto const now = QDateTime::currentMSecsSinceEpoch ();
+      for (auto const& file : files)
+        {
+          bool fromStart = false;
+          auto const tail = nbm::logtail::readTail (file, nbm::logtail::kTailBytes, &fromStart);
+          if (!tail.isEmpty ()) all += nbm::logtail::recentQsos (tail, fromStart, now, nbm::logguard::kWindowMs);
+        }
+      return all;
+    }));
 }

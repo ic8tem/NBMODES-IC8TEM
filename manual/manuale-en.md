@@ -4326,6 +4326,8 @@ The **File › Log** menu also has a few items taken from MSHV:
 
 To import a whole log from another program use **File › Log › Import QSOs**. The import works in the background: decoding and TX go on, the menu stays disabled and the status bar shows where the QSOs come from until the summary appears. With a QSO in progress or **Enable TX** on, NBMODES asks first. A QSO logged meanwhile stays in the log; if you close the program halfway, the import stops without writing anything.
 
+The double-QSO protection (same callsign, band and mode logged automatically only once in 10 minutes) also works after a restart: at start-up NBMODES reads only the end of the log (also of the Multi Answer file with the separate log) and finds the QSOs of the last 10 minutes again.
+
 ### Options for the logged QSO
 
 In *Settings › Reporting*, **Logging** box:
