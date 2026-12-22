@@ -2811,6 +2811,7 @@ private:
   void nbmResumeRxAudio ();
   QAudioDeviceInfo nbmPresentDevice (QAudio::Mode mode, bool * present);
   bool nbmReopenTxCard ();
+  void nbmCheckTxCard ();                     // sparita o numeri cambiati: si cerca di nuovo (ogni 5 s e subito prima del PTT)
   bool nbmTxAboutToStart () const;
   bool m_nbmTxCardLost {false};               // scheda di trasmissione sparita o da ricercare: si cerca ogni 5 s
   bool m_nbmRxByName {false};                 // scheda in errore o assente: la prossima apertura la cerca per nome

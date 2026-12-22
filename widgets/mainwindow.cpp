@@ -10993,6 +10993,7 @@ void MainWindow::guiUpdate()
       setBestSPArmed (false);
       //### Allow late starts
       icw[0]=m_ncw;
+      nbmCheckTxCard ();   // voce 608: mai da un'altra scheda, nemmeno se i numeri di Windows sono appena cambiati
       g_iptt = 1;
       m_nbmTxStartedLate = nbmLateClick;   // voce 555
       m_nbmTxClickPeriod = -1;
@@ -12208,6 +12209,7 @@ bool MainWindow::startTx2()
   // IC8TEM-Claude (11/12, revisione voce 212): stesso avvio diretto (JTTY, PTT a VOX): anche il blocco della TX fra
   // istanze, che altrimenti si controlla solo in guiUpdate
   if (g_iptt == 0 && !nbmTxLockOk ()) return false;
+  if (g_iptt == 0) nbmCheckTxCard ();   // voce 608, stesso avvio diretto
   if (!m_config.radio_mode_ready () && (g_iptt != 1 || m_config.radio_mode_yielded ()))
     {
       LOG_WARN ("TX: audio non avviato, la radio non e' pronta (controllo del modo in corso o ceduto)");

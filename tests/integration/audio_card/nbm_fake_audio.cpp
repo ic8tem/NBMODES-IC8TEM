@@ -1,8 +1,9 @@
 // NBMODES-IC8TEM - schede audio finte per le prove (GPLv3)
 // IC8TEM-Claude (22/12, voci 571 e 593): plugin audio di Qt caricato da NBMODES vero (QT_PLUGIN_PATH). Le schede stanno in un
 // file che la prova riscrive (NBM_FAKE_AUDIO), una per riga: «in 3 USB Audio CODEC», «out 5 USB Audio CODEC»; «guasto 3» = la
-// scheda d'ingresso numero 3 da' un errore. Come su Windows (sorgente di Qt 5.15) la scheda si apre per NUMERO, il nome non
-// conta, e un cavo staccato non da' errori: i dati si fermano e basta. Ogni elenco letto e ogni scheda aperta va nel
+// scheda d'ingresso numero 3 da' un errore, «muta 3» = si apre ma non manda niente (codec USB bloccato). Come su Windows
+// (sorgente di Qt 5.15) la scheda si apre per NUMERO, il nome non conta, e un cavo staccato non da' errori: i dati si fermano
+// e basta. Ogni elenco letto e ogni scheda aperta va nel
 // registro (NBM_FAKE_LOG), insieme al riquadro rosso e alle finestre che compaiono. NBM_FAKE_CMD: comandi della prova alla
 // finestra principale, uno per riga. Nessuna scheda vera viene toccata.
 #include <QtMultimedia/qaudiosystem.h>
@@ -64,6 +65,12 @@ namespace
     return cards;
   }
 
+  bool isThere (QAudio::Mode mode, QString const& name)
+  {
+    for (auto const& card : cardsNow (mode)) if (card.name == name) return true;
+    return false;
+  }
+
   // la scheda che ha questo numero adesso; vuoto = nessuna
   QString nameAt (QAudio::Mode mode, int number)
   {
@@ -120,9 +127,9 @@ public:
   void start (QIODevice * sink) override
   {
     sink_ = sink;
-    auto const name = nameAt (QAudio::AudioInput, number_);
-    note (QStringLiteral ("RX APERTA %1 %2").arg (number_).arg (name.isEmpty () ? QStringLiteral ("(nessuna)") : name));
-    if (name.isEmpty ())
+    name_ = nameAt (QAudio::AudioInput, number_);
+    note (QStringLiteral ("RX APERTA %1 %2").arg (number_).arg (name_.isEmpty () ? QStringLiteral ("(nessuna)") : name_));
+    if (name_.isEmpty ())
       {
         become (QAudio::StoppedState, QAudio::OpenError);
         return;
@@ -167,16 +174,17 @@ public:
 private:
   void deliver ()
   {
-    if (linesOf ("NBM_FAKE_AUDIO").contains (QStringLiteral ("guasto %1").arg (number_)))
+    auto const lines = linesOf ("NBM_FAKE_AUDIO");
+    if (lines.contains (QStringLiteral ("guasto %1").arg (number_)))
       {
         note (QStringLiteral ("RX GUASTO %1").arg (number_));
         timer_.stop ();
         become (QAudio::StoppedState, QAudio::IOError);
         return;
       }
-    auto const name = nameAt (QAudio::AudioInput, number_);
-    if (name.isEmpty ()) return;
-    if (first_) note (QStringLiteral ("RX AUDIO %1 %2").arg (number_).arg (name));
+    // una scheda gia' aperta resta quella, anche se i numeri cambiano
+    if (lines.contains (QStringLiteral ("muta %1").arg (number_)) || !isThere (QAudio::AudioInput, name_)) return;
+    if (first_) note (QStringLiteral ("RX AUDIO %1 %2").arg (number_).arg (name_));
     first_ = false;
     QByteArray block (8192, '\0');
     auto * samples = reinterpret_cast<qint16 *> (block.data ());
@@ -198,6 +206,7 @@ private:
   }
 
   int number_;
+  QString name_;               // la scheda che aveva quel numero quando si e' aperta
   QTimer timer_ {this};
   QIODevice * sink_ {nullptr};
   QAudioFormat format_;
@@ -288,6 +297,13 @@ private:
     auto const commands = linesOf ("NBM_FAKE_CMD");
     if (done_ >= commands.size ()) return;
     auto const words = commands.at (done_).split (QLatin1Char (' '));
+    if (qobject_cast<QMessageBox *> (modal))
+      {
+        // un avviso sopra le Impostazioni (la radio finta che non risponde): si chiude, e il comando aspetta la sua finestra
+        note (QStringLiteral ("AVVISO chiuso"));
+        QTimer::singleShot (0, modal, &QWidget::close);
+        return;
+      }
     bool const ok = QLatin1String ("ok") == words.at (0);
     if (ok || QLatin1String ("annulla") == words.at (0))
       {
@@ -328,11 +344,13 @@ private:
                 return;
               }
           }
-        else if (QLatin1String ("clic") == words.at (0))
+        else if (QLatin1String ("clic") == words.at (0) || QLatin1String ("accendi") == words.at (0))
           {
             if (auto * button = top->findChild<QAbstractButton *> (words.value (1)))
               {
-                QTimer::singleShot (0, button, &QAbstractButton::click);
+                // accendi: solo se e' spento
+                if (QLatin1String ("clic") == words.at (0) || !button->isChecked ())
+                  QTimer::singleShot (0, button, &QAbstractButton::click);
                 return;
               }
           }
