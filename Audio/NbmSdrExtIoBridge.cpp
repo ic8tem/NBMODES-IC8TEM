@@ -81,8 +81,9 @@ namespace nbm
         SetEvent (wake_.get ());
         thread_.join ();
         command_.reset ();             // se non sapeva ancora di dover chiudere, lo capisce da qui
-        // anche quello che stava partendo proprio adesso: un secondo per chiudersi bene lo ha sempre
-        if (!process_ || WaitForSingleObject (process_.get (), DWORD (std::max<qint64> (1000, ms - t.elapsed ()))) == WAIT_OBJECT_0) return;
+        // anche quello che stava partendo proprio adesso: lui un secondo per chiudersi bene lo ha comunque
+        qint64 const left = std::max<qint64> (process ? 0 : 1000, ms - t.elapsed ());
+        if (!process_ || WaitForSingleObject (process_.get (), DWORD (left)) == WAIT_OBJECT_0) return;
         LOG_WARN ("ExtIO: la DLL non si chiude dopo " << ms << " ms, chiudo il ponte");
         TerminateProcess (process_.get (), 3);
         WaitForSingleObject (process_.get (), 500);
