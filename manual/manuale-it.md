@@ -1873,6 +1873,7 @@ l'Elecraft K4). Il limite si azzera quando muovi tu il Vol TX o fai la taratura 
 Capita: la radio si spegne, il cavo USB si scollega, un altro programma prende la porta. NBMODES si comporta così:
 
 - **Si ricollega da solo**, senza finestre: un tentativo ogni 5 s per il primo minuto, poi uno ogni 30 s. Mai durante la trasmissione, e non mentre le Impostazioni sono aperte.
+- **Radio spenta all'avvio** (dalla 1.13): se la radio non risponde, dopo qualche secondo il **Monitor** si accende lo stesso: cascata e decodifiche funzionano. Finché la radio non risponde NBMODES non le manda nessun comando e non segnala spot; quando si collega torna tutto normale. Il Monitor resta spento se hai scelto «Monitor spento all'avvio» nelle Impostazioni, se l'audio arriva dal TCI, in Echo e in FreqCal, o se hai già premuto **Monitor** o **Stop**. Se provi a trasmettere, il riquadro rosso dice «Trasmissione non partita: radio non collegata».
 - Nella finestra principale compare il riquadro rosso «Errore di controllo rig» con il motivo e la frase «NBMODES si ricollega da solo ogni 5 s; la trasmissione resta spenta finché non la riabiliti. Dopo il primo minuto riprova ogni 30 s.» Il riquadro ha i collegamenti **Impostazioni**, **Cerca impostazioni CAT...** e (dalla 1.11.0) **Dettagli**, che apre gli ultimi messaggi di Hamlib (anche nel registro dettagliato) oppure dice «Hamlib non ha dato altri dettagli.».
 - Dalla 1.11.0 il riquadro mostra dell'errore di Hamlib solo la frase finale, quella che serve. Se la porta è occupata («Access denied» o porta già aperta) aggiunge: «La porta della radio è tenuta da un altro programma, o da una copia di NBMODES che non si è chiusa: stacca per qualche secondo il cavo USB della radio (oppure riavvia Windows).»
 - **Radio ferma dentro il driver** (dalla 1.11.0): a volte il collegamento resta appeso dentro il driver della porta e la radio non riceve più i comandi. NBMODES controlla ogni 5 secondi; se dopo 45 secondi la radio non ha ancora risposto, compare il riquadro e un messaggio nella barra di stato: «La radio non risponde: il collegamento è fermo da … s dentro il driver della sua porta, quindi i cambi di banda e di frequenza non le arrivano. Stacca per qualche secondo il cavo USB della radio (oppure spegnila e riaccendila): NBMODES si ricollega da solo.» Quando torna: «La radio risponde di nuovo.»
@@ -4779,6 +4780,9 @@ chiave non compare mai nei messaggi.
 
 - **Segnalare chi senti**: *Impostazioni › Segnalazione*, **Abilita rilevamento PSK Reporter**. Con `--test-mode` non
   parte nessuno spot.
+  Se usi il CAT, gli spot partono solo quando la radio ha risposto e ha dato la sua frequenza: con la radio spenta o
+  scollegata NBMODES non segnala nulla, per non mandare la frequenza dell'ultima volta. Appena la radio si collega può
+  saltare circa un periodo. Vale anche per WSPRnet. Senza CAT (radio **None**) conta la banda che scegli tu.
 - **Mappa PSK Reporter** (in fondo al menu **Strumenti**): apre nel browser la mappa di chi ha ascoltato il tuo
   nominativo negli ultimi 15 minuti, sulla banda e sul modo attuali. Serve il nominativo nelle Impostazioni.
 - **Accessori › Finestre › Chi mi ascolta (PSK Reporter)…**: la tabella dei paesi che ti hanno ricevuto nell'ultima mezz'ora;

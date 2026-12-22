@@ -26,6 +26,7 @@ struct Harness
   JttyReceiveLine::Options display;
   Controller::EchoOptions echo {true, false};
   bool reporting {true};
+  Radio::Frequency reportedFrom {0};
   QStringList trace, echoes, logs;
   QVector<DecodeOperatingContext> logContexts;
   QVector<Controller::Spot> spots;
@@ -54,7 +55,7 @@ struct Harness
     inputs.display = [this] { event ("display"); return display; };
     inputs.selection = [this] { event ("selection"); return selection; };
     inputs.echo = [this] { event ("echo-options"); return echo; };
-    inputs.reporting = [this] { event ("reporting"); return reporting; };
+    inputs.reporting = [this] (DecodeOperatingContext const& context) { event ("reporting"); reportedFrom = context.periodFrequency; return reporting; };
     effects.reviewHeading = [this] (Pane pane) {
       auto& document = pane == Pane::All ? all : qso;
       QTextCursor cursor {&document};
@@ -205,6 +206,7 @@ private slots:
     QCOMPARE (h.logContexts.front ().myCall, QString {"N0ME"});
     QCOMPARE (h.logs.front (), QString {"1501  -3  CQ K1ABC FN42"});
     QCOMPARE (h.presentations.last ().startUtc, h.reception.displayAnchor.addSecs (9));
+    QCOMPARE (h.reportedFrom, Radio::Frequency {14078000});   // voce 579: si decide sul contesto della riga, non su quello di adesso
     QCOMPARE (h.spots.size (), 1);
     auto const& spot = h.spots.front ();
     QCOMPARE (spot.sender, QString {"K1ABC"});

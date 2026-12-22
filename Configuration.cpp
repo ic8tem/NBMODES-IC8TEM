@@ -270,6 +270,7 @@
 #include "Transceiver/NbmRigPower.hpp"   // voce 413
 #include "Transceiver/NbmCatWatch.hpp"   // IC8TEM-Claude (17/12, voce 479)
 #include "Transceiver/NbmCatTiming.hpp"   // IC8TEM-Claude (22/12, voce 556): durata di ogni passaggio dell'apertura
+#include "widgets/NbmSpotGate.hpp"       // IC8TEM-Claude (22/12, voce 579): spot solo con una frequenza vera
 #include "widgets/NbmGuiWatch.hpp"       // IC8TEM-Claude (17/12, voce 487): PTT chiesto e arresto della radio
 #include "Transceiver/NbmRigShare.hpp"   // IC8TEM-Claude (17/12, voce 485): una radio, un solo NBMODES
 #include "widgets/NbmTciRelay.hpp"         // IC8TEM-Claude (19/12, voce 525): porta del server TCI per gli altri programmi
@@ -1317,6 +1318,7 @@ private:
   TransceiverFactory::ParameterPack saved_rig_params_;
   TransceiverFactory::Capabilities::PortType last_port_type_;
   bool rig_is_dummy_;
+  bool rig_answered_ {false};   // voce 579: la radio ha dato una frequenza da quando e' stata aperta
   RigFrequency::Ranges rig_tuning_ranges_;
   bool rig_ranges_known_ {false};      // set by the rig's own online update
   bool rig_ranges_fixed_ {false};      // tests only: ranges set by hand
@@ -1683,6 +1685,10 @@ bool Configuration::progressBar_red () const {return m_->progressBar_red_;}
 bool Configuration::spot_to_psk_reporter () const
 {
   // rig must be open and working to spot externally
+  return rig_frequency_known () && m_->spot_to_psk_reporter_;   // voce 579: prima bastava il tentativo di collegamento
+}
+bool Configuration::psk_reporter_open () const
+{
   return is_transceiver_online () && m_->spot_to_psk_reporter_;
 }
 bool Configuration::psk_reporter_tcpip () const {return m_->psk_reporter_tcpip_;}
@@ -2013,6 +2019,12 @@ void Configuration::enable_calibration (bool on)
 bool Configuration::is_transceiver_online () const
 {
   return m_->rig_active_;
+}
+
+bool Configuration::rig_frequency_known () const
+{
+  return nbm::spotgate::rigFrequencyKnown (m_->rig_active_, m_->rig_is_dummy_, m_->rig_answered_,
+                                           !m_->is_tci_ && cat_thread_stuck ());
 }
 
 void Configuration::outgoing_dials (Frequency * rx, Frequency * tx) const
@@ -10022,6 +10034,7 @@ bool Configuration::impl::can_control_rig (char const * command) const
 
 void Configuration::impl::mark_rig_offline ()
 {
+  rig_answered_ = false;   // voce 579
   cached_rig_state_.online (false);
   cached_rig_state_.ptt (false);
   cached_rig_state_.tune (false);
@@ -10804,6 +10817,13 @@ void Configuration::impl::handle_transceiver_update (TransceiverState const& sta
   // pass on to clients if current command is processed
   if (sequence_number == transceiver_command_number_)
     {
+      // IC8TEM-Claude (22/12, voce 579): non cached_rig_state_.online (), che ogni comando mette vero anche se la radio
+      // non ha mai risposto. Il TCI puo' dirsi in linea a meta' apertura (voce 556): si aspetta la fine. Senza frequenza
+      // (rigctld con la radio spenta risponde 0 Hz) non vale
+      nbm::cat::OpenTiming::Step step;
+      qint64 elapsed;
+      if (rig_active_ && state.online () && state.frequency ()
+          && !nbm::cat::openTiming ().progress (&step, &elapsed)) rig_answered_ = true;
       TransceiverState reported_state {state};
       // take off calibration & offset
       reported_state.frequency (frequency_adapter_.decode (RigFrequency::Path::Rx, reported_state.frequency ()));

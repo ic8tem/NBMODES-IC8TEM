@@ -37,7 +37,7 @@ public:
     std::function<JttyReceiveLine::Options()> display;
     std::function<Selection()> selection;
     std::function<EchoOptions()> echo;
-    std::function<bool()> reporting;
+    std::function<bool(DecodeOperatingContext const&)> reporting;   // voce 579: con la frequenza della riga
   };
 
   struct Spot {

@@ -1727,6 +1727,7 @@ reset when you move Vol TX yourself or do the ALC calibration.
 It happens: the radio switches off, the USB cable comes loose, another program takes the port. NBMODES behaves like this:
 
 - **It reconnects by itself**, with no dialogs: one attempt every 5 s for the first minute, then one every 30 s. Never during transmission, and not while the Settings are open.
+- **Radio off at start** (since 1.13): if the radio does not answer, after a few seconds **Monitor** turns on anyway: waterfall and decodes work. Until the radio answers NBMODES sends it no commands and reports no spots; once it connects everything is back to normal. Monitor stays off if you chose «Monitor off at startup» in the Settings, if the audio comes from TCI, in Echo and in FreqCal, or if you have already pressed **Monitor** or **Stop**. If you try to transmit, the red box says «Transmission not started: the radio is not connected».
 - In the main window the red box «Rig Control Error» appears with the reason and the sentence «NBMODES reconnects by itself every 5 s; transmission stays off until you enable it again. After the first minute it tries every 30 s.» The box has the links **Settings**, **Find CAT settings...** and (since 1.11.0) **Details**, which opens the last Hamlib messages (also in the detailed log) or says «Hamlib gave no further details.».
 - Since 1.11.0 the box shows only the last sentence of the Hamlib error, the one that matters. If the port is busy («Access denied» or port already open) it adds: «The radio's port is held by another program, or by a copy of NBMODES that did not close: unplug the radio's USB cable for a few seconds (or restart Windows).»
 - **Radio stuck inside the driver** (since 1.11.0): sometimes the connection stays stuck inside the driver of the port and the radio no longer receives the commands. NBMODES checks every 5 seconds; if after 45 seconds the radio has still not answered, the box and a message in the status bar appear: «The radio does not answer: the connection has been blocked inside the driver of its port for … s, so band and frequency changes cannot reach it. Unplug the radio's USB cable for a few seconds (or switch the radio off and on): NBMODES reconnects by itself.» When it is back: «The radio answers again.»
@@ -4444,6 +4445,9 @@ messages.
 
 - **Reporting who you hear**: *Settings › Reporting*, **Enable PSK Reporter Spotting**. With `--test-mode` no spot is
   sent.
+  With CAT control, spots are sent only once the radio has answered and given its frequency: with the radio off or
+  disconnected NBMODES reports nothing, so that it does not send the frequency used last time. Right after the radio
+  connects it may skip about one period. The same applies to WSPRnet. Without CAT (rig **None**) the band you choose counts.
 - **PSK Reporter map** (at the bottom of the **Tools** menu): opens in the browser the map of who has heard your callsign
   in the last 15 minutes, on the current band and mode. You need your callsign in the Settings.
 - **Accessories › Windows › Who hears me (PSK Reporter)…**: the table of the countries that received you in the last half

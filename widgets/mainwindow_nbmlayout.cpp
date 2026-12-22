@@ -7380,7 +7380,7 @@ void MainWindow::nbmRefreshMockup ()
     {
       auto const lotw = m_config.lotw_users ().size ();
       QString text = tr ("PSK %1 · LoTW %2")
-        .arg (m_config.spot_to_psk_reporter () ? tr ("on") : tr ("off"))
+        .arg (m_config.spot_to_psk_reporter_setting () ? tr ("on") : tr ("off"))
         .arg (lotw ? tr ("%L1 users").arg (lotw) : tr ("not loaded")).toHtmlEscaped ();
       // IC8TEM-Claude (7/12, voce 30): errori di rete qui, con l'ora, l'ultimo invio riuscito e «Riconnetti»
       for (auto it = m_nbmNetIssues.cbegin (); it != m_nbmNetIssues.cend (); ++it)
@@ -7394,7 +7394,7 @@ void MainWindow::nbmRefreshMockup ()
       if (!m_nbmNetIssues.isEmpty ()) text += QStringLiteral (" &nbsp;<a href=\"reconnect\">%1</a>").arg (tr ("Reconnect").toHtmlEscaped ());
       if (mk.statusNet->text () != text) mk.statusNet->setText (text);
       mk.statusNet->setToolTip (tr ("PSK Reporter %1 · LoTW %2")
-                                .arg (m_config.spot_to_psk_reporter () ? tr ("on") : tr ("off"))
+                                .arg (m_config.spot_to_psk_reporter_setting () ? tr ("on") : tr ("off"))
                                 .arg (lotw ? tr ("updated (%1 users)").arg (lotw) : tr ("not loaded")));
     }
   if (mk.statusDoppler)
@@ -7478,14 +7478,14 @@ void MainWindow::nbmRefreshMockup ()
             QString text = tr ("No audio has arrived from %2 for %1 s. Check the input in Settings › Audio and that the radio or the virtual cable is sending audio.").arg ((now - last) / 1000).arg (source);
             if (soundcard) text += QStringLiteral ("\n") + tr ("NBMODES restarts the sound card by itself every 5 s.");
             if (!txOff.isEmpty ()) text += QStringLiteral ("\n") + txOff;
-            nbmShowError (tr ("No receive audio"), text);
+            nbmShowErrorBesideCat ("audio", tr ("No receive audio"), text);   // voce 572: senza coprire il guasto del CAT
           }
       }
     else if (mk.noAudioWarned)
       {
         mk.noAudioWarned = false;
         LOG_INFO ("Audio in ricezione tornato");
-        if (mk.errorBanner && mk.errorBanner->text ().contains (tr ("No receive audio"))) mk.errorBanner->hide ();
+        nbmClearErrorBesideCat ("audio");
       }
   }
 }
@@ -7522,6 +7522,7 @@ void MainWindow::nbmCatReconnectStart (QString const& reason)
                 "Is another program (Ham Radio Deluxe, Log4OM, N1MM...) using the radio's port?") + QStringLiteral ("\n");
   text += tr ("NBMODES reconnects by itself every 5 s; transmission stays off until you enable it again.")
     + QLatin1Char (' ') + tr ("After the first minute it tries every 30 s.");
+  nbmAudioWarningAgain ();   // voce 572
   nbmShowError (tr ("Rig Control Error"), text);
   if (m_nbmMock && m_nbmMock->errorBanner)
     {
@@ -7543,7 +7544,10 @@ void MainWindow::nbmCatReconnectDone ()
   LOG_INFO ("CAT: radio di nuovo collegata dopo " << n << " tentativi automatici ("
             << m_nbmCatReconnect.lastDownMs () / 1000 << " s senza CAT)");
   if (m_nbmMock && m_nbmMock->errorBanner && m_nbmMock->errorBanner->text ().contains (tr ("Rig Control Error")))
-    m_nbmMock->errorBanner->hide ();
+    {
+      nbmAudioWarningAgain ();   // voce 572
+      m_nbmMock->errorBanner->hide ();
+    }
 }
 
 void MainWindow::nbmReconnectTick ()
@@ -7584,9 +7588,9 @@ void MainWindow::nbmReconnectTick ()
           m_nbmAudioReconnect.restored (now);
           LOG_INFO ("Scheda audio: audio di nuovo in arrivo dopo " << n << " riavvii automatici ("
                     << m_nbmAudioReconnect.lastDownMs () / 1000 << " s)");
+          nbmClearErrorBesideCat ("audio");   // voce 572
           if (m_nbmMock && m_nbmMock->errorBanner
-              && (m_nbmMock->errorBanner->text ().contains (tr ("No receive audio"))
-                  || m_nbmMock->errorBanner->text ().contains (tr ("Error in Sound Input"))))
+              && m_nbmMock->errorBanner->text ().contains (tr ("Error in Sound Input")))
             m_nbmMock->errorBanner->hide ();
         }
       else if (!soundcard || !m_monitoring || m_diskData || m_closing)
@@ -8100,6 +8104,56 @@ void MainWindow::nbmShowError (QString const& title, QString const& text)
                                          t.toHtmlEscaped ().replace ('\n', "<br>"),
                                          tr ("close")));
   m_nbmMock->errorBanner->show ();
+}
+
+// IC8TEM-Claude (22/12, voce 572): il riquadro rosso e' uno solo. Se mostra il guasto del CAT, con i suoi collegamenti, un
+// altro avviso si aggiunge sotto invece di coprirlo; se no e' un avviso normale. La stessa chiave non si ripete.
+bool MainWindow::nbmCatErrorShown (QString const& html) const
+{
+  return html.contains (QStringLiteral ("<b>%1</b>").arg (tr ("Rig Control Error").toHtmlEscaped ()));
+}
+
+// il riquadro sta per essere coperto o nascosto con dentro «nessun audio»: se l'audio manca ancora, l'avviso ritorna
+void MainWindow::nbmAudioWarningAgain ()
+{
+  if (m_nbmMock && m_nbmMock->errorBanner && m_nbmMock->errorBanner->text ().contains (QStringLiteral ("<!--audio-->")))
+    m_nbmMock->noAudioWarned = false;
+}
+
+void MainWindow::nbmShowErrorBesideCat (char const * key, QString const& title, QString const& text)
+{
+  auto const open = QStringLiteral ("<!--%1-->").arg (QLatin1String (key));
+  auto const shut = QStringLiteral ("<!--/%1-->").arg (QLatin1String (key));
+  auto * banner = m_nbmMock ? m_nbmMock->errorBanner.data () : nullptr;
+  auto html = banner && !banner->isHidden () ? banner->text () : QString {};
+  if (html.contains (open)) return;
+  int const links = nbmCatErrorShown (html) ? html.indexOf (QStringLiteral ("&nbsp;&nbsp;<a href=")) : -1;
+  if (links < 0)
+    {
+      nbmShowError (title, text);
+      if (banner) banner->setText (banner->text () + open + shut);
+      return;
+    }
+  LOG_ERROR ("Avviso aggiunto sotto il guasto del CAT: " << title.toStdString () << ": " << text.toStdString ());
+  html.insert (links, open + QStringLiteral ("<br><b>%1</b> · %2 ")
+                 .arg (title.toHtmlEscaped (), text.toHtmlEscaped ().replace ('\n', "<br>")) + shut);
+  banner->setText (html);
+}
+
+void MainWindow::nbmClearErrorBesideCat (char const * key)
+{
+  auto const open = QStringLiteral ("<!--%1-->").arg (QLatin1String (key));
+  auto const shut = QStringLiteral ("<!--/%1-->").arg (QLatin1String (key));
+  auto * banner = m_nbmMock ? m_nbmMock->errorBanner.data () : nullptr;
+  if (!banner) return;
+  auto html = banner->text ();
+  int const from = html.indexOf (open);
+  int const to = html.indexOf (shut);
+  if (from < 0 || to < from) return;
+  if (nbmCatErrorShown (html))
+    banner->setText (html.remove (from, to + shut.size () - from));
+  else
+    banner->hide ();
 }
 
 // IC8TEM-Claude (9/12, voce 100): sposta la colonna Stato / Code e liste / Decodifica (il riquadro che scorre, con
@@ -17274,13 +17328,13 @@ void MainWindow::nbmClusterSpotDialog (QString const& decodedLine, bool dxSummit
       auto const parts = decodedLine.simplified ().split (' ');
       if (dxSummit) kHz = m_operatingFrequency.rx () / 1000.0 + (nbm::fsk441rx::kCenterHz + parts.value (3).toInt ()) / 1000.0;
     }
-  nbmSpotDialog (call, grid, snr, mode, kHz, dxSummit);
+  nbmSpotDialog (call, grid, snr, mode, kHz, dxSummit, nbmRigDialTrue ());
 }
 
 // IC8TEM-Claude (4/12, T2): la stessa finestra di conferma per ogni spot (decodifiche della finestra
 // principale e ascolto a banda larga): nulla parte senza "Send spot"
 void MainWindow::nbmSpotDialog (QString const& call, QString const& grid, QString const& snr, QString const& mode,
-                                double kHz, bool dxSummit)
+                                double kHz, bool dxSummit, bool dialKnown)
 {
   if (!m_nbmCluster) return;   // creato all'avvio (nbmSetupCluster); la finestra ne legge le impostazioni
   QString const destination = dxSummit ? tr ("Spot to DXSummit") : tr ("Spot to DX cluster");
@@ -17301,6 +17355,13 @@ void MainWindow::nbmSpotDialog (QString const& call, QString const& grid, QStrin
   row->addWidget (c);
   row->addWidget (comment, 1);
   v->addLayout (row);
+  // IC8TEM-Claude (22/12, voce 579): lo spot a mano resta possibile, ma chi lo manda sa che la frequenza e' solo ricordata
+  if (!dialKnown)
+    {
+      auto * warning = new QLabel {tr ("The radio is not answering: this is the last frequency used. Check it before sending."), &dlg};
+      warning->setWordWrap (true);
+      v->addWidget (warning);
+    }
   auto * withSnr = new QCheckBox {tr ("add the signal (%1 dB)").arg (snr.isEmpty () ? "?" : snr), &dlg};
   withSnr->setChecked (!snr.isEmpty ());
   withSnr->setEnabled (!snr.isEmpty ());
@@ -18581,7 +18642,7 @@ bool MainWindow::nbmFsk441Pick (QString const& line)
 // (nbm::fsk441::spot). Con --test-mode PSKReporter non manda niente (voce 12)
 void MainWindow::nbmFsk441Spot (DecodedText const& decodedtext)
 {
-  if (m_nbmFskLastNoSpot || m_diskData || !m_config.spot_to_psk_reporter () || !m_nbmPing) return;
+  if (m_nbmFskLastNoSpot || m_diskData || !nbmSpotAllowed (currentDecodeOperatingContext ()) || !m_nbmPing) return;   // voce 579
   QString const msg = nbmFsk441Text (decodedtext.string ());
   if (msg.contains (QChar {0x2605}) || msg.contains ('~')) return;
   auto const sp = nbm::fsk441::spot (msg, m_config.my_callsign ());
@@ -19749,7 +19810,7 @@ void MainWindow::nbmWideWatch ()
       connect (m_nbmWide.data (), &nbm::WideWatch::pskReportingChanged, this, [this] (bool on) {
           m_settings->setValue ("NBM/Wide/PskReporter", on);
           LOG_INFO ("Ascolto a banda larga: segnalazione a PSK Reporter " << (on ? "attivata" : "spenta")
-                    << (on && !m_config.spot_to_psk_reporter () ? " (ma PSK Reporter e' spento nelle Impostazioni)" : ""));
+                    << (on && !m_config.spot_to_psk_reporter_setting () ? " (ma PSK Reporter e' spento nelle Impostazioni)" : ""));
         });
       connect (m_nbmWide.data (), &nbm::WideWatch::dialsChanged, this, [this] (QList<double> d, QString mode) {
           QVariantList mhz;
@@ -19772,7 +19833,7 @@ void MainWindow::nbmWideWatch ()
       // finestra E l'opzione di PSK Reporter accese; stesse regole di pskPost (locatore o CQ, niente auto-spot)
       connect (m_nbmWide.data (), &nbm::WideWatch::spotted, this,
                [this] (QString utc, double rf, int db, QString message, QString mode) {
-          if (!m_nbmWide || !m_nbmWide->pskReporting () || !m_config.spot_to_psk_reporter ()
+          if (!m_nbmWide || !m_nbmWide->pskReporting () || !m_config.psk_reporter_open ()   // voce 579: la frequenza e' dell'SDR, non del CAT
               || qEnvironmentVariableIsSet ("NBM_TEST_GUI")) return;
           // decodifiche incerte (a priori, '?') come isLowConfidence: non si segnalano
           static QRegularExpression const unsure {"\\?|\\sa[0-9]+$"};

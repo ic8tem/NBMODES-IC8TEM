@@ -12,6 +12,9 @@ struct DecodeOperatingContext
   QString mode;
   SpecialOperatingActivity specOp {SpecialOperatingActivity::NONE};
   Radio::Frequency periodFrequency {0};
+  // IC8TEM-Claude (22/12, voce 579): periodFrequency era vera quando e' stata presa. Solo per gli spot: non fa parte
+  // dell'identita' della decodifica
+  bool frequencyKnown {false};
   QString band;
   QDateTime sequenceStart;
   double trPeriod {0.0};

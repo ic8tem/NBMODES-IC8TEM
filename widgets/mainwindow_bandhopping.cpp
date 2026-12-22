@@ -291,7 +291,7 @@ void MainWindow::nbmBandScheduleTick ()
   // IC8TEM-Claude (4/12, JTDX-2): a Monitor spento o con la radio lasciata all'operatore
   // (modo cambiato dal pannello) la manopola non si tocca, come negli altri cambi automatici
   nbm::BandScheduleBlockers blk;
-  blk.monitoring = m_monitoring;
+  blk.monitoring = nbmMonitorForRig ();   // voce 572: acceso senza radio = nessun comando
   blk.radioModeYielded = m_config.radio_mode_yielded ();
   blk.transmitting = m_transmitting;
   blk.tune = ui->tuneButton->isChecked ();

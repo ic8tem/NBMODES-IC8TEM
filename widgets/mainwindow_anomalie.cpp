@@ -4,6 +4,7 @@
 // NbmResume.hpp (test_nbm_resume), NbmUdpPorts.hpp (test_nbm_udp_ports).
 #include "Logger.hpp"
 #include "mainwindow.h"
+#include "ui_mainwindow.h"
 #include "NbmPowerEvents.hpp"
 #include "Audio/NbmSdrInput.hpp"
 
@@ -107,6 +108,67 @@ void MainWindow::nbmPcResumed (char const * how)
   m_nbmLastRxAudioMs = QDateTime::currentMSecsSinceEpoch ();
   m_nbmLastRxAudioMono = nbm::power::uptimeMs ();
   QTimer::singleShot (nbm::resume::kReopenDelayMs, this, [this] {nbmReopenAfterResume ();});
+}
+
+// IC8TEM-Claude (22/12, voce 572, IK0NHT): la radio non ha risposto all'avvio (primo guasto del CAT, o 10 s di silenzio).
+// Il Monitor si accende lo stesso, una volta per sessione: cascata e controlli dell'audio non dipendono dalla radio. La
+// bandierina tiene fermi i comandi (nbmMonitorForRig) finche' non risponde (handle_transceiver_update)
+void MainWindow::nbmMonitorWithoutRig (char const * why)
+{
+  QString const rig = m_config.rig_name ();
+  nbm::monitornorig::Inputs in;
+  in.realRig = !rig.isEmpty () && rig != QLatin1String ("None") && !m_config.is_dummy_rig () && !m_config.rig_listen_only ();
+  in.everOnline = m_nbmQrgNoCatStarted;
+  in.monitoring = m_monitoring;
+  in.monitorOffAtStartup = m_config.monitor_off_at_startup ();
+  in.tciAudio = m_tci_audio;
+  in.mode = m_mode;
+  in.wavBusy = m_diskData || m_wav_load_coordinator.isLoading ();
+  in.txBusy = m_transmitting || g_iptt == 1 || m_tune;
+  in.closing = m_closing;
+  in.done = m_nbmMonitorNoRig.done ();
+  auto const refusal = nbm::monitornorig::refusal (in);
+  if (refusal != nbm::monitornorig::Refusal::None)
+    {
+      // una riga per motivo: i guasti si ripetono ogni 5-30 s
+      static auto last = nbm::monitornorig::Refusal::None;
+      if (refusal != last && !m_closing)
+        LOG_INFO ("MONITOR senza radio (" << why << "): non acceso, " << nbm::monitornorig::text (refusal));
+      last = refusal;
+      // una radio muta non da' guasti: dopo il WAV o la TX ci si riprova da qui
+      if ((refusal == nbm::monitornorig::Refusal::Wav || refusal == nbm::monitornorig::Refusal::Tx) && !m_nbmMonitorNoRigRetry)
+        {
+          m_nbmMonitorNoRigRetry = true;
+          QTimer::singleShot (10000, this, [this] {
+              m_nbmMonitorNoRigRetry = false;
+              nbmMonitorWithoutRig ("nessuna risposta della radio");
+            });
+        }
+      return;
+    }
+  LOG_INFO ("MONITOR acceso senza radio (" << why << "): ricezione avviata, nessun comando alla radio finche' non risponde");
+  m_nbmMonitorNoRig.start ();   // prima di monitor (true)
+  monitor (true);
+  if (!m_monitoring)
+    {
+      m_nbmMonitorNoRig.rigOnline ();   // rifiutato (coda di una TX JTTY): niente bandierina alzata a Monitor spento
+      return;
+    }
+  // come applyMonitorEffects, che al collegamento trovera' il Monitor gia' acceso
+  if (m_mode == "FST4W") on_sbFST4W_RxFreq_valueChanged (ui->sbFST4W_RxFreq->value ());
+  else on_RxFreqSpinBox_valueChanged (ui->RxFreqSpinBox->value ());
+}
+
+// La TX rifiutata, o partita a vuoto, perche' la radio non risponde: detto dove si vede (la barra di stato e' nascosta).
+// Con il thread della radio fermo nel driver c'e' gia' l'avviso della voce 479
+bool MainWindow::nbmNoRigTxNote ()
+{
+  if (m_config.is_dummy_rig () || m_config.rig_frequency_known () || m_config.cat_thread_stuck ()) return false;
+  m_nbmNoRigTxShown = true;
+  showStatusMessage (tr ("Transmission not started: the radio is not connected."));
+  nbmShowErrorBesideCat ("tx", tr ("Transmission not started"),
+                         tr ("the radio is not connected. Check that it is switched on and the settings in Settings › Radio."));
+  return true;
 }
 
 void MainWindow::nbmReopenAfterResume ()

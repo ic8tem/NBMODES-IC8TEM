@@ -92,6 +92,8 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "widgets/NbmDiversity.hpp"   // IC8TEM-Claude (16/12, voce 450): doppio ascolto misurabile
 #include "widgets/NbmTxGap.hpp"     // IC8TEM-Claude (10/12, voce 181): TX nel buco libero
 #include "widgets/NbmTxOnDxFreq.hpp"   // IC8TEM-Claude (17/12, voce 482): TX sulla stessa frequenza del DX
+#include "widgets/NbmMonitorNoRig.hpp"   // IC8TEM-Claude (22/12, voce 572): Monitor acceso senza radio
+#include "widgets/NbmSpotGate.hpp"       // IC8TEM-Claude (22/12, voce 579): spot solo con una frequenza vera
 #include "widgets/NbmCatPortWatch.hpp"   // IC8TEM-Claude (18/12, voce 499): porta COM del CAT sparita
 #include "widgets/NbmIniBackup.hpp"   // IC8TEM-Claude (18/12, voce 499): copia dell'ultimo .ini buono
 #include "widgets/NbmPileup.hpp"   // IC8TEM-Claude (18/12, voce 499): misura del pile-up
@@ -1601,6 +1603,25 @@ private:
   bool m_nbmFreqFailurePending {false};     // il prossimo rigFailure viene da una frequenza rifiutata
   Frequency m_nbmOfflineBand {0};            // voce 479: banda scelta col CAT in riconnessione, da mandare al ritorno
   void nbmApplyOfflineBand (char const * why);
+  // IC8TEM-Claude (22/12, voce 572, IK0NHT): Monitor acceso anche se la radio non risponde all'avvio
+  nbm::monitornorig::Flag m_nbmMonitorNoRig;
+  bool m_nbmMonitorNoRigRetry {false};   // riprova fra 10 s gia' in coda (WAV o TX in corso)
+  bool m_nbmNoRigTxShown {false};        // «radio non collegata» nel riquadro rosso, da togliere al collegamento
+  void nbmMonitorWithoutRig (char const * why);
+  bool nbmMonitorForRig () const {return m_nbmMonitorNoRig.forRig (m_monitoring);}   // il Monitor per i comandi alla radio
+  bool nbmNoRigTxNote ();   // «radio non collegata» nel riquadro rosso; falso se la radio c'e'
+  void nbmShowErrorBesideCat (char const * key, QString const& title, QString const& text);
+  void nbmClearErrorBesideCat (char const * key);
+  bool nbmCatErrorShown (QString const& html) const;
+  void nbmAudioWarningAgain ();
+  // IC8TEM-Claude (22/12, voce 579): m_freqNominalPeriod e m_dialFreqRxWSPR erano vere quando sono state prese?
+  nbm::spotgate::PeriodWatch m_nbmSpotWatch;
+  bool m_nbmWsprDialKnown {false};
+  void nbmSpotWatchTick ();                                    // una volta al secondo
+  bool nbmRigDialTrue () const;                                // la radio e' davvero sulla frequenza a video
+  bool nbmDialKnown () const;                                  // la dial presa adesso vale per questo periodo
+  bool nbmSpotAllowed (DecodeOperatingContext const&) const;   // PSK Reporter
+  bool nbmWsprSpotAllowed () const;                            // WSPRnet
   // IC8TEM-Claude (17/12, voce 485): collegamento TCI giu' (ExpertSDR fermo o chiuso), il TCI riprova da solo ogni 5 s
   nbm::TciLinkStatus m_nbmTciLink;
   QTimer m_nbmTciLinkTimer;                 // rinnova l'avviso nella barra ogni 5 s finche' il collegamento e' giu'
@@ -2121,7 +2142,8 @@ private:
   void nbmClusterRefresh ();
   void nbmClusterSpotDialog (QString const& decodedLine, bool dxSummit = false);   // IC8TEM-Claude (4/12, JTDX-2): dxSummit = spot su dxsummit.fi
   // IC8TEM-Claude (4/12, T2): la finestra di conferma dello spot, con i dati gia' pronti (anche dall'ascolto a banda larga)
-  void nbmSpotDialog (QString const& call, QString const& grid, QString const& snr, QString const& mode, double kHz, bool dxSummit);
+  void nbmSpotDialog (QString const& call, QString const& grid, QString const& snr, QString const& mode, double kHz, bool dxSummit,
+                      bool dialKnown = true);   // voce 579: false = kHz dalla dial ricordata, la radio non risponde
   int m_nbmWidePsk {0};   // IC8TEM-Claude (4/12, T2): spot a PSK Reporter dalla banda larga dall'ultima riga di log
   void nbmApplyClusterSettings ();
   void nbmImportMshv ();   // G4 popup 6
