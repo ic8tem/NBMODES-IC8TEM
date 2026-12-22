@@ -9,8 +9,6 @@
 #include <iostream>
 #include <iterator>   
 
-#define MAX_SCREENSIZE 2048
-
 extern int g_sampleRate;
 extern int g_activeNfft;
 
@@ -241,7 +239,7 @@ void CPlotter::draw(float s[], int i0, float splot[])                 //draw()
   painter2D.setPen(Qt::green);
   QRect tmp(0,0,w,h);
   painter2D.fillRect(tmp,Qt::black);
-  QPoint LineBuf[MAX_SCREENSIZE];
+  std::vector<QPoint> LineBuf(w);
   j=0;
   bool strong0=false;
   bool strong=false;
@@ -266,7 +264,7 @@ void CPlotter::draw(float s[], int i0, float splot[])                 //draw()
       if (y2>254) y2=254;
       if (s[i]>1.e29) y2=255;
       if(strong != strong0 or i==w-1) {
-        painter2D.drawPolyline(LineBuf,j);
+        painter2D.drawPolyline(LineBuf.data(),j);
         j=0;
         strong0=strong;
         if(strong0) painter2D.setPen(Qt::red);

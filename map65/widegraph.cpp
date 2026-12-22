@@ -339,7 +339,10 @@ void WideGraph::dataSink2(float s[], int nkhz, int ihsym, int ndiskdata,
                           uchar lstrong[], int lstrongSize)
 {
   static std::vector<float> splot;
-  float swide[2048];
+  // IC8TEM-Claude (22/12, voce 565): con la scala dello schermo al 200% o piu' il grafico supera i 2048 punti e si scriveva
+  // oltre la fine del vettore: MAP65 si chiudeva da solo 2 secondi dopo l'arrivo dell'I/Q
+  int const columns = std::max(2048, ui->widePlot->plotWidth());
+  std::vector<float> swide(columns);
   float smax;
   double df;
   int nbpp = ui->widePlot->binsPerPixel();
@@ -390,7 +393,7 @@ void WideGraph::dataSink2(float s[], int nkhz, int ihsym, int ndiskdata,
     // How many bins can we safely consume?
     int maxBins = g_activeNfft - 1 - i0;
     int maxCols = maxBins > 0 ? maxBins / nbpp : 0;
-    if (maxCols > 2048) maxCols = 2048;
+    if (maxCols > columns) maxCols = columns;
 
     for (int j = 0; j < maxCols; ++j) {
         smax = 0.0f;
@@ -407,8 +410,8 @@ void WideGraph::dataSink2(float s[], int nkhz, int ihsym, int ndiskdata,
             swide[j] = -smax;
     }
 
-    // Optionally zero any remaining swide entries if j < 2048
-    for (int j = maxCols; j < 2048; ++j)
+    // Optionally zero any remaining swide entries
+    for (int j = maxCols; j < columns; ++j)
         swide[j] = 0.0f;
 
 
@@ -417,7 +420,7 @@ void WideGraph::dataSink2(float s[], int nkhz, int ihsym, int ndiskdata,
     int ntr = (ms/1000) % m_TRperiod;
 
     if((ndiskdata && ihsym <= m_waterfallAvg) || (!ndiskdata && ntr<ntrz)) {
-      for (int i=0; i<2048; i++) {
+      for (int i=0; i<columns; i++) {
         swide[i] = 1.e30;
       }
       for (int i=0; i<g_activeNfft; i++) {
@@ -425,7 +428,7 @@ void WideGraph::dataSink2(float s[], int nkhz, int ihsym, int ndiskdata,
       }
     }
     ntrz=ntr;
-    ui->widePlot->draw(swide,i0,splot.data());
+    ui->widePlot->draw(swide.data(),i0,splot.data());
   }
 }
 
