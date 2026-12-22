@@ -147,3 +147,15 @@ target_include_directories (test_nbm_wavelog_queue PRIVATE ${CMAKE_SOURCE_DIR} $
 target_link_libraries (test_nbm_wavelog_queue Boost::log Qt5::Test Qt5::Network Qt5::Widgets)
 add_test (NAME test_nbm_wavelog_queue COMMAND test_nbm_wavelog_queue)
 set_tests_properties (test_nbm_wavelog_queue PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+# IC8TEM-Claude (23/12, voce 698): la domanda sui certificati non ferma il programma
+add_executable (test_nbm_ssl_question
+  test_nbm_ssl_question.cpp
+  ${CMAKE_SOURCE_DIR}/Network/NetworkAccessManager.cpp
+  ${CMAKE_SOURCE_DIR}/Network/NetworkAccessManager.hpp
+  ${CMAKE_SOURCE_DIR}/widgets/MessageBox.cpp
+  )
+target_include_directories (test_nbm_ssl_question PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
+target_link_libraries (test_nbm_ssl_question Qt5::Test Qt5::Network Qt5::Widgets)
+add_test (NAME test_nbm_ssl_question COMMAND test_nbm_ssl_question)
+set_tests_properties (test_nbm_ssl_question PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

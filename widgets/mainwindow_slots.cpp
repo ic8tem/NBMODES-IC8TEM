@@ -307,11 +307,22 @@ void MainWindow::on_stopButton_clicked()                       //stopButton
     }
   }
   cancelAutomaticCQSelection ();
+  nbmTxOffForStop ("Stop");
   ui->autoButton->setChecked(false);  // ensure auoButton is unchecked
   filtered = false;
   ignored = false;
   m_muted = false;
   check_button_color();
+}
+
+// IC8TEM-Claude (23/12, voce 699): «Stop» e l'apertura di un WAV spegnevano solo il pulsante: «Abilita TX» sembrava spento,
+// m_auto restava acceso e la TX partiva al suo periodo, a Monitor spento. Vale come togliere «Abilita TX» a mano: un messaggio
+// gia' in aria finisce, e niente la riaccende da solo. WSPR e FST4W tengono il loro stato nel BeaconTxController
+void MainWindow::nbmTxOffForStop (char const * why)
+{
+  if (!m_auto && !m_beaconTxController.autoEnabled ()) return;
+  LOG_INFO ("TX: «Abilita TX» spento da " << why);
+  setAutoTxEnabled (false, TxControlOrigin::Local);
 }
 
 void MainWindow::on_pbBandHopping_clicked()

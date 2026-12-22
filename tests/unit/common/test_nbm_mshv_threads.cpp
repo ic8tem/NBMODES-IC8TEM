@@ -10,20 +10,30 @@
 //  - un'eccezione nel thread di decodifica fa perdere il periodo, non chiude il programma;
 //  - dopo la fine nessun thread resta vivo sull'oggetto (nbmLiveThreads () == 0): da li' si puo' cancellare subito.
 //    Prima il thread leggeva ancora pt->th dopo thred_busy = false e MshvEngine::release aspettava 2 s «a occhio».
+//  - (23/12, voce 713, Mac di IK0LYL) se il sistema rifiuta la pila grande si perde il periodo, non NBMODES: riga nel
+//    registro, motore di nuovo libero, periodo dopo intero;
+//  - pila usata davvero dal thread di decodifica in FT8, FT4 e ISCAT (la catena piu' lunga), misurata sul thread vero.
 // Una decodifica oltre il limite fa fallire la prova in chiaro: l'oggetto resta in memoria (il suo thread e' vivo).
 #include <QtTest>
+#include <QElapsedTimer>
 #include <QEventLoop>
 #include <QFile>
 #include <QSet>
+#include <QSignalSpy>
+#include <QThread>
 #include <QTimer>
 #include <atomic>
+#include <cerrno>
+#include <cstdint>
 #include <cstring>
 #include <memory>
 #include <new>
+#include <pthread.h>
 #include <thread>
 #include <utility>
 #include <vector>
 #include "HvDecoderMs/decoderms.h"
+#include "lib/nbm_thread_stack.h"
 #include "HvMsPlayer/libsound/HvPackUnpackMsg/pack_unpack_msg77.h"
 #undef I
 
@@ -56,12 +66,90 @@ namespace
     return {};
   }
 
-  std::unique_ptr<DecoderMs> makeFt8 ()
+  std::unique_ptr<DecoderMs> makeDecoder (int mode)
   {
     DecoderMs::nbm_lazy_subdecoders = true;   // come nbm::MshvEngine::ensure
     std::unique_ptr<DecoderMs> d {new DecoderMs {""}};
-    d->setMode (11);                           // FT8 di MSHV, come MshvEngine::setMode ("FT8")
+    d->setMode (mode);                         // numeri di MSHV, come mshvModeId in widgets/NbmMshvEngine.cpp
     return d;
+  }
+
+  std::unique_ptr<DecoderMs> makeFt8 () {return makeDecoder (11);}
+
+  // voce 713: al posto di DecoderMs::nbm_create_thread, rimesso com'era alla fine della prova
+  struct CreateThreadGuard
+  {
+    decltype (DecoderMs::nbm_create_thread) const create {DecoderMs::nbm_create_thread};
+    decltype (DecoderMs::nbm_log) const log {DecoderMs::nbm_log};
+    ~CreateThreadGuard () {DecoderMs::nbm_create_thread = create; DecoderMs::nbm_log = log;}
+  };
+
+  QStringList g_log;                 // scritta solo dal thread della prova
+  std::atomic<int> g_refused {0};
+  int refuseThread (pthread_t *, void * (*) (void *), void *) {++g_refused; return EAGAIN;}
+
+  // Pila usata davvero: il thread la riempie di un valore noto fino a 6 MB sotto, poi decodifica; alla sua fine (il
+  // distruttore della chiave gira nel thread, dopo pthread_exit) si cerca dal basso il primo byte cambiato.
+  size_t const kPaintBytes = size_t {6} << 20;
+  unsigned char const kPaint = 0xA5;
+  pthread_key_t g_paintKey;
+  void * (*g_body) (void *) = nullptr;
+  std::atomic<uintptr_t> g_top {0};
+  std::atomic<uintptr_t> g_low {0};
+  std::atomic<size_t> g_used {0};    // byte usati, 0 = non misurata
+  std::atomic<size_t> g_size {0};    // pila data dal sistema al thread, 0 = non si sa (Windows)
+
+  size_t threadStackSize ()
+  {
+#if defined (__APPLE__)
+    return pthread_get_stacksize_np (pthread_self ());
+#elif defined (__linux__)
+    pthread_attr_t a;
+    size_t s = 0;
+    if (pthread_getattr_np (pthread_self (), &a) == 0)
+      {
+        pthread_attr_getstacksize (&a, &s);
+        pthread_attr_destroy (&a);
+      }
+    return s;
+#else
+    return 0;   // quella dell'eseguibile, qui linkato con 16 MB come wsjtx
+#endif
+  }
+
+  void __attribute__ ((noinline)) paintStack ()
+  {
+    volatile unsigned char buf[kPaintBytes];
+    for (size_t i = kPaintBytes; i-- > 0;) buf[i] = kPaint;
+    g_low.store (reinterpret_cast<uintptr_t> (&buf[0]));
+  }
+
+  void measureStack (void *)
+  {
+    auto const low = g_low.load ();
+    if (!low) return;
+    auto const * p = reinterpret_cast<unsigned char const volatile *> (low);
+    size_t i = 0;
+    while (i < kPaintBytes && p[i] == kPaint) ++i;
+    g_used.store (size_t (g_top.load () - low) - i);
+  }
+
+  void * paintedBody (void * arg)
+  {
+    unsigned char here = 0;
+    g_top.store (reinterpret_cast<uintptr_t> (&here));
+    g_size.store (threadStackSize ());
+    g_low.store (0);
+    pthread_setspecific (g_paintKey, &g_top);   // non nullo: alla fine del thread gira measureStack
+    // con la pila di serie del Mac riempire 6 MB farebbe cadere la prova prima ancora della decodifica
+    if (!g_size.load () || g_size.load () >= NBM_THREAD_STACK_BYTES) paintStack ();
+    return g_body (arg);
+  }
+
+  int createPainted (pthread_t * t, void * (*fn) (void *), void * arg)
+  {
+    g_body = fn;
+    return nbm_pthread_create (t, paintedBody, arg);
   }
 
   int const kDecodeLimitMs = 90000;
@@ -118,6 +206,7 @@ private slots:
   {
     raw_ = readWav (QStringLiteral (NBM_SOURCE_DIR "/samples/FT8/210703_133430.wav"));
     QVERIFY (raw_.size () > 12000 * 12);
+    QCOMPARE (pthread_key_create (&g_paintKey, measureStack), 0);
   }
 
   void plannerMutexIsShared ()
@@ -249,6 +338,7 @@ private slots:
     decodeTogether ({a.get ()}, raw_, QStringLiteral ("133445"), ended);
     NBM_MUST_END (ended, a);
     QVERIFY (thrown.load () > 0);
+    QVERIFY (a->nbmPeriodLost ());   // voce 713
     QTRY_VERIFY_WITH_TIMEOUT (!a->nbmThreadBusy () && a->nbmLiveThreads () == 0, 10000);
     disconnect (c);
     // il decoder serve ancora
@@ -256,6 +346,97 @@ private slots:
     NBM_MUST_END (ended, a);
     QCOMPARE (again[0], one[0]);
     QTRY_VERIFY_WITH_TIMEOUT (!a->nbmThreadBusy () && a->nbmLiveThreads () == 0, 10000);
+  }
+
+  // voce 713, il caso: IK0LYL, 22/12 22:20:34, MSHV con 512K di pila. Con 16 MB non cade, ma se il sistema li rifiutava il
+  // thread nasceva lo stesso con 512K. Ora non nasce: qui il rifiuto e' finto, il resto e' il decoder vero.
+  void refusedThreadLosesOnlyThePeriod_data ()
+  {
+    QTest::addColumn<int> ("threads");
+    QTest::newRow ("un thread, come NBMODES") << 1;
+    QTest::newRow ("tre thread") << 3;   // SetThrLevel: oggi non lo chiama nessuno
+  }
+
+  void refusedThreadLosesOnlyThePeriod ()
+  {
+    QFETCH (int, threads);
+    CreateThreadGuard guard;
+    auto a = makeFt8 ();
+    a->SetThrLevel (threads);
+    g_log.clear ();
+    g_refused = 0;
+    DecoderMs::nbm_log = [] (QString const& l) {g_log << l;};
+    DecoderMs::nbm_create_thread = refuseThread;
+    QSignalSpy progress {a.get (), &DecoderMs::EmitDecodeInProgresPskRep};
+    bool ended = false;
+    auto const none = decodeTogether ({a.get ()}, raw_, QStringLiteral ("133430"), ended);
+    NBM_MUST_END (ended, a);
+    QCOMPARE (g_refused.load (), threads);
+    QVERIFY (a->nbmPeriodLost ());   // «niente righe» qui non vuol dire «niente segnali»
+    QVERIFY (none[0].isEmpty ());
+    QVERIFY (!a->nbmThreadBusy ());
+    QCOMPARE (a->nbmLiveThreads (), 0);
+    QVERIFY (!progress.isEmpty ());
+    QCOMPARE (progress.last ().at (0).toBool (), false);
+    auto const lines = g_log.filter (QStringLiteral ("periodo saltato"));
+    QCOMPARE (lines.size (), 1);
+    QVERIFY2 (lines[0].contains (QString::number (EAGAIN)), qPrintable (lines[0]));
+
+    // il sistema torna a dare i thread: periodo dopo intero, e il suo tempo non comprende quello saltato
+    DecoderMs::nbm_create_thread = guard.create;
+    QTest::qWait (3000);
+    float elapsed = -1.f;
+    connect (a.get (), &DecoderMs::EmitTimeElapsed, this, [&elapsed] (float s) {elapsed = s;}, Qt::QueuedConnection);
+    QElapsedTimer t;
+    t.start ();
+    auto const next = decodeTogether ({a.get ()}, raw_, QStringLiteral ("133445"), ended);
+    float const real = float (t.elapsed ()) * 0.001f;
+    NBM_MUST_END (ended, a);
+    QVERIFY (!next[0].isEmpty ());
+    QVERIFY (!a->nbmPeriodLost ());
+    QVERIFY2 (elapsed >= 0.f && elapsed <= real + 0.5f, qPrintable (QStringLiteral ("%1 s, vera %2 s").arg (elapsed).arg (real)));
+    QTRY_VERIFY_WITH_TIMEOUT (!a->nbmThreadBusy () && a->nbmLiveThreads () == 0, 10000);
+  }
+
+  void realStackUse_data ()
+  {
+    QTest::addColumn<int> ("mode");
+    QTest::addColumn<QString> ("wav");
+    QTest::addColumn<int> ("atLeastKb");   // sotto, la misura non vale: il decoder non ha lavorato
+    QTest::newRow ("FT8") << 11 << "FT8/210703_133430.wav" << 400;
+    QTest::newRow ("FT4") << 13 << "FT4/000000_000002.wav" << 400;
+    QTest::newRow ("ISCAT-A") << 4 << "FT8/210703_133430.wav" << 1000;   // il segnale non conta: la pila e' la stessa
+  }
+
+  void realStackUse ()
+  {
+    QFETCH (int, mode);
+    QFETCH (QString, wav);
+    QFETCH (int, atLeastKb);
+    CreateThreadGuard guard;
+    auto raw = readWav (QStringLiteral (NBM_SOURCE_DIR "/samples/") + wav);
+    QVERIFY (!raw.empty ());
+    DecoderMs::nbm_create_thread = createPainted;
+    auto d = makeDecoder (mode);
+    // due periodi: in FT4 e FT8 il secondo usa anche le righe del primo (passata a7)
+    for (auto const * utc : {"133430", "133500"})
+      {
+        g_used = 0;
+        g_size = 0;
+        bool ended = false;
+        decodeTogether ({d.get ()}, raw, QLatin1String (utc), ended);
+        NBM_MUST_END (ended, d);
+        QTRY_VERIFY_WITH_TIMEOUT (!d->nbmThreadBusy () && d->nbmLiveThreads () == 0, 10000);
+#if defined (__APPLE__) || defined (__linux__)
+        QVERIFY2 (g_size.load () >= NBM_THREAD_STACK_BYTES, qPrintable (QString::number (g_size.load ())));
+#endif
+        QTRY_VERIFY_WITH_TIMEOUT (g_used.load () > 0, 10000);
+        auto const used = g_used.load ();
+        qInfo ("%s %s: %u KB di pila usati", QTest::currentDataTag (), utc, unsigned (used >> 10));
+        QVERIFY2 (used >= size_t (atLeastKb) << 10, qPrintable (QString::number (used)));
+        // la pila di serie che accettiamo quando quella grande e' rifiutata deve bastare con 1 MB di margine
+        QVERIFY2 (used + (size_t {1} << 20) <= NBM_THREAD_STACK_ENOUGH_BYTES, qPrintable (QString::number (used)));
+      }
   }
 
   // tabella dei nominativi abbreviati: due thread che salvano e leggono migliaia di nominativi diversi. Senza lucchetto

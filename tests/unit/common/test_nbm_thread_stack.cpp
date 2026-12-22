@@ -6,12 +6,15 @@
 //    confronta con 16 MB. Sul Mac della CI di GitHub e' la prova che conta: lì la pila di serie e' 512K.
 //  - il thread usa davvero 4 MB di pila (array locale toccato pagina per pagina, come DecoderFt8 nella fase tardiva):
 //    con la pila di serie del Mac questo si chiuderebbe come da DV6YDG.
+//  - se il sistema rifiuta la pila grande (voce 713): il thread nasce con quella di serie solo se basta (Linux, 8 MB); sul
+//    Mac (512K) torna l'errore, e DecoderMs salta il periodo invece di cadere.
 #include <QtTest>
 #include <atomic>
 #include <cstring>
 #include <pthread.h>
 #include "lib/nbm_thread_stack.h"
 #include "mshv/mshv_thread_helper.h"
+#include "nbm_thread_stack_refused.hpp"
 
 namespace
 {
@@ -87,6 +90,39 @@ private slots:
     QVERIFY2 (s >= NBM_THREAD_STACK_BYTES, qPrintable (QString::number (s)));
 #endif
     pthread_attr_destroy (&a);
+  }
+
+  void refusedStack_data ()
+  {
+    QTest::addColumn<int> ("defaultKb");
+    QTest::addColumn<bool> ("refuseSet");
+    QTest::addColumn<bool> ("refuseCreate");
+    QTest::addColumn<bool> ("refuseAll");
+    QTest::addColumn<bool> ("started");
+    QTest::addColumn<int> ("small");   // thread chiesti con la pila di serie
+    QTest::newRow ("Mac, tutto bene") << 512 << false << false << false << true << 0;
+    QTest::newRow ("Mac, misura rifiutata") << 512 << true << false << false << false << 0;
+    QTest::newRow ("Mac, thread rifiutato") << 512 << false << true << false << false << 0;
+    QTest::newRow ("pila di serie sconosciuta") << 0 << false << true << false << false << 0;
+    QTest::newRow ("Linux, tutto bene") << 8192 << false << false << false << true << 0;
+    QTest::newRow ("Linux, misura rifiutata") << 8192 << true << false << false << true << 1;
+    QTest::newRow ("Linux, thread rifiutato") << 8192 << false << true << false << true << 1;
+    QTest::newRow ("Linux, rifiutati tutti e due") << 8192 << false << true << true << false << 1;
+  }
+
+  void refusedStack ()
+  {
+    QFETCH (int, defaultKb);
+    QFETCH (bool, refuseSet);
+    QFETCH (bool, refuseCreate);
+    QFETCH (bool, refuseAll);
+    QFETCH (bool, started);
+    QFETCH (int, small);
+    RefusedStack r {size_t (defaultKb) << 10, refuseSet, refuseCreate, refuseAll, 0, 0};
+    int const e = createWith (r);
+    QCOMPARE (r.small, small);
+    QCOMPARE (r.big, refuseSet ? 0 : 1);
+    QCOMPARE (e == 0, started);
   }
 
   void realThread_data ()

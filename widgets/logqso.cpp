@@ -433,6 +433,14 @@ void LogQSO::acceptAtClose ()
 void LogQSO::accept()
 {
   QScopedValueRollback<bool> accepting {m_accepting, true};
+  // IC8TEM-Claude (23/12, voce 698): registrato da solo, senza finestra. Un dato che manca apre la finestra di registrazione
+  // e lo dice nel riquadro rosso; un messaggio da chiudere copriva Halt TX. Con la finestra aperta risponde al suo OK
+  bool const automatic = isHidden ();
+  auto const invalid = [this, automatic] (QString const& why) {
+      show ();
+      if (automatic) Q_EMIT nbmProblem (tr ("Invalid QSO Data"), ui->call->text () + QStringLiteral (": ") + why);
+      else MessageBox::warning_message (this, tr ("Invalid QSO Data"), why);
+    };
   auto hisCall = ui->call->text ();
   auto hisGrid = ui->grid->text ();
   auto mode = ui->mode->text ();
@@ -500,9 +508,7 @@ void LogQSO::accept()
         LOG_WARN ("LOG QSO alla chiusura " << hisCall.toStdString () << ": scambio mancante, non entra nel riepilogo del contest");
       else if (xsent.isEmpty () || xrcvd.isEmpty ())
         {
-          show ();
-          MessageBox::warning_message (this, tr ("Invalid QSO Data"),
-                                       tr ("Check exchange sent and received"));
+          invalid (tr ("Check exchange sent and received"));
           return;               // without accepting
         }
 
@@ -510,9 +516,7 @@ void LogQSO::accept()
         {
           if (m_atClose) LOG_WARN ("LOG QSO alla chiusura " << hisCall.toStdString () << ": rifiutato dal riepilogo del contest");
           else {
-          show ();
-          MessageBox::warning_message (this, tr ("Invalid QSO Data"),
-                                       tr ("Check all fields"));
+          invalid (tr ("Check all fields"));
           return;               // without accepting
           }
         }
@@ -549,9 +553,11 @@ void LogQSO::accept()
   if (m_data.nbmSplit) {}
   else if(!f.open(QIODevice::Text | QIODevice::Append)) {
     if (m_atClose) LOG_WARN ("LOG QSO alla chiusura: " << f.fileName ().toStdString () << " non scrivibile (" << f.errorString ().toStdString () << ")");
-    else MessageBox::warning_message (this, tr ("Log file error"),
-                                 tr ("Cannot open \"%1\" for append").arg (f.fileName ()),
-                                 tr ("Error: %1").arg (f.errorString ()));
+    // voce 698: qui si aspettava l'OK, e solo dopo il QSO andava nel log ADIF e nei log esterni. A stazione incustodita
+    // non ci andava piu'. wsjtx.log e' il vecchio elenco di testo di WSJT-X: si avvisa e si va avanti
+    else Q_EMIT nbmProblem (tr ("Log file error"),
+                            tr ("Cannot open \"%1\" for append").arg (f.fileName ()) + QStringLiteral (". ")
+                            + tr ("Error: %1").arg (f.errorString ()));
   } else {
     QString logEntry=dateTimeOn.date().toString("yyyy-MM-dd,") +
       dateTimeOn.time().toString("hh:mm:ss,") +

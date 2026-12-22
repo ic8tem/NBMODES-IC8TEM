@@ -227,6 +227,19 @@ void MainWindow::nbmFaultTxHeldNote (char const * what)
   nbmShowAlert (QStringLiteral ("txheld"), nbm::alerts::Rank::Info, nbm::alerts::Kind::State, tr ("Transmission stopped"), text);
 }
 
+// IC8TEM-Claude (23/12, voce 698): regole in NbmFileAlert.hpp. Senza la disposizione NBM non c'e' il riquadro: barra di stato
+void MainWindow::nbmFileProblem (QString const& file, QString const& title, QString const& text)
+{
+  if (!m_nbmFileAlerts.failed (file, text, nbm::power::uptimeMs ())) return;
+  if (!m_nbmMock) nbmRefuse (title + QStringLiteral (": ") + text, 10000);
+  nbmShowAlert (QStringLiteral ("file-") + file, nbm::alerts::Rank::Info, nbm::alerts::Kind::State, title, text);
+}
+
+void MainWindow::nbmFileOk (QString const& file)
+{
+  if (m_nbmFileAlerts.ok (file)) nbmClearAlert (QStringLiteral ("file-") + file);
+}
+
 bool MainWindow::nbmTxOnOrStarting () const
 {
   nbm::txmsg::Tx t;

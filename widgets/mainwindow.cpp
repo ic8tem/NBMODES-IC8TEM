@@ -603,8 +603,6 @@ QString m_hisCall0 = "";
 QString earlyDecodes = "";  //ft8md
 
 // IC8TEM-Claude (17/12, voce 487): avvisi modali aperti (uno alla volta, vedi write_all); azzerati in ~MainWindow
-static bool nbm_all_box_open = false;
-static bool nbm_tx_box_open = false;
 QSharedMemory mem_qmap;                     //Memory segment to be shared (optionally) with QMAP
 QMapDecodeBlock qmapcom {};
 QMapSharedMemory * ipc_qmap {nullptr};
@@ -1248,6 +1246,11 @@ MainWindow::MainWindow(QDir const& temp_directory,
 
   // setup the log QSO dialog
   connect (m_logDlg.data (), &LogQSO::acceptQSO, this, &MainWindow::acceptQSO);
+  // IC8TEM-Claude (23/12, voce 698): i guai della registrazione automatica nel riquadro rosso, senza fermare niente
+  connect (m_logDlg.data (), &LogQSO::nbmProblem, this, [this] (QString const& title, QString const& text) {
+      if (!m_nbmMock) nbmRefuse (title + QStringLiteral (": ") + text, 10000);   // senza disposizione NBM non c'e' il riquadro
+      nbmShowAlert (QStringLiteral ("logdlg"), nbm::alerts::Rank::Info, nbm::alerts::Kind::Once, title, text, nbm::alerts::kFrontMs);
+    });
   connect (this, &MainWindow::finished, m_logDlg.data (), &LogQSO::close);
 
   // hook up the log book
@@ -1545,7 +1548,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
     });
 
   connect (&m_config.lotw_users (), &LotWUsers::LotW_users_error, this, [this] (QString const& reason) {
-      MessageBox::warning_message (this, tr ("Error Loading LotW Users Data"), reason);
+      nbmFileProblem (QStringLiteral ("lotw"), tr ("Error Loading LotW Users Data"), reason);   // voce 698: torna ogni ora
     }, Qt::QueuedConnection);
 
   set_dateTimeQSO(-1);
@@ -1705,16 +1708,10 @@ MainWindow::MainWindow(QDir const& temp_directory,
       if (!result.isEmpty ())   // error
         {
           // IC8TEM-Claude (17/12, voce 487): con «Salva tutto» e il disco pieno o staccato l'errore torna a ogni
-          // periodo; l'avviso modale si apriva dentro il gestore e il successivo gli si apriva sopra. Uno alla volta
-          static bool nbm_wav_box_open = false;
-          LOG_WARN ("WAV: " << result.toStdString ());
-          if (!nbm_wav_box_open)
-            {
-              nbm_wav_box_open = true;
-              MessageBox::critical_message (this, tr("Error Writing WAV File"), result);
-              nbm_wav_box_open = false;
-            }
+          // periodo. Dal 23/12 (voce 698) riquadro rosso: la finestra copriva Halt TX
+          nbmFileProblem (QStringLiteral ("wav"), tr("Error Writing WAV File"), result);
         }
+      else nbmFileOk (QStringLiteral ("wav"));
     });
 
   // Hook up working frequencies.
@@ -1870,6 +1867,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
   // lo diceva nessuno (niente errore, niente riconnessione): la finestra sembrava non rispondere ai pulsanti delle bande
   connect (&m_config, &Configuration::cat_thread_stuck_changed, this, [this] (bool stuck, qint64 waitingMs) {
       if (m_closing) return;
+      bool const txStopped = stuck && nbmRadioStuckStopTx ();   // voce 699
       // IC8TEM-Claude (18/12, voce 499): porta gia' data per sparita (cavo staccato): l'avviso giusto e' gia' fuori
       if (stuck && m_nbmCatPort.missing ())
         {
@@ -1878,10 +1876,12 @@ MainWindow::MainWindow(QDir const& temp_directory,
         }
       if (stuck)
         {
-          QString const text = tr ("The radio does not answer: the connection has been blocked inside the driver of its "
+          QString text = tr ("The radio does not answer: the connection has been blocked inside the driver of its "
                                    "port for %1 s, so band and frequency changes cannot reach it. Unplug the radio's USB "
                                    "cable for a few seconds (or switch the radio off and on): NBMODES reconnects by "
                                    "itself.").arg (waitingMs / 1000);
+          if (txStopped)
+            text += QLatin1Char (' ') + tr ("Transmission has been stopped: check that the radio is back in receive, then press Enable Tx when it answers.");
           nbmShowAlert (QStringLiteral ("catstuck"), nbm::alerts::Rank::Cat, nbm::alerts::Kind::State, tr ("Rig Control Error"), text);
           nbmRefuse (text, 30000);
         }
@@ -3173,7 +3173,6 @@ void MainWindow::on_the_minute ()
 //--------------------------------------------------- MainWindow destructor
 MainWindow::~MainWindow()
 {
-  nbm_all_box_open = nbm_tx_box_open = false;   // IC8TEM-Claude (17/12, voce 487): la finestra nuova puo' riavvisare
   nbmTxLockShutdown ();   // IC8TEM-Claude (10/12, voce 212): anche se closeEvent non e' passato
   nbmLateShutdown ();     // voce 559: idem
   nbm::childproc::stopSilently (&p1);
@@ -3491,8 +3490,8 @@ void MainWindow::save_wave_file(QString const& name, int samples, Frequency freq
 {
   int const sample_capacity = static_cast<int> (sizeof (dec_data.d2) / sizeof (dec_data.d2[0]));
   if (samples <= 0 || samples > sample_capacity) {
-    MessageBox::critical_message (this, tr ("Error Writing WAV File"),
-                                  tr ("%1.wav: invalid sample count %2").arg (name).arg (samples));
+    nbmFileProblem (QStringLiteral ("wav"), tr ("Error Writing WAV File"),   // voce 698: qui a ogni periodo
+                    tr ("%1.wav: invalid sample count %2").arg (name).arg (samples));
     return;
   }
 
@@ -4389,7 +4388,9 @@ void MainWindow::dataSink(qint64 frames)
         int nbfo=1500;
         double f0m1500=m_operatingFrequency.rx ()/1000000.0 + nbfo - 1500;
         int err = savec2_(c2name.constData (),&nsec,&f0m1500, (FCL)c2name.size());
-        if (err!=0) MessageBox::warning_message (this, tr ("Error saving c2 file"), c2name);
+        // voce 698: la finestra fermava anche la decodifica di questo periodo
+        if (err!=0) nbmFileProblem (QStringLiteral ("c2"), tr ("Error saving c2 file"), QString::fromLocal8Bit (c2name));
+        else nbmFileOk (QStringLiteral ("c2"));
       }
     }
     if(m_mode=="WSPR") {
@@ -6280,11 +6281,11 @@ void MainWindow::writeStatusFiles ()
   if (!nbm::status_file::writeAtomic (wsjtxPath, lines.wsjtx, &error)) {
     m_lastStatusFileText.clear ();
     if (m_splash && m_splash->isVisible ()) m_splash->hide ();
-    MessageBox::warning_message (this, tr ("Status File Error")
-                                 , tr ("Cannot open \"%1\" for writing: %2")
-                                 .arg (wsjtxPath).arg (error));
+    nbmFileProblem (QStringLiteral ("status"), tr ("Status File Error")   // voce 698: a ogni cambio di DX
+                    , tr ("Cannot open \"%1\" for writing: %2").arg (wsjtxPath).arg (error));
     return;
   }
+  nbmFileOk (QStringLiteral ("status"));
   auto const nbmodesPath = m_config.temp_dir ().absoluteFilePath (nbm::status_file::nbmodesFileName ());
   if (!nbm::status_file::writeAtomic (nbmodesPath, text, &error)) {
     m_lastStatusFileText.clear ();
@@ -7672,6 +7673,7 @@ void MainWindow::on_actionOpen_triggered()                     //Open File
 {
   if (decoderBusy () || m_wav_load_coordinator.isLoading ()) return;
   monitor (false);
+  nbmTxOffForStop ("File > Apri");   // voce 699: prima della finestra di scelta, che copre Halt TX a ricezione gia' ferma
 
   QString fname;
   fname=QFileDialog::getOpenFileName(this, "Open File", m_path,
@@ -7831,6 +7833,7 @@ void MainWindow::on_actionOpen_next_in_directory_triggered()   //Open Next
       tx_status_label.setStyleSheet("QLabel{color: #000000; background-color: #99ffff}");
       tx_status_label.setText(" " + baseName + " ");
       m_diskData=true;
+      nbmTxOffForStop ("File > Apri il successivo");   // voce 699: qui non si passa da on_stopButton_clicked
       read_wav_file (fname);
       if(m_loopall and (i==list.size()-2)) {
         m_loopall=false;
@@ -11257,11 +11260,12 @@ void MainWindow::guiUpdate()
        && nbmTxWindowOk (ms / qint64 (1000.0 * m_TRperiod))   // voce 455 (IZ1DNQ): mai una dial TX lontana dalla RX
        && !nbmOfflineBandBlocksTx ()                          // voce 479: mai TX con la banda non ancora sulla radio
        && !nbmTciLinkBlocksTx ()                              // voce 485: mai TX con il collegamento TCI giu'
-       && !nbmListenOnlyBlocksTx ()) {                        // voce 485: mai TX con la radio di un altro NBMODES
+       && !nbmListenOnlyBlocksTx ()                           // voce 485: mai TX con la radio di un altro NBMODES
+       && !nbmRadioStuckBlocksTx ()                           // voce 699: mai TX con il thread della radio fermo
+       && !nbmTxCardBlocksTx ()) {                            // voci 608 e 699: mai PTT senza la scheda giusta (per ultima: la cerca)
       setBestSPArmed (false);
       //### Allow late starts
       icw[0]=m_ncw;
-      nbmCheckTxCard ();   // voce 608: mai da un'altra scheda, nemmeno se i numeri di Windows sono appena cambiati
       g_iptt = 1;
       nbmTxDeferEnd ("TX partita");   // voce 521
       m_nbmTxStartedLate = nbmLateClick;   // voce 555
@@ -12480,7 +12484,7 @@ bool MainWindow::startTx2()
   // IC8TEM-Claude (11/12, revisione voce 212): stesso avvio diretto (JTTY, PTT a VOX): anche il blocco della TX fra
   // istanze, che altrimenti si controlla solo in guiUpdate
   if (g_iptt == 0 && !nbmTxLockOk ()) return false;
-  if (g_iptt == 0) nbmCheckTxCard ();   // voce 608, stesso avvio diretto
+  if (g_iptt == 0 && (nbmRadioStuckBlocksTx () || nbmTxCardBlocksTx ())) return false;   // voci 608 e 699, stesso avvio diretto
   if (!m_config.radio_mode_ready () && (g_iptt != 1 || m_config.radio_mode_yielded ()))
     {
       LOG_WARN ("TX: audio non avviato, la radio non e' pronta (controllo del modo in corso o ceduto)");
@@ -12615,6 +12619,9 @@ void MainWindow::recordTxSourceCommit (TxEvidence::TxStartSnapshot const& snapsh
 void MainWindow::recordRawTxPlayout (TxEvidence::TxRawPlayoutSnapshot const& snapshot)
 {
   m_txPlaybackDiagnostics.observe (snapshot);
+  // voce 699: solo l'audio di questa trasmissione, non la coda di quella prima
+  if (snapshot.context == TxEvidence::TxPlaybackContext {m_txEvidenceSession, m_txEvidenceGeneration})
+    m_nbmTxCardWatch.seen (TxEvidence::TxBackendState::Active == snapshot.state, snapshot.processed_usecs, nbm::power::uptimeMs ());
 }
 
 void MainWindow::noteTxStopReason (TxEvidence::TxStopReason reason)
@@ -12691,6 +12698,7 @@ int MainWindow::txStopTailMs (bool tciAudio) const
 
 void MainWindow::stopTxEvidence (int tailMs)
 {
+  m_nbmTxCardWatch.stop ();   // voce 699
   if (!m_txEvidenceSession.isValid ()) return;
   if (!m_txEvidenceGeneration.isValid () ||
       m_txEvidenceSourceSession != m_txEvidenceSession)
@@ -15079,11 +15087,17 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
       // IC8TEM-Claude (4/12, log IK0NHT): traccia nel log verboso anche l'errore di scrittura
       LOG_WARN ("LOG QSO " << call.toStdString () << ": impossibile scrivere nel registro \""
                 << m_logBook.path ().toStdString () << "\"");
-      memory.reset ();   // voce 522: l'avviso resta aperto anche ore, col resto del programma che lavora
-      // voce 585: alla chiusura nessuna finestra; il QSO resta almeno nel registro verboso, da ricopiare
-      if (m_nbmLogAtClose) LOG_WARN ("LOG QSO alla chiusura, riga ADIF da aggiungere a mano: " << ADIF.toStdString ());
-      else MessageBox::warning_message (this, tr ("Log file error"),
-                                        tr ("Cannot write to \"%1\"").arg (m_logBook.path ()));
+      // voce 585: il QSO resta almeno nel registro verboso, da ricopiare. Dal 23/12 (voce 698) sempre, non solo alla chiusura,
+      // e senza finestra: copriva Halt TX, e fino all'OK il QSO non andava neanche in UDP, QRZ, Club Log e gli altri log
+      LOG_WARN ("LOG QSO, riga ADIF da aggiungere a mano: " << ADIF.toStdString ());
+      if (!m_nbmLogAtClose)
+        {
+          auto const why = tr ("QSO with %1 is NOT in the log: cannot write to \"%2\". Its ADIF line is in the verbose log, to add it by hand.")
+            .arg (call, m_logBook.path ());
+          if (!m_nbmMock) nbmRefuse (why, 10000);
+          nbmShowAlert (QStringLiteral ("logqso-") + call, nbm::alerts::Rank::Info, nbm::alerts::Kind::Once, tr ("Log file error"),
+                        why, nbm::alerts::kFrontMs);
+        }
     }
   else
     {
@@ -17175,6 +17189,7 @@ void MainWindow::transmit (double snr)
   beginTxEvidenceGeneration (jttyTx
                                ? jttyCommittedSamples - 1 : -1,
                              false);
+  nbmTxCardWatchStart (jttyTx);   // voce 699
   auto const txSessionId = m_txEvidenceSourceSession;
   auto const txGeneration = m_txEvidenceGeneration;
   TxEvidence::TxRequest request;
@@ -18332,10 +18347,10 @@ void MainWindow::WSPR_history(Frequency dialFreq, int ndecodes)
 #endif
       ;
     f.close();
+    nbmFileOk (QStringLiteral ("wspr"));
   } else {
-    MessageBox::warning_message (this, tr ("File Error")
-                                 , tr ("Cannot open \"%1\" for append: %2")
-                                 .arg (f.fileName ()).arg (f.errorString ()));
+    nbmFileProblem (QStringLiteral ("wspr"), tr ("File Error")   // voce 698: a ogni periodo e a ogni TX del beacon
+                    , tr ("Cannot open \"%1\" for append: %2").arg (f.fileName ()).arg (f.errorString ()));
   }
 }
 
@@ -19247,22 +19262,11 @@ void MainWindow::write_transmit_entry (QString const& file_name)
 #endif
         ;
       f.close();
+      nbmFileOk (file_name);
     }
   else
-    {
-      auto const& message = tr ("Cannot open \"%1\" for append: %2")
-        .arg (f.fileName ()).arg (f.errorString ());
-      // IC8TEM-Claude (17/12, voce 487): un solo avviso aperto alla volta (vedi write_all)
-      LOG_WARN ("Registro: " << message.toStdString ());
-      if (!nbm_tx_box_open)
-        {
-          nbm_tx_box_open = true;
-          QTimer::singleShot (0, this, [=] {                   // don't block guiUpdate
-              MessageBox::warning_message (this, tr ("Log File Error"), message);
-              nbm_tx_box_open = false;
-            });
-        }
-    }
+    nbmFileProblem (file_name, tr ("Log File Error"),   // voci 487 e 698: come write_all
+                    tr ("Cannot open \"%1\" for append: %2").arg (f.fileName ()).arg (f.errorString ()));
 }
 
 void MainWindow::readWidebandDecodes()
@@ -20474,8 +20478,9 @@ void MainWindow::writeFoxTxMsgs() {
 #endif
       ;
     f.close();
+    nbmFileOk (QStringLiteral ("fox"));
   } else {
-    MessageBox::warning_message (this, tr("File Open Error"),
+    nbmFileProblem (QStringLiteral ("fox"), tr("File Open Error"),   // voce 698: siamo dentro la preparazione della TX
       tr("Cannot open \"%1\" for append: %2").arg(f.fileName()).arg(f.errorString()));
   }
 }
@@ -20710,21 +20715,15 @@ void MainWindow::write_all(QString txRx, QString message,
       ;
     out.flush ();
     f.flush ();
+    nbmFileOk (QStringLiteral ("alltxt"));
   } else {
     auto const& message2 = tr ("Cannot open \"%1\" for append: %2")
         .arg (f.fileName ()).arg (f.errorString ());
     // IC8TEM-Claude (17/12, voce 487, IC8TEM: «cerca prima eventuali fonti di blocco del programma»): write_all si
     // chiama per ogni riga decodificata; con ALL.TXT bloccato (antivirus, editor) partiva un avviso modale per riga,
     // uno sopra l'altro (ogni exec annidato fa partire il singleShot seguente): decine di finestre per periodo e un
-    // programma che sembra fermo. Ora un solo avviso aperto alla volta; gli altri casi vanno nel registro.
-    LOG_WARN ("ALL.TXT: " << message2.toStdString ());
-    if (!nbm_all_box_open)
-      {
-        nbm_all_box_open = true;
-        QTimer::singleShot (0, this, [=] {                   // don't block guiUpdate
-          MessageBox::warning_message(this, tr ("Log File Error"), message2);
-          nbm_all_box_open = false; });
-      }
+    // programma che sembra fermo. Dal 23/12 (voce 698) nessuna finestra: riquadro rosso, al piu' uno al minuto nel registro
+    nbmFileProblem (QStringLiteral ("alltxt"), tr ("Log File Error"), message2);
   }
  }
 }

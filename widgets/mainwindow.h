@@ -279,6 +279,8 @@ class MMTTYIF;
 #include "Transceiver/NbmTciLink.hpp"   // voce 485: nbm::TciLinkStatus
 #include "widgets/NbmDecoderRestart.hpp"   // voce 496: decoder che si chiude da solo
 #include "widgets/NbmImport.hpp"   // voce 517: nbm::ImportResult dell'importazione in un thread a parte
+#include "widgets/NbmFileAlert.hpp"   // voce 698: guasti di file senza finestre
+#include "widgets/NbmTxIdle.hpp"   // voce 699: niente TX a vuoto o inattesa
 
 class MainWindow
   : public MultiGeometryWidget<3, QMainWindow>
@@ -3007,6 +3009,15 @@ private:
   bool nbmReopenTxCard ();
   void nbmCheckTxCard ();                     // sparita o numeri cambiati: si cerca di nuovo (ogni 5 s e subito prima del PTT)
   bool nbmTxAboutToStart () const;
+  // IC8TEM-Claude (23/12, voce 699): niente TX a vuoto o inattesa (widgets/NbmTxIdle.hpp)
+  void nbmTxOffForStop (char const * why);    // Stop e apertura di un WAV
+  bool nbmTxUsesCard (bool jtty) const;
+  bool nbmTxCardBlocksTx ();                  // cerca la scheda; se manca la TX si spegne prima del PTT
+  bool nbmRadioStuckBlocksTx ();
+  bool nbmRadioStuckStopTx ();                // vero = c'era una TX da fermare
+  void nbmTxCardWatchStart (bool jtty);
+  void nbmTxCardWatchTick (qint64 now);
+  nbm::txidle::CardWatch m_nbmTxCardWatch;
   bool m_nbmTxCardLost {false};               // scheda di trasmissione sparita o da ricercare: si cerca ogni 5 s
   bool m_nbmRxByName {false};                 // scheda in errore o assente: la prossima apertura la cerca per nome
   bool m_nbmRxClosed {false};                 // ingresso chiuso perche' la scheda non c'e'
@@ -3791,6 +3802,10 @@ private:
   // tacciono l'Aggancio, Wait & Reply, lo Sprint NCCC, l'Hound e i Reply via UDP
   void nbmFaultTxHold ();
   void nbmFaultTxHoldEnd ();
+  // IC8TEM-Claude (23/12, voce 698): un file che NBMODES scrive da solo non si scrive: riquadro rosso, la TX continua
+  void nbmFileProblem (QString const& file, QString const& title, QString const& text);
+  void nbmFileOk (QString const& file);
+  nbm::FileAlerts m_nbmFileAlerts;
   void nbmFaultTxHeldNote (char const * what);
   bool m_nbmFaultTxHeld {false};
   bool beginDecode(

@@ -7911,6 +7911,7 @@ void MainWindow::nbmReconnectTick ()
   qint64 const now = nbm::power::uptimeMs ();
   bool const txNow = m_transmitting || g_iptt == 1 || m_tune || ptt0Timer.isActive ();   // voce 593: fino al PTT abbassato
   nbmRefreshAlerts ();   // voce 594: scaduto il tempo di quello davanti, o il minuto di uno chiuso a mano
+  nbmTxCardWatchTick (now);   // voce 699
 
   // CAT: niente radio scelta -> niente da riconnettere; con le Impostazioni aperte si aspetta (le riapplica lei)
   if (m_nbmCatReconnect.retrying ())
@@ -8088,6 +8089,12 @@ void MainWindow::nbmEnsurePingDisplay ()
             if (tag == QLatin1String ("a")) return;   // IC8TEM-Claude (11/12, revisione dell'unione 1.8.0): la riga sommata della voce 150 non e' una riga di MSHV da confrontare
             // 11/12, prova a vista: per FSK441 il «df» del segnale e' f0 (frequenza del ping), non il DF: non si usa
             fskN->mainLine (utc, t, ms, nbm::fsk441n::kUnknownDf, msg);
+          });
+        // IC8TEM-Claude (23/12, voce 713): periodo non decodificato da MSHV: niente «no decodes» in Attivita' di banda
+        connect (m_nbmMshv, &nbm::MshvEngine::periodSkipped, this, [this] (QString const& utc) {
+            bool ok = false;
+            int const hms = utc.left (6).toInt (&ok);
+            if (ok) nbmMsNoDecodeNote (hms, false);
           });
         connect (m_nbmMshv, &nbm::MshvEngine::finished, fskN, [this, fskN] {
             // revisione: passati a MSK144 mentre N raccoglieva, la fine e' di una decodifica MSK144
