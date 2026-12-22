@@ -770,6 +770,13 @@ public:
     // (Mac sotto pressione di memoria con un browser aperto) leggeva memoria gia' liberata. Ora il thread si stacca da
     // solo all'inizio e conta qui fino all'ultima istruzione: si cancella solo con nbmLiveThreads () == 0.
     int nbmLiveThreads () const {return nbm_live_threads_.load ();}
+    // IC8TEM-Claude (22/12, voce 551, revisione avversaria): gli stessi thread contati su tutto il processo, anche quelli
+    // dei decoder gia' staccati dal loro motore: alla chiusura main.cpp li aspetta prima dei distruttori statici
+    static int nbmAllLiveThreads ();
+    // setMode durante una decodifica non cambia niente finche' il thread lavora: il modo chiesto resta in attesa e lo mette
+    // SetDecode, o questa funzione se prima servono i sotto-decoder del modo nuovo. nbmMode = modo davvero attivo
+    void nbmApplyNextMode ();
+    int nbmMode () const {return s_mode;}
     static bool nbm_lazy_subdecoders;           // NBMODES-IC8TEM (T1): sotto-decoder solo per i modi usati
     // IC8TEM-Claude T1 (4/12): extra=true (solo da SetDecode, a decoder fermo) crea anche i sotto-decoder
     // dei thread 1-5 (se SetThrLevel>1) e SuperFox (se SetMsh>0); setMode crea solo il decoder 0 del modo.
@@ -1453,8 +1460,10 @@ private:
     DecoderSFox *DecSFox;
 
 protected:
-    bool thred_busy;
+    std::atomic<bool> thred_busy {false};   // voce 551: atomico (sugli Apple Silicon un bool semplice non ordina le altre scritture)
+    int nbm_next_mode_ {-1};                // voce 551, vedi nbmApplyNextMode (solo thread della finestra)
     std::atomic<int> nbm_live_threads_ {0};   // voce 551, vedi nbmLiveThreads
+    void nbmThreadEnd ();                     // voce 551: ultima cosa che fa un thread di decodifica
     int nbmStartThread (pthread_t *thr, void *(*fn)(void *));   // voce 551: mshv_pthread_create contato
     int s_static_dat_count;
     double s_in_istart;

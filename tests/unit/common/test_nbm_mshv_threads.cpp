@@ -6,6 +6,7 @@
 //    crash. Il lucchetto del pianificatore (nbm_mshv_fftw_plan_mutex) qui non viene mai conteso: tutti e due usano il
 //    posto 0;
 //  - un cambio di modo in un altro decoder, o nello stesso mentre decodifica, non tocca la decodifica in corso;
+//  - la tabella dei nominativi abbreviati (<...>), comune a tutti, regge due thread che salvano e leggono insieme;
 //  - un'eccezione nel thread di decodifica fa perdere il periodo, non chiude il programma;
 //  - dopo la fine nessun thread resta vivo sull'oggetto (nbmLiveThreads () == 0): da li' si puo' cancellare subito.
 //    Prima il thread leggeva ancora pt->th dopo thred_busy = false e MshvEngine::release aspettava 2 s «a occhio».
@@ -18,6 +19,7 @@
 #include <atomic>
 #include <cstring>
 #include <memory>
+#include <new>
 #include <thread>
 #include <utility>
 #include <vector>
@@ -147,6 +149,8 @@ private slots:
         QTRY_VERIFY_WITH_TIMEOUT (!a->nbmThreadBusy () && a->nbmLiveThreads () == 0, 10000);
         QTRY_VERIFY_WITH_TIMEOUT (!b->nbmThreadBusy () && b->nbmLiveThreads () == 0, 10000);
       }
+    // il conto di tutto il processo, quello che aspetta main.cpp alla chiusura
+    QTRY_COMPARE_WITH_TIMEOUT (DecoderMs::nbmAllLiveThreads (), 0, 10000);
   }
 
   // revisione del 22/12: i piani FFTW e i buffer di lavoro sono comuni a tutti i DecoderMs del processo. Un cambio di
@@ -173,6 +177,85 @@ private slots:
     QVERIFY2 (changes > 0, "nessun cambio di modo durante la decodifica");
     QCOMPARE (two[0], one[0]);
     QTRY_VERIFY_WITH_TIMEOUT (!fresh->nbmThreadBusy () && fresh->nbmLiveThreads () == 0, 10000);
+  }
+
+  // clic su un altro modo mentre quello stesso decoder lavora (modi MS sul display): prima s_mode, la frequenza e i
+  // piani FFT cambiavano sotto il thread; ora la decodifica finisce col suo modo e quello nuovo entra dopo
+  void modeChangeOnTheBusyDecoderWaits ()
+  {
+    bool ended = false;
+    auto a = makeFt8 ();
+    auto const one = decodeTogether ({a.get ()}, raw_, QStringLiteral ("133430"), ended);
+    NBM_MUST_END (ended, a);
+    QVERIFY (!one[0].isEmpty ());
+
+    auto b = makeFt8 ();
+    QTimer changer;
+    int changes = 0;
+    int asked = 11;
+    bool changedUnder = false;
+    connect (&changer, &QTimer::timeout, this, [&] {
+        if (!b->nbmThreadBusy ()) return;
+        asked = ++changes % 2 ? 6 : 13;   // JT6M (11025 Hz) e FT4
+        b->setMode (asked);
+        // se il thread finisce proprio qui in mezzo il cambio e' immediato, ed e' giusto: e' sbagliato solo quello fatto
+        // sotto un thread ancora al lavoro
+        if (b->nbmMode () == asked && b->nbmThreadBusy ()) changedUnder = true;
+      });
+    changer.start (10);
+    auto const two = decodeTogether ({b.get ()}, raw_, QStringLiteral ("133430"), ended);
+    changer.stop ();
+    NBM_MUST_END (ended, b);
+    QVERIFY2 (changes > 0, "nessun cambio di modo durante la decodifica");
+    QCOMPARE (two[0], one[0]);
+    QTRY_VERIFY_WITH_TIMEOUT (!b->nbmThreadBusy () && b->nbmLiveThreads () == 0, 10000);
+    QVERIFY2 (!changedUnder, "il modo e' cambiato sotto il thread");
+    b->nbmApplyNextMode ();
+    QCOMPARE (b->nbmMode (), asked);
+    b->setMode (11);   // a thread fermo il cambio e' immediato, e non resta niente in attesa
+    b->nbmApplyNextMode ();
+    QCOMPARE (b->nbmMode (), 11);
+  }
+
+  // memoria finita (o altro errore) nel thread di decodifica: prima l'eccezione usciva dal thread e chiudeva il programma.
+  // Il periodo dopo deve dare tutte le sue righe. atTimer: l'errore arriva a righe gia' mostrate, prima che l'elenco dei
+  // doppioni si svuoti (terza revisione: il periodo dopo le scartava tutte come doppie)
+  void errorInTheDecodeThreadLosesOnlyThePeriod_data ()
+  {
+    QTest::addColumn<bool> ("atTimer");
+    QTest::newRow ("alla fine") << false;
+    QTest::newRow ("con le righe gia' mostrate") << true;
+  }
+
+  void errorInTheDecodeThreadLosesOnlyThePeriod ()
+  {
+    QFETCH (bool, atTimer);
+    auto a = makeFt8 ();
+    bool ended = false;
+    auto const one = decodeTogether ({a.get ()}, raw_, QStringLiteral ("133430"), ended);
+    NBM_MUST_END (ended, a);
+    QVERIFY (!one[0].isEmpty ());
+    QTRY_VERIFY_WITH_TIMEOUT (!a->nbmThreadBusy () && a->nbmLiveThreads () == 0, 10000);
+
+    std::atomic<int> thrown {0};
+    auto * const gui = QThread::currentThread ();
+    // senza oggetto di contesto la funzione gira nel thread che emette: quello di decodifica
+    auto const once = [&thrown, gui] {
+        if (QThread::currentThread () != gui && thrown.fetch_add (1) == 0) throw std::bad_alloc {};
+      };
+    auto const c = atTimer
+      ? connect (a.get (), &DecoderMs::EmitTimeElapsed, [once] (float) {once ();})
+      : connect (a.get (), &DecoderMs::EmitDecodeInProgresPskRep, [once] (bool on) {if (!on) once ();});
+    decodeTogether ({a.get ()}, raw_, QStringLiteral ("133445"), ended);
+    NBM_MUST_END (ended, a);
+    QVERIFY (thrown.load () > 0);
+    QTRY_VERIFY_WITH_TIMEOUT (!a->nbmThreadBusy () && a->nbmLiveThreads () == 0, 10000);
+    disconnect (c);
+    // il decoder serve ancora
+    auto const again = decodeTogether ({a.get ()}, raw_, QStringLiteral ("133500"), ended);
+    NBM_MUST_END (ended, a);
+    QCOMPARE (again[0], one[0]);
+    QTRY_VERIFY_WITH_TIMEOUT (!a->nbmThreadBusy () && a->nbmLiveThreads () == 0, 10000);
   }
 
   // tabella dei nominativi abbreviati: due thread che salvano e leggono migliaia di nominativi diversi. Senza lucchetto

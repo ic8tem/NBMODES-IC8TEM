@@ -1996,8 +1996,9 @@ target_include_directories (test_nbm_qt_thread_stack PRIVATE ${CMAKE_SOURCE_DIR}
 target_link_libraries (test_nbm_qt_thread_stack Qt5::Core Qt5::Concurrent Qt5::Test Threads::Threads)
 add_test (NAME test_nbm_qt_thread_stack COMMAND test_nbm_qt_thread_stack)
 set_tests_properties (test_nbm_qt_thread_stack PROPERTIES TIMEOUT 60)
-# IC8TEM-Claude (20/12, voce 551): thread di MSHV nel processo (pianificatore FFTW con mutex vero, nessun thread vivo
-# sull'oggetto dopo la fine). Pila di 16 MB su Windows come wsjtx (DecoderFt8 tiene array grandi sulla pila)
+# IC8TEM-Claude (20/12, voce 551): thread di MSHV nel processo (piani FFTW, buffer e nominativi comuni a due decoder,
+# modo cambiato a decodifica in corso, eccezione nel thread, nessun thread vivo sull'oggetto dopo la fine). Pila di 16 MB
+# su Windows come wsjtx (DecoderFt8 tiene array grandi sulla pila)
 add_executable (test_nbm_mshv_threads test_nbm_mshv_threads.cpp)
 target_include_directories (test_nbm_mshv_threads PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/mshv)
 target_compile_definitions (test_nbm_mshv_threads PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
@@ -2007,7 +2008,7 @@ if (WIN32)
   set_property (TARGET test_nbm_mshv_threads APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--stack,16777216")
 endif ()
 add_test (NAME test_nbm_mshv_threads COMMAND test_nbm_mshv_threads)
-set_tests_properties (test_nbm_mshv_threads PROPERTIES TIMEOUT 600)
+set_tests_properties (test_nbm_mshv_threads PROPERTIES TIMEOUT 1200)
 # IC8TEM-Claude (20/12, voce 551): risultato dei lavori in sottofondo senza abort (widgets/NbmSafeResult.hpp)
 add_executable (test_nbm_safe_result test_nbm_safe_result.cpp)
 target_include_directories (test_nbm_safe_result PRIVATE ${CMAKE_SOURCE_DIR})

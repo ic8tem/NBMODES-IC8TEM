@@ -7809,7 +7809,9 @@ void MainWindow::nbmEnsurePingDisplay ()
           // WSJT-X (misura offline nbm_msk144_dbcal), cosi' Band activity, display MS, PSK Reporter e i rapporti
           // inviati usano una sola scala. Doppia passata spenta o altri modi MSHV: dB invariato.
           int db = dbIn;
-          if ((m_nbmMsk144Dual || m_nbmMsk144MshvOnly) && m_mode == "MSK144" && m_nbmMshv->mode () == "MSK144")
+          // IC8TEM-Claude (22/12, voce 551): rowMode () e non mode (): dopo un clic su un altro modo MS le righe della
+          // decodifica in corso sono ancora di quello di prima
+          if ((m_nbmMsk144Dual || m_nbmMsk144MshvOnly) && m_mode == "MSK144" && m_nbmMshv->rowMode () == "MSK144")
             {
               db = nbm::MshvEngine::msk144DbToWsjtx (dbIn);
               static bool logged = false;
@@ -7835,7 +7837,7 @@ void MainWindow::nbmEnsurePingDisplay ()
               int hms = utc.left (6).toInt ();
               auto const line = QString::asprintf ("%06d%4d%5.1f%5d &  ", hms, qBound (-99, db, 999), t, df)
                 + msg.trimmed ().left (37).leftJustified (37);
-              m_nbmFastModeLabel = m_nbmMshv->mode ();
+              m_nbmFastModeLabel = m_nbmMshv->rowMode ();
               m_nbmFskLastMs = ms;   // IC8TEM-Claude (8/12, voce 10): durata e forza del ping per il rapporto FSK441
               m_nbmFskLastDb = db;
               m_nbmFskLastNoSpot = !tag.isEmpty ();   // IC8TEM-Claude (11/12, voce 178, proposta 14): riga con un segno, niente spot
@@ -7859,7 +7861,7 @@ void MainWindow::nbmEnsurePingDisplay ()
               m_nbmFastModeLabel.clear ();
               m_nbmFskLastNoSpot = false;
             }
-          LOG_INFO ("Display MS, " << m_nbmMshv->mode () << ": " << utc << ' ' << t << " s " << db << " dB "
+          LOG_INFO ("Display MS, " << m_nbmMshv->rowMode () << ": " << utc << ' ' << t << " s " << db << " dB "
                     << (db != dbIn ? QStringLiteral ("(MSHV %1) ").arg (dbIn) : QString {}) << ms << " ms " << msg
                     << (tag == QLatin1String ("p") ? " (parziale, ping corto)" : tag == QLatin1String ("*") ? " (media del periodo)"
                         : tag == QLatin1String ("a") ? " (somma dei ping deboli dello stesso DF, non guida la sequenza)" : ""));   // voce 110, 148, 150
@@ -19250,7 +19252,7 @@ void MainWindow::nbmSdrCh2Show (QString const& utc, double t, int db, int df, QS
 {
   auto const line = QString::asprintf ("%06d%4d%5.1f%5d &  ", utc.left (6).toInt (), qBound (-99, db, 999), t, df)
     + msg.trimmed ().left (37).leftJustified (37) + (same ? " S" : "");
-  m_nbmFastModeLabel = m_nbmMshv2->mode ();
+  m_nbmFastModeLabel = m_nbmMshv2->rowMode ();   // voce 551
   m_nbmFastFreqOverride = same ? Frequency (0)
     : Frequency (m_settings->value ("NBM/Sdr/Ch2DialHz", 144370000.0).toDouble ());
   m_nbmSecondChannelLine = true;
