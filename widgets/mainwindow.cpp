@@ -5861,7 +5861,7 @@ void MainWindow::keyPressEvent (QKeyEvent * e)
         on_txb4_clicked();
         return;
       } else {
-        clearDX ();
+        nbmClearDx ("F4");   // voce 655: come il pulsante «Pulisci DX»
         ui->dxCallEntry->setFocus();
         return;
       }
@@ -11078,7 +11078,10 @@ void MainWindow::guiUpdate()
     if(m_ntx == 5) txMsg=ui->tx5->currentText();
     if(m_ntx == 6) txMsg=ui->tx6->text();
     int msgLength=txMsg.trimmed().length();
-    if(should_stop_for_missing_tx_payload (m_mode, msgLength, m_tune))
+    // IC8TEM-Claude (22/12, voce 655): «Pulisci DX» a trasmissione partita (in Hound si torna al Tx1, vuoto): il messaggio in
+    // aria finisce
+    if (!m_transmitting) m_nbmDxClearedInTx = false;
+    if(should_stop_for_missing_tx_payload (m_mode, msgLength, m_tune) && !m_nbmDxClearedInTx)
       {
         LOG_WARN ("TX fermata: il messaggio Tx" << m_ntx << " e' vuoto");
         on_stopTxButton_clicked();
@@ -13958,6 +13961,7 @@ void MainWindow::genCQMsg ()
 void MainWindow::abortQSO()
 {
   bool b=m_auto;
+  nbmMaReleaseDx (ui->dxCallEntry->text ());   // voce 655: Esc toglie il DX anche alla Multi Answer
   clearDX();
   if(b) auto_tx_mode(false);
   ui->txrb6->setChecked(true);
@@ -14559,12 +14563,7 @@ void MainWindow::mousePressEvent(QMouseEvent *event)    // mouse press events
     ui->tuneButton->clearFocus();
   }
   if(ui->DX_Call_Button->hasFocus() && (event->button() & Qt::RightButton)) {  // DX_Call_Button
-    clearDX();                                   // clear dxCallEntry
-    ui->dxGridEntry->clear ();                   // clear dxGridEntry
-    if (!keepTx5) ui->tx5->setCurrentText("");   // clear tx5
-    if (nbm::wp::respondAvailable (ui->respondComboBox, ui->actionSWL_Mode->isChecked ())) {
-      m_autoRespondScores.reset();
-    }
+    nbmClearDx ("clic destro su Nominativo DX");   // voce 655: come il pulsante «Pulisci DX»
     ui->DX_Call_Button->clearFocus();
   }
   if(m_config.alternate_erase_button() && ui->EraseButton->hasFocus() && (event->button() & Qt::RightButton)) {

@@ -1,17 +1,61 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // IC8TEM-Claude (22/12, voci 655-658, chieste da Felipe CE3SX e approvate da IC8TEM: «tutto deve essere visibile in tutte
-// le gui»): Tx1 saltato (658).
+// le gui»): «Pulisci DX» (655), Tx1 saltato (658).
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 
 #include <QAction>
+#include <QGridLayout>
+#include <QHBoxLayout>
 #include <QSettings>
 #include <QSignalBlocker>
 #include <QTimer>
 
 #include "Configuration.hpp"
 #include "Logger.hpp"
+#include "widgets/NbmFitButton.hpp"
 #include "widgets/NbmTx1Choice.hpp"
+
+// ---- voce 655: «Pulisci DX» in ogni vista ----
+
+// Felipe CE3SX: «Clear dx ? Only with esc keyboard? Need a button for that please». C'era solo nella vista JTDX. Ora sta sopra il
+// campo del locatore, a destra della scritta «Locatore»: il pezzo intero va con il blocco del DX in vista normale, Classica, MSHV,
+// compatta e 1024 (la JTDX prende solo l'etichetta: il suo pulsante e' fra i comandi). Dove il nome non ci sta: «× DX» o «×»
+QWidget * MainWindow::nbmBuildDxHead ()
+{
+  auto * grid = ui->DXCall_gridLayout;
+  auto * head = new QWidget {ui->DX_controls_widget};
+  head->setObjectName (QStringLiteral ("nbmDxHead"));
+  head->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Fixed);
+  auto * row = new QHBoxLayout {head};
+  row->setContentsMargins (0, 0, 0, 0);
+  row->setSpacing (0);   // l'etichetta ha gia' il suo margine
+  grid->removeWidget (ui->label_4);
+  row->addWidget (ui->label_4);
+  row->addStretch (1);
+  auto * clear = new nbm::FitButton {{tr ("Clear DX"), QStringLiteral ("× DX"), QStringLiteral ("×")}, head};
+  clear->setObjectName (QStringLiteral ("nbmClearDx"));
+  clear->setToolTip (tr ("Clear DX") + QLatin1Char ('\n') + tr ("Empty DX callsign and grid and the reports: the QSO starts over"));
+  connect (clear, &QPushButton::clicked, this, [this] {nbmClearDx ("pulsante");});
+  row->addWidget (clear);
+  grid->addWidget (head, 0, 1);
+  setTabOrder (ui->dxGridEntry, clear);
+  return head;
+}
+
+// stesso effetto da ogni vista, da F4 e dal clic destro su «Nominativo DX»: via nominativo, locatore (anche scritto da solo:
+// clearDX lo lasciava) e rapporti. Un messaggio gia' in aria finisce, non si taglia a meta'
+void MainWindow::nbmClearDx (char const * where)
+{
+  auto const dx = ui->dxCallEntry->text ().trimmed ();
+  m_nbmDxClearedInTx = m_transmitting;
+  LOG_INFO ("Pulisci DX (" << where << "): " << (dx.isEmpty () ? std::string {"nominativo gia' vuoto"} : dx.toStdString ())
+            << (m_nbmDxClearedInTx ? ", il messaggio in aria finisce" : ""));
+  // slot della Multi Answer al lavoro: i loro QSO non passano dal campo del DX, Abilita TX resta com'e'
+  if (nbmMaReleaseDx (dx)) m_QSOProgress = CALLING;
+  clearDX ();
+  ui->dxGridEntry->clear ();
+}
 
 // ---- voce 658: Tx1 saltato resta saltato (come «SkipTx1» di JTDX) ----
 

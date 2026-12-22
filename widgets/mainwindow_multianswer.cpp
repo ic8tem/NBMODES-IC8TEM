@@ -521,6 +521,22 @@ void MainWindow::nbmMaSkipTx1 ()
   if (changed) nbmMaRefresh ();
 }
 
+// voce 655 (CE3SX), «Pulisci DX»: a uno slot il bersaglio e' il DX del campo. Svuotato il campo la MA restava legata a lui: se
+// richiamava non entrava in coda e nessuno gli rispondeva. Ora lo lascia, va avanti con la coda, e se richiama rientra come
+// tutti. Vero = ci sono piu' slot al lavoro, che non dipendono dal campo del DX
+bool MainWindow::nbmMaReleaseDx (QString const& call)
+{
+  if (!m_nbmMaOn) return false;
+  if (nbmMaSlotsEffective () > 1) return !m_nbmMaSlots.isEmpty () || !m_nbmMaTxMsgs.isEmpty ();
+  if (m_nbmMaTarget.isEmpty () || Radio::base_callsign (m_nbmMaTarget) != Radio::base_callsign (call)) return false;
+  LOG_INFO ("MULTI ANSWER " << m_nbmMaTarget.toStdString () << " tolto dal campo del DX: lo lascio, in coda " << m_nbmMaQueue.size ());
+  m_nbmMaTarget.clear ();
+  m_nbmMaTries = 0;
+  m_nbmMaTxTo.clear ();
+  nbmMaRefresh ();
+  return false;
+}
+
 void MainWindow::nbmMaTxStarted (qint64 atMs)
 {
   // atMs: inizio della TX quando non e' adesso (TX ripartita a periodo iniziato da nbmMaServeInPeriod)

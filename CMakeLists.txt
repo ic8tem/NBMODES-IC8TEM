@@ -1487,6 +1487,24 @@ if (WSJT_ENABLE_TESTS)
   endforeach ()
   set_tests_properties (test_wsjtx_tx1_tx1 PROPERTIES FIXTURES_SETUP tx1_saltato)
   set_tests_properties (test_wsjtx_tx1_riavvio PROPERTIES FIXTURES_REQUIRED tx1_saltato)
+  # IC8TEM-Claude (22/12, voce 655, CE3SX): «Pulisci DX» in ogni vista e tema, con le misure di ogni vista, a 1024x705
+  # (1024x768 meno barra delle applicazioni e titolo) in tedesco e in scala 125%; trasmissione in corso e Multi Answer
+  foreach (_nbm_cdx IN ITEMS "viste;;1;it" "1024;1024x705;1;de" "125;819x564;1.25;it")
+    list (GET _nbm_cdx 0 _nbm_cdx_name)
+    list (GET _nbm_cdx 1 _nbm_cdx_size)
+    list (GET _nbm_cdx 2 _nbm_cdx_scale)
+    list (GET _nbm_cdx 3 _nbm_cdx_lang)
+    add_test (NAME test_wsjtx_clear_dx_${_nbm_cdx_name}
+      COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-CLEARDX-${_nbm_cdx_name} --language ${_nbm_cdx_lang})
+    set_tests_properties (test_wsjtx_clear_dx_${_nbm_cdx_name} PROPERTIES
+      ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_SCALE_FACTOR=${_nbm_cdx_scale};NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=1;NBM_V655_PART=dx;NBM_V655_SIZE=${_nbm_cdx_size};NBM_V655_CHECK=${CMAKE_BINARY_DIR}/clear-dx-${_nbm_cdx_name}.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_clear_dx_${_nbm_cdx_name}"
+      LABELS "gui;integration"
+      PROCESSORS 1
+      TIMEOUT 300)
+    if (WIN32)
+      set_property (TEST test_wsjtx_clear_dx_${_nbm_cdx_name} APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+    endif ()
+  endforeach ()
   # IC8TEM-Claude (22/12, voce 554, IW1ACL): spazio nella vista normale con le misure di Linux (Breeze) e del Mac, simulate
   # con NBM_UI_LIKE, e con quelle di Windows: niente riga delle bande vuota, campi schiacciati, comandi tagliati, barre di
   # scorrimento o vuoti nella scheda, e un minimo di righe in Frequenza RX

@@ -214,6 +214,8 @@ QDialog QPushButton[nbmPill="true"]:focus { border: 1px solid @accent@; }
    1 px interno sopra e sotto: minimo 18 px e niente margine verticale. Ai QToolButton Qt aggiunge 3 px DOPO il minimo:
    minimo 15 px (15 + 3 + bordo = 20). Tutti 20 px con un carattere da 13-14 px (prova test_nbm_button_height) */
 QMainWindow QPushButton { min-height: 16px; padding: 1px 6px; }
+/* voce 655: «Pulisci DX» accanto a «Locatore», stretto (stessi conti in NbmFitButton.hpp) */
+QMainWindow QPushButton#nbmClearDx { padding-left: 5px; padding-right: 5px; }
 QMainWindow QPushButton[nbmPill="true"] { min-height: 16px; padding: 1px 8px; }
 QMainWindow QToolButton { min-height: 15px; padding: 0px 6px; }
 QMainWindow QToolButton[popupMode="2"] { padding-right: 18px; }

@@ -110,7 +110,7 @@
 - **Richieste di Felipe CE3SX** (22/12), approvate da IC8TEM («facciamo la richiesta 2, la richiesta 4 e le richieste per la cascade (Waterfall). tutto deve essere visibile in tutte le gui»), ramo `claude/v655-ce3sx-1ccddd`:
   - **656**: una banda tolta sparisce davvero, QO-100 compresa; un punto solo e una tabella per i pulsanti delle bande. FATTA il 22/12 (`test_nbm_band_visibility`, `test_nbm_choice_pill`).
   - **658**: Tx1 saltato col doppio clic resta saltato, anche dopo Esc, come «SkipTx1» di JTDX, e si vede in ogni vista. FATTA il 22/12 (`test_nbm_tx1_choice`, `test_wsjtx_tx1_tx1`, `test_wsjtx_tx1_riavvio`).
-  - **655**: pulsante «Pulisci DX» in tutte le viste, non solo in quella JTDX. IN CORSO.
+  - **655**: pulsante «Pulisci DX» in tutte le viste, non solo in quella JTDX. FATTA il 22/12 (`test_nbm_fit_button`, `test_wsjtx_clear_dx_viste`, `_1024`, `_125`).
   - **657**: cascata, righe verde e rossa solo in alto e ora a destra, a scelta. IN CORSO.
 - **Controllo prima di pubblicare la 1.13** (trovato dalla 563): la 1.11.0 e la 1.12.0 rifiutano i pacchetti di aggiornamento oltre 200 MiB (209,7 MB). Quello x64 è passato da 112,2 MB (1.10.0) a 155,5 MB (1.11.0) a 180,2 MB (1.12.0): se supera il limite nessuno si aggiorna più da solo. I 24 MB della 1.12.0 sono i driver della voce 537: `CMake/Install.cmake` mette in ogni pacchetto Windows sia `setup32.exe` sia `setup64.exe` di Icom e i CP210x di tutte le architetture. Nel pacchetto x64 bastano quelli a 64 bit (circa 13 MB in meno, nessuna funzione tolta); in quello x86 servono tutti e due, perché NBMODES a 32 bit gira anche su Windows a 64 bit. Da capire i 43 MB della 1.11.0. Lo fa la 566.
 
