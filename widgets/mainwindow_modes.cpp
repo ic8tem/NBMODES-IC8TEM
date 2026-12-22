@@ -728,6 +728,8 @@ void MainWindow::setupQ65()
   // restore last used parameters
   ui->sbTR->setValue (m_settings->value ("TRPeriod_Q65", 30).toInt());
   m_TRperiod=ui->sbTR->value();
+  // voce 558: arrivando dal JT65 il massimo era ancora C e un 60D/60E salvato diventava 60C (e si risalvava cosi')
+  ui->sbSubmode->setMaximum (nbm::q65preset::maxSubmode (int (m_TRperiod)));
   ui->sbFtol->setValue (m_settings->value ("Ftol_Q65", 50).toInt());
   ui->sbSubmode->setValue(m_settings->value("SubMode_Q65",0).toInt());
   m_nSubMode=ui->sbSubmode->value();

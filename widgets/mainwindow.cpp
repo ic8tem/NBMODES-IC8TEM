@@ -3779,7 +3779,7 @@ void MainWindow::nbmApplyQ65Preset (QString const& id)
       if (ui->actionInclude_averaging->isVisible ()) ui->actionInclude_averaging->setChecked (p->averaging);
       if (ui->actionAuto_Clear_Avg->isVisible ()) ui->actionAuto_Clear_Avg->setChecked (p->autoClear);
       fixStop ();   // il punto di decodifica dipende dal periodo e dal ritardo EME
-      LOG_INFO ("Q65 preimpostazione " << id.toStdString () << ": " << p->period << " s, sottomodo " << p->submode
+      LOG_INFO ("Q65 preimpostazione " << id.toStdString () << ": " << p->period << " s, sottomodo " << ui->sbSubmode->value ()
                 << ", F Tol " << p->ftol << ", Max Drift " << p->maxDrift << ", Tx " << p->txHz << " Hz, EME "
                 << (p->emeDelay ? "si" : "no") << ", VHF " << (m_config.enable_VHF_features () ? "si" : "no"));
       // revisione: un solo messaggio (i messaggi di stato in fila si coprivano)
@@ -16967,14 +16967,8 @@ void MainWindow::on_sbTR_valueChanged(int value)
 
        if ("Q65" == m_mode)
          {
-         switch (value)
-             {
-              case 15: ui->sbSubmode->setMaximum (2); break;
-              case 30: ui->sbSubmode->setMaximum (3); break;
-              case 120: ui->sbSubmode->setMaximum (5); break;
-              default: ui->sbSubmode->setMaximum (4); break;
-              }
-          }
+           ui->sbSubmode->setMaximum (nbm::q65preset::maxSubmode (value));   // voce 558
+         }
        }
     m_fastGraph->setTRPeriod (value);
     if (!m_modeSetupActive && (m_tci_audio || m_tci_tx_audio) && !operatingBand ().isEmpty ())

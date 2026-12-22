@@ -10,6 +10,18 @@ class TestNbmQ65Presets : public QObject
   Q_OBJECT
 
 private slots:
+  // IC8TEM-Claude (22/12, voce 558): sottomodo massimo per periodo, e ogni preimpostazione ci sta dentro
+  void max_submode ()
+  {
+    using namespace nbm::q65preset;
+    QCOMPARE (maxSubmode (15), 2);
+    QCOMPARE (maxSubmode (30), 3);
+    QCOMPARE (maxSubmode (60), 4);
+    QCOMPARE (maxSubmode (120), 5);
+    QCOMPARE (maxSubmode (300), 4);
+    for (auto const& p : all ()) QVERIFY2 (p.submode <= maxSubmode (p.period), p.id);
+  }
+
   // voce 558: periodo T/R con RX e TX del TCI separate
   void period_route ()
   {
