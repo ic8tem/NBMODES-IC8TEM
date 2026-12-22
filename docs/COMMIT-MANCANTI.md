@@ -83,7 +83,7 @@
   - **686** (bassa): Q65, le medie non passano dai filtri prima della risposta automatica; «CQ: nessuno» guarda la parola sbagliata.
   - **687** (bassa): aiuto F3, lettere sbagliate in quasi tutte le lingue tradotte.
   - **688** (bassa): percorsi sbagliati in due testi, caselle «anche bip» che non suonano mai (da togliere), fumetti dell'importazione troppo lunghi.
-  - **689** (bassa, sessione generale): nei PDF dei manuali i collegamenti al manuale W&P sono rotti.
+  - **689** (bassa, sessione generale): nei PDF dei manuali i collegamenti al manuale W&P sono rotti. FATTO lo script `manual/build-manual.sh` (resta il testo, senza collegamento); i PDF si rigenerano alla fine.
 - **Richieste di IC8TEM su Decodium nella fase tardiva** (22/12), alla 558:
   - **601** FATTA il 22/12 (ramo `claude/v558-q65-jt65-f24895`, `test_nbm_late_batch`): scelta Automatico / Sempre / Mai in Decodifica › Motore Decodium (SuperLDPC); in Automatico si spegne fino alla chiusura se dopo 10 periodi trova da solo meno del 3% delle righe. Resta la prova in aria.
   - **602** FATTA il 22/12 (stesso ramo, `test_nbm_late_batch`): sui PC lenti Decodium salta i primi 4 periodi dopo l'avvio. Resta la prova su un PC vecchio.
