@@ -9848,6 +9848,9 @@ void MainWindow::readFromStdout()                             //readFromStdout
       }
     }
 
+      // voce 561: quello che nascondono i filtri, da solo. «Riduci decodifiche false» (qui sotto) e la verifica SuperFox
+      // accendono `filtered` anche con Bypass: valgono per Attivita' di banda, non per Frequenza RX
+      bool hiddenByFilters {false};
       applyExperimentalFT8Filter(decodedtext, filtered);
 
       processFoxSignals(decodedtext);
@@ -9893,7 +9896,9 @@ void MainWindow::readFromStdout()                             //readFromStdout
         nbmDecodeStatsLine (decodedtext);   // NBMODES (30/11): nel conto anche le righe filtrate o nascoste
         nbmClockDtLine (decodedtext);   // IC8TEM-Claude (17/12, voce 476): DT delle righe affidabili per l'orologio
         nbmTxGapNote (decodedtext);   // IC8TEM-Claude (10/12, voce 181): frequenze occupate, anche dalle righe nascoste
-        if (!applyFiltering(decodedtext, filtered, &classification)) return;
+        bool const goOn = applyFiltering(decodedtext, hiddenByFilters, &classification);
+        filtered = filtered || hiddenByFilters;
+        if (!goOn) return;
         nbmSnrTrendNote (decodedtext);   // IC8TEM-Claude (10/12, voce 182): andamento dell'SNR (solo con MA o Caccia accese)
         if (!filtered) nbmHuntCollect (decodedtext);   // Caccia W&P+: i CQ del periodo
         if (!filtered) nbmMissedCqNote (decodedtext);   // voce 183, solo a finestra aperta (controllo dentro)
@@ -10111,7 +10116,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
       }
 
       // voce 561 (IK0NHT): se scelto nella finestra Filtri, le righe nascoste in Attivita' di banda non vanno nemmeno qui
-      if (bDisplayRight && !nbmRxFrequencyHides (decodedtext0, filtered && !m_config.filters_for_Wait_and_Pounce_only (),
+      if (bDisplayRight && !nbmRxFrequencyHides (decodedtext0, hiddenByFilters && !m_config.filters_for_Wait_and_Pounce_only (),
                                                  bAvgMsg, for_us)) {
         // This msg is within 10 hertz of our tuned frequency, or a JT4 or JT65 avg, or contains MyCall
 

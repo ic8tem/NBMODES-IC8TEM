@@ -5185,7 +5185,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         h.reserve (skipped.size ());
         for (auto const& k : m_settings->allKeys ())
           {
-            static QRegularExpression const skip {R"((geometry|Geometry|state$|State$|SplitterState|MRU|^General/|RxFreq|TxFreq|DialFreq|SerialNumber|DXcall|DXgrid|Call3Last|HostProfile|SeenSuggested|Frequencies|DecodeHighlighting|stations|Hunt/Queue|Wanted|DXpeditions|PhaseEqualization))"};
+            static QRegularExpression const skip {R"((geometry|Geometry|state$|State$|SplitterState|MRU|^General/|RxFreq$|TxFreq|DialFreq|SerialNumber|DXcall|DXgrid|Call3Last|HostProfile|SeenSuggested|Frequencies|DecodeHighlighting|stations|Hunt/Queue|Wanted|DXpeditions|PhaseEqualization))"};
             auto it = skipped.constFind (k);
             if (it == skipped.cend ()) it = skipped.insert (k, skip.match (k).hasMatch ());
             if (it.value ()) continue;
@@ -16557,6 +16557,11 @@ void MainWindow::nbmFilterDialog ()
     });
   connect (cancel, &QPushButton::clicked, &dlg, &QDialog::reject);
   connect (apply, &QPushButton::clicked, &dlg, &QDialog::accept);
+  // voce 561: sugli schermi da 1280 e 1366 la finestra si apriva a 940 px e le pillole di «Si applica a» si coprivano.
+  // Il minimo e' quello che chiede il contenuto, senza uscire dallo schermo
+  dlg.ensurePolished ();
+  if (auto * s = screen ())
+    dlg.setMinimumWidth (qMax (940, qMin (v->minimumSize ().width (), s->availableGeometry ().width () - 16)));
   if (qEnvironmentVariableIsSet ("NBM_FILTER_DEMO")) QTimer::singleShot (30000, &dlg, &QDialog::reject);
   // prova a vista senza schermo (come NBM_SETTINGS_GRAB): NBM_FILTER_GRAB=<file.png> salva la finestra e la chiude
   if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_FILTER_GRAB"))
