@@ -194,7 +194,7 @@ See «The tabs at a glance» in the **Settings** chapter.
 
 ## Profiles with radio, audio and all the settings
 
-Next to the profiles that change only callsign and locator, the ones that change **everything** are back, like the configurations of WSJT-X (item 650, asked for by Luca IZ5MMT and Maurizio IU1MJS, and before them by IT9RWB).
+Next to the profiles that change only callsign and locator, the ones that change **everything** are back, like the configurations of WSJT-X (item 650, asked for by Luca IZ5MMT, Maurizio IU1MJS and Carmelo IT9RWB).
 
 - **One menu, two groups**: «Callsign and grid locator» and «Radio, audio and settings». It is the same in the profile pill, in the «▾» button, in the drop-down and in **☰ › Profiles**, in every view.
 - **One click changes radio, audio and settings**: the window closes and opens again in a few seconds, with the notice «Changing profile». The decodes on the screen stay. Never during a transmission or a QSO.
@@ -1445,7 +1445,7 @@ callsign.
 **What they are for.** If you use several radios or sound cards, **one at a time**, each full profile keeps everything
 about one station: radio and CAT, audio, SDR, mode and frequency, colors, filters, decoding, callsign and locator. One
 click takes you from one to the other without doing the settings again. They are the configurations of WSJT-X, back in the
-profiles menu (item 650, asked for by Luca IZ5MMT and Maurizio IU1MJS, and before them by IT9RWB).
+profiles menu (item 650, asked for by Luca IZ5MMT, Maurizio IU1MJS and Carmelo IT9RWB).
 
 **If you already had some** (made with an old version of NBMODES, or arrived with the settings file of WSJT-X) you find
 them all in the menu, under **«Radio, audio and settings»**, with their names. There is nothing to do again.

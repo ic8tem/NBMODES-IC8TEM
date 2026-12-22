@@ -209,7 +209,7 @@ Vedi «Le schede in breve» nel capitolo **Impostazioni**.
 ## Profili con radio, audio e tutte le impostazioni
 
 Accanto ai profili che cambiano solo nominativo e locatore tornano quelli che cambiano **tutto**, come le configurazioni
-di WSJT-X (voce 650, chiesta da Luca IZ5MMT e Maurizio IU1MJS, e prima da IT9RWB).
+di WSJT-X (voce 650, chiesta da Luca IZ5MMT, Maurizio IU1MJS e Carmelo IT9RWB).
 
 - **Un menu solo, due gruppi**: «Nominativo e locatore» e «Radio, audio e impostazioni». È lo stesso nella pillola del
   profilo, nel pulsante «▾», nella tendina e in **☰ › Profili**, in ogni vista.
@@ -1792,7 +1792,7 @@ stazione del club.
 **A cosa servono.** Se usi più radio o più schede audio, **una per volta**, ogni profilo completo tiene tutto di una
 stazione: radio e CAT, audio, SDR, modo e frequenza, colori, filtri, decodifica, nominativo e locatore. Con un clic passi
 dall'uno all'altro senza rifare le impostazioni. Sono le configurazioni di WSJT-X, tornate nel menu dei profili (voce 650,
-chiesta da Luca IZ5MMT e Maurizio IU1MJS, e prima da IT9RWB).
+chiesta da Luca IZ5MMT, Maurizio IU1MJS e Carmelo IT9RWB).
 
 **Se ne avevi già** (fatte con una versione vecchia di NBMODES, o arrivate col file delle impostazioni di WSJT-X) le trovi
 tutte nel menu, sotto **«Radio, audio e impostazioni»**, col loro nome. Non devi rifare niente.

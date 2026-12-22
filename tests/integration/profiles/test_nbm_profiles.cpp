@@ -1,7 +1,7 @@
 // NBMODES-IC8TEM - i profili completi (radio, audio e tutte le impostazioni) su NBMODES vero (GPLv3)
-// IC8TEM-Claude (22/12, voce 650, chiesta da Luca IZ5MMT e Maurizio IU1MJS): la prova avvia il programma senza finestre a video
-// (offscreen, --test-mode: impostazioni e registri suoi, mai una TX) con le schede finte di ../audio_card e con radio finte, che
-// stanno qui dentro e rispondono come rigctld. Il profilo si cambia dal menu del pulsante dei profili, come fa l'operatore.
+// IC8TEM-Claude (22/12, voce 650, chiesta da Luca IZ5MMT, Maurizio IU1MJS e Carmelo IT9RWB): la prova avvia il programma senza
+// finestre a video (offscreen, --test-mode: impostazioni e registri suoi, mai una TX) con le schede finte di ../audio_card e con
+// radio finte, che stanno qui dentro e rispondono come rigctld. Il profilo si cambia dal menu del pulsante, come fa l'operatore.
 //  - switchRadioAndAudio: andata e ritorno fra due profili con radio e scheda diverse. C'e' sempre una radio sola collegata e una
 //    scheda sola in ascolto, e nel .ini non si perde niente.
 //  - refusedWhileEnableTx: con Abilita TX acceso non si cambia; una finestra dice perche', radio e audio restano come sono.
