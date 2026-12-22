@@ -22,8 +22,8 @@ private Q_SLOTS:
     t.started (1);
     t.enter (Step::Port);
     t.closed (5);
-    Step s;
-    qint64 e;
+    Step s {Step::Deliver};   // valore di partenza diverso da quelli attesi (e GCC: maybe-uninitialized)
+    qint64 e {-1};
     QVERIFY (!t.progress (&s, &e));
     QVERIFY (!t.finish (false).valid);
     QVERIFY (!t.finish (true).valid);
@@ -69,8 +69,8 @@ private Q_SLOTS:
     t.enter (Step::Port);
     t.started (0);
     t.enter (Step::Vfo);
-    Step s;
-    qint64 e;
+    Step s {Step::Deliver};   // valore di partenza diverso da quelli attesi (e GCC: maybe-uninitialized)
+    qint64 e {-1};
     QVERIFY (t.progress (&s, &e));
     QCOMPARE (int (s), int (Step::Queue));
     t.started (8);
@@ -103,8 +103,8 @@ private Q_SLOTS:
   void onlineHalfwayDoesNotCloseTheMeasure ()
   {
     OpenTiming t;
-    Step s;
-    qint64 e;
+    Step s {Step::Deliver};   // valore di partenza diverso da quelli attesi (e GCC: maybe-uninitialized)
+    qint64 e {-1};
     t.begin ();
     QVERIFY (!t.finish (true).valid);
     t.queued (3);
