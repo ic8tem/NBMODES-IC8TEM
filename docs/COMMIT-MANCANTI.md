@@ -36,7 +36,7 @@
   - **591** (media, alla 556): Radio che si sta collegando: PTT in coda che parte sulla frequenza della radio e non su quella mostrata; TX «a vuoto» registrata come vera; Monitor che si riaccende da solo. DA FARE.
   - **592** (media, alla 556): Test CAT riuscito e poi Annulla: la radio resta chiusa, senza riconnessione né avviso. DA FARE.
   - **593** (media, alla 551; il punto JTTY alla 561): Audio che non riparte: radio con scheda USB interna spenta all'avvio; in JTTY falso «nessun audio» e scheda riaperta ogni 5 secondi. DA FARE.
-  - **594** (bassa, alla 562): Riquadro rosso degli avvisi: audio muto, guasto del CAT, ADIF di un altro programma ed errori dell'SDR si coprono a vicenda e non tornano; avvisi del cambio in corsa nella barra di stato nascosta. DA FARE.
+  - **594** (bassa, fatta dalla 562): Riquadro rosso degli avvisi: audio muto, guasto del CAT, ADIF di un altro programma ed errori dell'SDR si coprono a vicenda e non tornano; avvisi del cambio in corsa nella barra di stato nascosta. FATTA (dalla 562, `test_nbm_alerts`), tranne gli avvisi del cambio in corsa (594.10), che vanno con la 581.
   - **595** (media, alla 560): Log diviso: l'estratto ADIF dell'FT8 Activity e le scelte «lavorate oggi» non vedono i QSO della Multi Answer. DA FARE.
   - **593** (media, alla 551): Audio che non riparte: radio con scheda USB interna spenta all'avvio; in JTTY falso «nessun audio» e scheda riaperta ogni 5 secondi. DA FARE.
   - **594** (bassa, alla 561): Riquadro rosso degli avvisi: audio muto, guasto del CAT, ADIF di un altro programma ed errori dell'SDR si coprono a vicenda e non tornano; avvisi del cambio in corsa nella barra di stato nascosta. DA FARE.

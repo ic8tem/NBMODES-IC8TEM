@@ -142,6 +142,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "widgets/NbmRxHop.hpp"
 #include "widgets/NbmReconnect.hpp"
 #include "widgets/NbmAudioStall.hpp"   // IC8TEM-Claude (18/12, voce 495): audio fermo
+#include "widgets/NbmAlerts.hpp"       // IC8TEM-Claude (22/12, voce 594): avvisi del riquadro rosso
 #include "widgets/NbmResume.hpp"       // IC8TEM-Claude (18/12, voce 495): ripresa dopo standby
 #include "widgets/NbmPowerEvents.hpp"  // voce 495: nbm::power::uptimeMs, tempo che l'ora di Windows (voce 476) non sposta
 #include "widgets/NbmUdpPorts.hpp"     // IC8TEM-Claude (18/12, voce 495): porte UDP di piu' NBMODES
@@ -1624,10 +1625,6 @@ private:
   void nbmMonitorWithoutRig (char const * why);
   bool nbmMonitorForRig () const {return m_nbmMonitorNoRig.forRig (m_monitoring);}   // il Monitor per i comandi alla radio
   bool nbmNoRigTxNote ();   // «radio non collegata» nel riquadro rosso; falso se la radio c'e'
-  void nbmShowErrorBesideCat (char const * key, QString const& title, QString const& text, bool besideAny = false);
-  void nbmClearErrorBesideCat (char const * key);
-  bool nbmCatErrorShown (QString const& html) const;
-  void nbmAudioWarningAgain ();
   void nbmRxAudioSeen (short const * samples, int count);   // voce 574: un blocco di ricezione e' arrivato
   void nbmSilenceCheck (qint64 now, bool flowing, QString const& source, char const * sourceKind, bool soundcard);
   // IC8TEM-Claude (22/12, voce 579): m_freqNominalPeriod e m_dialFreqRxWSPR erano vere quando sono state prese?
@@ -2055,8 +2052,16 @@ private:
   void nbmShowMsDisplaySoon ();
   void nbmEnsurePingDisplay ();   // crea il display MS senza aprirlo (voce 67)
   void nbmSyncLowerPanel ();
-  void nbmShowError (QString const& title, QString const& text);   // riquadro rosso degli errori
-  void nbmHideErrorBanner (QString const& title);   // IC8TEM-Claude (22/12, voce 551): lo toglie se e' quello con questo titolo
+  void nbmShowError (QString const& title, QString const& text);   // riquadro rosso degli errori: risposta a un gesto
+  // IC8TEM-Claude (22/12, voce 594): avvisi con la loro precedenza (widgets/NbmAlerts.hpp); la chiave serve a toglierli
+  void nbmShowAlert (QString const& key, nbm::alerts::Rank rank, nbm::alerts::Kind kind, QString const& title,
+                     QString const& text, qint64 frontMs = 0, bool catLinks = false);
+  void nbmShowFreqRefused (QString const& reason);   // la radio ha rifiutato la frequenza
+  // il motivo non c'e' piu': si vede l'avviso dopo, se ce n'e' uno. retry: l'operatore riprova, l'esito si dice subito
+  void nbmClearAlert (QString const& key, bool retry = false);
+  void nbmCloseShownAlert ();                // «chiudi» dell'operatore
+  void nbmDropAlerts ();                     // solo per le prove: riquadro vuoto
+  void nbmRefreshAlerts ();
   // voce 494: la TX e' stata fermata dal cane da guardia a finestra ferma; vero = non trasmettere (Halt gia' fatto)
   bool nbmGuiWatchTxHeld ();
   bool m_nbmLowDiskNoted {false};   // voce 494 punto 3: «disco quasi pieno, niente da togliere» gia' detto

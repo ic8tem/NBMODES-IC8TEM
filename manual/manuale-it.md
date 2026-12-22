@@ -1683,6 +1683,12 @@ scarto dell'orologio dal server NTP (vedi «Orologio e periodo»).
 Errori e avvisi importanti (radio che non risponde, audio che non arriva, avvisi del collaudo) non aprono finestre che
 bloccano il lavoro: compaiono in un riquadro rosso nella finestra principale, con l'ora e il collegamento **chiudi**.
 
+Dalla 1.13, se gli avvisi sono più di uno, se ne vede uno alla volta, il più importante: prima la radio che non risponde,
+poi l'audio che non arriva, l'audio muto, gli errori dell'SDR e infine gli altri. Quando quello si risolve, o lo chiudi,
+compare il successivo, se vale ancora. Fermando il mouse sul riquadro si leggono i titoli degli altri. Un avviso chiuso
+non torna prima di un minuto. La risposta a un tuo comando (per esempio «Trasmissione non partita») passa davanti a
+tutto per 15 secondi.
+
 ## Le viste: quale scegliere
 
 Le viste si scelgono in **Vista › Disposizione finestra**, nella sezione «Vista» (Vista normale, Vista compatta, Vista

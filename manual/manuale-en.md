@@ -1433,6 +1433,12 @@ clock offset from the NTP server (see «Clock and period»).
 Important errors and warnings (radio not answering, audio not arriving, acceptance test warnings) do not open windows
 that block your work: they appear in a red box in the main window, with the time and the **close** link.
 
+Since 1.13, when there is more than one warning only one is shown at a time, the most important: first the radio that does
+not answer, then audio that does not arrive, silent audio, SDR errors and finally the others. When it is solved, or you
+close it, the next one appears if it still applies. Rest the mouse on the box to read the titles of the others. A warning
+you closed does not come back for at least a minute. The answer to something you did (for example «Transmission not
+started») goes in front of everything for 15 seconds.
+
 ## The views: which one to choose
 
 Views are chosen in **View › Main window arrangement**, in the «View» section (Normal view, Compact view, MSHV view, JTDX
