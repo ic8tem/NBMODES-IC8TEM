@@ -43,7 +43,7 @@ void IcomLanTransceiver::register_transceivers (logger_type *, TransceiverFactor
 IcomLanTransceiver::IcomLanTransceiver (logger_type * logger, std::unique_ptr<TransceiverBase> wrapped,
                                         QString const& address, bool use_for_ptt,
                                         int poll_interval, QObject * parent)
-  : PollingTransceiver {logger, poll_interval, parent}
+  : IcomSatmodeTransceiver {logger, poll_interval, parent}
   , wrapped_ {std::move (wrapped)}
   , use_for_ptt_ {use_for_ptt}
   , address_ {address}
@@ -116,6 +116,7 @@ int IcomLanTransceiver::do_start ()
   if (model.isEmpty ()) model = nbm::icomlan::modelName (civ_);
   CAT_INFO ("Icom LAN: " << model << " CI-V 0x" << QString::number (civ_, 16).toUpper () << " at " << host << ':' << port);
   mode_split_.reset ();
+  satmode_reset ();   // voce 660
   keyed_ = false;
   nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::FirstRead);   // voce 556
   update_rx_frequency (read_frequency ());
@@ -182,7 +183,9 @@ QByteArray IcomLanTransceiver::command (QByteArray const& body, bool * accepted)
                 return {};
               }
             bool const sub = body.size () > 1 && (0x1A == quint8 (body.at (0)) || 0x1C == quint8 (body.at (0))
-                                                 || 0x25 == quint8 (body.at (0)));
+                                                 || 0x25 == quint8 (body.at (0))
+                                                 // voce 660: 16 5A e lettura del modo con 26 01
+                                                 || 0x16 == quint8 (body.at (0)) || 0x26 == quint8 (body.at (0)));
             if (!payload.isEmpty () && payload.at (0) == body.at (0)
                 && (!sub || (payload.size () > 1 && payload.at (1) == body.at (1))))
               {
@@ -217,26 +220,78 @@ void IcomLanTransceiver::set_frequency (Frequency f, bool other_vfo)
   bool ok {false};
   if (other_vfo) command (QByteArray::fromHex ("2501") + bcd, &ok);
   else command (QByteArray::fromHex ("05") + bcd, &ok);
+  // voce 660: dopo un satellite la banda puo' essere rimasta sull'altro ricevitore
+  if (!ok && !other_vfo && bands_moved () && sat_available () && satmode_civ_.exchange ())
+    command (QByteArray::fromHex ("05") + bcd, &ok);
   if (!ok)
     throw error {tr ("Icom LAN: the radio refused the frequency %1 Hz").arg (f)};
 }
 
 bool IcomLanTransceiver::frequency_readback_expected (RigFrequency::Path path, Frequency target) const
 {
-  return !state ().ptt () && (path == RigFrequency::Path::Rx || target);
+  // voce 660: in modalita' satellite il Sub si scrive e basta
+  return !state ().ptt () && (path == RigFrequency::Path::Rx || (target && !satmode ()));
 }
 
-void IcomLanTransceiver::do_frequency (Frequency f, MODE m, bool /*no_ignore*/)
+// IC8TEM-Claude (22/12, voce 660, IC8TEM: QO-100 e RS-44): i comandi della modalita' satellite, le regole sono in
+// IcomSatmodeTransceiver
+void IcomLanTransceiver::sat_switch (bool on)
+{
+  if (on && (state ().split () || rig_split_) && mode_split_.splitOff ())   // split e modalita' satellite non stanno insieme
+    {
+      rig_split_ = false;
+      update_split (false);
+    }
+  if (!satmode_civ_.set (civ_, on)) throw error {tr ("Icom LAN: the radio refused the satellite mode")};
+}
+
+void IcomLanTransceiver::sat_select (bool sub)
+{
+  if (!satmode_civ_.select (sub)) throw error {tr ("Icom LAN: the radio refused the satellite mode")};
+}
+
+void IcomLanTransceiver::sat_frequency (bool sub, Frequency f)
+{
+  if (!satmode_civ_.frequency (sub, QByteArray::fromHex ("05")
+                               + nbm::icomlan::bcdFrequency (f, std::max (5, frequency_bytes_))))
+    throw error {tr ("Icom LAN: the radio refused the frequency %1 Hz").arg (f)};
+}
+
+void IcomLanTransceiver::sat_mode (MODE m)
+{
+  bool data {false};
+  auto const civ_mode = civMode (m, &data);
+  if (!mode_split_.setMode (civ_mode, data)) CAT_WARNING ("Icom LAN: the radio refused the mode");
+}
+
+// modo del VFO non scelto, quello di trasmissione con lo split
+auto IcomLanTransceiver::split_read_mode () -> MODE
+{
+  auto const r = command (QByteArray::fromHex ("2601"));
+  return r.size () >= 4 ? modeFromCiv (quint8 (r.at (2)), r.at (3)) : UNK;
+}
+
+void IcomLanTransceiver::split_mode (MODE m)
+{
+  bool data {false};
+  auto const civ_mode = civMode (m, &data);
+  command (QByteArray::fromHex ("2601") + mode_split_.modeBytes (civ_mode, data));
+}
+
+void IcomLanTransceiver::do_frequency (Frequency f, MODE m, bool no_ignore)
 {
   CAT_TRACE (f << ' ' << state ());
+  if (satmode ()) return satmode_frequency (f, m, no_ignore);   // voce 660
   set_frequency (f, false);
   update_rx_frequency (f);
   if (UNK != m) do_mode (m);
 }
 
-void IcomLanTransceiver::do_tx_frequency (Frequency tx, MODE mode, bool /*no_ignore*/)
+void IcomLanTransceiver::do_tx_frequency (Frequency tx, MODE mode, bool no_ignore)
 {
   CAT_TRACE (tx << ' ' << state ());
+  if (satmode ()) return satmode_tx_frequency (tx, mode, no_ignore);   // voce 660
+  mode = tx_mode_wanted (mode);                                        // senza satellite resta com'e'
   if (tx)
     {
       set_frequency (tx, true);
@@ -246,6 +301,7 @@ void IcomLanTransceiver::do_tx_frequency (Frequency tx, MODE mode, bool /*no_ign
           bool data {false};
           auto const m = civMode (mode, &data);
           command (QByteArray::fromHex ("2601") + mode_split_.modeBytes (m, data));   // modo del VFO non scelto (voce 557: DATA e filtro dell'operatore)
+          tx_mode_done (mode);
         }
     }
   else
@@ -260,6 +316,7 @@ void IcomLanTransceiver::do_tx_frequency (Frequency tx, MODE mode, bool /*no_ign
 void IcomLanTransceiver::do_mode (MODE m)
 {
   CAT_TRACE (m << ' ' << state ());
+  if (satmode ()) return satmode_mode (m);   // voce 660
   bool data {false};
   auto const civ_mode = civMode (m, &data);
   if (!mode_split_.setMode (civ_mode, data)) CAT_WARNING ("Icom LAN: the radio refused the mode");
@@ -270,6 +327,7 @@ void IcomLanTransceiver::do_ptt (bool on)
 {
   CAT_TRACE (on << ' ' << state ());
   auto & session = nbm::IcomLanSession::instance ();
+  if (on) satmode_check_ptt ();                // voce 660
   if (on && rig_split_)                        // voce 557: split riacceso a mano, come nel CAT nativo
     {
       if (!mode_split_.splitOff ()) throw error {tr ("Icom LAN: split is on at the radio and it refuses to switch it off")};
@@ -304,14 +362,18 @@ void IcomLanTransceiver::do_poll ()
   if (!state ().ptt ())
     {
       auto const f = read_frequency ();
+      if (satmode_reads_tx (f)) return;                        // voce 660: Sub scelto a mano, non e' la ricezione
       if (f) update_rx_frequency (f);
-      bool const split = mode_split_.splitOn ();               // voce 557
-      if (!state ().split ()) rig_split_ = split;              // non chiesto da NBMODES: si spegne in do_ptt
-      if (state ().split ())
+      if (!satmode ())                                         // voce 660: in modalita' satellite niente 0F, 25 e 26
+        {
+          bool const split = mode_split_.splitOn ();           // voce 557
+          if (!state ().split ()) rig_split_ = split;          // non chiesto da NBMODES: si spegne in do_ptt
+        }
+      if (state ().split () && !satmode ())
         {
           auto const reply = command (QByteArray::fromHex ("2501"));
           if (reply.size () >= 7) update_other_frequency (nbm::icomlan::frequencyFromBcd (reply, 2, reply.size () - 2));
         }
     }
-  observe_mode (read_mode ());
+  observe_mode (mode_read (read_mode ()));                     // voce 660: radio senza modi dati
 }

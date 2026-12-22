@@ -1255,8 +1255,10 @@ void MainWindow::on_pb13_clicked()
 }
 
 // IC8TEM-Claude (9/12, QO-100): trasponder a banda stretta, discesa 10489,540 (FT8 e FT4)
+// voce 659: un clic mette a posto anche la coppia di frequenze, l'SDR e lo split (widgets/mainwindow_satelliti.cpp)
 void MainWindow::on_pbQO100_clicked()
 {
+  nbmSatPrepare (nbm::satband::Band::Qo100);
   requestBandButtonFrequency (10489540000, 10489540000, m_msk144_tr);
 }
 

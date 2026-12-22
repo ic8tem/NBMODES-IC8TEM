@@ -6,6 +6,7 @@
 #include <QString>
 #include <QTimer>
 #include <QElapsedTimer>
+#include <QHash>
 #include <QThread>
 #include <QDebug>
 
@@ -187,6 +188,9 @@ void TransceiverBase::set (TransceiverState const& requested_state,
                                        // commands while switching from
                                        // Tx to Rx
               }
+          // IC8TEM-Claude (22/12, voce 660, IC8TEM): entrata e uscita dalla banda satellite qui, col PTT gia' spento e prima
+          // di frequenze e modi (la modalita' satellite della radio cambia i VFO). Senza satellite non fa niente
+          bool const satellite_ready = satellite_command (s, ptt_on);
 
           // v360 (seconda revisione, 12/12, difetto 7): un set senza richiesta per un percorso dice comunque quale
           // frequenza si vuole li'. Una richiesta ancora in attesa con un'altra frequenza (per esempio la TX del Fake It
@@ -197,7 +201,11 @@ void TransceiverBase::set (TransceiverState const& requested_state,
                 auto const wanted = path == RigFrequency::Path::Tx ? s.tx_frequency () : s.frequency ();
                 if (wanted) last_wanted_[path == RigFrequency::Path::Tx] = wanted;
               }
-          if (s.frequency_request (RigFrequency::Path::Rx)
+          if (!satellite_ready)
+            {
+              defer_requests (s);   // voce 660: la radio non accetta ancora il cambio, fra mezzo secondo si riprova
+            }
+          else if (s.frequency_request (RigFrequency::Path::Rx)
               || s.frequency_request (RigFrequency::Path::Tx))
             {
               apply_frequency (s, RigFrequency::Path::Rx, ptt_off);
@@ -248,7 +256,8 @@ void TransceiverBase::set (TransceiverState const& requested_state,
                   requested_.split (actual_.split ());
                 }
             }
-          if (prepare_mode) finish_mode_command (sequence_number);
+          if (prepare_mode && satellite_ready) finish_mode_command (sequence_number);
+          else if (satellite_ready) satellite_held_mode ();   // voce 660
           // IC8TEM-Claude (12/12, registro di IZ8DSX, IC-9700, Split «None»): TX senza frequenza TX con la radio rimasta
           // in split (VFO B su 144,277): si spegne lo split prima del PTT, se no la TX esce sul VFO B. Qui e non nei rami
           // sopra: con una richiesta RX ancora in attesa (subito dopo un QSY) si passa dal ramo frequency_request, dove
@@ -274,24 +283,15 @@ void TransceiverBase::set (TransceiverState const& requested_state,
         }
           else
             {
-              if (prepare_mode)
+              bool const satellite_ready = satellite_command (s);   // voce 660: anche se nello stesso set cambia il periodo
+              if (prepare_mode && satellite_ready)
                 {
                   do_mode (s.mode ());
                   do_post_mode (s.mode ());
                   finish_mode_command (sequence_number);
                 }
-              for (auto path : {RigFrequency::Path::Rx, RigFrequency::Path::Tx})
-                {
-                  auto const request = s.frequency_request (path);
-                  auto& result = frequency_results_[path == RigFrequency::Path::Tx];
-                  if (request && !(RigFrequency::same_operation (request, result.request)
-                                   && result.outcome == RigFrequency::Outcome::Established))
-                    {
-                      result = {request, RigFrequency::Outcome::Deferred, RigFrequency::Basis::Retained,
-                        path == RigFrequency::Path::Tx ? actual_.tx_frequency () : actual_.frequency ()};
-                      Q_EMIT frequency_result (result);
-                    }
-                }
+              else if (satellite_ready) satellite_held_mode ();
+              defer_requests (s);
             }
     }
 	}
@@ -321,6 +321,160 @@ void TransceiverBase::set (TransceiverState const& requested_state,
         }
       offline (message);
     }
+}
+
+// le richieste di frequenza di questo set tornano a chi le ha fatte: le rimanda fra poco
+void TransceiverBase::defer_requests (TransceiverState const& s)
+{
+  for (auto path : {RigFrequency::Path::Rx, RigFrequency::Path::Tx})
+    {
+      auto const request = s.frequency_request (path);
+      auto& result = frequency_results_[path == RigFrequency::Path::Tx];
+      if (request && !(RigFrequency::same_operation (request, result.request)
+                       && result.outcome == RigFrequency::Outcome::Established))
+        {
+          result = {request, RigFrequency::Outcome::Deferred, RigFrequency::Basis::Retained,
+            path == RigFrequency::Path::Tx ? actual_.tx_frequency () : actual_.frequency ()};
+          Q_EMIT frequency_result (result);
+        }
+    }
+}
+
+// IC8TEM-Claude (22/12, voce 660, IC8TEM: satelliti QO-100 e RS-44)
+void TransceiverBase::satellite_key (QString const& key)
+{
+  // usata solo dalla fabbrica, nel thread della finestra; il residuo invece lo usa solo il thread della radio
+  static QHash<QString, std::shared_ptr<SatelliteResidue>> known;
+  auto& residue = known[key];
+  if (!residue) residue = satellite_residue_;
+  satellite_residue_ = residue;
+}
+
+// Entrata, cambio e uscita dalla banda satellite. Vero = la radio e' a posto per le frequenze e i modi che seguono, falso =
+// non accetta ancora il cambio e si riprova (Configuration rimanda le frequenze, e satellite_retry a ogni lettura).
+// Se il satellite non e' mai stato scelto esce subito: per tutte le altre radio nessun comando cambia
+bool TransceiverBase::satellite_command (TransceiverState const& s, bool last_chance)
+{
+  auto& left = satellite_residue ();
+  bool const has_mode {UNK != s.mode () && !s.ptt ()};
+  if (has_mode) satellite_held_mode_ = UNK;
+  if (!s.satellite () && !satellite_.active && !left.active)
+    {
+      satellite_pending_.reset ();
+      return true;
+    }
+  if (s.satellite () && satellite_.active && satellite_.tx == s.tx_mode () && satellite_.duplex == s.duplex ())
+    {
+      if (UNK != s.mode ())
+        {
+          satellite_.rx = s.mode ();
+          left.modes |= 1u << s.mode ();
+        }
+      satellite_pending_.reset ();
+      return true;
+    }
+  // mai in trasmissione, voluta o letta: l'IC-9700 legge il PTT acceso per circa 1,2 s dopo la fine (voce 538)
+  bool ready {last_chance || (!actual_.ptt () && !(s.ptt () && requested_.ptt ()))};
+  if (ready)
+    {
+      Satellite now;
+      now.active = s.satellite ();
+      if (now.active)
+        {
+          now.rx = s.mode ();
+          now.tx = s.tx_mode ();
+          now.duplex = s.duplex ();
+          if (!left.active)
+            {
+              left = SatelliteResidue {};
+              left.active = true;
+              left.entry = actual_.mode ();
+            }
+          if (UNK != now.rx) left.modes |= 1u << now.rx;
+        }
+      // all'uscita si rimette il modo che il programma vuole adesso; col Modo «Nessuno» quello di prima del satellite; se
+      // non si sa, quello del satellite ma mai con la banda laterale inferiore
+      MODE back {UNK != s.mode () ? s.mode () : left.entry};
+      if (UNK == back && left.modes) back = left.modes & (1u << DIG_U | 1u << DIG_L) ? DIG_U : USB;
+      bool done {true};
+      satellite_changing_ = true;
+      try
+        {
+          if (now.active)
+            CAT_INFO ("satellite: entrata, modo RX " << now.rx << ", modo TX " << now.tx << (now.duplex ? ", duplex" : ""));
+          else
+            CAT_INFO ("satellite: uscita, rimetto " << back);
+          do_satellite (now, back);
+          satellite_ = now;   // i modi e lo split qui sotto sono gia' quelli di adesso, non quelli del satellite di prima
+          if (!now.active && UNK == s.mode () && UNK != back && back != actual_.mode ()
+              && (UNK == actual_.mode () || (left.modes & 1u << actual_.mode ())))
+            {
+              // il modo di ricezione l'aveva messo il programma: anche quello torna come prima
+              do_mode (back);
+              do_post_mode (back);
+            }
+          // split acceso per la banda di prima e non piu' voluto («Nessuno», o radio ferma sulla salita): via subito, non alla
+          // prossima trasmissione
+          if (!s.tx_frequency () && actual_.split ())
+            {
+              do_tx_frequency (0, UNK, true);
+              do_post_tx_frequency (0, UNK);
+              requested_.tx_frequency (actual_.tx_frequency ());
+              requested_.split (actual_.split ());
+            }
+        }
+      catch (std::exception const& e)
+        {
+          done = false;
+          if (!last_chance && ++satellite_tries_ < satellite_retries)
+            {
+              CAT_WARNING ("satellite: la radio non accetta ancora il cambio (" << e.what () << "), riprovo");
+              ready = false;
+            }
+          else
+            CAT_WARNING ("satellite: la radio non accetta il cambio (" << e.what () << "), vado avanti: controllare sulla"
+                         " radio la modalita' satellite e il modo del VFO di trasmissione");
+        }
+      satellite_changing_ = false;
+      if (ready)
+        {
+          if (!now.active && (done || satellite_tries_ >= satellite_retries)) left = SatelliteResidue {};
+          satellite_ = now;
+          satellite_tries_ = 0;
+          satellite_pending_.reset ();
+          // la modalita' satellite cambia i VFO: le frequenze gia' confermate non valgono piu'
+          for (auto& basis : frequency_basis_) basis = RigFrequency::Basis::Retained;
+          return true;
+        }
+    }
+  satellite_pending_ = s;
+  for (auto path : {RigFrequency::Path::Rx, RigFrequency::Path::Tx})
+    satellite_pending_->frequency_request (path, RigFrequency::Request {});
+  if (has_mode) satellite_held_mode_ = s.mode ();
+  return false;
+}
+
+// il modo chiesto mentre la radio non accettava ancora il cambio di satellite
+void TransceiverBase::satellite_held_mode ()
+{
+  if (UNK == satellite_held_mode_ || actual_.ptt () || requested_.ptt ()) return;
+  auto const mode = std::exchange (satellite_held_mode_, UNK);
+  do_mode (mode);
+  do_post_mode (mode);
+  finish_mode_command (mode_sequence_);
+}
+
+void TransceiverBase::satellite_retry ()
+{
+  if (actual_.ptt () || requested_.ptt ()) return;
+  if (satellite_pending_)
+    {
+      auto const pending = *satellite_pending_;
+      auto const mode = satellite_held_mode_;
+      if (!satellite_command (pending)) return;
+      satellite_held_mode_ = mode;
+    }
+  satellite_held_mode ();
 }
 
 void TransceiverBase::startup ()
@@ -376,6 +530,9 @@ void TransceiverBase::shutdown ()
           // try and ensure PTT isn't left set
           do_ptt (false);
           do_post_ptt (false);
+          // IC8TEM-Claude (22/12, voce 660, IC8TEM): si chiude la radio con la banda satellite scelta: la modalita' satellite
+          // e i modi tornano quelli di prima. Se la radio non risponde resta tutto in memoria per la prossima apertura
+          if (satellite_residue ().active) satellite_command (TransceiverState {}, true);
           if (requested_.split ())
             {
               // try and reset split mode
@@ -394,6 +551,11 @@ void TransceiverBase::shutdown ()
   do_post_stop ();
   actual_ = TransceiverState {};
   requested_ = TransceiverState {};
+  satellite_ = Satellite {};   // voce 660
+  satellite_pending_.reset ();
+  satellite_held_mode_ = UNK;
+  satellite_tries_ = 0;
+  satellite_changing_ = false;
   period_applied_ = false;
   applied_period_ = 0.0;
 }
@@ -592,6 +754,7 @@ void TransceiverBase::fail_pending_frequencies ()
 void TransceiverBase::frequency_poll_complete ()
 {
   using namespace RigFrequency;
+  satellite_retry ();   // voce 660
   for (auto path : {Path::Rx, Path::Tx})
     {
       auto const index = path == Path::Tx;
@@ -725,6 +888,8 @@ void TransceiverBase::frequency_evidence (RigFrequency::Path path, Frequency val
   frequency_basis_[index] = basis;
   if (operation && basis == Basis::BackendOperation
       && frequency_readback_expected (path, operation.target)) return;
+  // voce 660: mentre la radio entra o esce dalla modalita' satellite i VFO cambiano da soli, l'operatore non ha girato niente
+  if (!operation && (satellite_changing_ || satellite_pending_)) return;
   auto& result = active_frequency_result_[index] ? *active_frequency_result_[index] : frequency_results_[index];
   auto const pending = operation ? operation :
     (result.outcome == Outcome::Pending ? result.request : Request {});

@@ -1480,7 +1480,11 @@ bool MainWindow::nbmMaMultiWave (char * msgsent, int * itone)
       if (sent.isEmpty ()) std::memcpy (first, tones, sizeof first);
       float f0 = float (m_nbmMaTxMsgs[i].second);
       std::fill (one.begin (), one.end (), 0.0f);
-      gen_ft8wave_ (tones, &nsym, &nsps, &bt, &fsample, &f0, one.data (), one.data (), &icmplx, &nwave);
+      if (!nbmRs44TxWave (one.data (), nwave, [&] (float * c, float * r) {   // voce 660: Doppler di RS-44, slot per slot
+            int cplx = 1;
+            gen_ft8wave_ (tones, &nsym, &nsps, &bt, &fsample, &f0, c, r, &cplx, &nwave);
+          }))
+        gen_ft8wave_ (tones, &nsym, &nsps, &bt, &fsample, &f0, one.data (), one.data (), &icmplx, &nwave);
       for (int k = 0; k < nwave; ++k) sum[size_t (k)] += one[size_t (k)];
       sent << QString::fromLatin1 (ms).trimmed ();
       onAir << m_nbmMaTxMsgs[i];

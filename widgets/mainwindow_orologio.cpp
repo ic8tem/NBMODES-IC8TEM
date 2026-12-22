@@ -38,6 +38,9 @@ namespace
 void MainWindow::nbmClockDtLine (DecodedText const& d)
 {
   if (m_diskData || !(m_mode == "FT8" || m_mode == "FT4")) return;   // niente WAV riletti, niente EME/MS/altri modi
+  // IC8TEM-Claude (22/12, voce 659): sul QO-100 i segnali di tutti arrivano 0,25 s dopo (salita e discesa, 76.000 km): il DT
+  // delle righe sposterebbe di un quarto di secondo l'orologio di un PC a posto
+  if (nbmSatBand () == nbm::satband::Band::Qo100) {m_nbmClockDt.clear (); return;}
   if (m_mode != m_nbmClockDtMode) {m_nbmClockDt.clear (); m_nbmClockDtMode = m_mode;}
   auto const full = d.string ();
   auto const text = full.left (full.indexOf (QChar::Nbsp) < 0 ? full.size () : full.indexOf (QChar::Nbsp)).trimmed ();

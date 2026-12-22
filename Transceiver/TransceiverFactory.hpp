@@ -111,6 +111,9 @@ public:
   bool can_switch_power (QString const& name, bool on) const;
   // IC8TEM-Claude (16/12, voce 455): vero se create() avvolge la radio nel «Fake It» (EmulateSplitTransceiver)
   bool emulates_split (QString const& name, SplitMode) const;
+  // IC8TEM-Claude (22/12, voce 660, IC8TEM): con questo split il motore sa mettere in trasmissione un modo diverso da quello
+  // di ricezione (RS-44: ricezione in USB, trasmissione in LSB)
+  bool sets_tx_mode (QString const& name, SplitMode) const;
   bool has_CAT_PTT (QString const& name) const;	// can be keyed via CAT
   bool has_CAT_PTT_mic_data (QString const& name) const; // Tx audio port is switchable via CAT
   bool has_CAT_indirect_serial_PTT (QString const& name) const; // Can PTT via CAT port use DTR or RTS (OmniRig for example)

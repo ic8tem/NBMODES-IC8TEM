@@ -41,6 +41,23 @@ private:
     QCOMPARE (HamlibMode::to_hamlib (Transceiver::DIG_L), RIG_MODE_PKTLSB);
   }
 
+  // IC8TEM-Claude (22/12, voce 660, IC8TEM: QO-100 e RS-44): radio senza modi dati, USB o LSB al loro posto
+  Q_SLOT void withoutDataModes ()
+  {
+    QCOMPARE (Transceiver::without_data (Transceiver::DIG_U), Transceiver::USB);
+    QCOMPARE (Transceiver::without_data (Transceiver::DIG_L), Transceiver::LSB);
+    QCOMPARE (Transceiver::without_data (Transceiver::CW), Transceiver::CW);
+    QVERIFY (HamlibMode::data_modes (Transceiver::DIG_L) & RIG_MODE_PKTLSB);   // DATA-REV, DATA-L e LSB-D
+    QVERIFY (HamlibMode::data_modes (Transceiver::DIG_L) & RIG_MODE_LSBD1);
+    QVERIFY (!(HamlibMode::data_modes (Transceiver::DIG_L) & (RIG_MODE_LSB | RIG_MODE_PKTUSB)));
+    QVERIFY (HamlibMode::data_modes (Transceiver::DIG_U) & RIG_MODE_PKTUSB);
+    QVERIFY (!HamlibMode::data_modes (Transceiver::USB));
+    QVERIFY (HamlibMode::one_digital_sideband (RIG_MODEL_FT817));
+    QVERIFY (HamlibMode::one_digital_sideband (RIG_MODEL_FT857));
+    QVERIFY (!HamlibMode::one_digital_sideband (RIG_MODEL_IC9700));
+    QVERIFY (!HamlibMode::one_digital_sideband (RIG_MODEL_FT991));
+  }
+
   Q_SLOT void satisfiesRequest_data ()
   {
     QTest::addColumn<rmode_t> ("requested");

@@ -2,6 +2,7 @@
 #define HAMLIB_TRANSCEIVER_HPP_
 
 #include <QString>
+#include <hamlib/rig.h>
 
 #include "TransceiverFactory.hpp"
 #include "PollingTransceiver.hpp"
@@ -40,6 +41,25 @@ private:
   void power_off () override;   // voce 413
   bool frequency_readback_expected (RigFrequency::Path, Frequency) const override;
   bool mode_readback_expected () const override;
+
+  // IC8TEM-Claude (22/12, voce 660, IC8TEM): bande satellite QO-100 e RS-44 (TransceiverBase::Satellite). Con le Icom da
+  // satellite (IC-9700, IC-9100, IC-910H) si usa la loro modalita' satellite: Main = ricezione, Sub = trasmissione
+  void do_satellite (Satellite const& now, MODE back) override;
+  rmode_t rig_mode (MODE) const;                              // modo per la radio, senza dati se non li ha
+  bool mode_change_required (MODE, rmode_t current) const;
+  MODE mode_read (rmode_t) const;                             // modo letto, detto come l'aveva chiesto il programma
+  MODE tx_mode_wanted (MODE) const;                           // modo da mettere adesso sul VFO di trasmissione, UNK = nessuno
+  void tx_mode_done (MODE);
+  void restore_tx_mode (MODE back);
+  void find_data_modes (Satellite const& now);
+  int set_mode_or_voice (vfo_t, MODE);
+  void satmode_on ();
+  void satmode_off ();
+  void satmode_select (bool tx);
+  bool satmode_reads_tx (Frequency) const;
+  bool satmode_mode (MODE);
+  void satmode_frequency (Frequency, MODE, bool no_ignore);
+  void satmode_tx_frequency (Frequency, MODE, bool no_ignore);
 
   bool ptt_on_ = false;
   bool do_pwr_ = false;

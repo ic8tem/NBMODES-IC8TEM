@@ -1425,7 +1425,8 @@ namespace nbm
           }
       }
     qint64 const stampMs = (blockMs > 0 && blockMs <= nowMs ? blockMs : nowMs) - latencyApplied_;   // voce 380, punto 5
-    bool const txMute = !qoOn_ && nbm::sdrcal::txPaused (config_.value ("txPause", true).toBool (), tx_, nowMs, txEndMs_);
+    bool const txMute = !qoOn_ && !config_.value ("satDuplex").toBool ()   // voce 660: trasmetto su un'altra banda
+      && nbm::sdrcal::txPaused (config_.value ("txPause", true).toBool (), tx_, nowMs, txEndMs_);
     if (txMute != txMuted_)
       {
         txMuted_ = txMute;

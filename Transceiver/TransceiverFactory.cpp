@@ -2,6 +2,7 @@
 #include "TxInhibitTransceiver.hpp"
 
 #include <QMetaType>
+#include <QStringList>
 
 #include "HamlibTransceiver.hpp"
 #include <hamlib/rig.h>   // voce 413: rig_get_function_ptr in can_switch_power
@@ -41,6 +42,11 @@ namespace
       , NativeKenwoodId
       , NativeYaesuId
     };
+
+  bool is_native (unsigned model)
+  {
+    return model >= NativeIcomId && model <= NativeYaesuId;
+  }
 }
 
 TransceiverFactory::TransceiverFactory ()
@@ -274,11 +280,21 @@ std::unique_ptr<Transceiver> TransceiverFactory::create (ParameterPack const& pa
       break;
     }
 
+  // IC8TEM-Claude (22/12, voce 660, IC8TEM): la stessa radio riaperta rimette a posto quello che il satellite ha lasciato
+  if (auto * base = qobject_cast<TransceiverBase *> (result.get ()))
+    base->satellite_key (QStringList {params.rig_name, params.serial_port, params.network_port, params.usb_port, params.tci_port}
+                         .join (QLatin1Char ('|')));
+
   // IC8TEM-Claude (11/12, voce 41): le radio native non fanno lo split sulla radio: «Rig» diventa «Fake It»
-  if (emulates_split (params.rig_name, params.split_mode))
+  // voce 660: con «Nessuno» il decoratore serve solo alle bande satellite, che lo split lo vogliono sempre
+  bool const emulated = emulates_split (params.rig_name, params.split_mode);
+  bool const native = is_native (supported_transceivers ()[params.rig_name].model_number_);
+  if (emulated || native)
     {
       // wrap the Transceiver object instance with a decorator that emulates split mode
-      result.reset (new EmulateSplitTransceiver {&logger_, std::move (result)});
+      auto * split = new EmulateSplitTransceiver {&logger_, std::move (result)};
+      if (native) split->native_split (!emulated, split_mode_emulate != params.split_mode);
+      result.reset (split);
       if (target_thread)
         {
           result->moveToThread (target_thread);
@@ -315,9 +331,19 @@ ENUM_CONVERSION_OPS_IMPL (TransceiverFactory, SplitMode);
 // per create() e per Configuration, che col Fake It non deve prendere il VFO B letto come TX (anche native con «Rig», voce 41)
 bool TransceiverFactory::emulates_split (QString const& name, SplitMode split_mode) const
 {
-  auto const model = supported_transceivers ()[name].model_number_;
-  auto const native = model >= NativeIcomId && model <= NativeYaesuId;
+  auto const native = is_native (supported_transceivers ()[name].model_number_);
   return split_mode_emulate == split_mode || (native && split_mode_rig == split_mode);
+}
+
+bool TransceiverFactory::sets_tx_mode (QString const& name, SplitMode split_mode) const
+{
+  if (!supported_transceivers ().contains (name)) return false;
+  auto const model = supported_transceivers ().value (name).model_number_;
+  if (!model || RIG_MODEL_DUMMY == model) return false;   // nessuna radio
+  // Fake It: un modo alla volta, cambia col PTT. CAT nativo: Fake It, o Main e Sub delle Icom da satellite
+  if (split_mode_emulate == split_mode || is_native (model) || IcomLanId == model) return true;
+  // TCI, DX Lab, HRD e OmniRig con lo split della radio hanno un modo solo per i due VFO
+  return model < NonHamlibBaseId && nullptr != rig_get_function_ptr (model, RIG_FUNCTION_SET_SPLIT_VFO);
 }
 
 bool TransceiverFactory::can_switch_power (QString const& name, bool on) const
@@ -326,7 +352,7 @@ bool TransceiverFactory::can_switch_power (QString const& name, bool on) const
   auto const caps = supported_transceivers ().value (name);
   if (Capabilities::tci == caps.port_type_) return on;   // l'SDR puo' servire altri client: mai «stop;»
   auto const model = caps.model_number_;
-  if (model >= NativeIcomId && model <= NativeYaesuId)
+  if (is_native (model))
     return on ? NativeIcomId != model : true;   // Icom nativo: l'indirizzo CI-V si scopre solo a radio accesa
   if (model && model < NonHamlibBaseId)
     return nullptr != rig_get_function_ptr (model, RIG_FUNCTION_SET_POWERSTAT);

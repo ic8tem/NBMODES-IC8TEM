@@ -42,11 +42,11 @@ namespace
   QString mhz (qint64 hz) { return QString::number (hz / 1e6, 'f', 6); }
 }
 
-bool nbmCrossbandLoad (QSettings * settings, Profile * profile, qint64 * rxCorrectionHz, bool * freeSplit)
+bool nbmCrossbandLoad (QSettings * settings, Profile * profile, qint64 * rxCorrectionHz, bool * freeSplit, QString id)
 {
   if (!settings) return false;
   if (freeSplit) *freeSplit = settings->value (kFree, false).toBool ();
-  auto const id = settings->value (kProfile).toString ();
+  if (id.isEmpty ()) id = settings->value (kProfile).toString ();
   if (id.isEmpty ()) return false;
   if (rxCorrectionHz) *rxCorrectionHz = settings->value (kRxCorr + '/' + id, 0).toLongLong ();
   if (id == QLatin1String {"custom"})

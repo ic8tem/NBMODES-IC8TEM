@@ -633,7 +633,10 @@ int MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, 
       // IC8TEM-Claude (4/12, PE1GIX: «non mi ha mostrato pe1gix dove fosse, e comunque lo ha chiamato»):
       // una riga per me nascosta dai filtri non si butta (come nel percorso normale va nella finestra
       // a destra, alla MA e all'auto-sequenza); resta nascosta solo in Attivita' di banda
+      // voce 659: la mia eco dal satellite non passa dai filtri (nbmFastDecodeLine la mostra segnata e si ferma li')
+      bool const echo = nbmOwnEcho (DecodedText {l});
       bool hideLeft = false;
+      if (!echo)
       {
         // revisione: le scelte «Nascondi» (continenti, gia' lavorati, LoTW...) lasciano passare la riga per me. Dal 22/12 (voce
         // 616) anche le parole chiave, che prima la scartavano; la finestra Filtri non tocca mai le righe per me.
@@ -663,7 +666,7 @@ int MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, 
             if (m_nbmLateFreq[k].second > 0) apCtx.periodFrequency = Radio::Frequency (m_nbmLateFreq[k].second);
             break;
           }
-      if (nbmApFilterHold (DecoderAnnotations::late_marked (l), DecodedText {l}, apCtx, true))
+      if (!echo && nbmApFilterHold (DecoderAnnotations::late_marked (l), DecodedText {l}, apCtx, true))
         {
           m_nbmLateSeen.remove (msg);
           if (!m_nbmApf->lastHoldDuplicate ()) write_all ("Rx", DecoderAnnotations::late_marked (l));
@@ -675,7 +678,7 @@ int MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, 
       // IC8TEM-Claude (3/12, richiesta IC8TEM): la validazione PSKReporter si fa SOLO per segnali deboli,
       // con intensita' (SNR) <= -20 dB, dove la conferma serve davvero; i segnali piu' forti sono gia'
       // affidabili e non vanno interrogati (meno richieste di rete, meno carico su PSKReporter).
-      if (m_nbmPskVal)
+      if (m_nbmPskVal && !echo)
         {
           DecodedText const snrDt {l};
           auto const f = parseDecodedMessage (snrDt.message ());   // voce 643: la riga intera, in quella doppia chi trasmette e' la quarta parola

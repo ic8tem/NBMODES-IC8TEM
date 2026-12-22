@@ -193,6 +193,16 @@ class TestConfigurationRadio final : public QObject
   std::unique_ptr<FrequencySession> session_;
 
   Configuration::impl& dialog () { return *configuration_->m_; }
+
+  // voce 660: RS-44, discesa in USB e salita in LSB, su due bande insieme
+  static Configuration::SatelliteRig rs44 ()
+  {
+    Configuration::SatelliteRig rig;
+    rig.active = rig.split = rig.duplex = true;
+    rig.rx = Transceiver::DIG_U;
+    rig.tx = Transceiver::DIG_L;
+    return rig;
+  }
   Ui::configuration_dialog& ui () { return *dialog ().ui_; }
 
   // apre il CAT sul simulatore TCI senza aspettare che risponda
@@ -1319,6 +1329,258 @@ private slots:
         QCOMPARE (qvariant_cast<Transceiver::TransceiverState> (commands.at (i).at (0)).receive_context (),
                   expected[i]);
       }
+  }
+
+  // IC8TEM-Claude (22/12, voci 659 e 660, IC8TEM): finche' e' scelta una banda satellite, modo e split sono i suoi. Uscendo
+  // tornano quelli delle Impostazioni
+  void satelliteRigReplacesTheSettings ()
+  {
+    auto& d = dialog ();
+    d.rig_is_dummy_ = false;
+    for (auto data_mode : {Configuration::data_mode_none, Configuration::data_mode_USB, Configuration::data_mode_data})
+      for (auto split : {TransceiverFactory::split_mode_none, TransceiverFactory::split_mode_rig,
+                         TransceiverFactory::split_mode_emulate})
+        {
+          d.data_mode_ = data_mode;
+          d.rig_params_.split_mode = split;
+          bool const own_split {TransceiverFactory::split_mode_none != split};
+          auto const own_mode = configuration_->radio_mode_configured ();
+          QCOMPARE (configuration_->split_mode (), own_split);
+          auto rig = rs44 ();
+          configuration_->satellite_rig (rig);
+          QVERIFY (configuration_->satellite_rig ().active);
+          QVERIFY (configuration_->split_mode ());
+          QCOMPARE (configuration_->radio_mode_configured (), Transceiver::DIG_U);
+          rig.split = false;                               // riceve un SDR: la radio sta solo sulla salita
+          rig.rx = Transceiver::UNK;
+          configuration_->satellite_rig (rig);
+          QVERIFY (!configuration_->split_mode ());
+          QCOMPARE (configuration_->radio_mode_configured (), own_mode);
+          configuration_->satellite_rig ({});
+          QVERIFY (!configuration_->satellite_rig ().active);
+          QCOMPARE (configuration_->split_mode (), own_split);
+          QCOMPARE (configuration_->radio_mode_configured (), own_mode);
+        }
+  }
+
+  // le scelte delle Impostazioni si leggono anche mentre la banda satellite mette le sue
+  void settingsSplitAndModeIgnoreTheSatellite ()
+  {
+    auto& d = dialog ();
+    d.rig_is_dummy_ = false;
+    for (bool satellite : {true, false})
+      {
+        auto rig = rs44 ();
+        rig.split = false;
+        rig.rx = Transceiver::LSB;
+        configuration_->satellite_rig (satellite ? rig : Configuration::SatelliteRig {});
+        d.rig_params_.split_mode = TransceiverFactory::split_mode_none;
+        QVERIFY (!configuration_->settings_split ());
+        for (auto split : {TransceiverFactory::split_mode_rig, TransceiverFactory::split_mode_emulate})
+          {
+            d.rig_params_.split_mode = split;
+            QVERIFY (configuration_->settings_split ());
+            QCOMPARE (configuration_->split_mode (), !satellite);
+          }
+        d.data_mode_ = Configuration::data_mode_none;
+        QCOMPARE (configuration_->settings_mode (), Transceiver::UNK);
+        d.data_mode_ = Configuration::data_mode_USB;
+        QCOMPARE (configuration_->settings_mode (), Transceiver::USB);
+        d.data_mode_ = Configuration::data_mode_data;
+        QCOMPARE (configuration_->settings_mode (), Transceiver::DIG_U);
+        QCOMPARE (configuration_->radio_mode_configured (), satellite ? Transceiver::LSB : Transceiver::DIG_U);
+      }
+  }
+
+  // Satellite riconosciuto a dial gia' fermo: il comando parte da solo dopo mezzo secondo, col modo, una volta sola e mai in
+  // trasmissione
+  void satelliteWithoutAQsyStartsByItself ()
+  {
+    using Kind = RigFrequencyChangePolicy::ChangeKind;
+    using Path = RigFrequency::Path;
+    auto& d = dialog ();
+    d.rig_params_.rig_name = TransceiverFactory::basic_transceiver_name_;
+    d.rig_params_.ptt_type = TransceiverFactory::PTT_method_VOX;
+    d.rig_params_.split_mode = TransceiverFactory::split_mode_none;
+    d.data_mode_ = Configuration::data_mode_none;
+    d.initialize_models ();
+    auto activity = std::make_shared<RigFrequencyChangePolicy::Activity> ();
+    configuration_->set_frequency_activity_provider ([activity] {return *activity;});
+    QVERIFY (configuration_->transceiver_online ());
+    QTRY_VERIFY_WITH_TIMEOUT (d.cached_rig_state_.online (), 8000);
+    d.rig_is_dummy_ = false;                               // come una radio vera, con modo e split
+    QVERIFY (configuration_->transceiver_frequency (435612000, Kind::NominalQsy));
+    QTRY_VERIFY (!d.cached_rig_state_.frequency_request (Path::Rx));
+    QSignalSpy commands {&d, &Configuration::impl::set_transceiver};
+    auto const command = [&commands] (int i) {return qvariant_cast<Transceiver::TransceiverState> (commands.at (i).at (0));};
+
+    auto rig = rs44 ();
+    rig.duplex = false;
+    configuration_->satellite_rig (rig);                    // due scelte di seguito: un comando solo, con l'ultima
+    configuration_->satellite_rig (rs44 ());
+    QVERIFY (commands.isEmpty ());
+    QTRY_COMPARE_WITH_TIMEOUT (commands.size (), 1, 3000);
+    QVERIFY (command (0).satellite () && command (0).duplex ());
+    QCOMPARE (command (0).frequency (), Radio::Frequency {435612000});
+    QCOMPARE (command (0).mode (), Transceiver::DIG_U);
+    QCOMPARE (command (0).tx_mode (), Transceiver::DIG_L);
+    QTest::qWait (1200);
+    QCOMPARE (commands.size (), 1);
+
+    commands.clear ();                                      // in trasmissione aspetta, poi parte una volta
+    activity->rigPtt = true;
+    configuration_->satellite_rig ({});
+    QTest::qWait (1200);
+    QVERIFY (commands.isEmpty ());
+    activity->rigPtt = false;
+    QTRY_COMPARE_WITH_TIMEOUT (commands.size (), 1, 3000);
+    QVERIFY (!command (0).satellite ());
+    QTest::qWait (1200);
+    QCOMPARE (commands.size (), 1);
+
+    commands.clear ();                                      // gia' partito con la frequenza: niente altri comandi
+    configuration_->satellite_rig (rs44 ());
+    QVERIFY (configuration_->transceiver_frequency (435612100, Kind::NominalQsy));
+    QTest::qWait (1200);
+    QCOMPARE (commands.size (), 1);
+    QVERIFY (command (0).satellite ());
+
+    configuration_->transceiver_offline ();                 // radio riaperta con la banda satellite gia' scelta
+    commands.clear ();
+    QVERIFY (configuration_->transceiver_online ());
+    QTRY_VERIFY_WITH_TIMEOUT (!commands.isEmpty () && command (commands.size () - 1).satellite (), 8000);
+    QCOMPARE (command (commands.size () - 1).mode (), Transceiver::DIG_U);
+  }
+
+  void enginesThatGiveTheTransmitVfoItsOwnMode ()
+  {
+    auto const& f = dialog ().transceiver_factory_;
+    auto const none = TransceiverFactory::split_mode_none;
+    auto const rig = TransceiverFactory::split_mode_rig;
+    auto const emulate = TransceiverFactory::split_mode_emulate;
+    for (auto const& name : {QString {"Icom IC-9700"}, QString {"Icom IC-7300"}, QString {"Kenwood TS-2000"}, QString {"Yaesu FT-847"},
+                             QString {"Icom CI-V (native)"}, QString {"Kenwood/Elecraft (native)"}, QString {"Yaesu NEWCAT (native)"},
+                             QString {"Icom LAN"}})
+      for (auto split : {none, rig, emulate}) QVERIFY2 (f.sets_tx_mode (name, split), qPrintable (name));
+    for (auto const& name : {QString {"TCI-client1"}, QString {"Ham Radio Deluxe"}, QString {"DX Lab Suite Commander"},
+                             QString {"OmniRig Rig 1"}})
+      {
+        QVERIFY2 (!f.sets_tx_mode (name, none), qPrintable (name));
+        QVERIFY2 (!f.sets_tx_mode (name, rig), qPrintable (name));
+        QVERIFY2 (f.sets_tx_mode (name, emulate), qPrintable (name));
+      }
+    QVERIFY (!f.sets_tx_mode (TransceiverFactory::basic_transceiver_name_, emulate));
+    QVERIFY (!f.sets_tx_mode ("Radio inventata 9000", emulate));
+  }
+
+  void satelliteOrdersTravelWithTheFrequencies ()
+  {
+    using Kind = RigFrequencyChangePolicy::ChangeKind;
+    using Path = RigFrequency::Path;
+    auto& d = dialog ();
+    d.rig_params_.rig_name = TransceiverFactory::basic_transceiver_name_;
+    d.rig_params_.ptt_type = TransceiverFactory::PTT_method_VOX;
+    d.rig_params_.split_mode = TransceiverFactory::split_mode_none;
+    d.data_mode_ = Configuration::data_mode_none;
+    d.initialize_models ();
+    QVERIFY (configuration_->transceiver_online ());
+    QTRY_VERIFY_WITH_TIMEOUT (d.cached_rig_state_.online (), 8000);
+    QVERIFY (!configuration_->rig_sets_tx_mode ());
+    d.rig_is_dummy_ = false;                               // da qui come una radio vera, con modo e split
+    QSignalSpy commands {&d, &Configuration::impl::set_transceiver};
+    QSignalSpy failures {configuration_.get (), &Configuration::frequency_failure};
+    auto const command = [&commands] (int i) {return qvariant_cast<Transceiver::TransceiverState> (commands.at (i).at (0));};
+    auto const idle = [&d] {
+      return !d.cached_rig_state_.frequency_request (Path::Rx) && !d.cached_rig_state_.frequency_request (Path::Tx);
+    };
+
+    // nessuna banda satellite: niente di nuovo nei comandi
+    QVERIFY (configuration_->transceiver_frequency (145500000, Kind::NominalQsy));
+    QTRY_VERIFY (idle ());
+    QCOMPARE (commands.size (), 1);
+    QVERIFY (!command (0).satellite () && !command (0).duplex () && !command (0).split ());
+    QCOMPARE (command (0).mode (), Transceiver::UNK);
+    QCOMPARE (command (0).tx_mode (), Transceiver::UNK);
+
+    // entrata: si ricorda soltanto, parte con il cambio di frequenza
+    commands.clear ();
+    configuration_->satellite_rig (rs44 ());
+    configuration_->satellite_rig (rs44 ());
+    QVERIFY (commands.isEmpty ());
+    QVERIFY (configuration_->transceiver_frequency (435612000, Kind::NominalQsy));
+    QTRY_VERIFY (idle ());
+    QCOMPARE (commands.size (), 1);
+    QVERIFY (command (0).satellite () && command (0).duplex () && !command (0).split ());
+    QCOMPARE (command (0).frequency (), Radio::Frequency {435612000});
+    QCOMPARE (command (0).mode (), Transceiver::DIG_U);
+    QCOMPARE (command (0).tx_mode (), Transceiver::DIG_L);
+    QVERIFY (configuration_->transceiver_tx_frequency (145993000, Kind::NominalQsy));   // con «Nessuno» nelle Impostazioni
+    QTRY_VERIFY (idle ());
+    QCOMPARE (commands.size (), 2);
+    QVERIFY (command (1).satellite () && command (1).split ());
+    QCOMPARE (command (1).tx_frequency (), Radio::Frequency {145993000});
+    QCOMPARE (command (1).tx_mode (), Transceiver::DIG_L);
+
+    // uscita con una correzione della salita ancora in fila: non serve piu' e non chiude la radio
+    QVERIFY (configuration_->transceiver_tx_frequency (145993100, Kind::TxPathCorrection));
+    QVERIFY (configuration_->transceiver_tx_frequency (145993200, Kind::TxPathCorrection));
+    commands.clear ();
+    configuration_->satellite_rig ({});
+    QVERIFY (configuration_->transceiver_frequency (14074000, Kind::NominalQsy));
+    QTRY_VERIFY (idle ());
+    QTest::qWait (700);
+    QVERIFY (failures.isEmpty ());
+    QVERIFY (d.rig_active_);
+    QVERIFY (!commands.isEmpty ());
+    for (int i = 0; i < commands.size (); ++i)
+      {
+        QVERIFY (!command (i).satellite () && !command (i).duplex () && !command (i).split ());
+        QCOMPARE (command (i).tx_frequency (), Radio::Frequency {0});
+        QCOMPARE (command (i).tx_mode (), Transceiver::UNK);
+      }
+    QCOMPARE (d.cached_rig_state_.frequency (), Radio::Frequency {14074000});
+
+    // uscita senza cambio di frequenza (dial girato sulla radio): il comando parte lo stesso, una volta
+    configuration_->satellite_rig (rs44 ());
+    QVERIFY (configuration_->transceiver_frequency (435612000, Kind::NominalQsy));
+    QTRY_VERIFY (idle ());
+    commands.clear ();
+    configuration_->satellite_rig ({});
+    QVERIFY (commands.isEmpty ());
+    QTRY_COMPARE_WITH_TIMEOUT (commands.size (), 1, 3000);
+    QVERIFY (!command (0).satellite ());
+    QTest::qWait (700);
+    QCOMPARE (commands.size (), 1);
+  }
+
+  // Riceve un SDR e la radio sta solo sulla salita: un VFO, LSB dati, anche col TCI (un modo solo). Poi torna tutto come prima
+  void uplinkOnlyRadioKeepsOneVfoAndOneMode ()
+  {
+    using Kind = RigFrequencyChangePolicy::ChangeKind;
+    dialog ().data_mode_ = Configuration::data_mode_data;
+    session_.reset (new FrequencySession {*configuration_});
+    auto& s = *session_;
+    QVERIFY (s.server.listen ());
+    QVERIFY (openFrequencySession ());
+    QVERIFY (!configuration_->rig_sets_tx_mode ());
+    QVERIFY (configuration_->split_mode ());
+    auto uplink = rs44 ();
+    uplink.rx = Transceiver::DIG_L;
+    uplink.split = uplink.duplex = false;
+    configuration_->satellite_rig (uplink);
+    QVERIFY (!configuration_->split_mode ());
+    QVERIFY (configuration_->transceiver_frequency (145993000, Kind::NominalQsy));
+    QVERIFY (s.server.wait_for ([&] {
+        return 145993000 == s.appliedRx && "digl" == s.appliedMode && configuration_->radio_mode_ready ();}, 3000));
+    QVERIFY (!configuration_->radio_mode_yielded ());
+    QVERIFY (!s.previous.split);
+    configuration_->satellite_rig ({});
+    QVERIFY (configuration_->split_mode ());
+    QVERIFY (configuration_->transceiver_frequency (14074000, Kind::NominalQsy));
+    QVERIFY (s.server.wait_for ([&] {
+        return 14074000 == s.appliedRx && "digu" == s.appliedMode && configuration_->radio_mode_ready ();}, 3000));
+    QVERIFY (!configuration_->radio_mode_yielded ());
+    QVERIFY (s.failures.isEmpty ());
   }
 
   void testPttOffDoesNotSendToOfflineRig ()

@@ -195,6 +195,31 @@ private:
     QVERIFY (txRefusal (p, false, 14074000LL, 0, 14074000LL, 1500, 0, false, true, true).isEmpty ());
   }
 
+  // IC8TEM-Claude (22/12, voce 659, IC8TEM: «qo-100 deve essere trattato come una banda»): riceve l'SDR e la radio sta sulla
+  // salita: lo split non serve, ma il dial della radio deve essere proprio quello della salita
+  Q_SLOT void radio_on_uplink ()
+  {
+    auto const p = byId ("qo100-ft8");
+    qint64 const rx = 10489540000LL, up = 2400040000LL;
+    QVERIFY (!txRefusal (p, false, rx, 0, up, 1500, 0, false, false, true, false).isEmpty ());   // riceve la radio: split
+    QVERIFY (txRefusal (p, false, rx, 0, up, 1500, 0, false, false, true, true).isEmpty ());
+    // a split spento il XIT non conta: la radio trasmette dal suo dial
+    QVERIFY (txRefusal (p, false, rx, 500, up, 2100, 0, false, false, true, true).isEmpty ());
+    QVERIFY (!txRefusal (p, false, rx, 500, up + 500, 2100, 0, false, false, true, true).isEmpty ());
+    // radio ancora sulla discesa o altrove: rifiutata
+    QVERIFY (!txRefusal (p, false, rx, 0, rx, 1500, 0, false, false, true, true).isEmpty ());
+    // con lo split acceso conta il dial TX, come sempre
+    QVERIFY (txRefusal (p, true, rx, 500, up + 500, 2100, 0, false, false, true, true).isEmpty ());
+    QVERIFY (!txRefusal (p, true, rx, 500, up, 2100, 0, false, false, true, true).isEmpty ());
+    // salita fuori dal trasponder: rifiutata comunque
+    qint64 const edge = 10490000000LL;
+    QVERIFY (!txRefusal (p, false, edge, 0, map (p, edge), 1500, 0, false, false, true, true).isEmpty ());
+    // invertente: la radio sulla salita segue il dial RX al contrario
+    auto const rs = byId ("rs44");
+    for (qint64 dial = 435620000LL; dial <= 435660000LL; dial += 5000)
+      QVERIFY (txRefusal (rs, false, dial, 0, 581605000LL - dial, 1500, 0, false, false, true, true).isEmpty ());
+  }
+
   // voce 300 (IT9FTP: «mi manda a log un collegamento a 70cm piuttosto che a 13cm dei 2400»): frequenze del log
   Q_SLOT void log_frequencies ()
   {

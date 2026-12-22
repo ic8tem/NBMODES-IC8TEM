@@ -912,12 +912,17 @@ private:
   void find_tab (QWidget *);
 
   void initialize_models ();
+  bool settings_split () const {return rig_params_.split_mode != TransceiverFactory::split_mode_none;}
   bool split_mode () const
   {
     return
       (WSJT_RIG_NONE_CAN_SPLIT || !rig_is_dummy_) &&
-      (rig_params_.split_mode != TransceiverFactory::split_mode_none);
+      (satellite_rig_.active ? satellite_rig_.split : settings_split ());   // voce 660
   }
+  void satellite_rig (SatelliteRig const&);           // voce 660
+  void satellite_nudge ();
+  void satellite_nudge_later ();
+  MODE settings_mode () const;
   MODE configured_mode () const;
   void send_transceiver (MODE = Transceiver::UNK);
   bool prepare_radio_mode ();
@@ -1476,6 +1481,10 @@ private:
   bool rig_power_off_ {false};
   bool power_on_done_ {false};
   bool rig_emulates_split_ {false};   // voce 455: la radio aperta e' avvolta nel «Fake It»
+  SatelliteRig satellite_rig_;        // voce 660: banda satellite scelta
+  bool satellite_due_ {false};        // il cambio non e' ancora andato alla radio
+  QTimer * satellite_timer_ {nullptr};
+  bool rig_sets_tx_mode_ {false};
   bool power_on_now_ {false};
   // spenta a mano (Strumenti): il CAT resta chiuso, niente riaperture da sole (cambio di banda, QSY, riprova
   // dopo un errore) finche' l'utente non sceglie Accendi, preme OK nelle Impostazioni o il pulsante della frequenza
@@ -2352,6 +2361,31 @@ auto Configuration::radio_mode_observed () const -> MODE
 auto Configuration::radio_mode_configured () const -> MODE
 {
   return m_->configured_mode ();
+}
+
+void Configuration::satellite_rig (SatelliteRig const& rig)
+{
+  m_->satellite_rig (rig);
+}
+
+auto Configuration::satellite_rig () const -> SatelliteRig const&
+{
+  return m_->satellite_rig_;
+}
+
+bool Configuration::rig_sets_tx_mode () const
+{
+  return m_->rig_sets_tx_mode_;
+}
+
+bool Configuration::settings_split () const
+{
+  return m_->settings_split ();
+}
+
+auto Configuration::settings_mode () const -> MODE
+{
+  return m_->settings_mode ();
 }
 
 void Configuration::transceiver_mode (MODE mode)
@@ -10761,6 +10795,9 @@ bool Configuration::impl::open_rig (bool force)
             }
           auto rig = transceiver_factory_.create (create_data, transceiver_thread_);
           rig_emulates_split_ = transceiver_factory_.emulates_split (create_data.rig_name, create_data.split_mode);
+          rig_sets_tx_mode_ = transceiver_factory_.sets_tx_mode (create_data.rig_name, create_data.split_mode);   // voce 660
+          satellite_due_ |= satellite_rig_.active;
+          if (satellite_due_) satellite_nudge_later ();
           cached_rig_state_ = Transceiver::TransceiverState {};
           cached_rig_state_.txvolume (txvolume);
           cached_rig_state_.receive_policy (receive_policy);
@@ -10956,6 +10993,11 @@ void Configuration::impl::warn_tx_inhibit_restart_blocked ()
 
 auto Configuration::impl::configured_mode () const -> MODE
 {
+  return satellite_rig_.active && Transceiver::UNK != satellite_rig_.rx ? satellite_rig_.rx : settings_mode ();   // voce 660
+}
+
+auto Configuration::impl::settings_mode () const -> MODE
+{
   switch (data_mode_)
     {
     case data_mode_USB: return Transceiver::USB;
@@ -10982,6 +11024,55 @@ void Configuration::impl::notify_mode_control (RadioModePolicy::State previous)
       radio_mode_policy_.yielded (), radio_mode_policy_.ready ());
 }
 
+// IC8TEM-Claude (22/12, voci 659 e 660, IC8TEM): qui si ricorda soltanto. Alla radio il cambio va con il comando di frequenza che
+// segue (send_transceiver): prima, la frequenza in memoria e' ancora quella della banda di prima. Se entro mezzo secondo non ne
+// arriva nessuno parte da solo (satellite_nudge)
+void Configuration::impl::satellite_rig (SatelliteRig const& rig)
+{
+  auto const wanted = rig.active ? rig : SatelliteRig {};
+  if (wanted.active == satellite_rig_.active && wanted.rx == satellite_rig_.rx && wanted.tx == satellite_rig_.tx
+      && wanted.split == satellite_rig_.split && wanted.duplex == satellite_rig_.duplex) return;
+  LOG_INFO ("Banda satellite, radio: " << (wanted.active ? "scelta" : "tolta") << ", modo RX " << int (wanted.rx) << ", modo TX "
+            << int (wanted.tx) << ", split " << wanted.split << ", duplex " << wanted.duplex);
+  satellite_rig_ = wanted;
+  satellite_due_ = true;
+  if (!split_mode ())   // la frequenza TX della banda di prima non deve riaccendere lo split
+    {
+      cached_rig_state_.split (false);
+      cached_rig_state_.tx_frequency (0);
+      cached_rig_state_.frequency_request (RigFrequency::Path::Tx, {});
+    }
+  // il modo lo decide di nuovo il programma, come a ogni cambio di banda fatto dalla finestra
+  auto const previous = radio_mode_policy_.state ();
+  radio_mode_policy_.configure (Transceiver::UNK);
+  radio_mode_policy_.configure (configured_mode ());
+  notify_mode_control (previous);
+  satellite_nudge_later ();
+}
+
+// Un timer solo: un'altra chiamata lo fa ripartire
+void Configuration::impl::satellite_nudge_later ()
+{
+  if (!satellite_timer_)
+    {
+      satellite_timer_ = new QTimer {this};
+      satellite_timer_->setSingleShot (true);
+      satellite_timer_->setInterval (500);
+      connect (satellite_timer_, &QTimer::timeout, this, [this] {satellite_nudge ();});
+    }
+  satellite_timer_->start ();
+}
+
+// Entrata o uscita senza un cambio di frequenza (avvio col dial gia' sul satellite, dial girato sulla radio): il cambio va alla
+// radio lo stesso, una volta. A radio chiusa non si aspetta: ricomincia open_rig
+void Configuration::impl::satellite_nudge ()
+{
+  if (!satellite_due_ || !rig_active_) return;
+  if (cached_rig_state_.online () && cached_rig_state_.frequency ()
+      && frequency_change_allowed (RigFrequencyChangePolicy::ChangeKind::NominalQsy)) send_transceiver ();
+  else satellite_nudge_later ();   // radio non ancora letta o in trasmissione: dopo
+}
+
 void Configuration::impl::send_transceiver (MODE mode)
 {
   // IC8TEM-Claude (18/12, voce 494, IC8TEM: «Ferma la TX dopo 15 s»): il cane da guardia ha tolto PTT, Tune e audio
@@ -11000,6 +11091,17 @@ void Configuration::impl::send_transceiver (MODE mode)
   command.mode (mode);
   // 12/12 (IZ8DSX, IC-9700): con Split operation «None» mai una frequenza TX verso la radio (accenderebbe lo split)
   command.tx_frequency (RigFrequencyChangePolicy::adopted_tx_frequency (command.tx_frequency (), split_mode ()));
+  if (satellite_due_ && !command.ptt () && command.frequency ())   // voce 660: il primo comando dopo il cambio porta il modo
+    {
+      satellite_due_ = false;
+      if (Transceiver::UNK == mode) command.mode (mode = configured_mode ());
+    }
+  if (satellite_rig_.active)
+    {
+      command.satellite (true);
+      command.tx_mode (satellite_rig_.tx);
+      command.duplex (satellite_rig_.split && satellite_rig_.duplex);
+    }
   auto const sequence = ++transceiver_command_number_;
   if (mode != Transceiver::UNK && !command.ptt ())
     {
@@ -11157,6 +11259,12 @@ void Configuration::impl::dispatch_frequencies ()
           || !frequency_change_allowed (frequency_kinds_[path == RigFrequency::Path::Rx ? 0 : 1])) continue;
       auto command = frequency_adapter_.take_dispatch (path);
       if (!command) continue;
+      if (path == RigFrequency::Path::Tx && command->target && !split_mode ())
+        {
+          // voce 660: richiesta TX rimasta in attesa e intanto si e' usciti dalla banda satellite: non serve piu'
+          handle_frequency_result ({*command, RigFrequency::Outcome::Established, RigFrequency::Basis::Emulated, command->target});
+          continue;
+        }
       cached_rig_state_.online (true);
       cached_rig_state_.frequency_request (*command);
       if (path == RigFrequency::Path::Rx) cached_rig_state_.frequency (command->target);

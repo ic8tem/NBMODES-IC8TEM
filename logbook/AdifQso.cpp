@@ -5,10 +5,11 @@
 
 namespace
 {
-  // IC8TEM-Claude (9/12, QO-100): la banda «QO-100» della lista bande non e' ADIF (come Bands::adif)
+  // IC8TEM-Claude (9/12, QO-100): la banda «QO-100» della lista bande non e' ADIF (come Bands::adif); voce 660: nemmeno RS-44
   QString adif_band (QString const& band)
   {
-    return band == QLatin1String {"QO-100"} ? QStringLiteral ("3cm") : band;
+    return band == QLatin1String {"QO-100"} ? QStringLiteral ("3cm")
+      : band == QLatin1String {"RS-44"} ? QStringLiteral ("70cm") : band;
   }
 }
 

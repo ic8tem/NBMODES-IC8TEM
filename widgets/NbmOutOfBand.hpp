@@ -48,8 +48,9 @@ namespace nbm
           auto const f = qint64 (rx) - o.second;
           if (!o.second || f <= 0) continue;
           auto const band = bandOf (quint64 (f));
-          // senza una riga QO-100 vale quella dei 3cm (StationList::offset)
-          if (band == o.first || (band == QLatin1String ("QO-100") && o.first == QLatin1String ("3cm"))) return false;
+          // senza una riga QO-100 vale quella dei 3cm, e per RS-44 quella dei 70cm (StationList::offset)
+          if (band == o.first || (band == QLatin1String ("QO-100") && o.first == QLatin1String ("3cm"))
+              || (band == QLatin1String ("RS-44") && o.first == QLatin1String ("70cm"))) return false;
         }
       return true;
     }
