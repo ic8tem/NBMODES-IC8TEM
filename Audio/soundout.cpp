@@ -129,6 +129,10 @@ bool SoundOutput::reportStreamError (QAudio::Error streamError, bool startup)
 void SoundOutput::setFormat (QAudioDeviceInfo const& device, unsigned channels, int frames_buffered)
 {
   Q_ASSERT (0 < channels && channels < 3);
+  // IC8TEM-Claude (22/12, voce 608): nel registro si vede da quale scheda uscira' la prossima TX
+  if (!(device == m_device))
+    LOG_INFO ("Audio output: the next transmission uses "
+              << (device.isNull () ? std::string {"no sound card"} : '"' + device.deviceName ().toStdString () + '"'));
   m_device = device;
   m_channels = channels;
   m_framesBuffered = frames_buffered;

@@ -479,6 +479,18 @@ bool MainWindow::nbmReopenTxCard ()
   return present;
 }
 
+// IC8TEM-Claude (22/12, voce 608): ogni 5 s, e un attimo prima di alzare il PTT: una cuffia USB collegata o un cavo staccato in
+// quei 5 s cambiano i numeri di Windows, e la TX usciva da un'altra scheda. Guardare i numeri costa 2-3 ms di CPU; l'elenco si
+// legge solo se sono cambiati. Con l'audio di trasmissione dal TCI o dalla rete (Icom LAN) la scheda non serve
+void MainWindow::nbmCheckTxCard ()
+{
+  if (m_tci_tx_audio || nbm::icomlan::audioRouted ()
+      || !(m_nbmTxCardLost || nbmCardNumbersChanged (QAudio::AudioOutput))) return;
+  if (nbmReopenTxCard ())
+    LOG_INFO ("Scheda audio di trasmissione: \"" << nbmCardName (QAudio::AudioOutput).toStdString ()
+              << "\" presente, la usa la prossima TX");
+}
+
 // IC8TEM-Claude (18/12, voce 495, IC8TEM: «popup con richiesta nuove porte o ricerca altre»): due NBMODES aperti sullo
 // stesso PC (seconda istanza con -r, copia in solo ascolto della 485, ognuna con la sua configurazione) che mandano
 // allo stesso destinatario e alla stessa porta UDP mescolano i loro dati nel programma che li riceve. Ogni copia scrive

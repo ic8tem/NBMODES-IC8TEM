@@ -83,6 +83,7 @@
 #include "Audio/NbmRtlTcp.hpp"                       // IC8TEM-Claude (5/12, S4 etichetta): rtltcp::sourceLabel
 #include "Audio/NbmSpyServer.hpp"                    // IC8TEM-Claude (16/12, voce 44b S7): spyserver::sourceLabel
 #include "Audio/NbmKiwiIq.hpp"                        // IC8TEM-Claude (16/12, voce 44b S7): kiwi::sourceLabel
+#include "Audio/NbmIcomLan.hpp"                      // voce 608: audioRouted
 #include "Audio/NbmTciIq.hpp"                        // IC8TEM-Claude (11/12, voce 13): tciiq::startIqBeside
 #include "logbook/NbmNotify.hpp"
 #include "NbmFsk441Seq.hpp"                        // IC8TEM-Claude (8/12, voce 10): auto-sequenza FSK441
@@ -7962,16 +7963,16 @@ void MainWindow::nbmReconnectTick ()
   // IC8TEM-Claude (22/12, voce 551, seconda revisione): scheda di trasmissione sparita (stop del computer, cavo staccato)
   // o da ricercare. Si cerca per nome ogni 5 s, cosi' la prossima TX la trova. Voce 593: anche quando Windows ha cambiato i
   // numeri delle schede, se no la prossima TX poteva uscire da un'altra
-  if (!txNow && !m_closing && !m_tci_tx_audio && now - m_nbmTxCardCheckMs >= nbm::Reconnect::kIntervalMs)
+  if (!txNow && !m_closing && now - m_nbmTxCardCheckMs >= nbm::Reconnect::kIntervalMs)
     {
       m_nbmTxCardCheckMs = now;
-      if ((m_nbmTxCardLost || nbmCardNumbersChanged (QAudio::AudioOutput)) && nbmReopenTxCard ())
-        LOG_INFO ("Scheda audio di trasmissione: \"" << nbmCardName (QAudio::AudioOutput).toStdString ()
-                  << "\" presente, la usa la prossima TX");
+      nbmCheckTxCard ();
     }
   // voce 594: la scheda c'e'. Dopo un errore la si cerca qui, non piu' subito (voce 593): se era solo un intoppo l'avviso
-  // resta comunque il tempo di leggerlo
-  if (!m_nbmTxCardLost && m_nbmMock && now - m_nbmMock->alerts.raisedMs (QStringLiteral ("soundout")) >= nbm::alerts::kFrontMs)
+  // resta comunque il tempo di leggerlo. Passando alla TX dal TCI o dalla rete (Icom LAN) la scheda non serve piu' (trovato
+  // dalla 562): m_nbmTxCardLost resta vero, cosi' tornando alla scheda la ricerca riparte
+  if ((!m_nbmTxCardLost || m_tci_tx_audio || nbm::icomlan::audioRouted ()) && m_nbmMock
+      && now - m_nbmMock->alerts.raisedMs (QStringLiteral ("soundout")) >= nbm::alerts::kFrontMs)
     nbmClearAlert (QStringLiteral ("soundout"));
 }
 
