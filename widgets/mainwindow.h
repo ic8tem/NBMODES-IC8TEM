@@ -3421,6 +3421,7 @@ private:
   bool nbmDecoderReplacementFailed (DecoderBackend::Failure const& failure);
   // IC8TEM-Claude (18/12, voce 496 pezzo 4, IC8TEM: «Spiego cosa fare»): decoder che manca (antivirus)
   bool nbmDecoderFileMissing (DecoderBackend::Failure const& failure);
+  bool nbmDecoderStartRefused (DecoderBackend::Failure const& failure) const;   // IC8TEM-Claude (22/12, voce 551)
   bool nbmDecoderMissingPopup (QString const& file, bool retry);
   bool nbmProcessFileMissing (QString const& program);
   QStringList m_nbmMissingShown;

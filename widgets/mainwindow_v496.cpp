@@ -123,14 +123,20 @@ bool MainWindow::nbmDecoderReplacementFailed (DecoderBackend::Failure const& fai
   auto const delay = nbm::decrestart::startRetryDelayMs (++m_nbmDecStartRetries);
   if (delay <= 0)
     {
-      LOG_WARN ("DECODER: dopo l'uscita da solo non riparte neanche al tentativo " << m_nbmDecStartRetries
+      LOG_WARN ("DECODER: non riparte neanche al tentativo " << m_nbmDecStartRetries
                 << " (tipo " << int (failure.kind) << ", codice " << failure.code << "): messaggio come prima");
       m_nbmDecExitPending = false;
       return false;
     }
   LOG_WARN ("DECODER: il decoder nuovo non e' partito (tipo " << int (failure.kind) << ", codice " << failure.code
             << ", " << failure.reason.toStdString () << "), nuovo tentativo fra " << delay / 1000 << " s");
-  showStatusMessage (tr ("Decoder closed by itself: restarted"));
+  // IC8TEM-Claude (22/12, voce 551, seconda revisione): fuori da Windows si arriva qui anche con un decoder fermato da
+  // NBMODES (bloccato sotto carico) e uno nuovo che non e' ancora partito: «si e' chiuso da solo: riavviato» diceva il
+  // contrario. Nel riquadro rosso, che si vede in ogni vista; lo toglie il decoder pronto (nbmV496Setup)
+  if (nbm::decrestart::retriesOnAutomaticRestart ())
+    nbmShowError (tr ("Decoder Error"), tr ("The decoder did not start: new attempt in %1 s").arg (delay / 1000));
+  else
+    showStatusMessage (tr ("Decoder closed by itself: restarted"));
   QTimer::singleShot (delay, this, [this] {nbmDecoderExitRestart (0);});
   return true;
 }
@@ -328,6 +334,16 @@ namespace
 #endif
 }
 
+// IC8TEM-Claude (22/12, voce 551, seconda revisione): il sistema non ha avviato un eseguibile che c'e', durante un riavvio
+// automatico: prima le riprove, poi il popup (nbm::decrestart::retryBeforeMissingPopup; su Windows sempre falso)
+bool MainWindow::nbmDecoderStartRefused (DecoderBackend::Failure const& failure) const
+{
+  auto const exe = nbm::decmissing::exeFile (failure.program, nbmWindows);
+  return nbm::decrestart::retryBeforeMissingPopup (m_nbmDecExitPending,
+                                                   DecoderBackend::Failure::Kind::StartError == failure.kind,
+                                                   !exe.isEmpty () && QFileInfo::exists (exe));
+}
+
 bool MainWindow::nbmDecoderFileMissing (DecoderBackend::Failure const& failure)
 {
   using Kind = DecoderBackend::Failure::Kind;
@@ -350,7 +366,7 @@ bool MainWindow::nbmDecoderFileMissing (DecoderBackend::Failure const& failure)
       break;
     case nbm::decmissing::Cause::Blocked:
       file = program;
-      why = QStringLiteral ("Windows non lo avvia (") + failure.reason + QStringLiteral (")");
+      why = QStringLiteral ("il sistema non lo avvia (") + failure.reason + QStringLiteral (")");
       break;
     case nbm::decmissing::Cause::Dll:
       {
@@ -473,6 +489,7 @@ void MainWindow::nbmV496Setup ()
       if (m_nbmDecExitPending) LOG_INFO ("DECODER: ripartito dopo l'uscita da solo o il riavvio automatico");   // voce 551
       m_nbmDecExitPending = false;
       m_nbmDecStartRetries = 0;
+      if (nbm::decrestart::retriesOnAutomaticRestart ()) nbmHideErrorBanner (tr ("Decoder Error"));   // voce 551
       if (!m_nbmMissingFile.isEmpty ())
         {
           LOG_INFO ("DECODER: il file che mancava e' tornato, decoder pronto");

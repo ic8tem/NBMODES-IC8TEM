@@ -115,6 +115,23 @@ namespace nbm
       pending = true;
       retries = 0;
     }
+
+    // IC8TEM-Claude (22/12, voce 551, seconda revisione): attesa del decoder nuovo, dopo tanti avvii di fila scaduti.
+    // Con lo stesso limite ogni volta (30 s), un Mac dove l'avvio ne chiede 35 falliva anche le tre riprove, e NBMODES
+    // si chiudeva lo stesso. Fuori da Windows raddoppia: 30, 60, 120 s. Da capo quando il decoder e' pronto
+    inline int startLimitMs (int baseMs, int timeouts)
+    {
+      if (!retriesOnAutomaticRestart () || timeouts <= 0) return baseMs;
+      return timeouts == 1 ? 2 * baseMs : 4 * baseMs;
+    }
+
+    // Avvio rifiutato dal sistema durante un riavvio automatico, con l'eseguibile al suo posto: con troppi processi o
+    // senza memoria (fork non riuscita) Mac e Linux danno lo stesso errore di un file bloccato dall'antivirus. Prima le
+    // riprove, poi il popup del file mancante. Al primo avvio, su Windows o se il file manca davvero: subito il popup
+    inline bool retryBeforeMissingPopup (bool automaticRestart, bool startError, bool exeExists)
+    {
+      return retriesOnAutomaticRestart () && automaticRestart && startError && exeExists;
+    }
   }
 }
 

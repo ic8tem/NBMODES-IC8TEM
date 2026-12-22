@@ -14070,6 +14070,11 @@ Doppio clic: di nuovo la larghezza automatica.</translation>
         <translation>Il Mac ha poca memoria: %1</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The decoder did not start after %1 attempts.</source>
+        <translation>Il decoder non è partito dopo %1 tentativi.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.cpp"/>
         <source>drawn by the CPU: with the GPU the memory kept growing (until the program is closed)</source>
         <translation>disegnato dalla CPU: con la GPU la memoria continuava a crescere (fino alla chiusura del programma)</translation>
@@ -18695,6 +18700,11 @@ Se succede ancora, crea il pacchetto per l&apos;assistenza (menu Aiuto) e mandal
         <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
         <source>Decoder closed by itself: restarted</source>
         <translation>Il decoder si è chiuso da solo: riavviato</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>The decoder did not start: new attempt in %1 s</source>
+        <translation>Il decoder non è partito: nuovo tentativo fra %1 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1"/>

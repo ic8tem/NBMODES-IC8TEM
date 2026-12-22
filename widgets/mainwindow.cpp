@@ -8505,8 +8505,15 @@ void MainWindow::handleDecoderFailure (DecoderBackend::Failure const& failure)
   // IC8TEM-Claude (18/12, voce 496, revisione): il decoder rilanciato dopo un'uscita da solo che non parte si riprova
   // (5, 15, 60 s) invece di chiudere il programma (widgets/mainwindow_v496.cpp)
   // voce 496 pezzo 4 (IC8TEM: «Spiego cosa fare»): decoder o sua DLL mancante (antivirus): popup, niente riprove
-  if (nbmDecoderFileMissing (failure)) return;
+  // IC8TEM-Claude (22/12, voce 551, seconda revisione): fuori da Windows anche il primo avvio che supera il tempo (Mac
+  // carico, disco lento, controllo di macOS sui file nuovi) usa le riprove 5/15/60 s invece di chiudere NBMODES; e un
+  // avvio rifiutato dal sistema con il file al suo posto si riprova prima di dire «file mancante o bloccato»
+  if (Kind::StartTimeout == failure.kind)
+    nbm::decrestart::armOnAutomaticRestart (m_nbmDecExitPending, m_nbmDecStartRetries);
+  bool const refused = nbmDecoderStartRefused (failure);
+  if (!refused && nbmDecoderFileMissing (failure)) return;
   if (nbmDecoderReplacementFailed (failure)) return;
+  if (refused && nbmDecoderFileMissing (failure)) return;
   switch (failure.kind)
     {
     case Kind::StartError:
@@ -8520,7 +8527,9 @@ void MainWindow::handleDecoderFailure (DecoderBackend::Failure const& failure)
       return;
     case Kind::StartTimeout:
       if (m_closing || !m_valid) return;   // IC8TEM-Claude (20/12, voce 551): come StartError e StartExit
-      failDecoderStartup (tr ("The decoder did not complete its startup handshake within thirty seconds."));
+      failDecoderStartup (m_nbmDecStartRetries > 1 && nbm::decrestart::retriesOnAutomaticRestart ()
+                            ? tr ("The decoder did not start after %1 attempts.").arg (m_nbmDecStartRetries)   // voce 551
+                            : tr ("The decoder did not complete its startup handshake within thirty seconds."));
       return;
     case Kind::HandshakeInvalid:
       if (m_closing || !m_valid) return;   // voce 551

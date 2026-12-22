@@ -39,6 +39,25 @@ private Q_SLOTS:
 #endif
   }
 
+  // IC8TEM-Claude (22/12, voce 551, seconda revisione): quanto si aspetta il decoder nuovo e quando un avvio rifiutato si
+  // riprova prima del popup «file mancante o bloccato»
+  void attesaCheCresceEAvvioRifiutato ()
+  {
+    QCOMPARE (startLimitMs (30000, 0), 30000);
+#ifdef _WIN32
+    QCOMPARE (startLimitMs (30000, 3), 30000);              // Windows come prima
+    QVERIFY (!retryBeforeMissingPopup (true, true, true));
+#else
+    QCOMPARE (startLimitMs (30000, 1), 60000);
+    QCOMPARE (startLimitMs (30000, 2), 120000);
+    QCOMPARE (startLimitMs (30000, 3), 120000);
+    QVERIFY (retryBeforeMissingPopup (true, true, true));   // fork non riuscita con la macchina carica
+#endif
+    QVERIFY (!retryBeforeMissingPopup (false, true, true));   // primo avvio: subito il popup
+    QVERIFY (!retryBeforeMissingPopup (true, true, false));   // il file manca davvero
+    QVERIFY (!retryBeforeMissingPopup (true, false, true));   // un altro guasto
+  }
+
   void primaUscitaSoloRiavvio ()
   {
     State s;
