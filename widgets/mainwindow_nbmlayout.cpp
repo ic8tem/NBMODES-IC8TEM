@@ -71,6 +71,7 @@
 #include "NbmHunt.hpp"
 #include "NbmUpdater.hpp"
 #include "NbmCloseOrder.hpp"   // voce 585
+#include "NbmSafeResult.hpp"   // voce 625
 #include "MultiSettings.hpp"   // IC8TEM-Claude (6/12): m_multi_settings per la lingua del manuale
 #include "NbmSplashRule.hpp"   // IC8TEM-Claude (18/12, voce 491): Aiuto › rivedere la schermata d'avvio
 #include "NbmNewsRule.hpp"     // IC8TEM-Claude (18/12, voce 491 punto 6): novità della versione, una volta sola
@@ -5232,7 +5233,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   // normale) e apre la finestra Collaudo con la checklist Multi Answer + MAP
   nbmSetupCollaudo ();
 #endif
-  QTimer::singleShot (5000, this, [this] {nbmMaSplitTellPrevious ();});   // voce 584
+  QTimer::singleShot (5000, this, [this] {nbmMaSplitTellPrevious (); nbmImportTellInterrupted ();});   // voci 584 e 627
 
   // 1.1.1: 5 nuove funzioni con interfaccia (N7 chi mi sente, N8 tropo/Es, R12 rotore, L7 invio log)
   nbmSetupNewFeatures ();
@@ -15590,8 +15591,10 @@ void MainWindow::nbmImportQsosFrom (int kind, QString const& path, std::function
   if (menu) menu->setEnabled (false);
   auto const busy = tr ("Importing QSOs from %1…").arg (source);
   statusBar ()->showMessage (busy);
-  connect (m_nbmImportWatch, &QFutureWatcherBase::finished, this, [this, menu = QPointer<QMenu> {menu}, busy, done] {
-      auto const r = m_nbmImportWatch->result ();
+  connect (m_nbmImportWatch, &QFutureWatcherBase::finished, this, [this, menu = QPointer<QMenu> {menu}, busy, done, source] {
+      nbm::ImportResult lost;   // voce 625: senza memoria il programma continua, il log e' com'era
+      lost.error = nbm::noMemoryText ();
+      auto const r = nbm::safeResult (*m_nbmImportWatch, lost, "Importazione QSO");
       m_nbmImportWatch->deleteLater ();
       m_nbmImportWatch = nullptr;
       m_nbmImportStop.reset ();
@@ -15600,7 +15603,11 @@ void MainWindow::nbmImportQsosFrom (int kind, QString const& path, std::function
       if (r.error.isEmpty () || r.written > 0) m_logBook.rescan ();
       if (m_nbmLogWindow) m_nbmLogWindow->refreshIfIdle ();
       if (done) done ();
-      if (r.stopped || m_closing) return;   // chiusura: nessuna finestra (revisione: la chiusura puo' girare il ciclo d'eventi)
+      if (r.stopped || m_closing || m_nbmExitConfirmed)   // chiusura: nessuna finestra (revisione: la chiusura puo' girare il ciclo d'eventi)
+        {
+          if (nbm::closing::importLost (r.stopped, !r.error.isEmpty (), r.written)) nbmImportNoteInterrupted (source);   // voce 627
+          return;
+        }
       if (!r.error.isEmpty ())
         {
           nbmShowError (tr ("QSO import"), r.error);
@@ -15618,6 +15625,7 @@ void MainWindow::nbmImportQsosFrom (int kind, QString const& path, std::function
   // un pool suo da un thread, a priorita' bassa
   static QThreadPool pool;
   pool.setMaxThreadCount (1);
+  m_nbmImportWatch->setProperty ("nbmSource", source);   // voce 627
   m_nbmImportWatch->setFuture (QtConcurrent::run (&pool, [kind, path, log, stop] {
       QThread::currentThread ()->setPriority (QThread::LowPriority);
       return nbm::importQsos (nbm::ImportKind (kind), path, log, stop.get ());
@@ -15631,7 +15639,35 @@ void MainWindow::nbmImportStopAndWait ()
   if (!m_nbmImportWatch) return;
   LOG_WARN ("Chiusura con un'importazione di QSO in corso: la si ferma prima che scriva");
   if (m_nbmImportStop) *m_nbmImportStop = true;
-  m_nbmImportWatch->waitForFinished ();
+  nbm::safeWait (*m_nbmImportWatch, "Importazione QSO");   // voce 625
+  bool failed = false;
+  auto const r = nbm::safeResult (*m_nbmImportWatch, nbm::ImportResult {}, "Importazione QSO", &failed);
+  if (nbm::closing::importLost (r.stopped, failed || !r.error.isEmpty (), r.written))
+    nbmImportNoteInterrupted (m_nbmImportWatch->property ("nbmSource").toString ());
+}
+
+// IC8TEM-Claude (22/12, voce 627): l'operatore credeva di avere importato. In chiusura nessuna finestra: si segna nel gruppo
+// comune del .ini, che vale anche se dopo si apre un'altra configurazione, e lo dice la prossima finestra
+void MainWindow::nbmImportNoteInterrupted (QString const& source)
+{
+  LOG_WARN ("Importazione QSO da " << source.toStdString () << " interrotta dalla chiusura: niente scritto, si dice al prossimo avvio");
+  if (m_multi_settings) m_multi_settings->set_common_value (QStringLiteral ("NbmImportInterrupted"), source);
+}
+
+void MainWindow::nbmImportTellInterrupted ()
+{
+  if (m_closing || !m_multi_settings || !nbm::interactiveSession ()) return;
+  auto const key = QStringLiteral ("NbmImportInterrupted");
+  auto const source = m_multi_settings->common_value (key).toString ();
+  if (source.isEmpty ()) return;
+  m_multi_settings->remove_common_value (key);
+  auto * box = new QMessageBox {QMessageBox::Information, tr ("QSO import"),
+                                tr ("The QSO import from %1 was interrupted because NBMODES closed.\n\n"
+                                    "Nothing was written to the log: please run the import again.").arg (source),
+                                QMessageBox::Close, this};
+  box->setAttribute (Qt::WA_DeleteOnClose);
+  box->setModal (false);
+  box->show ();
 }
 
 // IC8TEM-Claude (22/12, voce 560, IW1DQS riferito da IC8TEM: «poter usare il precedente adif di un altro programma per ft8
@@ -22098,7 +22134,8 @@ void MainWindow::nbmSetupUpdater ()
       bool const logWindow = m_openLogQso.has_value () || (m_logDlg && m_logDlg->isVisible ());
       bool const idle = nbm::closing::idleForUpdate ({m_transmitting, m_auto, m_tune, g_iptt != 0,
                                                       QApplication::activeModalWidget () != nullptr, m_closing,
-                                                      logWindow, !m_pendingLogQsos.empty ()});
+                                                      logWindow, !m_pendingLogQsos.empty (),
+                                                      m_nbmImportWatch != nullptr});   // voce 627
       if (logWindow && !m_nbmUpdateLogTold)
         LOG_INFO ("AGGIORNAMENTO: pronto, aspetta che si chiuda la finestra Log QSO");
       m_nbmUpdateLogTold = logWindow;

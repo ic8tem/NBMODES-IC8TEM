@@ -5206,7 +5206,7 @@ Nel menu **File › Log** ci sono anche alcune voci prese da MSHV:
 | Apri la cartella delle copie del log | Open the log copies folder | apre `log-copies` |
 | Apri la cartella dei rapporti di crash | Open the crash reports folder | apre `CrashReports` |
 
-Per importare un log intero da un altro programma usa **File › Log › Importa QSO**. L'importazione lavora in sottofondo: la decodifica e la TX vanno avanti, il menu resta spento e la barra di stato dice da dove si sta importando finché non arriva il riepilogo. Con un QSO in corso o **Abilita TX** acceso NBMODES chiede prima. Un QSO registrato intanto resta nel log; se chiudi il programma a metà, l'importazione si ferma senza scrivere niente.
+Per importare un log intero da un altro programma usa **File › Log › Importa QSO**. L'importazione lavora in sottofondo: la decodifica e la TX vanno avanti, il menu resta spento e la barra di stato dice da dove si sta importando finché non arriva il riepilogo. Con un QSO in corso o **Abilita TX** acceso NBMODES chiede prima. Un QSO registrato intanto resta nel log; se chiudi il programma (o cambi configurazione) a metà, l'importazione si ferma senza scrivere niente e NBMODES te lo dice al prossimo avvio: rifalla.
 
 La protezione dal QSO doppio (stesso nominativo, banda e modo registrati in automatico una volta sola in 10 minuti) vale anche dopo un riavvio: all'avvio NBMODES legge solo la fine del log (anche del file della Multi Answer col log diviso) e ritrova i QSO degli ultimi 10 minuti.
 
@@ -5621,7 +5621,8 @@ una fonte sola.
   trasmissione né sopra un'altra finestra di dialogo, e non prende la tastiera: un Invio battuto durante un QSO non
   installa niente.
   - **Installa ora**: l'aggiornamento parte appena la stazione è ferma (niente TX, **Abilita TX** e Accorda spenti,
-    nessuna finestra di dialogo né **Log QSO** aperta) per almeno **2 minuti** di fila. Poi NBMODES si riavvia con la stessa radio e
+    nessuna finestra di dialogo né **Log QSO** aperta, nessuna importazione di QSO in corso) per almeno **2 minuti** di fila.
+    Se **MAP65** o **QMAP** sono aperti dalla cartella di NBMODES, l'aggiornamento aspetta che tu li chiuda. Poi NBMODES si riavvia con la stessa radio e
     gli stessi parametri. Prima di copiare, i file che vengono sostituiti si mettono da parte nella cartella
     `.nbm-old` dentro l'installazione: se la copia si ferma a metà (per esempio un antivirus blocca un file), si rimette
     la versione di prima e NBMODES riparte com'era. La copia di riserva si cancella da sola al primo avvio riuscito della

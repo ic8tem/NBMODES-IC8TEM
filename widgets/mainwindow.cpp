@@ -6885,15 +6885,44 @@ bool MainWindow::nbmAcceptExitPrompt ()
   return true;
 }
 
+// IC8TEM-Claude (22/12, voce 626): in chiusura la TX si ferma per prima e subito. La finestra poi resta ferma (scrittura
+// dei QSO, attesa di un'importazione, impostazioni): ne' guiUpdate ne' ptt0Timer (200 ms) toglierebbero piu' il PTT.
+// Lo stesso giro dello standby (voce 495) e del pedale. I QSO non cambiano: nbmTxSwitchTxEnded (false) decide qui, a TX
+// appena finita, quali valgono (voce 555), e nbmLogHeldQsosNow li registra subito dopo, una volta sola
+void MainWindow::nbmTxOffNow ()
+{
+  QScopedValueRollback<bool> atClose {m_nbmLogAtClose, true};   // nessuna finestra
+  nbmTxSwitchTxEnded (false);
+  if (m_transmitting || m_tune || g_iptt == 1) noteTxStopReason (TxEvidence::TxStopReason::UserHalt);   // riga nel registro
+  m_tx_when_ready = false;
+  ptt1Timer.stop ();
+  TxAgainTimer.stop ();
+  if (m_tune || tuneButtonTimer.isActive ())
+    {
+      QScopedValueRollback<bool> unblock {blocked, false};   // un QSO appena registrato non deve lasciare acceso il Tune
+      ui->tuneButton->setChecked (false);
+      on_tuneButton_clicked (false);
+      tuneButtonTimer.stop ();
+      end_tuning ();   // rimette anche il volume TX di prima del Tune
+    }
+  if (m_transmitting || g_iptt == 1) stopTx ();
+#ifdef WIN32
+  finalizeMmttyExternalAbort ();   // revisione: stopTx2 non deve far partire la TX JTTY che N1MM ha chiesto intanto
+#endif
+  if (ptt0Timer.isActive ()) {ptt0Timer.stop (); stopTx2 ();}
+}
+
 // IC8TEM-Claude (22/12, voce 585, revisione): Qt chiude le finestre una per una e Log QSO, che non ha genitore, poteva
 // chiudersi (come «Annulla») prima della principale; con la domanda di uscita a video la principale si saltava del tutto.
-// Qui si passa prima: QSO nel log, TX ferma, impostazioni sul disco. Il resto lo fa closeEvent, se Windows lascia il tempo
+// Qui si passa prima: TX ferma (un istante, voce 626), QSO nel log, impostazioni sul disco. Il resto lo fa closeEvent, se Windows lascia il tempo
 void MainWindow::nbmWindowsSessionEnds ()
 {
   if (m_closing) return;
   LOG_INFO ("Windows si spegne o l'utente esce: QSO in sospeso nel log e impostazioni salvate prima di chiudere");
+  nbmTxOffNow ();
+  nbmAlcCalAbortNow ();   // revisione: end_tuning ha appena segnato il volume di un passo della taratura, writeSettings lo salverebbe
   nbmLogHeldQsosNow ();
-  if (m_transmitting || m_auto || m_tune || g_iptt == 1) requestTxStop (TxEvidence::TxStopReason::UserHalt);
+  if (m_auto) requestTxStop (TxEvidence::TxStopReason::UserHalt);
   writeSettings ();
   m_settings->sync ();
   if (nbmAcceptExitPrompt ()) m_nbmExitByProgram = true;
@@ -6941,11 +6970,14 @@ void MainWindow::closeEvent(QCloseEvent * e)
     }
   // IC8TEM-Claude (16/12, voce 413): lo stato della TX si prende prima di fermare Tune e taratura ALC: chi
   // chiude mentre trasmette o con la TX abilitata non spegne la radio
-  bool const nbmTxBusyAtClose = m_transmitting || m_tune || g_iptt == 1 || m_auto;
+  // (revisione: anche nei 200 ms di coda del PTT e con l'accordatore della radio in corso)
+  bool const nbmTxBusyAtClose = m_transmitting || m_tune || g_iptt == 1 || m_auto || ptt0Timer.isActive () || rigTuneTimer.isActive ();
   cancelRigTune ();
   if (jttyDrainInProgress()) { closeAfterJttyDrain(); e->ignore(); return; }
   if (m_closing) { e->accept(); return; }
-  // IC8TEM-Claude (22/12, voce 585): per prima cosa i QSO: quelli che aspettano la fine della TX, la coda del log e la
+  nbmTxOffNow ();   // voce 626: prima di qualunque attesa
+  if (m_nbmImportStop) *m_nbmImportStop = true;   // voce 626: l'importazione comincia a smettere; la si aspetta a radio lasciata
+  // IC8TEM-Claude (22/12, voce 585): subito dopo i QSO: quelli che aspettano la fine della TX, la coda del log e la
   // finestra Log QSO aperta. Vale per ogni chiusura (operatore, UDP, aggiornamento, configurazione, Windows che si spegne)
   nbmLogHeldQsosNow ();
   if (m_nbmExtractAtClose)
@@ -6957,14 +6989,15 @@ void MainWindow::closeEvent(QCloseEvent * e)
       nbmActivityExportExtract ();
       nbmLogHeldQsosNow ();   // revisione: chi ha confermato mentre la finestra era aperta
     }
+  // IC8TEM-Claude (22/12, voce 623): acceptQSO accende «blocked» e lo spegne con un timer da 50 ms di questa finestra, che
+  // muore prima. In un cambio di configurazione il processo e' lo stesso: nella finestra nuova Tune e accordatore non
+  // partivano piu' (e un Tune della taratura ALC non si fermava col suo pulsante)
+  blocked = false;
   m_closing = true;
   // IC8TEM-Claude (22/12, voci 553 e 584): chiudere col log diviso e QSO non ancora detti e' la fine della sessione MA
   nbmMaSplitSessionEnd (true);
   // IC8TEM-Claude (17/12, voce 487): la chiusura confermata non e' un blocco (aspetta la radio fino a 10 s, voce 479)
   nbm::guiwatch::disarm ();
-  // IC8TEM-Claude (22/12, voce 517): importazione dei QSO in corso: smette prima di scrivere (o finisce la scrittura gia'
-  // cominciata), cosi' il log non resta a meta' e il thread non lavora piu' a finestra chiusa
-  nbmImportStopAndWait ();
   // IC8TEM-Claude (22/12, voce 559, IU1DOF): un crash da qui in poi scrive il suo rapporto e finisce, senza la finestra di
   // Windows «ha smesso di funzionare»: finche' resta aperta la copia vecchia e' viva, tiene il blocco dell'istanza e ferma
   // lo script di aggiornamento. Non nel cambio di configurazione, dove questo stesso processo continua
@@ -6993,6 +7026,10 @@ void MainWindow::closeEvent(QCloseEvent * e)
     else
       m_config.transceiver_offline ();
   }
+  // IC8TEM-Claude (22/12, voce 517): importazione dei QSO in corso: smette prima di scrivere (o finisce la scrittura gia'
+  // cominciata), cosi' il log non resta a meta' e il thread non lavora piu' a finestra chiusa. Voce 626: solo qui, a TX
+  // ferma e radio lasciata, perche' da un disco lento o di rete l'attesa puo' essere lunga
+  nbmImportStopAndWait ();
   {
     PerformanceTrace::Phase settings_write {"mainwindow.settings_write"};
     writeSettings ();

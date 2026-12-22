@@ -656,7 +656,7 @@ void MainWindow::setTuneEnabled (bool checked, TxControlOrigin origin)
     }
   }
   m_config.transceiver_tune (false);  // reset rig tuning
-  if (blocked) return;
+  if (blocked && (checked || !m_tune)) return;   // voce 623: lo stop di un Tune acceso non si perde mai
   if (checked && (m_mode=="WSPR" || m_mode=="FST4W")
       && m_beaconTxController.tuneKind () == BeaconTx::TuneKind::None)
     {

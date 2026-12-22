@@ -14,6 +14,7 @@
 #include "qt_helpers.hpp"
 #include "Logger.hpp"
 #include "NbmLogGuard.hpp"   // IC8TEM-Claude (9/12, voce 5 + V11)
+#include "NbmSafeResult.hpp"   // voce 625
 #include "models/Bands.hpp"
 
 #include <cmath>
@@ -514,7 +515,7 @@ void MainWindow::nbmLogGuardFromTail ()
   using Qsos = QVector<nbm::logtail::RecentQso>;
   auto * watch = new QFutureWatcher<Qsos> {this};
   connect (watch, &QFutureWatcherBase::finished, this, [this, watch] {
-      auto const qsos = watch->result ();
+      auto const qsos = nbm::safeResult (*watch, Qsos {}, "Guardia dei doppioni");   // voce 625
       watch->deleteLater ();
       if (qsos.isEmpty ()) return;
       auto const mine = m_nbmProfGuardCall.isEmpty () ? m_config.my_callsign () : m_nbmProfGuardCall;
