@@ -5364,6 +5364,10 @@ with a small change so that it builds (`tools/decodium-jt9-patch.py`). It is not
 **Where you see it:** **Decode › FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)**. Lines found this way carry
 "(L)".
 
+**When it runs:** it is the source that loads the processor most. It runs when the main decoder has found at least 10
+lines; on a quiet band it runs in one period out of four. During a QSO, with transmission enabled or with a callsign in
+the DX Call box, it always runs.
+
 > **Windows 7.** The Decodium `jt9` is built with Qt6 and needs **Windows 10 or later**. On Windows 7 the late phase
 > works with the other two sources (beta8 and MSHV).
 
