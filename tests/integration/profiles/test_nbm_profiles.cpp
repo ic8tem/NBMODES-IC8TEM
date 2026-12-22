@@ -10,6 +10,7 @@
 //  - oldConfigurationsFound: le Configurazioni di una versione vecchia sono tutte nel menu e restano intere nel .ini.
 //  - startWithConfig: --config insieme a --rig-name, anche con altre maiuscole; se il nome non c'e' si apre il profilo di prima.
 //  - qsoToLogIsKept: con la finestra Log QSO aperta non si cambia; il QSO confermato e' nel log, una volta sola, e poi si cambia.
+//  - everyView: in ogni vista c'e' a video un pulsante coi profili completi, e ☰ › Profili dice le stesse cose.
 //  - newRenameDelete: la finestra «Nuovo, rinomina, elimina…» come la usa l'operatore, e che cosa resta nel .ini dopo ogni passo.
 //  - tenSwitches: dieci cambi di fila, con la durata e la memoria di ognuno; niente radio, schede o decoder lasciati aperti.
 // NBM_AUDIO_PROGRAM, NBM_AUDIO_PLUGIN, NBM_AUDIO_APP e NBM_AUDIO_KEEP: come in test_nbm_audio_card
@@ -423,6 +424,18 @@ namespace
       auto names = asked (QStringLiteral ("profili"), QStringLiteral ("PROFILI ")).split (QLatin1Char ('|'), Qt::SkipEmptyParts);
       names.sort ();
       return names;
+    }
+    // da dove si scelgono adesso i profili completi: nome del pulsante a video (o «menu») e i profili che mostra
+    QMap<QString, QStringList> places ()
+    {
+      QMap<QString, QStringList> all;
+      for (auto const& place : asked (QStringLiteral ("posti"), QStringLiteral ("POSTI ")).split (QLatin1Char (';'), Qt::SkipEmptyParts))
+        {
+          auto names = place.section (QLatin1Char ('='), 1).split (QLatin1Char ('|'), Qt::SkipEmptyParts);
+          names.sort ();
+          all.insert (place.section (QLatin1Char ('='), 0, 0), names);
+        }
+      return all;
     }
     // le schede d'ingresso aperte adesso
     QStringList inputs () {return asked (QStringLiteral ("ascolto"), QStringLiteral ("ASCOLTO ")).split (QLatin1Char ('|'), Qt::SkipEmptyParts);}
@@ -855,6 +868,43 @@ private Q_SLOTS:
     CHECK (s.silent ());
     CHECK (s.close ());
     SAME (s.adif ().count (QRegularExpression {QStringLiteral ("<call:5>K1ABC"), QRegularExpression::CaseInsensitiveOption}), 1);
+  }
+
+  // un profilo per ogni vista, e si passa da uno all'altro: IC8TEM aveva gia' trovato la compatta senza cambio profili (voce 440)
+  void everyView ()
+  {
+    auto const with = [] (QStringList const& views) {
+        auto p = profile (QStringLiteral ("IU8TST"), QStringLiteral ("JN70"), kCardA, 0, 14074000);
+        for (auto const& view : views) p.insert (QStringLiteral ("NBM/Layout/") + view, true);
+        return p;
+      };
+    Profiles const others {{QStringLiteral ("1024"), with ({QStringLiteral ("Compact"), QStringLiteral ("View1024")})},
+                           {QStringLiteral ("Colonna"), with ({QStringLiteral ("Side")})},
+                           {QStringLiteral ("Compatta"), with ({QStringLiteral ("Compact")})},
+                           {QStringLiteral ("JTDX"), with ({QStringLiteral ("Jtdx")})},
+                           {QStringLiteral ("MSHV"), with ({QStringLiteral ("Mshv")})}};
+    Station s {QStringLiteral ("PROFVISTE")};
+    CHECK (s.start (with ({}), others));
+    CHECK (s.wait (kListening + kInputA, 120));
+    CHECK (s.ready ());
+    for (auto const& name : QStringList {kHome} + others.keys ())
+      {
+        if (kHome != name)
+          {
+            CHECK (!s.switchTo (name).isEmpty ());
+            s.listen (3);   // la vista si dispone a finestra aperta
+          }
+        QStringList expected;
+        for (auto const& one : QStringList {kHome} + others.keys ()) expected << (one == name ? one + QLatin1Char ('*') : one);
+        expected.sort ();
+        auto const places = s.places ();
+        qInfo ("vista %s: %s", qPrintable (name), qPrintable (places.keys ().join (QLatin1Char (' '))));
+        CHECK (places.contains (QStringLiteral ("menu")));
+        CHECK (places.size () > 1);
+        for (auto const& names : places) SAME (names, expected);
+      }
+    CHECK (s.silent ());
+    CHECK (s.close ());
   }
 
   void newRenameDelete ()

@@ -6,7 +6,8 @@
 // registro (NBM_FAKE_LOG), insieme al riquadro rosso e alle finestre che compaiono. NBM_FAKE_CMD: comandi della prova alla
 // finestra principale, uno per riga. Nessuna scheda vera viene toccata.
 // IC8TEM-Claude (22/12, voce 650): comandi per i profili completi (tests/integration/profiles), sempre sulla finestra principale a
-// video: «profilo NOME» sceglie dal menu dei profili; «profili» scrive «PROFILI a|b*|c», * = in uso; «riga banda TESTO» e «riga rx
+// video: «profilo NOME» sceglie dal menu dei profili; «profili» scrive «PROFILI a|b*|c», * = in uso; «posti» scrive da dove si
+// scelgono adesso, «POSTI pulsante=a|b*|c;menu=a|b*|c» (i pulsanti che si vedono, e ☰ › Profili); «riga banda TESTO» e «riga rx
 // TESTO» aggiungono una riga ad Attivita' di banda o a Frequenza RX, «testo banda» e «testo rx» le rileggono («TESTO banda ...»);
 // «doppio banda TESTO» fa doppio clic sull'ultima riga con quel testo e scrive «DOPPIO dx=... tx=acceso|spento»;
 // «ascolto» scrive le schede d'ingresso aperte adesso. Per le finestre: «aspetta FINESTRA» finche' non e' a video; «scrivi CAMPO TESTO»;
@@ -110,12 +111,11 @@ namespace
   }
 
   // voce 650: le voci dei profili completi, come le trova chi apre il menu del pulsante dei profili
-  QList<QAction *> fullProfiles (QWidget * station)
+  QList<QAction *> fullProfiles (QMenu * from)
   {
     QList<QAction *> profiles;
     QList<QMenu *> menus;
-    if (auto * button = station->findChild<QToolButton *> (QStringLiteral ("nbmProfStatusBtn")))
-      if (button->menu ()) menus << button->menu ();
+    if (from) menus << from;
     while (!menus.isEmpty ())
       {
         auto * menu = menus.takeFirst ();
@@ -127,6 +127,18 @@ namespace
           }
       }
     return profiles;
+  }
+  QList<QAction *> fullProfiles (QWidget * station)
+  {
+    auto * button = station->findChild<QToolButton *> (QStringLiteral ("nbmProfStatusBtn"));
+    return fullProfiles (button ? button->menu () : nullptr);
+  }
+  QString namesOf (QList<QAction *> const& profiles)
+  {
+    QStringList names;
+    for (auto * action : profiles)
+      names << (action->isChecked () ? action->data ().toString () + QLatin1Char ('*') : action->data ().toString ());
+    return names.join (QLatin1Char ('|'));
   }
 
   // voce 650: l'oggetto a video con questo nome, in qualunque finestra
@@ -193,10 +205,25 @@ namespace
       }
     if (QLatin1String ("profili") == what)
       {
-        QStringList names;
-        for (auto * action : fullProfiles (station))
-          names << (action->isChecked () ? action->data ().toString () + QLatin1Char ('*') : action->data ().toString ());
-        note (QStringLiteral ("PROFILI ") + names.join (QLatin1Char ('|')));
+        note (QStringLiteral ("PROFILI ") + namesOf (fullProfiles (station)));
+        return true;
+      }
+    if (QLatin1String ("posti") == what)
+      {
+        QStringList places;
+        for (auto * widget : QApplication::allWidgets ())
+          {
+            if (auto * button = qobject_cast<QToolButton *> (widget))
+              {
+                if (button->objectName ().startsWith (QLatin1String ("nbmProf")) && button->menu () && !button->visibleRegion ().isEmpty ())
+                  places << button->objectName () + QLatin1Char ('=') + namesOf (fullProfiles (button->menu ()));
+              }
+            else if (QLatin1String ("nbmMenuProfiles") == widget->objectName ())
+              {
+                places << QStringLiteral ("menu=") + namesOf (fullProfiles (qobject_cast<QMenu *> (widget)));
+              }
+          }
+        note (QStringLiteral ("POSTI ") + places.join (QLatin1Char (';')));
         return true;
       }
     auto const which = rest.section (QLatin1Char (' '), 0, 0);
