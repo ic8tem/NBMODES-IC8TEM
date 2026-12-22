@@ -241,11 +241,12 @@ private slots:
     list.clear ("audio");
     list.raise (alert ("tci", Rank::Cat, Kind::State), 4000);
     list.raise (alert ("txaudio", Rank::Info, Kind::Once), 4000);
-    QCOMPARE (list.show (30000)->key, QString {"tci"});
-    list.close ("tci", 30000);
-    QCOMPARE (list.show (30000)->key, QString {"txaudio"});
+    QCOMPARE (list.show (30000)->key, QString {"txaudio"});   // «tci» chiuso a mano da meno di un minuto (sopra)
+    QCOMPARE (list.show (70000)->key, QString {"tci"});
+    list.close ("tci", 70000);
+    QCOMPARE (list.show (70000)->key, QString {"txaudio"});
     list.clear ("tci");
-    QCOMPARE (list.show (40000)->key, QString {"txaudio"});
+    QCOMPARE (list.show (80000)->key, QString {"txaudio"});
   }
 };
 
