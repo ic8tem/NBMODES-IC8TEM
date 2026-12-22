@@ -107,6 +107,11 @@ QLabel#nbmCycleSlot { background: @pill@; border: 1px solid @pillborder@; border
 QLabel#nbmCycleSlot[nbmTx="true"] { background: #f0e800; color: #202000; border-color: #c8c000; }
 QLabel#nbmCycleSlot[nbmNow="true"] { border: 2px solid @accent@; }
 QLineEdit[nbmNext="true"] { border: 1px solid @accent@; background: @accentsoft@; }
+/* voce 658 (CE3SX): Tx1 saltato si riconosce in ogni vista (nbm::tx1::show); fore2 perche' «saltato» (testo segnaposto) esce a
+   meta' forza; se e' lo stesso il prossimo messaggio («Chiama con il locatore») resta il riquadro blu */
+QPushButton#txb1[nbmSkipped="true"] { color: @muted@; }
+QLineEdit#tx1[nbmSkipped="true"] { color: @fore2@; background: transparent; border: 1px dashed @muted@; }
+QLineEdit#tx1[nbmSkipped="true"][nbmNext="true"] { border: 1px solid @accent@; background: @accentsoft@; }
 QLabel#nbmBoxed { border: 1px solid @border@; border-radius: 4px; padding: 3px 8px; background: @card@; }
 QPushButton#nbmHopCell { background: @card@; border: 1px solid @border@; border-radius: 0; padding: 0; color: white; min-width: 34px; }
 QPushButton#nbmHopCell:checked { background: #1e6fd0; border-color: #1e6fd0; }

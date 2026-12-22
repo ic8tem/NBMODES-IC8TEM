@@ -1042,12 +1042,11 @@ void MainWindow::configureHound (bool checked, ModeEntry::RetunePolicy policy)
     HoldTxFreqStatus = ui->cbHoldTxFreq->isChecked();  // save state of the Hold Tx Freq checkbox
     m_config.setSpecial_Hound();
     ui->tx1->setVisible(true);
-    ui->tx1->setEnabled(true);
-    ui->txb1->setEnabled(true);
   } else {
     m_config.setSpecial_None();
   }
   m_specOp=m_config.special_op_id();
+  nbmApplyTx1 ();   // voce 658: Hound usa sempre Tx1; uscendo, anche col ritorno automatico, torna la scelta dell'operatore
   set_mode ("FT8", policy);
   check_button_color();
 }
@@ -1084,8 +1083,7 @@ void MainWindow::on_q65Button_clicked()
       m_config.setSpecial_None();
       m_specOp=m_config.special_op_id();
       // Pileup temporarily skips Tx1; the current callsign can require it on exit.
-      ui->tx1->setEnabled(elide_tx1_not_allowed () || m_tx1_enabled_preference);
-      ui->txb1->setEnabled(true);
+      nbmApplyTx1 ();   // voce 658
     }
     on_actionQ65_triggered();
 }

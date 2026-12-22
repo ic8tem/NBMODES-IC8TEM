@@ -244,6 +244,7 @@ See «Log and LoTW» in the **Settings** chapter.
 - **Buttons with the same letter** (item 620): in German, Greek, Polish, Danish, Swedish and Brazilian Portuguese two buttons of the main window had the same Alt letter, and neither of them worked. In Czech and Indonesian one had the H, which halts transmission. Now each has its own.
 - **Texts that stayed in English** (item 672): in 22 languages 67 texts that were already translated still came out in English. Now you see them in your language.
 - **A band you turn off really disappears, QO-100 included** (item 656, CE3SX): in *View › Mode and band buttons…* the pill you had just turned off stayed blue, as if it were still on, and the QO-100 button stayed on the screen even when unticked. Now QO-100 is turned on and off like any other band, in every view. With **Use QO-100** off, the QO-100 button is no longer there: to have it anyway, turn on its pill.
+- **A skipped Tx1 stays skipped** (item 658, CE3SX), like **SkipTx1** in JTDX: with a double-click on **Tx1** the QSO starts from the report, but Tx1 could come back by itself (with Multi Answer, when leaving Hound, when changing contest or callsign), and with the NBMODES themes you could not see that it was skipped. Now the choice stays, also after **Esc** and after a restart, until you undo it, and every view shows it: the word «Tx1» is struck out. You also find it in **☰ › Automation › Skip Tx1: QSOs start with the report**.
 
 See «Normal view arrangement and small screens» and «Mode and band pills» in the **The main window** chapter and the **Useful shortcuts** chapter.
 
@@ -3073,7 +3074,9 @@ A double-click on a decode prepares the QSO. You can choose how to start:
 - **from Tx1** (callsigns and locator): this is the default;
 - **directly from the report** (Tx2): you save one period.
 
-The fixed choice is changed with a **double-click on the Tx1 button** (or on its round button), as in WSJT-X. In the JTDX view the same command is the **SkipTx1** box. The button's tooltip says how it is set now: «Now: QSOs start with Tx1 (locator).» or «Now: QSOs start with the report (Tx2).».
+The fixed choice is changed with a **double-click on the Tx1 button** (or on its round button), as in WSJT-X, or with **☰ › Automation › Skip Tx1: QSOs start with the report**, which is there in every view. In the JTDX view the same command is the **SkipTx1** box. You can see when Tx1 is skipped: the word «Tx1» on the button is struck out, the message has a dashed border and, when it is empty, it says «skipped». The button's tooltip says how it is set now: «Now: QSOs start with Tx1 (locator).» or «Now: QSOs start with the report (Tx2).».
+
+**A skipped Tx1 stays skipped** (since 1.13.0, as in JTDX): after **Esc**, after **F4** which clears the DX, with a new DX, at the end of the QSO, when you change band or mode and after a restart, until you turn it on again. It also applies to Multi Answer. Where Tx1 is really needed (Hound, compound or nonstandard callsign, EU VHF contest) it is used all the same; when the exception ends your choice comes back.
 
 **For one QSO only.** **Right-click** a line in Band Activity or Rx Frequency and choose:
 
@@ -3340,7 +3343,7 @@ With «new ones, then the farthest» the order is:
 
 | Where | Action | Effect |
 |---|---|---|
-| Band Activity | double-click on a line | the station goes into the queue; if it was not calling you (for example a CQ), the QSO starts from **Tx1** |
+| Band Activity | double-click on a line | the station goes into the queue; if it was not calling you (for example a CQ), the QSO starts from **Tx1**, or from the report if Tx1 is skipped |
 | Band Activity, with TX stopped | double-click | works as **Enable Tx** and resets the watchdog |
 | Multi Answer list / queue of the compact view | double-click on a queue row | **answer now** |
 | list / queue | **Ctrl+click** | removes it from the queue |

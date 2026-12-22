@@ -55,6 +55,7 @@ extern "C" {
 #include "widgets/NbmHunt.hpp"
 #include "widgets/NbmMaLogic.hpp"   // IC8TEM-Claude (5/12, prove simulate): decisioni pure della coda e degli slot
 #include "widgets/NbmNoRigTx.hpp"   // voce 591
+#include "widgets/NbmTx1Choice.hpp"   // voce 658
 #include "widgets/NbmTxSwitch.hpp"  // IC8TEM-Claude (8/12, voce 0): cambio della TX gia' in aria
 #include "widgets/NbmAddressedToMe.hpp"   // voce 643: dualLineForMe
 #include "widgets/NbmDxped.hpp"     // IC8TEM-Claude (16/12, voce 445): Multi Answer spenta col Fox
@@ -386,16 +387,17 @@ bool MainWindow::nbmMaEnqueueClicked (DecodedText const& d)
   // Se invece la riga cliccata e' indirizzata a me, mi sta gia' chiamando: si risponde come sempre.
   // Nei contest (NA VHF, Field Day, RTTY, WW Digi, ARRL Digi, Q65 pileup) il Tx1 e' spento apposta: si resta
   // allo scambio del contest, come «Chiama con il locatore (Tx1)» dal menu che li' non si puo' scegliere.
+  // IC8TEM-Claude (22/12, voce 658, CE3SX): lo stesso con Tx1 saltato dall'operatore, si parte dal rapporto anche qui; prima
+  // la Multi Answer mandava il Tx1 a chi si cliccava, «in realtà ritorna l'uso di tx1».
   {
     auto msg = d.message ().trimmed ();
     auto const semi = msg.indexOf (QLatin1String ("; "));   // messaggio composto «X RR73; IO <LUI> -12»: vale la seconda parte
     if (semi >= 0) msg = msg.mid (semi + 2);
     auto const cw = msg.split (' ', Qt::SkipEmptyParts);
     auto const to = cw.isEmpty () ? QString {} : stripBrackets (cw[0]);
-    bool const contest = SpecOp::NA_VHF == m_specOp || SpecOp::FIELD_DAY == m_specOp || SpecOp::RTTY == m_specOp
-      || SpecOp::WW_DIGI == m_specOp || SpecOp::ARRL_DIGI == m_specOp || SpecOp::Q65_PILEUP == m_specOp;
-    e.tx1 = !contest && to != my && to != Radio::base_callsign (my);
-    e.qso = !e.tx1 && cw.size () >= 3 && (to == my || to == Radio::base_callsign (my)) && nbm::ma::qsoInProgressWords (cw);
+    bool const callsMe = to == my || to == Radio::base_callsign (my);
+    e.tx1 = !callsMe && nbm::tx1::used (nbmTx1Facts ());
+    e.qso = callsMe && cw.size () >= 3 && nbm::ma::qsoInProgressWords (cw);
   }
   auto const facts = classifyDecode (d, m_mode, m_currentBandPeriod, m_logBook, &m_config.lotw_users ());
   auto const hisGrid = facts.grid.isEmpty () ? (grid.contains (Radio::decoded_grid_pattern ()) ? grid : QString {}) : facts.grid;
@@ -494,8 +496,7 @@ void MainWindow::nbmMaAnswerNow (int row, QString const& how)
 
 // percorso seriale (uno slot): risposta alla stazione della coda come un doppio clic sulla sua riga.
 // IC8TEM-Claude (6/12, IC8TEM: «devi partire dal messaggio tx1 e non dal tx2»): cliccata dall'operatore e non mi
-// chiamava: Tx1 anche con la preferenza Tx1 spenta (come «Chiama con il locatore (Tx1)» dal menu del tasto destro).
-// Il campo Tx1 si abilita solo mentre si applica la reazione, poi torna com'era.
+// chiamava: Tx1, se l'operatore non lo salta (voce 658: prima partiva dal Tx1 anche con Tx1 saltato).
 // Voce 589: la riga entrata in coda col «?» del Motore sensibile si legge come sicura (chi mi chiama si accetta con la MA
 // accesa, 4/12); prima si scartava e partiva il messaggio vecchio. Falso = la stazione non e' diventata il DX.
 bool MainWindow::nbmMaReplyTo (NbmMaEntry const& e)
@@ -504,14 +505,20 @@ bool MainWindow::nbmMaReplyTo (NbmMaEntry const& e)
   // 6/12 (revisione): un «Chiama col rapporto (Tx2)» di un QSO precedente non vale per la stazione nuova
   // (il controllo guarda ancora il DX di prima: con la MA nessuna scelta manuale lo azzerava)
   m_nbmQsoReportFirstCall.clear ();
-  bool const restoreTx1 = e.tx1 && !ui->tx1->isEnabled ();
-  if (restoreTx1) ui->tx1->setEnabled (true);
   if (e.tx1) LOG_INFO ("MULTI ANSWER " << e.call.toStdString () << " cliccato dall'operatore: parto dal Tx1");
   processSyntheticMessage (DecodedMessageReaction::withoutDoubtMark (DecodedText {e.line}), DecodedMessageReaction::SelectionOrigin::AutomaticSelection);
-  if (restoreTx1) ui->tx1->setEnabled (elide_tx1_not_allowed () || m_tx1_enabled_preference);
   bool const taken = Radio::base_callsign (ui->dxCallEntry->text ().trimmed ()) == Radio::base_callsign (e.call);
   if (!taken) LOG_WARN ("MULTI ANSWER " << e.call.toStdString () << ": la sua riga non si puo' seguire, lo salto («" << e.line.trimmed ().toStdString () << "»)");
   return taken;
+}
+
+// voce 658: Tx1 appena saltato: chi e' in coda e chi aspetta ancora il Tx1 passa al rapporto
+void MainWindow::nbmMaSkipTx1 ()
+{
+  bool changed = false;
+  for (auto& e : m_nbmMaQueue) if (e.tx1) {e.tx1 = false; changed = true;}
+  for (auto& sl : m_nbmMaSlots) if (sl.tx1 && sl.state == 0) {sl.tx1 = false; changed = true;}
+  if (changed) nbmMaRefresh ();
 }
 
 void MainWindow::nbmMaTxStarted (qint64 atMs)

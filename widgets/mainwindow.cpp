@@ -247,6 +247,7 @@
 #include "widgets/NbmClockFix.hpp"
 #include "widgets/NbmBandPill.hpp"   // IC8TEM-Claude (16/12, voce 453): pillola di banda -> frequenza per modo
 #include "widgets/NbmBandVisibility.hpp"   // voce 656: quali pillole di banda si vedono
+#include "widgets/NbmTx1Choice.hpp"   // voce 658: Tx1 saltato resta saltato
 #include "widgets/NbmTxWindow.hpp"   // IC8TEM-Claude (16/12, voce 455): dial TX vicina alla RX prima del PTT
 #include "widgets/NbmJtdxLineOptions.hpp"   // IC8TEM-Claude (17/12, voce 465): TX interrotte, prefisso accanto al paese
 #include "widgets/NbmDecodeBand.hpp"   // IC8TEM-Claude (17/12, voce 483 seguito): decodifica almeno fino a 4000 Hz
@@ -2234,7 +2235,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
   ui_initialize.finish ();
   PerformanceTrace::Phase settings_restore {m_startup_trace_run, "mainwindow.settings_restore"};
   readSettings();            //Restore user's setup parameters
-  nbmUpdateTx1Tip ();        // IC8TEM-Claude (5/12, Tx1 dal clic destro): suggerimento del Tx1 con la preferenza letta
+  nbmUpdateTx1Tip ();        // IC8TEM-Claude (5/12, Tx1 dal clic destro): suggerimento del Tx1 con la preferenza letta (voce 658: poi la tiene guiUpdate)
   nbmCqReturnSetup ();       // IC8TEM-Claude (11/12, voce 350): pulsante «Rientro CQ» e CQ memorizzato
   settings_restore.finish ();
   PerformanceTrace::Phase runtime_initialize {m_startup_trace_run, "mainwindow.runtime_initialize"};
@@ -5311,7 +5312,7 @@ void MainWindow::nbmProfSwapGuards ()
 void MainWindow::nbmProfApplyStation ()
 {
   m_baseCall = Radio::base_callsign (m_config.my_callsign ());
-  ui->tx1->setEnabled (elide_tx1_not_allowed () || ui->tx1->isEnabled ());
+  nbmApplyTx1 ();   // voce 658: col nominativo composto Tx1 e' obbligatorio, tornando al semplice vale la scelta di prima
   morse_(const_cast<char *> (m_config.my_callsign ().toLatin1().constData()),
          const_cast<int *> (icw), &m_ncw, (FCL)m_config.my_callsign().length());
   nbmCqTxSyncEnabled ();   // IC8TEM-Claude (17/12, voce 460): «Tx CQ» segue subito il nominativo del sottoprofilo
@@ -5412,7 +5413,7 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
     checkMSK144ContestType();
     if (m_config.my_callsign () != callsign) {
       m_baseCall = Radio::base_callsign (m_config.my_callsign ());
-      ui->tx1->setEnabled (elide_tx1_not_allowed () || ui->tx1->isEnabled ());
+      nbmApplyTx1 ();   // voce 658
       morse_(const_cast<char *> (m_config.my_callsign ().toLatin1().constData()),
              const_cast<int *> (icw), &m_ncw, (FCL)m_config.my_callsign().length());
       // IC8TEM-Claude (17/12, voce 460, richiesta della sessione generale): nominativo diventato composto (o tornato
@@ -5554,8 +5555,7 @@ void MainWindow::on_actionSettings_triggered()           // Setup Dialog (Settin
     if(m_specOp!=nContest0) {
       m_q65PileupCopiedLastRxCall.clear();
       m_q65PileupCopiedCallers.clear();
-      ui->tx1->setEnabled(true);
-      ui->txb1->setEnabled(true);
+      nbmApplyTx1 ();   // voce 658: cambiare contest nelle Impostazioni riaccendeva Tx1 anche a chi lo salta
       set_mode(m_mode, ModeEntry::RetunePolicy::Preserve);
     }
     chkFT4();
@@ -6271,8 +6271,7 @@ void MainWindow::statusChanged()
       m_specOp=m_config.special_op_id();
       m_q65PileupCopiedLastRxCall.clear();
       m_q65PileupCopiedCallers.clear();
-      ui->tx1->setEnabled(elide_tx1_not_allowed () || m_tx1_enabled_preference);
-      ui->txb1->setEnabled(true);
+      nbmApplyTx1 ();   // voce 658
       ui->labDXped->setVisible(false);
     }
   }
@@ -11977,24 +11976,9 @@ void MainWindow::guiUpdate()
     }
   }
 
-  if(m_mode=="FT8" or m_mode=="MSK144" or m_mode=="FT4" or m_mode=="Q65") {
-    if(ui->txrb1->isEnabled() and
-       (SpecOp::NA_VHF==m_specOp or
-        SpecOp::FIELD_DAY==m_specOp or
-        SpecOp::RTTY==m_specOp or
-        SpecOp::WW_DIGI==m_specOp or
-        SpecOp::ARRL_DIGI==m_specOp or
-        SpecOp::Q65_PILEUP==m_specOp)) {
-      //We're in a contest-like mode other than EU_VHF: start QSO with Tx2.
-      ui->tx1->setEnabled(false);
-      ui->txb1->setEnabled(false);
-    }
-    if(!ui->tx1->isEnabled() and SpecOp::EU_VHF==m_specOp) {
-      //We're in EU_VHF mode: start QSO with Tx1.
-      ui->tx1->setEnabled(true);
-      ui->txb1->setEnabled(true);
-    }
-  }
+  // Contest-like modes start QSOs with Tx2, EU VHF with Tx1. IC8TEM-Claude (22/12, voce 658): la regola sta in nbmTx1Facts e
+  // qui si riapplica solo quando cambiano modo o attivita' (prima ogni 100 ms, e uscendo da contest e Hound la scelta si perdeva)
+  if (m_nbmTx1SpecOp != int (m_specOp) || m_nbmTx1Mode != m_mode) nbmApplyTx1 ();
   if(m_mode=="Echo" and !m_monitoring and !m_auto and !m_diskData) m_echoRunning=false;
 
   if(m_mode=="Q65") {
@@ -12923,13 +12907,6 @@ bool MainWindow::elide_tx1_not_allowed () const
     || (my_callsign != m_baseCall && !shortList (my_callsign));
 }
 
-void MainWindow::toggle_tx1_enabled_preference ()
-{
-  ui->tx1->setEnabled (elide_tx1_not_allowed () || !ui->tx1->isEnabled ());
-  m_tx1_enabled_preference = ui->tx1->isEnabled ();
-  nbmUpdateTx1Tip ();   // IC8TEM-Claude (5/12, Tx1 dal clic destro)
-}
-
 // IC8TEM-Claude (5/12, Tx1 dal clic destro): il suggerimento del tasto e della scelta Tx1 spiega il doppio
 // clic (QSO col Tx1 o direttamente col rapporto) e dice com'e' impostato adesso. ui->tx1 resta com'e'
 // (lo riempie nbmApplyTooltips), qui si toccano solo txb1 e txrb1.
@@ -12938,8 +12915,9 @@ void MainWindow::nbmUpdateTx1Tip ()
   QString const how = tr ("Double-click: start QSOs with Tx1 (his call, my call and my locator) or directly "
                           "with the report (Tx2). Tx1 cannot be skipped with compound or nonstandard callsigns.");
   QString const once = tr ("Right-click a decode to choose Tx1 or the report for that QSO only.");
-  QString const now = m_tx1_enabled_preference ? tr ("Now: QSOs start with Tx1 (locator).")
-                                               : tr ("Now: QSOs start with the report (Tx2).");
+  // voce 658: com'e' davvero adesso, contest e Hound compresi
+  QString const now = nbm::tx1::used (nbmTx1Facts ()) ? tr ("Now: QSOs start with Tx1 (locator).")
+                                                      : tr ("Now: QSOs start with the report (Tx2).");
   auto const apply = [&] (QWidget * w, QString const& first) {
       w->setToolTip (QStringLiteral ("<html><head/><body><p>%1</p><p>%2</p><p>%3</p><p><b>%4</b></p></body></html>")
                      .arg (first.toHtmlEscaped (), how.toHtmlEscaped (), once.toHtmlEscaped (), now.toHtmlEscaped ()));
@@ -13028,8 +13006,8 @@ void MainWindow::on_txrb1_doubleClicked ()
 {
   toggle_tx1_enabled_preference ();
   if (!ui->tx1->isEnabled ()) {
-    // leave time for clicks to complete before setting txrb2
-    QTimer::singleShot (500, this, [this] {selectTxNextMessage(2);});
+    // leave time for clicks to complete before setting txrb2 (voce 658: non se nel frattempo Esc ha scelto Tx6)
+    QTimer::singleShot (500, this, [this] {if (ui->txrb1->isChecked ()) selectTxNextMessage(2);});
   }
 }
 
@@ -13357,7 +13335,7 @@ void MainWindow::handleDecodeSelection(
         LOG_WARN ("DOPPIO CLIC su " << hiscall.toStdString () << ": Abilita TX non attivata, " << why.toStdString ());
         showStatusMessage (tr ("Double click on %1: Enable TX not switched on, %2").arg (hiscall, why));
       }
-    if (nbmRestoreTx1) ui->tx1->setEnabled (elide_tx1_not_allowed () || m_tx1_enabled_preference);
+    if (nbmRestoreTx1) nbmApplyTx1 ();   // voce 658: finita la chiamata torna la scelta dell'operatore
     nbmCallToClipboard (hiscall, true);   // IC8TEM-Claude (4/12, da JTDX): il DX appena scelto va negli appunti
     // R12 (1.1.1): se il rotore e' acceso, gira l'antenna verso il DX appena scelto
     if (m_nbmRotator && m_settings->value ("NBM/Rotor/On", false).toBool () && !m_hisGrid.isEmpty ())
@@ -14671,16 +14649,9 @@ void MainWindow::mousePressEvent(QMouseEvent *event)    // mouse press events
         m_config.setSpecial_None();
         }
         m_specOp=m_config.special_op_id();
-        ui->tx1->setEnabled(elide_tx1_not_allowed () || m_tx1_enabled_preference);
-        ui->txb1->setEnabled(true);
       }
       m_specOp=m_config.special_op_id();
-      SpecOp nContest0=m_specOp;
-      if(m_specOp!=nContest0) {
-        ui->tx1->setEnabled(true);
-        ui->txb1->setEnabled(true);
-        set_mode(m_mode, ModeEntry::RetunePolicy::Preserve);
-      }
+      nbmApplyTx1 ();   // voce 658
       displayDialFrequency ();
       update_watchdog_label ();
       checkMSK144ContestType();
@@ -15655,8 +15626,7 @@ void MainWindow::switch_mode (Mode mode)
   if (m_mode != "Q65" && m_specOp==SpecOp::Q65_PILEUP) {
       m_config.setSpecial_None();
       m_specOp=m_config.special_op_id();
-      ui->tx1->setEnabled(elide_tx1_not_allowed () || m_tx1_enabled_preference);
-      ui->txb1->setEnabled(true);
+      nbmApplyTx1 ();   // voce 658
    }
   m_fastGraph->setMode(m_mode);
   m_config.frequencies ()->filter (m_config.region (), mode, true); // filter on current time

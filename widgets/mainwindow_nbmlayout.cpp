@@ -9889,12 +9889,9 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
         skip->setToolTip (tr ("Start the QSO from Tx 2, without Tx 1 (the same as a double click on Tx 1)"));
         own (skip);
         // IC8TEM-Claude (17/12, voce 445 1.9): come il doppio clic su Tx 1 di WSJT-X: se il prossimo messaggio era il
-        // Tx1 si passa al Tx2 (on_txrb1_doubleClicked), se no cambia solo la scelta (on_txb1_doubleClicked)
-        mirror (skip, [this] {return !ui->tx1->isEnabled ();}, [this] (bool v) {
-            if (ui->txrb1->isChecked ()) on_txrb1_doubleClicked ();
-            else on_txb1_doubleClicked ();
-            LOG_INFO ("Vista JTDX: SkipTx1 " << (v ? "acceso" : "spento"));
-          });
+        // Tx1 si passa al Tx2, se no cambia solo la scelta (voce 658: nbmSetTx1Wanted)
+        // voce 658: la casella dice la scelta dell'operatore, anche mentre contest o Hound decidono loro
+        mirror (skip, [this] {return !m_tx1_enabled_preference;}, [this] (bool v) {nbmSetTx1Wanted (!v, "SkipTx1 della vista JTDX");});
         gen->addWidget (skip);
       }
       gen->addStretch (1);
@@ -14675,7 +14672,7 @@ void MainWindow::nbmBuildMainMenu ()
       // voce 101: e la scelta «CQ:» (sottomenu legato alla tendina); voce 133: rispondi a tutti
       auto * cqm = findChild<QMenu *> (QStringLiteral ("nbmMenuCqResponse"));
       nbm::wp::addOperating (automation, {nbmWaitPounceAction (), cqm && cqm->menuAction ()->isVisible () ? cqm->menuAction () : nullptr,
-                                          nbmAnswerAllAction (), nbmGridAction ()});
+                                          nbmAnswerAllAction (), nbmSkipTx1Action (), nbmGridAction ()});   // voce 658: Tx1 saltato
       // IC8TEM-Claude (16/12, voce 402): Fox e Hound in ogni vista, lo stesso sottomenu di Decodifica › Modo
       if (m_nbmDxpedMenu)
         {

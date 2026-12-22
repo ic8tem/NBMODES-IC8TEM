@@ -190,6 +190,7 @@ namespace nbm {namespace txlock {class Shared;}}      // IC8TEM-Claude (10/12, v
 namespace nbm {class Qo100View;}   // IC8TEM-Claude (9/12, QO-100)
 namespace nbm {class MissedCqWindow;}   // IC8TEM-Claude (10/12, voce 183)
 namespace nbm {namespace dxped {enum class Choice;}}   // IC8TEM-Claude (16/12, voce 402)
+namespace nbm {namespace tx1 {struct Facts;}}   // IC8TEM-Claude (22/12, voce 658)
 namespace Ui {
 class MainWindow;
 }
@@ -1022,6 +1023,12 @@ private:
   void chkFT4();
   bool elide_tx1_not_allowed () const;
   void toggle_tx1_enabled_preference ();
+  // IC8TEM-Claude (22/12, voce 658, CE3SX): Tx1 saltato resta saltato, widgets/mainwindow_v655.cpp
+  nbm::tx1::Facts nbmTx1Facts () const;
+  void nbmApplyTx1 ();
+  void nbmSetTx1Wanted (bool wanted, char const * where);
+  void nbmMaSkipTx1 ();
+  QAction * nbmSkipTx1Action ();
   // IC8TEM-Claude (5/12, Tx1 dal clic destro): «Chiama con il locatore (Tx1)» / «Chiama col rapporto (Tx2)»
   void nbmInstallCallMenu ();
   void nbmCallWithFirstTx (QString const& line, bool leftPane, int tx);
@@ -2489,6 +2496,7 @@ private:
   int nbmCompactLowSnap (int room, int minH) const;
   int nbmG19CommandsMin (int full) const;
   void nbmCompactLowCheck (QString const& file);   // prova senza schermo (ctest test_wsjtx_compact_low_*)
+  void nbmV655Check (QString const& file);         // voci 655-658, prova senza schermo (ctest test_wsjtx_tx1_*)
   void nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const& borrow);   // voce 405, punto 5
   void nbmApplyInstanceLook (bool on);
   void nbmApplyInstanceMark ();   // voce 118: striscia sullo Spettro e icona colorata in tutte le viste (istanze con nome)
@@ -2919,7 +2927,9 @@ private:
   bool    m_nbmExtractAtClose=false; // voce 584: estratto dell'FT8 Activity chiesto nel popup, salvato a TX ferma
   bool    m_nbmUserExit=false;       // IC8TEM-Claude (16/12, voce 413): uscita confermata dall'utente nel popup (non crash, aggiornamento, cambio configurazione, UDP)
   bool    m_txFirst;
-  bool    m_tx1_enabled_preference {true};
+  bool    m_tx1_enabled_preference {true};   // scelta dell'operatore (falso = Tx1 saltato): cambia solo in nbmSetTx1Wanted
+  QString m_nbmTx1Mode;             // voce 658: modo e attivita' speciale dell'ultima nbmApplyTx1
+  int     m_nbmTx1SpecOp {-1};
   int     m_nbmFirstTxForce {0};   // IC8TEM-Claude (5/12, Tx1 dal clic destro): 0 = nessuna, 1 = Tx1, 2 = Tx2, solo per una scelta manuale
   QString m_nbmRr73Partner;   // IC8TEM-Claude (8/12, O1): DX (base) che ha mandato «R + locatore»: Tx4 = RR73
   QString m_nbmQsoReportFirstCall;   // IC8TEM-Claude (5/12, revisione): DX (base) del QSO aperto con «Chiama col rapporto (Tx2)»
