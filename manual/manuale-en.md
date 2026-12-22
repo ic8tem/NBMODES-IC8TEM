@@ -116,15 +116,18 @@ it open next to the main window and carry on using NBMODES (change band, watch t
    - The text opens at the right section and the words you searched stay **highlighted in yellow**.
    - Capital letters and accents do not matter; «trap» and «traps» find each other; the beginning of a word of at least
      4 letters is enough. The sections that have **all** the words come first, and words in the title count more.
+   - **Phrases, keys and frequencies.** «Alt+C», «14.074» or a line copied from the PDF: the sections that have them written
+     that way come first. Dots, commas, hyphens and apostrophes do not count.
    - Common synonyms: «SWR» also finds «ROS», «waterfall» also «cascata», «callsign» also «nominativo», and so on.
    - If you find nothing, try fewer words or a different word: the window says «Nothing found».
 4. **Menu entries.** At the top of the results you also see the menu entries that contain the words, with their path (for
    example «☰ › View › …»). A click does **not run** the entry: under the text you read «Where it is: ☰ › …», so you
    know where to find it.
-5. **▲ and ▼** look for the words typed in the line inside the open page, one occurrence at a time.
+5. **▲ and ▼** look for the words typed in the line inside the open page, one occurrence at a time, even without pressing
+   Enter.
 6. The links in the contents take you to the chapter; **Back** returns to where you were. A click on the text closes the
    list of results.
-7. **Open PDF** opens the same manual in your PDF reader, to print it.
+7. **Open PDF** opens the manual you are reading (the Wait and Pounce one too) in your PDF reader, to print it.
 8. **Esc** closes the list of results and, when there is none, the window.
 
 The search runs on your computer, without a network: the index is prepared in the first moment after opening, without

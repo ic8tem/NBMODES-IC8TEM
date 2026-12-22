@@ -244,6 +244,65 @@ private slots:
     auto const& top = idx.sections ()[hits[0].section];
     QVERIFY (fold (top.title + top.blocks.join (QLatin1Char {' '})).contains (QStringLiteral ("profil")));
   }
+
+  // voce 708: una frase copiata dal PDF, un tasto, una frequenza: sopra le sezioni che le hanno scritte cosi'
+  void phrasesComeFirst ()
+  {
+    QString html = QStringLiteral ("<body><h1 id=\"sparse\">Alt C, c e Alt</h1><p>Alt alt, c c c; 14 MHz e 074 volte.</p>"
+                                   "<h1 id=\"lungo\">Cerca</h1><p>Alt+Cerca non è quel tasto.</p>"
+                                   "<h1 id=\"tasto\">Altro</h1><p>Un testo lungo che parla di molte altre cose, poi premi <strong>Alt+D</strong> e basta.</p>"
+                                   "<h1 id=\"qrg\">Bande</h1><p>In 20 metri si sta su 14.074 MHz, l&#8217;orologio è giusto.</p></body>");
+    Index idx;
+    idx.add (parseHtml (html, 0));
+    auto top = [&idx] (QString const& q) {
+      auto const h = idx.search (q);
+      return h.isEmpty () ? QString {} : idx.sections ()[h[0].section].anchor + (h[0].phrase ? "+" : "");
+    };
+    QCOMPARE (top (QStringLiteral ("alt+d")), QStringLiteral ("tasto+"));
+    QCOMPARE (top (QStringLiteral ("14.074")), QStringLiteral ("qrg+"));
+    QCOMPARE (top (QStringLiteral ("14,074 mhz")), QStringLiteral ("qrg+"));
+    QCOMPARE (top (QStringLiteral ("L'OROLOGIO E' GIUSTO")), QStringLiteral ("qrg+"));
+    QCOMPARE (top (QStringLiteral ("l'orolo")), QStringLiteral ("qrg+"));   // la si sta ancora scrivendo
+    QVERIFY (idx.search (QStringLiteral ("14.074"))[0].snippet.contains (QStringLiteral ("<b>14.074</b>")));
+    // «Alt+C» non e' l'inizio di «Alt+Cerca»
+    for (auto const& h : idx.search (QStringLiteral ("Alt+C")))
+      if (idx.sections ()[h.section].anchor == QLatin1String {"lungo"}) QVERIFY (!h.phrase);
+    // le frasi non passano da un paragrafo all'altro
+    QVERIFY (!idx.hasPhrase (0, phraseWords (QStringLiteral ("volte cerca"))));
+    QVERIFY (idx.hasPhrase (0, phraseWords (QStringLiteral ("quel tasto"))));
+    QVERIFY (!idx.hasPhrase (1, phraseWords (QStringLiteral ("quel tasto"))));
+  }
+
+  // voce 708: ogni testo del manuale si trova. Un paragrafo ogni tanto, in tutti e quattro i documenti: le sue prime otto
+  // parole devono portare per prima una sezione che le ha di fila
+  void everyParagraphIsFound_data ()
+  {
+    QTest::addColumn<QString> ("name");
+    for (auto const * n : {"it", "en", "wp-it", "wp-en"}) QTest::newRow (n) << QString::fromLatin1 (n);
+  }
+
+  void everyParagraphIsFound ()
+  {
+    QFETCH (QString, name);
+    QFile f {QStringLiteral (NBM_SOURCE_DIR "/manual/manual_%1.html").arg (name)};
+    QVERIFY (f.open (QIODevice::ReadOnly));
+    Index idx;
+    idx.add (parseHtml (QString::fromUtf8 (f.readAll ()), 0));
+    QStringList blocks;
+    for (auto const& s : idx.sections ()) blocks += s.blocks;
+    int const step = std::max (1, int (blocks.size ()) / 150);
+    int tried = 0;
+    for (int i = 0; i < blocks.size (); i += step)
+      {
+        auto const w = words (blocks[i]).mid (0, 8);
+        if (w.size () < 2) continue;
+        ++tried;
+        auto const hits = idx.search (w.join (QLatin1Char {' '}));
+        QVERIFY2 (!hits.isEmpty () && hits[0].phrase, qPrintable (blocks[i].left (100)));
+      }
+    qInfo () << name << "paragrafi" << blocks.size () << "provati" << tried;
+    QVERIFY (tried > 50);
+  }
 };
 
 QTEST_GUILESS_MAIN (TestNbmManualSearch)
