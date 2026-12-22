@@ -521,8 +521,25 @@ bool MainWindow::nbmTxSwitchKeepConfirmed (QString const& base, bool signoff, QS
 {
   auto const now = QDateTime::currentMSecsSinceEpoch ();
   auto const here = nbmTxSwitchPlace ();
+  // voce 649: il QSO di prima (altra stazione, o la stessa su un'altra banda) aspettava ancora il mio 73: non si butta
+  std::optional<NbmHeldQso> before;
+  if (auto const * const w = m_nbmTxSwitchConfirmedQso.waiting ()) before = *w;
+  auto const saveBefore = [this, &before] {
+      auto const * const w = m_nbmTxSwitchConfirmedQso.waiting ();
+      if (before && (!w || w->context != before->context) && !nbmTxSwitchLogAsked (before->context))
+        nbmTxSwitchLogAlone (*before, nbm::txswitch::LeftBehind::Replaced);
+    };
   bool const same = (linePlace.isEmpty () || linePlace == here) && m_nbmTxSwitchSentRpt.value (base).samePlace (base, here, now);
-  if (m_nbmTxSwitchConfirmedQso.heard (base, now, signoff, same, [this] {return nbmTxSwitchCaptureDx ();})) return true;
+  if (m_nbmTxSwitchConfirmedQso.heard (base, now, signoff, same, [this] {return nbmTxSwitchCaptureDx ();}))
+    {
+      // la Multi Answer a slot registra da se' chi e' in uno slot, all'RR73; un QSO cominciato a mano no
+      bool const inSlot = std::any_of (m_nbmMaSlots.cbegin (), m_nbmMaSlots.cend (),
+                                       [&base] (NbmMaSlot const& sl) {return Radio::base_callsign (sl.call) == base;});
+      if (m_nbmMaOn && nbmMaSlotsEffective () > 1 && (inSlot || nbmMaRecentlyLogged (m_hisCall))) m_nbmTxSwitchConfirmedQso.settle ();
+      saveBefore ();
+      return true;
+    }
+  saveBefore ();
   LOG_INFO ("QSO IN SOSPESO: " << m_hisCall.toStdString () << " ha confermato, ma banda o modo sono gia' cambiati: se non e' nel"
             " registro va registrato a mano");
   return false;
@@ -534,7 +551,8 @@ bool MainWindow::nbmTxSwitchLogElsewhere ()
 {
   auto const base = Radio::base_callsign (m_hisCall);
   auto const now = QDateTime::currentMSecsSinceEpoch ();
-  auto const * const held = m_nbmTxSwitchConfirmedQso.of (base, now);
+  // voce 649: anche oltre i 2 minuti, finche' il rapporto mandato di la' vale (10 minuti)
+  auto const * const held = m_nbmTxSwitchConfirmedQso.of (base, now, 600000);
   if (!held || !held->context) return false;
   auto const report = m_nbmTxSwitchSentRpt.value (base);
   if (!nbm::txswitch::closesElsewhere (held->context->mode + '|' + held->context->band, nbmTxSwitchPlace ()
@@ -557,7 +575,29 @@ bool MainWindow::nbmTxSwitchLogAsked (std::shared_ptr<QsoCompletion> const& cont
       return c && (c->logState != QsoCompletion::LogState::None || c->nbmMaClosed || c->nbmDeclined);
     };
   return asked (context) || (m_qsoCompletion && context
-                             && Radio::base_callsign (m_qsoCompletion->call) == Radio::base_callsign (context->call) && asked (m_qsoCompletion));
+                             && Radio::base_callsign (m_qsoCompletion->call) == Radio::base_callsign (context->call) && asked (m_qsoCompletion)
+                             && !nbmTxSwitchAnotherQso (*context, m_qsoCompletion->mode + '|' + m_qsoCompletion->band));   // voce 649
+}
+
+// Voce 649: stessa stazione, ma in place (modo e banda) ho cominciato un altro QSO dopo quello confermato (held)?
+bool MainWindow::nbmTxSwitchAnotherQso (QsoCompletion const& held, QString const& place) const
+{
+  auto const base = Radio::base_callsign (held.call);
+  auto const report = m_nbmTxSwitchSentRpt.value (base);
+  return nbm::txswitch::anotherQsoHere (held.mode + '|' + held.band, place
+                                        , report.forCall (base, QDateTime::currentMSecsSinceEpoch ()).isEmpty () ? QString {} : report.place);
+}
+
+// Voce 649: guiUpdate, parte il mio messaggio finale: il log di questo QSO lo decide lei. Se pero' il QSO confermato era un altro
+// (stessa stazione, altra banda) va nel log adesso; con un'altra stazione ci pensa nbmTxSwitchLeftBehind
+void MainWindow::nbmTxSwitchMyFinal ()
+{
+  auto const * const held = m_nbmTxSwitchConfirmedQso.waiting ();
+  if (!held || m_nbmTxSwitchConfirmedQso.base () != Radio::base_callsign (m_hisCall)) return;
+  auto const qso = *held;
+  m_nbmTxSwitchConfirmedQso.settle ();
+  if (nbmTxSwitchAnotherQso (*qso.context, nbmTxSwitchPlace ()) && !nbmTxSwitchLogAsked (qso.context))
+    nbmTxSwitchLogAlone (qso, nbm::txswitch::LeftBehind::Replaced);
 }
 
 // Voce 621: captureLogQso e' fatta per il momento della registrazione e ritocca il QSO in corso (ora di inizio, rapporti dei
@@ -574,7 +614,49 @@ MainWindow::NbmHeldQso MainWindow::nbmTxSwitchCaptureDx ()
   QScopedValueRollback<QString> grid {m_hisGrid};
   auto const data = captureLogQso ();
   if (SpecOp::EU_VHF == m_specOp) grid.commit ();   // li' il locatore va anche nel campo a video: devono restare uguali
-  return {data, currentQsoCompletion ()};
+  return {data, currentQsoCompletion (), true};
+}
+
+// Voce 649 (22/12, dalla sessione generale: «un QSO gia' confermato dal corrispondente non si perde mai in silenzio»). Da
+// guiUpdate, 10 volte al secondo: guardando lo stato si vedono tutte le strade (CQ dal pulsante o da solo, DX cancellato o
+// scritto a mano, cambio di modo...), non solo i clic. Senza un QSO che aspetta non costa niente
+void MainWindow::nbmTxSwitchLeftBehind (bool closing)
+{
+  auto const * const held = m_nbmTxSwitchConfirmedQso.waiting ();
+  if (!held || (m_tune && !closing)) return;
+  if (nbmTxSwitchLogAsked (held->context))   // registrato a mano o da solo, rifiutato, o chiuso dalla Multi Answer
+    {
+      LOG_INFO ("QSO IN SOSPESO: " << held->data.call.toStdString () << " aveva confermato, niente da registrare senza il mio 73: "
+                << (held->context->nbmDeclined ? "finestra Log QSO annullata dall'operatore" : "gia' registrato, in registrazione o chiuso"));
+      m_nbmTxSwitchConfirmedQso.settle ();
+      return;
+    }
+  nbm::txswitch::Waiting73 s;
+  s.base = m_nbmTxSwitchConfirmedQso.base ();
+  s.dxBase = m_hisCall.isEmpty () ? QString {} : Radio::base_callsign (m_hisCall);
+  s.cq = m_ntx == 6 || m_QSOProgress == CALLING;
+  s.covered = m_nbmTxSwitchOwed.contains (s.base)
+    || (m_nbmTxSwitchPending.active () && Radio::base_callsign (m_nbmTxSwitchPending.call) == s.base);
+  s.closing = closing;
+  s.ageMs = m_nbmTxSwitchConfirmedQso.ageMs (QDateTime::currentMSecsSinceEpoch ());
+  auto const why = nbm::txswitch::leftBehind (s);
+  if (why == nbm::txswitch::LeftBehind::No) return;
+  auto const qso = *held;
+  m_nbmTxSwitchConfirmedQso.settle ();
+  nbmTxSwitchLogAlone (qso, why);
+}
+
+void MainWindow::nbmTxSwitchLogAlone (NbmHeldQso const& qso, nbm::txswitch::LeftBehind why)
+{
+  if (!qso.context) return;
+  auto const& data = qso.data;
+  auto const what = data.call + " " + qso.context->band + " " + data.mode + ", confermato alle " + data.dateTimeOff.toString ("HH:mm:ss");
+  bool const sprint = data.mode == "FT4" && SpecOp::NA_VHF == data.specOp && m_config.NCCC_Sprint ();
+  bool const logging = m_config.prompt_to_log () || m_config.autoLog () || ((m_nbmMaOn || data.nbmMa) && m_nbmMa.autoLog);
+  LOG_INFO ("QSO IN SOSPESO: " << what.toStdString () << ", il mio 73 non e' partito (" << nbm::txswitch::leftBehindName (why) << "): "
+            << (sprint ? "non lo registro qui, lo Sprint ha il suo registro"
+                : logging ? "lo registro coi dati della conferma" : "NON registrato, la registrazione e' spenta nelle Impostazioni"));
+  if (!sprint && logging) nbmTxSwitchLogHeld (qso, true, false);
 }
 
 // Voce 587 (controllo incrociato, 22/12): ha gia' mandato RR73 (o 73) e il mio 73 deve ancora partire. Il QSO si registra alla
@@ -640,8 +722,14 @@ void MainWindow::nbmTxSwitchLogHeld (NbmHeldQso const& qso, bool automatic, bool
   auto data = qso.data;
   auto const& context = qso.context;
   if (data.call.isEmpty () || !context) return;
-  bool const queued = std::any_of (m_pendingLogQsos.begin (), m_pendingLogQsos.end (),
-                                   [&context] (QsoLogRequest const& r) {return r.context == context;});
+  auto const key = nbm::logguard::key (data.call, m_config.bands ()->find (data.dialFreq), data.mode);
+  // voce 649: anche lo stesso QSO chiesto con un altro contesto (a mano, nominativo riscritto): come in scheduleLogQso
+  auto const same = [&] (QsoLogRequest const& r) {
+      return r.context == context
+        || (automatic && nbm::logguard::sameQso (nbm::logguard::key (r.data.call, m_config.bands ()->find (r.data.dialFreq), r.data.mode),
+                                                 r.data.dateTimeOff.toMSecsSinceEpoch (), key, data.dateTimeOff.toMSecsSinceEpoch ()));
+    };
+  bool const queued = std::any_of (m_pendingLogQsos.begin (), m_pendingLogQsos.end (), same) || (m_openLogQso && same (*m_openLogQso));
   if (queued || context->logState == QsoCompletion::LogState::Pending
       || !nbm::logguard::allowLog (m_nbmLogGuard, automatic, data.call, m_config.bands ()->find (data.dialFreq), data.mode,
                                    QDateTime::currentMSecsSinceEpoch ()))
@@ -657,9 +745,15 @@ void MainWindow::nbmTxSwitchLogHeld (NbmHeldQso const& qso, bool automatic, bool
   // scheduleLogQso: col log automatico della MA niente finestra Log QSO, col log diviso nel file della sessione
   data.nbmNoDialog = nbm::malog::heldLog (data.nbmMa, m_nbmMa.splitLog, automatic, noDialog, automatic || m_nbmMaSlotLogging,
                                           m_nbmMa.autoLog).noDialog;
-  data.dateTimeOff = qMax (data.dateTimeOn, QDateTime::currentDateTimeUtc ());
+  data.dateTimeOff = qMax (data.dateTimeOn, qso.atConfirmation ? data.dateTimeOff : QDateTime::currentDateTimeUtc ());
   if (context->logState != QsoCompletion::LogState::Accepted) context->logState = QsoCompletion::LogState::Pending;
   QsoLogRequest request;
+  request.nbmAlone = qso.atConfirmation;
+  if (qso.atConfirmation)
+    {
+      if (m_nbmLoggedAlone.size () > 200) m_nbmLoggedAlone.clear ();
+      m_nbmLoggedAlone.insert (key);
+    }
   request.data = std::move (data);
   request.context = context;
   request.automatic = automatic;
@@ -797,6 +891,7 @@ void MainWindow::nbmLogHeldQsosNow ()
   nbmTxSwitchTxEnded (false);
   nbmTxSwitchMaDrop ();
   nbmTxSwitchFlushOwed ({});
+  nbmTxSwitchLeftBehind (true);   // voce 649: confermato, ma il 73 non era ancora scelto
   auto const waiting = m_nbmTxSwitchOwed.waiting ();
   if (!waiting.isEmpty ())
     LOG_INFO ("QSO IN SOSPESO: il programma si chiude, non registrati perche' il corrispondente non ha confermato: "

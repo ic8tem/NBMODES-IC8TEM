@@ -23077,6 +23077,10 @@ Avvio?</translation>
         <translation>Log QSO: questo QSO e&apos; gia&apos; in registrazione</translation>
     </message>
     <message>
+        <source>Log QSO: the confirmed QSO with %1 is already in the log. Press again to log it anyway</source>
+        <translation>Log QSO: il QSO confermato con %1 è già nel log. Premi di nuovo per registrarlo lo stesso</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
         <source>Tx%1 is empty.</source>
         <translation>Tx%1 è vuota.</translation>

@@ -2058,6 +2058,11 @@ MainWindow::MainWindow(QDir const& temp_directory,
         {
           // voce 587: l'operatore ha detto no: questo QSO non torna dal sospeso
           m_openLogQso->context->nbmDeclined = true;
+          if (m_openLogQso->nbmAlone)   // voce 649
+            {
+              m_openLogQso->context->nbmAloneDeclined = true;
+              m_nbmLoggedAlone.remove (nbm::logguard::key (m_openLogQso->data.call, m_config.bands ()->find (m_openLogQso->data.dialFreq), m_openLogQso->data.mode));
+            }
           m_nbmTxSwitchOwed.take (Radio::base_callsign (m_openLogQso->data.call));
         }
       m_openLogQso.reset ();
@@ -10829,6 +10834,7 @@ void MainWindow::guiUpdate()
 {
   if (nbmGuiWatchTxHeld ()) return;   // voce 494
   if (jttyDrainInProgress()) return;
+  nbmTxSwitchLeftBehind ();   // voce 649: niente da fare se nessun QSO confermato aspetta il mio 73
   nbmTxLockTick ();   // IC8TEM-Claude (10/12, voce 212): battito del blocco TX fra istanze (niente se spento)
   static char message[38];
   static char msgsent[38];
@@ -11508,6 +11514,7 @@ void MainWindow::guiUpdate()
     endState.loggingEnabled = m_config.prompt_to_log () || m_config.autoLog () || (m_nbmMaOn && m_nbmMa.autoLog);
     endState.hasDxCall = !m_hisCall.isEmpty ();
     auto const endLog = nbm::logguard::endLog (endState);
+    if (endLog != nbm::logguard::EndLog::NotEnd && !m_tune) nbmTxSwitchMyFinal ();   // voce 649: il mio 73 parte, il log lo decide chi segue
     // voce 555: il messaggio finale e' partito tardi o si e' tagliato: il QSO resta in sospeso, coi suoi dati
     if (nbmSignoffCut && !endState.maDriving && !endState.tune && !endState.calling && !endState.ownLogPath
         && (endState.rr73 || endState.loggingEnabled)) nbmTxSwitchOwe (endState.rr73);
@@ -14988,6 +14995,10 @@ void MainWindow::acceptQSO (QDateTime const& QSO_date_off, QString const& call, 
     blocked=true;
     request->context->clearDxPending = m_config.clear_DXcall ();
     request->context->clearGridPending = m_config.clear_DXgrid ();
+    // voce 649: registrato senza il mio 73. Col CQ scelto la pulizia non deve spegnere la TX (clearDX lo fa fuori da CALLING);
+    // se invece il 73 puo' ancora partire il DX call resta
+    if (request->nbmAlone && m_ntx == 6) m_QSOProgress = CALLING;
+    if (request->nbmAlone && m_QSOProgress != CALLING) request->context->clearDxPending = request->context->clearGridPending = false;
     applyPendingQsoClear (request->context);
     QTimer::singleShot (50, this, [] {blocked = false;});
     m_dateTimeQSOOn = QDateTime {};
