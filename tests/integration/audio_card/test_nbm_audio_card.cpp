@@ -18,6 +18,8 @@
 //    campioni continuano ad arrivare. La banda larga e l'uscita I/Q per MAP65 e QMAP passano dallo stesso punto: quella la
 //    segue test_nbm_iq_out_sdr, perche' NBMODES la accende solo se in ascolto c'e' un programma che si chiama cosi'.
 //  - dualListening (voce 609): doppio ascolto SDR + radio: la scheda della radio riparte da sola come senza SDR.
+//  - fromSdrToCard (voce 610): si riceve dall'SDR, intanto la scheda della radio sparisce e il suo numero va a un'altra. Tornando
+//    alla radio, a Monitor spento e acceso, quell'altra non si deve aprire.
 // NBM_AUDIO_PROGRAM: il programma; NBM_AUDIO_PLUGIN: il plugin; NBM_AUDIO_APP: il nome del programma (nella build di collaudo e'
 // un altro)
 #include <QtTest>
@@ -616,6 +618,44 @@ private Q_SLOTS:
     CHECK (s.wait (QStringLiteral ("RX AUDIO 2 ") + kCodec, 60, fault));
     s.listen (3);
     CHECK (sdr.connected ());
+    CHECK (0 == s.count (kOther));
+    CHECK (0 == s.count (QStringLiteral ("TX APERTA")));
+    CHECK (s.close ());
+  }
+
+  // voce 610
+  void fromSdrToCard ()
+  {
+    Receiver sdr;
+    auto settings = sdr.settings ();
+    settings.insert (QStringLiteral ("NBM/Sdr/Enabled"), true);
+    Station s {QStringLiteral ("AUDIORITORNO")};
+    CHECK (s.start ({in (0, kOther), in (1, kCodec), out (0, kOther), out (1, kCodec)}, settings));
+    CHECK (s.ready ());
+    for (int i = 0; i < 20 && !sdr.connected (); ++i) s.listen (1);
+    CHECK (sdr.connected ());
+    CHECK (s.done (QStringLiteral ("accendi monitorButton")));
+    s.put ({in (0, kOther), in (1, kOther), out (0, kOther), out (1, kOther)});
+    s.listen (2);
+    // doppio ascolto dal menu: la ricezione torna alla radio
+    CHECK (s.done (QStringLiteral ("clic monitorButton")));
+    CHECK (s.done (QStringLiteral ("azione nbmActDualSdr")));
+    s.listen (3);
+    CHECK (0 == s.count (kOther));
+    CHECK (s.done (QStringLiteral ("clic monitorButton")));
+    s.listen (8);
+    CHECK (0 == s.count (kOther));
+    int const back = s.log ().size ();
+    s.put ({in (0, kOther), in (1, kOther), in (2, kCodec), out (0, kOther), out (1, kOther), out (2, kCodec)});
+    CHECK (s.wait (QStringLiteral ("RX AUDIO 2 ") + kCodec, 60, back));
+    // solo SDR e di nuovo doppio ascolto, a Monitor acceso: si riapre la scheda giusta col numero nuovo
+    CHECK (s.done (QStringLiteral ("azione nbmActDualSdr")));
+    s.listen (3);
+    s.put ({in (0, kOther), in (2, kOther), in (3, kCodec), out (0, kOther), out (2, kOther), out (3, kCodec)});
+    s.listen (2);
+    int const again = s.log ().size ();
+    CHECK (s.done (QStringLiteral ("azione nbmActDualSdr")));
+    CHECK (s.wait (QStringLiteral ("RX AUDIO 3 ") + kCodec, 60, again));
     CHECK (0 == s.count (kOther));
     CHECK (0 == s.count (QStringLiteral ("TX APERTA")));
     CHECK (s.close ());

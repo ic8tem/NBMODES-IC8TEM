@@ -19907,6 +19907,9 @@ void MainWindow::nbmApplySdrConfig (bool restart)
             << c["backend"].toString () << ", centro " << c["centerHz"].toDouble () << " Hz, LO transverter "
             << c["loOffsetHz"].toDouble () << " Hz");
   if (restart && m_monitoring && !m_tci_audio) startSoundcardInputStream ();
+  // IC8TEM-Claude (22/12, voce 610): a Monitor spento la scheda si cerca per nome quando lo si riaccende (nbmResumeRxAudio): se
+  // la ricezione torna dall'SDR alla scheda, setConfig non la apre
+  else if (restart && !m_tci_audio && !c["enabled"].toBool ()) m_nbmRxByName = true;
   // IC8TEM-Claude (12/12, IC8TEM: «iw2dni è utente sunsdr, ed usa protocollo tci: se attiva la sorgente sdr in ricezione, come fa ad accorgersi che sta realmente ricevendo la seconda fonte?»):
   // con l'audio di ricezione dal TCI la sorgente audio dell'SDR non parte, quindi «Ricevi dall'SDR» (o «Una fonte
   // sola» nel popup 7) non cambia niente. Prima nessun avviso: col SunSDR l'operatore credeva di ricevere dall'SDR.

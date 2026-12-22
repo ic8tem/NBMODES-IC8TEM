@@ -14,7 +14,7 @@ target_link_libraries (test_nbm_audio_card Qt5::Network Qt5::Test)
 add_dependencies (test_nbm_audio_card nbm_fake_audio wsjtx)
 
 foreach (_nbm_case IN ITEMS cardLostAndBack cardMissingAtStartup cardNumbersChange settingsCancelled tciOneDirection
-         cardStuckThenGone icomLanAudio sdrGoesOn dualListening)
+         cardStuckThenGone icomLanAudio sdrGoesOn dualListening fromSdrToCard)
   add_test (NAME test_nbm_audio_card_${_nbm_case} COMMAND test_nbm_audio_card ${_nbm_case})
   set_tests_properties (test_nbm_audio_card_${_nbm_case} PROPERTIES
     # il limite di QtTest sta sopra quello di ctest: e' ctest a chiudere anche NBMODES, se no resterebbe aperto

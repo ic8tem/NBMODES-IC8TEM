@@ -65,6 +65,9 @@ namespace nbm
     // l'audio della radio e la trasmissione: aspettando una DLL si fermavano con lei
     std::function<void (QString const& error)> onOpened;
     virtual bool opening () const {return false;}
+    // IC8TEM-Claude (22/12, voce 607): il motore aspetta il suo apparecchio e ci riprova da solo finche' non lo si chiude (IC-7610,
+    // radio spenta): non lo si riapre insieme alla scheda, anche se l'I/Q non arriva
+    virtual bool keepsTrying () const {return false;}
     virtual void setTransmitting (bool) {}                              // in TX il motore non giudica il flusso
     virtual void showWindow (bool) {}                                   // voce 565: finestra della DLL (ExtIO), mentre va
     // IC8TEM-Claude (16/12, voce 44b S7, KiwiSDR): ritardo (ms) fra l'ora vera dei campioni e il loro arrivo (sorgenti
@@ -210,8 +213,7 @@ namespace nbm
     double wideBandSent_ {0};
     QTimer * timer_;
     QPointer<AudioDevice> sink_;
-    QAudioDeviceInfo lastDevice_;                      // ultimo start, per riavviare al cambio di configurazione
-    int lastFrames_ {0};
+    int lastFrames_ {0};                               // ultimo start, per riavviare al cambio di configurazione
     QPointer<AudioDevice> lastSink_;
     unsigned lastDownSample_ {4};
     AudioDevice::Channel lastChannel_ {AudioDevice::Mono};
