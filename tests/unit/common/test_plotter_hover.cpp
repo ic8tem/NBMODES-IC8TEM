@@ -4,6 +4,7 @@
 // che il mouse esce e rientra (leaveEvent non ridisegna: le linee vecchie restano a video e vanno cancellate).
 // Misura anche il tempo di un ridisegno intero e di uno delle sole strisce (riga «MISURA» nell'uscita).
 #include <QtTest>
+#include <QCryptographicHash>
 #include <QElapsedTimer>
 #include <QPainter>
 #include <array>
@@ -165,6 +166,71 @@ private slots:
     double const strips = t.nsecsElapsed () / 1e6 / n;
     qInfo ("MISURA voce 542, cascata 1600x400 col mouse: ridisegno intero %.3f ms, solo strisce %.3f ms", all, strips);
     QVERIFY (all > 0.);
+  }
+
+  // IC8TEM-Claude (20/12, voce 550): rifacimento di tutta la cascata (ridimensionamento, Gain, Zero, inizio). Prima ogni
+  // riga rifatta copiava lo strato dello spettro; ora una volta sola. Le righe «IMPRONTA» devono essere uguali a quelle
+  // della stessa prova compilata con il plotter.cpp di prima (confronto a mano, non lo fa la prova).
+  void replotCost ()
+  {
+    auto const mark = [] (char const * what, QImage const& img) {
+      auto const h = QCryptographicHash::hash (QByteArray::fromRawData (reinterpret_cast<char const *> (img.constBits ())
+                                               , int (img.sizeInBytes ())), QCryptographicHash::Md5).toHex ();
+      qInfo ("IMPRONTA %s %s", what, h.constData ());
+    };
+    auto const row = [] (CPlotter& p, int k) {
+      std::array<float, 2048> v {};
+      for (int i = 0; i < int (v.size ()); ++i) v[i] = float ((i * k) % 61);
+      p.draw (v.data (), true, false);
+    };
+    for (auto const * mode : {"FT8", "Q65"})
+      for (bool sync : {false, true})
+        {
+          CPlotter p;
+          setup (p);
+          p.setCurrent (true);
+          p.setMode (mode);
+          p.setQ65_Sync (sync);
+          row (p, 5);
+          auto const name = QByteArray {mode} + (sync ? " sync" : "");
+          p.resize (1500, 600);
+          QCoreApplication::processEvents ();
+          mark ((name + " ridimensionata").constData (), full (p));
+          row (p, 7);
+          mark ((name + " riga dopo").constData (), full (p));
+          p.setPlotGain (12);
+          p.replot ();
+          mark ((name + " guadagno").constData (), full (p));
+          p.setRxFreq (900);
+          p.replot ();
+          row (p, 11);
+          mark ((name + " frequenza e riga").constData (), full (p));
+          p.setMode ("FT4");
+          p.replot ();
+          mark ((name + " cambio di modo").constData (), full (p));
+          row (p, 3);
+          mark ((name + " cambio di modo e riga").constData (), full (p));
+          p.hide ();
+          for (int i = 0; i < 20; ++i) row (p, 13 + i);
+          p.show ();
+          QCoreApplication::processEvents ();
+          mark ((name + " nascosta e tornata").constData (), full (p));
+        }
+    CPlotter p;
+    setup (p);
+    p.resize (1600, 600);
+    QCoreApplication::processEvents ();
+    int const n = 5;
+    QElapsedTimer t;
+    t.start ();
+    for (int i = 0; i < n; ++i) p.replot ();
+    double const ms = t.nsecsElapsed () / 1e6 / n;
+    qInfo ("MISURA voce 550, cascata 1600x600: rifacimento intero %.1f ms", ms);
+    // dopo il rifacimento una riga dal vivo disegna la curva sullo strato
+    p.setCurrent (true);
+    auto const before = full (p);
+    row (p, 5);
+    QVERIFY (before != full (p));
   }
 };
 

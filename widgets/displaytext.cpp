@@ -738,14 +738,6 @@ DisplayText::NbmRowFit DisplayText::nbmRowFit (QTextBlock const& b) const
   if (t.isEmpty ()) return f;
   qreal const x0 = b.layout ()->position ().x () - horizontalScrollBar ()->value ();
   int const avail = viewport ()->width () - 2;
-  int const marker = nbmMarkerAt (b);
-  int markerX = -1, markerW = 0;
-  if (marker >= 0)
-    {
-      qreal const a = line.cursorToX (marker), z = line.cursorToX (marker + 1);
-      markerX = qRound (x0 + a);
-      markerW = qMax (1, qRound (z - a));
-    }
   // spazio dei segni di fine riga disegnati in paintEvent (rombo PSK, quadratini JTDX), con le stesse misure
   int marksW = 0;
   int const st = b.userState ();
@@ -759,6 +751,29 @@ DisplayText::NbmRowFit DisplayText::nbmRowFit (QTextBlock const& b) const
     }
   QFont bold {char_font_};
   bold.setBold (true);
+  // IC8TEM-Claude (22/12, voce 550): quasi tutte le righe stanno nel pannello. cursorToX rifa' la forma della riga
+  // (glifi) a ogni ridisegno e la lascia in memoria: 2-3 KB per ogni riga passata dalla vista, 4-12 MB a pannello.
+  // naturalTextWidth e' gia' calcolata (senza gli spazi in coda): con gli spazi al massimo della larghezza e' un limite
+  // superiore della fine del testo, quindi se sta cosi' il piano sotto direbbe la stessa cosa. Con altri spazi o
+  // tabulazioni in coda si fa il conto intero.
+  {
+    int trail = 0;
+    while (trail < t.size () && t[t.size () - 1 - trail] == QLatin1Char (' ')) ++trail;
+    if (trail == t.size () || !t[t.size () - 1 - trail].isSpace ())
+      {
+        qreal const spaceW = trail ? qMax (QFontMetricsF {char_font_}.horizontalAdvance (QLatin1Char (' '))
+                                           , QFontMetricsF {bold}.horizontalAdvance (QLatin1Char (' '))) : 0.;
+        if (x0 + line.x () + line.naturalTextWidth () + trail * spaceW + marksW + 1. <= avail) return f;
+      }
+  }
+  int const marker = nbmMarkerAt (b);
+  int markerX = -1, markerW = 0;
+  if (marker >= 0)
+    {
+      qreal const a = line.cursorToX (marker), z = line.cursorToX (marker + 1);
+      markerX = qRound (x0 + a);
+      markerW = qMax (1, qRound (z - a));
+    }
   int const ellW = QFontMetrics {bold}.horizontalAdvance (QChar {0x2026}) + 2;
   int const textEnd = qCeil (x0 + line.cursorToX (t.size ()));
   auto const p = nbm::bandLineFit::plan (textEnd, avail, markerX, markerW, ellW, marksW, qRound (x0 + line.cursorToX (0)));
@@ -1299,6 +1314,7 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
       }
   }
   cursor.endEditBlock ();
+  if (location == QTextCursor::End) nbmTrimInChunks ();
   m_nbmMarkerAt = -1;
   m_nbmShowDxEnd = -1;
   m_nbmCompact = 0;
@@ -1324,6 +1340,21 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
     }
   nbmScrollLeft ();
   updateReturnToLiveButton ();
+}
+
+// IC8TEM-Claude (22/12, voce 550): al tetto delle righe (2000 sui PC fino a 4 GB e nella x86, 5000 sugli altri) Qt
+// toglieva la prima riga a ogni riga nuova, e per una modifica in cima ridisponeva tutto il documento: misurati 2,0 ms a
+// riga a pannello pieno contro 0,3 a pannello mezzo vuoto (i7, 2000 righe), nel thread della finestra e proprio mentre
+// arrivano le decodifiche. Ora si tolgono 200 righe in una volta: una ridisposizione ogni 200 righe. Restano sempre fra
+// tetto - 200 e tetto righe. Con le decodifiche dall'alto taglia gia' new_period; con la vista ferma su righe vecchie
+// si toglie una riga alla volta come prima, cosi' quello che l'operatore sta leggendo non salta.
+void DisplayText::nbmTrimInChunks ()
+{
+  if (decodesFromTop () || (stickyScrollEnabled () && !following_live_activity_)) return;
+  int const cap = document ()->maximumBlockCount ();
+  if (cap <= 400 || document ()->blockCount () < cap) return;
+  document ()->setMaximumBlockCount (cap - 200);
+  document ()->setMaximumBlockCount (cap);
 }
 
 // IC8TEM-Claude (10/12, voce 132, IC8TEM 1.7.0: righe di Attivita' di banda «partite da meta'», senza ora e dB, e
@@ -2828,7 +2859,17 @@ void DisplayText::paintEvent (QPaintEvent * e)
     {
       auto const r = layout->blockBoundingRect (b).translated (-dx, -dy);
       if (r.top () > viewport ()->height ()) break;
+      // voce 550: fuori dalla zona da ridisegnare non si vede niente (4 px di margine per i segni sotto la riga)
+      if (r.top () - 4 > e->rect ().bottom ()) break;
       int const st = b.userState ();
+      if (r.bottom () + 4 < e->rect ().top ())
+        {
+          // rombo e quadratini accendono l'antialiasing anche per le righe sotto: resta cosi' pure se la riga si salta,
+          // altrimenti un ridisegno parziale darebbe linee diverse da quello intero
+          if (st > 0 && ((st & (2 | 8 | 16)) || ((st & 32) && dynamic_cast<NbmMarkData *> (b.userData ()))))
+            p.setRenderHint (QPainter::Antialiasing);
+          continue;
+        }
       // voce 109: riga piu' larga del pannello: «…» al taglio e pallino riportato dentro la vista
       auto const fit = nbmRowFit (b);
       if (fit.elided)

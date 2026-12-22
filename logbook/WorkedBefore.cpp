@@ -837,6 +837,10 @@ namespace
     PerformanceTrace::Phase parse {run, "logbook.parse"};
     source_result result;
     auto& worked = result.worked;
+    // IC8TEM-Claude (22/12, voce 550): banda, modo e quadrato in una copia sola condivisa da tutte le voci (prima una
+    // allocazione per voce: 4-6 MB per tutta la sessione con le 49.000 voci del log di IC8TEM). Stessi valori.
+    QSet<QString> shared_text;
+    auto const shared = [&shared_text] (QString const& s) {return *shared_text.insert (s);};
     try
       {
         QFile inputFile {path};
@@ -1030,8 +1034,8 @@ namespace
                               || record.fields.contains ("APP_LOTW_MODEGROUP");
                             bool const confirmed = record.fields.value ("LOTW_QSL_RCVD").trimmed ().toUpper ().startsWith ('Y')
                               || (lotwReport && record.fields.value ("QSL_RCVD").trimmed ().toUpper ().startsWith ('Y'));
-                            worked_entry e {call.toUpper (), record.fields.value ("GRIDSQUARE").left (4).toUpper (),
-                              record.fields.value ("BAND").toUpper (), record.mode (), prefixes->lookup (call),
+                            worked_entry e {call.toUpper (), shared (record.fields.value ("GRIDSQUARE").left (4).toUpper ()),
+                              shared (record.fields.value ("BAND").toUpper ()), shared (record.mode ()), prefixes->lookup (call),
                               QDate::fromString (record.fields.value ("QSO_DATE"), "yyyyMMdd"), confirmed};
                             if (lotwReport) e.qsos_ = 0;
                             else if (keys) keys->take (record, e, count_repeats);   // voce 560
@@ -1579,7 +1583,10 @@ public:
     loader_run_ = PerformanceTrace::current_run ();
     {
       PerformanceTrace::Phase prefixes_reload {loader_run_, "logbook.prefixes_reload"};
-      prefixes_.reload (configuration_);
+      // IC8TEM-Claude (22/12, voce 550): al primo caricamento il costruttore di prefixes_ ha appena letto cty.dat con la
+      // stessa configurazione: rileggerlo subito teneva ferma la finestra (0,1 s sull'i7, di piu' sui PC vecchi)
+      if (!prefixes_fresh_) prefixes_.reload (configuration_);
+      prefixes_fresh_ = false;
     }
     PerformanceTrace::milestone (loader_run_, "logbook.load_started");
     t1_load_timer_.start ();   // IC8TEM-Claude (4/12, T1 misura)
@@ -1642,6 +1649,7 @@ public:
   QFuture<poll_result> poll_future_;
   bool poll_pending_ {false};
   AD1CCty prefixes_;
+  bool prefixes_fresh_ {true};   // voce 550: cty.dat appena letto dal costruttore
   // IC8TEM-Claude T1 (4/12): futuro con puntatore condiviso, non con il load_result intero
   QFutureWatcher<load_handle> loader_watcher_;
   QFuture<load_handle> async_loader_;

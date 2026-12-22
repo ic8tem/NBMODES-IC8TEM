@@ -1251,6 +1251,17 @@ target_compile_definitions (test_nbm_call3_lookup PRIVATE NBM_CALL3_SOURCE="${CM
 add_test (NAME test_nbm_call3_lookup COMMAND test_nbm_call3_lookup)
 set_tests_properties (test_nbm_call3_lookup PROPERTIES TIMEOUT 300)
 
+# IC8TEM-Claude (22/12, voce 550, G1): aggiornamento quotidiano di CALL3 con record compatti, stesso testo di prima
+add_executable (test_nbm_call3_merge test_nbm_call3_merge.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmCall3.cpp)
+target_include_directories (test_nbm_call3_merge PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_call3_merge wsjt_qt wsjt_cxx Qt5::Test Qt5::Network Qt5::Concurrent)
+if (WIN32)
+  target_link_libraries (test_nbm_call3_merge psapi)
+endif ()
+target_compile_definitions (test_nbm_call3_merge PRIVATE NBM_CALL3_SOURCE="${CMAKE_SOURCE_DIR}/CALL3.TXT")
+add_test (NAME test_nbm_call3_merge COMMAND test_nbm_call3_merge)
+set_tests_properties (test_nbm_call3_merge PROPERTIES TIMEOUT 300)
+
 # IC8TEM-Claude (8/12, bozzetto KST approvato): righe vere di ON4KST (messaggi col nome, diretti, utenti, inviti)
 add_executable (test_nbm_kst_parse test_nbm_kst_parse.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmKstChat.cpp ${CMAKE_SOURCE_DIR}/Logger.cpp)
 target_include_directories (test_nbm_kst_parse PRIVATE ${CMAKE_SOURCE_DIR})

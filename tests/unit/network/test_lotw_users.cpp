@@ -3,6 +3,7 @@
 #include <atomic>
 #include <QDate>
 #include <QDateTime>
+#include <QElapsedTimer>
 #include <QFile>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
@@ -20,6 +21,7 @@
 #endif
 
 #include "Network/LotWUsers.hpp"
+#include "Network/NbmLotwCsv.hpp"
 
 namespace
 {
@@ -164,6 +166,96 @@ class TestLotWUsers final : public QObject
   Q_OBJECT
 
 private Q_SLOTS:
+  // IC8TEM-Claude (22/12, voce 550): la lettura veloce accetta solo righe che la strada di prima leggeva allo stesso modo
+  void fast_line_agrees_with_reference ()
+  {
+    auto const reference = [] (QString const& l, QString& call, QDate& date) {
+      auto const pos = l.indexOf (',');
+      if (pos <= 0) return false;
+      auto const date_end = l.indexOf (',', pos + 1);
+      auto const field = date_end < 0 ? l.mid (pos + 1) : l.mid (pos + 1, date_end - pos - 1);
+      call = l.left (pos).trimmed ();
+      date = QDate::fromString (field.trimmed (), "yyyy-MM-dd");
+      return !call.isEmpty () && date.isValid ();
+    };
+    // righe normali: le deve prendere la strada veloce
+    for (QByteArray const& l : {QByteArray {"IC8TEM,2026-12-20,18:03:11"}, QByteArray {"IA5/IC8TEM/P,2024-02-29"}, QByteArray {"9A1A,1999-01-01,"}})
+      {
+        int n {0};
+        QDate d;
+        QVERIFY2 (nbm::lotwFastLine (l.constData (), l.size (), n, d), l.constData ());
+      }
+    // righe qualunque: se la strada veloce accetta, nominativo e data sono quelli di prima
+    QList<QByteArray> lines {"", ",", "A,", ",2026-12-20", "A,2026-12-2", "A,2026-12-200", "A,2026-13-01", "A,2023-02-29", "A,0000-01-01",
+        "ic8tem,2026-12-20", " IC8TEM,2026-12-20", "IC8TEM ,2026-12-20", "IC8TEM, 2026-12-20", "IC8TEM,2026-12-20 ,x", "IC8TEM,2026/12/20",
+        "IC8TEM,20 6-12-20", "IC8TEM,+026-12-20", "IC8TEM;2026-12-20", "IC\xc8TEM,2026-12-20", "IC8TEM,2026-12-20,18:03:11,X,Y"};
+    quint32 seed {550};
+    auto const rnd = [&seed] (int n) {seed = seed * 1664525u + 1013904223u; return int ((seed >> 8) % quint32 (n));};
+    static char const alphabet[] = "ABCZ0129/,,-- a+";
+    for (int i = 0; i < 200000; ++i)
+      {
+        QByteArray l {"K1ABC,2026-12-20,00:00:00"};
+        for (int j = rnd (3); j >= 0; --j) l[rnd (l.size ())] = alphabet[rnd (int (sizeof alphabet) - 1)];
+        lines << l.left (6 + rnd (20));
+      }
+    int accepted {0};
+    for (auto const& l : lines)
+      {
+        int n {0};
+        QDate d, dr;
+        QString cr;
+        if (!nbm::lotwFastLine (l.constData (), l.size (), n, d)) continue;
+        ++accepted;
+        QVERIFY2 (reference (QString::fromLocal8Bit (l), cr, dr), l.constData ());
+        QCOMPARE (QString::fromLatin1 (l.constData (), n), cr);
+        QCOMPARE (d, dr);
+      }
+    QVERIFY (accepted > 5000);
+    // tempo su 50.000 righe normali (l'elenco vero ne ha circa 239.000)
+    QByteArray const l {"IC8TEM,2026-12-20,18:03:11"};
+    QElapsedTimer t;
+    QDate d;
+    QString c;
+    int n {0}, ok {0};
+    t.start ();
+    for (int i = 0; i < 50000; ++i) ok += nbm::lotwFastLine (l.constData (), l.size (), n, d);
+    double const fast = t.nsecsElapsed () / 1e6;
+    t.restart ();
+    for (int i = 0; i < 50000; ++i) ok += reference (QString::fromLocal8Bit (l), c, d);
+    double const slow = t.nsecsElapsed () / 1e6;
+    QCOMPARE (ok, 100000);
+    qInfo ("MISURA voce 550, elenco LoTW, 50000 righe: prima %.1f ms, ora %.1f ms", slow, fast);
+  }
+
+  // un file misto (righe normali, minuscole, con spazi, CRLF, doppie) da' le stesse date di prima
+  void mixed_file_loads_every_line ()
+  {
+    QTemporaryDir dir;
+    auto const path = dir.filePath ("lotw.csv");
+    auto const day = [] (int ago) {return QDateTime::currentDateTimeUtc ().date ().addDays (-ago).toString ("yyyy-MM-dd").toLatin1 ();};
+    {
+      QFile f {path};
+      QVERIFY (f.open (QFile::WriteOnly));
+      f.write ("K1ABC," + day (400) + ",00:00:00\r\n");
+      f.write ("k2abc," + day (2) + ",00:00:00\n");
+      f.write ("\n");
+      f.write (" K3ABC , " + day (2) + " ,00:00:00\n");
+      f.write ("K1ABC," + day (2) + ",00:00:00\n");   // doppia: vale l'ultima
+      f.write ("K4ABC," + day (400) + "\n");
+      f.write ("K5ABC," + day (2));                     // senza a capo finale
+    }
+    QNetworkAccessManager network;
+    LotWUsers users {&network};
+    users.set_age_constraint (30);
+    QSignalSpy finished {&users, &LotWUsers::load_finished};
+    users.set_local_file_path (path);
+    users.load (QString {}, false);
+    QTRY_VERIFY (finished.count () > 0);
+    for (auto const * call : {"K1ABC", "K2ABC", "K3ABC", "K5ABC"}) QVERIFY2 (users.user (call), call);
+    QVERIFY (!users.user ("K4ABC"));
+    QVERIFY (!users.user ("K9ZZZ"));
+  }
+
   void upload_age_requires_valid_past_activity ()
   {
     for (int attempt = 0; attempt < 3; ++attempt)

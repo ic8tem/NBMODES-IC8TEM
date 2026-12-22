@@ -53,6 +53,8 @@ namespace nbm
       if (grid.size () < 4) return false;
       auto const p = pattern.toUpper ();
       auto const g = grid.toUpper ();
+      // IC8TEM-Claude (22/12, voce 550): senza jolly basta l'inizio (prima un'espressione compilata per voce e per riga)
+      if (!p.contains ('*')) return g.startsWith (p);
       auto re = QRegularExpression::escape (p).replace ("\\*", ".*");
       // un quadrato a 4 caratteri vale anche per i suoi sotto-quadrati
       return QRegularExpression {"^" + re + (p.contains ('*') ? "$" : ".*$")}.match (g).hasMatch ();

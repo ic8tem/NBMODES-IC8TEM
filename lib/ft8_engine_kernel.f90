@@ -31,7 +31,9 @@ module ft8_engine_kernel
        nincallthr,incall,msgincall,xdtincall,maskincallthr,ltxing,hisgrid,      &
        prepare_ft8_qso_history,begin_ft8_result_attempt,report_ft8_result_overflow, &
        lagcc,lagccbail
-  include 'jt9com.f90'
+  ! IC8TEM-Claude (20/12, voce 550): solo params_block invece di tutto jt9com.f90 (-92 MiB di .bss nel decoder)
+  use, intrinsic :: iso_c_binding, only: c_int, c_short, c_float, c_char, c_bool
+  include 'jt9com_params.f90'
 
   private
   public :: ft8_kernel_state,run_ft8_kernel,reset_ft8_kernel,release_ft8_input,params_block

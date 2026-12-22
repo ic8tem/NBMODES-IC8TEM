@@ -239,6 +239,15 @@ foreach (function ft8 ft4 ft4PhaseWrap fst4 fst4w q65 msk144 jt4 jt9 jt65 wspr t
     LABELS "streaming;encode;runtime" TIMEOUT 300 ENVIRONMENT "${slot_encode_environment}")
 endforeach ()
 
+# IC8TEM-Claude (20/12, voce 550, G1): onda TX con le pagine impegnate solo dove servono (prima +57,7 MB al primo TX)
+add_executable (test_nbm_foxwave_lazy test_nbm_foxwave_lazy.cpp ${CMAKE_SOURCE_DIR}/DecDataMutex.cpp)
+target_include_directories (test_nbm_foxwave_lazy PRIVATE ${CMAKE_BINARY_DIR})
+target_link_libraries (test_nbm_foxwave_lazy wsjt_fort_common Qt5::Core Qt5::Test)
+if (WIN32)
+  target_link_libraries (test_nbm_foxwave_lazy psapi)
+endif ()
+add_test (NAME test_nbm_foxwave_lazy COMMAND test_nbm_foxwave_lazy)
+
 file (MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/fixwav_modules)
 add_executable (fixwav_test_driver
   ${CMAKE_SOURCE_DIR}/lib/wavhdr.f90
