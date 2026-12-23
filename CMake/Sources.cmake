@@ -296,6 +296,7 @@ set (wsjtx_CXXSRCS
   widgets/NbmAirDataWindow.cpp
   widgets/NbmTelnet.cpp
   widgets/NbmTelnetWindow.cpp
+  widgets/NbmIniCopiesDialog.cpp   # IC8TEM-Claude (23/12, voce 739): impostazioni dei giorni scorsi
   widgets/mainwindow_nbm409.cpp
   widgets/NbmPingDisplay.cpp
   widgets/NbmResources.cpp

@@ -147,6 +147,91 @@ private Q_SLOTS:
     QCOMPARE (read (ini), QByteArray {});
   }
 
+  // voce 739, IC8TEM: «Sì, ultimi 7 giorni»
+  void oneCopyADayAndSevenKept ()
+  {
+    QTemporaryDir dir;
+    QString const ini = dir.filePath ("NBMODES-IC8TEM - radio [2].ini");   // «[» nel nome dell'istanza
+    write (ini, kGood);
+    QDate const first {2026, 12, 1};
+    QVERIFY (keepDaily (ini, first));
+    write (ini, kGood + "x=1\n");
+    QVERIFY (!keepDaily (ini, first));                    // la prima del giorno resta
+    QCOMPARE (read (dailyPath (ini, first)), kGood);
+    write (ini, "rotta");
+    QVERIFY (!keepDaily (ini, first.addDays (1)));        // mai la copia di un file rovinato
+    write (ini, kGood);
+    write (dir.filePath ("NBMODES-IC8TEM - radio [2].ini.giorno-mio"), "x");   // non e' nostro
+    for (int d = 5; d < 14; ++d) QVERIFY (keepDaily (ini, first.addDays (d)));   // dopo 4 giorni a programma spento
+    auto const days = dailyDays (ini);
+    QCOMPARE (days.size (), 7);
+    QCOMPARE (days.first (), first.addDays (13));
+    QCOMPARE (days.last (), first.addDays (7));
+    QVERIFY (QFile::exists (dir.filePath ("NBMODES-IC8TEM - radio [2].ini.giorno-mio")));
+  }
+
+  // batteria dell'orologio scarica: con la data sbagliata le copie vere non spariscono
+  void wrongClockKeepsTheRealCopies ()
+  {
+    QTemporaryDir dir;
+    QString const ini = dir.filePath ("a.ini");
+    write (ini, kGood);
+    QDate const day {2026, 12, 10};
+    for (int d = 0; d < 7; ++d) QVERIFY (keepDaily (ini, day.addDays (d)));
+    QVERIFY (keepDaily (ini, QDate {2009, 1, 1}));
+    QCOMPARE (dailyDays (ini).size (), 8);
+    QVERIFY (keepDaily (ini, day.addDays (7)));            // orologio di nuovo giusto
+    QCOMPARE (dailyDays (ini).size (), 7);
+    QCOMPARE (dailyDays (ini).last (), day.addDays (1));
+  }
+
+  void theChosenDayComesBackAtTheNextStart ()
+  {
+    QTemporaryDir dir;
+    QString const ini = dir.filePath ("a.ini");
+    QDate const day {2026, 12, 20};
+    write (ini, kGood + "[NBM]\r\nHeld\\wavelog=vecchio\r\n");
+    QVERIFY (keepDaily (ini, day));
+    QByteArray const now = QByteArray {kGood}.replace ("COM4", "COM9") + "[NBM]\r\nHeld\\uploads=nuovo\r\n";
+    write (ini, now);
+    QVERIFY (!applyRestore (ini).asked);                   // nessuna richiesta: non si tocca niente
+    QCOMPARE (read (ini), now);
+    QVERIFY (requestRestore (ini, dailyPath (ini, day)));
+    QCOMPARE (read (ini), now);                            // a programma aperto resta com'e'
+    auto const r = applyRestore (ini);
+    QVERIFY (r.asked && r.restored);
+    QVERIFY (!restorePending (ini));
+    QCOMPARE (read (beforeRestorePath (ini)), now);
+    {
+      QSettings s {ini, QSettings::IniFormat};
+      QCOMPARE (s.value ("Configuration/CATSerialPort").toString (), QStringLiteral ("COM4"));
+      QVERIFY (!s.contains ("NBM/Held/wavelog"));          // QSO gia' mandato: non due volte
+      QCOMPARE (s.value ("NBM/Held/uploads").toString (), QStringLiteral ("nuovo"));   // questi aspettano ancora
+    }
+    // e si torna a quelle di prima
+    QVERIFY (requestRestore (ini, beforeRestorePath (ini)));
+    QVERIFY (applyRestore (ini).restored);
+    QCOMPARE (QSettings (ini, QSettings::IniFormat).value ("Configuration/CATSerialPort").toString (), QStringLiteral ("COM9"));
+  }
+
+  void aBadCopyIsNeverPutBack ()
+  {
+    QTemporaryDir dir;
+    QString const ini = dir.filePath ("a.ini"), copy = dir.filePath ("copia");
+    write (ini, kGood);
+    write (copy, kGood.left (45));
+    QVERIFY (!requestRestore (ini, copy));
+    QVERIFY (!requestRestore (ini, dir.filePath ("non-c-e")));
+    QVERIFY (!restorePending (ini));
+    write (pendingPath (ini), "rotta");
+    auto const r = applyRestore (ini);
+    QVERIFY (r.asked && !r.restored);
+    QCOMPARE (read (ini), kGood);
+    QVERIFY (!restorePending (ini));                       // non si riprova all'infinito
+    QVERIFY (requestRestore (ini, ini) && cancelRestore (ini));
+    QVERIFY (!applyRestore (ini).asked);
+  }
+
   void watchSeesChanges ()
   {
     QTemporaryDir dir;

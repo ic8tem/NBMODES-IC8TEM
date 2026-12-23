@@ -12,6 +12,7 @@
 #include <memory>
 
 #include <QCoreApplication>
+#include <QDate>
 #include <QDateTime>
 #include <QFileInfo>
 #include <QPointer>
@@ -351,6 +352,8 @@ void MainWindow::nbmIniBackupTick ()
 {
   QString const ini = m_settings->fileName ();
   if (ini.isEmpty () || !m_nbmIniWatch.changed (ini)) return;
+  if (nbm::inibackup::keepDaily (ini))   // voce 739: la prima del giorno resta per 7 giorni
+    LOG_INFO ("Impostazioni: copia di oggi tenuta (" << nbm::inibackup::dailyPath (ini, QDate::currentDate ()).toStdString () << ")");
   static auto lastBad = nbm::inibackup::Health::Good;   // nel registro una volta per guasto, non ogni minuto
   nbm::inibackup::Health health {nbm::inibackup::Health::Good};
   if (nbm::inibackup::keep (ini, &health))

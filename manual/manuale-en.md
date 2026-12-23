@@ -733,7 +733,7 @@ The Tx1–Tx7 macros as in MSHV, also for MSK144, FT8, FT4, Q65 and JT65, are in
 ## Memory on PCs with little RAM
 
 - **Waterfall and graphics card** (item 481): with some graphics cards the waterfall drawn by the GPU kept taking memory. Now NBMODES notices it, moves the drawing to the processor and says so in the status bar. With **☰ › View › Appearance › Waterfall and spectrum drawing › Automatic (GPU if suitable)** it tries the GPU again after 7 days (a new driver may have fixed the fault); with **Always with the GPU** it stays on the GPU.
-- **Panel history** (item 481): on PCs with 4 GB of RAM or less the decode panels keep the last 2000 lines, so memory does not grow in long sessions; in the 32-bit version always 2000. On the other PCs the history stays as it was.
+- **Panel history** (item 481): on PCs with 4 GB of RAM or less the decode panels keep the last 1000 lines (2000 up to 1.13), so memory does not grow in long sessions; in the 32-bit version with more than 4 GB they are 2000. On the other PCs the history stays as it was. ALL.TXT always has every line.
 - **Faster CALL3.TXT** (item 486): it is read in a fraction of a second, the late phase does not keep a second copy of it in memory, and the file is saved at most once an hour and on closing.
 
 ## Closing, hangs and logs
@@ -2053,8 +2053,8 @@ with Bins/Pixel 4 you see the whole FT8 band from 0 to 3000 Hz.
   view.
 - The cards of the right column can be closed with a click on the title: when closed they take up less space and leave
   more rows to the others.
-- Since 1.11.0, on PCs with 4 GB of RAM or less (and always in the 32-bit version) the decode panels keep the last
-  **2000 lines** instead of 5000, so memory does not grow in long sessions. The detailed log writes at start how many
+- Since 1.14, on PCs with 4 GB of RAM or less the decode panels keep the last **1000 lines** instead of 5000 (2000 in the
+  32-bit version with more memory), so memory does not grow in long sessions. The detailed log writes at start how many
   lines it keeps.
 - With the window minimized NBMODES does not update the commands that cannot be seen; when you open it again it catches
   up within half a second.
@@ -5680,6 +5680,7 @@ Since 1.11.0 NBMODES notices many faults and puts them right by itself, without 
 - **Fault messages and transmission** (item 651, after 1.12.0). If the decoder is missing or cannot start, if the transmit sound card fails, or if the radio fails while Settings is open, NBMODES stops transmission, Tune, Multi Answer, Hunt and call lock before opening the message. While the message is open nothing turns them on again, not even JTAlert or the footswitch. If the message ends with «NBMODES will now close.», NBMODES closes after OK. If the radio fails while Settings is closed no message opens: there is the red box and NBMODES reconnects by itself.
 - **Who turns transmission on again after a fault** (item 651, after 1.12.0). If transmission was on and a fault (sound card, radio, no receive audio, window not responding) or standby turned it off, you turn **Enable Tx** on again yourself. Until then the Wait features, Hound mode and call lock do not answer by themselves, and a reply from JTAlert or GridTracker selects the callsign without transmitting. The red **Transmission stopped** box says so: «TX stays off until you press Enable Tx: a fault or standby had stopped it». If you arm call lock or **DX Call** (Wait & Call) after the fault, NBMODES answers by itself again as always.
 - **Safety copy of the .ini** (item 499): NBMODES keeps a copy of the last healthy settings file (`.ini.lastgood`). If at start the file is empty, cut or damaged, it puts the copy back, keeps the damaged one with a name ending in `.rovinato-<date>` and warns you.
+- **Settings of the past days** (item 739, from 1.14): NBMODES keeps a copy of the settings for each of the last 7 days you used it. With **☰ › File › Settings of the past days…** choose the day and press **Go back to this day…**: NBMODES closes, and when you open it again you find the radio, audio, profiles and options of that day. The log and ALL.TXT are not touched. The settings you had before stay in the same list, so you can go back to those too.
 
 ### Memory, radio and log
 

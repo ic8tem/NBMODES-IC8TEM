@@ -12,12 +12,18 @@
 #define NBM_INI_BACKUP_HPP
 
 #include <QByteArray>
+#include <QDate>
 #include <QDateTime>
+#include <QDir>
 #include <QFile>
 #include <QFileInfo>
 #include <QList>
 #include <QSaveFile>
+#include <QSettings>
 #include <QString>
+#include <QStringList>
+#include <QVariant>
+#include <QVector>
 
 namespace nbm
 {
@@ -134,6 +140,119 @@ namespace nbm
       if (!out.open (QIODevice::WriteOnly)) return r;
       if (out.write (good) != good.size ()) {out.cancelWriting (); return r;}
       r.restored = out.commit ();
+      return r;
+    }
+
+    // ---------------------------------------------------------------- copie giornaliere (voce 739)
+    // IC8TEM-Claude (23/12, voce 739, IC8TEM: «Sì, ultimi 7 giorni»): .lastgood segue ogni modifica, quindi uno sbaglio
+    // notato dopo qualche giorno c'e' anche li'. La prima volta che nel giorno il .ini e' sano se ne tiene una copia
+    // (<nome>.ini.giorno-AAAAMMGG); restano le ultime 7. Contano i giorni in cui NBMODES e' stato usato: dopo un mese di
+    // ferie le copie ci sono ancora.
+    // Per tornare indietro: File › «Impostazioni dei giorni scorsi…» scrive la copia scelta in <nome>.ini.da-rimettere; la
+    // mette al suo posto il prossimo avvio, prima di aprire il .ini. A programma aperto non si puo': alla chiusura le
+    // impostazioni in memoria la coprirebbero. Quelle sostituite restano in <nome>.ini.prima-del-ripristino
+    constexpr int kDailyCopies = 7;
+
+    inline QString dailyPrefix (QString const& ini) {return ini + QStringLiteral (".giorno-");}
+    inline QString dailyPath (QString const& ini, QDate const& day) {return dailyPrefix (ini) + day.toString (QStringLiteral ("yyyyMMdd"));}
+    inline QString pendingPath (QString const& ini) {return ini + QStringLiteral (".da-rimettere");}
+    inline QString beforeRestorePath (QString const& ini) {return ini + QStringLiteral (".prima-del-ripristino");}
+
+    inline bool writeWhole (QString const& path, QByteArray const& data)
+    {
+      QSaveFile out {path};
+      if (!out.open (QIODevice::WriteOnly)) return false;
+      if (out.write (data) != data.size ()) {out.cancelWriting (); return false;}
+      return out.commit ();
+    }
+
+    // giorni con una copia, dal piu' recente. Un file col nome strano non e' nostro: non si mostra e non si cancella
+    inline QVector<QDate> dailyDays (QString const& ini)
+    {
+      QFileInfo const fi {ini};
+      QString const prefix = QFileInfo {dailyPrefix (ini)}.fileName ();
+      QVector<QDate> days;
+      // niente filtro col nome: «[» in un --rig-name varrebbe come carattere jolly
+      for (auto const& name : QDir {fi.absolutePath ()}.entryList (QDir::Files, QDir::Name | QDir::Reversed))
+        {
+          if (!name.startsWith (prefix)) continue;
+          auto const day = QDate::fromString (name.mid (prefix.size ()), QStringLiteral ("yyyyMMdd"));
+          if (day.isValid ()) days << day;
+        }
+      return days;
+    }
+
+    // vero se ha scritto la copia di oggi. Le piu' vecchie si tolgono solo dopo averne scritta una nuova
+    inline bool keepDaily (QString const& ini, QDate const& today = QDate::currentDate ())
+    {
+      QString const path = dailyPath (ini, today);
+      if (QFileInfo::exists (path)) return false;
+      QByteArray data;
+      if (checkFile (ini, &data) != Health::Good || !writeWhole (path, data)) return false;
+      auto const days = dailyDays (ini);
+      int kept = 0;
+      for (auto const& day : days)
+        {
+          // orologio del PC sbagliato (batteria scarica): una data futura non deve far cancellare quelle vere
+          if (day > today) continue;
+          if (++kept > kDailyCopies) QFile::remove (dailyPath (ini, day));
+        }
+      return true;
+    }
+
+    // la copia scelta (di un giorno, o quella di prima del ripristino) si rimette al prossimo avvio
+    inline bool requestRestore (QString const& ini, QString const& copy)
+    {
+      QByteArray data;
+      return checkFile (copy, &data) == Health::Good && writeWhole (pendingPath (ini), data);
+    }
+    inline bool restorePending (QString const& ini) {return QFileInfo::exists (pendingPath (ini));}
+    inline bool cancelRestore (QString const& ini) {return QFile::remove (pendingPath (ini));}
+
+    // QSO in attesa di Wavelog, QRZ o Club Log (NbmFullProfiles.hpp, kHeld, in ogni profilo): valgono quelli di adesso. Quelli
+    // della copia sono gia' partiti e andrebbero una seconda volta
+    inline bool isHeldQso (QString const& key)
+    {
+      return key.startsWith (QLatin1String ("NBM/Held/")) || key.contains (QLatin1String ("/NBM/Held/"));
+    }
+
+    struct Daily
+    {
+      bool asked {false};      // c'era una copia da rimettere
+      bool restored {false};
+      Health copy {Health::Good};
+    };
+
+    // all'avvio, prima di aprire il .ini e solo se questa istanza non e' gia' aperta
+    inline Daily applyRestore (QString const& ini)
+    {
+      Daily r;
+      QString const pending = pendingPath (ini);
+      if (!QFileInfo::exists (pending)) return r;
+      r.asked = true;
+      r.copy = checkFile (pending);
+      if (r.copy == Health::Unreadable) return r;                       // bloccata adesso: si riprova al prossimo avvio
+      if (r.copy != Health::Good) {QFile::remove (pending); return r;}
+      QByteArray now;
+      Health const mine = checkFile (ini, &now);
+      if (mine == Health::Unreadable) return r;
+      // senza la copia di quelle di adesso non si sovrascrive niente
+      if (mine != Health::Missing && !writeWhole (beforeRestorePath (ini), now)) return r;
+      {
+        QSettings to {pending, QSettings::IniFormat};
+        for (auto const& key : to.allKeys ()) if (isHeldQso (key)) to.remove (key);
+        if (mine == Health::Good)
+          {
+            QSettings const from {ini, QSettings::IniFormat};
+            for (auto const& key : from.allKeys ()) if (isHeldQso (key)) to.setValue (key, from.value (key));
+          }
+        to.sync ();
+        if (QSettings::NoError != to.status ()) return r;
+      }
+      QByteArray good;
+      r.copy = checkFile (pending, &good);
+      r.restored = r.copy == Health::Good && writeWhole (ini, good);
+      if (r.restored) QFile::remove (pending);
       return r;
     }
 

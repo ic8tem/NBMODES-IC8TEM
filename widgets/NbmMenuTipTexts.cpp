@@ -88,6 +88,7 @@ namespace nbm
         {"nbmMenuVerboseArchive", QT_TRANSLATE_NOOP ("NbmMenuTips", "After how many days archived logs are deleted."), nullptr, true, false},
         {"nbmActVerboseFolder", QT_TRANSLATE_NOOP ("NbmMenuTips", "Opens the folder where NBMODES-verbose.log is."), nullptr, false, false},
         {"nbmActVerboseArchiveFolder", QT_TRANSLATE_NOOP ("NbmMenuTips", "Opens the folder with the logs of past days."), nullptr, false, false},
+        {"nbmActIniCopies", QT_TRANSLATE_NOOP ("NbmMenuTips", "Goes back to the settings of one of the last 7 days."), nullptr, false, false},   // voce 739
         {"nbmActImportSettings", QT_TRANSLATE_NOOP ("NbmMenuTips", "Copies callsign, locator, radio and audio from a program already installed on this PC."), nullptr, false, false},
         {"nbmActExportOwnSettings", QT_TRANSLATE_NOOP ("NbmMenuTips", "Saves your NBMODES settings to a file, as a copy or for another PC."), nullptr, false, false},
         {"nbmActImportOwnSettings", QT_TRANSLATE_NOOP ("NbmMenuTips", "Loads NBMODES settings saved before to a file."), nullptr, false, false},

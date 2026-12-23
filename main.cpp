@@ -1601,7 +1601,8 @@ int main(int argc, char *argv[])
       // Revisione: con -r il blocco dell'istanza si guarda solo piu' sotto; se e' ancora tenuto (copia vecchia viva) il
       // .ini non si giudica ne' si riscrive adesso: la copia resta per l'avvio dopo
       bool nbm_upd_lock_busy = false;
-      if (!nbm_ini_path.isEmpty () && QFileInfo::exists (nbm::updrestart::settingsBackupPath (nbm_ini_path)))
+      if (!nbm_ini_path.isEmpty () && (QFileInfo::exists (nbm::updrestart::settingsBackupPath (nbm_ini_path))
+                                       || nbm::inibackup::restorePending (nbm_ini_path)))
         {
           QLockFile peek {QDir {QStandardPaths::writableLocation (QStandardPaths::TempLocation)}
                             .absoluteFilePath (a.applicationName () + ".lock")};
@@ -1609,7 +1610,7 @@ int main(int argc, char *argv[])
           if (peek.tryLock (0)) peek.unlock ();
           else nbm_upd_lock_busy = peek.error () == QLockFile::LockFailedError;
           if (nbm_upd_lock_busy)
-            LOG_INFO ("AGGIORNAMENTO: istanza ancora aperta, il controllo delle impostazioni si fa al prossimo avvio");
+            LOG_INFO ("AGGIORNAMENTO e ripristino: istanza ancora aperta, le impostazioni si guardano al prossimo avvio");
         }
       if (!nbm_ini_path.isEmpty () && !nbm_upd_lock_busy)
         {
@@ -1625,6 +1626,15 @@ int main(int argc, char *argv[])
                       << (nbm_update_restart.active ? " (riavviato dallo script, dalla " + nbm_update_restart.from.toStdString ()
                                                       + " alla " + nbm_update_restart.to.toStdString () + ")" : std::string {})
                       << ": " << nbm::updrestart::recoverText (upd.what));
+          // IC8TEM-Claude (23/12, voce 739, IC8TEM: «Sì, ultimi 7 giorni»): copia scelta in File › «Impostazioni dei giorni
+          // scorsi…». Per ultima: la scelta dell'operatore vince sui recuperi automatici qui sopra
+          auto const daily = nbm::inibackup::applyRestore (nbm_ini_path);
+          if (daily.restored)
+            LOG_WARN ("Impostazioni: rimesse quelle del giorno scelto dall'operatore; quelle di prima tenute in "
+                      << nbm::inibackup::beforeRestorePath (nbm_ini_path).toStdString ());
+          else if (daily.asked)
+            LOG_ERROR ("Impostazioni: la copia scelta dall'operatore NON e' stata rimessa (copia: "
+                       << nbm::inibackup::healthText (daily.copy) << "), restano quelle di adesso");
         }
       // IC8TEM-Claude (22/12, voce 650, chiesta da Luca IZ5MMT, Maurizio IU1MJS e Carmelo IT9RWB): --config=<profilo>, anche con
       // --rig-name. Un'istanza -r che non ha quel profilo lo copia dalla principale. Qui si apre solo il file, col profilo
