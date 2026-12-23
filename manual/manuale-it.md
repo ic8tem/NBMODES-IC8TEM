@@ -4754,12 +4754,12 @@ toni. Due finestre vicine si sovrappongono un poco, così nessun segnale cade su
 
 ## Q65, metrica di Bessel (segnali stretti)
 
-È un secondo modo di leggere i toni del Q65 (voce 716), spento di serie. Il decoder di solito parte dall'idea che il segnale
+È un secondo modo di leggere i toni del Q65 (voce 716), acceso di serie. Il decoder di solito parte dall'idea che il segnale
 sia un po' allargato dall'effetto Doppler. La metrica di Bessel suppone invece un tono stretto e fermo: la si prova per
 prima, e se non basta si continua come sempre.
 
-**Come si accende.** **Decodifica › Q65, metrica di Bessel (segnali stretti)**, in fondo al menu. Vale dalla decodifica
-dopo, solo in Q65.
+**Come si spegne.** Togli la spunta a **Decodifica › Q65, metrica di Bessel (segnali stretti)**, in fondo al menu. Vale
+dalla decodifica dopo, solo in Q65, e la scelta resta salvata.
 
 **Cosa si vede.** Le righe lette così portano **(B)** dopo la sigla, per esempio `q0 (B)`. Vuol dire «letta con la metrica di
 Bessel»: un segnale forte l'avrebbe letto anche il metodo normale.
@@ -4777,7 +4777,8 @@ per riga, senza nominativi:
 Con il DX già impostato non cambia quasi niente: lì lavora la ricerca con i nominativi (q3), che resta quella di prima. Le
 finestre strette di «Q65, FTOL multiplo» non usano questa metrica.
 
-**Quanto costa.** Circa un secondo di calcolo in più per periodo quando non si decodifica niente, di più su un PC lento.
+**Quanto costa.** Circa un secondo di calcolo in più per periodo quando non si decodifica niente, di più su un PC lento:
+se lì le decodifiche arrivano tardi, spegnila.
 
 ## Finestra EME
 

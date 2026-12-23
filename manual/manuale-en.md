@@ -4236,9 +4236,9 @@ They are the smallest that hold the signal: at least 5 Hz, three times the symbo
 
 ## Q65 Bessel metric (narrow signals)
 
-It is a second way of reading the Q65 tones (item 716), off by default. The decoder normally assumes that the signal is somewhat widened by the Doppler effect. The Bessel metric assumes a narrow, steady tone instead: it is tried first, and if it is not enough decoding goes on as always.
+It is a second way of reading the Q65 tones (item 716), on by default. The decoder normally assumes that the signal is somewhat widened by the Doppler effect. The Bessel metric assumes a narrow, steady tone instead: it is tried first, and if it is not enough decoding goes on as always.
 
-**How to turn it on.** **Decode › Q65 Bessel metric (narrow signals)**, at the bottom of the menu. It applies from the next decode, only in Q65.
+**How to turn it off.** Untick **Decode › Q65 Bessel metric (narrow signals)**, at the bottom of the menu. It applies from the next decode, only in Q65, and the choice is saved.
 
 **What you see.** The lines read this way carry **(B)** after the mark, for example `q0 (B)`. It means «read with the Bessel metric»: the normal method would have read a strong signal too.
 
@@ -4253,7 +4253,7 @@ It is a second way of reading the Q65 tones (item 716), off by default. The deco
 
 With the DX already set almost nothing changes: there the search with the calls (q3) does the work, and it is the same as before. The narrow windows of «Q65 multiple FTOL» do not use this metric.
 
-**What it costs.** About one more second of computing per period when nothing is decoded, more on a slow PC.
+**What it costs.** About one more second of computing per period when nothing is decoded, more on a slow PC: if decodes come late there, turn it off.
 
 ## EME window
 

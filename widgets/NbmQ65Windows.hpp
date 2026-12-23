@@ -31,8 +31,10 @@ namespace nbm
     constexpr int kTenthsMax = 127;
 
     // IC8TEM-Claude (23/12, voce 716, IC8TEM: «aggiungi la voce nel menu del Q65 per accendere la Bessel»): bit 24, nel Q65
-    // la metrica di Bessel prima dei modelli con evanescenza (nel FT8 lo stesso bit e' la compensazione AGC). Spenta di serie
+    // la metrica di Bessel prima dei modelli con evanescenza (nel FT8 lo stesso bit e' la compensazione AGC). Accesa di serie
+    // (IC8TEM il 23/12, dopo le misure: «Accendila di serie»); chi l'ha spenta dal menu la ritrova spenta
     inline char const * besselKey () {return "NBM/Q65Bessel";}
+    constexpr bool kBesselDefault = true;
     constexpr int kBesselFlag = 1 << 24;
     inline int besselBit (bool q65, bool on) {return q65 && on ? kBesselFlag : 0;}
 

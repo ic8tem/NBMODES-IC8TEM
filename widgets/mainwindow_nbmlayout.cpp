@@ -5942,7 +5942,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     m_nbmQ65BesselAct = new QAction {tr ("Q65 Bessel metric (narrow signals)"), this};
     m_nbmQ65BesselAct->setObjectName (QStringLiteral ("nbmActQ65Bessel"));
     m_nbmQ65BesselAct->setCheckable (true);
-    m_nbmQ65BesselAct->setChecked (m_settings->value (nbm::q65win::besselKey (), false).toBool ());
+    m_nbmQ65BesselAct->setChecked (m_settings->value (nbm::q65win::besselKey (), nbm::q65win::kBesselDefault).toBool ());
     connect (m_nbmQ65BesselAct, &QAction::toggled, this, [this] (bool on) {
         m_settings->setValue (nbm::q65win::besselKey (), on);
         LOG_INFO ("Q65 metrica di Bessel " << (on ? "accesa" : "spenta") << " dal menu Decodifica");
