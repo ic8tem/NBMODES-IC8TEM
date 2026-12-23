@@ -1,0 +1,127 @@
+name: Prova Decodium (voce 734)
+
+# IC8TEM-Claude (23/12, voce 734): compila il jt9 di Decodium 4.0 Core Shannon (GPLv3) in due versioni, quella che
+# NBMODES distribuisce oggi e quella nuova (1.0.1051), con lo stesso compilatore: cosi' il confronto misura il codice e
+# non il compilatore. Serve solo per la prova: parte soltanto dal suo ramo, non pubblica niente e non tocca il lavoro
+# «decodium» di build-windows.yml. Il confronto sulle registrazioni si fa sul PC (le registrazioni non vanno online).
+on:
+  push:
+    branches: [claude/v734-decodium-nuovo]
+    paths: ['.github/workflows/prova-decodium-734.yml', 'tools/decodium-jt9-patch.py']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prova-decodium-734
+  cancel-in-progress: true
+
+jobs:
+  decodium:
+    name: Decodium ${{ matrix.nome }}
+    runs-on: windows-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - nome: oggi
+            deposito: https://github.com/iu8lmc/Decodium-4.0-Core-Shannon
+            commit: 94c6f44a0d9dd5a1c3a72fdb9abdd67bbeefb5bc
+          - nome: nuovo
+            deposito: https://github.com/elisir80/Decodium-4.0-Core-Shannon
+            commit: 3a7d77e047932f8a6a7e76b558f8240b19d1c796
+    defaults:
+      run:
+        shell: msys2 {0}
+    env:
+      NOME: ${{ matrix.nome }}
+      DEPOSITO: ${{ matrix.deposito }}
+      COMMIT: ${{ matrix.commit }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            samples/FT8
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            git python make tar curl
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-gcc-fortran
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-pkgconf
+            mingw-w64-ucrt-x86_64-boost
+            mingw-w64-ucrt-x86_64-fftw
+            mingw-w64-ucrt-x86_64-libusb
+            mingw-w64-ucrt-x86_64-portaudio
+            mingw-w64-ucrt-x86_64-qt6-base
+            mingw-w64-ucrt-x86_64-qt6-serialport
+            mingw-w64-ucrt-x86_64-qt6-multimedia
+            mingw-w64-ucrt-x86_64-qt6-tools
+            mingw-w64-ucrt-x86_64-qt6-websockets
+            mingw-w64-ucrt-x86_64-qt6-5compat
+            mingw-w64-ucrt-x86_64-qt6-declarative
+            mingw-w64-ucrt-x86_64-qt6-activeqt
+            mingw-w64-ucrt-x86_64-qt6-shadertools
+      # MSYS2 non ha Hamlib: serve solo per configurare Decodium, si compila dal rilascio ufficiale
+      - name: Build Hamlib for Decodium
+        run: |
+          curl -fsSL -o hamlib.tar.gz https://github.com/Hamlib/Hamlib/releases/download/4.6.5/hamlib-4.6.5.tar.gz
+          tar xzf hamlib.tar.gz
+          cd hamlib-4.6.5
+          # GCC recente: C23 e dichiarazioni implicite sono errori; Hamlib 4.6.5 va compilato in gnu17
+          export CFLAGS="-O2 -std=gnu17 -include assert.h -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion"
+          ./configure --prefix="$PWD/../hamlib-prefix" --disable-static --without-cxx-binding --without-perl-binding \
+            --without-python-binding --without-tcl-binding --without-lua-binding --without-readline --without-xml-support >/dev/null
+          make -j 4 2>&1 | grep -E "error|Error" || true
+          make install >/dev/null
+          test -f ../hamlib-prefix/include/hamlib/rig.h
+          ls ../hamlib-prefix/lib ../hamlib-prefix/bin | head -20
+      - name: Sorgenti al commit fissato
+        run: |
+          git clone -q "$DEPOSITO" decodium-src
+          git -C decodium-src checkout -q "$COMMIT"
+          test "$(git -C decodium-src rev-parse HEAD)" = "$COMMIT"
+          python tools/decodium-jt9-patch.py decodium-src
+      - name: Compilazione del jt9
+        run: |
+          set -o pipefail
+          # riserva di stack di 64 MB come nel lavoro «decodium» (voce del 4/12)
+          cmake -G Ninja -S decodium-src -B decodium-build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$PWD/hamlib-prefix" \
+            -DDECODIUM_ENABLE_HAMDRM=OFF -DDECODIUM_ENABLE_RTLSDR=OFF -DWSJT_BUILD_UTILS=ON -DBUILD_TESTING=OFF \
+            -DWSJT_GENERATE_DOCS=OFF -DWSJT_SKIP_MANPAGES=ON -DCMAKE_EXE_LINKER_FLAGS="-Wl,--stack,67108864" -Wno-dev 2>&1 | tee registro.txt
+          cmake --build decodium-build --target jt9 -j 4 2>&1 | tee -a registro.txt
+      - name: Errori come annotazioni
+        if: failure()
+        run: |
+          grep -E "error|Error|undefined reference" registro.txt | head -8 | cut -c1-300 | while read -r r; do echo "::error::$NOME: $r"; done || true
+      - name: Cartella pronta e prova di fumo
+        run: |
+          d=decodium-$NOME
+          mkdir -p $d
+          cp "$(find decodium-build -name jt9.exe | head -1)" $d/nbmodes-decodium.exe
+          export PATH="$PWD/hamlib-prefix/bin:$PATH"
+          ldd $d/nbmodes-decodium.exe | awk '/\/ucrt64\/|hamlib-prefix/ {print $3}' | sort -u | xargs -r -I{} cp {} $d/
+          cp decodium-src/COPYING $d/COPYING.txt
+          printf 'Decodium 4.0 Core Shannon, GPLv3\n%s\ncommit %s\nCompilato da NBMODES-IC8TEM solo per la prova della voce 734\n' "$DEPOSITO" "$COMMIT" > $d/LEGGIMI.txt
+          res=$(objdump -p $d/nbmodes-decodium.exe | awk '/SizeOfStackReserve/ && !r {r=$2} END {print r}')
+          if [ "$((16#${res:-0}))" -ne 67108864 ]; then echo "::error::$NOME: riserva di stack $res, attesi 64 MB"; exit 1; fi
+          mkdir -p prova && cp samples/FT8/210703_133430.wav prova/ && cd prova
+          rc=0
+          timeout 180 ../$d/nbmodes-decodium.exe -8 -p 15 -d 3 210703_133430.wav > out.txt 2> err.txt || rc=$?
+          cat out.txt
+          n=$(grep -c '~' out.txt || true)
+          m=$(du -sm ../$d | cut -f1)
+          echo "::notice::Decodium $NOME: uscita $rc, $n righe sul campione FT8, cartella $m MB"
+          test "$rc" -eq 0
+      - uses: actions/upload-artifact@v7
+        with:
+          name: decodium-${{ matrix.nome }}-734
+          path: decodium-${{ matrix.nome }}
+          retention-days: 7
