@@ -112,6 +112,8 @@ public:
   int advanced_tab_index () const;   // voce 619: Avanzate cambia posto quando si aggiunge o si toglie una scheda
   void select_macros_tab ();   // IC8TEM-Claude (16/12, voce 427): scheda Macro (Strumenti › Macro MS ci arriva)
   void select_frequencies_tab ();   // NBMODES: link «bande» della fascia in alto
+  // voce 679: alla prossima apertura delle Impostazioni, la linguetta col riquadro di questo nome e il riquadro in vista
+  void select_box (QString const& object_name);
   // IC8TEM-Claude (4/12): alla prossima apertura delle Impostazioni parte la ricerca automatica del CAT
   void request_cat_auto_detect ();
   int exec ();

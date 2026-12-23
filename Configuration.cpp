@@ -1283,6 +1283,8 @@ private:
   nbm::CfgMore * nbm_more_ {nullptr};                // voce 526: chiavi NBM/ portate nelle linguette
   void nbm_more_build ();                            // voce 526: crea e colloca i controlli
   void nbm_more_ensure ();                           // voce 526: li crea alla prima apertura (non all'avvio)
+  QString nbm_pending_box_;                          // voce 679: riquadro da mostrare alla prossima apertura
+  void nbm_show_pending_box ();
   QCheckBox * nbm_tci_on_ {nullptr};                 // voce 526: NBM/TciServer (casella in Segnalazione)
   QSpinBox * nbm_rigctld_port_ {nullptr};            // voce 526: NBM/RigctldPort
   nbm::SettingsSearch * settings_search_ {nullptr};  // voce 233
@@ -1692,6 +1694,7 @@ void Configuration::select_tab (int index) {m_->ui_->configuration_tabs->setCurr
 int Configuration::advanced_tab_index () const {return m_->ui_->configuration_tabs->indexOf (m_->ui_->advanced_tab);}   // voce 619
 void Configuration::select_frequencies_tab () {m_->ui_->configuration_tabs->setCurrentWidget (m_->ui_->frequencies_tab);}
 void Configuration::select_macros_tab () {m_->ui_->configuration_tabs->setCurrentWidget (m_->ui_->tx_macros_tab);}   // voce 427
+void Configuration::select_box (QString const& object_name) {m_->nbm_pending_box_ = object_name;}   // voce 679
 int Configuration::exec () {return m_->exec ();}
 bool Configuration::is_active () const {return m_->isVisible ();}
 
@@ -3187,6 +3190,7 @@ void Configuration::impl::showEvent (QShowEvent * event)
   auto const nbm_theme = (QStandardPaths::isTestModeEnabled () && !qEnvironmentVariableIsSet ("NBM_TEST_GUI"))
     ? QStringLiteral ("WSJT-X classico") : settings_->value ("NBM/Theme", nbm::defaultThemeName ()).toString ();
   nbm_more_ensure ();   // voce 526: anche quando la finestra si mostra senza exec (prove, foto); prima della misura
+  nbm_show_pending_box ();   // voce 679: dopo i controlli della 526 (il riquadro del rotore nasce li')
   SettingsDialogLayout::applyStyle (*this, *ui_, nbm_theme);
   QDialog::showEvent (event);
   if (!event->spontaneous ())
@@ -6714,6 +6718,34 @@ void Configuration::impl::nbm_more_ensure ()
   if (settings_search_) settings_search_->invalidate ();
 }
 
+// IC8TEM-Claude (23/12, voce 679): le voci di menu che prima avevano una finestrella loro (rotore) aprono le Impostazioni
+// sul riquadro giusto: si sceglie la linguetta che lo contiene e, a finestra impaginata, lo si porta in vista
+void Configuration::impl::nbm_show_pending_box ()
+{
+  if (nbm_pending_box_.isEmpty ()) return;
+  auto * box = findChild<QWidget *> (nbm_pending_box_);
+  nbm_pending_box_.clear ();
+  if (!box) return;
+  auto * tabs = ui_->configuration_tabs;
+  for (int i = 0; i < tabs->count (); ++i)
+    if (tabs->widget (i)->isAncestorOf (box))
+      {
+        tabs->setCurrentIndex (i);
+        break;
+      }
+  QPointer<QWidget> const target {box};
+  QTimer::singleShot (0, this, [target] {
+      if (!target) return;
+      for (auto * p = target->parentWidget (); p; p = p->parentWidget ())
+        if (auto * area = qobject_cast<QScrollArea *> (p))
+          {
+            area->ensureWidgetVisible (target, 20, 20);
+            break;
+          }
+      if (auto * first = target->findChild<QCheckBox *> ()) first->setFocus (Qt::OtherFocusReason);
+    });
+}
+
 void Configuration::impl::nbm_more_build ()
 {
   nbm_more_ = new nbm::CfgMore {settings_, this};
@@ -6754,6 +6786,18 @@ void Configuration::impl::nbm_more_build ()
     full_row (ui_->gridLayout_25, alcw);
     full_row (ui_->gridLayout_25, pw);
     if (auto * box = take ("nbmExtrasAlcBox")) full_row (ui_->gridLayout_25, box);
+  }
+
+  // ---- 1b. Radio › Controllo CAT: AGC spento via CAT nei modi MS (voce 679) ----
+  // prima si accendeva solo dal pulsante del promemoria e non si spegneva piu' (solo nel .ini). Di serie spenta come
+  // prima: chi aggiorna non vede cambiare niente; chi aveva premuto il pulsante la trova gia' spuntata
+  {
+    auto * agc = m->check ("NBM/AgcAutoCat", false, tr ("AGC off via CAT in MS modes"),
+                           tr ("Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off "
+                               "(Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, "
+                               "unless «Don't show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder."));
+    if (auto * cat_layout = qobject_cast<QBoxLayout *> (ui_->CAT_control_group_box->layout ()))
+      cat_layout->insertWidget (cat_layout->indexOf (tci_agc_check_box_) + 1, agc);
   }
 
   // ---- 2. Frequenze: limiti TX per banda (NBM/TxLimits/<banda> = "basso alto" in Hz; vuoto = banda ADIF) ----

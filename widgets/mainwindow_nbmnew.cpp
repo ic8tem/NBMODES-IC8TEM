@@ -156,33 +156,10 @@ void MainWindow::nbmSetupNewFeatures ()
   {
     auto * a = new QAction {tr ("Rotator (rotctld)…"), this};
     a->setObjectName (QStringLiteral ("nbmActRotator"));   // IC8TEM-Claude (5/12, menu ad albero)
-    a->setToolTip (tr ("Click a decode to turn the antenna to its azimuth (Hamlib rotctld). Set the server here."));
-    connect (a, &QAction::triggered, this, [this] {
-        bool ok = false;
-        // IC8TEM-Claude (16/12, voce 428): prima si sceglie il protocollo (di serie PstRotator, porta 12040); prima
-        // la finestrella chiedeva solo l'indirizzo «rotctld» con la porta 4533 anche per PstRotator
-        QStringList const protos {tr ("PstRotator (UDP)"), tr ("Hamlib rotctld (TCP)")};
-        bool const wasPst = m_nbmRotator->protocol () == nbm::Rotator::PstRotatorUdp;
-        auto const proto = QInputDialog::getItem (this, tr ("Rotator (rotctld)"), tr ("Protocol:"), protos, wasPst ? 0 : 1, false, &ok);
-        if (!ok) return;
-        bool const pst = proto == protos.first ();
-        QString const defPort = pst ? QStringLiteral ("12040") : QStringLiteral ("4533");
-        auto const cur = m_settings->value ("NBM/Rotor/Host", "127.0.0.1").toString () + ":"
-          + (pst == wasPst ? m_settings->value ("NBM/Rotor/Port", defPort).toString () : defPort);
-        auto const text = QInputDialog::getText (this, tr ("Rotator (rotctld)"),
-          tr ("Rotator address (host:port), empty to turn the rotator off:"), QLineEdit::Normal, cur, &ok);
-        if (!ok) return;
-        if (text.trimmed ().isEmpty ()) {m_settings->setValue ("NBM/Rotor/On", false); showStatusMessage (tr ("Rotator off")); return;}
-        auto const parts = text.split (':');
-        m_settings->setValue ("NBM/Rotor/Proto", pst ? QStringLiteral ("pst") : QStringLiteral ("rotctld"));
-        m_nbmRotator->setProtocol (pst ? nbm::Rotator::PstRotatorUdp : nbm::Rotator::Rotctld);
-        m_settings->setValue ("NBM/Rotor/Host", parts.value (0).trimmed ());
-        m_settings->setValue ("NBM/Rotor/Port", parts.value (1, defPort).toUInt ());
-        m_settings->setValue ("NBM/Rotor/On", true);
-        m_nbmRotator->setServer (parts.value (0).trimmed (), quint16 (parts.value (1, defPort).toUInt ()));
-        m_nbmRotator->poll ();
-        showStatusMessage (tr ("Rotator: %1").arg (text.trimmed ()));
-      });
+    a->setToolTip (tr ("Double click a decode to turn the antenna to its azimuth. Opens Settings › Extras › Rotator."));
+    // IC8TEM-Claude (23/12, voce 679): protocollo, indirizzo e porta nel riquadro «Rotore» delle Impostazioni (prima due
+    // finestrelle con le stesse chiavi; la casella «acceso» prende il posto dell'indirizzo vuoto)
+    connect (a, &QAction::triggered, this, &MainWindow::nbmOpenRotorSettings);
     if (auto * m = menu_of (ui->actionAstronomical_data)) m->addAction (a);
   }
   nbmSetupMsHot ();   // voce 403: HOT A/B al rotore nei modi MS, subito dopo la voce del rotore
@@ -367,6 +344,14 @@ void MainWindow::nbmTropoObserve (QString const& call, QString const& grid, QStr
 
 // finestra N7: tabella di chi mi sente, aggiornata ogni 5 minuti
 // IC8TEM-Claude (16/12, voce 428, IZ0JNY): finestra «Stazione». Nasce al primo clic; a finestra chiusa non c'e'
+// voce 679: una strada sola per le scelte del rotore. Passa da File › Impostazioni (con il rinvio a fine periodo che
+// protegge la decodifica); le chiavi cambiate le applica nbmV526Apply (protocollo, server, HOT, finestra Stazione)
+void MainWindow::nbmOpenRotorSettings ()
+{
+  m_config.select_box (QStringLiteral ("nbmRotorGroup"));
+  ui->actionSettings->trigger ();
+}
+
 // nessun timer e nbmStationFeed () esce subito (solo il controllo del puntatore)
 void MainWindow::nbmStationOpen ()
 {

@@ -2230,7 +2230,6 @@ private:
   bool nbmHotFor (QString const& hisGrid, nbm::hot::Result * r, nbm::hot::Options const* opt = nullptr) const;
   int nbmRotorTarget (int directAz, QString const& hisGrid, QString * note) const;
   void nbmSetupMsHot ();
-  void nbmShowHotOptions ();
   QString nbmHotStatusFields () const;   // IC8TEM 16/12: «Azimut HOT nel file di stato»
   // IC8TEM 17/12 (verifica 451, R5-6): «No, solo a inizio sked»; HOT del DX in corso con il lato fissato all'inizio
   bool nbmHotForDx (nbm::hot::Result * r) const;
@@ -2255,6 +2254,7 @@ private:
   // IC8TEM-Claude (16/12, voce 428): finestra «Stazione» (rotore e wattmetro), creata alla prima apertura
   QPointer<nbm::StationWindow> m_nbmStationWin;
   unsigned m_nbmStationTicks {0};
+  void nbmOpenRotorSettings ();   // voce 679: Impostazioni › Varie, riquadro «Rotore» (voci del rotore e finestra Stazione)
   void nbmStationOpen ();
   void nbmStationRefresh ();
   void nbmStationFeed (Transceiver::TransceiverState const& s);
