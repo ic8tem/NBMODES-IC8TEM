@@ -39527,8 +39527,8 @@ Meu sufixo = %O   Sufixo dele = %H   Numeral separador + meu sufixo = %SO   Nume
         <translation>Usa o log de outro programa para o já trabalhado: o arquivo é apenas lido, nada é copiado.</translation>
     </message>
     <message>
-        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
-        <translation>Só Q65: lê mais sinais fracos com pouco alargamento Doppler quando os indicativos não são conhecidos de antemão. As linhas lidas assim têm a marca (B). Usa um pouco mais de CPU.</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Só Q65: lê mais sinais fracos com pouco alargamento Doppler e indicativos não conhecidos antes, marcados (B). Usa um pouco mais de CPU.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

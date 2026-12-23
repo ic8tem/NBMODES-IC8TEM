@@ -40831,8 +40831,8 @@ Mi sufijo = %O   Su sufijo = %H   Número separador + mi sufijo = %SO   Número 
         <translation>Usa el log de otro programa para lo ya trabajado: el archivo solo se lee, no se copia nada.</translation>
     </message>
     <message>
-        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
-        <translation>Solo Q65: lee más señales débiles con poco ensanchamiento Doppler cuando los indicativos no se conocen de antemano. Las líneas leídas así llevan la marca (B). Usa un poco más de CPU.</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Solo Q65: lee más señales débiles con poco ensanchamiento Doppler e indicativos no conocidos de antemano, marcadas (B). Usa un poco más de CPU.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

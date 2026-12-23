@@ -39504,8 +39504,8 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
         <translation>Koristi dnevnik drugog programa za već odrađeno: datoteka se samo čita, ništa se ne kopira.</translation>
     </message>
     <message>
-        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
-        <translation>Samo Q65: čita više slabih signala s malim Dopplerovim širenjem kada pozivni znakovi nisu unaprijed poznati. Tako pročitani redovi označeni su s (B). Troši malo više CPU-a.</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Samo Q65: čita više slabih signala s malim Dopplerovim širenjem i unaprijed nepoznatim pozivnim znakovima, označeni (B). Troši malo više CPU-a.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

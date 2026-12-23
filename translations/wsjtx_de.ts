@@ -39950,8 +39950,8 @@ Mein Suffix = %O   Sein Suffix = %H   Trennziffer + mein Suffix = %SO   Trennzif
         <translation>Nutzt das Log eines anderen Programms für «bereits gearbeitet»: Die Datei wird nur gelesen, nichts wird kopiert.</translation>
     </message>
     <message>
-        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
-        <translation>Nur Q65: liest mehr schwache Signale mit geringer Doppler-Verbreiterung, wenn die Rufzeichen nicht vorab bekannt sind. So gelesene Zeilen sind mit (B) markiert. Braucht etwas mehr CPU.</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Nur Q65: liest mehr schwache Signale mit geringer Doppler-Verbreiterung und vorab unbekannten Rufzeichen, markiert mit (B). Braucht etwas mehr CPU.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

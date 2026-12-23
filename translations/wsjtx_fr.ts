@@ -39495,8 +39495,8 @@ Mon suffixe = %O   Son suffixe = %H   Chiffre séparateur + mon suffixe = %SO   
         <translation>Utilise le journal d&apos;un autre programme pour le déjà contacté : le fichier est seulement lu, rien n&apos;est copié.</translation>
     </message>
     <message>
-        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
-        <translation>Q65 seulement : lit davantage de signaux faibles à faible étalement Doppler quand les indicatifs ne sont pas connus à l&apos;avance. Les lignes lues ainsi portent la marque (B). Utilise un peu plus de CPU.</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Q65 seulement : lit plus de signaux faibles à faible étalement Doppler et indicatifs inconnus à l&apos;avance, marqués (B). Un peu plus de CPU.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

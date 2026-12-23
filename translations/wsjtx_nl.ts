@@ -27693,8 +27693,8 @@ Bestand › Instellingen › Frequenties (klik hier om het te openen).</translat
         <translation>De laatste 20 korte meldingen met hun tijd: gelogde QSO&apos;s, weigeringen, fouten.</translation>
     </message>
     <message>
-        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
-        <translation>Alleen Q65: leest meer zwakke signalen met weinig Dopplerspreiding als de roepnamen niet vooraf bekend zijn. Zo gelezen regels zijn gemarkeerd met (B). Gebruikt iets meer CPU.</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Alleen Q65: leest meer zwakke signalen met weinig Dopplerspreiding en vooraf onbekende roepnamen, gemarkeerd (B). Gebruikt iets meer CPU.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

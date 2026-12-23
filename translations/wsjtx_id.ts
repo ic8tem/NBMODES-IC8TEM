@@ -27689,8 +27689,8 @@ File › Pengaturan › Frekuensi (klik di sini untuk membukanya).</translation>
         <translation>20 pemberitahuan singkat terakhir beserta waktunya: QSO tercatat, penolakan, kesalahan.</translation>
     </message>
     <message>
-        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
-        <translation>Hanya Q65: membaca lebih banyak sinyal lemah dengan sebaran Doppler kecil bila callsign tidak diketahui sebelumnya. Baris yang dibaca dengan cara ini ditandai (B). Memakai CPU sedikit lebih banyak.</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Hanya Q65: membaca lebih banyak sinyal lemah dengan sebaran Doppler kecil dan callsign yang belum diketahui, ditandai (B). CPU sedikit lebih banyak.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

@@ -27697,8 +27697,8 @@ Súbor › Nastavenia › Frekvencie (kliknutím ich otvoríte).</translation>
         <translation>Posledných 20 krátkych oznámení s časom: zalogované QSO, odmietnutia, chyby.</translation>
     </message>
     <message>
-        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
-        <translation>Iba Q65: prečíta viac slabých signálov s malým Dopplerovým rozšírením, keď značky nie sú vopred známe. Takto prečítané riadky sú označené (B). Zaberie trochu viac CPU.</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Iba Q65: prečíta viac slabých signálov s malým Dopplerovým rozšírením a vopred neznámymi značkami, označené (B). Zaberie trochu viac CPU.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

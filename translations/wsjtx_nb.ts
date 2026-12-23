@@ -27693,8 +27693,8 @@ Fil › Innstillinger › Frekvenser (klikk her for å åpne det).</translation>
         <translation>De siste 20 korte varslene med klokkeslett: loggførte QSO-er, avslag, feil.</translation>
     </message>
     <message>
-        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
-        <translation>Bare Q65: leser flere svake signaler med liten Doppler-spredning når kallesignalene ikke er kjent på forhånd. Linjer lest på denne måten er merket (B). Bruker litt mer CPU.</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Bare Q65: leser flere svake signaler med liten Doppler-spredning og kallesignaler som ikke er kjent på forhånd, merket (B). Bruker litt mer CPU.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

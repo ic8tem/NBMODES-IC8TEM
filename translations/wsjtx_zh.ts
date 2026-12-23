@@ -40499,8 +40499,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>用另一程序的日志判断是否通联过：文件只读，不复制任何内容。</translation>
     </message>
     <message>
-        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
-        <translation>仅 Q65：当事先不知道呼号时，可读出更多多普勒展宽较小的弱信号。以此方式读出的行标有 (B)。会稍多占用 CPU。</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>仅 Q65：读出更多多普勒展宽较小且事先不知道呼号的弱信号，并标上 (B)。会稍多占用 CPU。</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

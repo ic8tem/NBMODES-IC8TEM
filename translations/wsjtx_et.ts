@@ -39509,8 +39509,8 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
         <translation>Kasutab teise programmi logi «varem töötatud» jaoks: faili ainult loetakse, midagi ei kopeerita.</translation>
     </message>
     <message>
-        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
-        <translation>Ainult Q65: loeb rohkem väikese Doppleri hajumisega nõrku signaale, kui kutsungid pole ette teada. Nii loetud read on märgitud (B). Kasutab veidi rohkem protsessorit.</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Ainult Q65: loeb rohkem väikese Doppleri hajumisega ja ette teadmata kutsungitega nõrku signaale, märgitud (B). Kasutab veidi rohkem protsessorit.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

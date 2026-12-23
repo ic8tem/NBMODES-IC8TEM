@@ -39641,8 +39641,8 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
         <translation>Egy másik program naplóját használja a «korábban forgalmazott» jelzéshez: a fájlt csak olvassa, semmit sem másol.</translation>
     </message>
     <message>
-        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
-        <translation>Csak Q65: több gyenge, kis Doppler-szórású jelet olvas ki, ha a hívójelek előre nem ismertek. Az így kiolvasott sorok jele (B). Kicsit több CPU-t használ.</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Csak Q65: több gyenge, kis Doppler-szórású, előre nem ismert hívójelű jelet olvas ki, (B) jelöléssel. Kicsit több CPU-t használ.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

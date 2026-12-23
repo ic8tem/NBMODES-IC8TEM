@@ -27689,8 +27689,8 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>최근의 짧은 알림 20개를 시각과 함께 표시합니다: 기록된 QSO, 거부, 오류.</translation>
     </message>
     <message>
-        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
-        <translation>Q65 전용: 콜사인을 미리 알 수 없을 때 도플러 확산이 작은 약한 신호를 더 많이 읽습니다. 이렇게 읽은 줄에는 (B)가 표시됩니다. CPU를 조금 더 사용합니다.</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Q65 전용: 도플러 확산이 작고 콜사인을 미리 알 수 없는 약한 신호를 더 많이 읽어 (B)로 표시합니다. CPU를 조금 더 사용합니다.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

@@ -27693,8 +27693,8 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>Οι τελευταίες 20 σύντομες ειδοποιήσεις με την ώρα τους: καταγεγραμμένα QSO, απορρίψεις, σφάλματα.</translation>
     </message>
     <message>
-        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
-        <translation>Μόνο Q65: διαβάζει περισσότερα ασθενή σήματα με μικρή διεύρυνση Doppler όταν τα σήματα κλήσης δεν είναι γνωστά εκ των προτέρων. Οι γραμμές που διαβάζονται έτσι σημειώνονται με (B). Χρησιμοποιεί λίγο περισσότερη CPU.</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Μόνο Q65: διαβάζει περισσότερα ασθενή σήματα με μικρή διεύρυνση Doppler και άγνωστα από πριν σήματα κλήσης, με σήμανση (B). Λίγο περισσότερη CPU.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

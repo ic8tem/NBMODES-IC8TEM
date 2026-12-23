@@ -40224,8 +40224,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>以另一程式的日誌判斷是否通聯過：檔案僅供讀取，不複製任何內容。</translation>
     </message>
     <message>
-        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
-        <translation>僅 Q65:事先不知道呼號時,可讀出更多都卜勒展寬較小的微弱訊號。以此方式讀出的行會標示 (B)。會稍微多用一些 CPU。</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>僅 Q65:讀出更多都卜勒展寬較小且事先不知道呼號的微弱訊號,並標上 (B)。會稍微多用一些 CPU。</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

@@ -27693,8 +27693,8 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>20 ההודעות הקצרות האחרונות עם השעה שלהן: QSO שנרשמו, דחיות, שגיאות.</translation>
     </message>
     <message>
-        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
-        <translation>Q65 בלבד: קורא יותר אותות חלשים עם פיזור דופלר קטן כאשר אותות הקריאה אינם ידועים מראש. שורות שנקראו כך מסומנות ב-(B). משתמש במעט יותר CPU.</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Q65 בלבד: קורא יותר אותות חלשים עם פיזור דופלר קטן ואותות קריאה שאינם ידועים מראש, מסומנים (B). משתמש במעט יותר CPU.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

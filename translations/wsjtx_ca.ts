@@ -39925,8 +39925,8 @@ El meu sufix = %O   El seu sufix = %H   Numeral separador + el meu sufix = %SO  
         <translation>Fa servir el log d&apos;un altre programa per al ja treballat: el fitxer només es llegeix, no es copia res.</translation>
     </message>
     <message>
-        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
-        <translation>Només Q65: llegeix més senyals febles amb poc eixamplament Doppler quan els indicatius no es coneixen per endavant. Les línies llegides així porten la marca (B). Fa servir una mica més de CPU.</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Només Q65: llegeix més senyals febles amb poc eixamplament Doppler i indicatius no coneguts abans, marcats (B). Fa servir una mica més de CPU.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

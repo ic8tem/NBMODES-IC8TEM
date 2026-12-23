@@ -40640,8 +40640,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>交信済みの判定に他のプログラムのログを使います: ファイルは読むだけで、何もコピーしません。</translation>
     </message>
     <message>
-        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
-        <translation>Q65 のみ: コールサインが事前に分からないとき、ドップラー広がりの小さい弱い信号をより多く読み取ります。この方法で読み取った行には (B) が付きます。CPU を少し多く使います。</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Q65 のみ: ドップラー広がりが小さく、コールサインが事前に分からない弱い信号をより多く読み取り、(B) を付けます。CPU を少し多く使います。</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

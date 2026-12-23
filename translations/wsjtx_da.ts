@@ -40775,8 +40775,8 @@ Mit suffiks = %O   Hans suffiks = %H   Adskillende tal + mit suffiks = %SO   Ads
         <translation>Bruger et andet programs log til «kørt før»: filen læses kun, intet kopieres.</translation>
     </message>
     <message>
-        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
-        <translation>Kun Q65: læser flere svage signaler med lille Doppler-spredning, når kaldesignalerne ikke er kendt på forhånd. Linjer læst på denne måde er mærket (B). Bruger lidt mere CPU.</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Kun Q65: læser flere svage signaler med lille Doppler-spredning og kaldesignaler, der ikke er kendt på forhånd, mærket (B). Bruger lidt mere CPU.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

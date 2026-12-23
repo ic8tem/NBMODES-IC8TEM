@@ -27693,8 +27693,8 @@ File › Settings › Frequencies سے آتی ہے (اسے کھولنے کے ل�
         <translation>آخری 20 مختصر اطلاعات، وقت کے ساتھ: لاگ کیے گئے QSO، انکار، خرابیاں۔</translation>
     </message>
     <message>
-        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
-        <translation>صرف Q65: جب کال سائن پہلے سے معلوم نہ ہوں تو کم ڈوپلر پھیلاؤ والے زیادہ کمزور سگنل پڑھتا ہے۔ اس طرح پڑھی گئی سطروں پر (B) کا نشان ہوتا ہے۔ CPU کا استعمال تھوڑا زیادہ ہوتا ہے۔</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>صرف Q65: کم ڈوپلر پھیلاؤ اور پہلے سے نامعلوم کال سائن والے زیادہ کمزور سگنل پڑھتا ہے، (B) کے نشان کے ساتھ۔ CPU کا استعمال تھوڑا زیادہ ہوتا ہے۔</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

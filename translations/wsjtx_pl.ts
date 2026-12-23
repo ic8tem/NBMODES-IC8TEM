@@ -40049,8 +40049,8 @@ Mój sufiks = %O   Jego sufiks = %H   Cyfra rozdzielająca + mój sufiks = %SO  
         <translation>Używa logu innego programu do śledzenia zrobionych: plik jest tylko odczytywany, nic nie jest kopiowane.</translation>
     </message>
     <message>
-        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
-        <translation>Tylko Q65: odczytuje więcej słabych sygnałów o małym rozproszeniu Dopplera, gdy znaki nie są znane z góry. Tak odczytane linie są oznaczone (B). Zużywa trochę więcej CPU.</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Tylko Q65: odczytuje więcej słabych sygnałów o małym rozproszeniu Dopplera i nieznanych z góry znakach, oznaczone (B). Zużywa trochę więcej CPU.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

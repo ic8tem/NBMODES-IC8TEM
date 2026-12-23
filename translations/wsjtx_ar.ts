@@ -27709,8 +27709,8 @@ File › Settings › Frequencies (click here to open it).</source>
         <translation>آخر 20 تنبيهاً قصيراً مع وقتها: اتصالات QSO المسجلة، حالات الرفض، الأخطاء.</translation>
     </message>
     <message>
-        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
-        <translation>Q65 فقط: يقرأ المزيد من الإشارات الضعيفة ذات انتشار دوبلر الصغير عندما لا تكون النداءات معروفة مسبقًا. الأسطر المقروءة بهذه الطريقة تحمل العلامة (B). يستهلك قدرًا أكبر قليلًا من المعالج.</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Q65 فقط: يقرأ المزيد من الإشارات الضعيفة ذات انتشار دوبلر الصغير والنداءات غير المعروفة مسبقًا، بالعلامة (B). يستهلك المعالج أكثر قليلًا.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

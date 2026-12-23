@@ -39474,8 +39474,8 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <translation>Daha önce çalışılanlar için başka bir programın logunu kullanır: dosya yalnızca okunur, hiçbir şey kopyalanmaz.</translation>
     </message>
     <message>
-        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
-        <translation>Yalnızca Q65: çağrı işaretleri önceden bilinmediğinde, Doppler yayılması az olan daha çok zayıf sinyali okur. Böyle okunan satırlar (B) ile işaretlenir. Biraz daha fazla CPU kullanır.</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Yalnızca Q65: Doppler yayılması az ve çağrı işaretleri önceden bilinmeyen daha çok zayıf sinyali okur, (B) ile işaretler. Biraz daha çok CPU kullanır.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

@@ -39382,8 +39382,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>Використовує журнал іншої програми для обліку спрацьованих: файл лише читається, нічого не копіюється.</translation>
     </message>
     <message>
-        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
-        <translation>Лише Q65: читає більше слабких сигналів із малим доплерівським розширенням, коли позивні заздалегідь невідомі. Прочитані так рядки позначені (B). Трохи більше навантажує процесор.</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Лише Q65: читає більше слабких сигналів із малим доплерівським розширенням і заздалегідь невідомими позивними, з позначкою (B). Трохи більше CPU.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

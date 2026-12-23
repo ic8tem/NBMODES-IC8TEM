@@ -39201,8 +39201,8 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
         <translation>Izmanto citas programmas žurnālu «jau nostrādāts» noteikšanai: fails tiek tikai lasīts, nekas netiek kopēts.</translation>
     </message>
     <message>
-        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
-        <translation>Tikai Q65: nolasa vairāk vāju signālu ar mazu Doplera izkliedi, ja izsaukuma signāli nav iepriekš zināmi. Šādi nolasītās rindas ir atzīmētas ar (B). Patērē nedaudz vairāk CPU.</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Tikai Q65: nolasa vairāk vāju signālu ar mazu Doplera izkliedi un iepriekš nezināmiem izsaukuma signāliem, atzīmēti (B). Patērē nedaudz vairāk CPU.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

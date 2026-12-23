@@ -27693,8 +27693,8 @@ Skrá › Stillingar › Tíðnir (smelltu hér til að opna það).</translatio
         <translation>Síðustu 20 stuttu tilkynningarnar með tíma: skráð QSO, hafnanir, villur.</translation>
     </message>
     <message>
-        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
-        <translation>Aðeins Q65: les fleiri veik merki með litla Doppler-dreifingu þegar kallmerkin eru ekki þekkt fyrir fram. Línur sem lesnar eru svona eru merktar (B). Notar aðeins meiri örgjörva.</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Aðeins Q65: les fleiri veik merki með litla Doppler-dreifingu og kallmerki sem eru ekki þekkt fyrir fram, merkt (B). Notar aðeins meiri örgjörva.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

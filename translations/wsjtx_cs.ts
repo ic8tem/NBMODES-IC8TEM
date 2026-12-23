@@ -27697,8 +27697,8 @@ Soubor › Nastavení › Frekvence (kliknutím sem je otevřete).</translation>
         <translation>Posledních 20 krátkých upozornění s časem: zapsaná QSO, odmítnutí, chyby.</translation>
     </message>
     <message>
-        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
-        <translation>Pouze Q65: přečte více slabých signálů s malým Dopplerovým rozšířením, když značky nejsou předem známé. Takto přečtené řádky jsou označeny (B). Zabere trochu více CPU.</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Pouze Q65: přečte více slabých signálů s malým Dopplerovým rozšířením a předem neznámými značkami, označené (B). Zabere trochu více CPU.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

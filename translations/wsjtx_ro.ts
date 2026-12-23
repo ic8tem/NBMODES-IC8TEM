@@ -27697,8 +27697,8 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
         <translation>Ultimele 20 de notificări scurte, cu ora lor: QSO-uri înregistrate, refuzuri, erori.</translation>
     </message>
     <message>
-        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
-        <translation>Doar Q65: citește mai multe semnale slabe cu lărgire Doppler mică atunci când indicativele nu sunt cunoscute dinainte. Liniile citite astfel sunt marcate cu (B). Folosește puțin mai mult CPU.</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Doar Q65: citește mai multe semnale slabe cu lărgire Doppler mică și indicative necunoscute dinainte, marcate (B). Folosește puțin mai mult CPU.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>

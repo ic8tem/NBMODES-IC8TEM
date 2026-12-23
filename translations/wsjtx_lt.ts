@@ -27697,8 +27697,8 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
         <translation>Paskutiniai 20 trumpų pranešimų su laiku: įrašyti QSO, atmetimai, klaidos.</translation>
     </message>
     <message>
-        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
-        <translation>Tik Q65: perskaito daugiau silpnų signalų su mažu Doplerio išplitimu, kai šaukiniai iš anksto nežinomi. Taip perskaitytos eilutės pažymėtos (B). Naudoja šiek tiek daugiau procesoriaus.</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Tik Q65: perskaito daugiau silpnų signalų su mažu Doplerio išplitimu ir iš anksto nežinomais šaukiniais, pažymėti (B). Naudoja kiek daugiau CPU.</translation>
     </message>
     <message>
         <source>Goes back to the settings of one of the last 7 days.</source>
