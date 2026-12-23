@@ -36,23 +36,27 @@ WSJT-X, JTDX and MSHV</a></li>
 id="toc-self-adaptation-nbmodes-adjusts-itself-to-your-pc"><span
 class="toc-section-number">1.3</span> Self-adaptation: NBMODES adjusts
 itself to your PC</a></li>
+<li><a href="#cpu-gpu-and-ram-optimizations"
+id="toc-cpu-gpu-and-ram-optimizations"><span
+class="toc-section-number">1.4</span> CPU, GPU and RAM
+optimizations</a></li>
 <li><a href="#where-the-code-comes-from-who-did-what"
 id="toc-where-the-code-comes-from-who-did-what"><span
-class="toc-section-number">1.4</span> Where the code comes from (who did
+class="toc-section-number">1.5</span> Where the code comes from (who did
 what)</a></li>
 <li><a href="#system-requirements" id="toc-system-requirements"><span
-class="toc-section-number">1.5</span> System requirements</a></li>
+class="toc-section-number">1.6</span> System requirements</a></li>
 <li><a href="#the-manual-inside-the-program"
 id="toc-the-manual-inside-the-program"><span
-class="toc-section-number">1.6</span> The manual inside the
+class="toc-section-number">1.7</span> The manual inside the
 program</a></li>
 <li><a href="#language-and-command-names"
 id="toc-language-and-command-names"><span
-class="toc-section-number">1.7</span> Language and command
+class="toc-section-number">1.8</span> Language and command
 names</a></li>
 <li><a href="#how-to-read-the-what-is-new-chapters"
 id="toc-how-to-read-the-what-is-new-chapters"><span
-class="toc-section-number">1.8</span> How to read the «What is new»
+class="toc-section-number">1.9</span> How to read the «What is new»
 chapters</a></li>
 </ul></li>
 <li><a href="#what-is-new-in-1.13.0"
@@ -1099,8 +1103,208 @@ idea: the decodes would arrive late.</p>
 crowded band, a few weak signals may be lost. In return the decodes
 arrive in time to answer. The steps and the messages you see are
 explained in «Slow PCs: the decoder adapts by itself».</p>
+<h2 id="cpu-gpu-and-ram-optimizations"><a name="cpu-gpu-and-ram-optimizations"></a><span
+class="header-section-number">1.4</span> CPU, GPU and RAM
+optimizations</h2>
+<p>NBMODES-IC8TEM is designed for old PCs too: Windows 7, 4 GB of RAM, 2
+cores. These are the optimizations measured from 1.9.0 to 1.13.0.</p>
+<h3 id="cpu"><a name="cpu"></a><span class="header-section-number">1.4.1</span> CPU</h3>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Version</th>
+<th>What</th>
+<th>Before → after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.9.0</td>
+<td>MSK144 idle with the MS display</td>
+<td>20.8 → 7.9% of one core</td>
+</tr>
+<tr>
+<td>1.9.0</td>
+<td>JT6M with real audio</td>
+<td>111 → 9.7% of one core</td>
+</tr>
+<tr>
+<td>1.10.0</td>
+<td>Window idle</td>
+<td>1.9 → 1.65% of one core</td>
+</tr>
+<tr>
+<td>1.10.0</td>
+<td>Window in FT8 with audio</td>
+<td>8.3 → 8.0% of one core</td>
+</tr>
+<tr>
+<td>1.11.0</td>
+<td>Start-up with a CALL3.TXT of 1.3 million lines</td>
+<td>18.4 → 5.2 s of CPU</td>
+</tr>
+<tr>
+<td>1.12.0</td>
+<td>Decoder files, rewritten only when they change</td>
+<td>−88% of the time</td>
+</tr>
+<tr>
+<td>1.12.0</td>
+<td>Decoder timer</td>
+<td>−93% per call</td>
+</tr>
+<tr>
+<td>1.13.0</td>
+<td>MSHV engine in FT8, same lines found</td>
+<td>55.0 → 38.2 s (−31%)</td>
+</tr>
+<tr>
+<td>1.13.0</td>
+<td>Decodium turned off by itself when it adds nothing</td>
+<td>−95% of its time, 0.2% of lines lost</td>
+</tr>
+<tr>
+<td>1.13.0</td>
+<td>New line with a full Band Activity panel</td>
+<td>8.8 → 0.9 ms</td>
+</tr>
+<tr>
+<td>1.13.0</td>
+<td>Program start-up</td>
+<td>20.4 → 15.6 s of CPU</td>
+</tr>
+</tbody>
+</table>
+<h3 id="gpu-and-waterfall"><a name="gpu-and-waterfall"></a><span
+class="header-section-number">1.4.2</span> GPU and waterfall</h3>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Version</th>
+<th>What</th>
+<th>Before → after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.9.0</td>
+<td>Below 6 GB of RAM the processor draws the waterfall</td>
+<td>the graphics card is no longer needed</td>
+</tr>
+<tr>
+<td>1.11.0</td>
+<td>Graphics card detected at start-up</td>
+<td>0.7-0.9 s → 12-14 ms</td>
+</tr>
+<tr>
+<td>1.11.0</td>
+<td>Graphics driver that leaks memory (case study)</td>
+<td>the processor takes over the waterfall by itself</td>
+</tr>
+<tr>
+<td>1.12.0</td>
+<td>Mouse over a waterfall drawn by the processor</td>
+<td>about 1.5 → 0.04 ms (−97%)</td>
+</tr>
+<tr>
+<td>1.13.0</td>
+<td>Full redraw of the waterfall</td>
+<td>440-960 → 63 ms</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ram"><a name="ram"></a><span class="header-section-number">1.4.3</span> RAM</h3>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>What</th>
+<th>Before → after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.9.0</td>
+<td>MSK144 and JT6M</td>
+<td>about −63 MB</td>
+</tr>
+<tr>
+<td>1.10.0</td>
+<td>Callsigns of the late decode pass</td>
+<td>about −120 MB</td>
+</tr>
+<tr>
+<td>1.10.0</td>
+<td>Callsign information with 50,000 QSOs</td>
+<td>26 → less than 1 MB</td>
+</tr>
+<tr>
+<td>1.11.0</td>
+<td>Window in FT8 (committed)</td>
+<td>336 → 257 MB</td>
+</tr>
+<tr>
+<td>1.11.0</td>
+<td>Lines in the panels on 4 GB PCs</td>
+<td>5000 → 2000 lines</td>
+</tr>
+<tr>
+<td>1.13.0</td>
+<td>Decoder waiting (committed)</td>
+<td>139 → 47 MB</td>
+</tr>
+<tr>
+<td>1.13.0</td>
+<td>Decoder working in FT8 (committed)</td>
+<td>257 → 163 MB</td>
+</tr>
+<tr>
+<td>1.13.0</td>
+<td>Window after the first TX (committed)</td>
+<td>221.7 → 170.4 MB</td>
+</tr>
+<tr>
+<td>1.13.0</td>
+<td>CALL3.TXT update, peak</td>
+<td>611 → 187 MB</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Case study.</strong> Windows PC with a 4-core processor, 8 GB
+of RAM and Intel UHD Graphics, running FT8. With the waterfall drawn by
+the graphics card, the driver leaked about 35 MB of memory per period,
+up to 5.8 GB committed. The same drawing stays stable on a PC with Intel
+HD 630. Since 1.11.0 NBMODES measures how fast memory grows: if it grows
+too fast, the processor takes over the waterfall and, in Automatic,
+NBMODES remembers it for 7 days.</p>
+<p><strong>How to read the table</strong></p>
+<ul>
+<li><strong>The rows do not add up.</strong> Each one is a separate
+test, in different conditions.</li>
+<li><strong>Committed memory</strong> is what the system reserves for
+the program. Where the table says “committed”, the RAM actually in use
+stayed almost the same.</li>
+<li><strong>Test PC.</strong> Measured on an Intel i7-7700, often
+limited to 2 cores and busy with other work: the ratio between before
+and after matters, not the number itself. They have not yet been
+repeated on a real Windows 7 PC with 4 GB.</li>
+<li><strong>One extra cost.</strong> Since 1.11.0 decoding goes up to
+4000 Hz, with about 11% more CPU in FT8. If the PC cannot keep up,
+NBMODES goes back to 3000 Hz by itself.</li>
+<li><strong>Decodium</strong> is only in the Windows packages.</li>
+</ul>
 <h2 id="where-the-code-comes-from-who-did-what"><a name="where-the-code-comes-from-who-did-what"></a><span
-class="header-section-number">1.4</span> Where the code comes from (who
+class="header-section-number">1.5</span> Where the code comes from (who
 did what)</h2>
 <p>NBMODES is built on the work of many radio amateurs. IC8TEM studied
 and compiled the source code of the programs below; from some of them he
@@ -1199,9 +1403,9 @@ ft8_lib was only used to check the superldpc LDPC tables</td>
 mostly with the help of Claude (Anthropic). In the source the new parts
 are marked <code>NBMODES-IC8TEM</code> or <code>IC8TEM</code>.</p>
 <h2 id="system-requirements"><a name="system-requirements"></a><span
-class="header-section-number">1.5</span> System requirements</h2>
+class="header-section-number">1.6</span> System requirements</h2>
 <h3 id="operating-system"><a name="operating-system"></a><span
-class="header-section-number">1.5.1</span> Operating system</h3>
+class="header-section-number">1.6.1</span> Operating system</h3>
 <table>
 <colgroup>
 <col width="33%" />
@@ -1246,7 +1450,7 @@ you before installing</td>
 6): the late phase works anyway with the other two sources, beta8 and
 MSHV.</p>
 </blockquote>
-<h3 id="computer"><a name="computer"></a><span class="header-section-number">1.5.2</span>
+<h3 id="computer"><a name="computer"></a><span class="header-section-number">1.6.2</span>
 Computer</h3>
 <ul>
 <li><strong>Processor</strong>: 2 cores are enough, even slow ones. With
@@ -1262,7 +1466,7 @@ digital modes. NBMODES checks it and warns you (chapter <strong>The main
 window</strong>).</li>
 </ul>
 <h3 id="radio-and-connections"><a name="radio-and-connections"></a><span
-class="header-section-number">1.5.3</span> Radio and connections</h3>
+class="header-section-number">1.6.3</span> Radio and connections</h3>
 <ul>
 <li>A radio with <strong>CAT</strong> (serial or USB port, Hamlib,
 native Icom/Kenwood/Yaesu CAT, TCI, Icom LAN), or without CAT, with PTT
@@ -1277,7 +1481,7 @@ on the radio.</li>
 clock, PSK Reporter, cluster, chat, updates and log upload.</li>
 </ul>
 <h3 id="tips-for-old-pcs"><a name="tips-for-old-pcs"></a><span
-class="header-section-number">1.5.4</span> Tips for old PCs</h3>
+class="header-section-number">1.6.4</span> Tips for old PCs</h3>
 <p>If your PC is like the one in the example (Windows 7, 4 GB, 2
 cores):</p>
 <ol style="list-style-type: decimal">
@@ -1309,7 +1513,7 @@ lose decodes instead of gaining them. The program notices and reduces
 the work by itself, but it is better to start from the default
 settings.</p>
 <h2 id="the-manual-inside-the-program"><a name="the-manual-inside-the-program"></a><span
-class="header-section-number">1.6</span> The manual inside the
+class="header-section-number">1.7</span> The manual inside the
 program</h2>
 <p>This manual also opens inside NBMODES, without internet, in a window
 that <strong>does not block the program</strong>: you can keep it open
@@ -1385,7 +1589,7 @@ reach it from the link above; with the <strong>Back</strong> button you
 return to this manual. Those topics are not repeated here.</p>
 </blockquote>
 <h2 id="language-and-command-names"><a name="language-and-command-names"></a><span
-class="header-section-number">1.7</span> Language and command names</h2>
+class="header-section-number">1.8</span> Language and command names</h2>
 <p>In this manual commands are written as they appear in English:
 <em>Menu › Submenu › Item</em>. Example: <strong>File › Log ›
 Log…</strong> means: open the File menu, then the Log submenu, then
@@ -1428,7 +1632,7 @@ Slovak, Thai, Urdu) the original WSJT-X texts are also translated since
 English one.</li>
 </ul>
 <h2 id="how-to-read-the-what-is-new-chapters"><a name="how-to-read-the-what-is-new-chapters"></a><span
-class="header-section-number">1.8</span> How to read the «What is new»
+class="header-section-number">1.9</span> How to read the «What is new»
 chapters</h2>
 <p>The chapters that follow tell what changed version by version, from
 the newest to the oldest. For each new feature there is a short

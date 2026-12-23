@@ -36,22 +36,26 @@ e MSHV</a></li>
 id="toc-autoadattivita-nbmodes-si-regola-da-solo-sul-tuo-pc"><span
 class="toc-section-number">1.3</span> Autoadattività: NBMODES si regola
 da solo sul tuo PC</a></li>
+<li><a href="#ottimizzazioni-di-cpu-gpu-e-ram"
+id="toc-ottimizzazioni-di-cpu-gpu-e-ram"><span
+class="toc-section-number">1.4</span> Ottimizzazioni di CPU, GPU e
+RAM</a></li>
 <li><a href="#da-dove-viene-il-codice-chi-ha-fatto-cosa"
 id="toc-da-dove-viene-il-codice-chi-ha-fatto-cosa"><span
-class="toc-section-number">1.4</span> Da dove viene il codice (chi ha
+class="toc-section-number">1.5</span> Da dove viene il codice (chi ha
 fatto cosa)</a></li>
 <li><a href="#requisiti-di-sistema" id="toc-requisiti-di-sistema"><span
-class="toc-section-number">1.5</span> Requisiti di sistema</a></li>
+class="toc-section-number">1.6</span> Requisiti di sistema</a></li>
 <li><a href="#il-manuale-dentro-il-programma"
 id="toc-il-manuale-dentro-il-programma"><span
-class="toc-section-number">1.6</span> Il manuale dentro il
+class="toc-section-number">1.7</span> Il manuale dentro il
 programma</a></li>
 <li><a href="#lingua-e-nomi-dei-comandi"
 id="toc-lingua-e-nomi-dei-comandi"><span
-class="toc-section-number">1.7</span> Lingua e nomi dei comandi</a></li>
+class="toc-section-number">1.8</span> Lingua e nomi dei comandi</a></li>
 <li><a href="#come-leggere-le-novita"
 id="toc-come-leggere-le-novita"><span
-class="toc-section-number">1.8</span> Come leggere le novità</a></li>
+class="toc-section-number">1.9</span> Come leggere le novità</a></li>
 </ul></li>
 <li><a href="#novita-della-1.13.0" id="toc-novita-della-1.13.0"><span
 class="toc-section-number">2</span> Novità della 1.13.0</a>
@@ -1112,8 +1116,214 @@ conviene: le decodifiche arriverebbero tardi.</p>
 piena, qualche segnale debole si può perdere. In cambio le decodifiche
 arrivano in tempo per rispondere. I gradini e i messaggi che vedi sono
 spiegati in «PC lenti: il decoder si adatta da solo».</p>
+<h2 id="ottimizzazioni-di-cpu-gpu-e-ram"><a name="ottimizzazioni-di-cpu-gpu-e-ram"></a><span
+class="header-section-number">1.4</span> Ottimizzazioni di CPU, GPU e
+RAM</h2>
+<p>NBMODES-IC8TEM è pensato anche per PC vecchi: Windows 7, 4 GB di RAM,
+2 core. Queste sono le ottimizzazioni misurate dalla 1.9.0 alla
+1.13.0.</p>
+<h3 id="cpu"><a name="cpu"></a><span class="header-section-number">1.4.1</span> CPU</h3>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Versione</th>
+<th>Cosa</th>
+<th>Prima → dopo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.9.0</td>
+<td>MSK144 a riposo col display MS</td>
+<td>20,8 → 7,9% di un core</td>
+</tr>
+<tr>
+<td>1.9.0</td>
+<td>JT6M con audio vero</td>
+<td>111 → 9,7% di un core</td>
+</tr>
+<tr>
+<td>1.10.0</td>
+<td>Finestra a riposo</td>
+<td>1,9 → 1,65% di un core</td>
+</tr>
+<tr>
+<td>1.10.0</td>
+<td>Finestra in FT8 con audio</td>
+<td>8,3 → 8,0% di un core</td>
+</tr>
+<tr>
+<td>1.11.0</td>
+<td>Avvio con un CALL3.TXT da 1,3 milioni di righe</td>
+<td>18,4 → 5,2 s di CPU</td>
+</tr>
+<tr>
+<td>1.12.0</td>
+<td>File per il decoder, riscritti solo se cambiano</td>
+<td>−88% del tempo</td>
+</tr>
+<tr>
+<td>1.12.0</td>
+<td>Timer del decoder</td>
+<td>−93% a chiamata</td>
+</tr>
+<tr>
+<td>1.13.0</td>
+<td>Motore MSHV in FT8, stesse righe trovate</td>
+<td>55,0 → 38,2 s (−31%)</td>
+</tr>
+<tr>
+<td>1.13.0</td>
+<td>Decodium spento da solo se non contribuisce</td>
+<td>−95% del suo tempo, 0,2% di righe perse</td>
+</tr>
+<tr>
+<td>1.13.0</td>
+<td>Riga nuova con Attività di banda piena</td>
+<td>8,8 → 0,9 ms</td>
+</tr>
+<tr>
+<td>1.13.0</td>
+<td>Avvio del programma</td>
+<td>20,4 → 15,6 s di CPU</td>
+</tr>
+</tbody>
+</table>
+<h3 id="gpu-e-cascata"><a name="gpu-e-cascata"></a><span class="header-section-number">1.4.2</span>
+GPU e cascata</h3>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Versione</th>
+<th>Cosa</th>
+<th>Prima → dopo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.9.0</td>
+<td>Sotto i 6 GB di RAM la cascata passa al processore</td>
+<td>la scheda video non serve più</td>
+</tr>
+<tr>
+<td>1.11.0</td>
+<td>Scheda video riconosciuta all’avvio</td>
+<td>0,7-0,9 s → 12-14 ms</td>
+</tr>
+<tr>
+<td>1.11.0</td>
+<td>Driver della scheda video che perde memoria (caso studio)</td>
+<td>la cascata passa da sola al processore</td>
+</tr>
+<tr>
+<td>1.12.0</td>
+<td>Mouse sulla cascata disegnata dal processore</td>
+<td>circa 1,5 → 0,04 ms (−97%)</td>
+</tr>
+<tr>
+<td>1.13.0</td>
+<td>Ridisegno intero della cascata</td>
+<td>440-960 → 63 ms</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ram"><a name="ram"></a><span class="header-section-number">1.4.3</span> RAM</h3>
+<table>
+<colgroup>
+<col width="33%" />
+<col width="33%" />
+<col width="33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Versione</th>
+<th>Cosa</th>
+<th>Prima → dopo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.9.0</td>
+<td>MSK144 e JT6M</td>
+<td>circa −63 MB</td>
+</tr>
+<tr>
+<td>1.10.0</td>
+<td>Nominativi della fase tardiva</td>
+<td>circa −120 MB</td>
+</tr>
+<tr>
+<td>1.10.0</td>
+<td>Informazioni sul nominativo con 50.000 QSO</td>
+<td>26 → meno di 1 MB</td>
+</tr>
+<tr>
+<td>1.11.0</td>
+<td>Finestra in FT8 (impegnata)</td>
+<td>336 → 257 MB</td>
+</tr>
+<tr>
+<td>1.11.0</td>
+<td>Righe nei pannelli sui PC da 4 GB</td>
+<td>5000 → 2000 righe</td>
+</tr>
+<tr>
+<td>1.13.0</td>
+<td>Decoder in attesa (impegnata)</td>
+<td>139 → 47 MB</td>
+</tr>
+<tr>
+<td>1.13.0</td>
+<td>Decoder mentre lavora in FT8 (impegnata)</td>
+<td>257 → 163 MB</td>
+</tr>
+<tr>
+<td>1.13.0</td>
+<td>Finestra dopo la prima TX (impegnata)</td>
+<td>221,7 → 170,4 MB</td>
+</tr>
+<tr>
+<td>1.13.0</td>
+<td>Aggiornamento di CALL3.TXT, picco</td>
+<td>611 → 187 MB</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Caso studio.</strong> PC Windows con processore a 4 core, 8
+GB di RAM e grafica integrata Intel UHD Graphics, in FT8. Con la cascata
+disegnata dalla scheda video il driver perdeva circa 35 MB di memoria a
+periodo, fino a 5,8 GB impegnati. Lo stesso disegno, su un PC con Intel
+HD 630, resta stabile. Dalla 1.11.0 NBMODES misura quanto in fretta
+cresce la memoria: se cresce troppo passa la cascata al processore e, in
+Automatico, se lo ricorda per 7 giorni.</p>
+<p><strong>Come leggere la tabella</strong></p>
+<ul>
+<li><strong>Le righe non si sommano.</strong> Ognuna è una prova a sé,
+in condizioni diverse.</li>
+<li><strong>Memoria impegnata</strong> è quella che il sistema riserva
+al programma. Dove è scritto «impegnata», la RAM davvero in uso è
+rimasta quasi uguale.</li>
+<li><strong>PC di prova.</strong> Le misure sono fatte su un Intel
+i7-7700, spesso limitato a 2 core e carico di altri lavori: conta il
+rapporto fra prima e dopo, non il numero in sé. Su un vero PC con
+Windows 7 e 4 GB non sono ancora state fatte.</li>
+<li><strong>Un costo in più.</strong> Dalla 1.11.0 si decodifica fino a
+4000 Hz, con circa l’11% di CPU in più in FT8. Se il PC non ce la fa,
+NBMODES torna da solo a 3000 Hz.</li>
+<li><strong>Decodium</strong> è solo nei pacchetti per Windows.</li>
+</ul>
 <h2 id="da-dove-viene-il-codice-chi-ha-fatto-cosa"><a name="da-dove-viene-il-codice-chi-ha-fatto-cosa"></a><span
-class="header-section-number">1.4</span> Da dove viene il codice (chi ha
+class="header-section-number">1.5</span> Da dove viene il codice (chi ha
 fatto cosa)</h2>
 <p>NBMODES è costruito sul lavoro di molti radioamatori. IC8TEM ha
 studiato e compilato i sorgenti dei programmi qui sotto; da alcuni ha
@@ -1215,9 +1425,9 @@ gran parte con l’aiuto di Claude (Anthropic). Nel sorgente le parti
 nuove sono segnate <code>NBMODES-IC8TEM</code> o
 <code>IC8TEM</code>.</p>
 <h2 id="requisiti-di-sistema"><a name="requisiti-di-sistema"></a><span
-class="header-section-number">1.5</span> Requisiti di sistema</h2>
+class="header-section-number">1.6</span> Requisiti di sistema</h2>
 <h3 id="sistema-operativo"><a name="sistema-operativo"></a><span
-class="header-section-number">1.5.1</span> Sistema operativo</h3>
+class="header-section-number">1.6.1</span> Sistema operativo</h3>
 <table>
 <colgroup>
 <col width="33%" />
@@ -1261,7 +1471,7 @@ prima di installare</td>
 <p><strong>Su Windows 7 Decodium non parte</strong> (richiede Qt 6): la
 fase tardiva lavora lo stesso con le altre due fonti, beta8 e MSHV.</p>
 </blockquote>
-<h3 id="computer"><a name="computer"></a><span class="header-section-number">1.5.2</span>
+<h3 id="computer"><a name="computer"></a><span class="header-section-number">1.6.2</span>
 Computer</h3>
 <ul>
 <li><strong>Processore</strong>: bastano 2 core, anche lenti. Con 4 core
@@ -1277,7 +1487,7 @@ per tutti i modi digitali. NBMODES lo controlla e ti avvisa (capitolo
 <strong>La finestra principale</strong>).</li>
 </ul>
 <h3 id="radio-e-collegamenti"><a name="radio-e-collegamenti"></a><span
-class="header-section-number">1.5.3</span> Radio e collegamenti</h3>
+class="header-section-number">1.6.3</span> Radio e collegamenti</h3>
 <ul>
 <li>Una radio con <strong>CAT</strong> (porta seriale o USB, Hamlib, CAT
 nativo Icom/Kenwood/Yaesu, TCI, Icom LAN) oppure senza CAT, col solo PTT
@@ -1292,7 +1502,7 @@ resta sempre sulla radio.</li>
 NTP, PSK Reporter, cluster, chat, aggiornamenti e invio del log.</li>
 </ul>
 <h3 id="consigli-per-pc-vecchi"><a name="consigli-per-pc-vecchi"></a><span
-class="header-section-number">1.5.4</span> Consigli per PC vecchi</h3>
+class="header-section-number">1.6.4</span> Consigli per PC vecchi</h3>
 <p>Se il tuo PC è come quello dell’esempio (Windows 7, 4 GB, 2
 core):</p>
 <ol style="list-style-type: decimal">
@@ -1323,7 +1533,7 @@ finito, e si perdono decodifiche invece di guadagnarle. Il programma se
 ne accorge e riduce il lavoro da solo, ma conviene partire dalle
 impostazioni di serie.</p>
 <h2 id="il-manuale-dentro-il-programma"><a name="il-manuale-dentro-il-programma"></a><span
-class="header-section-number">1.6</span> Il manuale dentro il
+class="header-section-number">1.7</span> Il manuale dentro il
 programma</h2>
 <p>Questo manuale si apre anche dentro NBMODES, senza internet, in una
 finestra che <strong>non blocca il programma</strong>: puoi tenerla
@@ -1401,7 +1611,7 @@ arrivi dal collegamento qui sopra; col pulsante
 non si ripetono.</p>
 </blockquote>
 <h2 id="lingua-e-nomi-dei-comandi"><a name="lingua-e-nomi-dei-comandi"></a><span
-class="header-section-number">1.7</span> Lingua e nomi dei comandi</h2>
+class="header-section-number">1.8</span> Lingua e nomi dei comandi</h2>
 <p>In questo manuale i comandi sono scritti come appaiono in italiano:
 <em>Menu › Sottomenu › Voce</em>. Esempio: <strong>File › Log ›
 Log…</strong> vuol dire: apri il menu File, poi il sottomenu Log, poi
@@ -1443,7 +1653,7 @@ testi originali di WSJT-X; alcune finestre nuove di NBMODES restano in
 inglese, e il manuale è quello inglese.</li>
 </ul>
 <h2 id="come-leggere-le-novita"><a name="come-leggere-le-novita"></a><span
-class="header-section-number">1.8</span> Come leggere le novità</h2>
+class="header-section-number">1.9</span> Come leggere le novità</h2>
 <p>I capitoli che seguono raccontano cosa è cambiato versione per
 versione, dalla più nuova alla più vecchia. Per ogni novità c’è una
 spiegazione breve e il rimando al capitolo dove la funzione è descritta
