@@ -1686,7 +1686,7 @@ int main(int argc, char *argv[])
           st->setValue ("NBM/MultiAnswer/MaxSlots", 2);
           st->setValue ("NBM/MultiAnswer/Smsg", true);
 #endif
-          for (auto const * key : {"NBM/Late/On", "NBM/Late/Decodium", "NBM/Late/Mshv", "NBM/Ft8Activity",
+          for (auto const * key : {"NBM/Late/On", "NBM/Late/Mshv", "NBM/Ft8Activity",
                                    "NBM/Activity/On", "NBM/PskUnderline", "NBM/Rotor/On", "NBM/Upload/Qrz",
                                    "NBM/Upload/ClubLog", "NBM/AS/On", "NBM/Update/Enabled",
                                    "NBM/Cluster/Connected", "NBM/JtdxParallel", "NBM/Sdr/Enabled"})

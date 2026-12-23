@@ -8,7 +8,6 @@
 #include "widgets/NbmCpuLoadPage.hpp"     // voce 531: linguetta «CPU LOAD»
 #include "widgets/NbmCfgMore.hpp"        // voce 526: impostazioni NBMODES nelle linguette di WSJT-X
 #include "widgets/NbmFullProfiles.hpp"   // voce 650: chiave Wavelog di ogni profilo completo
-#include <QOperatingSystemVersion>       // voce 526: Decodium solo da Windows 10
 #include <memory>
 #include "widgets/NbmSettingsSearch.hpp"  // voce 233: «Cerca nelle impostazioni»
 #include "widgets/NbmQo100Page.hpp"   // IC8TEM-Claude (9/12, QO-100)
@@ -7117,14 +7116,6 @@ void Configuration::impl::nbm_more_build ()
       }
     f->addRow (m->check ("NBM/Late/Mshv", true, tr ("Late phase: MSHV engine"),
                          tr ("Used only with the late phase on (Decode menu). Off saves CPU on old PCs")));
-    auto * dec = m->check ("NBM/Late/Decodium", true, tr ("Late phase: Decodium engine"),
-                           tr ("Used only with the late phase on (Decode menu), on Windows 10 and later. Off saves CPU on old PCs"));
-#ifdef Q_OS_WIN
-    dec->setEnabled (QOperatingSystemVersion::current () >= QOperatingSystemVersion::Windows10);
-#else
-    dec->setEnabled (false);
-#endif
-    f->addRow (dec);
     ui_->formLayout_11->addRow (tr ("JT65: maximum decodes per period:"),
                                 m->combo ("NBM/Jt65MaxDecodes", 0, {{tr ("All"), 0}, {QStringLiteral ("4"), 4}, {QStringLiteral ("8"), 8},
                                                                      {QStringLiteral ("16"), 16}, {QStringLiteral ("32"), 32}},

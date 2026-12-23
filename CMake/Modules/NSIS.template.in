@@ -840,6 +840,14 @@ Section "-Core installation"
   ClearErrors
   Delete "$INSTDIR\bin\jt9stream.exe"
   IfErrors install_failed
+  ; IC8TEM-Claude (23/12, voce 757): il motore Decodium non c'e' piu'; chi aggiorna si ritrovava 150 MB inutili. Solo i
+  ; file che metteva l'installatore (niente RMDir /r); se uno resta, l'installazione va avanti lo stesso.
+  Delete "$INSTDIR\decodium\nbmodes-decodium.exe"
+  Delete "$INSTDIR\decodium\*.dll"
+  Delete "$INSTDIR\decodium\COPYING.txt"
+  Delete "$INSTDIR\decodium\LEGGIMI.txt"
+  RMDir "$INSTDIR\decodium"
+  ClearErrors
   Push "DisplayName"
   Push "@CPACK_NSIS_DISPLAY_NAME@"
   Call ConditionalAddToRegisty

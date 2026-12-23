@@ -1759,19 +1759,7 @@ private:
   qint64 m_nbmLateStartMs {0};
   QPointer<QProcess> m_nbmLateProc;
   QString m_nbmLateMode {"FT8"};
-  QPointer<QProcess> m_nbmLateDecProc;   // D10: jt9 di Decodium (IU8LMC, GPLv3), Qt6, in cartella separata
-  qint64 m_nbmLateDecStartMs {0};
-  int m_nbmLateDecSkip {0};
-  // voci 601 e 602, revisione: statici, valgono fino alla chiusura del programma (il cambio di configurazione rifa' la finestra)
-  static inline bool m_nbmLateDecStartSeen {false};   // voce 602: pausa di partenza gia' decisa
-  qint64 m_nbmStartupMs {0};            // voce 602: dal lancio del programma alla prima finestra disegnata
-  nbm::late::LateHour m_nbmLateHour;   // voce 516: periodi saltati e avvio dei processi, una riga all'ora
-  // IC8TEM-Claude (4/12, log IK0NHT): errori di fila di Decodium, Decodium spento per la sessione,
-  // stderr del primo errore gia' scritto nel registro
-  static inline nbm::late::DecodiumTrial m_nbmLateTrial;   // voce 601: quanto trova Decodium in questa sessione
-  int m_nbmLateDecFails {0};
-  bool m_nbmLateDecOff {false};
-  bool m_nbmLateDecErrTold {false};
+  nbm::late::LateHour m_nbmLateHour;   // voce 516: avvio del processo tardivo, una riga all'ora
   int m_nbmLateSkip {0};
   int m_nbmLatePeriods {0};
   int m_nbmLateAdded {0};
@@ -2432,11 +2420,6 @@ private:
   void nbmLateSnapshot (int samples = 0);
   void nbmLateMaybeStart ();
   void nbmLateFinished ();
-  bool nbmLateDecodiumDue () const;   // voce 516: Decodium in questo periodo serve?
-  int nbmLateMainLines () const;
-  bool nbmLateDecodiumOff () const;   // spento fino alla chiusura: errori, Windows vecchio, voce 601
-  void nbmLateDecodiumPass (QString const& utc, int own);   // voce 601
-  void nbmLateDecodiumMenu ();        // voce 601
   void nbmLateHourLog (bool closing);
   bool nbmLateAlreadySeen (QString const& msg) const;
   void nbmLateShutdown ();   // voce 559: ferma i decoder tardivi alla chiusura

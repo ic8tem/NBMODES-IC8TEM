@@ -34,7 +34,7 @@ namespace nbm
   };
 
   // il programma (per primo) e i suoi processi figli
-  // IC8TEM-Claude (4/12, risorse): figli = solo gli aiutanti di NBMODES (nbmodes-decoder, nbmodes-decodium,
+  // IC8TEM-Claude (4/12, risorse): figli = solo gli aiutanti di NBMODES (nbmodes-decoder,
   // nbmodes-wsprd, jt9, wsprd) o i processi nel Job Object dei decoder, e solo se nati dopo NBMODES (un pid
   // riusato di un processo più vecchio non conta). Restano fuori i programmi aperti con startDetached
   // (browser, powershell...), il cmd di user_hardware e SDRangel: non sono lavoro dei decoder di NBMODES
