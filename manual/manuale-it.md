@@ -1881,7 +1881,7 @@ a questo profilo** o con un doppio clic sul nome.
 | Radio, audio, SDR, cluster, server per gli altri programmi | si chiudono quelli di prima e si aprono quelli del profilo scelto |
 | Decodifiche in Attività di banda e Frequenza RX | restano (le ultime 1000 righe di ogni pannello); una riga col nome del profilo segna il cambio |
 | Doppio clic su una riga di prima del cambio | prende solo il nominativo e **non trasmette**: quella stazione la sentiva l'altra radio. Per lo stesso motivo il tasto destro non offre né la chiamata né lo spot |
-| Frequenza | con la stessa radio e lo stesso modo resta quella di adesso. Con un'altra radio o un altro modo succede come all'avvio del programma: la radio va sulla frequenza standard del modo, nella banda in cui si trova |
+| Frequenza | con la stessa radio e lo stesso modo resta quella di adesso. Con un'altra radio o un altro modo succede come all'avvio del programma: la radio va sulla frequenza standard del modo, nella banda in cui si trova; con la casella **Monitor returns to last used frequency** accesa va invece sull'ultima frequenza usata, se il modo è lo stesso dell'ultima volta |
 | Frequenza senza CAT | con la stessa scheda audio e lo stesso modo resta quella di adesso; se no vale l'ultima usata in quel profilo |
 | Nominativo e locatore | quelli del profilo scelto |
 | Sottoprofili («Nominativo e locatore») | l'elenco è uno solo per tutti; la spunta va su quello col nominativo del profilo scelto (se non c'è, si aggiunge) |
