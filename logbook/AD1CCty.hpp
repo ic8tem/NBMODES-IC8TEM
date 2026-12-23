@@ -61,6 +61,7 @@ public:
   ~AD1CCty ();
   Record lookup (QString const& call) const;
   QString version () const;
+  bool isCountryName (QString const& name) const;   // voce 685: nome di cty.dat o nome breve, maiuscole libere
   Q_SIGNAL void cty_loaded (QString const& version) const;
 
   QString findState (QString const& grid) const;   //NJ0A

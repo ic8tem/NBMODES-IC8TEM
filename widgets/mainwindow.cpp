@@ -31,6 +31,8 @@
 #include "NbmMaLogic.hpp"
 #include "NbmLogGuard.hpp"   // IC8TEM-Claude (9/12, voce 5 + V11): log all'RR73 e niente doppio log
 #include "NbmAddressedToMe.hpp"   // voce 643: dualLineForMe
+#include "NbmHoundLine.hpp"       // voce 683
+#include "logbook/NbmTerritory.hpp"   // voce 685
 #include "NbmGpu.hpp"
 #include "NbmTheme.hpp"
 #include "NbmStrips.hpp"
@@ -4841,13 +4843,10 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
   ctx.territory4 = m_config.Territory4();
   ctx.currentBand = nominalRxBand ();
   ctx.mode = m_mode;
-  ctx.pounce = pounce;
-  ctx.respondPolicy = autoRespondPolicy ();
   ctx.alwaysShown = (ctx.blacklisted || ctx.whitelisted) && nbmFilterAlwaysShown (decodedtext);   // voce 616
 
   auto filterResult = MessageFilterLogic::evaluateMSK144(decodedtext, ctx, &m_logBook);
   if (filterResult.filtered) filtered = true;
-  if (filterResult.resetPoints) m_autoRespondScores.reset();
   if (filterResult.shouldReturn) return;
 
   // IC8TEM-Claude (10/12, voce 145, IC8TEM: «l'esclusione dei filtri, ad esempio DL, OK, HB9 ecc., credo che non funzioni
@@ -5139,14 +5138,14 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
           ui->actionHighlightTerritory3->isChecked() or ui->actionHighlightTerritory4->isChecked()) {
         auto const& looked_up = m_logBook.countries ()->lookup (deCall);
         auto const entity_view = m_config.include_WAE_entities () ? AD1CCty::EntityView::WAE : AD1CCty::EntityView::DXCC;
-        auto const& countryName = looked_up.identity (entity_view).abbreviated_name;
-        if (ui->actionHighlightTerritory1->isChecked() && countryName.contains(m_config.Territory1())
+        auto const& country = looked_up.identity (entity_view);
+        if (ui->actionHighlightTerritory1->isChecked() && nbm::territoryMatches (m_config.Territory1 (), country.abbreviated_name, country.name)
             && (m_config.Territory1()!="") && !ui->cbBypass->isChecked()) ui->decodedTextBrowser->highlight_callsign(deCall, QColor(115,43,245), QColor(255,255,255), true);
-        if (ui->actionHighlightTerritory2->isChecked() && countryName.contains(m_config.Territory2())
+        if (ui->actionHighlightTerritory2->isChecked() && nbm::territoryMatches (m_config.Territory2 (), country.abbreviated_name, country.name)
             && (m_config.Territory2()!="") && !ui->cbBypass->isChecked()) ui->decodedTextBrowser->highlight_callsign(deCall, QColor(115,43,245), QColor(255,255,255), true);
-        if (ui->actionHighlightTerritory3->isChecked() && countryName.contains(m_config.Territory3())
+        if (ui->actionHighlightTerritory3->isChecked() && nbm::territoryMatches (m_config.Territory3 (), country.abbreviated_name, country.name)
             && (m_config.Territory3()!="") && !ui->cbBypass->isChecked()) ui->decodedTextBrowser->highlight_callsign(deCall, QColor(115,43,245), QColor(255,255,255), true);
-        if (ui->actionHighlightTerritory4->isChecked() && countryName.contains(m_config.Territory4())
+        if (ui->actionHighlightTerritory4->isChecked() && nbm::territoryMatches (m_config.Territory4 (), country.abbreviated_name, country.name)
             && (m_config.Territory4()!="") && !ui->cbBypass->isChecked()) ui->decodedTextBrowser->highlight_callsign(deCall, QColor(115,43,245), QColor(255,255,255), true);
       }
   }
@@ -5211,7 +5210,10 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
       lateForMyQso = w.size () >= 2 && !dx.isEmpty ()
         && Radio::base_callsign (w.value (0)) == Radio::base_callsign (m_config.my_callsign ())
         && Radio::base_callsign (w.value (1).remove ('<').remove ('>')) == dx;
-      if (lateForMyQso)
+      // voce 683: in Hound la riga tardiva della Fox fa la strada di Hound, che scrive da sola nel registro che cosa ha fatto
+      bool const hound = m_mode == "FT8" && SpecOp::HOUND == m_specOp;
+      if (hound) nbmHoundLine (decodedtext, decodedtext, true);
+      if (lateForMyQso && !hound)
         {
           // le condizioni di planAutoSequence: in Fox, in Hound e senza Auto Seq o Abilita TX la riga si vede soltanto
           auto const now = qsoReactionSnapshot ();
@@ -10509,14 +10511,19 @@ void MainWindow::readFromStdout()                             //readFromStdout
 
       // Reply also to averaged messages that are only displayed in the right window
       // IC8TEM-Claude (22/12, voce 616, revisione): qui passano anche le righe normali del Q65. Chi e' nascosto o «Ignora»
-      // updateRespondTarget l'ha gia' lasciato stare: niente risposta automatica nemmeno da qui. Le medie non passano dai filtri
-      bool const noAutomaticAnswer = DecodeOutputPlan::withoutAutomaticAnswer (decodedtext, filtered, ignored);
+      // updateRespondTarget l'ha gia' lasciato stare: niente risposta automatica nemmeno da qui.
+      // IC8TEM-Claude (23/12, voce 686): una media per me si vede sempre, ma se la stazione e' esclusa dai filtri nemmeno lei ha
+      // risposta automatica
+      bool const averageHidden = bAvgMsg && for_us && !nbmEcho && decodeFilterDecision (decodedtext, false, &classification).filtered;
+      bool const noAutomaticAnswer = DecodeOutputPlan::withoutAutomaticAnswer (decodedtext, filtered || averageHidden, ignored);
       if(m_bCallingCQ && !m_bAutoReply && for_us && !noAutomaticAnswer && m_specOp!=SpecOp::FOX && m_specOp!=SpecOp::HOUND
           && ui->actionInclude_averaging->isVisible() && ui->actionInclude_averaging->isChecked()) {
         bool bProcessMsgNormally=autoRespondPolicy () != AutoRespondPolicy::None or
                                    (m_ActiveStationsWidget!=NULL and !m_ActiveStationsWidget->isVisible());
         if (decodedtext.messageWords().length() >= 3) {
-          QString t=decodedtext.messageWords()[2];
+          // voce 686: la terza parola del messaggio (0 = riga intera, 1 = «IO RR73; ALTRO»). Con [2] si guardava il mio
+          // nominativo, e con «CQ: nessuno» chi mi mandava R-10 non aveva risposta
+          QString t=decodedtext.messageWords().value(4);
           if(t.contains("R+") or t.contains("R-") or t=="R" or t=="RRR" or t=="RR73") bProcessMsgNormally=true;
         } else {
           bProcessMsgNormally=true;
@@ -10592,55 +10599,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
 
       postDecode (true, decodedtext.string ());
 
-      if(m_mode=="FT8" and SpecOp::HOUND==m_specOp and !nbmShowOnly) {
-        if(decodedtext.string().contains(";")) {
-          QString text = decodedtext.string().remove("<").remove(">");   // needed for MSHV multistream messages
-          QStringList w=text.mid(24).split(" ",SkipEmptyParts);
-          if(w.size() >= 5) {
-            // IC8TEM-Claude (22/12, voce 575): una riga dubbia («?») chiude solo se e' della Fox scelta per me
-            if(!DecodedMessageReaction::isDoubtfulForeignSignoff (decodedtext, m_config.my_callsign (), ui->dxCallEntry->text ().trimmed ()) and
-               (w.at(0)==m_config.my_callsign() or w.at(0)==Radio::base_callsign(m_config.my_callsign()))) {
-              ui->stopTxButton->click ();
-              scheduleLogQso();
-            }
-            if((w.at(2)==m_config.my_callsign() or w.at(2)==Radio::base_callsign(m_config.my_callsign()))
-               and ui->tx3->text().length()>0) {
-              m_rptRcvd=w.at(4);
-              m_rptSent=decodedtext.string().mid(7,3);
-              hound_reply (decodedtext.string().mid(16,4).toInt());
-            }
-          }
-        } else {
-          QString text = decodedtext.string().remove("<").remove(">");   // needed for MSHV multistream messages
-          QStringList w=text.mid(24).split(" ",SkipEmptyParts);
-          if(decodedtext.string().contains("/")) w.append(" +00");  //Add a dummy report
-          if(w.size()>=3) {
-            QString foxCall=w.at(1);
-            if((w.at(0)==m_config.my_callsign() or w.at(0)==Radio::base_callsign(m_config.my_callsign())) and
-               ui->tx3->text().length()>0) {
-              if(w.at(2)=="RR73") {
-                if (!DecodedMessageReaction::isDoubtfulForeignSignoff (decodedtext, m_config.my_callsign (), ui->dxCallEntry->text ().trimmed ())) {   // voce 575
-                  ui->stopTxButton->click ();
-                  scheduleLogQso();
-                }
-              } else {
-                if(w.at(1)==Radio::base_callsign(ui->dxCallEntry->text()) and
-                   (w.at(2).mid(0,1)=="+" or w.at(2).mid(0,1)=="-")) {
-                  m_rptRcvd=w.at(2);
-                  m_rptSent=decodedtext.string().mid(7,3);
-                  hound_reply (decodedtext.string().mid(16,4).toInt());
-                } else {
-                  if (SpecOp::HOUND==m_specOp && (text.mid(4,2).contains("15") or text.mid(4,2).contains("45"))) return;
-                  auto const fields = parseDecodedMessage(decodedtext.message());
-                  if (text.contains(" " + m_config.my_callsign() + " " + m_hisCall)
-                      && fields.exchange != "73" && fields.exchange != "RR73")
-                    processSyntheticMessage(decodedtext0);
-                }
-              }
-            }
-          }
-        }
-      }
+      if (m_mode == "FT8" && SpecOp::HOUND == m_specOp && !nbmShowOnly && !nbmHoundLine (decodedtext, decodedtext0, false)) return;
 
 //### I think this is where we are preventing Hounds from spotting Fox ###
       if(m_mode!="FT8" or (SpecOp::HOUND != m_specOp) or (SpecOp::HOUND == m_specOp and m_config.superFox())) {
@@ -18122,7 +18081,8 @@ void MainWindow::replayDecodes ()
 void MainWindow::postDecode (bool is_new, QString const& message)
 {
   if (no_decodes_to_UDP) return;  // Don't send decoded messages to messageClient after a band change
-  if (filtered) return;           // Don't send filtered messages to messageClient
+  // voce 682: nel rinvio (is_new falso) «filtered» e' quello dell'ultima riga arrivata: se era nascosta non partiva niente
+  if (is_new && filtered) return; // Don't send filtered messages to messageClient
   if (message.contains("$VERIFY$")) return;   // Don't send SuperFox OTP messages to messageClient
   // IC8TEM-Claude (4/12, da JTDX): filtri sulle decodifiche mandate agli altri programmi
   if (m_config.udp_no_low_confidence () || m_config.udp_cq_and_me_only ())
@@ -19414,6 +19374,69 @@ void MainWindow::showQ65QsoCount()
 }
 
 // -------------------------- Code for FT8 DXpedition Mode ---------------------------
+
+// IC8TEM-Claude (23/12, voce 683): la riga della Fox in modo Hound, dal decoder principale e dalla fase tardiva (regole in
+// NbmHoundLine.hpp). Falso = la riga finisce qui, come il «return» che c'era prima
+bool MainWindow::nbmHoundLine (DecodedText const& line, DecodedText const& shown, bool late)
+{
+  auto const my = m_config.my_callsign ();
+  auto const text = line.string ();
+  auto const dxText = ui->dxCallEntry->text ().trimmed ();
+  auto const dx = Radio::base_callsign (dxText);
+  auto const h = nbm::houndLine (text, my, Radio::base_callsign (my), dx, !ui->tx3->text ().isEmpty ());
+  if (!h.forMe) return true;
+  if (late)
+    {
+      auto const dual = nbm::dualLineForMe (text, my);
+      auto const from = DecodedText {dual.isEmpty () ? text : dual}.message ().simplified ().section (' ', 1, 1).remove ('<').remove ('>');
+      if (!nbm::houndLateSender (text, dx, from == QLatin1String ("...") ? from : Radio::base_callsign (from))) return true;
+    }
+  auto const note = [&] (char const * what) {
+      if (late) LOG_INFO ("FASE TARDIVA: riga della Fox, " << what << ": " << line.message ().toStdString ());
+    };
+  // voce 575: una riga dubbia («?») chiude solo se e' della Fox scelta per me
+  if (h.closes && !DecodedMessageReaction::isDoubtfulForeignSignoff (line, my, dxText))
+    {
+      note ("ferma la TX e registra il QSO");
+      ui->stopTxButton->click ();
+      scheduleLogQso ();
+    }
+  if (!h.report.isEmpty ())
+    {
+      auto const reply = [this, h, text] {
+          m_rptRcvd = h.report;
+          m_rptSent = text.mid (7, 3);
+          hound_reply (text.mid (16, 4).toInt ());
+        };
+      if (!late) reply ();
+      else if (!m_auto) note ("solo mostrata, Abilita TX e' spento");   // una riga tardiva non accende mai la TX
+      else if (!m_transmitting)
+        {
+          note ("si risponde con Tx3");
+          reply ();
+        }
+      else
+        {
+          // il Tx1 e' gia' in aria: cambiare adesso la frequenza TX lo rovinerebbe. Si aspetta la fine, a 13,5 s
+          note ("si risponde con Tx3 dal prossimo periodo");
+          int const wait = qMax (0, 13500 - int (nbm::clockfix::nowMs () % 15000));
+          QTimer::singleShot (wait, this, [this, reply, dxText] {
+              if (m_auto && !m_transmitting && m_mode == "FT8" && SpecOp::HOUND == m_specOp
+                  && ui->dxCallEntry->text ().trimmed () == dxText)
+                reply ();
+            });
+        }
+    }
+  if (h.other && !late)
+    {
+      if (text.mid (4, 2).contains ("15") || text.mid (4, 2).contains ("45")) return false;
+      auto const fields = parseDecodedMessage (line.message ());
+      if (QString {text}.remove ('<').remove ('>').contains (" " + my + " " + m_hisCall)
+          && fields.exchange != "73" && fields.exchange != "RR73")
+        processSyntheticMessage (shown);
+    }
+  return true;
+}
 
 void MainWindow::hound_reply (int foxFrequency)
 {
@@ -21922,7 +21945,6 @@ bool MainWindow::applyFiltering(const DecodedText& decodedtext, bool& filtered,
   if (decision.continueProcessing && filtered && !decision.reason.isEmpty () && !m_config.filters_for_Wait_and_Pounce_only ())
     LOG_INFO ("Parole chiave (" << decision.reason.toStdString () << "): nascosta, ma continua per auto-sequenza e Multi Answer: "
               << decodedtext.string ().simplified ().toStdString ());
-  if (decision.resetPounceScores) m_autoRespondScores.reset ();
   return decision.continueProcessing;
 }
 
@@ -21941,8 +21963,6 @@ DecodeOutputPlan::KeywordFilterDecision MainWindow::decodeFilterDecision (
   keywordContext.whitelistKeywords = m_config.whitelist_keywords();
   keywordContext.waitAndPounceOnly = m_config.filters_for_Wait_and_Pounce_only();
   keywordContext.bypass = ui->cbBypass->isChecked();
-  keywordContext.pounce = pounce;
-  keywordContext.respondPolicy = autoRespondPolicy ();
   keywordContext.alwaysShown = (keywordContext.blacklistEnabled || keywordContext.whitelistEnabled)   // voce 616: solo se serve
     && (nbmFilterAlwaysShown (decodedtext) || nbmFreeTextInQso (decodedtext));
   auto keywordDecision = DecodeOutputPlan::decideKeywordFilter(decodedtext, keywordContext);
@@ -22003,6 +22023,12 @@ DecodeOutputPlan::KeywordFilterDecision MainWindow::decodeFilterDecision (
     if (classification && classification->sender == deCall && classification->entity)
       return classification->entity->identity (entity_view).abbreviated_name;
     return m_logBook.countries()->lookup(deCall).identity(entity_view).abbreviated_name;
+  };
+  visibilityContext.countryFullName = [this, classification] (QString const& deCall) {   // voce 685
+    auto const entity_view = m_config.include_WAE_entities () ? AD1CCty::EntityView::WAE : AD1CCty::EntityView::DXCC;
+    if (classification && classification->sender == deCall && classification->entity)
+      return classification->entity->identity (entity_view).name;
+    return m_logBook.countries ()->lookup (deCall).identity (entity_view).name;
   };
   visibilityContext.continent = [this, classification] (QString const& deCall) {
     if (classification && classification->sender == deCall && classification->entity)
@@ -22116,14 +22142,14 @@ void MainWindow::applyHighlighting(const DecodedText& decodedtext, DisplayText *
         auto const looked_up = classification && classification->entity
           ? *classification->entity : m_logBook.countries ()->lookup (deCall);
         auto const entity_view = m_config.include_WAE_entities () ? AD1CCty::EntityView::WAE : AD1CCty::EntityView::DXCC;
-        auto const& countryName = looked_up.identity (entity_view).abbreviated_name;
-        if (ui->actionHighlightTerritory1->isChecked() && countryName.contains(m_config.Territory1())
+        auto const& country = looked_up.identity (entity_view);
+        if (ui->actionHighlightTerritory1->isChecked() && nbm::territoryMatches (m_config.Territory1 (), country.abbreviated_name, country.name)
             && (m_config.Territory1()!="") && !ui->cbBypass->isChecked()) decodePane->highlight_callsign(deCall, QColor(115,43,245), QColor(255,255,255), true);
-        if (ui->actionHighlightTerritory2->isChecked() && countryName.contains(m_config.Territory2())
+        if (ui->actionHighlightTerritory2->isChecked() && nbm::territoryMatches (m_config.Territory2 (), country.abbreviated_name, country.name)
             && (m_config.Territory2()!="") && !ui->cbBypass->isChecked()) decodePane->highlight_callsign(deCall, QColor(115,43,245), QColor(255,255,255), true);
-        if (ui->actionHighlightTerritory3->isChecked() && countryName.contains(m_config.Territory3())
+        if (ui->actionHighlightTerritory3->isChecked() && nbm::territoryMatches (m_config.Territory3 (), country.abbreviated_name, country.name)
             && (m_config.Territory3()!="") && !ui->cbBypass->isChecked()) decodePane->highlight_callsign(deCall, QColor(115,43,245), QColor(255,255,255), true);
-        if (ui->actionHighlightTerritory4->isChecked() && countryName.contains(m_config.Territory4())
+        if (ui->actionHighlightTerritory4->isChecked() && nbm::territoryMatches (m_config.Territory4 (), country.abbreviated_name, country.name)
             && (m_config.Territory4()!="") && !ui->cbBypass->isChecked()) decodePane->highlight_callsign(deCall, QColor(115,43,245), QColor(255,255,255), true);
       }
   }

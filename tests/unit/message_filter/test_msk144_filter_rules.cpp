@@ -79,8 +79,6 @@ private slots:
     {
         MessageFilterLogic::FilterContext ctx;
         ctx.alwaysShown = true;
-        ctx.pounce = true;
-        ctx.respondPolicy = AutoRespondPolicy::MaxDistance;
         for (bool const blacklist : {true, false}) {
             ctx.blacklisted = blacklist;
             ctx.blacklistKeywords = QStringList() << "W1AW";
@@ -91,7 +89,6 @@ private slots:
                 auto result = MessageFilterRules::evaluateMSK144Text("060522 -10  0.3  815 ~  K1ABC W1AW -08", "W1AW", ctx).result;
                 QVERIFY(result.filtered);
                 QVERIFY(!result.shouldReturn);
-                QVERIFY(!result.resetPoints);
             }
         }
         ctx.bypass = true;
@@ -108,26 +105,6 @@ private slots:
         QVERIFY(MessageFilterRules::evaluateMSK144Text("060522 -10  0.3  815 ~  K1ABC RR73; W9XYZ <KH7Z> -08", "KH7Z", ctx).result.filtered);
         QVERIFY(!MessageFilterRules::evaluateMSK144Text("060522 -10  0.3  815 ~  KH7Z W1AW -08", "W1AW", ctx).result.filtered);
         QVERIFY(!MessageFilterRules::evaluateMSK144Text("060522 -10  0.3  815 ~  KH7Z", QString {}, ctx).result.filtered);
-    }
-
-    void testScoringPounceResetsScores()
-    {
-        MessageFilterLogic::FilterContext ctx;
-        ctx.filtersForWord2 = true;
-        ctx.filtersForWaitAndPounceOnly = true;
-        ctx.blacklisted = true;
-        ctx.blacklistKeywords = QStringList() << "K1ABC";
-        ctx.pounce = true;
-        ctx.respondPolicy = AutoRespondPolicy::MaxDistance;
-
-        auto result = MessageFilterRules::evaluateMSK144Text(
-          "060522 -10  0.3  815 # CQ K1ABC FN20", "K1ABC", ctx).result;
-        QVERIFY(result.resetPoints);
-
-        ctx.respondPolicy = AutoRespondPolicy::First;
-        result = MessageFilterRules::evaluateMSK144Text(
-          "060522 -10  0.3  815 # CQ K1ABC FN20", "K1ABC", ctx).result;
-        QVERIFY(!result.resetPoints);
     }
 };
 

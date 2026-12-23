@@ -1,5 +1,6 @@
 #include "DecodeOutputPlan.hpp"
 #include "NbmCallLists.hpp"
+#include "logbook/NbmTerritory.hpp"
 #include "widgets/NbmTxLogIndex.hpp"
 
 #include "MessageFilter.hpp"
@@ -134,11 +135,6 @@ namespace
     averaged = count >= 2;
   }
 
-  bool shouldResetScores(DecodeOutputPlan::KeywordFilterContext const& context)
-  {
-    return context.pounce && isScoringAutoRespondPolicy (context.respondPolicy);
-  }
-
   bool hiddenByGeographyOrWorkedBefore(
     DecodeOutputPlan::VisibilityFilterContext const& context,
     QString const& deCall, QString const& deGrid)
@@ -150,14 +146,15 @@ namespace
       || (context.hideTerritory4 && !context.territory4.isEmpty());
     if (usesTerritory && context.countryName) {
       auto const countryName = context.countryName(deCall);
+      auto const fullName = context.countryFullName ? context.countryFullName(deCall) : QString {};
       if (context.hideTerritory1 && !context.territory1.isEmpty()
-          && countryName.contains(context.territory1)) return true;
+          && nbm::territoryMatches (context.territory1, countryName, fullName)) return true;
       if (context.hideTerritory2 && !context.territory2.isEmpty()
-          && countryName.contains(context.territory2)) return true;
+          && nbm::territoryMatches (context.territory2, countryName, fullName)) return true;
       if (context.hideTerritory3 && !context.territory3.isEmpty()
-          && countryName.contains(context.territory3)) return true;
+          && nbm::territoryMatches (context.territory3, countryName, fullName)) return true;
       if (context.hideTerritory4 && !context.territory4.isEmpty()
-          && countryName.contains(context.territory4)) return true;
+          && nbm::territoryMatches (context.territory4, countryName, fullName)) return true;
     }
     if (context.hideWorkedBefore && context.workedBeforeOnBand
         && context.workedBeforeOnBand(deCall, deGrid)) return true;
@@ -370,12 +367,13 @@ namespace DecodeOutputPlan
     }
     if (rejectedByList) {
       if (!context.bypass) decision.filtered = true;
+      // voce 684: qui si azzeravano i punteggi del W&P («CQ: Max Dist»...) e vinceva una stazione peggiore di quella gia'
+      // trovata. Non serve: col Bypass la parola chiave non conta, senza la riga e' «filtered» e il W&P non la sceglie
       bool const seesAll = context.waitAndPounceOnly || context.bypass;
       if (!seesAll && !context.alwaysShown) {   // voce 616: la riga per me o del DX in corso continua, «filtered»
         decision.continueProcessing = false;
         return decision;
       }
-      if (seesAll && shouldResetScores(context)) decision.resetPounceScores = true;
     }
     return decision;
   }

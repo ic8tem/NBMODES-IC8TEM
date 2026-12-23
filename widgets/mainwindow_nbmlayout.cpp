@@ -208,6 +208,7 @@
 #include <QActionGroup>
 #include <QPlainTextEdit>
 #include "logbook/NbmLists.hpp"
+#include "logbook/NbmTerritory.hpp"   // voce 685
 #include "widegraph.h"
 #include "fastgraph.h"
 #include "echograph.h"
@@ -16999,8 +17000,9 @@ void MainWindow::nbmLoadFilter ()
   f.myContinent.clear ();
   if (m_logBook.countries () && !m_config.my_callsign ().isEmpty ())
     f.myContinent = QString {AD1CCty::continent (m_logBook.countries ()->lookup (m_config.my_callsign ()).continent)};
-  f.dxccYes = nbm::DecodeFilter::parseList (m_settings->value ("NBM/Filter/DxccYes").toString ());
-  f.dxccNo = nbm::DecodeFilter::parseList (m_settings->value ("NBM/Filter/DxccNo").toString ());
+  auto const isCountry = [this] (QString const& name) {return m_logBook.countries () && m_logBook.countries ()->isCountryName (name);};
+  f.dxccYes = nbm::parseCountryList (m_settings->value ("NBM/Filter/DxccYes").toString (), isCountry);   // voce 685
+  f.dxccNo = nbm::parseCountryList (m_settings->value ("NBM/Filter/DxccNo").toString (), isCountry);
   // IC8TEM-Claude (10/12, voce 145, IC8TEM: «ad esempio DL, OK, HB9»): i prefissi scritti valgono per il loro paese
   // (HB9 -> Svizzera anche se cty.dat la chiama «HB»); i nomi trovati si confrontano col paese della riga
   auto const namesOf = [this] (QStringList const& entries, char const * who = "Filtri") {   // voce 441: «Evidenzia»

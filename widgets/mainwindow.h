@@ -3672,6 +3672,7 @@ private:
   bool isWorked(int itype, QString key, float fMHz=0, QString="");
 
   void hound_reply (int foxFrequency);
+  bool nbmHoundLine (DecodedText const& line, DecodedText const& shown, bool late);   // voce 683
   QString sortHoundCalls(QString t, int isort, int max_dB);
   void rm_tb4(QString houndCall);
   void read_wav_file (QString const& fname);

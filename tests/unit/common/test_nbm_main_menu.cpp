@@ -13,6 +13,7 @@
 #include <QPushButton>
 #include <QRegularExpression>
 #include <QToolButton>
+#include <QTranslator>
 #include <QVBoxLayout>
 #include <QXmlStreamReader>
 
@@ -461,6 +462,48 @@ private:
     // voce 708: F1 apre il nostro manuale
     QCOMPARE (help.count ("<b>F1</b></td><td>NBMODES manual (Alt: transmit Tx6)</td></tr>"), 1);
     QVERIFY (!help.contains ("Online User"));
+  }
+
+  // voce 687: con la lingua cambiano le lettere dei pulsanti, e l'aiuto deve dire quelle vere
+  Q_SLOT void theHelpFollowsTheLanguage ()
+  {
+    class Words final : public QTranslator
+    {
+    public:
+      QMap<QString, QString> words;
+      bool isEmpty () const override {return false;}
+      QString translate (char const *, char const * source, char const *, int) const override {return words.value (QString::fromUtf8 (source));}
+    };
+    auto const help = [] (QMap<QString, QString> const& words) {
+        Words t;
+        t.words = words;
+        QCoreApplication::installTranslator (&t);
+        auto const text = Radio::HelpText::keyboardShortcuts ();
+        QCoreApplication::removeTranslator (&t);
+        return text;
+      };
+    auto const row = [] (QString const& text, char const * letter) {
+        return QRegularExpression {QStringLiteral ("<b>Alt\\+%1\\s*</b></td><td>([^<]*)</td>").arg (letter)}.match (text).captured (1);
+      };
+    auto const en = Radio::HelpText::keyboardShortcuts ();
+    QCOMPARE (row (en, "E"), QString {"Erase"});
+    QCOMPARE (row (en, "C"), QString {"Cycle CQ response mode"});
+    QCOMPARE (row (en, "R"), QString {"Set Tx4 message to RR73"});
+    auto const it = help ({{"&Erase", "&Cancella"}, {"&Stop", "&Stop"}, {"Log &QSO", "Log &QSO"}, {"&Lookup", "&Ricerca"}});
+    QCOMPARE (row (it, "C"), QString {"Erase"});
+    QCOMPARE (it.count ("<b>Alt+C"), 1);
+    QCOMPARE (row (it, "E"), QString {});
+    QCOMPARE (row (it, "R"), QString {});          // preme Ricerca, non mette RR73
+    QCOMPARE (row (it, "S"), QString {"Stop monitoring"});
+    QCOMPARE (row (it, "H"), QString {"Halt Tx"});
+    QCOMPARE (it.count ("<tr>"), it.count ("</tr>"));
+    // la lettera nuova di un pulsante e' quella vecchia di un altro; due pulsanti uguali non premono niente
+    auto const swapped = help ({{"&Erase", "&Smazat"}, {"&Stop", "&Zastavit"}, {"Log &QSO", "Log (&Q)"}});
+    QCOMPARE (row (swapped, "S"), QString {"Erase"});
+    QCOMPARE (row (swapped, "Z"), QString {"Stop monitoring"});
+    QCOMPARE (row (swapped, "Q"), QString {"Open \"Log QSO\" window"});
+    auto const same = help ({{"&Erase", "&Zmazat"}, {"&Stop", "&Zastavit"}});
+    for (auto const * none : {"Z", "S", "E"}) QCOMPARE (row (same, none), QString {});
   }
 
   // voce 708: F1 apre il manuale NBMODES, senza prendere il tasto a JTTY e ai tasti alternativi (niente scorciatoia vera)

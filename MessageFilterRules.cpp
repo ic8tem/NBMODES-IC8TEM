@@ -39,9 +39,6 @@ MessageFilterRules::Evaluation MessageFilterRules::evaluateMSK144Text(QString te
       evaluation.result.shouldReturn = true;
       return evaluation;
     }
-    if (seesAll && ctx.pounce && isScoringAutoRespondPolicy (ctx.respondPolicy)) {
-      evaluation.result.resetPoints = true;
-    }
   }
 
   return evaluation;
