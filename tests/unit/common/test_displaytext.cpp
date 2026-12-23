@@ -555,6 +555,57 @@ private slots:
     style = nbm::WorkedStyle {};
   }
 
+  // IC8TEM-Claude (23/12, voce 755, IK0NHT: «la barratura delle decodifiche di stazioni non avviene più»): barrato,
+  // sottolineato e sfondo del «già lavorato» valgono anche con «colora ogni riga» spento, com'è di serie
+  void workedStruckWithoutEveryLine_data ()
+  {
+    QTest::addColumn<bool> ("novelties");
+    QTest::newRow ("tutte le novita' accese") << true;
+    QTest::newRow ("tutte le novita' spente") << false;   // chi non e' a log non va barrato comunque
+  }
+
+  void workedStruckWithoutEveryLine ()
+  {
+    QFETCH (bool, novelties);
+    createConfigurationAllHighlights ();
+    if (!novelties)
+      {
+        auto items = DecodeHighlightingModel::default_items ();
+        for (auto& h : items) h.enabled_ = false;
+        configuration_.reset ();
+        settings_->setValue ("Configuration/DecodeHighlighting", QVariant::fromValue (items));
+        settings_->sync ();
+        configuration_.reset (new Configuration {&network_, QDir {directory_.path ()}, settings_.get (), nullptr});
+      }
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    QVERIFY (logbook.add ("TA2ABC", "KN40", "20m", "FT4", QByteArray {}));
+    auto& style = nbm::workedStyle ();
+    style = nbm::WorkedStyle {};
+    style.n2Mode = 0;
+    style.everyLine = false;
+    style.background = false;
+    DisplayText display;
+    display.set_configuration (configuration_.get ());
+    int second {0};
+    auto row = [&] (char const * text, char const * band = "20m") {
+        auto const line = QStringLiteral ("0605%1 -10  0.3  815 ~  %2").arg (second++, 2, 10, QChar {'0'}).arg (text);
+        [&] {QVERIFY (display.displayDecodedText (DecodedText {line}, "W1AAA", "FT4", true, logbook, band));} ();
+        return lastBlockOf (display);
+      };
+    QVERIFY (row ("CQ TA2ABC KN40").blockCharFormat ().fontStrikeOut ());          // gia' a log: barrato
+    QVERIFY (!row ("CQ VK2XYZ QF56").blockCharFormat ().fontStrikeOut ());         // mai lavorato
+    QVERIFY (!row ("CQ TA2ABC KN40", "40m").blockCharFormat ().fontStrikeOut ());  // a log su un'altra banda
+    QVERIFY (!row ("K1ABC TA2ABC -12").blockCharFormat ().fontStrikeOut ());       // rapporto: solo con «ogni riga»
+    QVERIFY (!row ("W1AAA TA2ABC -12").blockCharFormat ().fontStrikeOut ());       // chi chiama me mai
+    style.strike = false;
+    QVERIFY (!row ("CQ TA2ABC KN40").blockCharFormat ().fontStrikeOut ());         // spento dall'operatore
+    style.background = true;
+    QCOMPARE (lineBg (row ("CQ TA2ABC KN40")), style.color);
+    style = nbm::WorkedStyle {};
+  }
+
   // IC8TEM-Claude (8/12, IC8TEM: «copia questo come impilaggio delle righe, dei caratteri, e dei colori», immagine
   // di JTDX 2.2.160 rc9): CQ da una stazione nuova, il colore copre la riga fino al carattere di controllo; il
   // carattere di controllo e il paese restano sul fondo del pannello
