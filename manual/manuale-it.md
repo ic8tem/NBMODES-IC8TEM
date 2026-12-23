@@ -195,6 +195,7 @@ stanno nelle linguette di WSJT-X, accanto a quelle dello stesso argomento (voce 
 
 - **Radio › Dati del RIG**: ALC e potenza.
 - **Radio › Metodo PTT**: blocco della TX fra istanze.
+- **Radio › Controllo CAT**: **AGC spento via CAT nei modi MS**.
 - **Generale**: riquadro **Comportamento** e riquadro nuovo **Fine del QSO (FT8, FT4, FT2)**.
 - **Generale › Grafica**: il tema.
 - **Frequenze**: **Limiti TX per banda**.
@@ -2502,7 +2503,7 @@ Se apri le Impostazioni negli ultimi secondi di un periodo di ricezione, la fine
 
 Le caselle della linguetta **CPU LOAD** sono le stesse del loro posto di sempre: quello che cambi lì va al suo posto quando premi **OK**.
 
-> **Menu e Impostazioni sono la stessa scelta.** Alcune voci di menu sono rimaste dove erano e comandano le stesse caselle delle Impostazioni: *Strumenti › Potenza TX e ROS*, *Strumenti › Blocco della TX fra istanze…*, *Strumenti › Server per altri programmi*, *Strumenti › Rotore (PstRotator o rotctld)…*, *Accessori › FT8/FT4 › Invia 73 dopo RR73*, *Vista › Aspetto › Tema*. Cambi da una parte e si vede anche dall'altra. Un **OK** senza aver cambiato niente non scrive niente nel file delle impostazioni.
+> **Menu e Impostazioni sono la stessa scelta.** Alcune voci di menu sono rimaste dove erano e comandano le stesse caselle delle Impostazioni: *Strumenti › Potenza TX e ROS*, *Strumenti › Blocco della TX fra istanze…*, *Strumenti › Server per altri programmi*, *Accessori › FT8/FT4 › Invia 73 dopo RR73*, *Vista › Aspetto › Tema*. Cambi da una parte e si vede anche dall'altra. Le voci del rotore (*Strumenti › Rotore (PstRotator o rotctld)…* e *Strumenti › HOT A/B del meteor scatter per il rotore…*) aprono direttamente le Impostazioni sul riquadro **Rotore** di **Varie**. Un **OK** senza aver cambiato niente non scrive niente nel file delle impostazioni.
 
 > **Sottoprofili.** Se usi più nominativi (per esempio IC8TEM e IC8TEM/P) non serve cambiare ogni volta le Impostazioni: usa i **sottoprofili** (pillola del profilo nella barra blu, tendina o pulsante, secondo la vista), descritti in «Sottoprofili per nominativo» nel capitolo «Installazione e primo avvio». Se cambi nominativo o locatore qui nelle Impostazioni, il sottoprofilo attivo li segue. Se invece cambi radio o scheda audio a seconda dell'uso, fai un **profilo completo** per ciascuna: vedi «Profili completi: radio, audio e impostazioni» nello stesso capitolo.
 
@@ -2585,6 +2586,8 @@ Con le radio SDR che parlano **TCI** (ExpertSDR e SunSDR, Thetis e compatibili) 
 2. In **Server TCI:** scrivi indirizzo e porta. Vuoto vuol dire `localhost:40001`. ExpertSDR3 e SunSDR usano la porta 40001, Thetis la 50001. Aggiungi `#2` per il secondo ricevitore (per esempio `localhost:40001#2`).
 3. In **Impostazioni › Audio** spunta **Audio RX via TCI** e **Audio TX via TCI**: non serve scegliere una scheda audio.
 4. Premi **OK**.
+
+Nel riquadro **Controllo CAT** c'è anche **AGC spento via CAT nei modi MS** (spenta di serie, dalla 1.13): entrando in MSK144, FSK441, JT6M, JTMS o ISCAT NBMODES manda alla radio il comando per spegnere l'AGC. È la stessa scelta del pulsante del promemoria (vedi «L'AGC della radio va spento»); prima, una volta accesa, si spegneva solo nel file `.ini`.
 
 Con il TCI nel riquadro **Controllo CAT** compaiono altre opzioni:
 
@@ -3021,7 +3024,7 @@ Nella scheda **Varie** restano tre riquadri. In fondo la riga «Idee da Decodium
 - **Lobo d'antenna (metà larghezza):** (di serie 25°): dopo la rotazione la barra di stato avvisa se la stazione è fuori dal lobo.
 - **Meteor scatter: manda il rotore su HOT A o HOT B invece che sulla direzione diretta** (spenta di serie), con **Punto HOT:**, **Metodo:** (**Tabella AMS Bulletin 203 (come WSJT-X)** o **Geometrico: distanza dalla linea della tratta**), **Distanza dalla tratta:** (solo col metodo geometrico) e **Quota delle scie:**. Vedi «Rotore sui punti HOT A/B (meteor scatter)».
 
-Sono le stesse scelte di *Strumenti › Rotore (PstRotator o rotctld)…*, della linguetta **Rotore** delle opzioni dell'aircraft scatter e della finestra *Strumenti › HOT A/B del meteor scatter per il rotore…* (vedi «Rotore» nel capitolo «VHF: tropo, aerei, chat e rotore»).
+Dalla 1.13 le voci *Strumenti › Rotore (PstRotator o rotctld)…* e *Strumenti › HOT A/B del meteor scatter per il rotore…*, il pulsante **Impostazioni del rotore…** della finestra *Stazione* e quello della linguetta **Rotore** delle opzioni dell'aircraft scatter aprono le Impostazioni su questo riquadro; prima avevano finestrelle loro con le stesse scelte (vedi «Rotore» nel capitolo «VHF: tropo, aerei, chat e rotore»).
 
 # Decodifica
 
@@ -4278,7 +4281,8 @@ L'AGC comprime i ping e alza il rumore. L'avviso offre tre strade:
 
 - spegnerlo sulla radio (Icom: tieni premuto AGC e scegli OFF);
 - premere **«Spegni l'AGC via CAT (anche le prossime volte)»**: NBMODES manda il comando via Hamlib (IC-7300, IC-9700,
-  IC-7610 e le altre radio che lo accettano) e lo rifà da solo ogni volta che entri in un modo MS. L'IC-7610 lo spegne
+  IC-7610 e le altre radio che lo accettano) e lo rifà da solo ogni volta che entri in un modo MS. È la casella **AGC
+  spento via CAT nei modi MS** di *Impostazioni › Radio*, riquadro **Controllo CAT**: per smettere togli la spunta. L'IC-7610 lo spegne
   mettendo a zero la costante di tempo: l'AGC resta spento anche dopo, finché non tieni premuto **AGC** sulla radio e la
   rimetti. Con «CAT nativo» e «Icom LAN» il comando non c'è: spegnilo sulla radio;
 - spuntare **«Non mostrare più»** se lo gestisci tu.
@@ -4798,7 +4802,8 @@ Pulsanti: **Punta il rotore** (azimut ed elevazione verso l'aereo), **Ignora**, 
 | **Corridoio di Fresnel** | 25 km | larghezza della fascia attorno all'asse fra te e il DX |
 | **Anticipo della finestra** | 60 s | quanto prima arriva l'avviso |
 
-La seconda linguetta, **Rotore**, sceglie il protocollo del rotore (vedi «Rotore»).
+La seconda linguetta, **Rotore**, dice dove si imposta il rotore: il pulsante **Impostazioni del rotore…** salva le opzioni
+dell'aircraft scatter e apre *Impostazioni › Varie*, riquadro **Rotore** (vedi «Rotore»).
 
 Se hai LIVETROPOVHF, NBMODES chiede se può leggerne i dati (solo lettura) per usare terreno e rifrazione al posto della
 terra liscia 4/3.
@@ -4968,19 +4973,16 @@ Funziona da solo, senza rete: usa solo le tue decodifiche FT8 e FT4 con il locat
 
 1. Avvia il server del rotore: **rotctld** di Hamlib (di solito porta 4533) oppure **PstRotator** con il controllo UDP
    (porta 12040).
-2. Scegli il protocollo in **Accessori › Aircraft scatter ▸ Opzioni aircraft scatter…**, linguetta **Rotore**:
-   **rotctld (Hamlib, TCP)** o **PstRotator (UDP)** (di serie PstRotator), con Host e Porta. **Test (azimut verso il
-   DX)** gira l'antenna verso il locatore nella casella DX.
-3. Accendi il rotore con **☰ › Strumenti › Rotore (PstRotator o rotctld)…**: dalla 1.11.0 chiede prima il
-   **Protocollo:** (**PstRotator (UDP)** o **Hamlib rotctld (TCP)**), poi l'indirizzo (host:porta). Una casella vuota
-   spegne il rotore.
+2. Apri **☰ › Strumenti › Rotore (PstRotator o rotctld)…**: dalla 1.13 apre *Impostazioni › Varie*, riquadro
+   **Rotore**. Scegli il **Protocollo:** (**PstRotator (UDP)**, di serie, o **Hamlib rotctld (TCP)**), **Host:** e
+   **Porta:**.
+3. Spunta **Gira l'antenna col doppio clic su una decodifica** e premi **OK**. Togliendo la spunta il rotore si spegne.
 4. Da qui in poi, quando scegli un DX col doppio clic e il suo locatore è noto, l'antenna gira verso di lui. Se il DX è
    fuori dal lobo (25°) la barra di stato scrive «K1ABC è fuori dal lobo dell'antenna (antenna 40°, DX 75°)».
 
 **Punta il rotore** c'è anche nell'avviso dell'aircraft scatter (azimut ed elevazione) e nel menu della chat KST.
 
-> **Attenzione**: il protocollo scelto qui e quello della linguetta **Rotore** sono la stessa scelta. Se l'antenna non
-> gira, controlla che sia quello del tuo server (PstRotator o rotctld).
+> **Attenzione**: se l'antenna non gira, controlla che il protocollo sia quello del tuo server (PstRotator o rotctld).
 
 ### La finestra «Stazione»: rotore e wattmetro
 
@@ -4989,7 +4991,7 @@ accanto alla principale:
 
 - riquadro **Rotore** (se il rotore è acceso): la posizione **Adesso**, la casella **Azimut** col pulsante **Gira**,
   **Stop**, **Al DX** e **Percorso lungo** (con i gradi). A rotore spento dice «Rotore spento.» e offre **Impostazioni del
-  rotore…**;
+  rotore…**, che apre il riquadro **Rotore** delle Impostazioni;
 - riquadro **Wattmetro (dalla radio)**: **Potenza**, **ROS** e **ALC** letti dalla radio, solo in trasmissione, con le
   stesse soglie di colore della barra di stato.
 
@@ -5001,9 +5003,10 @@ arriveranno in una fase successiva.
 **A cosa serve.** In meteor scatter le scie rendono meglio puntando un po' a lato della tratta (vedi «Hot spot» nel
 capitolo «Meteor scatter»). Dalla 1.11.0 il rotore può andare da solo su quei punti invece che sulla direzione diretta.
 
-**Dove.** **☰ › Strumenti › HOT A/B del meteor scatter per il rotore…**. Nella finestra:
+**Dove.** **☰ › Strumenti › HOT A/B del meteor scatter per il rotore…** apre *Impostazioni › Varie*, riquadro **Rotore**
+(dalla 1.13; prima era una finestra a parte). Le scelte HOT:
 
-- **Manda il rotore su HOT A o HOT B invece che sulla direzione diretta** (spenta di serie);
+- **Meteor scatter: manda il rotore su HOT A o HOT B invece che sulla direzione diretta** (spenta di serie);
 - **Punto HOT**: **Automatico** (il lato migliore adesso per le meteore sporadiche), **HOT A** (a sinistra della tratta)
   o **HOT B** (a destra);
 - **Metodo**: la tabella dell'AMS (come WSJT-X) oppure il calcolo geometrico, con **Distanza dalla tratta** e **Quota

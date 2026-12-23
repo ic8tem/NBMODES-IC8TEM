@@ -321,6 +321,45 @@ private Q_SLOTS:
     QVERIFY (inside (w ("nbm_fsk441_n_check_box"), "advanced_tab"));
     QVERIFY (inside (w ("nbmCfg_NBM_Jt65MaxDecodes"), "advanced_tab"));
     QVERIFY (inside (w ("nbmCfg_NBM_Theme"), "general_tab"));
+    QVERIFY (inside (w ("nbmCfg_NBM_AgcAutoCat"), "CAT_control_group_box"));   // voce 679
+  }
+
+  // voce 679: chi aveva premuto «Spegni l'AGC via CAT» nel promemoria trova la casella spuntata e ora la puo' spegnere
+  void agcAutoCatFollowsIni ()
+  {
+    settings_->setValue ("NBM/AgcAutoCat", true);
+    loadConfiguration ();
+    auto * agc = dialog_->findChild<QCheckBox *> ("nbmCfg_NBM_AgcAutoCat");
+    QVERIFY (agc);
+    QVERIFY (agc->isChecked ());
+    agc->setChecked (false);
+    dialog_->accept ();
+    QCOMPARE (settings_->value ("NBM/AgcAutoCat", true).toBool (), false);
+  }
+
+  // voce 679: le voci del rotore aprono le Impostazioni sulla linguetta Varie, col riquadro «Rotore» in vista; una volta sola
+  void selectBoxShowsRotor ()
+  {
+    loadConfiguration ();
+    auto * tabs = dialog_->findChild<QTabWidget *> ("configuration_tabs");
+    QVERIFY (tabs);
+    tabs->setCurrentIndex (0);
+    configuration_->select_box ("nbmRotorGroup");
+    dialog_->show ();
+    auto * box = dialog_->findChild<QWidget *> ("nbmRotorGroup");
+    QVERIFY (box);
+    QVERIFY (tabs->currentWidget ()->isAncestorOf (box));
+    QTRY_VERIFY (box->isVisible () && !box->visibleRegion ().isEmpty ());
+    dialog_->hide ();
+    tabs->setCurrentIndex (0);
+    dialog_->show ();
+    QCOMPARE (tabs->currentIndex (), 0);
+    dialog_->hide ();
+    // nome sconosciuto: nessun cambio di linguetta
+    configuration_->select_box ("nbmNoSuchBox");
+    dialog_->show ();
+    QCOMPARE (tabs->currentIndex (), 0);
+    dialog_->hide ();
   }
 
   // all'OK: segnale con le sole chiavi cambiate
@@ -355,7 +394,7 @@ private Q_SLOTS:
     QCOMPARE (spy.count (), 0);
     for (auto const * k : {"NBM/Rotor/Port", "NBM/AlcAuto", "NBM/TxLock/Enabled", "NBM/TxLock/Group", "NBM/Fsk441CwId",
                            "NBM/Send73AfterRr73", "NBM/FollowDx", "NBM/TciServer", "NBM/Theme", "NBM/NtpServer",
-                           "NBM/GpuWaterfall", "NBM/SuperFoxProbe", "NBM/Upload/Qrz"})
+                           "NBM/GpuWaterfall", "NBM/SuperFoxProbe", "NBM/Upload/Qrz", "NBM/AgcAutoCat"})
       QVERIFY2 (!settings_->contains (QLatin1String {k}), k);
     QStringList limits;
     for (auto const& k : settings_->allKeys ()) if (k.startsWith ("NBM/TxLimits/")) limits << k;

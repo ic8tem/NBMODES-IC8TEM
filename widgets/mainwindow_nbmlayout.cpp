@@ -21702,7 +21702,7 @@ bool MainWindow::nbmActivityExportExtract ()
   return true;
 }
 
-// ---- #5/#7 Opzioni Aircraft scatter: finestra a linguette (Aircraft scatter + Rotore) ----
+// ---- #5/#7 Opzioni Aircraft scatter: finestra a linguette (Aircraft scatter + Rotore, che rimanda alle Impostazioni) ----
 void MainWindow::nbmAircraftOptions ()
 {
   QDialog dlg {this};
@@ -21740,60 +21740,36 @@ void MainWindow::nbmAircraftOptions ()
   tabs->addTab (t1, tr ("Aircraft scatter"));
 
   // --- linguetta Rotore ---
+  // IC8TEM-Claude (23/12, voce 679): protocollo, indirizzo e porta stanno nel riquadro «Rotore» delle Impostazioni (prima
+  // qui una copia con le stesse chiavi). Il pulsante salva questa finestra e apre le Impostazioni su quel riquadro
+  constexpr int kOpenRotorSettings = 2;
   auto * t2 = new QWidget;
-  auto * f2 = new QFormLayout {t2};
-  auto * rb1 = new QRadioButton {tr ("rotctld (Hamlib, TCP)"), t2};
-  auto * rb2 = new QRadioButton {tr ("PstRotator (UDP)"), t2};
-  bool const pst = m_settings->value ("NBM/Rotor/Proto", "pst").toString () != "rotctld";
-  rb2->setChecked (pst); rb1->setChecked (!pst);
-  auto * host = new QLineEdit {m_settings->value ("NBM/Rotor/Host", "127.0.0.1").toString (), t2};
-  auto * port = new QSpinBox {t2}; port->setRange (1, 65535);
-  port->setValue (m_settings->value ("NBM/Rotor/Port", pst ? 12040 : 4533).toInt ());
-  auto * test = new QPushButton {tr ("Test (bearing to DX)"), t2};
-  f2->addRow (tr ("Protocol"), rb1);
-  f2->addRow (QString {}, rb2);
-  f2->addRow (tr ("Host"), host);
-  f2->addRow (tr ("Port"), port);
-  f2->addRow (QString {}, test);
-  auto * note = new QLabel {tr ("PstRotator: enable Setup → UDP control. Sent: <PST><TRACK>0</TRACK>"
-                                "<AZIMUTH>az</AZIMUTH><ELEVATION>el</ELEVATION></PST>"), t2};
-  note->setWordWrap (true); note->setStyleSheet ("color:#6d6d6d;font-size:11px;");
-  f2->addRow (note);
+  auto * v2 = new QVBoxLayout {t2};
+  auto * where = new QLabel {tr ("The rotator (protocol, address, port, HOT A/B) is set in Settings › Extras › Rotator."), t2};
+  where->setWordWrap (true);
+  v2->addWidget (where);
+  auto * rotorSettings = new QPushButton {tr ("Rotator settings…"), t2};
+  connect (rotorSettings, &QPushButton::clicked, &dlg, [&dlg] {dlg.done (kOpenRotorSettings);});
+  v2->addWidget (rotorSettings, 0, Qt::AlignLeft);
+  v2->addStretch (1);
   tabs->addTab (t2, tr ("Rotator"));
-
-  connect (test, &QPushButton::clicked, this, [&] {
-      if (!m_nbmRotator) return;
-      m_nbmRotator->setProtocol (rb2->isChecked () ? nbm::Rotator::PstRotatorUdp : nbm::Rotator::Rotctld);
-      m_nbmRotator->setServer (host->text ().trimmed (), quint16 (port->value ()));
-      auto const me = nbm::GeoPoint::fromLocator (m_config.my_grid ());
-      auto const dx = nbm::GeoPoint::fromLocator (ui->dxGridEntry->text ());
-      int const az = (me.valid && dx.valid) ? int (qRound (nbm::aircraft::bearingDeg (me, dx))) : 0;
-      m_nbmRotator->turnTo (az, 0);
-      showStatusMessage (tr ("Rotator test: az %1°").arg (az));
-    });
 
   auto * bb = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &dlg};
   connect (bb, &QDialogButtonBox::accepted, &dlg, &QDialog::accept);
   connect (bb, &QDialogButtonBox::rejected, &dlg, &QDialog::reject);
   v->addWidget (bb);
 
-  if (dlg.exec () != QDialog::Accepted) return;
+  int const result = dlg.exec ();
+  if (result == QDialog::Rejected) return;
   m_settings->setValue ("NBM/AS/OptimalDeg", optimal->value ());
   m_settings->setValue ("NBM/AS/MaxArrivalDeg", maxAng->value ());
   m_settings->setValue ("NBM/AS/HorizonMask", horizon->isChecked ());
   m_settings->setValue ("NBM/AS/MaxFL", maxFL->value ());
   m_settings->setValue ("NBM/AS/CorridorKm", corridor->value ());
   m_settings->setValue ("NBM/AS/AlertLeadS", lead->value ());
-  m_settings->setValue ("NBM/Rotor/Proto", rb2->isChecked () ? "pst" : "rotctld");
-  m_settings->setValue ("NBM/Rotor/Host", host->text ().trimmed ());
-  m_settings->setValue ("NBM/Rotor/Port", port->value ());
-  if (m_nbmRotator)
-    {
-      m_nbmRotator->setProtocol (rb2->isChecked () ? nbm::Rotator::PstRotatorUdp : nbm::Rotator::Rotctld);
-      m_nbmRotator->setServer (host->text ().trimmed (), quint16 (port->value ()));
-    }
   LOG_INFO ("Opzioni Aircraft salvate: angolo max " << maxAng->value () << ", orizzonte " << horizon->isChecked ()
-            << ", FL max " << maxFL->value () << ", rotore " << (rb2->isChecked () ? "PstRotator" : "rotctld"));
+            << ", FL max " << maxFL->value ());
+  if (result == kOpenRotorSettings) nbmOpenRotorSettings ();
 }
 
 // larghezza delle pillole delle bande: la piu' grande fra la misura del testo in grassetto e quella dello

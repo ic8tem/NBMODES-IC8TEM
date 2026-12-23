@@ -181,6 +181,7 @@ The NBMODES settings that lived in menus, in small windows, in the Extras tab or
 
 - **Radio › Rig Data**: ALC and power.
 - **Radio › PTT Method**: TX lock between instances.
+- **Radio › CAT Control**: **AGC off via CAT in MS modes**.
 - **General › Behavior**, with the new box **End of the QSO (FT8, FT4, FT2)**.
 - **General › Display**: theme.
 - **Frequencies › TX limits per band**.
@@ -2120,7 +2121,7 @@ If you open the Settings in the last seconds of a receive period, the window app
 | **Extras** | Mode and Band rows, priority on slow PCs, rotator | below, «Extras» |
 | **CPU LOAD** | the estimated and measured load of the functions | — |
 
-> **Menu items and Settings.** Some choices are also in the menus: *Tools › TX power and SWR*, *Tools › Lock TX between instances…*, *Tools › Servers for other programs*, *Tools › Rotator (rotctld)…*, *Accessories › FT8/FT4 › Send 73 after RR73*, *View › Appearance › Theme*. The menu items stay, and they are the same choice as the box in the Settings: change one and the other follows. If you press **OK** without changing anything, NBMODES writes nothing.
+> **Menu items and Settings.** Some choices are also in the menus: *Tools › TX power and SWR*, *Tools › Lock TX between instances…*, *Tools › Servers for other programs*, *Accessories › FT8/FT4 › Send 73 after RR73*, *View › Appearance › Theme*. The menu items stay, and they are the same choice as the box in the Settings: change one and the other follows. The rotator items (*Tools › Rotator (rotctld)…* and *Tools › Meteor scatter HOT A/B for the rotator…*) open the Settings directly on the **Rotator** box of **Extras**. If you press **OK** without changing anything, NBMODES writes nothing.
 
 > **Sub-profiles.** If you use more than one callsign (for example IC8TEM and IC8TEM/P) you do not need to change the Settings every time: use the **sub-profiles** (profile pill in the blue bar, drop-down list or button, depending on the view), described in «Sub-profiles per callsign» in the chapter «Installation and first start». If you change callsign or grid here in the Settings, the active sub-profile follows them. If instead you change radio or sound card depending on the use, make a **full profile** for each: see «Full profiles: radio, audio and settings» in the same chapter.
 
@@ -2199,6 +2200,8 @@ With SDR radios that speak **TCI** (ExpertSDR and SunSDR, Thetis and compatibles
 2. In **TCI Server:** type address and port. Empty means `localhost:40001`. ExpertSDR3 and SunSDR use port 40001, Thetis 50001. Add `#2` for the second receiver (for example `localhost:40001#2`).
 3. In **Settings › Audio** tick **TCI audio RX** and **TCI audio TX**: there is no need to choose a sound card.
 4. Press **OK**.
+
+The **CAT Control** box also has **AGC off via CAT in MS modes** (off by default, since 1.13): entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off. It is the same choice as the button of the reminder (see «The radio's AGC must be off»); before, once on, it could be turned off only in the `.ini` file.
 
 With TCI, more options appear in the **CAT Control** box:
 
@@ -2624,7 +2627,7 @@ The **Extras** tab holds a few NBMODES options that have no place in the WSJT-X 
 
 > **Old PCs (Windows 7, 4 GB, 2 cores):** this is the first box to try if the decodes arrive late. If the log program or CAT become slow, turn it off again.
 
-**Rotator.** This is the only place in the Settings for the rotator (*Tools › Rotator (rotctld)…* is the same choice):
+**Rotator.** This is the only place for the rotator. Since 1.13 *Tools › Rotator (rotctld)…*, *Tools › Meteor scatter HOT A/B for the rotator…*, the **Rotator settings…** button of the *Station* window and the one in the **Rotator** tab of the aircraft scatter options open the Settings on this box; before, they had small windows of their own with the same choices:
 
 - **Turn the antenna on a double click on a decode** (off by default): on a double-click the rotator turns the antenna to the azimuth of the station.
 - **Protocol:** **PstRotator (UDP)** or **Hamlib rotctld (TCP)**; **Host:** (`127.0.0.1` by default) and **Port:** (12040 for PstRotator, 4533 for rotctld: it follows the protocol).
@@ -3874,7 +3877,7 @@ MSK144 is the most used MS mode on 6 m and 2 m. Use it for skeds and random QSOs
 The AGC compresses the pings and raises the noise. The warning offers three ways:
 
 - turn it off on the radio (Icom: hold AGC and choose OFF);
-- press **«Turn AGC off via CAT (also next times)»**: NBMODES sends the command via Hamlib (IC-7300, IC-9700, IC-7610 and the other radios that accept it) and does it again by itself every time you enter an MS mode. The IC-7610 switches it off by setting the time constant to zero: AGC stays off afterwards too, until you hold **AGC** on the radio and set it again. With «native CAT» and «Icom LAN» the command does not exist: switch it off on the radio;
+- press **«Turn AGC off via CAT (also next times)»**: NBMODES sends the command via Hamlib (IC-7300, IC-9700, IC-7610 and the other radios that accept it) and does it again by itself every time you enter an MS mode. It is the **AGC off via CAT in MS modes** box in *Settings › Radio*, **CAT Control** box: untick it to stop. The IC-7610 switches it off by setting the time constant to zero: AGC stays off afterwards too, until you hold **AGC** on the radio and set it again. With «native CAT» and «Icom LAN» the command does not exist: switch it off on the radio;
 - tick **«Don't show again»** if you handle it yourself.
 
 Then adjust **Vol RX** (or the radio volume) until the noise sits on the **0 dB of the level bar**.
@@ -4279,7 +4282,7 @@ Buttons: **Point the rotator** (azimuth and elevation towards the aircraft), **I
 | **Fresnel corridor** | 25 km | width of the strip around the axis between you and the DX |
 | **Window lead time** | 60 s | how early the warning arrives |
 
-The second tab, **Rotator**, chooses the rotator protocol (see «Rotator»).
+The second tab, **Rotator**, says where the rotator is set: the **Rotator settings…** button saves the aircraft scatter options and opens *Settings › Extras*, **Rotator** box (see «Rotator»).
 
 If you have LIVETROPOVHF, NBMODES asks whether it may read its data (read only) to use terrain and refraction instead of the smooth 4/3 earth.
 
@@ -4409,13 +4412,13 @@ It works by itself, without the network: it uses only your FT8 and FT4 decodes w
 ### Automatic rotator on the DX
 
 1. Start the rotator server: Hamlib's **rotctld** (usually port 4533) or **PstRotator** with UDP control (port 12040).
-2. Choose the protocol in **Accessories › Aircraft scatter ▸ Aircraft scatter options…**, **Rotator** tab: **rotctld (Hamlib, TCP)** or **PstRotator (UDP)** (PstRotator by default), with Host and Port. **Test (bearing to DX)** turns the antenna towards the locator in the DX box.
-3. Turn the rotator on with **☰ › Tools › Rotator (rotctld)…**: since 1.11.0 it first asks for the **Protocol:** (**PstRotator (UDP)** or **Hamlib rotctld (TCP)**), then the address (host:port). An empty box turns the rotator off.
+2. Open **☰ › Tools › Rotator (rotctld)…**: since 1.13 it opens *Settings › Extras*, **Rotator** box. Choose the **Protocol:** (**PstRotator (UDP)**, the default, or **Hamlib rotctld (TCP)**), **Host:** and **Port:**.
+3. Tick **Turn the antenna on a double click on a decode** and press **OK**. Untick it to turn the rotator off.
 4. From then on, when you choose a DX with a double-click and its locator is known, the antenna turns towards it. If the DX is outside the lobe (25°) the status bar writes «K1ABC is outside the antenna lobe (antenna 40°, DX 75°)».
 
 **Point the rotator** is also in the aircraft scatter warning (azimuth and elevation) and in the KST chat menu.
 
-> **Attention**: the protocol chosen here and the one in the **Rotator** tab are the same choice. If the antenna does not turn, check that it is the one of your server (PstRotator or rotctld).
+> **Attention**: if the antenna does not turn, check that the protocol is the one of your server (PstRotator or rotctld).
 
 ### The «Station» window: rotator and power meter
 
@@ -4424,7 +4427,7 @@ one:
 
 - **Rotator** box (if the rotator is on): the **Now** position, the **Azimuth** box with the **Turn** button, **Stop**,
   **To DX** and **Long path** (with the degrees). With the rotator off it says «Rotator off.» and offers **Rotator
-  settings…**;
+  settings…**, which opens the **Rotator** box of the Settings;
 - **Power meter (from the radio)** box: **Power**, **SWR** and **ALC** read from the radio, only in transmission, with
   the same colour thresholds as the status bar.
 
@@ -4437,9 +4440,10 @@ switch will come in a later phase.
 spots» in the «Meteor scatter» chapter). Since 1.11.0 the rotator can go to those points by itself instead of the
 direct bearing.
 
-**Where.** **☰ › Tools › Meteor scatter HOT A/B for the rotator…**. In the window:
+**Where.** **☰ › Tools › Meteor scatter HOT A/B for the rotator…** opens *Settings › Extras*, **Rotator** box (since 1.13;
+before it was a window of its own). The HOT choices:
 
-- **Send the rotator to HOT A or HOT B instead of the direct bearing** (off by default);
+- **Meteor scatter: send the rotator to HOT A or HOT B instead of the direct bearing** (off by default);
 - **Hot spot**: **Automatic** (the best side now for sporadic meteors), **HOT A** (left of the path) or **HOT B** (right
   of the path);
 - **Method**: the AMS table (as WSJT-X) or the geometric calculation, with **Distance from the path** and **Trail

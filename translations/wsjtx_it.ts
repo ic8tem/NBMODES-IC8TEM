@@ -3567,6 +3567,16 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
         <source>FSK441: 2nd decoder (N)</source>
         <translation>FSK441: 2° decoder (N)</translation>
     </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>AGC off via CAT in MS modes</source>
+        <translation>AGC spento via CAT nei modi MS</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
+        <translation>Entrando in MSK144, FSK441, JT6M, JTMS o ISCAT, NBMODES manda alla radio il comando per spegnere l&apos;AGC (Hamlib: IC-7300, IC-9700, IC-7610 e le altre radio che lo accettano). Non spuntata: compare invece un promemoria, se non hai spuntato «Non mostrare più». Stessa scelta del pulsante «Spegni l&apos;AGC via CAT» di quel promemoria.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -24210,6 +24220,21 @@ Nominativo, SNR in dB, distanza o paese, minuti fa. ⧉ apre l&apos;elenco compl
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Trattieni le AP deboli non confermate</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Double click a decode to turn the antenna to its azimuth. Opens Settings › Extras › Rotator.</source>
+        <translation>Doppio clic su una decodifica: l&apos;antenna gira verso il suo azimut. Apre Impostazioni › Varie › Rotore.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>The rotator (protocol, address, port, HOT A/B) is set in Settings › Extras › Rotator.</source>
+        <translation>Il rotore (protocollo, indirizzo, porta, HOT A/B) si imposta in Impostazioni › Varie › Rotore.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Rotator settings…</source>
+        <translation>Impostazioni del rotore…</translation>
     </message>
 </context>
 <context>
