@@ -1,7 +1,8 @@
 # IC8TEM-Claude (6/12, voce 38 «D4 decoder SD di MSHV da verificare»; 23/12, voce 757: superldpc di Decodium tolto):
 # prova sul WAV FT8 di esempio, con il benchmark dei decoder (lib/nbm_srcstat.f90 -> <temp>/nbm_ft8_sources.txt, una
 # riga per periodo: nutc nzhsym totale b8p1 b8p2 b8p3 ldpc sd s altre).
-#   A  multithread
+#   A  multithread, due periodi di fila (lo stesso WAV a 30 s): il decoder SD parte dal messaggio che la stessa stazione ha
+#      mandato 30 s prima, quindi su un file solo non puo' lavorare. Fino alla voce 757 la prova passava per superldpc
 #   C  decoder a un thread della beta8 (le tre passate)
 # Controlli: le colonne tornano col totale; in C lavorano solo le passate della beta8 e in A mai; il multithread usa
 # davvero il decoder SD o FT8S almeno una volta (se no lo dice e fallisce: vuol dire che sono spenti).
@@ -18,6 +19,12 @@ function (decode tag multithread)
   file (REMOVE_RECURSE "${dir}")
   file (MAKE_DIRECTORY "${dir}")
   set (args -8 -p 15 -d 3 -q -t "${dir}" -a "${dir}")
+  set (wavs "${WAV}")
+  if (multithread)
+    # secondo periodo: stesso audio, 30 s dopo (il decoder prende l'ora dal nome del file)
+    configure_file ("${WAV}" "${dir}/210703_133500.wav" COPYONLY)
+    list (APPEND wavs "${dir}/210703_133500.wav")
+  endif ()
   # IC8TEM-Claude (7/12): terzo argomento facoltativo = nexp_decode (-X), per la compensazione AGC (bit 24)
   if (ARGC GREATER 2)
     list (APPEND args -X ${ARGV2})
@@ -26,7 +33,7 @@ function (decode tag multithread)
     list (APPEND args -M -N 2)
   endif ()
   execute_process (
-    COMMAND ${CMAKE_COMMAND} -E env OMP_NUM_THREADS=2 "${JT9}" ${args} "${WAV}"
+    COMMAND ${CMAKE_COMMAND} -E env OMP_NUM_THREADS=2 "${JT9}" ${args} ${wavs}
     RESULT_VARIABLE rc OUTPUT_VARIABLE out ERROR_VARIABLE err)
   if (NOT rc STREQUAL "0")
     message (FATAL_ERROR "${tag}: jt9 uscito con ${rc}: ${err}")
@@ -75,7 +82,7 @@ if (NOT a_b8 EQUAL 0 OR NOT c_mt EQUAL 0)
 endif ()
 math (EXPR extra "${A_sd} + ${A_s}")
 if (extra EQUAL 0)
-  message (FATAL_ERROR "nel multithread non lavorano ne' SD ne' FT8S: sono spenti?")
+  message (FATAL_ERROR "nel secondo periodo non lavorano ne' SD ne' FT8S: sono spenti?")
 endif ()
 # IC8TEM-Claude (7/12, JTDX rc9 «AGCc»): stessa decodifica A con la compensazione AGC accesa. Il WAV di esempio
 # non ha buchi di AGC: deve girare e dare circa le stesse righe (agccft8 sotto 2 dB rinuncia da sola)

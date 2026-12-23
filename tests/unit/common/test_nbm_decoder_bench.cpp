@@ -68,7 +68,7 @@ private Q_SLOTS:
     QVERIFY (!notInDecoder (B8P1, "multithread+b8"));
     QVERIFY (!notInDecoder (SdCol, "multithread+b8"));
     QCOMPARE (origin (LdpcCol, false), QStringLiteral ("1° JTDX"));
-    QCOMPARE (origin (SdCol, false), QStringLiteral ("3° MSHV"));
+    QCOMPARE (origin (SdCol, false), QStringLiteral ("2° MSHV"));
     QCOMPARE (origin (B8P3, true), QStringLiteral ("3° WSJT-X b8"));
     QVERIFY (origin (TotalCol, false).isEmpty ());
     // l'ordine mostrato e il CSV restano coerenti: ogni colonna una volta sola
