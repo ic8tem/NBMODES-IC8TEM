@@ -40,6 +40,34 @@ You also get: KST chat, DX cluster, aircraft scatter, EME window, rotator, tropo
 
 NBMODES installs **next to** WSJT-X, JTDX and MSHV without touching them: folders, settings and logs are separate. On the first start you can import the settings of those programs (**File › Import settings from WSJT-X / JTDX / MSHV…**): their files are only read, never changed.
 
+## Self-adaptation: NBMODES adjusts itself to your PC
+
+**Self-adaptation** means that NBMODES looks at the computer it runs on and adjusts its own work. The same program therefore suits both a 2012 laptop with 4 GB of RAM and a modern PC, and you do not need to know about threads, memory or graphics cards.
+
+It does this at two moments.
+
+**At start-up** it recognises the processor, memory, graphics card and monitor, and chooses:
+
+- the decoder version that suits the processor;
+- how many threads the FT8 decoder can use without filling the memory;
+- whether the waterfall is drawn by the graphics card or by the processor.
+
+The window that tells you about it appears on the first start and when you change computer or monitor. You can see it again with **Help › Adapt to this computer...**.
+
+**While you operate** it measures how long each decode takes and how much memory is left:
+
+| What happens | What NBMODES does by itself |
+|---|---|
+| Decoding does not finish in time (FT8, FT4 and Q65) | it lightens it one step at a time |
+| The PC has time to spare again | it goes back, one step at a time, to your settings |
+| The Decodium engine finds less than 3% more lines (**Automatic** choice) | it turns it off until the program closes |
+| The waterfall drawn by the graphics card keeps taking memory | it lets the processor draw it |
+| Free RAM drops below 500 MB (Windows and Linux) | it lightens first the waterfall, then the FT8 decoder, and finally pauses the locator search (G7VRD) |
+
+**You are always in charge.** The choices you make in the Settings come first and adaptation does not change them: it only lightens them for as long as needed. If you want decoding to stay exactly as you chose it, untick **Decode › PC power › Adapt the decoder to the PC's power**. On a slow PC this is not a good idea: the decodes would arrive late.
+
+Self-adaptation does not work miracles: on a PC at its limit, with a crowded band, a few weak signals may be lost. In return the decodes arrive in time to answer. The steps and the messages you see are explained in «Slow PCs: the decoder adapts by itself».
+
 ## Where the code comes from (who did what)
 
 NBMODES is built on the work of many radio amateurs. IC8TEM studied and compiled the source code of the programs below; from some of them he took code, from others only ideas, rewritten from scratch. The table is a summary. For each digital mode (who designed the protocol, the error-correcting code and the decoder) and for the full list with the licences, see the **Code provenance: who did what** chapter (at the end of the manual), the **Credits** chapter, the **Help › About NBMODES-IC8TEM** window and the `docs/PROVENIENZA.md` file in the source.

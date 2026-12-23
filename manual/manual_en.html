@@ -32,23 +32,27 @@ class="toc-section-number">1.1</span> Who it is for</a></li>
 id="toc-what-it-offers-compared-with-wsjt-x-jtdx-and-mshv"><span
 class="toc-section-number">1.2</span> What it offers compared with
 WSJT-X, JTDX and MSHV</a></li>
+<li><a href="#self-adaptation-nbmodes-adjusts-itself-to-your-pc"
+id="toc-self-adaptation-nbmodes-adjusts-itself-to-your-pc"><span
+class="toc-section-number">1.3</span> Self-adaptation: NBMODES adjusts
+itself to your PC</a></li>
 <li><a href="#where-the-code-comes-from-who-did-what"
 id="toc-where-the-code-comes-from-who-did-what"><span
-class="toc-section-number">1.3</span> Where the code comes from (who did
+class="toc-section-number">1.4</span> Where the code comes from (who did
 what)</a></li>
 <li><a href="#system-requirements" id="toc-system-requirements"><span
-class="toc-section-number">1.4</span> System requirements</a></li>
+class="toc-section-number">1.5</span> System requirements</a></li>
 <li><a href="#the-manual-inside-the-program"
 id="toc-the-manual-inside-the-program"><span
-class="toc-section-number">1.5</span> The manual inside the
+class="toc-section-number">1.6</span> The manual inside the
 program</a></li>
 <li><a href="#language-and-command-names"
 id="toc-language-and-command-names"><span
-class="toc-section-number">1.6</span> Language and command
+class="toc-section-number">1.7</span> Language and command
 names</a></li>
 <li><a href="#how-to-read-the-what-is-new-chapters"
 id="toc-how-to-read-the-what-is-new-chapters"><span
-class="toc-section-number">1.7</span> How to read the «What is new»
+class="toc-section-number">1.8</span> How to read the «What is new»
 chapters</a></li>
 </ul></li>
 <li><a href="#what-is-new-in-1.13.0"
@@ -1027,8 +1031,76 @@ without touching them: folders, settings and logs are separate. On the
 first start you can import the settings of those programs (<strong>File
 › Import settings from WSJT-X / JTDX / MSHV…</strong>): their files are
 only read, never changed.</p>
+<h2 id="self-adaptation-nbmodes-adjusts-itself-to-your-pc"><a name="self-adaptation-nbmodes-adjusts-itself-to-your-pc"></a><span
+class="header-section-number">1.3</span> Self-adaptation: NBMODES
+adjusts itself to your PC</h2>
+<p><strong>Self-adaptation</strong> means that NBMODES looks at the
+computer it runs on and adjusts its own work. The same program therefore
+suits both a 2012 laptop with 4 GB of RAM and a modern PC, and you do
+not need to know about threads, memory or graphics cards.</p>
+<p>It does this at two moments.</p>
+<p><strong>At start-up</strong> it recognises the processor, memory,
+graphics card and monitor, and chooses:</p>
+<ul>
+<li>the decoder version that suits the processor;</li>
+<li>how many threads the FT8 decoder can use without filling the
+memory;</li>
+<li>whether the waterfall is drawn by the graphics card or by the
+processor.</li>
+</ul>
+<p>The window that tells you about it appears on the first start and
+when you change computer or monitor. You can see it again with
+<strong>Help › Adapt to this computer…</strong>.</p>
+<p><strong>While you operate</strong> it measures how long each decode
+takes and how much memory is left:</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr>
+<th>What happens</th>
+<th>What NBMODES does by itself</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decoding does not finish in time (FT8, FT4 and Q65)</td>
+<td>it lightens it one step at a time</td>
+</tr>
+<tr>
+<td>The PC has time to spare again</td>
+<td>it goes back, one step at a time, to your settings</td>
+</tr>
+<tr>
+<td>The Decodium engine finds less than 3% more lines
+(<strong>Automatic</strong> choice)</td>
+<td>it turns it off until the program closes</td>
+</tr>
+<tr>
+<td>The waterfall drawn by the graphics card keeps taking memory</td>
+<td>it lets the processor draw it</td>
+</tr>
+<tr>
+<td>Free RAM drops below 500 MB (Windows and Linux)</td>
+<td>it lightens first the waterfall, then the FT8 decoder, and finally
+pauses the locator search (G7VRD)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>You are always in charge.</strong> The choices you make in
+the Settings come first and adaptation does not change them: it only
+lightens them for as long as needed. If you want decoding to stay
+exactly as you chose it, untick <strong>Decode › PC power › Adapt the
+decoder to the PC’s power</strong>. On a slow PC this is not a good
+idea: the decodes would arrive late.</p>
+<p>Self-adaptation does not work miracles: on a PC at its limit, with a
+crowded band, a few weak signals may be lost. In return the decodes
+arrive in time to answer. The steps and the messages you see are
+explained in «Slow PCs: the decoder adapts by itself».</p>
 <h2 id="where-the-code-comes-from-who-did-what"><a name="where-the-code-comes-from-who-did-what"></a><span
-class="header-section-number">1.3</span> Where the code comes from (who
+class="header-section-number">1.4</span> Where the code comes from (who
 did what)</h2>
 <p>NBMODES is built on the work of many radio amateurs. IC8TEM studied
 and compiled the source code of the programs below; from some of them he
@@ -1127,9 +1199,9 @@ ft8_lib was only used to check the superldpc LDPC tables</td>
 mostly with the help of Claude (Anthropic). In the source the new parts
 are marked <code>NBMODES-IC8TEM</code> or <code>IC8TEM</code>.</p>
 <h2 id="system-requirements"><a name="system-requirements"></a><span
-class="header-section-number">1.4</span> System requirements</h2>
+class="header-section-number">1.5</span> System requirements</h2>
 <h3 id="operating-system"><a name="operating-system"></a><span
-class="header-section-number">1.4.1</span> Operating system</h3>
+class="header-section-number">1.5.1</span> Operating system</h3>
 <table>
 <colgroup>
 <col width="33%" />
@@ -1174,7 +1246,7 @@ you before installing</td>
 6): the late phase works anyway with the other two sources, beta8 and
 MSHV.</p>
 </blockquote>
-<h3 id="computer"><a name="computer"></a><span class="header-section-number">1.4.2</span>
+<h3 id="computer"><a name="computer"></a><span class="header-section-number">1.5.2</span>
 Computer</h3>
 <ul>
 <li><strong>Processor</strong>: 2 cores are enough, even slow ones. With
@@ -1190,7 +1262,7 @@ digital modes. NBMODES checks it and warns you (chapter <strong>The main
 window</strong>).</li>
 </ul>
 <h3 id="radio-and-connections"><a name="radio-and-connections"></a><span
-class="header-section-number">1.4.3</span> Radio and connections</h3>
+class="header-section-number">1.5.3</span> Radio and connections</h3>
 <ul>
 <li>A radio with <strong>CAT</strong> (serial or USB port, Hamlib,
 native Icom/Kenwood/Yaesu CAT, TCI, Icom LAN), or without CAT, with PTT
@@ -1205,7 +1277,7 @@ on the radio.</li>
 clock, PSK Reporter, cluster, chat, updates and log upload.</li>
 </ul>
 <h3 id="tips-for-old-pcs"><a name="tips-for-old-pcs"></a><span
-class="header-section-number">1.4.4</span> Tips for old PCs</h3>
+class="header-section-number">1.5.4</span> Tips for old PCs</h3>
 <p>If your PC is like the one in the example (Windows 7, 4 GB, 2
 cores):</p>
 <ol style="list-style-type: decimal">
@@ -1237,7 +1309,7 @@ lose decodes instead of gaining them. The program notices and reduces
 the work by itself, but it is better to start from the default
 settings.</p>
 <h2 id="the-manual-inside-the-program"><a name="the-manual-inside-the-program"></a><span
-class="header-section-number">1.5</span> The manual inside the
+class="header-section-number">1.6</span> The manual inside the
 program</h2>
 <p>This manual also opens inside NBMODES, without internet, in a window
 that <strong>does not block the program</strong>: you can keep it open
@@ -1313,7 +1385,7 @@ reach it from the link above; with the <strong>Back</strong> button you
 return to this manual. Those topics are not repeated here.</p>
 </blockquote>
 <h2 id="language-and-command-names"><a name="language-and-command-names"></a><span
-class="header-section-number">1.6</span> Language and command names</h2>
+class="header-section-number">1.7</span> Language and command names</h2>
 <p>In this manual commands are written as they appear in English:
 <em>Menu › Submenu › Item</em>. Example: <strong>File › Log ›
 Log…</strong> means: open the File menu, then the Log submenu, then
@@ -1356,7 +1428,7 @@ Slovak, Thai, Urdu) the original WSJT-X texts are also translated since
 English one.</li>
 </ul>
 <h2 id="how-to-read-the-what-is-new-chapters"><a name="how-to-read-the-what-is-new-chapters"></a><span
-class="header-section-number">1.7</span> How to read the «What is new»
+class="header-section-number">1.8</span> How to read the «What is new»
 chapters</h2>
 <p>The chapters that follow tell what changed version by version, from
 the newest to the oldest. For each new feature there is a short
