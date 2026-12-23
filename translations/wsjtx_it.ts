@@ -41369,8 +41369,8 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
         <translation>Solo in Q65: cerca nella banda a finestre strette, per sentire più chiamanti deboli nel Pile-up. Si ferma in tempo per la tua risposta.</translation>
     </message>
     <message>
-        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
-        <translation>Solo in Q65: legge più segnali deboli con poco allargamento Doppler quando i nominativi non sono noti prima. Le righe lette così portano (B). Usa un po' più di CPU.</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Solo in Q65: legge più segnali deboli con poco allargamento Doppler e nominativi non noti prima, segnati (B). Usa un po' più di CPU.</translation>
     </message>
     <message>
         <source>Sets Q65 with one click for each use: EME, ionoscatter, tropo, aircraft. The radio frequency does not change.</source>
