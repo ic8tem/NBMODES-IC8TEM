@@ -23,7 +23,7 @@ Priorità di IC8TEM. GUI: schermi piccoli e viste JTDX, MSHV e compatta. FT8 e F
 - **[FATTA] 753**, periodo delle 00:00:00 UTC: le righe del Decodium interno, stampate senza ora, si perdevano tutte (trovata col benchmark 750).
 - **[FATTA] 754**, Decodium interno che va in errore mentre si chiude (29 volte su circa 2000 file): se la decodifica era completa non conta più fra i 3 errori di fila che lo spengono.
 - **[FATTA] 755**, IK0NHT (23/12): «la barratura delle decodifiche di stazioni non avviene più». Il «Barrato» del «già lavorato» era acceso ma senza effetto: valeva solo con «Colore su tutte le righe», spento di serie. Ora barra le righe CQ e 73 di chi è già a log sulla banda.
-- **[DA DIAGNOSTICARE] 756**, IK0NHT (23/12): «si è persa l'indicazione della potenza». Nel registro del 19/12 (1.11.0, Hamlib NET rigctl) la potenza c'era (96,7 W) e la lettura CAT non è cambiata nella 1.13. Sospetto: scegliendo una radio col CAT nativo, OmniRig o altre che non danno la potenza, la spunta «Leggi e mostra potenza e ROS» si toglie da sola e non torna. Serve il pacchetto di supporto del 23/12.
+- **[IN ATTESA DI IK0NHT] 756**, IK0NHT (23/12): «si è persa l'indicazione della potenza». Pacchetto del 23/12 (1.12.0, Hamlib NET rigctl): fino al 21/12 porta 4533 e 97,5 W; il 23/12 porta 4535, con ROS e ALC regolari e 0 W in tutte le 3548 righe in TX. Probabile: il programma CAT esterno sulla 4535 non dà i watt (Hamlib prende da lui l'elenco delle misure, `netrigctl.c`). Da confermare: quale programma risponde sulla 4535, e se tornando alla 4533 i watt ricompaiono.
 
 ## Per la 1.13 (deciso da IC8TEM il 22/12)
 
