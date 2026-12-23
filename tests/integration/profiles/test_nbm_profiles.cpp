@@ -850,6 +850,28 @@ private Q_SLOTS:
     CHECK (s.close ());
   }
 
+  // voce 710: avvio normale con la radio in CAT, che intanto e' stata girata altrove. Con «Monitor returns to last used frequency» si
+  // torna all'ultima frequenza e ci si resta; con l'opzione spenta, come prima, frequenza standard nella banda della radio
+  void startReturnsToLastFrequency ()
+  {
+    for (bool const back : {true, false})
+      {
+        FakeRig rig {7080000};
+        QVERIFY (rig.port ());
+        Station s {back ? QStringLiteral ("PROFAVVIO") : QStringLiteral ("PROFAVVIOSPENTA"), {&rig}};
+        auto p = profile (QStringLiteral ("IU8TST"), QStringLiteral ("JN70"), kCardA, rig.port (), 14075500);
+        p.insert (QStringLiteral ("Configuration/MonitorLastUsed"), back);
+        CHECK (s.start (p, {}));
+        CHECK (s.wait (kListening + kInputA, 120));
+        CHECK (s.ready ());
+        CHECK (s.settled (rig, back ? 14075500 : 7074000));
+        for (auto const hz : rig.asked ()) QVERIFY2 (hz != 14074000, "salto sulla frequenza standard");
+        CHECK (s.silent ());
+        CHECK (s.close ());
+        SAME (s.saved (QStringLiteral ("Common/DialFreq")).toULongLong (), back ? 14075500ull : 7074000ull);
+      }
+  }
+
   void frequencyWithoutCat ()
   {
     QString const contest = QStringLiteral ("Contest"), six = QStringLiteral ("Sei metri");
