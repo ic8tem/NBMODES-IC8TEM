@@ -709,6 +709,23 @@ private slots:
     QCOMPARE (c.totals ().qsoExempt, 1);
   }
 
+  // voce 703: una riga trattenuta e' una sola volta in ALL.TXT, dal decoder normale come dalla fase tardiva
+  void heldLineOnceInAllTxt ()
+  {
+    ApFilterCore c;
+    auto const first = c.onDecode (ft8 ("120000", 640, "CQ VK9ZZZ QH70", "a1"), ctx (), 1000);
+    auto const again = c.onDecode (ft8 ("120000", 640, "CQ VK9ZZZ QH70", "a3"), ctx (), 2000);
+    QCOMPARE (int (again.action), int (ApResult::Action::Hold));
+    QVERIFY (first.reason != QLatin1String ("doppione dello stesso periodo"));
+    QCOMPARE (again.reason, QString {"doppione dello stesso periodo"});   // quello che guarda ApFilterService::lastHoldDuplicate
+    for (auto const * name : {"mainwindow.cpp", "mainwindow_late.cpp"})
+      {
+        QFile f {QStringLiteral (NBM_SOURCE_DIR "/widgets/") + name};
+        QVERIFY (f.open (QIODevice::ReadOnly));
+        QVERIFY2 (f.readAll ().contains ("if (!m_nbmApf->lastHoldDuplicate ())"), name);
+      }
+  }
+
   // voce 701: in Fox sono esenti i QSO dei suoi slot, e la riga confermata dopo non entra nella coda di chi chiama
   void foxSlotsExempt ()
   {

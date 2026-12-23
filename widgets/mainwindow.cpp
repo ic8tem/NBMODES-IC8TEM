@@ -255,6 +255,7 @@
 #include "widgets/NbmTxWindow.hpp"   // IC8TEM-Claude (16/12, voce 455): dial TX vicina alla RX prima del PTT
 #include "widgets/NbmJtdxLineOptions.hpp"   // IC8TEM-Claude (17/12, voce 465): TX interrotte, prefisso accanto al paese
 #include "widgets/NbmDecodeBand.hpp"   // IC8TEM-Claude (17/12, voce 483 seguito): decodifica almeno fino a 4000 Hz
+#include "widgets/NbmApBenchmark.hpp"   // voce 703: riga trattenuta gia' in ALL.TXT
 #include "widgets/NbmMshvEngine.hpp"   // voce 483 (seguito): stesso limite alla fase tardiva e al secondo canale SDR
 #include "widgets/NbmFullProfiles.hpp"   // IC8TEM-Claude (22/12, voce 650): righe del profilo di prima, avviso del cambio
 #include "widgets/nbm_status_file.hpp"   // voce 134: nbmodes_status.txt per YA-ROT
@@ -10196,8 +10197,10 @@ void MainWindow::readFromStdout()                             //readFromStdout
     if (prepared.disposition == DecodeOutputPlan::LineDisposition::Decode && !nbmEcho
         && nbmApFilterHold (QString::fromUtf8 (raw_line), *decodedOriginalText, decodeContext, false))
       {
-        for (auto const& action : prepared.actions)
-          if (action.kind == DecodeOutputPlan::ActionKind::WriteAll) write_all ("Rx", action.text, &decodeContext);
+        // voce 703: la stessa riga ritrovata da un'altra passata del periodo e' gia' in ALL.TXT, come per la fase tardiva
+        if (!m_nbmApf->lastHoldDuplicate ())
+          for (auto const& action : prepared.actions)
+            if (action.kind == DecodeOutputPlan::ActionKind::WriteAll) write_all ("Rx", action.text, &decodeContext);
         return;
       }
     if (lateNoteAfterAp) nbmLateNoteDecode (lateNote);
