@@ -10743,6 +10743,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
           if (m_nbmDecodeFinalPass) nbmPileupPeriodEnd (decodeContext.mode);   // voce 499: riga «PILE-UP GUI»
           if (!nbmTxPeriod)
             {
+              nbmMaPeriodDone (m_activeJt9Decode.context.sequenceStart);   // voce 677
               if (!nbmMaComplete ()) nbmHuntComplete ();   // Multi Answer e W2 prima della Caccia
               nbmWantedComplete ();   // voce 6: chiamata automatica dei Ricercati (mai con Caccia/MA)
             }
@@ -13801,9 +13802,13 @@ bool MainWindow::applyQsoReactionEffect(DecodedMessageReaction::QsoReactionEffec
     }
     break;
   }
-  case Effect::Kind::FinishRepeat:
+  case Effect::Kind::FinishRepeat: {
+    auto const context = m_qsoCompletion;
+    auto const call = m_hisCall;   // la pulizia del DX call puo' vuotarlo
     endQsoRepeat (QsoRepeatEnd::FinalReply);
+    if (context && context->phase == QsoCompletion::Phase::Finished) nbmMaPartner73 (call, context.get ());   // voce 677
     break;
+  }
   case Effect::Kind::CeaseAutoTx:
     cease_auto_Tx_after_QSO();
     // IC8TEM-Claude (19/12, voce 538, revisione avversaria): questo effetto e' la fine del QSO con la registrazione spenta

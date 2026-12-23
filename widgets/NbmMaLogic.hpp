@@ -113,11 +113,29 @@ namespace nbm
     // (Q65-300: 16 periodi sarebbero 80 minuti)
     inline qint64 queueExpiryMs (qint64 periodMs) {return std::min<qint64> (16 * periodMs, 30 * 60 * 1000);}
 
-    // voce 196 (revisione, voce 190): in Q65 EME dopo il log l'RRR resta in aria finche' il DX non manda il 73
-    // (W7GJ): la MA aspetta tante prove quante ne ha scelte l'operatore (almeno 2 periodi) invece di uno solo
-    inline qint64 holdAfterLogMs (qint64 periodMs, bool q65Eme, int tries)
+    // voce 196 (revisione, voce 190): in Q65 EME dopo il log l'RRR resta in aria finche' il DX non manda il 73 (W7GJ).
+    // IC8TEM-Claude (23/12, voce 677): l'attesa lunga vale solo mentre l'RRR si ripete (rrrRepeats), non dopo il 73 del DX o
+    // il mio: prima restava muta per 4 periodi a QSO finito. Una prova e' un RRR piu' il periodo d'ascolto; mezzo periodo in
+    // meno perche' la decodifica dell'ultimo ascolto finisce prima del periodo dopo
+    inline qint64 holdAfterLogMs (qint64 periodMs, bool rrrRepeats, int tries)
     {
-      return (q65Eme ? std::max (2, tries) : 1) * periodMs + 500;
+      return rrrRepeats ? 2 * std::max (1, tries) * periodMs - periodMs / 2 : periodMs + 500;
+    }
+
+    // voce 677: QSO gia' chiuso per la MA (closed) col mio RRR che si ripete. Prima, finita l'attesa, la MA riadottava la
+    // stessa stazione e l'RRR andava avanti senza limite, con la coda ferma. timedOut = limite di WSJT-X (20 periodi)
+    enum class RrrWait {None, Wait, Over};
+    inline RrrWait rrrWait (bool closed, bool repeats, bool timedOut, qint64 nowMs, qint64 holdUntilMs)
+    {
+      if (!closed || !(repeats || timedOut)) return RrrWait::None;
+      return timedOut || nowMs >= holdUntilMs ? RrrWait::Over : RrrWait::Wait;
+    }
+
+    // voce 677: periodo finito senza nessuna riga (in EME e' la norma): la chiave che avrebbero avuto le sue righe. Prima la MA
+    // restava ferma al periodo di prima e il silenzio non contava come prova
+    inline QString emptyPeriodKey (QDateTime const& startUtc, double trPeriod)
+    {
+      return startUtc.toUTC ().toString (trPeriod >= 60.0 ? QStringLiteral ("hhmm") : QStringLiteral ("hhmmss"));
     }
 
     // IC8TEM-Claude (19/12, voce 538, DK5EW: «dopo il QSO la Multi Answer non e' tornata al CQ, si e' fermata»; log

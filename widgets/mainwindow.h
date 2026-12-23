@@ -1618,6 +1618,8 @@ private:
   static QString nbmMaSplitText (int qsos, QString const& nativeFile);   // voce 584
   void nbmMaSplitTellPrevious ();   // voce 584: file delle sessioni finite con una chiusura senza operatore
   QMessageBox * nbmMaSplitBox (QString const& text, QString const& dir);
+  void nbmMaPartner73 (QString const& call, QsoCompletion * context);   // voce 677: il 73 del DX ferma l'RRR ripetuto
+  void nbmMaPeriodDone (QDateTime const& start);   // voce 677: Q65, periodo senza nessuna riga
   void nbmMaQsoAdvance (QString const& call);  // voce 538: fuori il QSO finito, poi coda o CQ
   void nbmMaDropFromTx (QString const& call);   // tacca/coda: via subito i messaggi per quel nominativo
   void nbmMaRemoveQueued (int row, QString const& how);   // voce 445 (1.2): «togli dalla coda», una sola strada
@@ -1795,6 +1797,7 @@ private:
   QHash<QString, qint64> m_nbmMaRecent;      // W2: chi ho chiamato e quando
   QHash<QString, QString> m_nbmMaToMe;       // W2: nel periodo, chi mi ha risposto (nominativo -> riga)
   QString m_nbmMaPeriod;
+  bool m_nbmMaPeriodHasLines {false};  // voce 677: questa decodifica ha dato almeno una riga
   QString m_nbmMaTarget;
   NbmMaEntry m_nbmMaTargetEntry;       // voce 695: com'era in coda il bersaglio seriale
   QString m_nbmMaChosen;               // voce 694: nominativo base dell'ultimo bersaglio scelto dall'operatore (vuoto = no)

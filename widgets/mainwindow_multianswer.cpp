@@ -150,6 +150,7 @@ void MainWindow::nbmMaCollect (DecodedText const& line, bool stale)
   auto const dual = nbm::dualLineForMe (line.string (), m_config.my_callsign ());
   DecodedText const d {dual.isEmpty () ? line : DecodedText {dual}};
   auto const period = nbm::ma::periodKey (d.string ());   // voce 196: anche «hhmm» del Q65-60/120/300
+  if (!stale) m_nbmMaPeriodHasLines = true;   // voce 677
   if (!stale && period != m_nbmMaPeriod)
     {
       m_nbmMaPeriod = period;
@@ -942,6 +943,31 @@ void MainWindow::nbmMaQsoClosed (QString const& call, QsoCompletion * context, b
   nbmMaQsoAdvance (call);
 }
 
+// voce 677: il 73 del DX ha fermato l'RRR ripetuto (Q65). Il QSO e' finito: si va avanti gia' in questo periodo, e anche con
+// la registrazione spenta, dove nessuno lo diceva alla MA e il CQ non ripartiva
+void MainWindow::nbmMaPartner73 (QString const& call, QsoCompletion * context)
+{
+  if (!nbmMaServing () || nbmMaSlotsEffective () > 1 || m_mode != "Q65") return;
+  nbmMaQsoClosed (call, context, true);
+  if (!context->nbmMaClosed) return;
+  m_nbmMaHoldUntil = 0;
+  LOG_INFO ("MULTI ANSWER " << call.toStdString () << " ha mandato il 73: QSO finito, vado avanti");
+}
+
+// voce 677: prima di nbmMaComplete. Solo in Q65: in FT8/FT4 un periodo vuoto e' raro e c'e' la fase tardiva
+void MainWindow::nbmMaPeriodDone (QDateTime const& start)
+{
+  bool const lines = m_nbmMaPeriodHasLines;
+  m_nbmMaPeriodHasLines = false;
+  if (lines || m_mode != "Q65" || m_diskData || !nbmMaServing () || !start.isValid ()) return;
+  auto const period = nbm::ma::emptyPeriodKey (start, m_TRperiod);
+  if (period == m_nbmMaPeriod) return;   // lo stesso periodo decodificato di nuovo
+  m_nbmMaPeriod = period;
+  m_nbmMaToMe.clear ();
+  m_nbmMaSlotRx.clear ();
+  m_nbmMaHeardTarget = false;
+}
+
 void MainWindow::nbmMaQsoAdvance (QString const& call)
 {
   ++m_nbmMaQsos;
@@ -956,9 +982,10 @@ void MainWindow::nbmMaQsoAdvance (QString const& call)
   m_nbmMaCqAfterQso = nbmMaServing ();
   m_nbmMaCqDial = m_operatingFrequency.rx ();
   // l'RR73 (o il 73) resta in aria per tutto il periodo, poi si risponde al prossimo della coda
-  // voce 196 (revisione): in Q65 EME l'RRR si ripete (voce 190) finche' arriva il 73: si aspettano le prove scelte
+  // voce 196 (revisione): in Q65 EME l'RRR si ripete (voce 190) finche' arriva il 73: si aspettano le prove scelte (voce 677:
+  // solo se si sta ripetendo davvero)
   m_nbmMaHoldUntil = QDateTime::currentMSecsSinceEpoch ()
-    + nbm::ma::holdAfterLogMs (qint64 ((m_TRperiod > 0 ? m_TRperiod : 15.0) * 1000.0), m_mode == "Q65" && nbmQ65Eme (), m_nbmMa.tries);
+    + nbm::ma::holdAfterLogMs (qint64 ((m_TRperiod > 0 ? m_TRperiod : 15.0) * 1000.0), m_mode == "Q65" && m_qsoCompletion && m_qsoCompletion->waiting (), m_nbmMa.tries);
   LOG_INFO ("MULTI ANSWER QSO " << m_nbmMaQsos << " con " << call.toStdString () << ", in coda " << m_nbmMaQueue.size ());
   nbmMaRefresh ();
 }
@@ -1024,8 +1051,20 @@ bool MainWindow::nbmMaComplete ()
   if (!m_nbmMaOn || nbmMaSlotsEffective () > 1) m_nbmMaWait73Ms = 0;   // voce 587: l'attesa vale solo a uno slot
   if (!m_nbmMaOn) return false;
   if (nbmMaSlotsEffective () > 1) return nbmMaMultiStep ();
+  // voce 677: QSO chiuso col mio RRR che si ripete. Se il DX si fa ancora sentire l'attesa riparte, se no finite le prove si
+  // lascia e tocca al prossimo della coda o al CQ
+  auto rrr = nbm::ma::RrrWait::None;
+  if (m_mode == "Q65" && m_qsoCompletion && m_qsoCompletion->matches (m_hisCall, m_mode, nominalRxBand (), m_TRperiod))
+    {
+      bool const repeats = m_qsoCompletion->waiting ();
+      if (m_qsoCompletion->nbmMaClosed && repeats && m_nbmMaHeardTarget)
+        m_nbmMaHoldUntil = now + nbm::ma::holdAfterLogMs (period, true, m_nbmMa.tries);
+      rrr = nbm::ma::rrrWait (m_qsoCompletion->nbmMaClosed, repeats
+                              , m_qsoCompletion->phase == QsoCompletion::Phase::TimedOut, now, m_nbmMaHoldUntil);
+    }
+  bool const rrrOver = rrr == nbm::ma::RrrWait::Over;
   // voce 555: anche mentre un RR73/73 entrato in aria a periodo iniziato aspetta la fine della TX per registrarsi
-  if (now < m_nbmMaHoldUntil || (m_transmitting && (m_ntx == 4 || m_ntx == 5 || m_nbmTxSwitchPending.active ())))
+  if (!rrrOver && (now < m_nbmMaHoldUntil || (m_transmitting && (m_ntx == 4 || m_ntx == 5 || m_nbmTxSwitchPending.active ()))))
     {
       LOG_INFO ("MULTI ANSWER attendo la fine dell'RR73/73");
       return true;
@@ -1046,7 +1085,8 @@ bool MainWindow::nbmMaComplete ()
         LOG_INFO ("MULTI ANSWER " << b.toStdString () << " risponde dopo che l'avevo lasciato: lo riprendo");
     }
   bool const dxAnswered = m_QSOProgress == REPORT || m_QSOProgress == ROGER_REPORT || m_QSOProgress == ROGERS;
-  if (m_nbmMaTarget.isEmpty () && dxAnswered)
+  if (rrrOver) LOG_INFO ("MULTI ANSWER " << m_hisCall.toStdString () << ": nessun 73 dopo le prove dell'RRR, vado avanti");
+  if (m_nbmMaTarget.isEmpty () && dxAnswered && !rrrOver)
     {
       auto const dc = ui->dxCallEntry->text ().trimmed ();
       if (!dc.isEmpty () && !m_nbmMaLeft.contains (Radio::base_callsign (dc)))
@@ -1131,7 +1171,7 @@ bool MainWindow::nbmMaComplete ()
     }
   // IC8TEM-Claude (4/12, log IK0NHT): un QSO lasciato da MA (ancora nel dxCallEntry) non e' "dell'operatore":
   // la coda deve poter avanzare al prossimo che chiama, come prima faceva il giro adotto/lascio
-  else if (!workingTarget && m_QSOProgress != CALLING && m_QSOProgress != SIGNOFF
+  else if (!rrrOver && !workingTarget && m_QSOProgress != CALLING && m_QSOProgress != SIGNOFF
            && (!m_hisCall.isEmpty () || !ui->dxCallEntry->text ().trimmed ().isEmpty ())
            && !(dxAnswered && m_nbmMaLeft.contains (Radio::base_callsign (ui->dxCallEntry->text ().trimmed ()))))
     return false;   // QSO in corso ma non del target (scelto dall'operatore): non si interviene
@@ -1181,7 +1221,7 @@ bool MainWindow::nbmMaComplete ()
   // prima l'auto-sequenza continuava a chiamarlo fino al watchdog, senza piu' contare le prove
   // (in qualunque stato, anche REPLYING, ma solo nel passaggio in cui MA lo lascia: un QSO avviato dopo
   // dall'operatore con la stessa stazione non viene toccato)
-  bool const leftInDx = gaveUpNow;
+  bool const leftInDx = gaveUpNow || rrrOver;   // voce 677
   // IC8TEM-Claude (4/12, collaudo passo 4 «coda vuota: torna in CQ (seriale)» NON VA, 07:52z): dopo l'RR73 la
   // sequenza standard spegne la TX e seleziona gia' Tx6 (m_ntx == 6), quindi qui non si entrava e la TX restava
   // spenta fino a un clic dell'operatore. Dopo un QSO chiuso dalla MA si torna in CQ con la TX accesa

@@ -159,8 +159,8 @@ private slots:
     QCOMPARE (nbm::ma::queueExpiryMs (15000), qint64 (240000));
     QCOMPARE (nbm::ma::queueExpiryMs (300000), qint64 (1800000));
     QCOMPARE (nbm::ma::holdAfterLogMs (15000, false, 4), qint64 (15500));
-    QCOMPARE (nbm::ma::holdAfterLogMs (60000, true, 4), qint64 (240500));
-    QCOMPARE (nbm::ma::holdAfterLogMs (60000, true, 1), qint64 (120500));
+    QCOMPARE (nbm::ma::holdAfterLogMs (60000, true, 4), qint64 (450000));   // voce 677: 4 RRR e i loro ascolti
+    QCOMPARE (nbm::ma::holdAfterLogMs (60000, true, 1), qint64 (90000));
     QCOMPARE (nbm::ma::periodKey ("123015 -10  0.2 1234 ~  IC8TEM K1ABC FN42"), QString {"123015"});
     QCOMPARE (nbm::ma::periodKey ("1621 -24  2.6 1002 :  IC8TEM VK7MO QE38"), QString {"1621"});
     QCOMPARE (nbm::ma::periodKey ("1621 -12  2.5 1010 :  IC8TEM W7GJ R-12"), nbm::ma::periodKey ("1621 -24  2.6 1002 :  IC8TEM VK7MO QE38"));
@@ -1375,6 +1375,41 @@ private slots:
     QVERIFY (window.contains ("if (mode != m_mode) m_nbmMaCqAfterQso = false;"));
     QVERIFY (log.contains ("maQsoAtCapture (nbmMaServing (), m_nbmMaSlotLogging)"));
     QVERIFY (!source ("mainwindow_txswitch.cpp").contains ("nbmMa = m_nbmMaOn"));
+  }
+
+  // IC8TEM-Claude (23/12, voce 677): Q65 Pile-up in EME, periodi da 60 s. L'RRR parte a 0 e il QSO si chiude li'; gli ascolti
+  // si decodificano verso la fine dei periodi 1, 3, 5, 7
+  void q65EmeRrrHasALimit ()
+  {
+    using namespace nbm::ma;
+    qint64 const p = 60000;
+    auto const listened = [p] (int n) {return n * p + 57000;};
+    for (int tries : {1, 2, 4})
+      {
+        auto const hold = holdAfterLogMs (p, true, tries);
+        for (int i = 1; i < tries; ++i) QVERIFY (rrrWait (true, true, false, listened (2 * i - 1), hold) == RrrWait::Wait);
+        QVERIFY (rrrWait (true, true, false, listened (2 * tries - 1), hold) == RrrWait::Over);
+      }
+    QVERIFY (rrrWait (true, false, true, 0, p) == RrrWait::Over);       // limite di WSJT-X
+    QVERIFY (rrrWait (false, true, false, 10 * p, 0) == RrrWait::None);   // non ancora chiuso per la MA
+    QVERIFY (rrrWait (true, false, false, 10 * p, 0) == RrrWait::None);   // il 73 e' arrivato: niente da aspettare
+    QCOMPARE (holdAfterLogMs (p, false, 4), qint64 (60500));             // il mio 73: solo il suo periodo
+
+    // periodo vuoto: la stessa chiave delle righe
+    QDateTime const start {QDate {2026, 12, 23}, QTime {16, 21, 0}, Qt::UTC};
+    QCOMPARE (emptyPeriodKey (start, 60.0), periodKey ("1621 -24  2.6 1002 :  IC8TEM VK7MO QE38"));
+    QCOMPARE (emptyPeriodKey (start.addSecs (30), 30.0), periodKey ("162130 -10  0.2 1234 :  IC8TEM K1ABC FN42"));
+
+    // e il programma le usa
+    auto const source = [] (char const * name) {
+        QFile f {QStringLiteral (NBM_SOURCE_DIR "/widgets/") + QLatin1String {name}};
+        return f.open (QIODevice::ReadOnly | QIODevice::Text) ? QString::fromUtf8 (f.readAll ()) : QString {};
+      };
+    auto const ma = source ("mainwindow_multianswer.cpp"), window = source ("mainwindow.cpp");
+    QVERIFY (ma.contains ("m_nbmMaTarget.isEmpty () && dxAnswered && !rrrOver"));
+    QVERIFY (window.indexOf ("nbmMaPeriodDone (m_activeJt9Decode") > 0
+             && window.indexOf ("nbmMaPeriodDone (m_activeJt9Decode") < window.indexOf ("if (!nbmMaComplete ()) nbmHuntComplete ();"));
+    QVERIFY (window.contains ("nbmMaPartner73 (call, context.get ());"));
   }
 
   // IC8TEM-Claude (22/12, voce 586, controllo incrociato): QSO della MA registrato piu' tardi (voce 555: fine TX, in
