@@ -1438,6 +1438,21 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
           bf.setProperty (kNbmCompactProperty, m_nbmCompact);
           bc.setBlockFormat (bf);
         }
+      // IC8TEM-Claude (23/12, voce 722): dopo il segno non c'e' lo sfondo della riga, ma il testo aveva ancora il colore scelto
+      // per quello sfondo. Col tema Notte, nelle righe rosse «mi chiama», il paese era nero su blu scuro
+      if (nbmRowUpToMarker && fg.isValid () && qAbs (luma (fg) - luma (palette ().base ().color ())) < 0.25)
+        {
+          int const from = m_nbmMarkerAt + (m_nbmMarkerBg.isValid () ? 1 : 0);
+          if (from < block.length () - 1)
+            {
+              QTextCursor pc {block};
+              pc.setPosition (block.position () + from);
+              pc.setPosition (block.position () + block.length () - 1, QTextCursor::KeepAnchor);
+              QTextCharFormat pf;
+              pf.setForeground (palette ().text ().color ());
+              pc.mergeCharFormat (pf);
+            }
+        }
       // IC8TEM-Claude (7/12, JTDX «Show DX»): paese/prefisso nel colore «mio nominativo nel messaggio»
       // voce 441, revisione: non sulla riga evidenziata, che resta tutta in un colore
       if (!nbmHlRow && m_nbmMarkerAt >= 0 && m_nbmShowDxEnd > m_nbmMarkerAt + 1 && m_nbmShowDxEnd <= block.length () - 1)

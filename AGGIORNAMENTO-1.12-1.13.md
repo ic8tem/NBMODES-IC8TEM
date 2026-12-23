@@ -33,6 +33,7 @@ Elenco per voce di lavoro. Fra parentesi chi l'ha segnalato o chiesto. Le decisi
 - **Voce 718:** nella finestra Log QSO il pulsante «Aggiungi» dei commenti non è più tagliato.
 - **Voce 719:** nella vista JTDX si leggono i messaggi della barra in basso, che erano neri su blu scuro.
 - **Voce 720:** col tema Notte, cambiando modo, le righe già scritte in Attività di banda restano leggibili.
+- Col tema Notte, nelle righe rosse di chi ti chiama, il paese scritto dopo il segno ora si legge: era nero su blu scuro (722).
 
 ## Impostazioni e log
 - **Voci 526 e 692 (IC8TEM):** le opzioni di NBMODES stanno nelle linguette di WSJT-X, accanto a quelle dello stesso argomento: ALC e potenza in Radio, limiti TX in Frequenze, 73 e RR73 in Generale, server TCI, rigctld e DX cluster in Segnalazione, invio a QRZ e Club Log in Avanzate. A 1024x768 nessuna linguetta scorre di lato.

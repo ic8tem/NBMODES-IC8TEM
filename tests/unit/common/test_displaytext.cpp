@@ -581,6 +581,36 @@ private slots:
     style = nbm::WorkedStyle {};
   }
 
+  // voce 722: sui temi scuri il paese dopo il segno si legge anche nelle righe con lo sfondo chiaro e il testo nero
+  void textAfterMarkerReadableOnDarkPanel ()
+  {
+    createConfigurationAllHighlights ();
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    auto& style = nbm::workedStyle ();
+    style = nbm::WorkedStyle {};
+    style.n2Mode = 0;
+    auto const luma = [] (QColor const& c) {return 0.299 * c.redF () + 0.587 * c.greenF () + 0.114 * c.blueF ();};
+    for (auto const * line : {"060522 -10  0.3  815 ~  W1AAA VK2XYZ -12", "060522 -10  0.3  815 ~  CQ VK2XYZ QF56"})
+      {
+        DisplayText display;
+        display.set_configuration (configuration_.get ());
+        auto dark = display.palette ();
+        dark.setColor (QPalette::Base, QColor {"#111A2E"});
+        dark.setColor (QPalette::Text, QColor {"#DBE4F5"});
+        display.setPalette (dark);
+        QVERIFY (display.displayDecodedText (DecodedText {line}, "W1AAA", "FT4", true, logbook, "20m"));
+        auto const c = lastBlockOf (display);
+        QVERIFY2 (lineBg (c).isValid (), line);
+        QTextCursor end {c.block ()};
+        end.setPosition (c.block ().position () + c.block ().length () - 1);
+        QCOMPARE (end.charFormat ().background ().style (), Qt::NoBrush);
+        QVERIFY2 (luma (end.charFormat ().foreground ().color ()) - luma (QColor {"#111A2E"}) >= 0.25, line);
+      }
+    style = nbm::WorkedStyle {};
+  }
+
   // N5 (8/12, voce 24): nei modi MS a testo la riga sospetta resta in Attivita' di banda, grigia con ⚠;
   // la riga buona e MSK144 non si toccano
   void n5MsSuspectLinesMarkedNotHidden ()
