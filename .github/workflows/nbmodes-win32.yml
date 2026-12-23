@@ -21,7 +21,7 @@ on:
     inputs:
       version:
         description: "versione mostrata dal programma (es. 1.9.0)"
-        default: "1.12.0"
+        default: "1.13.0"
       mxe_ref:
         description: "commit (o ramo) di MXE; cambiarlo rifa' la cache"
         # e4e8588d (25/3/2026): l'ultimo commit di MXE con mingw-w64 13.0.0. Subito dopo (ad810f48) MXE passa a
@@ -145,7 +145,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 210   # voce 470: +10-20 minuti per le prove a 32 bit con Wine
     env:
-      NBM_VERSION: ${{ inputs.version || '1.12.0' }}
+      NBM_VERSION: ${{ inputs.version || '1.13.0' }}
       NBM_FORTRAN_VARIANTS: ${{ inputs.fortran_variants || 'AUTO' }}
       # voce 706: INTERRUTTORE DI QMAP. Per fare il pacchetto senza QMAP scrivere 'ON': basta questa riga
       WSJT_SKIP_QMAP: 'OFF'
