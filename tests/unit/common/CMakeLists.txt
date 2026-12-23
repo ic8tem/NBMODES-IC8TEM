@@ -491,6 +491,14 @@ set_tests_properties (test_nbm_cfg_more_layout PROPERTIES ENVIRONMENT "QT_QPA_PL
 add_test (NAME test_nbm_cfg_more_time COMMAND test_nbm_cfg_more constructionTime)
 set_tests_properties (test_nbm_cfg_more_time PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_CFG_SLOW=1" TIMEOUT 120)
 
+# IC8TEM-Claude (23/12, voce 751): OK, Annulla e gli altri pulsanti di Qt nelle 12 lingue senza qtbase
+add_executable (test_nbm_qt_buttons test_nbm_qt_buttons.cpp)
+target_link_libraries (test_nbm_qt_buttons Qt5::Widgets Qt5::Test)
+target_compile_definitions (test_nbm_qt_buttons PRIVATE NBM_QM_DIR="${CMAKE_BINARY_DIR}")
+add_dependencies (test_nbm_qt_buttons translations)
+add_test (NAME test_nbm_qt_buttons COMMAND test_nbm_qt_buttons)
+set_tests_properties (test_nbm_qt_buttons PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
+
 add_executable (test_operating_frequency
   test_operating_frequency.cpp
   ${CMAKE_SOURCE_DIR}/OperatingFrequency.cpp
