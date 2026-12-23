@@ -73,7 +73,7 @@ private Q_SLOTS:
     QVERIFY (origin (TotalCol, false).isEmpty ());
     // l'ordine mostrato e il CSV restano coerenti: ogni colonna una volta sola
     auto sorted = multi; std::sort (sorted.begin (), sorted.end ());
-    for (int c = 0; c < ColumnCount; ++c) QCOMPARE (sorted[c], c);
+    for (int c = 0; c < sorted.size (); ++c) QCOMPARE (sorted[c], c < SldpcCol ? c : c + 1);   // SldpcCol non si mostra (voce 757)
     QCOMPARE (int (ColumnCount), csvHeader ().size ());
   }
 

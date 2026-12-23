@@ -518,7 +518,7 @@ void MainWindow::nbmV655Check (QString const& file)
           auto * m = findChild<QMenu *> (QStringLiteral ("nbmMenuWfLines"));
           int choices = 0;
           if (m) for (auto * a : m->actions ()) choices += a->isCheckable () && a->isVisible ();
-          check (where + QStringLiteral (", ☰ › Vista"), m && choices == 6 && m->menuAction ()->isVisible () && ui->menuView->actions ().contains (m->menuAction ()),
+          check (where + QStringLiteral (", ☰ › Vista"), m && choices == 7   /* 7 dalla voce 737: i nominativi */ && m->menuAction ()->isVisible () && ui->menuView->actions ().contains (m->menuAction ()),
                  QStringLiteral ("%1 scelte in «%2»").arg (choices).arg (m ? m->title () : QString {}));
           auto * b = m_wideGraph->findChild<QPushButton *> (QStringLiteral ("nbmSpectrumLook"));
           auto const bad = buttonLook ();
