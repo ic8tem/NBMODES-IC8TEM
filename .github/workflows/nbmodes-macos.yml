@@ -7,7 +7,8 @@
 # Hamlib, libusb, PortAudio, Boost statico, FFTW) come build-macos.yml, ma per NBMODES:
 #   - FFTW anche in doppia precisione (libfftw3): serve ai modi MS di MSHV (CMake/Mshv.cmake);
 #   - NBM_WERROR=OFF (Clang/libc++ non e' mai stato usato su NBMODES: gli avvisi nuovi non fermano la build);
-#   - niente test/pFUnit, niente guida asciidoctor, niente QMAP/MAP65, niente programmi di utilita';
+#   - niente test/pFUnit nella build del pacchetto, niente guida asciidoctor, niente programmi di utilita' (MAP65 e, dalla
+#     voce 706, QMAP invece ci sono); le prove del Mac si compilano in fondo, dopo il caricamento del .dmg;
 #   - il bundle installato da CMake (wsjtx.app) diventa NBMODES-IC8TEM.app, firmato ad-hoc (nessun certificato
 #     Apple: al primo avvio macOS chiede conferma, vedi LEGGIMI nel .dmg).
 # I file restano negli artefatti della run (nbmodes-ic8tem-macos-<arch>). Parte col push sul ramo macos-pacchetti
@@ -21,7 +22,7 @@ on:
     inputs:
       version:
         description: "versione mostrata dal programma (es. 1.9.0)"
-        default: "1.12.0"
+        default: "1.13.0"
       hamlib_branch:
         description: "ramo/etichetta di Hamlib"
         default: "4.7.2"
@@ -45,12 +46,14 @@ jobs:
     # senza cache la Qt si compila da sorgente: sul runner Intel ci vuole parecchio (vedi build-macos.yml)
     timeout-minutes: 360
     env:
-      NBM_VERSION: ${{ inputs.version || '1.12.0' }}
+      NBM_VERSION: ${{ inputs.version || '1.13.0' }}
       HAMLIB_BRANCH: ${{ inputs.hamlib_branch || '4.7.2' }}
       ARCH: ${{ matrix.arch }}
       RUNNER: ${{ matrix.runner }}
       DEPLOYMENT_TARGET: ${{ matrix.target }}
       APP_NAME: NBMODES-IC8TEM
+      # voce 706: INTERRUTTORE DI QMAP. Per fare il pacchetto senza QMAP scrivere 'ON': basta questa riga
+      WSJT_SKIP_QMAP: 'OFF'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -272,15 +275,17 @@ jobs:
             -DWSJT_GENERATE_DOCS=OFF \
             -DWSJT_SKIP_MANPAGES=ON \
             -DWSJT_BUILD_UTILS=OFF \
-            -DWSJT_SKIP_QMAP=ON \
             -DWSJT_SKIP_BUNDLE_FIXUP=ON \
+            -DWSJT_SKIP_QMAP="$WSJT_SKIP_QMAP" \
             -Wno-dev 2>&1 | tee configure.log
 
       - name: Compila NBMODES
+        env:   # serve se compila-qmap.sh deve riconfigurare
+          PKG_CONFIG_PATH: ${{ github.workspace }}/qt-prefix/lib/pkgconfig:${{ github.workspace }}/boost-static-prefix/lib/pkgconfig:${{ github.workspace }}/fftw-prefix/lib/pkgconfig:${{ github.workspace }}/libusb-prefix/lib/pkgconfig:${{ github.workspace }}/portaudio-prefix/lib/pkgconfig:${{ github.workspace }}/hamlib-prefix/lib/pkgconfig
         run: |
           set -euo pipefail
           # -k: al primo giro con Clang/libc++ si vogliono tutti gli errori in una volta, non solo il primo
-          cmake --build build -j"$(sysctl -n hw.ncpu)" -- -k 2>&1 | tee build.log
+          bash .github/scripts/compila-qmap.sh build cmake -j"$(sysctl -n hw.ncpu)" -- -k 2>&1 | tee build.log
 
       - name: Registro della compilazione (anche se fallisce)
         if: always()
@@ -320,8 +325,14 @@ jobs:
           /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier it.ic8tem.nbmodes" "$APP/Contents/Info.plist"
           /usr/libexec/PlistBuddy -c "Set :CFBundleName ${APP_NAME}" "$APP/Contents/Info.plist" || true
           /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${NBM_VERSION}" "$APP/Contents/Info.plist" || true
+          # voce 604: su un macOS troppo vecchio il messaggio di Apple («richiede macOS 10.13 o piu' recente») e non un crash
+          /usr/libexec/PlistBuddy -c "Add :LSMinimumSystemVersion string ${DEPLOYMENT_TARGET}" "$APP/Contents/Info.plist"
           ls -la "$APP/Contents/MacOS"
           test -x "$APP/Contents/MacOS/jt9"
+          # voce 706: MAP65 e QMAP accanto a NBMODES, dove li cerca la finestra «MAP65 / QMAP dall'SDR»
+          # senza MAP65 ci si ferma; senza QMAP il pacchetto esce lo stesso (interruttore, oppure ripiego di compila-qmap.sh)
+          [ -x "$APP/Contents/MacOS/map65" ] || { echo "::error::manca map65 nel bundle"; exit 1; }
+          [ -x "$APP/Contents/MacOS/qmap" ] || echo "::warning::bundle senza QMAP"
           echo "app=$APP" >> "$GITHUB_OUTPUT"
 
       - name: Librerie dentro il bundle (script di WSJT-X)
@@ -363,7 +374,51 @@ jobs:
           codesign --force --options runtime --entitlements "$ENT" --sign - "$APP"
           codesign --verify --deep --strict --verbose=2 "$APP"
 
+      # IC8TEM-Claude (20/12, voce 545, IK0LYL su macOS: «ALLCALL7.TXT is too short or broken?» in Attivita' di banda).
+      # La 1.11.0 cercava i dati in «wsjtx.app» dopo che questo workflow aveva rinominato il bundle (corretto dalla voce 543
+      # in qt_helpers.cpp), ma qui nessun passo controllava che i file ci fossero e che il decoder del bundle li trovasse:
+      # build-macos.yml lo fa, questo no. Ora, sull'app gia' firmata e prima del .dmg:
+      #  - i file dati di CMake (CMake/Sources.cmake, WSJTX_DATA_FILES) in Contents/Resources/wsjtx, non vuoti, e
+      #    ALLCALL7.TXT con almeno 1000 righe;
+      #  - il decoder del bundle, con -r su quella cartella (come ShmemDecoderBackend e la fase tardiva), decodifica un
+      #    periodo FT8 di prova col decoder multithread (-M, quello che legge ALLCALL7.TXT in cwfilter.f90) senza la riga
+      #    «ALLCALL7.TXT is too short or broken?».
+      - name: Controllo dei dati nel bundle (voce 545)
+        run: |
+          set -euo pipefail
+          APP="${{ steps.stage.outputs.app }}"
+          DATA="$APP/Contents/Resources/wsjtx"
+          for f in cty.dat cty.dat_copyright.txt grid.dat state_data.bin sat.dat JPLEPH eclipse.txt ALLCALL7.TXT CALL3.TXT; do
+            if [ ! -s "$DATA/$f" ]; then
+              echo "::error::file dati mancante o vuoto nel bundle: Contents/Resources/wsjtx/$f"
+              exit 1
+            fi
+          done
+          righe=$(wc -l < "$DATA/ALLCALL7.TXT" | tr -d ' ')
+          if [ "$righe" -lt 1000 ]; then
+            echo "::error::ALLCALL7.TXT nel bundle ha solo $righe righe"
+            exit 1
+          fi
+          T="${RUNNER_TEMP}/prova-dati"
+          rm -rf "$T" && mkdir -p "$T"
+          cp samples/FT8/210703_133430.wav "$T/"
+          set +e
+          ( cd "$T" && OMP_STACKSIZE=16M "$APP/Contents/MacOS/jt9" -8 -M -p 15 -d 1 -r "$DATA" -a "$T" -t "$T" "$T/210703_133430.wav" ) > "$T/uscita.txt" 2>&1
+          rc=$?
+          set -e
+          head -n 20 "$T/uscita.txt"
+          if grep -q "ALLCALL7.TXT is too short or broken" "$T/uscita.txt"; then
+            echo "::error::il decoder del bundle non legge $DATA/ALLCALL7.TXT"
+            exit 1
+          fi
+          if [ "$rc" -ne 0 ]; then
+            echo "::error::il decoder del bundle e' uscito con $rc"
+            exit 1
+          fi
+          echo "Dati del bundle a posto: $(ls "$DATA" | wc -l | tr -d ' ') file in Contents/Resources/wsjtx, ALLCALL7.TXT $righe righe"
+
       - name: Pacchetto .dmg
+        id: dmg
         run: |
           set -euo pipefail
           APP="${{ steps.stage.outputs.app }}"
@@ -371,18 +426,71 @@ jobs:
           rm -rf "$D" && mkdir -p "$D" out
           cp -R "$APP" "$D/"
           ln -s /Applications "$D/Applications"
-          cat > "$D/LEGGIMI - README.txt" <<EOF
+          # voce 604: istruzioni per ogni macOS (fonte: support.apple.com/102445 e guida mh40616 dalla 10.13 alla 27; il
+          # clic destro non basta piu' da macOS 15, developer.apple.com/news/?id=saqachfa). Solo ASCII: TextEdit non
+          # indovina la codifica di un .txt
+          cat > "$D/LEGGIMI PRIMA - READ ME FIRST.txt" <<EOF
           NBMODES-IC8TEM ${NBM_VERSION} per macOS (${ARCH}, macOS ${DEPLOYMENT_TARGET} o successivo)
+          [English below]
 
-          Installazione: trascina NBMODES-IC8TEM.app nella cartella Applicazioni.
-          Il programma non e' firmato con un certificato Apple: al primo avvio fai clic destro
-          sull'app > Apri > Apri. Se macOS dice che l'app e' danneggiata, dal Terminale:
+          INSTALLAZIONE
+          Trascina NBMODES-IC8TEM nella cartella Applicazioni e aprilo da li', non da questo disco.
+          Se c'e' gia' una versione vecchia conferma "Sostituisci": le impostazioni restano.
+
+          PRIMA APERTURA
+          Il programma non ha il certificato di Apple, quindi macOS blocca la prima apertura di ogni
+          versione scaricata. Non e' un guasto: va autorizzato una volta.
+
+          macOS 15 (Sequoia) e successivi, anche 26 e 27
+            1. Apri NBMODES-IC8TEM con un doppio clic. Nell'avviso premi "Fine", non "Sposta nel Cestino".
+            2. Menu Apple > Impostazioni di Sistema > Privacy e Sicurezza: scorri fino a Sicurezza.
+            3. Premi "Apri comunque" e conferma con la password del Mac.
+            Il pulsante resta circa un'ora: se non c'e', ripeti dal punto 1.
+
+          macOS da 10.13 a 14 (Sonoma)
+            1. Nel Finder, in Applicazioni, clic destro (o Ctrl e clic) su NBMODES-IC8TEM > Apri.
+            2. Nell'avviso premi "Apri".
+            Se "Apri" non c'e', premi "Apri comunque" in Preferenze di Sistema > Sicurezza e Privacy >
+            Generali (macOS 13 e 14: Impostazioni di Sistema > Privacy e Sicurezza).
+
+          Se macOS dice che l'app e' danneggiata, scarica di nuovo il .dmg. Se lo dice ancora, dal Terminale:
             xattr -dr com.apple.quarantine /Applications/NBMODES-IC8TEM.app
 
-          Install: drag NBMODES-IC8TEM.app to the Applications folder.
-          The app is not signed with an Apple certificate: the first time, right-click the app
-          > Open > Open. If macOS says the app is damaged, run in Terminal:
+          MICROFONO
+          Per macOS anche la scheda audio della radio e' un microfono: quando chiede il permesso rispondi
+          di si', altrimenti NBMODES non riceve niente. Per cambiarlo dopo: Privacy e Sicurezza > Microfono
+          (fino a macOS 12: Sicurezza e Privacy > Privacy > Microfono).
+          Dopo un aggiornamento macOS puo' chiederlo di nuovo.
+          ------------------------------------------------------------------------------------------
+
+          INSTALL
+          Drag NBMODES-IC8TEM to the Applications folder and open it from there, not from this disk.
+          If an older version is already there choose "Replace": your settings are kept.
+
+          FIRST START
+          The app has no Apple certificate, so macOS blocks the first start of every version you
+          download. Nothing is broken: you have to allow it once.
+
+          macOS 15 (Sequoia) and later, 26 and 27 included
+            1. Double-click NBMODES-IC8TEM. In the warning press "Done", not "Move to Trash".
+            2. Apple menu > System Settings > Privacy & Security: scroll down to Security.
+            3. Press "Open Anyway" and confirm with your Mac password.
+            The button stays for about an hour: if it is not there, start again from step 1.
+
+          macOS 10.13 to 14 (Sonoma)
+            1. In the Finder, in Applications, right-click (or Control-click) NBMODES-IC8TEM > Open.
+            2. In the warning press "Open".
+            If "Open" is not there, press "Open Anyway" in System Preferences > Security & Privacy >
+            General (macOS 13 and 14: System Settings > Privacy & Security).
+
+          If macOS says the app is damaged, download the .dmg again. If it still says so, in Terminal:
             xattr -dr com.apple.quarantine /Applications/NBMODES-IC8TEM.app
+
+          MICROPHONE
+          For macOS the sound card of your radio is a microphone too: when it asks for permission
+          answer yes, otherwise NBMODES receives nothing. To change it later: Privacy & Security > Microphone
+          (up to macOS 12: Security & Privacy > Privacy > Microphone).
+          After an update macOS may ask again.
 
           https://github.com/ic8tem/NBMODES-IC8TEM
           EOF
@@ -409,3 +517,96 @@ jobs:
         run: |
           .github/scripts/verify-macos-artifacts.sh \
             --target "$DEPLOYMENT_TARGET" --arch "$ARCH" "${{ steps.stage.outputs.app }}"
+
+      # IC8TEM-Claude (22/12, voce 604, IC8TEM: «i riscontri avuti da ik0lyl sono preoccupanti perché nbmodes non parte
+      # [...] non lo uso il mac quindi non posso capire bene»): fin qui nessun passo avviava NBMODES sul Mac, e il blocco
+      # con il registro enorme l'ha trovato IK0LYL. L'app si copia dal .dmg in Applicazioni e parte davvero, in modo prova
+      # (niente radio, niente TX, niente rete): primo avvio, senza registro, con un registro da 300 MB. Per entrambe le
+      # architetture; DOPO il caricamento, cosi' il pacchetto resta anche se fallisce. Le foto delle finestre, con il
+      # messaggio di blocco di macOS, sono negli artefatti «avvio-macos-...»
+      - name: Prova di avvio vera (voce 604)
+        if: ${{ !cancelled() && steps.dmg.outcome == 'success' }}
+        timeout-minutes: 15
+        run: bash .github/scripts/prova-avvio-mac.sh "out/${APP_NAME}-${NBM_VERSION}-macos-${ARCH}.dmg" "${RUNNER_TEMP}/avvio"
+
+      - name: Foto e registri della prova di avvio
+        if: ${{ !cancelled() && steps.dmg.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: avvio-macos-${{ matrix.arch }}
+          path: ${{ runner.temp }}/avvio
+          if-no-files-found: ignore
+
+      # IC8TEM-Claude (22/12, voce 549, IK0LYL su Mac: NBMODES chiuso di colpo, jt9 rimasto vivo che blocca il riavvio,
+      # registro verboso enorme): le parti solo Mac e Linux non si possono provare sul PC, e i flussi di WSJT-X con le
+      # prove (build-macos.yml, build-linux.yml) su NBMODES non ci arrivano. Come le prove a 32 bit della voce 470: DOPO
+      # il caricamento, cosi' una prova che fallisce segna la run ma non fa perdere il pacchetto. Nello stesso albero, si
+      # compilano solo le quattro prove. Niente finestre, niente radio. Con «if» girano anche se fallisce un altro passo dopo
+      # il pacchetto.
+      - name: Prove del decoder e del registro (voce 549)
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
+        timeout-minutes: 40
+        env:
+          QT_QPA_PLATFORM: offscreen
+          PKG_CONFIG_PATH: ${{ github.workspace }}/qt-prefix/lib/pkgconfig:${{ github.workspace }}/boost-static-prefix/lib/pkgconfig:${{ github.workspace }}/fftw-prefix/lib/pkgconfig:${{ github.workspace }}/libusb-prefix/lib/pkgconfig:${{ github.workspace }}/portaudio-prefix/lib/pkgconfig:${{ github.workspace }}/hamlib-prefix/lib/pkgconfig
+        run: |
+          set -euo pipefail
+          PROVE="test_decoder_ipc_handshake test_logging_lifecycle test_nbm_verbose_rest test_nbm_housekeeping"
+          cmake build -DWSJT_ENABLE_TESTS=ON -DWSJT_ENABLE_GUI_SMOKE_TESTS=OFF -DWSJT_ENABLE_STREAM_TIMING_TESTS=OFF
+          # una prova che non si compila non ferma le altre: ctest la segna come fallita
+          # shellcheck disable=SC2086
+          cmake --build build -j"$(sysctl -n hw.ncpu)" --target $PROVE -- -k || echo "::error::una o piu' prove non si compilano"
+          ctest --test-dir build --output-on-failure --no-tests=error -R "^(${PROVE// /|})\$" | tee prove-549.log
+          grep -q "out of 4" prove-549.log || { echo "::error::non sono girate tutte e 4 le prove"; exit 1; }
+
+      # IC8TEM-Claude (22/12, voce 551, IC8TEM: «una ulteriore sessione che agisca prettamente sui processi del MAC»): il
+      # codice che esiste solo sul Mac (stop e risveglio con IOKit, pressione della memoria, pile dei thread, segnali,
+      # lucchetti veri di FFTW) non lo provava nessuno: qui i test erano spenti e build-macos.yml si ferma alla
+      # configurazione (manca libfftw3 in doppia precisione). Come per la 32 bit (voce 470): DOPO il caricamento del .dmg
+      # (un test che fallisce segna la run ma non fa perdere il pacchetto), nello stesso albero gia' compilato, solo le
+      # prove dei processi. Sono tutte da console: niente finestre, niente radio, nessuna scheda aperta. Con «if» girano anche se
+      # e' fallito un controllo dopo il caricamento.
+      - name: Prove dei processi del Mac (voce 551)
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
+        timeout-minutes: 75
+        env:
+          QT_QPA_PLATFORM: offscreen
+          PKG_CONFIG_PATH: ${{ github.workspace }}/qt-prefix/lib/pkgconfig:${{ github.workspace }}/boost-static-prefix/lib/pkgconfig:${{ github.workspace }}/fftw-prefix/lib/pkgconfig:${{ github.workspace }}/libusb-prefix/lib/pkgconfig:${{ github.workspace }}/portaudio-prefix/lib/pkgconfig:${{ github.workspace }}/hamlib-prefix/lib/pkgconfig
+        run: |
+          set -euo pipefail
+          PROVE="test_nbm_posix_signals test_nbm_qt_thread_stack test_nbm_thread_stack test_nbm_resume test_nbm_decoder_restart test_nbm_audio_stall test_sound_input test_nbm_mshv_threads test_nbm_safe_result test_nbm_mac_memory test_nbm_fftw_lock test_logging_lifecycle test_decoder_process_supervisor"
+          cmake build -DWSJT_ENABLE_TESTS=ON -DWSJT_ENABLE_GUI_SMOKE_TESTS=OFF -DWSJT_ENABLE_STREAM_TIMING_TESTS=OFF
+          # shellcheck disable=SC2086
+          # -k: se una prova non si compila le altre girano lo stesso (ctest segna quella che manca come fallita)
+          cmake --build build -j"$(sysctl -n hw.ncpu)" --target $PROVE -- -k || echo "::error::una o piu' prove non si compilano"
+          ctest --test-dir build --output-on-failure --no-tests=error -R "^(${PROVE// /|})\$" | tee prove-551.log
+          # tutte e 13: se un nome cambia, ctest salterebbe quella prova senza dirlo
+          grep -q "out of 13" prove-551.log || { echo "::error::non sono girate tutte le 13 prove"; exit 1; }
+
+      # IC8TEM-Claude (22/12, voce 706, seguito della 565): QMAP adesso e' anche nel .dmg, e sul Mac non l'aveva mai provato
+      # nessuno. Prima il QMAP del bundle firmato si apre come fa NBMODES e deve mettersi in ascolto; poi cinque ricevitori
+      # finti (IC-7610, SDRplay, ExtIO, due TCI) fino al suo decoder vero, i pacchetti di rete persi, le opzioni di avvio e
+      # la memoria in comune con NBMODES. Come le prove qui sopra: DOPO il caricamento, niente radio.
+      - name: Prove di QMAP sul Mac (voce 706)
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
+        timeout-minutes: 45
+        env:
+          PKG_CONFIG_PATH: ${{ github.workspace }}/qt-prefix/lib/pkgconfig:${{ github.workspace }}/boost-static-prefix/lib/pkgconfig:${{ github.workspace }}/fftw-prefix/lib/pkgconfig:${{ github.workspace }}/libusb-prefix/lib/pkgconfig:${{ github.workspace }}/portaudio-prefix/lib/pkgconfig:${{ github.workspace }}/hamlib-prefix/lib/pkgconfig
+        run: |
+          set -euo pipefail
+          ko=0
+          if [ ! -x "${{ steps.stage.outputs.app }}/Contents/MacOS/qmap" ]; then
+            [ "$WSJT_SKIP_QMAP" = ON ] && { echo "QMAP spento con l'interruttore: niente da provare"; exit 0; }
+            echo "::error::QMAP non e' nel pacchetto (NBMODES si'): vedere il registro della compilazione"; exit 1
+          fi
+          bash .github/scripts/prova-avvio-qmap.sh "${{ steps.stage.outputs.app }}/Contents/MacOS/qmap" || ko=1
+          export QT_QPA_PLATFORM=offscreen
+          PROVE="test_nbm_iq_qmap test_linrad_sequence test_nbm_iq_launch test_qmap_ipc"
+          cmake build -DWSJT_ENABLE_TESTS=ON -DWSJT_ENABLE_GUI_SMOKE_TESTS=OFF -DWSJT_ENABLE_STREAM_TIMING_TESTS=OFF
+          # shellcheck disable=SC2086
+          cmake --build build -j"$(sysctl -n hw.ncpu)" --target $PROVE -- -k || echo "::error::una o piu' prove non si compilano"
+          # test_nbm_iq_qmap e' una prova per ricevitore
+          ctest --test-dir build --output-on-failure --no-tests=error -R "^(test_nbm_iq_qmap_.*|${PROVE// /|})\$" | tee prove-706.log
+          # cinque ricevitori e le altre tre: se un nome cambia, ctest salterebbe quella prova senza dirlo
+          grep -q "out of 8" prove-706.log || { echo "::error::non sono girate tutte le 8 prove"; exit 1; }
+          exit $ko

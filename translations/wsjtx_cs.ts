@@ -1565,12 +1565,12 @@
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>Adresa a port serveru TCI pro tuto konfiguraci.
+        <translation>Adresa a port serveru TCI pro tento profil.
 Prázdné = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Přidejte #2 pro použití druhého přijímače (např. localhost:40001#2).
@@ -2366,6 +2366,10 @@ Vrácená Hamlib bude použita po restartu</translation>
         <source>QO-100</source>
         <translation>QO-100</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2. dekodér (N)</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -2813,6 +2817,10 @@ Chyba: %2 - %3</translation>
         <location filename="../widgets/displaytext.cpp" line="205"/>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>Stanice, které mě volají, zůstávají viditelné i při posouvání seznamu: kliknutím zobrazíte řádek, dvojklikem odpovíte</translation>
+    </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>Tento řádek je z dříve používaného profilu: převezme se jen značka, nic se nevysílá.</translation>
     </message>
 </context>
 <context>
@@ -5955,6 +5963,18 @@ Chyba: %2 - %3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>Příkazy režimu: Tx/Rx Hz, report, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>Zobrazí pod tlačítky pole příkazů z kompaktního zobrazení; panel RX frekvence se zkrátí</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>Kliknutím zobrazíte příkazy zde, pod tlačítky.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.ui" line="20"/>
         <source>NBMODES-IC8TEM</source>
         <translation>NBMODES-IC8TEM</translation>
@@ -6387,7 +6407,7 @@ Chyba: %2 - %3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1328"/>
         <source>&amp;Lookup</source>
-        <translation>Vy&amp;hledat</translation>
+        <translation>Vyh&amp;ledat</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1344"/>
@@ -9363,8 +9383,8 @@ Sufixy typu 1:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>Skryje značky, které nenahrály na LoTW během nastaveného počtu dní (Nastavení › Barvy). Stanice, které vás volají, zůstávají vždy viditelné.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>Skryje značky, které nenahrály na LoTW během nastaveného počtu dní (Nastavení › Log a LoTW). Stanice, které vás volají, zůstávají vždy viditelné.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -12626,8 +12646,8 @@ Mezi různými pingy nebo periodami se nikdy neprůměruje.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>Jedna položka na řádek: značka (K1ABC), prefix s hvězdičkou (3Y*), entita DXCC v uvozovkách ("Bouvet") nebo čtyřznakový lokátor (JN70). Jejich dekódování dostanou barvu Hledané nebo DXpedice (Nastavení › Barvy).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>Jedna položka na řádek: značka (K1ABC), prefix s hvězdičkou (3Y*), entita DXCC v uvozovkách (&quot;Bouvet&quot;) nebo čtyřznakový lokátor (JN70). Jejich dekódování dostanou barvu Hledané nebo DXpedice (Nastavení › Oznámení).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -16999,6 +17019,21 @@ je již v CALL3.TXT, chcete jej nahradit?</translation>
         <translation>RX: pouze 2. (sudé)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: obě</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: 1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: 2.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 a FSK441: přijímat jen v jedné periodě T/R, když nevysíláte (přeplněné oblasti, silné nežádoucí stanice). Ve vyloučené periodě se nic nedekóduje a displej MS ji zobrazí šedě; kliknutím na displej MS ji přesto dekódujete. Při zapnutém Povolit Tx rozhoduje sekvence a perioda protistanice se přijímá vždy. Ukládá se pro každý mód.</translation>
@@ -17222,6 +17257,308 @@ je již v CALL3.TXT, chcete jej nahradit?</translation>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="217"/>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>Invertující transpondér: uplink se musí vysílat v LSB (nastavte Nastavení › Rádio › Mód na “Žádný” a přepněte VFO TX v transceiveru na LSB/LSB-D), jinak tóny FT8 dorazí obráceně.</translation>
+    </message>
+    <message>
+        <source>Rename profile</source>
+        <translation>Přejmenovat profil</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>Nový profil je kopií právě používaného profilu.</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>Přepnout na něj hned a potom vybrat jeho rádio a zvuk v Nastavení</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>Název nesmí obsahovat / ani \.</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>Anténní tuner právě ladí: před změnou profilu počkejte, až skončí</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>Multi Answer právě pracuje s některými stanicemi: před změnou profilu počkejte, až skončí, nebo jej vypněte</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>Před změnou profilu vypněte Lovit W&amp;P+</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>Před změnou profilu vypněte zámek značky</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>Importují se QSO: před změnou profilu počkejte, až import skončí</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>Před změnou profilu zavřete otevřené okno</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>Změna profilu: %1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>Zavírání rádia a zvuku…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>Otevírání profilu…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>Načítání nastavení…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>Spouštění rádia a zvuku…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>Profily: rádio, zvuk a nastavení</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>Každý profil má vlastní rádio, zvuk a nastavení a také vlastní značku a lokátor.</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>Používá se</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Zvukový vstup</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>Přepnout na tento profil</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>Nový…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>Přejmenovat…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>Používaný profil nelze smazat: nejprve přepněte na jiný.</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Do souboru nastavení nelze zapsat: nic se nezměnilo.</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>Smazat profil %1 s jeho rádiem, zvukem a veškerým nastavením?
+Tuto akci nelze vrátit zpět.</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>Profil s názvem %1 neexistuje. Program otevřel naposledy použitý: %2.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>MAP65 nebo QMAP je stále otevřený, ale profil %1 mu neposílá žádný signál.</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>Značka a lokátor</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>Rádio, zvuk a nastavení</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>Nový, přejmenovat, smazat…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>Rádio, zvuk a nastavení: %1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>Profil: značka a lokátor, nebo rádio, zvuk a nastavení; dekódování zůstávají</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>Profil</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>Název profilu</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 hodnot se použije při příštím spuštění NBMODES (hesla, pozice oken, jiné profily, složky, porty rádia, zvukové karty, značka a lokátor se nemění). Pokračovat?</translation>
+    </message>
+    <message>
+        <source>New profile</source>
+        <translation>Nový profil</translation>
+    </message>
+    <message>
+        <source>Edit profile</source>
+        <translation>Upravit profil</translation>
+    </message>
+    <message>
+        <source>Grid locator</source>
+        <translation>Lokátor</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Zadejte název.</translation>
+    </message>
+    <message>
+        <source>That name is already used.</source>
+        <translation>Tento název se už používá.</translation>
+    </message>
+    <message>
+        <source>Enter a valid callsign.</source>
+        <translation>Zadejte platnou značku.</translation>
+    </message>
+    <message>
+        <source>Enter a grid locator like JN35 or JN35ab.</source>
+        <translation>Zadejte lokátor, například JN35 nebo JN35ab.</translation>
+    </message>
+    <message>
+        <source>Stop transmitting before changing profile</source>
+        <translation>Před změnou profilu zastavte vysílání</translation>
+    </message>
+    <message>
+        <source>Turn off Enable Tx and Tune before changing profile</source>
+        <translation>Před změnou profilu vypněte Povolit Tx a Ladění</translation>
+    </message>
+    <message>
+        <source>A QSO is in progress: finish it or clear the DX call before changing profile</source>
+        <translation>Probíhá QSO: před změnou profilu je dokončete nebo vymažte značku DX</translation>
+    </message>
+    <message>
+        <source>Close the Log QSO window before changing profile</source>
+        <translation>Před změnou profilu zavřete okno Zapsat QSO</translation>
+    </message>
+    <message>
+        <source>Log the finished QSO before changing profile</source>
+        <translation>Před změnou profilu zapište dokončené QSO</translation>
+    </message>
+    <message>
+        <source>Profiles</source>
+        <translation>Profily</translation>
+    </message>
+    <message>
+        <source>Your changes were not saved.</source>
+        <translation>Vaše změny nebyly uloženy.</translation>
+    </message>
+    <message>
+        <source>Delete profile</source>
+        <translation>Smazat profil</translation>
+    </message>
+    <message>
+        <source>Delete profile %1?</source>
+        <translation>Smazat profil %1?</translation>
+    </message>
+    <message>
+        <source>Delete…</source>
+        <translation>Smazat…</translation>
+    </message>
+    <message>
+        <source>New profile…</source>
+        <translation>Nový profil…</translation>
+    </message>
+    <message>
+        <source>Edit this profile…</source>
+        <translation>Upravit tento profil…</translation>
+    </message>
+    <message>
+        <source>Delete this profile…</source>
+        <translation>Smazat tento profil…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Fox má ještě rozpracovaná QSO: před změnou profilu je dokončete, nebo stiskněte „Resetovat“</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Některá QSO tohoto profilu ještě čekají na odeslání do Wavelog, QRZ.com nebo Club Log: odeslána nebudou. V logu zůstanou.</translation>
+    </message>
+    <message>
+        <source>Profile: %1</source>
+        <translation>Profil: %1</translation>
+    </message>
+    <message>
+        <source>Profile 1</source>
+        <translation>Profil 1</translation>
+    </message>
+    <message>
+        <source>New profile: name, callsign and grid locator</source>
+        <translation>Nový profil: název, značka a lokátor</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, kompenzace AGC (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>Zřeďování kandidátů FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 s i bez (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>Také od 50 MHz výše (6 m, 4 m, 2 m a výše)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>Parametry AP…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>Zadržet jen dekódování AP slabší než tato hodnota</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>Také od 50 MHz výše</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 m, 4 m, 2 m a výše</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP a průměrování více period</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (a priori)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>Průměrování více period</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Položky menu v řadě (pokud je místo)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>Poslední upozornění</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>V režimech Fox a Hound nemá žádný účinek.</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Zadržet slabá nepotvrzená dekódování AP</translation>
     </message>
 </context>
 <context>
@@ -19991,8 +20328,8 @@ Příklad: rádio na 144 MHz pro zobrazení 10368 MHz → offset −10224 MHz.</
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>Změny se projeví po restartu WSJT-X. Sdíleno mezi konfiguracemi stanic v této instanci.</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>Změny se projeví po restartu NBMODES. Sdíleno mezi všemi profily v této instanci.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
@@ -20374,8 +20711,8 @@ v tiché periodě, kdy probíhá dekódování.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Při ukončení neuchovávat Značku DX a Lokátor DX: při dalším spuštění jsou prázdné. Přepnutí konfigurace restartuje program, takže se vyprázdní i tehdy.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Při ukončení neuchovávat Značku DX a Lokátor DX: při dalším spuštění jsou prázdné. Přepnutí na profil s vlastním rádiem, zvukem a nastavením znovu otevře okno, takže se vyprázdní i tehdy.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -22716,6 +23053,10 @@ Pravým kliknutím zobrazíte volby vložení a smazání.</translation>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Discard (Cancel) or apply (OK) configuration changes including&lt;/p&gt;&lt;p&gt;resetting the radio interface and applying any soundcard changes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zahodit (Zrušit) nebo použít (OK) změny konfigurace včetně&lt;/p&gt;&lt;p&gt;resetu rozhraní rádia a použití změn zvukové karty&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Když zavřete NBMODES a potvrdíte ukončení, rádio se vypne přes CAT. Nikdy během vysílání nebo s povoleným Tx, po chybě CAT nebo pádu programu, při restartu CAT, při změně profilu nebo aktualizaci, ani když NBMODES sdílí rádio (server Rigctl nebo TCI). Hamlib a vestavěné CAT na sériovém nebo USB portu; ne TCI ani síťová rádia. Ve výchozím stavu vypnuto.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -23079,6 +23420,18 @@ Po zavření druhé instance zvolte Opakovat.</translation>
         <source>Trusted for this session: %1</source>
         <translation>Důvěryhodné pro tuto relaci: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Když je Bypass zapnutý, zadržené dekódování se zobrazí hned, se značkou [BYP].</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>Zadržet jen dekódování AP slabší než</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Zadržet slabá nepotvrzená dekódování AP</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -23386,8 +23739,8 @@ Po zavření druhé instance zvolte Opakovat.</translation>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>uzavřeno serverem: %1 na tomto clusteru možná používá jiný program (použijte SSID, např. %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>uzavřeno serverem: %1 na tomto clusteru možná používá jiný program (použijte SSID, např. %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -23607,8 +23960,8 @@ Po zavření druhé instance zvolte Opakovat.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>V logu není žádné potvrzení LoTW. Stáhněte si svůj report z LoTW (lotwreport.adi, s podrobnostmi QSL) a přidejte ho v Nastavení › Barvy › Zdroje historie…: potvrzení se z něj načtou, aniž by se QSO počítala dvakrát.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>V logu není žádné potvrzení LoTW. Stáhněte si svůj report z LoTW (lotwreport.adi, s podrobnostmi QSL) a přidejte ho v Nastavení › Log a LoTW › Zdroje historie…: potvrzení se z něj načtou, aniž by se QSO počítala dvakrát.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
@@ -26977,6 +27330,38 @@ Po stisku OK se rádio znovu připojí: před vysíláním zkontrolujte PTT.</tr
         <source>Copies: %1</source>
         <translation>Kopie: %1</translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (země nenalezena v cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat nenačten)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, jen WAE: Filtry používají zemi DXCC)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>Filtry jsou vypnuty a jsou nastaveny jiné filtry: zapněte je ručně</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>filtr je v JTDX vypnutý, nezkopírované položky: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>seznam ignorovaných již obsahuje značky (%1): ručně zapněte «Skrýt › seznam ignorovaných»</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES tento režim nemá)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES vždy spouští MSK144 s %2 Hz)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -27258,6 +27643,193 @@ Soubor › Nastavení › Frekvence (kliknutím sem je otevřete).</translation>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dvojklikem na barvu ji upravíte.&lt;/p&gt;&lt;p&gt;Pravým kliknutím barvy vložíte nebo smažete.&lt;/p&gt;&lt;p&gt;Barvy nahoře představují slabé signály&lt;/p&gt;&lt;p&gt;a barvy dole představují silné&lt;/p&gt;&lt;p&gt;signály. Můžete mít až 256 barev.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMenuTips</name>
+    <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>Dva druhy profilů: jen značka a lokátor, nebo rádio, zvuk a veškeré nastavení.</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>Tyto profily mění jen značku a lokátor, a to hned: rádio, zvuk a nastavení zůstávají, jak jsou.</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>Tyto profily mění všechno: rádio, zvuk, nastavení, značku i lokátor. Okno se zavře a za několik sekund se znovu otevře.</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>Použije značku a lokátor tohoto profilu. Rádio a zvuk se nezmění.</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>Seznam profilů s rádiem, zvukem a nastavením: vytvoření, přejmenování nebo smazání.</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>Změní rádio, zvuk a veškeré nastavení podle tohoto profilu. Dekódování na obrazovce zůstanou.</translation>
+    </message>
+    <message>
+        <source>Creates another profile, for example portable or a special callsign.</source>
+        <translation>Vytvoří další profil, například pro portable nebo speciální značku.</translation>
+    </message>
+    <message>
+        <source>Changes name and callsign of the profile in use.</source>
+        <translation>Změní název a značku používaného profilu.</translation>
+    </message>
+    <message>
+        <source>Deletes the profile in use, after a confirmation.</source>
+        <translation>Po potvrzení smaže používaný profil.</translation>
+    </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>Umístí Soubor, Zobrazení, Dekódovat a ostatní také vedle ☰ Menu, pokud je okno dost široké pro všechny.</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (a priori): dekodér zkouší pravděpodobné zprávy, například ty s vaší značkou.</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>Zadržuje slabá dekódování AP také od 50 MHz výše; ve výchozím stavu vypnuto.</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>Otevře možnosti příjmu s úrovní v dB, pod kterou se dekódování AP zadržují.</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>Posledních 20 krátkých upozornění s časem: zapsaná QSO, odmítnutí, chyby.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmViewCfg</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>Používaný profil: %1</translation>
+    </message>
+    <message>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>Profil požadovaný pomocí --config: %1 (--view-cfg jej nepoužije)</translation>
+    </message>
+</context>
+<context>
+    <name>NbmStationCheck</name>
+    <message>
+        <source>Profile in use</source>
+        <translation>Používaný profil</translation>
+    </message>
+</context>
+<context>
+    <name>NbmListen</name>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>Ve FT4 je AP vždy zapnuto, kromě hloubky Rychlý.</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>Zde je AP vždy zapnuto a nelze je vypnout.</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>V JT65 potřebuje AP jedno z toho: funkce VHF, submód B nebo C, «Sh».</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>Ve FT4 je AP vypnuto při hloubce Rychlý a v režimu Fox nebo Hound.</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>Zde je AP vypnuto a nelze je zapnout.</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>%1 nemá přepínač AP.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 s i bez (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, kompenzace AGC (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>Zřeďování kandidátů FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › Dekódovat › Výkon PC › Zřeďování kandidátů FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>Přizpůsobit dekodér výkonu počítače</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › Dekódovat › AP a průměrování více period</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>Povolit AP</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › Dekódovat › Obnova driftu (od 144 MHz)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>FT8/FT4 late phase</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Zadržet slabá nepotvrzená dekódování AP</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Položky menu v řadě (pokud je místo)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>Ve výchozím stavu vypnuto. Soubor, Zobrazení, Dekódovat a ostatní také vedle ☰ Menu v modré liště, v normálním zobrazení a v zobrazení JTDX. Pokud se nevejdou všechny, zůstane jen ☰ Menu.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Panel</name>
+    <message>
+        <source>Receive options</source>
+        <translation>Možnosti příjmu</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>Kliknutí: poslední upozornění</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>Poslední upozornění</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>Čas UTC. Nejnovější je nahoře; červeně to, co bylo odmítnuto nebo selhalo.</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>Zatím žádná upozornění.</translation>
     </message>
 </context>
 </TS>

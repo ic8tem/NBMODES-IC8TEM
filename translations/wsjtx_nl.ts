@@ -1564,12 +1564,12 @@
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>Adres en poort van de TCI-server voor deze configuratie.
+        <translation>Adres en poort van de TCI-server voor dit profiel.
 Leeg = localhost:40001.
 ExpertSDR3 / SunSDR: poort 40001; Thetis: poort 50001.
 Voeg #2 toe om de tweede ontvanger te gebruiken (bijv. localhost:40001#2).
@@ -2365,6 +2365,10 @@ De teruggezette Hamlib wordt na een herstart gebruikt</translation>
         <source>QO-100</source>
         <translation>QO-100</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2e decoder (N)</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -2812,6 +2816,10 @@ Fout: %2 - %3</translation>
         <location filename="../widgets/displaytext.cpp" line="205"/>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>Stations die mij roepen, blijven in beeld terwijl de lijst scrolt: klik om de regel te tonen, dubbelklik om te antwoorden</translation>
+    </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>Deze regel komt uit het vorige profiel: alleen de roepnaam wordt overgenomen, er wordt niets uitgezonden.</translation>
     </message>
 </context>
 <context>
@@ -5953,6 +5961,18 @@ Fout: %2 - %3</translation>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>Opdrachten van de modus: Tx/Rx Hz, rapport, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>Toont het opdrachtenvak van de compacte weergave onder de knoppen; RX-frequentie wordt korter</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>Klik om de opdrachten hier te tonen, onder de knoppen.</translation>
+    </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="20"/>
         <source>NBMODES-IC8TEM</source>
@@ -9362,8 +9382,8 @@ Type 1-suffixen:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>Verbergt callsigns die niet binnen het ingestelde aantal dagen naar LoTW hebben geüpload (Instellingen › Kleuren). Stations die jou roepen blijven altijd zichtbaar.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>Verbergt callsigns die niet binnen het ingestelde aantal dagen naar LoTW hebben geüpload (Instellingen › Log en LoTW). Stations die jou roepen blijven altijd zichtbaar.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -12625,8 +12645,8 @@ Er wordt nooit gemiddeld tussen verschillende pings of periodes.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>Eén item per regel: een callsign (K1ABC), een prefix met een sterretje (3Y*), een DXCC-entiteit tussen aanhalingstekens ("Bouvet") of een locator van 4 tekens (JN70). Hun decodes krijgen de kleur Gezocht of DXpeditie (Instellingen › Kleuren).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>Eén item per regel: een callsign (K1ABC), een prefix met een sterretje (3Y*), een DXCC-entiteit tussen aanhalingstekens (&quot;Bouvet&quot;) of een locator van 4 tekens (JN70). Hun decodes krijgen de kleur Gezocht of DXpeditie (Instellingen › Meldingen).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -16997,6 +17017,21 @@ staat al in CALL3.TXT, wil je het vervangen?</translation>
         <translation>RX: alleen 2e (even)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: beide</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: 1e</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: 2e</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 en FSK441: alleen in één T/R-periode ontvangen wanneer je niet zendt (drukke gebieden, sterke ongewenste stations). In de uitgesloten periode wordt niets gedecodeerd en de MS-weergave toont die grijs; een klik op de MS-weergave decodeert hem toch. Met TX inschakelen aan beslist de sequentie en wordt de periode van het andere station altijd ontvangen. Per modus opgeslagen.</translation>
@@ -17220,6 +17255,308 @@ staat al in CALL3.TXT, wil je het vervangen?</translation>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="217"/>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>Inverterende transponder: de uplink moet in LSB worden uitgezonden (zet Instellingen › Radio › Modus op “Geen” en zet de TX-VFO op de radio in LSB/LSB-D), anders komen de FT8-tonen omgekeerd aan.</translation>
+    </message>
+    <message>
+        <source>Rename profile</source>
+        <translation>Profiel hernoemen</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>Het nieuwe profiel is een kopie van het profiel dat in gebruik is.</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>Nu overschakelen naar dit profiel en daarna radio en audio kiezen in Instellingen</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>De naam mag geen / of \ bevatten.</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>De antennetuner is bezig: wacht tot hij klaar is voordat je van profiel wisselt</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>Multi Answer is bezig met enkele stations: wacht tot het klaar is, of zet het uit, voordat je van profiel wisselt</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>Zet Hunt W&amp;P+ uit voordat je van profiel wisselt</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>Zet de calllock uit voordat je van profiel wisselt</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>Er worden QSO&apos;s geïmporteerd: wacht tot dat klaar is voordat je van profiel wisselt</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>Sluit het open venster voordat je van profiel wisselt</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>Wisselen van profiel: %1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>Radio en audio afsluiten…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>Profiel openen…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>Instellingen lezen…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>Radio en audio starten…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>Profielen: radio, audio en instellingen</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>Elk profiel heeft zijn eigen radio, audio en instellingen, en zijn eigen callsign en locator.</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>In gebruik</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Audio-ingang</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>Overschakelen naar dit profiel</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>Nieuw…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>Hernoemen…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>Het profiel dat in gebruik is, kan niet worden verwijderd: schakel eerst over naar een ander.</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Het instellingenbestand kan niet worden geschreven: er is niets gewijzigd.</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>Het profiel %1 verwijderen, met zijn radio, zijn audio en al zijn instellingen?
+Dit kan niet ongedaan worden gemaakt.</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>Er is geen profiel met de naam %1. Het programma heeft het laatst gebruikte profiel geopend: %2.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>MAP65 of QMAP is nog open, maar het profiel %1 stuurt er geen signaal naartoe.</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>Callsign en locator</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>Radio, audio en instellingen</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>Nieuw, hernoemen, verwijderen…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>Radio, audio en instellingen: %1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>Profiel: callsign en locator, of radio, audio en instellingen; de decodes blijven staan</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>Profiel</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>Profielnaam</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 waarden worden toegepast bij de volgende start van NBMODES (wachtwoorden, vensterposities, andere profielen, mappen, radiopoorten, geluidskaarten, callsign en locator blijven zoals ze zijn). Doorgaan?</translation>
+    </message>
+    <message>
+        <source>New profile</source>
+        <translation>Nieuw profiel</translation>
+    </message>
+    <message>
+        <source>Edit profile</source>
+        <translation>Profiel bewerken</translation>
+    </message>
+    <message>
+        <source>Grid locator</source>
+        <translation>Locator</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Voer een naam in.</translation>
+    </message>
+    <message>
+        <source>That name is already used.</source>
+        <translation>Die naam is al in gebruik.</translation>
+    </message>
+    <message>
+        <source>Enter a valid callsign.</source>
+        <translation>Voer een geldige callsign in.</translation>
+    </message>
+    <message>
+        <source>Enter a grid locator like JN35 or JN35ab.</source>
+        <translation>Voer een locator in zoals JN35 of JN35ab.</translation>
+    </message>
+    <message>
+        <source>Stop transmitting before changing profile</source>
+        <translation>Stop met zenden voordat je van profiel wisselt</translation>
+    </message>
+    <message>
+        <source>Turn off Enable Tx and Tune before changing profile</source>
+        <translation>Zet TX inschakelen en Tune uit voordat je van profiel wisselt</translation>
+    </message>
+    <message>
+        <source>A QSO is in progress: finish it or clear the DX call before changing profile</source>
+        <translation>Er is een QSO bezig: rond deze af of wis de DX-call voordat je van profiel wisselt</translation>
+    </message>
+    <message>
+        <source>Close the Log QSO window before changing profile</source>
+        <translation>Sluit het venster QSO loggen voordat je van profiel wisselt</translation>
+    </message>
+    <message>
+        <source>Log the finished QSO before changing profile</source>
+        <translation>Log de voltooide QSO voordat je van profiel wisselt</translation>
+    </message>
+    <message>
+        <source>Profiles</source>
+        <translation>Profielen</translation>
+    </message>
+    <message>
+        <source>Your changes were not saved.</source>
+        <translation>Je wijzigingen zijn niet opgeslagen.</translation>
+    </message>
+    <message>
+        <source>Delete profile</source>
+        <translation>Profiel verwijderen</translation>
+    </message>
+    <message>
+        <source>Delete profile %1?</source>
+        <translation>Het profiel %1 verwijderen?</translation>
+    </message>
+    <message>
+        <source>Delete…</source>
+        <translation>Verwijderen…</translation>
+    </message>
+    <message>
+        <source>New profile…</source>
+        <translation>Nieuw profiel…</translation>
+    </message>
+    <message>
+        <source>Edit this profile…</source>
+        <translation>Dit profiel bewerken…</translation>
+    </message>
+    <message>
+        <source>Delete this profile…</source>
+        <translation>Dit profiel verwijderen…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>De Fox heeft nog lopende QSO&apos;s: rond ze af, of druk op &apos;Resetten&apos;, voordat je van profiel wisselt</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Enkele QSO&apos;s van dit profiel wachten nog op verzending naar Wavelog, QRZ.com of Club Log: ze worden niet verzonden. Ze blijven in het log.</translation>
+    </message>
+    <message>
+        <source>Profile: %1</source>
+        <translation>Profiel: %1</translation>
+    </message>
+    <message>
+        <source>Profile 1</source>
+        <translation>Profiel 1</translation>
+    </message>
+    <message>
+        <source>New profile: name, callsign and grid locator</source>
+        <translation>Nieuw profiel: naam, callsign en locator</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC-compensatie (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>FT8-kandidatenuitdunning (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 met en zonder (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>Ook vanaf 50 MHz (6 m, 4 m, 2 m en hoger)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>AP-parameters…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>Alleen AP-decodes zwakker dan deze waarde vasthouden</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>Ook vanaf 50 MHz</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 m, 4 m, 2 m en hoger</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP en middeling over meerdere periodes</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (a priori)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>Middeling over meerdere periodes</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Menu&apos;s naast elkaar (als er ruimte is)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>Laatste meldingen</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>Geen effect in Fox en Hound.</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Zwakke onbevestigde AP-decodes vasthouden</translation>
     </message>
 </context>
 <context>
@@ -19989,8 +20326,8 @@ Voorbeeld: radio op 144 MHz om 10368 MHz weer te geven -&gt; offset -10224 MHz.<
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>Wijzigingen worden van kracht na herstart van WSJT-X. Gedeeld door alle stationsconfiguraties in deze instantie.</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>Wijzigingen worden van kracht na herstart van NBMODES. Gedeeld door alle profielen in deze instantie.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
@@ -20372,8 +20709,8 @@ stille periode waarin wordt gedecodeerd.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Bij afsluiten DX-call en DX-grid niet bewaren: ze zijn leeg bij de volgende start. Wisselen van configuratie herstart het programma, dus dan worden ze ook geleegd.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Bij afsluiten DX-call en DX-grid niet bewaren: ze zijn leeg bij de volgende start. Overschakelen naar een profiel met eigen radio, audio en instellingen opent het venster opnieuw, dus dan worden ze ook geleegd.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -22714,6 +23051,10 @@ Rechtsklik voor opties om in te voegen en te verwijderen.</translation>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Discard (Cancel) or apply (OK) configuration changes including&lt;/p&gt;&lt;p&gt;resetting the radio interface and applying any soundcard changes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Configuratiewijzigingen verwerpen (Annuleren) of toepassen (OK), inclusief&lt;/p&gt;&lt;p&gt;het resetten van de radio-interface en het toepassen van eventuele geluidskaartwijzigingen&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zet de radio via CAT uit wanneer je NBMODES afsluit en dat bevestigt. Nooit tijdens een uitzending of met TX ingeschakeld, na een CAT-fout of een crash, als de CAT herstart, bij het wisselen van profiel of het bijwerken van het programma, of zolang NBMODES de radio deelt (Rigctl- of TCI-server). Hamlib en ingebouwde CAT op een seriële poort of USB-poort; geen TCI- of netwerkradio&apos;s. Standaard uit.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -23077,6 +23418,18 @@ Kies Opnieuw proberen nadat je de andere instantie hebt gesloten.</translation>
         <source>Trusted for this session: %1</source>
         <translation>Vertrouwd voor deze sessie: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Met «Omzeilen» aan wordt een vastgehouden decode direct getoond met de markering [BYP].</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>Alleen AP-decodes vasthouden zwakker dan</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Zwakke onbevestigde AP-decodes vasthouden</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -23384,8 +23737,8 @@ Kies Opnieuw proberen nadat je de andere instantie hebt gesloten.</translation>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>gesloten door de server: een ander programma gebruikt mogelijk %1 op dit cluster (gebruik een SSID, bijv. %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>gesloten door de server: een ander programma gebruikt mogelijk %1 op dit cluster (gebruik een SSID, bijv. %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -23605,8 +23958,8 @@ Kies Opnieuw proberen nadat je de andere instantie hebt gesloten.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>Geen LoTW-bevestiging in het log. Download je rapport van LoTW (lotwreport.adi, met QSL-details) en voeg het toe in Instellingen › Kleuren › Historiebronnen…: de bevestigingen worden eruit gelezen zonder de QSO's dubbel te tellen.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>Geen LoTW-bevestiging in het log. Download je rapport van LoTW (lotwreport.adi, met QSL-details) en voeg het toe in Instellingen › Log en LoTW › Historiebronnen…: de bevestigingen worden eruit gelezen zonder de QSO&apos;s dubbel te tellen.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
@@ -26973,6 +27326,38 @@ De radio wordt opnieuw verbonden als je op OK drukt: controleer de PTT voordat j
         <source>Copies: %1</source>
         <translation>Kopieën: %1</translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (land niet gevonden in cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat niet gelezen)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, alleen WAE: de Filters gebruiken het DXCC-land)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>de Filters staan uit en er zijn andere filters ingesteld: zet ze zelf aan</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>filter uit in JTDX, niet gekopieerde items: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>de negeerlijst bevat al callsigns (%1): zet «Verbergen › negeerlijst» zelf aan</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES heeft deze modus niet)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES start MSK144 altijd met %2 Hz)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -27254,6 +27639,193 @@ Bestand › Instellingen › Frequenties (klik hier om het te openen).</translat
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dubbelklik op een kleur om hem te bewerken.&lt;/p&gt;&lt;p&gt;Rechtsklik om kleuren in te voegen of te verwijderen.&lt;/p&gt;&lt;p&gt;Kleuren bovenaan staan voor zwakke signalen&lt;/p&gt;&lt;p&gt;en kleuren onderaan voor sterke&lt;/p&gt;&lt;p&gt;signalen. Je kunt tot 256 kleuren hebben.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMenuTips</name>
+    <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>Twee soorten profielen: alleen callsign en locator, of radio, audio en alle instellingen.</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>Deze profielen wijzigen alleen callsign en locator, meteen: radio, audio en instellingen blijven zoals ze zijn.</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>Deze profielen wijzigen alles: radio, audio, instellingen, callsign en locator. Het venster sluit en gaat na een paar seconden weer open.</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>Gebruikt de callsign en de locator van dit profiel. Radio en audio veranderen niet.</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>De lijst van de profielen met radio, audio en instellingen: een profiel maken, hernoemen of verwijderen.</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>Schakelt over naar de radio, de audio en alle instellingen van dit profiel. De decodes op het scherm blijven staan.</translation>
+    </message>
+    <message>
+        <source>Creates another profile, for example portable or a special callsign.</source>
+        <translation>Maakt nog een profiel, bijvoorbeeld voor portabel werken of een speciale callsign.</translation>
+    </message>
+    <message>
+        <source>Changes name and callsign of the profile in use.</source>
+        <translation>Wijzigt de naam en de callsign van het profiel dat in gebruik is.</translation>
+    </message>
+    <message>
+        <source>Deletes the profile in use, after a confirmation.</source>
+        <translation>Verwijdert het profiel dat in gebruik is, na een bevestiging.</translation>
+    </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>Zet Bestand, Beeld, Decoderen en de andere ook naast ☰ Menu, als het venster breed genoeg is voor allemaal.</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (a priori): de decoder probeert waarschijnlijke berichten, zoals die met je callsign.</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>Houdt de zwakke AP-decodes ook vanaf 50 MHz vast; standaard uit.</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>Opent de ontvangstopties, met het niveau in dB waaronder AP-decodes worden vastgehouden.</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>De laatste 20 korte meldingen met hun tijd: gelogde QSO&apos;s, weigeringen, fouten.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmViewCfg</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>Profiel in gebruik: %1</translation>
+    </message>
+    <message>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>Profiel gevraagd met --config: %1 (niet toegepast door --view-cfg)</translation>
+    </message>
+</context>
+<context>
+    <name>NbmStationCheck</name>
+    <message>
+        <source>Profile in use</source>
+        <translation>Profiel in gebruik</translation>
+    </message>
+</context>
+<context>
+    <name>NbmListen</name>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>In FT4 staat AP altijd aan, behalve met de diepte «Snel».</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>Hier staat AP altijd aan en kan het niet worden uitgeschakeld.</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>In JT65 heeft AP een van deze nodig: VHF-functies, submodus B of C, «Sh».</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>In FT4 staat AP uit met de diepte «Snel» en in Fox of Hound.</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>Hier staat AP uit en kan het niet worden ingeschakeld.</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>%1 heeft geen AP-schakelaar.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 met en zonder (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC-compensatie (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>FT8-kandidatenuitdunning (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › Decoderen › PC-vermogen › FT8-kandidatenuitdunning (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>De decoder aanpassen aan de kracht van de pc</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › Decoderen › AP en middeling over meerdere periodes</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>AP inschakelen</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › Decoderen › Driftherstel (vanaf 144 MHz)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>FT8/FT4 late phase</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Zwakke onbevestigde AP-decodes vasthouden</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Menu&apos;s naast elkaar (als er ruimte is)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>Standaard uit. Bestand, Beeld, Decoderen en de andere ook naast ☰ Menu in de blauwe balk, in de normale en de JTDX-weergave. Als ze niet allemaal passen, blijft alleen ☰ Menu staan.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Panel</name>
+    <message>
+        <source>Receive options</source>
+        <translation>Ontvangstopties</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>Klik: de laatste meldingen</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>Laatste meldingen</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>UTC-tijd. De nieuwste staat bovenaan; in rood wat is geweigerd of mislukt.</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>Nog geen meldingen.</translation>
     </message>
 </context>
 </TS>

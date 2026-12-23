@@ -22,7 +22,7 @@ namespace nbm
     inline QString seenForVersionKey () {return QStringLiteral ("NbmNewsSeenForVersion");}
 
     // versione di cui parlano i testi qui sotto
-    inline QString newsVersion () {return QStringLiteral ("1.11.0");}
+    inline QString newsVersion () {return QStringLiteral ("1.13.0");}
 
     // «1.11.0-v491» -> «1.11»; vuoto se non comincia con due numeri
     inline QString majorMinor (QString const& version)
@@ -52,16 +52,16 @@ namespace nbm
     inline QStringList items ()
     {
       static char const * const texts[] = {
-        QT_TRANSLATE_NOOP ("NbmNews", "Simpler window: a single ☰ menu, profile and Mode/Band drop-downs in the blue bar, JTDX view in columns."),
-        QT_TRANSLATE_NOOP ("NbmNews", "0-3000 Hz spectrum by default on new installations, but decoding always reaches at least 4000 Hz, also with the MSHV decoders."),
-        QT_TRANSLATE_NOOP ("NbmNews", "TX on the same frequency as the DX: now allowed (box on for everybody, can be turned off in Settings). With W&P+ Hunt and Multi Answer the stop stays."),
-        QT_TRANSLATE_NOOP ("NbmNews", "No more freezes with the radio: stuck CAT detected with a warning after 45 s, TCI (ExpertSDR, SunSDR) reconnecting by itself, program closing without waits."),
-        QT_TRANSLATE_NOOP ("NbmNews", "If NBMODES does not respond for 60 s a warning appears with the support zip ready. The program never closes by itself."),
-        QT_TRANSLATE_NOOP ("NbmNews", "A second NBMODES on the same radio starts in listen-only mode: no conflicts and no transmission."),
-        QT_TRANSLATE_NOOP ("NbmNews", "Less RAM: about 80 MB less, panel history at 2000 lines on 4 GB PCs and in the 32-bit version, GPU waterfall moved to the CPU if the driver leaks memory."),
-        QT_TRANSLATE_NOOP ("NbmNews", "Fast CALL3: the callsign list loads in under half a second instead of 7 and is saved every hour. Late \"(L)\" decodes from two open NBMODES no longer mix."),
-        QT_TRANSLATE_NOOP ("NbmNews", "Better JTDX import: light and dark colours, Wanted lists, sound alerts and filters."),
-        QT_TRANSLATE_NOOP ("NbmNews", "Updated manual in Italian, English and 19 more languages."),
+        QT_TRANSLATE_NOOP ("NbmNews", "Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX)."),
+        QT_TRANSLATE_NOOP ("NbmNews", "Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB)."),
+        QT_TRANSLATE_NOOP ("NbmNews", "Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF)."),
+        QT_TRANSLATE_NOOP ("NbmNews", "Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS)."),
+        QT_TRANSLATE_NOOP ("NbmNews", "Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT)."),
+        QT_TRANSLATE_NOOP ("NbmNews", "In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search."),
+        QT_TRANSLATE_NOOP ("NbmNews", "SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW)."),
+        QT_TRANSLATE_NOOP ("NbmNews", "Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report."),
+        QT_TRANSLATE_NOOP ("NbmNews", "Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed."),
+        QT_TRANSLATE_NOOP ("NbmNews", "Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever."),
       };
       QStringList out;
       for (auto const * t : texts) out << QCoreApplication::translate ("NbmNews", t);

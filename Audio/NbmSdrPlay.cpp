@@ -3,12 +3,18 @@
 // dal sito SDRplay (https://www.sdrplay.com/api/) e qui viene caricata a runtime. Le strutture
 // sotto riportano solo la disposizione dei campi usati, come da specifica pubblica dell'API 3.15
 // (sdrplay_api_DeviceT, ..._RxChannelParamsT fino a ctrlParams.agc).
+//
+// Tutto quello che c'e' qui gira nel thread di WorkerBackend (voce 707), fuorche' stream () ed event (), del thread dell'API.
 #include "Audio/NbmSdrInput.hpp"
+#include "Audio/NbmSdrWorker.hpp"
 
 #include <QCoreApplication>
 #include <QLibrary>
 #include <QStringList>
+#include <algorithm>
+#include <atomic>
 #include <cmath>
+#include <memory>
 #include <vector>
 #include "Logger.hpp"
 #include "qt_helpers.hpp"
@@ -25,6 +31,7 @@ namespace nbm
       enum {RspDuoMode_Single_Tuner = 1};
       enum {Update_Dev_Fs = 0x00000001, Update_Tuner_Gr = 0x00008000, Update_Tuner_Frf = 0x00020000,
             Update_Ctrl_Agc = 0x01000000};
+      enum {Event_DeviceRemoved = 2, Event_DeviceFailure = 4};           // sdrplay_api_EventT; il secondo c'e' dalla 3.15
       struct DeviceT
       {
         char SerNo[64];
@@ -61,6 +68,22 @@ namespace nbm
       QString name () const override {return "sdrplay";}
       double sampleRate () const override {return rate_;}
       double centerHz () const override {return center_;}
+      bool stopped () const override {return gone_;}
+
+      // campionamento: fs tra 2 e 10 MHz decimato a potenza di 2 fino a circa la frequenza chiesta
+      struct Rate
+      {
+        double fs;
+        int decim;
+        double out () const {return fs / decim;}
+      };
+      static Rate rateFor (QVariantMap const& config)
+      {
+        double const want = std::max (62500.0, config.value ("rate", 192000).toDouble ());
+        int decim = 1;
+        while (decim < 32 && want * decim * 2 <= 10.0e6 && want * decim < 2.0e6) decim *= 2;
+        return {std::max (want * decim, 2.0e6), decim};
+      }
 
       bool open (QVariantMap const& config, QString * error) override
       {
@@ -69,8 +92,7 @@ namespace nbm
         // riquadro «Errore della sorgente SDR» (voce 381)
         auto fail = [&] (QString const& e) {
             if (error) *error = e;
-            if (apiOpen_) {close_ (); apiOpen_ = false;}
-            lib_.unload ();
+            close ();                    // anche il ricevitore gia' preso: rilasciarlo dopo voleva dire chiamare una DLL scaricata
             return false;
           };
         if (!loadLibrary ())
@@ -93,24 +115,21 @@ namespace nbm
         sp::DeviceParamsT * p = nullptr;
         if (getParams_ (dev_.dev, &p) != sp::Success || !p || !p->devParams || !p->rxChannelA)
           return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "sdrplay_api_GetDeviceParams failed"));
-        // campionamento: fs tra 2 e 10 MHz decimato a potenza di 2 fino a circa la frequenza chiesta
-        double const want = std::max (62500.0, config.value ("rate", 192000).toDouble ());
-        int decim = 1;
-        while (decim < 32 && want * decim * 2 <= 10.0e6 && want * decim < 2.0e6) decim *= 2;
-        double fs = want * decim;
-        if (fs < 2.0e6) fs = 2.0e6;
-        p->devParams->fsFreq.fsHz = fs;
+        auto const rate = rateFor (config);
+        p->devParams->fsFreq.fsHz = rate.fs;
         auto& rx = *p->rxChannelA;
-        double const out = fs / decim;
+        double const out = rate.out ();
         rx.tunerParams.bwType = out <= 300e3 ? 200 : out <= 600e3 ? 300 : out <= 1536e3 ? 600 : 1536;
         rx.tunerParams.ifType = 0;                                    // IF zero
         center_ = config.value ("centerHz").toDouble ();
         rx.tunerParams.rfFreq.rfHz = center_;
         rx.tunerParams.gain.gRdB = config.value ("sdrplayGr", 40).toInt ();
         rx.tunerParams.gain.LNAstate = (unsigned char) config.value ("sdrplayLna", 2).toInt ();
-        rx.ctrlParams.decimation.enable = decim > 1;
-        rx.ctrlParams.decimation.decimationFactor = (unsigned char) decim;
-        rx.ctrlParams.decimation.wideBandSignal = 0;
+        rx.ctrlParams.decimation.enable = rate.decim > 1;
+        rx.ctrlParams.decimation.decimationFactor = (unsigned char) rate.decim;
+        // IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): con la IF zero la banda
+        // serve tutta (MAP65 e QMAP usano 90 dei 192 kHz, da un lato del centro): 1 come fa SoapySDRPlay3 con la IF zero
+        rx.ctrlParams.decimation.wideBandSignal = 1;
         rx.ctrlParams.agc.enable = config.value ("sdrplayAgc", false).toBool () ? 3 : 0;   // 5 Hz o spento
         rx.ctrlParams.dcOffset.DCenable = 1;
         rx.ctrlParams.dcOffset.IQenable = 1;
@@ -120,7 +139,7 @@ namespace nbm
         if (init_ (dev_.dev, &cb, this) != sp::Success) return fail (QCoreApplication::translate ("nbm::SdrAudioInput", "sdrplay_api_Init: stream not started"));
         running_ = true;
         LOG_INFO ("SDRplay: API " << ver << ", RSP hwVer " << int (dev_.hwVer) << " (" << dev_.SerNo << "), fs "
-                  << fs << " / " << decim << " = " << out << " S/s, centro " << center_ << " Hz");
+                  << rate.fs << " / " << rate.decim << " = " << out << " S/s, centro " << center_ << " Hz");
         return true;
       }
 
@@ -187,7 +206,19 @@ namespace nbm
         for (unsigned int i = 0; i < n; ++i) b[i] = {xi[i] / 32768.f, xq[i] / 32768.f};
         if (self->onSamples) self->onSamples (b.data (), int (n));
       }
-      static void event (int, int, void *, void *) {}
+      // IC8TEM-Claude (22/12, voce 632): cavo USB staccato o ricevitore guasto. Prima non lo sapeva nessuno: il flusso restava
+      // fermo e niente lo riapriva, nemmeno col cavo riattaccato. Thread dell'API: qui non si chiude niente, l'avviso va in coda
+      // alla sorgente (WorkerBackend) e il ricevitore lo riapre setConfig
+      static void event (int id, int, void *, void * ctx)
+      {
+        if (id != sp::Event_DeviceRemoved && id != sp::Event_DeviceFailure) return;
+        auto * self = static_cast<SdrplayBackend *> (ctx);
+        if (self->gone_.exchange (true)) return;
+        LOG_ERROR ("SDRplay: " << (id == sp::Event_DeviceRemoved ? "ricevitore staccato" : "ricevitore guasto"));
+        if (self->onHealth) self->onHealth (5, -1);
+        if (self->onWarning)
+          self->onWarning (QCoreApplication::translate ("nbm::SdrAudioInput", "the SDRplay receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again"));
+      }
 
       QLibrary lib_;
       int (*open_) () {}; int (*close_) () {}; int (*apiVersion_) (float *) {};
@@ -201,6 +232,7 @@ namespace nbm
       sp::DeviceT dev_ {};
       sp::RxChannelHead * rx_ {nullptr};
       bool apiOpen_ {false}, selected_ {false}, running_ {false};
+      std::atomic<bool> gone_ {false};
       double rate_ {0}, center_ {0};
       std::vector<std::complex<float>> buf_;
     };
@@ -211,5 +243,10 @@ namespace nbm
     static_assert (offsetof (sp::RxChannelHead, ctrlParams) == 72, "sdrplay_api_RxChannelParamsT.ctrlParams");
     static_assert (offsetof (sp::ControlParamsT, agc) == 8, "sdrplay_api_ControlParamsT.agc");
   }
-  std::unique_ptr<IqBackend> makeSdrplayBackend () {return std::unique_ptr<IqBackend> {new SdrplayBackend};}
+
+  std::unique_ptr<IqBackend> makeSdrplayBackend ()
+  {
+    return std::unique_ptr<IqBackend> {new WorkerBackend {std::unique_ptr<IqBackend> {new SdrplayBackend},
+          [] (QVariantMap const& config) {return SdrplayBackend::rateFor (config).out ();}, true}};
+  }
 }

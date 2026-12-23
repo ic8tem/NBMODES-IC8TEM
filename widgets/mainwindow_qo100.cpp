@@ -70,7 +70,8 @@ bool MainWindow::nbmQo100Enabled () const
 
 bool MainWindow::nbmQo100SdrRx () const
 {
-  return nbmQo100Enabled () && m_settings->value ("NBM/Sdr/Enabled", false).toBool ();
+  // voce 659: la domanda e' «sul QO-100 riceve l'SDR?», anche da un'altra banda (dove con l'LNB riceve la radio)
+  return nbmQo100Enabled () && nbmSdrMainRx (nbm::qo100::kDigital);
 }
 
 // le due liste: QO-100 accesa, dial nella banda QO-100, modo FT8 o FT4 e decodifica «FT8 + FT4»
@@ -134,7 +135,7 @@ void MainWindow::nbmQo100Setup ()
 // dalle Impostazioni (o all'avvio): coppia crossband, SDR, liste
 void MainWindow::nbmQo100Apply (bool fromSettings)
 {
-  check_button_color ();   // pillola QO-100
+  nbmApplyHiddenBands ();   // pillola QO-100, in ogni vista (voce 656)
   bool const on = nbmQo100Enabled ();
   auto const decode = m_settings->value ("NBM/Qo100/Decode", "FT8+FT4").toString ();
   auto const profile = m_settings->value ("NBM/Crossband/Profile").toString ();
@@ -143,7 +144,9 @@ void MainWindow::nbmQo100Apply (bool fromSettings)
   if (on)
     {
       QString const want = decode == QLatin1String {"FT4"} ? QStringLiteral ("qo100-ft4") : QStringLiteral ("qo100-ft8");
-      if (!profile.startsWith (QLatin1String {"qo100-"}) || (wasOurs && profile != want))
+      // voce 659: una coppia diversa scelta dall'operatore (160 m Asia) resta sua; sul QO-100 arriva quella giusta da
+      // nbmSatPairFor (). Prima accendere la QO-100 la cancellava
+      if (profile.isEmpty () || (wasOurs && profile != want))
         {
           goToRx = fromSettings && !nbm::qo100::inDownlink (qint64 (m_operatingFrequency.rx ()));
           m_settings->setValue ("NBM/Crossband/Profile", want);
@@ -164,16 +167,9 @@ void MainWindow::nbmQo100Apply (bool fromSettings)
   nbmQo100Tick ();
 }
 
-// correzione della coppia per la QO-100 ricevuta dall'SDR: la radio sta sulla salita (anche col Fake It)
-qint64 MainWindow::nbmQo100RxCorrection (qint64 stored) const
-{
-  if (nbmQo100SdrRx () && m_nbmXband.id.startsWith (QLatin1String {"qo100-"})) return nbm::qo100::kConversion;
-  return stored;
-}
-
 void MainWindow::nbmQo100SdrConfig (QVariantMap& c)
 {
-  bool const on = nbmQo100Enabled ();
+  bool const on = nbmQo100Enabled () && !nbmRs44Dial (qint64 (m_operatingFrequency.rx ()));   // voce 660: su RS-44 niente LNB
   c["qo100"] = on && c.value ("enabled").toBool ();
   c["qo100Track"] = m_settings->value ("NBM/Qo100/Track", true).toBool ();
   c["qo100SearchHz"] = m_settings->value ("NBM/Qo100/SearchHz", 25000).toDouble ();
@@ -458,7 +454,7 @@ void MainWindow::nbmQo100Audio (ReceiveAudio const& audio)
   if (m_nbmQo100Period >= 0 && idx != m_nbmQo100Period)
     {
       int const need = int (per * 12 * 0.8);   // almeno l'80% del periodo
-      if (m_nbmQo100Buf.size () >= need && !m_transmitting)
+      if (m_nbmQo100Buf.size () >= need && (!m_transmitting || nbmFullDuplex ()))   // voce 659: anche mentre trasmetto
         {
           if (!m_nbmQo100Engine)
             {
@@ -468,13 +464,14 @@ void MainWindow::nbmQo100Audio (ReceiveAudio const& audio)
               connect (m_nbmQo100Engine.data (), &nbm::MshvEngine::decoded, this,
                        [this] (QString const& utc, double t, int, int db, int df, QString const& msg, bool, QString const& ap) {
                   if (msg.trimmed ().isEmpty () || !m_nbmQo100Comp) return;
-                  QChar const mark = m_nbmQo100Engine->mode () == "FT4" ? QChar {'+'} : QChar {'~'};
+                  // IC8TEM-Claude (22/12, voce 551): il modo della decodifica partita, non quello scelto intanto
+                  QChar const mark = m_nbmQo100Engine->rowMode () == "FT4" ? QChar {'+'} : QChar {'~'};
                   auto const line = QString::asprintf ("%06d%4d%5.1f%5d ", utc.left (6).toInt (), qBound (-99, db, 99), t, df)
                     + mark + QStringLiteral ("  ") + msg.trimmed ().left (37).leftJustified (37) + (ap.isEmpty () ? QString {} : ' ' + ap);
                   auto const band = m_config.bands ()->find (m_operatingFrequency.rx ());
-                  m_nbmQo100Comp->displayDecodedText (DecodedText {line}, m_config.my_callsign (), m_nbmQo100Engine->mode (),
+                  m_nbmQo100Comp->displayDecodedText (DecodedText {line}, m_config.my_callsign (), m_nbmQo100Engine->rowMode (),
                                                        m_config.DXCC (), m_logBook, band, m_config.ppfx ());
-                  LOG_INFO ("QO-100, lista " << m_nbmQo100Engine->mode ().toStdString () << ": " << line.toStdString ());
+                  LOG_INFO ("QO-100, lista " << m_nbmQo100Engine->rowMode ().toStdString () << ": " << line.toStdString ());
                 });
             }
           if (m_nbmQo100Engine->mode () != m_nbmQo100CompMode) m_nbmQo100Engine->setMode (m_nbmQo100CompMode);

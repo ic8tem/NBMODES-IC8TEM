@@ -35,6 +35,41 @@ private Q_SLOTS:
       }
   }
 
+  // IC8TEM-Claude (22/12, voce 568, IK0NHT): le voci del menu in orizzontale, solo se ci stanno tutte
+  void menuRowOnlyWhenItFitsWhole ()
+  {
+    for (bool profile : {false, true})
+      {
+        auto w = typical ();
+        int const rest = w.title + w.menus + w.buttons + (profile ? w.profile : 0);
+        QVERIFY (!plan (5000, w, profile, false).menuRow);   // non chieste: mai
+        w.menuRow = 540;
+        auto p = plan (rest + w.subtitle + w.menuRow, w, profile, false);
+        QVERIFY (p.menuRow && p.subtitle && p.profile == profile);
+        p = plan (rest + w.menuRow, w, profile, false);      // prima cede il sottotitolo
+        QVERIFY (p.menuRow && !p.subtitle && p.profile == profile);
+        p = plan (rest + w.menuRow - 1, w, profile, false);  // poi le voci: la barra e' quella di chi non le ha chieste
+        auto const same = plan (rest + w.menuRow - 1, typical (), profile, false);
+        QVERIFY (!p.menuRow);
+        QCOMPARE (p.subtitle, same.subtitle);
+        QCOMPARE (p.profile, same.profile);
+      }
+  }
+
+  // stretta o larga, con le voci chieste non sparisce mai niente che senza ci sarebbe (tranne il sottotitolo)
+  void menuRowNeverTakesTheProfileOrTheLists ()
+  {
+    auto w = typical ();
+    w.menuRow = 540;
+    for (int available = 300; available < 2200; available += 7)
+      {
+        auto const p = plan (available, w, true, true), q = plan (available, typical (), true, true);
+        QCOMPARE (p.profile, q.profile);
+        QCOMPARE (p.combos, q.combos);
+        QCOMPARE (p.labels, q.labels);
+      }
+  }
+
   void wideBarHasEverything ()
   {
     auto const p = plan (1800, typical (), true, true);

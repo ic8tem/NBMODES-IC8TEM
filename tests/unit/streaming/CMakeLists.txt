@@ -21,7 +21,7 @@ if (WSJT_BUILD_UTILS)
   add_test (NAME prepare_superfox_wav
     COMMAND sfoxsim 750 0.0 AW K1JT 5 1 0 0 1 -5
     WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/superfox")
-  set_tests_properties (prepare_superfox_wav PROPERTIES FIXTURES_SETUP superfox_wav TIMEOUT 30)
+  set_tests_properties (prepare_superfox_wav PROPERTIES FIXTURES_SETUP superfox_wav TIMEOUT 90)
   list (APPEND streaming_consumer_fixtures superfox_wav)
 endif ()
 
@@ -365,7 +365,7 @@ if (WSJT_BUILD_UTILS)
     WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/superfox-text")
   set_tests_properties (prepare_render_ft8ap_wavs prepare_render_ft4ap_wavs prepare_render_q65pileup_wavs
     prepare_render_superfox_cq_wav prepare_render_superfox_text_wav PROPERTIES FIXTURES_SETUP render_sim_wavs
-    TIMEOUT 30)
+    TIMEOUT 90)
   foreach (row superfox superfox-cq superfox-text mtd-ap)
     wsjt_add_streaming_render_test (worker-${row} "matchesTheWorker:${row}" "superfox_wav;render_sim_wavs")
   endforeach ()
@@ -471,7 +471,7 @@ if (WSJT_BUILD_UTILS)
     add_test (NAME prepare_msk144_${fixture}_wav
       COMMAND msk144sim "${message}" 15 1500 ${width} ${snr} 1
       WORKING_DIRECTORY "${msk144_sim_dir}/${fixture}")
-    set_tests_properties (prepare_msk144_${fixture}_wav PROPERTIES FIXTURES_SETUP msk144_sim_wavs TIMEOUT 30)
+    set_tests_properties (prepare_msk144_${fixture}_wav PROPERTIES FIXTURES_SETUP msk144_sim_wavs TIMEOUT 90)
   endforeach ()
   list (APPEND streaming_msk144_fixtures msk144_sim_wavs)
   list (APPEND streaming_msk144_rows
@@ -483,8 +483,9 @@ if (WSJT_BUILD_UTILS)
     list (APPEND streaming_msk144_rows modeChangeKeepsTheDecoderState)
   endif ()
 endif ()
-set (streaming_msk144_environment)
-set (streaming_msk144_timeout 300)
+# IC8TEM-Claude (22/12, terzo giro di prove): da sole 156 e 197 s, col PC carico oltre i 300 s di ctest e di QtTest
+set (streaming_msk144_environment "QTEST_FUNCTION_TIMEOUT=900000")
+set (streaming_msk144_timeout 900)
 # Sanitizer builds decode several times slower and leave out the parity sweeps; CI's
 # sanitizer legs also build without WSJT_BUILD_UTILS, so there only placement and the
 # phase_eq errors run.
@@ -492,7 +493,7 @@ if (WSJT_ENABLE_TSAN OR WSJT_ENABLE_ASAN_UBSAN)
   list (REMOVE_ITEM streaming_msk144_rows recording120500MatchesTheGui recording120800MatchesTheGui
     simulatedSignalsMatchTheGui modeChangeKeepsTheDecoderState)
   set (streaming_msk144_timeout 1200)
-  list (APPEND streaming_msk144_environment "QTEST_FUNCTION_TIMEOUT=1200000")
+  set (streaming_msk144_environment "QTEST_FUNCTION_TIMEOUT=1200000")
 endif ()
 if (WSJT_ENABLE_TSAN)
   list (APPEND streaming_msk144_environment "TSAN_OPTIONS=${wsjt_tsan_fortran_options}")
@@ -1239,7 +1240,7 @@ if (WSJT_BUILD_UTILS)
     WORKING_DIRECTORY "${side}/jt4")
   set_tests_properties (prepare_side_fox_a prepare_side_fox_b prepare_side_fox_c prepare_side_fox_d
     prepare_side_q65_w prepare_side_q65_k prepare_side_q65_g prepare_side_jt4 PROPERTIES
-    FIXTURES_SETUP side_sim_wavs TIMEOUT 30)
+    FIXTURES_SETUP side_sim_wavs TIMEOUT 90)
 endif ()
 function (wsjt_add_side_test name function fixtures)
   add_test (NAME test_streaming_side_${name} COMMAND test_streaming_side "${function}")

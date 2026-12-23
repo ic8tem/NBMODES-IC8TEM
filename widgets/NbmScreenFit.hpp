@@ -85,6 +85,18 @@ namespace nbm
       f.frame = r;
       return f;
     }
+
+    // IC8TEM-Claude (22/12, voce 561, seguito): misura con cui si apre una finestra dal contenuto che scorre e dai pulsanti
+    // fermi in fondo. content: quanto chiede il contenuto; fixed: altezza della riga dei pulsanti; room: posto utile dello
+    // schermo, cornice esclusa; bar: spessore di una barra di scorrimento. Se c'e' posto si vede tutto, senza barre
+    inline QSize scrollingDialog (QSize const& content, int fixed, QSize const& room, int bar)
+    {
+      int w = content.width ();
+      int h = content.height () + fixed;
+      if (h > room.height ()) {h = room.height (); w += bar;}   // si scorre in giu': serve il posto della barra
+      if (w > room.width ()) {w = room.width (); h = qMin (h + bar, room.height ());}   // anche di lato, ultimo ripiego
+      return {w, h};
+    }
   }
 }
 

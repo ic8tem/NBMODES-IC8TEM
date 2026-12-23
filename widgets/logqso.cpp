@@ -7,6 +7,7 @@
 #include <QDir>
 #include <QTimer>
 #include <QPushButton>
+#include <QScopedValueRollback>
 #include <QRegularExpression>   // IC8TEM-Claude (4/12, da JTDX): distanza nel commento
 
 #include "HelpTextWindow.hpp"
@@ -18,7 +19,9 @@
 #include "validators/MaidenheadLocatorValidator.hpp"
 #include "qt_helpers.hpp"
 #include "PerformanceTrace.hpp"
+#include "Logger.hpp"
 #include "NbmHunt.hpp"   // IC8TEM-Claude (4/12, da JTDX): nbm::gridDistanceKm per la distanza nel commento
+#include "NbmSatMode.hpp"   // IC8TEM-Claude (22/12, voce 660, IV3DXW): SAT_MODE dalle due frequenze del QSO
 
 #include "ui_logqso.h"
 #include "moc_logqso.cpp"
@@ -315,6 +318,7 @@ void LogQSO::initLogQSO(QsoLogData const& data)
           m_xbFilled = true;
           m_xbProp = ui->comboBoxPropMode->currentIndex ();
           m_xbSat = ui->comboBoxSatellite->currentIndex ();
+          m_xbSatMode = ui->comboBoxSatMode->currentIndex ();
           m_xbFreqRxText = ui->freqRx->text ();
           m_xbFreqRx = m_freqRx;
         }
@@ -335,6 +339,12 @@ void LogQSO::initLogQSO(QsoLogData const& data)
               sat = ui->comboBoxSatellite->count () - 1;
             }
           ui->comboBoxSatellite->setCurrentIndex (sat);
+          // IC8TEM-Claude (22/12, voce 660, IV3DXW: «il modo SAT e il nome SAT nei campi»): anche il modo del satellite, dalle
+          // due frequenze (RS-44 VU, QO-100 SX). Se la coppia di bande non ha una sigla resta la scelta dell'operatore, ma solo
+          // per lo stesso satellite: quella di un altro sarebbe sbagliata
+          auto const code = nbm::satmode::code (qint64 (data.dialFreq), qint64 (data.freqRx));
+          auto const satMode = code.isEmpty () ? -1 : ui->comboBoxSatMode->findData (code);
+          if (satMode >= 0 || sat != m_xbSat) ui->comboBoxSatMode->setCurrentIndex (satMode);
         }
     }
 
@@ -411,8 +421,26 @@ void LogQSO::initLogQSO(QsoLogData const& data)
     }
 }
 
+void LogQSO::acceptAtClose ()
+{
+  if (m_accepting) return;   // l'operatore ha gia' premuto OK: finisce quello, se no il QSO andrebbe nel log due volte
+  if (ui->call->text ().trimmed ().isEmpty ()) {reject (); return;}
+  m_atClose = true;
+  accept ();
+  m_atClose = false;
+}
+
 void LogQSO::accept()
 {
+  QScopedValueRollback<bool> accepting {m_accepting, true};
+  // IC8TEM-Claude (23/12, voce 698): registrato da solo, senza finestra. Un dato che manca apre la finestra di registrazione
+  // e lo dice nel riquadro rosso; un messaggio da chiudere copriva Halt TX. Con la finestra aperta risponde al suo OK
+  bool const automatic = isHidden ();
+  auto const invalid = [this, automatic] (QString const& why) {
+      show ();
+      if (automatic) Q_EMIT nbmProblem (tr ("Invalid QSO Data"), ui->call->text () + QStringLiteral (": ") + why);
+      else MessageBox::warning_message (this, tr ("Invalid QSO Data"), why);
+    };
   auto hisCall = ui->call->text ();
   auto hisGrid = ui->grid->text ();
   auto mode = ui->mode->text ();
@@ -475,20 +503,22 @@ void LogQSO::accept()
   // validate
   if ((SpOp::NONE < special_op && special_op < SpOp::FOX) || (special_op > SpOp::HOUND))
     {
-      if (xsent.isEmpty () || xrcvd.isEmpty ())
+      // voce 585: alla chiusura il QSO va comunque nel log ADIF, manca solo dal riepilogo del contest
+      if (m_atClose && (xsent.isEmpty () || xrcvd.isEmpty ()))
+        LOG_WARN ("LOG QSO alla chiusura " << hisCall.toStdString () << ": scambio mancante, non entra nel riepilogo del contest");
+      else if (xsent.isEmpty () || xrcvd.isEmpty ())
         {
-          show ();
-          MessageBox::warning_message (this, tr ("Invalid QSO Data"),
-                                       tr ("Check exchange sent and received"));
+          invalid (tr ("Check exchange sent and received"));
           return;               // without accepting
         }
 
-      if (!m_log->contest_log ()->add_QSO (m_data.dialFreq, mode, dateTimeOff, hisCall, xsent, xrcvd))
+      else if (!m_log->contest_log ()->add_QSO (m_data.dialFreq, mode, dateTimeOff, hisCall, xsent, xrcvd))
         {
-          show ();
-          MessageBox::warning_message (this, tr ("Invalid QSO Data"),
-                                       tr ("Check all fields"));
+          if (m_atClose) LOG_WARN ("LOG QSO alla chiusura " << hisCall.toStdString () << ": rifiutato dal riepilogo del contest");
+          else {
+          invalid (tr ("Check all fields"));
           return;               // without accepting
+          }
         }
     }
 
@@ -515,12 +545,19 @@ void LogQSO::accept()
         }
     }
   //Log this QSO to file "wsjtx.log"
+  // IC8TEM-Claude (22/12, voce 553): log diviso della Multi Answer, il QSO va solo nel suo file ADIF (MainWindow::acceptQSO).
+  // Se quel file non si scrive acceptQSO lo mette nel log ADIF di sempre e nei log esterni; manca solo da questo vecchio
+  // wsjtx.log (testo di WSJT-X), che qui si scrive prima di sapere com'e' andata
   QFile f {writable_file_path (m_config->writeable_data_dir (), "wsjtx.log")};
-  ensure_parent_directory (f.fileName ());
-  if(!f.open(QIODevice::Text | QIODevice::Append)) {
-    MessageBox::warning_message (this, tr ("Log file error"),
-                                 tr ("Cannot open \"%1\" for append").arg (f.fileName ()),
-                                 tr ("Error: %1").arg (f.errorString ()));
+  if (!m_data.nbmSplit) ensure_parent_directory (f.fileName ());
+  if (m_data.nbmSplit) {}
+  else if(!f.open(QIODevice::Text | QIODevice::Append)) {
+    if (m_atClose) LOG_WARN ("LOG QSO alla chiusura: " << f.fileName ().toStdString () << " non scrivibile (" << f.errorString ().toStdString () << ")");
+    // voce 698: qui si aspettava l'OK, e solo dopo il QSO andava nel log ADIF e nei log esterni. A stazione incustodita
+    // non ci andava piu'. wsjtx.log e' il vecchio elenco di testo di WSJT-X: si avvisa e si va avanti
+    else Q_EMIT nbmProblem (tr ("Log file error"),
+                            tr ("Cannot open \"%1\" for append").arg (f.fileName ()) + QStringLiteral (". ")
+                            + tr ("Error: %1").arg (f.errorString ()));
   } else {
     QString logEntry=dateTimeOn.date().toString("yyyy-MM-dd,") +
       dateTimeOn.time().toString("hh:mm:ss,") +
@@ -680,6 +717,7 @@ void LogQSO::restoreCrossbandFields ()
   m_xbFilled = false;
   ui->comboBoxPropMode->setCurrentIndex (m_xbProp);
   ui->comboBoxSatellite->setCurrentIndex (m_xbSat);
+  ui->comboBoxSatMode->setCurrentIndex (m_xbSatMode);   // dopo la propagazione, che lo azzera
   ui->freqRx->setText (m_xbFreqRxText);
   m_freqRx = m_xbFreqRx;
 }

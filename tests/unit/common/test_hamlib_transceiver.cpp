@@ -4,6 +4,7 @@
 #include <cstdio>
 #include <cmath>
 #include <memory>
+#include <utility>
 #include <vector>
 
 #include <hamlib/rig.h>
@@ -18,6 +19,8 @@
 #include <QtTest>
 
 #include "Transceiver/HamlibTransceiver.hpp"
+#include "Transceiver/NbmCatTiming.hpp"      // voce 556
+#include "Transceiver/HamlibMode.hpp"
 #include "Transceiver/NbmRfPowerLevel.hpp"   // voce 504
 #include "widgets/itoneAndicw.h"
 
@@ -31,7 +34,7 @@ namespace
   {
   public:
     explicit RigFixture (vfo_t receive_vfo, bool main_sub = false, bool single_vfo_addressing = false,
-                         int quantum = 1, bool rounded = false)
+                         int quantum = 1, bool rounded = false, int backend = RIG_DUMMY)   // backend: voce 557
       : rx_vfo {receive_vfo}
       , tx_vfo {main_sub ? RIG_VFO_SUB : receive_vfo == RIG_VFO_A ? RIG_VFO_B : RIG_VFO_A}
       , vfos {main_sub ? RIG_VFO_MAIN | RIG_VFO_SUB : RIG_VFO_A | RIG_VFO_B}
@@ -51,7 +54,7 @@ namespace
       // Empty buckets avoid Hamlib 4.7.2's fatal collisions and remain valid with newer registries.
       for (int index = MAX_MODELS_PER_BACKEND - 1; index > 0; --index)
         {
-          auto const candidate = RIG_MAKE_MODEL (RIG_DUMMY, index);
+          auto const candidate = RIG_MAKE_MODEL (backend, index);
           if (std::find (occupied_buckets.begin (), occupied_buckets.end (), candidate % 65535)
               == occupied_buckets.end ())
             {
@@ -83,6 +86,7 @@ namespace
         {
           active->mode_targets.push_back (vfo);
           if (active->reject_tx_mode && vfo == active->tx_vfo) return -RIG_EIO;
+          if (mode & active->refused_modes) return -RIG_ERJCTED;   // voce 660: radio senza modi dati
           return active->original.set_mode (rig, vfo, mode, width);
         };
       caps.get_mode = [] (RIG * rig, vfo_t vfo, rmode_t * mode, pbwidth_t * width)
@@ -172,6 +176,7 @@ namespace
     bool rounded;
     int negotiated_resolution = 0;
     bool reject_tx_mode = false;
+    rmode_t refused_modes = RIG_MODE_NONE;   // voce 660
     bool registered = false;
     RIG * rig = nullptr;
     rig_caps original {};
@@ -188,6 +193,7 @@ namespace
     float rf_power = 0.75f;               // voce 47: RIG_LEVEL_RFPOWER della radio finta
     std::vector<float> rf_power_writes;   // voce 47: ogni rig_set_level RFPOWER ricevuto
     std::vector<powerstat_t> power_writes;   // voce 413: ogni rig_set_powerstat ricevuto
+    std::vector<float> agc_times;         // voce 557
     int vfo_queries = 0;
     int ptt_on_count = 0;
     int mode_at_ptt_result = -RIG_EIO;
@@ -195,6 +201,258 @@ namespace
   };
 
   RigFixture * RigFixture::active = nullptr;
+
+  auto constexpr data_modes = RIG_MODE_PKTUSB | RIG_MODE_PKTLSB;
+
+  // IC8TEM-Claude (22/12, voce 660, IC8TEM: QO-100 e RS-44): Icom da satellite finta, due ricevitori (Main e Sub) con VFO A e B.
+  // I comandi agiscono dove si e'; in modalita' satellite 07 D0 e 07 D1 scelgono Main e Sub e trasmette il Sub
+  struct SatelliteRadio
+  {
+    struct Vfo {freq_t frequency; rmode_t mode;};
+
+    explicit SatelliteRadio (RigFixture& fixture)
+    {
+      active = this;
+      fixture.vfos = RIG_VFO_A | RIG_VFO_B | RIG_VFO_MAIN | RIG_VFO_SUB;
+      auto& caps = fixture.caps;
+      caps.targetable_vfo = 0;
+      caps.has_get_func = caps.has_set_func = RIG_FUNC_SATMODE;
+      caps.get_func = [] (RIG *, vfo_t, setting_t, int * status) -> int
+        {
+          active->satmode_known = true;
+          *status = active->satmode;
+          return RIG_OK;
+        };
+      caps.set_func = [] (RIG *, vfo_t, setting_t, int status) -> int
+        {
+          active->satmode_known = true;
+          active->satmode = status;
+          ++active->satmode_writes;
+          return RIG_OK;
+        };
+      caps.get_vfo = nullptr;
+      caps.set_vfo = [] (RIG *, vfo_t vfo) -> int
+        {
+          if (RIG_VFO_MAIN == vfo || RIG_VFO_SUB == vfo) active->receiver = RIG_VFO_SUB == vfo;
+          else
+            {
+              active->b = RIG_VFO_B == vfo;
+              if (active->satmode) ++active->a_b_in_satmode;
+            }
+          return RIG_OK;
+        };
+      caps.set_freq = [] (RIG *, vfo_t, freq_t f) -> int {active->now ().frequency = f; return RIG_OK;};
+      caps.get_freq = [] (RIG *, vfo_t, freq_t * f) -> int
+        {
+          if (active->refused ()) return -RIG_ERJCTED;
+          *f = active->now ().frequency;
+          return RIG_OK;
+        };
+      caps.set_mode = [] (RIG *, vfo_t, rmode_t mode, pbwidth_t) -> int
+        {
+          if (mode & RigFixture::active->refused_modes) return -RIG_ERJCTED;
+          active->now ().mode = mode;
+          ++active->mode_writes;
+          return RIG_OK;
+        };
+      caps.get_mode = [] (RIG *, vfo_t, rmode_t * mode, pbwidth_t * width) -> int
+        {
+          if (active->refused ()) return -RIG_ERJCTED;
+          *mode = active->now ().mode;
+          *width = 2400;
+          return RIG_OK;
+        };
+      caps.set_ptt = [] (RIG * rig, vfo_t vfo, ptt_t ptt) -> int
+        {
+          if (RIG_PTT_OFF != ptt) active->sent = active->satmode ? active->sub () : active->now ();
+          return RigFixture::active->original.set_ptt (rig, vfo, ptt);
+        };
+    }
+
+    // IC-9700 con Hamlib 4.7.2: in modalita' satellite 25 e 26 sono rifiutati, e Hamlib passa a 03 e 04 solo dopo averla letta
+    bool refused () const {return satmode && !satmode_known;}
+    Vfo& now () {return radio[receiver][satmode ? 0 : b];}
+    Vfo& main () {return radio[0][0];}
+    Vfo& sub () {return radio[1][0];}
+
+    static SatelliteRadio * active;
+    Vfo radio[2][2] {{{145500000, RIG_MODE_FM}, {145600000, RIG_MODE_FM}}, {{433500000, RIG_MODE_FM}, {433600000, RIG_MODE_FM}}};
+    int receiver = 0;
+    int b = 0;
+    bool satmode = false;
+    bool satmode_known = false;       // Hamlib l'ha letta o scritta
+    int satmode_writes = 0;
+    int a_b_in_satmode = 0;           // VFO A o B scelti in modalita' satellite
+    int mode_writes = 0;
+    Vfo sent {0, RIG_MODE_NONE};      // com'e' uscita l'ultima trasmissione
+  };
+
+  SatelliteRadio * SatelliteRadio::active = nullptr;
+
+  // Kenwood finta (TS-2000): il modo si cambia solo sul VFO scelto con FR, FR e FT dicono chi riceve e chi trasmette. Come in
+  // Hamlib 4.7.2, chi chiede i VFO subito dopo uno scambio riceve ancora la risposta di prima (IF tenuta mezzo secondo)
+  struct KenwoodRadio
+  {
+    struct Vfo {freq_t frequency; rmode_t mode;};
+
+    explicit KenwoodRadio (RigFixture& fixture)
+    {
+      active = this;
+      auto& caps = fixture.caps;
+      caps.targetable_vfo = RIG_TARGETABLE_FREQ;
+      caps.set_split_mode = nullptr;
+      caps.get_split_mode = nullptr;
+      caps.set_split_freq = nullptr;
+      caps.get_split_freq = nullptr;
+      caps.set_split_freq_mode = nullptr;
+      caps.get_split_freq_mode = nullptr;
+      caps.get_vfo = [] (RIG * rig, vfo_t * vfo) -> int
+        {
+          *vfo = active->old_receives ? RIG_VFO_B : RIG_VFO_A;
+          if (!active->old_receives)
+            HAMLIB_STATE (rig)->rx_vfo = RIG_VFO_A, HAMLIB_STATE (rig)->tx_vfo = active->old_transmits ? RIG_VFO_B : RIG_VFO_A;
+          return RIG_OK;
+        };
+      caps.set_vfo = [] (RIG * rig, vfo_t vfo) -> int
+        {
+          active->receives = RIG_VFO_B == vfo;
+          active->transmits = active->split ? !active->receives : active->receives;
+          HAMLIB_STATE (rig)->current_vfo = vfo;
+          return RIG_OK;
+        };
+      caps.set_split_vfo = [] (RIG * rig, vfo_t vfo, split_t split, vfo_t) -> int
+        {
+          if (RIG_VFO_CURR == vfo) vfo = HAMLIB_STATE (rig)->current_vfo;
+          active->receives = RIG_VFO_B == vfo;
+          active->split = RIG_SPLIT_OFF != split;
+          active->transmits = active->split ? !active->receives : active->receives;
+          return RIG_OK;
+        };
+      caps.get_split_vfo = [] (RIG *, vfo_t, split_t * split, vfo_t * tx) -> int
+        {
+          *split = active->old_receives != active->old_transmits ? RIG_SPLIT_ON : RIG_SPLIT_OFF;
+          *tx = active->old_transmits ? RIG_VFO_B : RIG_VFO_A;
+          return RIG_OK;
+        };
+      caps.set_freq = [] (RIG *, vfo_t vfo, freq_t f) -> int {active->at (vfo).frequency = f; return RIG_OK;};
+      caps.get_freq = [] (RIG *, vfo_t vfo, freq_t * f) -> int {*f = active->at (vfo).frequency; return RIG_OK;};
+      caps.set_mode = [] (RIG *, vfo_t, rmode_t mode, pbwidth_t) -> int
+        {
+          if (mode & (RIG_MODE_PKTUSB | RIG_MODE_PKTLSB)) return -RIG_ERJCTED;
+          active->radio[active->receives].mode = mode;
+          ++active->mode_writes;
+          return RIG_OK;
+        };
+      caps.get_mode = [] (RIG *, vfo_t, rmode_t * mode, pbwidth_t * width) -> int
+        {
+          *mode = active->radio[active->receives].mode;
+          *width = 2400;
+          return RIG_OK;
+        };
+      caps.set_ptt = [] (RIG * rig, vfo_t vfo, ptt_t ptt) -> int
+        {
+          if (RIG_PTT_OFF != ptt) active->sent = active->radio[active->transmits];
+          return RigFixture::active->original.set_ptt (rig, vfo, ptt);
+        };
+    }
+
+    Vfo& at (vfo_t vfo) {return radio[RIG_VFO_B == vfo || (RIG_VFO_A != vfo && receives)];}
+    void half_a_second () {old_receives = receives; old_transmits = transmits;}
+
+    static KenwoodRadio * active;
+    Vfo radio[2] {{145500000, RIG_MODE_USB}, {145600000, RIG_MODE_USB}};   // A e B
+    bool receives = false;            // falso = A
+    bool transmits = false;
+    bool split = false;               // come lo ricorda il driver
+    bool old_receives = false;
+    bool old_transmits = false;
+    int mode_writes = 0;
+    Vfo sent {0, RIG_MODE_NONE};
+  };
+
+  KenwoodRadio * KenwoodRadio::active = nullptr;
+
+  // RS-44: discesa in USB, salita in LSB
+  Transceiver::TransceiverState rs44 ()
+  {
+    Transceiver::TransceiverState s;
+    s.online (true);
+    s.satellite (true);
+    s.duplex (true);
+    s.mode (Transceiver::DIG_U);
+    s.tx_mode (Transceiver::DIG_L);
+    s.frequency (435612000);
+    s.tx_frequency (145993000);
+    s.split (true);
+    return s;
+  }
+
+  Transceiver::TransceiverState terrestrial (Transceiver::Frequency f, Transceiver::MODE mode)
+  {
+    Transceiver::TransceiverState s;
+    s.online (true);
+    s.frequency (f);
+    s.mode (mode);
+    return s;
+  }
+
+  // come Configuration: un comando con la sua richiesta per ogni frequenza cambiata, prima la ricezione
+  struct Program
+  {
+    explicit Program (RigFixture& fixture) : rig {*fixture.transceiver} {}
+
+    void set (Transceiver::TransceiverState const& wanted)
+    {
+      bool sent {false};
+      for (auto path : {RigFrequency::Path::Rx, RigFrequency::Path::Tx})
+        {
+          bool const tx = RigFrequency::Path::Tx == path;
+          auto const f = tx ? wanted.tx_frequency () : wanted.frequency ();
+          if (f == std::exchange (asked[tx], f) || !f) continue;
+          auto command = wanted;
+          if (!tx && wanted.tx_frequency ())
+            {
+              command.tx_frequency (asked[1]);
+              command.split (asked[1] != 0);
+            }
+          command.frequency_request ({1, ++request, path, f});
+          rig.set (command, ++sequence);
+          sent = true;
+        }
+      if (!sent) rig.set (wanted, ++sequence);
+    }
+
+    Transceiver& rig;
+    unsigned sequence {1};
+    quint64 request {0};
+    Transceiver::Frequency asked[2] {0, 0};
+  };
+
+  void poll (RigFixture& fixture, int n = 3)
+  {
+    while (n--) QMetaObject::invokeMethod (fixture.transceiver.get (), "handle_timeout", Qt::DirectConnection);
+  }
+
+  // letture del modo che RadioModePolicy prenderebbe per un cambio fatto dall'operatore
+  int foreign_modes (QSignalSpy const& statuses, Transceiver::MODE expected)
+  {
+    int n {0};
+    for (auto const& arguments : statuses)
+      {
+        auto const s = qvariant_cast<Transceiver::ModeStatus> (arguments.at (0));
+        if (Transceiver::ModeStatusKind::Observed == s.kind && s.mode != expected) ++n;
+      }
+    return n;
+  }
+
+  void no_cache (RigFixture& fixture)
+  {
+#if HAVE_HAMLIB_CACHING
+    rig_set_cache_timeout_ms (fixture.rig, HAMLIB_CACHE_ALL, 0);
+#elif HAVE_HAMLIB_OLD_CACHING
+    rig_set_cache_timeout_ms (fixture.rig, CACHE_ALL, 0);
+#endif
+  }
 }
 
 class TestHamlibTransceiver : public QObject
@@ -424,6 +682,397 @@ private:
       }
     QVERIFY (established);
     QCOMPARE (fixture.state.frequency (), applied);
+  }
+
+  // IC8TEM-Claude (22/12, voce 557, IK0NHT, IC-7610): col Sub scelto sul frontale si leggono e si scrivono frequenza e modo
+  // del Main, la banda che trasmette
+  Q_SLOT void icomMainIsReadWithTheSubSelected ()
+  {
+    RigFixture fixture {RIG_VFO_MAIN, true, false, 1, false, RIG_ICOM};
+    QVERIFY (fixture.registered);
+    fixture.caps.targetable_vfo = RIG_TARGETABLE_FREQ | RIG_TARGETABLE_MODE;
+    fixture.start ();
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    fixture.state.online (true);
+    fixture.state.frequency (14074000);
+    fixture.state.mode (Transceiver::USB);
+    fixture.transceiver->set (fixture.state, 2);
+    QCOMPARE (rig_set_vfo (fixture.rig, RIG_VFO_SUB), RIG_OK);
+    QCOMPARE (rig_set_freq (fixture.rig, RIG_VFO_SUB, 7100000), RIG_OK);
+    for (int poll = 0; poll != 3; ++poll)
+      QVERIFY (QMetaObject::invokeMethod (fixture.transceiver.get (), "handle_timeout", Qt::DirectConnection));
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    QCOMPARE (fixture.state.frequency (), Transceiver::Frequency {14074000});
+    fixture.frequency_targets.clear ();
+    fixture.state.frequency (14080000);
+    fixture.state.mode (Transceiver::DIG_U);      // col cambio di modo la frequenza si scrive due volte
+    fixture.transceiver->set (fixture.state, 3);
+    for (int poll = 0; poll != 6; ++poll)
+      QVERIFY (QMetaObject::invokeMethod (fixture.transceiver.get (), "handle_timeout", Qt::DirectConnection));
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    QVERIFY (fixture.frequency_targets.size () >= 2);
+    for (auto vfo : fixture.frequency_targets) QCOMPARE (int (vfo), int {RIG_VFO_MAIN});
+    freq_t sub {0};
+    QCOMPARE (rig_get_freq (fixture.rig, RIG_VFO_SUB, &sub), RIG_OK);
+    QCOMPARE (sub, freq_t {7100000});
+  }
+
+  // voce 557: filtro largo tornando in DATA da CW o RTTY, solo sull'IC-7610
+  Q_SLOT void ic7610TakesTheWideFilterComingFromCw ()
+  {
+    QCOMPARE (HamlibMode::data_width (RIG_MODEL_IC7610, RIG_MODE_PKTUSB, RIG_MODE_CW), pbwidth_t {1});
+    QCOMPARE (HamlibMode::data_width (RIG_MODEL_IC7610, RIG_MODE_PKTUSB, RIG_MODE_USB), pbwidth_t {RIG_PASSBAND_NOCHANGE});
+    QCOMPARE (HamlibMode::data_width (RIG_MODEL_IC7610, RIG_MODE_USB, RIG_MODE_CW), pbwidth_t {RIG_PASSBAND_NOCHANGE});
+    QCOMPARE (HamlibMode::data_width (RIG_MODEL_IC9700, RIG_MODE_PKTUSB, RIG_MODE_CW), pbwidth_t {RIG_PASSBAND_NOCHANGE});
+    QCOMPARE (HamlibMode::data_width (RIG_MODEL_FTDX10, RIG_MODE_PKTUSB, RIG_MODE_CW), pbwidth_t {RIG_PASSBAND_NOCHANGE});
+  }
+
+  // voce 557: AGC spento anche se la radio non ha OFF fra i livelli di AGC (IC-7610). L'#ifdef sta dentro: attorno allo
+  // slot, moc senza le intestazioni di Hamlib lo toglieva e la prova saltava in silenzio
+  Q_SLOT void agcOffFallsBackToTheTimeConstant ()
+  {
+#ifdef RIG_LEVEL_AGC_TIME
+    RigFixture fixture {RIG_VFO_A};
+    QVERIFY (fixture.registered);
+    fixture.caps.has_set_level = RIG_LEVEL_AGC | RIG_LEVEL_AGC_TIME;
+    fixture.caps.set_level = [] (RIG *, vfo_t, setting_t level, value_t value) -> int
+      {
+        if (RIG_LEVEL_AGC == level) return RIG_AGC_OFF == value.i ? -RIG_EINVAL : RIG_OK;
+        if (RIG_LEVEL_AGC_TIME == level) RigFixture::active->agc_times.push_back (value.f);
+        return RIG_OK;
+      };
+    fixture.start ();
+    static_cast<Transceiver &> (*fixture.transceiver).set_agc_off ();   // come la chiama Configuration
+    QCOMPARE (fixture.agc_times.size (), std::size_t {1});
+    QCOMPARE (fixture.agc_times.front (), 0.f);
+#else
+    QSKIP ("Hamlib without RIG_LEVEL_AGC_TIME");
+#endif
+  }
+
+  // IC8TEM-Claude (22/12, voce 660, IC8TEM: QO-100 e RS-44): IC-9700 e simili in modalita' satellite
+  Q_SLOT void satelliteModeUsesMainAndSub_data ()
+  {
+    QTest::addColumn<bool> ("data");
+    QTest::addColumn<bool> ("cache");
+    QTest::newRow ("IC-9700, modi dati accettati ma non elencati da Hamlib") << true << false;
+    QTest::newRow ("IC-9700, con la memoria di Hamlib") << true << true;
+    QTest::newRow ("IC-910H, senza modi dati") << false << false;
+  }
+
+  Q_SLOT void satelliteModeUsesMainAndSub ()
+  {
+    QFETCH (bool, data);
+    QFETCH (bool, cache);
+    rmode_t const usb = data ? RIG_MODE_PKTUSB : RIG_MODE_USB;
+    rmode_t const lsb = data ? RIG_MODE_PKTLSB : RIG_MODE_LSB;
+    RigFixture fixture {RIG_VFO_A, false, false, 1, false, RIG_ICOM};
+    QVERIFY (fixture.registered);
+    SatelliteRadio radio {fixture};
+    if (!data) fixture.refused_modes = data_modes;
+    fixture.start ();
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    HAMLIB_STATE (fixture.rig)->mode_list &= ~rmode_t {data_modes};
+    if (!cache) no_cache (fixture);
+    Program rig {fixture};
+    rig.set (terrestrial (145500000, Transceiver::FM));
+    QCOMPARE (radio.satmode_writes, 0);
+
+    QSignalSpy statuses {fixture.transceiver.get (), &Transceiver::mode_status};
+    auto st = rs44 ();
+    rig.set (st);
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    QVERIFY (radio.satmode);
+    QCOMPARE (radio.receiver, 0);
+    QCOMPARE (radio.main ().frequency, freq_t {435612000});
+    QCOMPARE (radio.main ().mode, usb);
+    QCOMPARE (radio.sub ().frequency, freq_t {145993000});
+    QCOMPARE (radio.sub ().mode, lsb);
+    poll (fixture);
+    QCOMPARE (fixture.state.frequency (), Transceiver::Frequency {435612000});
+    QCOMPARE (fixture.state.tx_frequency (), Transceiver::Frequency {145993000});
+    QCOMPARE (fixture.state.mode (), Transceiver::DIG_U);
+    QVERIFY (fixture.state.split ());
+
+    radio.mode_writes = 0;                                   // Doppler: solo frequenze
+    st.mode (Transceiver::UNK);
+    st.frequency (435611900);
+    st.tx_frequency (145993030);
+    rig.set (st);
+    QCOMPARE (radio.main ().frequency, freq_t {435611900});
+    QCOMPARE (radio.sub ().frequency, freq_t {145993030});
+    QCOMPARE (radio.mode_writes, 0);
+
+    st.mode (Transceiver::DIG_U);
+    st.ptt (true);
+    rig.set (st);
+    QCOMPARE (radio.sent.frequency, freq_t {145993030});
+    QCOMPARE (radio.sent.mode, lsb);
+    poll (fixture, 3);
+    st.mode (Transceiver::UNK);
+    st.ptt (false);
+    rig.set (st);
+    poll (fixture, 3);
+    QCOMPARE (radio.receiver, 0);
+    QCOMPARE (radio.main ().frequency, freq_t {435611900});
+    QCOMPARE (radio.main ().mode, usb);
+    QCOMPARE (fixture.state.frequency (), Transceiver::Frequency {435611900});
+
+    radio.receiver = 1;                                      // Sub scelto a mano: non e' la ricezione
+    no_cache (fixture);
+    poll (fixture, 3);
+    QCOMPARE (fixture.state.frequency (), Transceiver::Frequency {435611900});
+    QCOMPARE (foreign_modes (statuses, Transceiver::DIG_U), 0);
+
+    rig.set (terrestrial (433500000, data ? Transceiver::DIG_U : Transceiver::USB));   // il modo delle Impostazioni
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    QVERIFY (!radio.satmode);
+    QCOMPARE (radio.satmode_writes, 2);
+    QCOMPARE (radio.receiver, 0);
+    QCOMPARE (radio.main ().frequency, freq_t {433500000});
+    QCOMPARE (radio.main ().mode, usb);
+    QCOMPARE (radio.sub ().mode, usb);                        // il VFO di trasmissione non resta in LSB
+    poll (fixture);
+    QVERIFY (!fixture.state.split ());
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+  }
+
+  // Fuori dal satellite la modalita' satellite e' sempre spenta, chiunque l'avesse accesa: li' trasmette il Sub, e la TX sui 2 m
+  // uscirebbe su un'altra frequenza. Vale anche per la radio trovata cosi' all'apertura (CAT caduto durante un passaggio,
+  // programma chiuso male): l'IC-9700 rifiutava le prime letture e il CAT non si riapriva piu'
+  Q_SLOT void satelliteModeIsOffOutsideTheSatellite_data ()
+  {
+    QTest::addColumn<bool> ("found_on");
+    QTest::addColumn<bool> ("by_hand");
+    QTest::addColumn<bool> ("satellite");
+    QTest::addColumn<bool> ("closing");
+    QTest::newRow ("accesa dal programma, poi 2 m") << false << false << true << false;
+    QTest::newRow ("accesa dal programma, poi chiusa") << false << false << true << true;
+    QTest::newRow ("accesa a mano a radio aperta, poi RS-44 e 2 m") << false << true << true << false;
+    QTest::newRow ("trovata accesa, di nuovo RS-44, poi 2 m") << true << false << true << false;
+    QTest::newRow ("trovata accesa, di nuovo RS-44, poi chiusa") << true << false << true << true;
+    QTest::newRow ("trovata accesa, subito 2 m") << true << false << false << false;
+    QTest::newRow ("trovata accesa e chiusa") << true << false << false << true;
+  }
+
+  Q_SLOT void satelliteModeIsOffOutsideTheSatellite ()
+  {
+    QFETCH (bool, found_on);
+    QFETCH (bool, by_hand);
+    QFETCH (bool, satellite);
+    QFETCH (bool, closing);
+    RigFixture fixture {RIG_VFO_A, false, false, 1, false, RIG_ICOM};
+    QVERIFY (fixture.registered);
+    SatelliteRadio radio {fixture};
+    if (found_on)
+      {
+        radio.satmode = true;
+        radio.main () = {435612000, RIG_MODE_PKTUSB};
+        radio.sub () = {145992677, RIG_MODE_PKTLSB};
+        radio.receiver = 1;                                    // caduta mentre il programma scriveva la salita
+      }
+    fixture.start ();
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    if (found_on)
+      {
+        poll (fixture);
+        QCOMPARE (fixture.state.frequency (), Transceiver::Frequency {435612000});   // la ricezione, non la salita
+        QCOMPARE (radio.a_b_in_satmode, 0);
+        QCOMPARE (radio.satmode_writes, 0);
+      }
+    if (by_hand) radio.satmode = true;
+    Program rig {fixture};
+    if (satellite)
+      {
+        rig.set (rs44 ());
+        QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+        QVERIFY (radio.satmode);
+        QCOMPARE (radio.satmode_writes, found_on || by_hand ? 0 : 1);
+        QCOMPARE (radio.main ().frequency, freq_t {435612000});
+        QCOMPARE (radio.sub ().frequency, freq_t {145993000});
+        QVERIFY (RIG_MODE_FM != radio.sub ().mode);
+      }
+    if (closing)
+      {
+        fixture.transceiver->stop ();
+        QVERIFY (!radio.satmode);
+        if (!found_on) QCOMPARE (radio.sub ().mode, rmode_t {RIG_MODE_FM});   // com'era la radio prima del satellite
+        return;
+      }
+    auto st = terrestrial (144174000, Transceiver::DIG_U);
+    rig.set (st);
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    QVERIFY (!radio.satmode);
+    poll (fixture, 3);
+    st.ptt (true);
+    rig.set (st);
+    QCOMPARE (radio.sent.frequency, freq_t {144174000});
+    QCOMPARE (radio.sent.mode, rmode_t {RIG_MODE_PKTUSB});
+  }
+
+  // Radio senza modalita' satellite in Hamlib: lo split della radio, ogni VFO nel suo modo
+  Q_SLOT void splitVfosHaveTheirOwnModesOnASatellite_data ()
+  {
+    QTest::addColumn<int> ("receive_vfo");
+    QTest::addColumn<bool> ("main_sub");
+    QTest::addColumn<bool> ("single");
+    QTest::addColumn<bool> ("data");
+    QTest::newRow ("A e B, con i modi dati") << int {RIG_VFO_A} << false << false << true;
+    QTest::newRow ("TS-2000, senza modi dati") << int {RIG_VFO_A} << false << false << false;
+    QTest::newRow ("ricezione su B") << int {RIG_VFO_B} << false << false << true;
+    QTest::newRow ("FT-847, Main e Sub, senza modi dati") << int {RIG_VFO_MAIN} << true << false << false;
+    QTest::newRow ("un VFO alla volta") << int {RIG_VFO_A} << false << true << false;
+  }
+
+  Q_SLOT void splitVfosHaveTheirOwnModesOnASatellite ()
+  {
+    QFETCH (int, receive_vfo);
+    QFETCH (bool, main_sub);
+    QFETCH (bool, single);
+    QFETCH (bool, data);
+    rmode_t const usb = data ? RIG_MODE_PKTUSB : RIG_MODE_USB;
+    rmode_t const lsb = data ? RIG_MODE_PKTLSB : RIG_MODE_LSB;
+    RigFixture fixture {vfo_t (receive_vfo), main_sub, single};
+    QVERIFY (fixture.registered);
+    if (!data) fixture.refused_modes = data_modes;
+    fixture.start ();
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    if (!data) HAMLIB_STATE (fixture.rig)->mode_list &= ~rmode_t {data_modes};
+    no_cache (fixture);
+    auto const mode_of = [&] (vfo_t vfo) {
+      rmode_t mode {RIG_MODE_NONE};
+      pbwidth_t width;
+      fixture.original.get_mode (fixture.rig, vfo, &mode, &width);
+      return mode;
+    };
+    Program rig {fixture};
+    QSignalSpy statuses {fixture.transceiver.get (), &Transceiver::mode_status};
+    auto st = rs44 ();
+    rig.set (st);
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    QCOMPARE (mode_of (fixture.rx_vfo), usb);
+    if (!single) QCOMPARE (mode_of (fixture.tx_vfo), lsb);    // un VFO alla volta: si scrive al PTT
+    poll (fixture);
+    QCOMPARE (fixture.state.mode (), Transceiver::DIG_U);
+    QCOMPARE (foreign_modes (statuses, Transceiver::DIG_U), 0);
+
+    fixture.mode_targets.clear ();                           // Doppler: niente modi
+    st.mode (Transceiver::UNK);
+    st.frequency (435611900);
+    st.tx_frequency (145993030);
+    rig.set (st);
+    QVERIFY (fixture.mode_targets.empty ());
+
+    st.mode (Transceiver::DIG_U);                            // al PTT il programma ripete il modo di ricezione
+    st.ptt (true);
+    rig.set (st);
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    QCOMPARE (fixture.ptt_on_count, 1);
+    QCOMPARE (fixture.mode_at_ptt, lsb);
+    poll (fixture, 3);
+    st.mode (Transceiver::UNK);
+    st.ptt (false);
+    rig.set (st);
+    poll (fixture);
+    QCOMPARE (mode_of (fixture.rx_vfo), usb);
+    QCOMPARE (mode_of (fixture.tx_vfo), lsb);
+
+    rig.set (terrestrial (14074000, data ? Transceiver::DIG_U : Transceiver::USB));   // il modo delle Impostazioni
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    QCOMPARE (mode_of (fixture.tx_vfo), usb);
+    poll (fixture);
+    QVERIFY (!fixture.state.split ());
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+  }
+
+  // TS-2000 con Hamlib 4.7.2: il modo della salita finiva sul VFO di ricezione e i due VFO restavano scambiati
+  Q_SLOT void kenwoodVfosAreNotSwappedByTheUplinkMode ()
+  {
+    RigFixture fixture {RIG_VFO_A};
+    QVERIFY (fixture.registered);
+    KenwoodRadio radio {fixture};
+    fixture.start ();
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    HAMLIB_STATE (fixture.rig)->mode_list &= ~rmode_t {data_modes};
+    no_cache (fixture);
+    auto const apart = [&] (freq_t rx, freq_t tx) {
+      return !radio.receives && radio.transmits && radio.radio[0].frequency == rx && radio.radio[1].frequency == tx
+        && radio.radio[0].mode == RIG_MODE_USB && radio.radio[1].mode == RIG_MODE_LSB;
+    };
+    Program rig {fixture};
+    QSignalSpy statuses {fixture.transceiver.get (), &Transceiver::mode_status};
+    auto st = rs44 ();
+    rig.set (st);
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    QVERIFY (apart (435612000, 145993000));
+    radio.half_a_second ();
+    poll (fixture);
+    QCOMPARE (fixture.state.mode (), Transceiver::DIG_U);
+    QCOMPARE (foreign_modes (statuses, Transceiver::DIG_U), 0);
+    QVERIFY (apart (435612000, 145993000));
+
+    auto const writes = radio.mode_writes;
+    st.mode (Transceiver::UNK);
+    st.frequency (435611900);
+    st.tx_frequency (145993030);
+    rig.set (st);
+    QVERIFY (apart (435611900, 145993030));
+    st.mode (Transceiver::DIG_U);
+    st.ptt (true);
+    rig.set (st);
+    QCOMPARE (radio.sent.frequency, freq_t {145993030});
+    QCOMPARE (radio.sent.mode, rmode_t {RIG_MODE_LSB});
+    st.mode (Transceiver::UNK);
+    st.ptt (false);
+    rig.set (st);
+    radio.half_a_second ();
+    poll (fixture);
+    QCOMPARE (radio.mode_writes, writes);                    // a ogni trasmissione niente scambi di VFO per il modo
+    QVERIFY (apart (435611900, 145993030));
+
+    rig.set (terrestrial (144174000, Transceiver::USB));
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    QCOMPARE (radio.radio[1].mode, rmode_t {RIG_MODE_USB});
+    QVERIFY (!radio.receives && !radio.transmits);
+    QCOMPARE (radio.radio[0].frequency, freq_t {144174000});
+    QCOMPARE (radio.radio[0].mode, rmode_t {RIG_MODE_USB});
+  }
+
+  // Modo «Nessuno»: uscendo dal satellite i due VFO tornano nel modo che la radio aveva prima
+  Q_SLOT void leavingASatelliteRestoresTheModeOfTheRadio ()
+  {
+    RigFixture fixture {RIG_VFO_A};
+    QVERIFY (fixture.registered);
+    fixture.start ();
+    no_cache (fixture);
+    QCOMPARE (rig_set_mode (fixture.rig, RIG_VFO_A, RIG_MODE_CW, RIG_PASSBAND_NORMAL), RIG_OK);
+    poll (fixture);
+    Program rig {fixture};
+    rig.set (rs44 ());
+    rig.set (terrestrial (14030000, Transceiver::UNK));
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    for (auto vfo : {RIG_VFO_A, RIG_VFO_B})
+      {
+        rmode_t mode {RIG_MODE_NONE};
+        pbwidth_t width;
+        QCOMPARE (fixture.original.get_mode (fixture.rig, vfo, &mode, &width), RIG_OK);
+        QCOMPARE (mode, rmode_t {RIG_MODE_CW});
+      }
+  }
+
+  Q_SLOT void withoutASatelliteBothVfosKeepTheSameMode ()
+  {
+    RigFixture fixture {RIG_VFO_A};
+    QVERIFY (fixture.registered);
+    fixture.start ();
+    Program rig {fixture};
+    auto st = rs44 ();
+    st.satellite (false);                                    // il modo di trasmissione da solo non conta
+    rig.set (st);
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    st.ptt (true);
+    rig.set (st);
+    QCOMPARE (fixture.mode_at_ptt, rmode_t {RIG_MODE_PKTUSB});
   }
 
   Q_SLOT void splitModeIsEstablishedBeforePtt_data ()
@@ -673,24 +1322,39 @@ private:
   }
 
   // IC8TEM-Claude (16/12, voce 413, IZ0BTV): accensione e spegnimento via Hamlib, radio finta
-  void powerOnAtStartupOnlyWhenAsked ()
+  // IC8TEM-Claude (22/12, trovato dalla 557): senza Q_SLOT queste quattro prove non giravano mai
+  Q_SLOT void powerOnAtStartupOnlyWhenAsked ()
   {
+    // IC8TEM-Claude (22/12, voce 413): prima volta che gira (mancava Q_SLOT). Hamlib 4.7.2 in rig_open rimette a 0
+    // auto_power_on se la radio risponde di essere gia' accesa, e la radio finta risponde cosi': qui all'apertura e'
+    // spenta, come nel caso vero, e dopo e' accesa
+    static int asked;
+    auto const off_then_on = [] (RIG *, powerstat_t * status) -> int
+      {
+        *status = asked++ ? RIG_POWER_ON : RIG_POWER_OFF;
+        return RIG_OK;
+      };
     {
+      asked = 0;
       RigFixture fixture {RIG_VFO_A};
       QVERIFY (fixture.registered);
+      fixture.caps.get_powerstat = off_then_on;
       fixture.start ();
       QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
       QCOMPARE (HAMLIB_STATE (fixture.rig)->auto_power_on, 0);
+      QVERIFY (asked > 0);
     }
+    asked = 0;
     RigFixture fixture {RIG_VFO_A};
     QVERIFY (fixture.registered);
+    fixture.caps.get_powerstat = off_then_on;
     fixture.start (false, rig__power);
     QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
     QCOMPARE (HAMLIB_STATE (fixture.rig)->auto_power_on, 1);
     QCOMPARE (HAMLIB_STATE (fixture.rig)->auto_power_off, 0);   // mai: rig_close c'e' a ogni riavvio
   }
 
-  void powerOffNeverOnStopOrError ()
+  Q_SLOT void powerOffNeverOnStopOrError ()
   {
     RigFixture fixture {RIG_VFO_A};
     QVERIFY (fixture.registered);
@@ -705,7 +1369,7 @@ private:
              == fixture.power_writes.end ());
   }
 
-  void powerOffWhenAskedAndReceiving ()
+  Q_SLOT void powerOffWhenAskedAndReceiving ()
   {
     RigFixture fixture {RIG_VFO_A};
     QVERIFY (fixture.registered);
@@ -719,7 +1383,7 @@ private:
     QCOMPARE (fixture.power_writes.front (), RIG_POWER_OFF);
   }
 
-  void powerOffNeverDuringTransmit ()
+  Q_SLOT void powerOffNeverDuringTransmit ()
   {
     RigFixture fixture {RIG_VFO_A};
     QVERIFY (fixture.registered);
@@ -732,6 +1396,42 @@ private:
     static_cast<Transceiver *> (fixture.transceiver.get ())->power_off ();
     fixture.transceiver->stop ();
     QVERIFY (fixture.power_writes.empty ());
+  }
+
+  // IC8TEM-Claude (22/12, voce 556, IZ1KGY): i passaggi dell'apertura arrivano al registro, nell'ordine e una volta sola
+  Q_SLOT void openingStepsAreTimed ()
+  {
+    using Step = nbm::cat::OpenTiming::Step;
+    auto& timing = nbm::cat::openTiming ();
+    RigFixture fixture {RIG_VFO_A};
+    QVERIFY (fixture.registered);
+    timing.begin ();
+    timing.queued (1);                           // il numero che usa fixture.start ()
+    fixture.start ();
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    auto const report = timing.finish (true);
+    QVERIFY (report.valid);
+    QList<int> steps;
+    for (auto const& e : report.steps) steps << int (e.step);
+    QCOMPARE (steps, (QList<int> {int (Step::Prepare), int (Step::Queue), int (Step::Start), int (Step::Port), int (Step::Vfo),
+                                  int (Step::Resolution), int (Step::FirstRead), int (Step::Deliver)}));
+    QCOMPARE (int (report.last), int (Step::Deliver));
+  }
+
+  Q_SLOT void failedOpeningTellsWhereItStopped ()
+  {
+    using Step = nbm::cat::OpenTiming::Step;
+    auto& timing = nbm::cat::openTiming ();
+    RigFixture fixture {RIG_VFO_A};
+    QVERIFY (fixture.registered);
+    fixture.caps.rig_open = [] (RIG *) {return static_cast<int> (-RIG_EIO);};
+    timing.begin ();
+    timing.queued (1);
+    fixture.start ();
+    QVERIFY (!fixture.failure.isEmpty ());
+    auto const report = timing.finish (false);
+    QVERIFY (report.valid);
+    QCOMPARE (int (report.last), int (Step::Port));
   }
 };
 

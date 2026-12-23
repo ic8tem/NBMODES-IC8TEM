@@ -67,6 +67,64 @@ private slots:
     QVERIFY (!policy.preparation_failed ());
   }
 
+  // IC8TEM-Claude (22/12, voce 515): radio chiusa da un guasto durante la preparazione, il modo si richiede una volta
+  void failureWhilePreparingAsksForTheModeOnceAfterReopening ()
+  {
+    RadioModePolicy policy;
+    policy.configure (Transceiver::DIG_U);
+    policy.prepare (1);
+    policy.closing (true);
+    policy.observe ({Transceiver::UNK, Kind::Unavailable}, 1);
+    policy.closing (false);                                       // richiusa prima di riaprire
+    QVERIFY (policy.restore_after_reopen ());
+    policy.observe ({Transceiver::LSB, Kind::Observed}, 2);       // la radio e' rimasta in LSB
+    QVERIFY (policy.restore_after_reopen ());
+    policy.prepare (3);
+    policy.observe ({Transceiver::DIG_U, Kind::Preparing}, 3);    // l'annuncio della radio non e' una richiesta nuova
+    QVERIFY (!policy.restore_after_reopen ());
+    policy.closing (true);                                        // guasto anche con quella richiesta: basta
+    policy.observe ({Transceiver::UNK, Kind::Unavailable}, 3);
+    QVERIFY (policy.yielded ());
+    QVERIFY (!policy.restore_after_reopen ());
+  }
+
+  void aModeChangedByTheOperatorBeforeTheRequestIsKept ()
+  {
+    RadioModePolicy policy;
+    policy.configure (Transceiver::DIG_U);
+    policy.prepare (1);
+    policy.closing (true);
+    policy.observe ({Transceiver::UNK, Kind::Unavailable}, 1);
+    policy.observe ({Transceiver::LSB, Kind::Observed}, 2);
+    policy.observe ({Transceiver::LSB, Kind::Observed}, 2);
+    QVERIFY (policy.restore_after_reopen ());
+    policy.observe ({Transceiver::CW, Kind::Observed}, 2);
+    QVERIFY (!policy.restore_after_reopen ());
+  }
+
+  void onlyAFailureWhilePreparingIsRestored ()
+  {
+    RadioModePolicy policy;
+    policy.configure (Transceiver::DIG_U);
+    policy.prepare (1);
+    policy.closing (false);                                       // chiusa a mano
+    policy.observe ({Transceiver::UNK, Kind::Unavailable}, 1);
+    QVERIFY (!policy.restore_after_reopen ());
+
+    policy.prepare (2);
+    policy.observe ({Transceiver::DIG_U, Kind::Observed}, 2);
+    policy.observe ({Transceiver::CW, Kind::Observed}, 2);        // l'operatore ha scelto il CW, poi il guasto
+    policy.closing (true);
+    QVERIFY (policy.yielded ());
+    QVERIFY (!policy.restore_after_reopen ());
+
+    policy.prepare (3);
+    policy.closing (true);
+    policy.observe ({Transceiver::UNK, Kind::Unavailable}, 3);
+    policy.configure (Transceiver::UNK);                          // Modo «Nessuno»: NBMODES non lo tocca piu'
+    QVERIFY (!policy.restore_after_reopen ());
+  }
+
   void yieldRequiresExplicitPreparation ()
   {
     RadioModePolicy policy;

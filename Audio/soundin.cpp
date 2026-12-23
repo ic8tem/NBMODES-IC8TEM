@@ -7,9 +7,11 @@
 #include <QAudioFormat>
 #include <QAudioInput>
 #include <QSysInfo>
+#include <QThread>
 #include <QDebug>
 
 #include "Logger.hpp"
+#include "widgets/NbmAudioStall.hpp"   // IC8TEM-Claude (22/12, voce 551)
 
 #include "moc_soundin.cpp"
 
@@ -70,6 +72,23 @@ bool SoundInput::checkStream ()
   return result;
 }
 
+// IC8TEM-Claude (22/12, voce 551): vedi nbm::audiostall::stopWaitsForCard. Vero = la scheda non consegna piu' niente (o non
+// si puo' sapere: anello pieno) e lo stream e' gia' stato chiuso: non si puo' chiamare stop () ne' start (), sul Mac
+// aspetterebbero per sempre
+bool SoundInput::dropLostCard ()
+{
+  if (!nbm::audiostall::stopWaitsForCard () || !m_stream || QAudio::StoppedState == m_stream->state ()) return false;
+  bool const full = nbm::audiostall::ringIsFull (m_stream->bytesReady (), m_stream->bufferSize ());
+  if (nbm::audiostall::cardAnswers ([this] {return m_stream->processedUSecs ();},
+                                    [] (int ms) {QThread::msleep (static_cast<unsigned long> (ms));}, full)) return false;
+  if (full)
+    LOG_INFO ("Audio input: the audio thread is late and the capture buffer is full, stream closed to be opened again");
+  else
+    LOG_WARN ("Audio input: the sound card has stopped answering (unplugged, or gone after a sleep), closed without waiting for it");
+  m_stream.reset ();
+  return true;
+}
+
 void SoundInput::publishStreamDescriptor ()
 {
   if (!m_stream)
@@ -99,12 +118,16 @@ void SoundInput::start(QAudioDeviceInfo const& device, int framesPerBuffer, Audi
   Q_ASSERT (sink);
 
   stop ();
+  m_lastDevice = device;   // voce 551: vedi resume ()
+  m_lastFrames = framesPerBuffer;
+  m_lastDownSample = downSampleFactor;
+  m_lastChannel = channel;
 
   if (device.isNull ())
     {
       // NBMODES: prima si tornava indietro in silenzio e la ricezione restava muta
       // il riquadro rosso della finestra principale avvisa dopo 10 s senza audio
-      LOG_ERROR ("Audio input: no sound card selected (device is null), receive audio not started");
+      LOG_ERROR ("Audio input: no sound card selected, or the selected one is not there (device is null), receive audio not started");
       return;
     }
 
@@ -171,6 +194,14 @@ void SoundInput::start(QAudioDeviceInfo const& device, int framesPerBuffer, Audi
 
 void SoundInput::suspend ()
 {
+  if (dropLostCard ())
+    {
+      stop ();   // voce 551: niente da sospendere
+      // terza revisione: poteva essere viva (Mac carico, o scheda lenta a partire): la riapre resume (). Se e' sparita
+      // davvero lo dice l'errore di apertura, e la serie ogni 5 s la cerca per nome
+      m_reopenOnResume = true;
+      return;
+    }
   if (m_stream)
     {
 //      m_stream->suspend ();
@@ -188,8 +219,19 @@ void SoundInput::resume ()
       m_sink->reset ();
     }
 
+  // voce 551: stream chiuso qui (start () qui sotto aspetterebbe la scheda) o in suspend (): si apre da capo
+  if (dropLostCard () || m_reopenOnResume)
+    {
+      if (m_sink) start (m_lastDevice, m_lastFrames, m_sink, m_lastDownSample, m_lastChannel);
+      else stop ();
+      return;
+    }
   if (m_stream)
     {
+      // IC8TEM-Claude (22/12, voce 571): stream fermo per un errore, per esempio il cavo staccato. start () lo riaprirebbe, su
+      // Windows per numero, che puo' essere ormai di un'altra scheda. La finestra principale ha avuto l'errore e la cerca per nome
+      auto const failure = m_stream->error ();
+      if (QAudio::NoError != failure && QAudio::UnderrunError != failure) return;
 //      m_stream->resume ();
       m_stream->start (m_sink);  // better stop and restart audio (fixes issues on Linux and macOS)
       if (checkStream ())
@@ -272,12 +314,13 @@ void SoundInput::reset (bool report_dropped_frames)
 
 void SoundInput::stop()
 {
-  if (m_stream)
+  if (!dropLostCard () && m_stream)   // voce 551
     {
       m_stream->stop ();
     }
   if (m_sink) m_sink->finishInput ();
   m_stream.reset ();
+  m_reopenOnResume = false;
   m_lastStreamError = QAudio::NoError;
   m_interruptionReported = false;
   if (!m_destroying) clearStreamDescriptor ();

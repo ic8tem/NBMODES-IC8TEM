@@ -11,6 +11,7 @@
 #define NBM_LOG_GUARD_HPP
 
 #include <QHash>
+#include <QSet>
 #include <QString>
 #include <QStringList>
 #include <iterator>
@@ -21,7 +22,7 @@ namespace nbm
 {
   namespace logguard
   {
-    // 10 minuti, come la guardia della Multi Answer (nbm::ma::kRelogGuardMs)
+    // 10 minuti; dalla voce 624 (22/12) e' anche la guardia della Multi Answer (nominativo, banda e modo)
     constexpr qint64 kWindowMs = 600000;
 
     // chiave nominativo base + banda + modo: «IK0ABC/P» e «IK0ABC» contano come lo stesso nominativo
@@ -65,6 +66,22 @@ namespace nbm
                           QString const& band, QString const& mode, qint64 nowMs)
     {
       return !automatic || !recentlyLogged (logged, call, band, mode, nowMs);
+    }
+
+    // voce 589: due richieste di log (chiave e ora di fine) sono lo stesso QSO? recentlyLogged vede solo i QSO gia' scritti
+    // nel log: una richiesta ancora in coda, o con la finestra Log QSO aperta, sfuggiva e il QSO si registrava due volte
+    inline bool sameQso (QString const& keyA, qint64 endMsA, QString const& keyB, qint64 endMsB)
+    {
+      return keyA == keyB && qAbs (endMsA - endMsB) < kWindowMs;
+    }
+
+    // Voce 649: il QSO confermato si e' appena registrato da solo (alone = le chiavi dei QSO registrati cosi') e l'operatore preme Log
+    // QSO per lo stesso: e' il doppione che non vuole. Il chiamante ferma solo la prima pressione e lo dice: il pulsante
+    // continua a registrare sempre (V11, voce 497), basta premerlo di nuovo
+    inline bool alreadyLoggedAlone (QHash<QString, qint64> const& logged, QSet<QString> const& alone, QString const& call,
+                                    QString const& band, QString const& mode, qint64 nowMs)
+    {
+      return alone.contains (key (call, band, mode)) && recentlyLogged (logged, call, band, mode, nowMs);
     }
 
     // il messaggio che parte contiene il mio RR73 (non «73» da solo, non «RRR»)

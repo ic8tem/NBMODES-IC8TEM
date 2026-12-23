@@ -4,6 +4,7 @@
 #include <QCoreApplication>
 #include <QDialog>
 #include <QDir>
+#include <QElapsedTimer>
 #include <QFile>
 #include <QMouseEvent>
 #include <QMessageBox>
@@ -34,6 +35,7 @@
 #include "JttyReceiveLine.hpp"
 #include "Decoder/decodedtext.h"
 #include "logbook/logbook.h"
+#include "logbook/NbmMaLogFile.hpp"   // IC8TEM-Claude (22/12, voce 553)
 #include "models/DecodeHighlightingModel.hpp"
 #include "widgets/JttyMessages.hpp"
 #include "widgets/NbmNotifyPage.hpp"
@@ -272,6 +274,54 @@ private slots:
     DisplayText display;
     QCOMPARE (display.document ()->maximumBlockCount (), 5000);
   }
+
+  // IC8TEM-Claude (20/12, voce 550): a pannello pieno ogni riga nuova toglieva la prima e Qt ridisponeva tutto il
+  // documento (costo per riga proporzionale alle righe tenute). Ora si tolgono 200 righe in una volta: il costo di una
+  // riga a pannello pieno resta vicino a quello a pannello mezzo vuoto, e il pannello non supera mai il tetto.
+  void fullPanelInsertCost ()
+  {
+    DisplayText::setNbmMaxLines (2000);   // PC fino a 4 GB e x86
+    auto const line = [] (int i) {
+      return QStringLiteral ("%1 -12  0.3 1234 ~  CQ IK0ABC JN61                  Italy").arg (100000 + i);
+    };
+    auto const fill = [&] (DisplayText& d, int n) {
+      for (int i = 0; i < n; ++i) d.insertText (line (i));
+    };
+    auto const cost = [&] (DisplayText& d, int n) {
+      QElapsedTimer t;
+      t.start ();
+      for (int i = 0; i < n; ++i) d.insertText (line (900000 + i));
+      return t.nsecsElapsed () / 1e6 / n;
+    };
+    DisplayText half;
+    half.resize (900, 400);
+    half.show ();
+    fill (half, 1000);
+    DisplayText full;
+    full.resize (900, 400);
+    full.show ();
+    fill (full, 2100);
+    QVERIFY (full.document ()->blockCount () <= 2000);
+    double const h = cost (half, 300);
+    double const f = cost (full, 300);
+    qInfo ("voce 550: riga a pannello mezzo vuoto %.3f ms, a pannello pieno %.3f ms (x%.1f)", h, f, f / h);
+    QVERIFY (full.document ()->blockCount () <= 2000);
+    QVERIFY (full.document ()->blockCount () >= 1700);
+    // la cima si taglia 200 righe alla volta (prima a ogni riga: 300 ridisposizioni su 300 righe)
+    int cuts {0};
+    auto first = full.document ()->firstBlock ().text ();
+    for (int i = 0; i < 300; ++i)
+      {
+        full.insertText (line (900000 + i));
+        auto const now = full.document ()->firstBlock ().text ();
+        if (now != first) ++cuts;
+        first = now;
+      }
+    QVERIFY2 (cuts >= 1 && cuts <= 2, qPrintable (QString::number (cuts)));
+    QVERIFY (full.document ()->lastBlock ().text ().contains (QStringLiteral ("1000299"))
+             || full.document ()->lastBlock ().previous ().text ().contains (QStringLiteral ("1000299")));
+    DisplayText::setNbmMaxLines (nbm::kPanelLinesDefault);
+  }
   void workedFactsRespectSharedMatchingOptions_data ()
   {
     QTest::addColumn<bool> ("byMode");
@@ -305,6 +355,47 @@ private slots:
     QVERIFY (otherEntity.worked);
     QCOMPARE (otherEntity.worked->entity, !byMode && !includeWae);
     nbm::notifyRules ().perMode.fill (false);
+  }
+
+  // IC8TEM-Claude (22/12, voce 553, IC8TEM: «se unito o diviso»): log diviso della Multi Answer. Il QSO va solo nel file
+  // della sessione (con l'intestazione ADIF), non nel log di sempre, conta subito come lavorato e anche dopo una nuova
+  // lettura del log (la cartella MultiAnswer accanto al log entra nel caricamento)
+  void maSplitLogCountsAsWorked ()
+  {
+    createConfiguration (false);
+    configuration_.reset ();
+    configuration_.reset (new Configuration {&network_, QDir {directory_.path ()}, settings_.get (), nullptr});
+    QString primary;
+    QString split;
+    {
+      LogBook logbook {configuration_.get ()};
+      QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+      QTRY_VERIFY (!loaded.isEmpty ());
+      primary = logbook.path ();
+      auto const dir = nbm::malog::folder (primary);
+      QVERIFY (QDir {}.mkpath (dir));
+      split = QDir {dir}.absoluteFilePath (nbm::malog::fileName (QDateTime::currentDateTimeUtc ()));
+      QByteArray const rec {"<call:6>DL3DCW <gridsquare:4>JO40 <mode:3>FT8 <qso_date:8>20261222 <time_on:6>192700 <band:2>2m"};
+      QVERIFY (logbook.add ("DL3DCW", "JO40", "2m", "FT8", rec, split));
+      QVERIFY (logbook.worked_before ().call_worked ("DL3DCW", "FT8", "2M"));
+      QFile f {split};
+      QVERIFY (f.open (QIODevice::ReadOnly));
+      auto const text = f.readAll ();
+      QVERIFY (text.startsWith ("ADIF Export"));
+      QVERIFY (text.contains ("<eoh>"));
+      QVERIFY (text.contains ("<call:6>DL3DCW"));
+      QVERIFY (text.contains ("<eor>"));
+      QFile p {primary};
+      QVERIFY (!p.exists () || (p.open (QIODevice::ReadOnly) && !p.readAll ().contains ("DL3DCW")));
+    }
+    {
+      LogBook again {configuration_.get ()};   // come dopo un riavvio
+      QSignalSpy loaded {&again, &LogBook::finished_loading};
+      QTRY_VERIFY (!loaded.isEmpty ());
+      QVERIFY (again.worked_before ().call_worked ("DL3DCW", "FT8", "2M"));
+    }
+    QFile::remove (split);
+    QDir {}.rmdir (nbm::malog::folder (primary));
   }
 
   // NBMODES-IC8TEM: colore su tutte le righe (anche rapporti) e "gia' lavorato" barrato
@@ -490,6 +581,36 @@ private slots:
     style = nbm::WorkedStyle {};
   }
 
+  // voce 722: sui temi scuri il paese dopo il segno si legge anche nelle righe con lo sfondo chiaro e il testo nero
+  void textAfterMarkerReadableOnDarkPanel ()
+  {
+    createConfigurationAllHighlights ();
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    auto& style = nbm::workedStyle ();
+    style = nbm::WorkedStyle {};
+    style.n2Mode = 0;
+    auto const luma = [] (QColor const& c) {return 0.299 * c.redF () + 0.587 * c.greenF () + 0.114 * c.blueF ();};
+    for (auto const * line : {"060522 -10  0.3  815 ~  W1AAA VK2XYZ -12", "060522 -10  0.3  815 ~  CQ VK2XYZ QF56"})
+      {
+        DisplayText display;
+        display.set_configuration (configuration_.get ());
+        auto dark = display.palette ();
+        dark.setColor (QPalette::Base, QColor {"#111A2E"});
+        dark.setColor (QPalette::Text, QColor {"#DBE4F5"});
+        display.setPalette (dark);
+        QVERIFY (display.displayDecodedText (DecodedText {line}, "W1AAA", "FT4", true, logbook, "20m"));
+        auto const c = lastBlockOf (display);
+        QVERIFY2 (lineBg (c).isValid (), line);
+        QTextCursor end {c.block ()};
+        end.setPosition (c.block ().position () + c.block ().length () - 1);
+        QCOMPARE (end.charFormat ().background ().style (), Qt::NoBrush);
+        QVERIFY2 (luma (end.charFormat ().foreground ().color ()) - luma (QColor {"#111A2E"}) >= 0.25, line);
+      }
+    style = nbm::WorkedStyle {};
+  }
+
   // N5 (8/12, voce 24): nei modi MS a testo la riga sospetta resta in Attivita' di banda, grigia con ⚠;
   // la riga buona e MSK144 non si toccano
   void n5MsSuspectLinesMarkedNotHidden ()
@@ -530,6 +651,252 @@ private slots:
     QVERIFY (!c.block ().text ().contains (QStringLiteral ("⚠")));
     nbm::n5LineMode ().clear ();
     nbm::currentDxCall ().clear ();
+  }
+
+  // voce 646: con Bypass le a priori non confermate si vedono grigie. Non prendono il posto di quella buona della stessa stazione,
+  // e quando arriva la conferma si tolgono senza toccare le righe accanto
+  void heldRowIsGreyAndLeavesOnConfirmation ()
+  {
+    createConfigurationAllHighlights ();
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    auto& style = nbm::workedStyle ();
+    style = nbm::WorkedStyle {};
+    style.n2Mode = 0;
+    DisplayText display;
+    display.set_configuration (configuration_.get (), true);
+    auto const show = [&] (QString const& line, quint64 held = 0) {
+        display.setNbmHeldRow (held);
+        bool const shown = display.displayDecodedText (DecodedText {line}, "IC8TEM", "FT8", true, logbook, "20m");
+        display.setNbmHeldRow (0);
+        return shown;
+      };
+    auto const grey = [] (QTextBlock const& b) {
+        QTextCursor c {b};
+        c.setPosition (b.position () + 12);
+        // stesso grigio delle righe dubbie, che pero' hanno il ⚠
+        return !b.text ().contains (QChar {0x26A0}) && c.charFormat ().foreground ().color () == QColor (0x9a, 0x9a, 0x9a);
+      };
+    auto const at = [&] (int n) {return display.document ()->findBlockByNumber (n);};
+
+    // 1) quella buona c'e' gia': la non confermata della stessa stazione (stesso periodo, stessa frequenza) va sotto, in grigio
+    QVERIFY (show ("060515 -12  0.3 1900 ~  CQ N5AAA EM12"));
+    QVERIFY (show ("060515 -24  0.3 1903 ~  W1XX N5AAA EM12                      a1  [BYP]", 7));
+    QCOMPARE (display.document ()->blockCount (), 2);
+    QVERIFY (at (0).text ().contains ("CQ N5AAA EM12") && !grey (at (0)) && !DisplayText::nbmHeldRow (at (0)));
+    // la marca sta entro i 60 caratteri di serie del pannello, prima finiva alla colonna 65
+    QVERIFY (at (1).text ().contains ("[BYP]") && at (1).text ().indexOf ("[BYP]") < 50 && grey (at (1)));
+    QCOMPARE (DisplayText::nbmHeldRow (at (1)), quint64 (7));
+    // la riga dopo e' normale: colori e numero non si ereditano, e la regola «una riga per stazione» vale ancora per la buona
+    QVERIFY (show ("060515 -12  0.3 1901 ~  IK0NHT N5AAA -10"));
+    QCOMPARE (display.document ()->blockCount (), 2);
+    QVERIFY (at (0).text ().contains ("[BYP]") && at (1).text ().contains ("IK0NHT N5AAA -10"));
+    QVERIFY (!DisplayText::nbmHeldRow (at (1)) && !grey (at (1)));
+
+    // 2) riga doppia di una DXpedition in mezzo alle altre: due righi grigi, tutti e due col numero; via tutti e due
+    QVERIFY (show ("060515 -23  0.3  700 ~  K1ABC RR73; W9XYZ <KH1DX> -10        a8  [BYP]", 8));
+    QVERIFY (show ("060515 -10  0.3 1200 ~  IC8TEM W4ABC EM75"));   // mi chiama: rossa, con i suoi segni
+    QVERIFY (show ("060515 -23  0.3 2100 ~  CQ G4AAA IO91                        a1  [BYP]", 9));
+    QCOMPARE (display.document ()->blockCount (), 6);
+    QCOMPARE (DisplayText::nbmHeldRow (at (2)), quint64 (8));
+    QCOMPARE (DisplayText::nbmHeldRow (at (3)), quint64 (8));
+    QVERIFY (grey (at (2)) && grey (at (3)));
+    QVERIFY (at (2).text ().contains ("K1ABC <KH1DX> RR73") && at (2).text ().contains ("[BYP]"));   // la marca su tutti e due
+    QVERIFY (at (3).text ().contains ("W9XYZ <KH1DX> -10") && at (3).text ().contains ("[BYP]"));
+    int const above = at (1).userState (), below = at (4).userState ();
+    auto const belowFormat = at (4).blockFormat ();
+    QVERIFY (display.nbmRemoveHeldRow (8));
+    QCOMPARE (display.document ()->blockCount (), 4);
+    QVERIFY (at (1).text ().contains ("IK0NHT N5AAA -10") && at (2).text ().contains ("IC8TEM W4ABC EM75"));
+    QCOMPARE (at (1).userState (), above);
+    QCOMPARE (at (2).userState (), below);
+    QVERIFY (at (2).blockFormat () == belowFormat);
+    QVERIFY (!DisplayText::nbmHeldRow (at (1)) && !DisplayText::nbmHeldRow (at (2)));
+    QVERIFY (!display.nbmRemoveHeldRow (8));   // gia' tolta
+    QVERIFY (!display.nbmRemoveHeldRow (0));   // 0 = riga normale: mai
+
+    // 3) la prima riga del pannello, e l'ultima
+    QVERIFY (display.nbmRemoveHeldRow (7));
+    QCOMPARE (display.document ()->blockCount (), 3);
+    QVERIFY (at (0).text ().contains ("IK0NHT N5AAA -10"));
+    QCOMPARE (at (0).userState (), above);
+    int const last = at (1).userState ();
+    QVERIFY (display.nbmRemoveHeldRow (9));
+    QCOMPARE (display.document ()->blockCount (), 2);
+    QVERIFY (at (1).text ().contains ("IC8TEM W4ABC EM75"));
+    QCOMPARE (at (1).userState (), last);
+
+    // 4) sola nel pannello; poi pannello svuotato
+    display.clear ();
+    QVERIFY (show ("060530 -23  0.3 2100 ~  CQ G4AAA IO91                        a1  [BYP]", 10));
+    QVERIFY (display.nbmRemoveHeldRow (10));
+    QVERIFY (display.document ()->isEmpty ());
+    QVERIFY (show ("060530 -23  0.3 2100 ~  CQ G4AAA IO91                        a1  [PSK]"));
+    QVERIFY (!DisplayText::nbmHeldRow (at (0)) && !grey (at (0)));
+    QVERIFY (show ("060545 -23  0.3 2100 ~  CQ G4AAA IO91                        a1  [BYP]", 11));
+    display.clear ();
+    QVERIFY (!display.nbmRemoveHeldRow (11));
+
+    // anche quella confermata da PSK Reporter si aggiunge e non toglie quella buona; una riga normale prende il posto di quella buona,
+    // o di quella confermata se e' sola
+    display.clear ();
+    QVERIFY (show ("060600  -4  0.3 2130 ~  IC8TEM IW8ELR R-05"));
+    QVERIFY (show ("060600 -23  0.3 2128 ~  JY4CH IW8ELR JN70                     a9  [PSK]"));
+    QCOMPARE (display.document ()->blockCount (), 2);
+    QVERIFY (at (0).text ().contains ("IC8TEM IW8ELR R-05") && at (1).text ().contains ("[PSK]") && !grey (at (1)));
+    QVERIFY (show ("060600  -4  0.3 2130 ~  IC8TEM IW8ELR R-06"));
+    QCOMPARE (display.document ()->blockCount (), 2);
+    QVERIFY (at (0).text ().contains ("[PSK]") && at (1).text ().contains ("R-06"));
+    display.clear ();
+    QVERIFY (show ("060600 -23  0.3 2128 ~  JY4CH IW8ELR JN70                     a9  [PSK]"));
+    QVERIFY (show ("060600  -4  0.3 2130 ~  IC8TEM IW8ELR R-05"));
+    QCOMPARE (display.document ()->blockCount (), 1);
+    display.clear ();
+
+    // DXpedition con piu' messaggi insieme: via la grigia, la riga buona che arriva dopo non toglie quella dell'altra frequenza
+    QVERIFY (show ("060615 -10  0.3 1000 ~  K1ABC N5AAA -10"));
+    QVERIFY (show ("060615 -23  0.3 1060 ~  W9XYZ N5AAA R-12                     a3  [BYP]", 12));
+    QVERIFY (display.nbmRemoveHeldRow (12));
+    QVERIFY (show ("060615 -18  0.3 1060 ~  W9XYZ N5AAA R-12"));
+    QCOMPARE (display.document ()->blockCount (), 2);
+    QVERIFY (at (0).text ().contains ("K1ABC N5AAA -10") && at (1).text ().contains ("W9XYZ N5AAA R-12"));
+    // CQ, RR73 e 73 col mittente non riconosciuto: la marca e la sigla a priori restano come sulle altre righe
+    for (auto const * text : {"CQ <...> KN12", "IC8TEM <...> RR73", "W9XYZ <...> 73", "IC8TEM <...> -12"})
+      {
+        QVERIFY (show ("060620 -24  0.3 1800 ~  " + QString {text}.leftJustified (36) + " a2  [BYP]", 13));
+        auto const row = display.document ()->lastBlock ().text ();
+        QVERIFY2 (row.contains ("[BYP]") && row.contains ("a2"), qPrintable (row));
+        QVERIFY (display.nbmRemoveHeldRow (13));
+      }
+    // quello che esce col replay UDP: le colonne di WSJT-X, dove il messaggio comincia alla 24
+    auto const udp = DisplayText::nbmLineText (at (1));
+    QCOMPARE (udp.left (udp.indexOf (QChar::Nbsp)).mid (24).trimmed (), QString {"W9XYZ N5AAA R-12"});
+    display.clear ();
+
+    // 5) l'operatore legge le righe vecchie: togliere una riga piu' in alto o piu' in basso non gli sposta la vista
+    display.resize (420, 160);
+    display.show ();
+    for (int i = 0; i < 60; ++i)
+      QVERIFY (show (QString::asprintf ("0606%02d -12  0.3 %4d ~  CQ K%dAB%c EM12", i, 300 + 30 * i, i % 10, 'A' + i % 26) + (i == 5 || i == 58 ? "  a1  [BYP]" : ""),
+                     i == 5 ? 20 : i == 58 ? 21 : 0));
+    QApplication::processEvents ();
+    auto * const bar = display.verticalScrollBar ();
+    bar->triggerAction (QAbstractSlider::SliderPageStepSub);
+    bar->triggerAction (QAbstractSlider::SliderPageStepSub);
+    QApplication::processEvents ();
+    QVERIFY (bar->value () > 0 && bar->value () < bar->maximum ());
+    auto const reading = topVisibleLine (display);
+    QVERIFY (display.nbmRemoveHeldRow (20));
+    QApplication::processEvents ();
+    QCOMPARE (topVisibleLine (display), reading);
+    QVERIFY (display.nbmRemoveHeldRow (21));
+    QApplication::processEvents ();
+    QCOMPARE (topVisibleLine (display), reading);
+
+    // 6) la striscia «chi mi chiama»: anche li' la non confermata non toglie quella buona, e la confermata la sostituisce
+    display.clear ();
+    QVERIFY (show ("060700 -23  0.3  900 ~  IC8TEM F4ABC JN18                    a2  [BYP]", 30));
+    QCOMPARE (display.nbmCallsMe ().entries ().size (), 1);              // da sola si vede
+    QVERIFY (show ("060715 -10  0.3  900 ~  IC8TEM F4ABC -05"));
+    QVERIFY (show ("060715 -24  0.3  904 ~  IC8TEM F4ABC RR73                    a4  [BYP]", 31));
+    QCOMPARE (display.nbmCallsMe ().entries ().size (), 1);
+    QVERIFY (display.nbmCallsMe ().entries ().first ().text.contains ("F4ABC -05"));
+    style = nbm::WorkedStyle {};
+
+    // ne' il posto di un'altra stazione: tre posti in tutto
+    nbm::CallsMeList l;
+    auto const senders = [&l] {
+        QStringList s;
+        for (auto const& e : l.entries ()) s << e.sender + (e.held ? "?" : "");
+        return s.join (' ');
+      };
+    l.add ("a", "K1AAA", false, 1);
+    l.add ("b", "K2BBB", false, 1, true);
+    l.add ("c", "K3CCC", false, 1, true);
+    QCOMPARE (senders (), QString {"K3CCC? K2BBB? K1AAA"});    // c'e' posto: si vedono
+    l.add ("d", "K4DDD", false, 2);
+    QCOMPARE (senders (), QString {"K4DDD K3CCC? K1AAA"});     // chi chiama davvero prende il posto di una non confermata
+    l.add ("e", "K5EEE", false, 2);
+    QCOMPARE (senders (), QString {"K5EEE K4DDD K1AAA"});
+    l.add ("f", "K6FFF", false, 2, true);
+    QCOMPARE (senders (), QString {"K5EEE K4DDD K1AAA"});      // e tre che chiamano davvero restano tutti
+    l.add ("g", "K1AAA", false, 2, true);
+    QCOMPARE (senders (), QString {"K5EEE K4DDD K1AAA"});
+    l.clear ();
+    l.add ("h", "K6FFF", false, 3, true);
+    l.add ("i", "K6FFF/P", false, 3, true);
+    QCOMPARE (senders (), QString {"K6FFF/P?"});               // la piu' recente della stessa stazione
+    l.add ("l", "K6FFF", false, 3);
+    QCOMPARE (senders (), QString {"K6FFF"});                  // confermata
+  }
+
+  // voce 646, revisione: una riga scritta sotto una FT8 non ne eredita le colonne compatte. Nel replay UDP la WSPR usciva su
+  // 14,000000 MHz col nominativo «0», e il doppio clic su «SuperFox ...» leggeva «K1 RAA KH1Z -12»
+  void rowBelowACompactOneKeepsItsColumns ()
+  {
+    createConfiguration (false);
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    DisplayText display;
+    display.set_configuration (configuration_.get (), true);
+    auto const show = [&] (QString const& line, char const * mode) {
+        return display.displayDecodedText (DecodedText {line}, "IC8TEM", mode, true, logbook, "20m");
+      };
+    QVERIFY (show ("060515 -12  0.3 1900 ~  CQ N5AAA EM12", "FT8"));
+    display.insertText ("0608  -23   0.3   14.097100    0   K1ABC         FN42     23");
+    display.insertText ("SuperFox 060530 -12  K1RAA KH1Z -12");
+    QVERIFY (show ("060530 -23  0.3  700 ~  K1ABC RR73; W9XYZ <KH1DX> -10", "FT8"));
+    QVERIFY (show ("060530   5 12.3 1500 &  CQ K1ABC FN42", "MSK144"));
+    QVERIFY (show ("0606  -5  0.3 1000 @  CQ K1ABC FN42", "JT9"));
+    auto const first = display.document ()->firstBlock ();
+    QVERIFY (DisplayText::nbmLineText (first) != first.text ());   // la FT8 e' compattata e si rilegge allargata
+    QCOMPARE (DisplayText::nbmLineText (first).mid (24, 13), QString {"CQ N5AAA EM12"});
+    int n = 0;
+    for (auto b = first.next (); b.isValid (); b = b.next (), ++n) QCOMPARE (DisplayText::nbmLineText (b), b.text ());
+    QCOMPARE (n, 6);
+    // e sotto quelle la FT8 torna compattata
+    QVERIFY (show ("060545 -12  0.3 1900 ~  CQ N5AAA EM12", "FT8"));
+    QCOMPARE (DisplayText::nbmLineText (display.document ()->lastBlock ()).mid (24, 13), QString {"CQ N5AAA EM12"});
+  }
+
+  // voce 646, revisione: con «Nuovo periodo in alto» le grigie che si tolgono stanno sopra la vista: il periodo in corso non si sposta
+  void currentPeriodStaysOnTopWhenHeldRowsLeave ()
+  {
+    createConfiguration (true);
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    DisplayText display;
+    display.set_configuration (configuration_.get (), true);
+    display.resize (520, 220);
+    display.show ();
+    auto const show = [&] (QString const& line, quint64 held = 0) {
+        display.setNbmHeldRow (held);
+        bool const shown = display.displayDecodedText (DecodedText {line}, "IC8TEM", "FT8", true, logbook, "20m");
+        display.setNbmHeldRow (0);
+        return shown;
+      };
+    for (int p = 0; p < 4; ++p)
+      {
+        auto const time = QString::asprintf ("0605%02d", 15 * p);
+        display.nbmPeriodLine (time + " -12", 15.0);
+        display.insertLineSpacer ("------ " + time + " ------");
+        for (int i = 0; i < 7; ++i)
+          QVERIFY (show (time + QString::asprintf (" -12  0.3 %4d ~  CQ K%d%cBC EM12", 300 + 100 * i, i, 'A' + p)));
+        if (p < 3)
+          QVERIFY (show (time + QString::asprintf (" -24  0.3 1500 ~  CQ N0%cBX EM12                        a1  [BYP]", 'A' + p), 40 + p));
+        QApplication::processEvents ();
+      }
+    QVERIFY2 (topVisibleLine (display).contains ("060545"), qPrintable (topVisibleLine (display)));
+    for (int p = 0; p < 3; ++p)
+      {
+        QVERIFY (display.nbmRemoveHeldRow (40 + p));
+        QVERIFY (show (QString::asprintf ("0605%02d -24  0.3 1500 ~  CQ N0%cBX EM12                        a1  [PSK]", 15 * p, 'A' + p)));
+        QApplication::processEvents ();
+        QVERIFY2 (topVisibleLine (display).contains ("------ 060545"), qPrintable (topVisibleLine (display)));
+      }
   }
 
   // IC8TEM-Claude (8/12, schermo compatto): un periodo senza righe mostrate non lascia la sua riga grigia
@@ -714,6 +1081,98 @@ private slots:
     QApplication::processEvents ();
     QCOMPARE (display.nbmCallsMe ().entries ().size (), 0);
     QVERIFY (!strip->isVisible ());
+    style = nbm::WorkedStyle {};
+  }
+
+  // IC8TEM-Claude (22/12, voce 597, seguito): un periodo si conta una volta sola, quante che siano le sue righe
+  void periodStartsOnce ()
+  {
+    nbm::PeriodStart starts;
+    auto const at = [&starts] (int secs, double tr = 15, qint64 sinceMs = 15000) {return starts.at (secs, tr, sinceMs);};
+    QVERIFY (!at (-1));                // riga senza ora
+    QVERIFY (at (43200));
+    QVERIFY (!at (43200));             // stesso periodo
+    QVERIFY (at (43215));
+    QVERIFY (!at (43200));             // riga arrivata tardi, dal periodo di prima
+    QVERIFY (!at (43215));             // e quello in corso non ricomincia
+    // il secondo canale scrive l'ora di un ping o di un clic: 12:00:17, 12:00:20, 12:00:29 sono dello stesso periodo della radio
+    for (int const ping : {43217, 43220, 43229}) QVERIFY (!at (ping));
+    QVERIFY (at (43232));              // 12:00:32: periodo nuovo, anche se la radio non ha ancora scritto
+    QVERIFY (!at (43230));
+    QVERIFY (at (86385));
+    QVERIFY (at (0));                  // mezzanotte
+    QVERIFY (!at (86385));             // riga arrivata tardi, a cavallo della mezzanotte
+    QVERIFY (at (15));
+    // orologio rimesso indietro di 2 minuti, o ricevitore riacceso il giorno dopo un po' prima dell'ora di ieri: si riparte da li'
+    QVERIFY (at (86400 + 15 - 120));
+    QVERIFY (!at (86400 + 15 - 180));
+    QVERIFY (at (86400 + 15 - 180, 15, nbm::PeriodStart::lateMs (15)));
+    // l'operatore vero misura il tempo da solo: qui sono passati pochi millisecondi
+    QVERIFY (!starts (86400 + 15 - 180, 15));
+    QVERIFY (starts (86400 + 15 - 165, 15));
+  }
+
+  // i periodi di FT4 (7,5 s) hanno l'ora troncata; un secondo canale a 30 s non ne aggiunge a una radio in Q65-60
+  void periodsOfOtherLengths ()
+  {
+    nbm::PeriodStart ft4;
+    for (int const secs : {0, 7, 15, 22, 30, 37, 45, 52, 60}) QVERIFY2 (ft4.at (secs, 7.5, 7500), qPrintable (QString::number (secs)));
+    QVERIFY (!ft4.at (52, 7.5, 7500));
+    nbm::PeriodStart q65;
+    QVERIFY (q65.at (21900, 60, 60000));    // 0605
+    QVERIFY (!q65.at (21930, 60, 30000));   // 060530, dal secondo canale
+    QVERIFY (q65.at (21960, 60, 60000));
+    QVERIFY (!q65.at (21930, 60, 60000));
+    QCOMPARE (nbm::PeriodStart::lateMs (15), qint64 {120000});
+    QCOMPARE (nbm::PeriodStart::lateMs (300), qint64 {600000});
+  }
+
+  // la striscia «chi mi chiama» resta kKeepPeriods periodi, che i filtri nascondano tutto il resto o niente; e un periodo di
+  // cui non si vede niente non sposta la vista
+  void callsMeOutlivesHiddenLines ()
+  {
+    createConfiguration (true);     // «Nuovo periodo in alto»
+    LogBook logbook {configuration_.get ()};
+    QSignalSpy loaded {&logbook, &LogBook::finished_loading};
+    QTRY_VERIFY (!loaded.isEmpty ());
+    auto& style = nbm::workedStyle ();
+    style = nbm::WorkedStyle {};
+    style.n2Mode = 0;
+    for (bool const visible : {false, true})
+      {
+        DisplayText display;
+        display.set_configuration (configuration_.get (), true);
+        display.resize (420, 160);
+        display.show ();
+        QVERIFY (QTest::qWaitForWindowExposed (&display));
+        auto const row = [] (int period, int i) {
+            return QTime {6, 5}.addSecs (15 * period).toString ("hhmmss") + QString {" -12  0.1 %1 ~  CQ DL1ABC JO62"}.arg (300 + 40 * i, 4);
+          };
+        QString const mine {"060500 -10  0.3  815 ~  W1AAA K1ABC FN42"};
+        display.nbmPeriodHeard (mine, 15);
+        display.nbmPeriodLine (mine, 15);
+        QVERIFY (display.displayDecodedText (DecodedText {mine}, "W1AAA", "FT8", true, logbook, "20m"));
+        for (int i = 0; i < 40; ++i) display.insertText (row (0, i));
+        display.nbmPeriodHeard (row (1, 0), 15);   // il periodo dopo comincia in cima: chi mi chiama esce dalla vista
+        display.nbmPeriodLine (row (1, 0), 15);
+        display.insertText (row (1, 0));
+        QApplication::processEvents ();
+        QCOMPARE (display.nbmCallsMe ().entries ().size (), 1);
+        QVERIFY (display.nbmCallsMeStrip ()->isVisible ());
+        auto * bar = display.verticalScrollBar ();
+        QPair<int, int> const before {bar->value (), bar->maximum ()};
+        for (int p = 2; p <= nbm::CallsMeList::kKeepPeriods; ++p)
+          {
+            for (int i = 0; i < 30; ++i)
+              {
+                display.nbmPeriodHeard (row (p, i), 15);
+                if (visible) display.nbmPeriodLine (row (p, i), 15);
+              }
+            QCOMPARE (display.nbmCallsMe ().entries ().size (), p < nbm::CallsMeList::kKeepPeriods ? 1 : 0);
+            QCOMPARE (display.nbmCallsMeStrip ()->isVisible (), p < nbm::CallsMeList::kKeepPeriods);
+          }
+        if (!visible) QCOMPARE ((QPair<int, int> {bar->value (), bar->maximum ()}), before);
+      }
     style = nbm::WorkedStyle {};
   }
 
@@ -1731,6 +2190,33 @@ private slots:
 
     QCOMPARE (topVisibleLine (display), parked_line);
     QVERIFY (return_button->isVisible ());
+  }
+
+  // voce 720: cambiare carattere (cambio di modo) lascia a ogni riga i suoi colori
+  void fontChangeKeepsLineColours ()
+  {
+    DisplayText display;
+    QTextCursor cursor {display.document ()};
+    QTextCharFormat light;
+    light.setForeground (QColor {"#DBE4F5"});
+    cursor.insertText ("prima riga", light);
+    cursor.insertBlock ();
+    QTextCharFormat mine;
+    mine.setForeground (QColor {"#000000"});
+    mine.setBackground (QColor {"#FF6666"});
+    cursor.insertText ("riga per me", mine);
+
+    display.setContentFont (QFont {"Courier New", 14});
+
+    QTextCursor look {display.document ()};
+    look.setPosition (3);
+    QCOMPARE (look.charFormat ().foreground ().color (), QColor {"#DBE4F5"});
+    QCOMPARE (look.charFormat ().background ().style (), Qt::NoBrush);
+    QCOMPARE (look.charFormat ().font ().pointSize (), 14);
+    look.movePosition (QTextCursor::End);
+    QCOMPARE (look.charFormat ().foreground ().color (), QColor {"#000000"});
+    QCOMPARE (look.charFormat ().background ().color (), QColor {"#FF6666"});
+    QCOMPARE (look.charFormat ().font ().pointSize (), 14);
   }
 
   void decodesFromTopKeepsFollowingAcrossPeriods ()

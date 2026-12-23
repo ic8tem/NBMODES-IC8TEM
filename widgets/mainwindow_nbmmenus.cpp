@@ -10,6 +10,7 @@
 // il riordino (per confrontare prima/dopo con lo stesso eseguibile).
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
+#include "widegraph.h"
 #include "Logger.hpp"
 #include <QAction>
 #include <QActionGroup>
@@ -246,7 +247,7 @@ void MainWindow::nbmMenuTree ()
   auto * fileLog = newSub (ui->menuFile, "nbmMenuLog", tr ("Log"));
   // voce 99: la finestra Log (come MSHV-IC8TEM) in cima a File › Log, non lasciata in fondo a File
   place (fileLog, {act ("nbmActLogWindow"), SEP, ui->actionOpen_log_directory, ui->actionOpen_ADIF_log_folder, SEP,
-                   sub ("nbmMenuImportQso"), sub ("nbmMenuLogUpload"), SEP,
+                   sub ("nbmMenuImportQso"), act ("nbmActOtherAdif"), sub ("nbmMenuLogUpload"), SEP,
                    ui->actionExport_Cabrillo_log, ui->actionExport_EME_Cabrillo_log, ui->reset_cabrillo_log_action, SEP,
                    ui->actionErase_wsjtx_log_adi, ui->actionErase_Tx_Log});
   auto * fileLists = newSub (ui->menuFile, "nbmMenuLists", tr ("Lists and databases"));
@@ -337,6 +338,9 @@ void MainWindow::nbmMenuTree ()
     }
   auto * viewQsy = newSub (ui->menuView, "nbmMenuQsy", tr ("QSY"));
   place (viewQsy, {ui->actionQSYMessage_Creator, ui->actionQSY_Monitor, ui->actionEnable_QSY_Popups});
+  // IC8TEM-Claude (22/12, voce 657, CE3SX): le stesse voci del pulsante «Linee e ora» dello Spettro (non place (): le toglierebbe di la')
+  auto * viewLines = newSub (ui->menuView, "nbmMenuWfLines", tr ("Waterfall lines and time"));
+  viewLines->addActions (m_wideGraph->nbmLookActions ());
   auto * viewLook = newSub (ui->menuView, "nbmMenuAppearance", tr ("Appearance"));
   place (viewLook, {sub ("nbmMenuTheme"), ui->actionUse_Dark_Style, ui->actionColors, SEP,
                     sub ("nbmMenuWfDraw"), sub ("nbmMenuWorkedBefore"), act ("nbmActCountryPrefix")});   // voce 465: prefisso accanto al paese
@@ -352,9 +356,9 @@ void MainWindow::nbmMenuTree ()
     });
   // IC8TEM-Claude (8/12, IC8TEM: «la dicitura grafico veloce va sostituita con display meteor scatter»)
   ui->actionFast_Graph->setText (tr ("Meteor scatter display"));
-  place (ui->menuView, {ui->actionWide_Waterfall, ui->actionFast_Graph, act ("nbmActMsDisplay2"), act ("nbmActSpectrumControls"), viewQsy->menuAction (), SEP,   // voce 381: nbmActMsDisplay2
+  place (ui->menuView, {ui->actionWide_Waterfall, ui->actionFast_Graph, act ("nbmActMsDisplay2"), viewLines->menuAction (), act ("nbmActSpectrumControls"), viewQsy->menuAction (), SEP,   // voce 381: nbmActMsDisplay2
                         sub ("nbmMenuArrangement"), act ("nbmActCompact"), act ("nbmActInstanceColor"), ui->actionBand_Buttons, ui->actionVHF_UHF_Buttons,
-                        act ("nbmActModeBandButtons"), act ("nbmActModeBandRows"), act ("nbmActTxCallsMe"), act ("nbmActMaCard"), SEP,   // voce 99: Chi mi chiama, prima in fondo; voce 524: scheda MA
+                        act ("nbmActModeBandButtons"), act ("nbmActModeBandRows"), act ("nbmActMenuRow"), act ("nbmActTxCallsMe"), act ("nbmActMaCard"), SEP,   // voce 99: Chi mi chiama, prima in fondo; voce 524: scheda MA
                         viewLook->menuAction (), menuTips, ui->actionSWL_Mode});
 
   // ---- Decodifica ----
@@ -363,11 +367,29 @@ void MainWindow::nbmMenuTree ()
                               ui->menuDecoding_cycles->menuAction (), ui->menuQSO_RX_freq_sensitivity->menuAction (),
                               ui->menuDecoder_sensitivity->menuAction (), ui->menuDecoder_start->menuAction (), SEP,
                               ui->actionFT8WidebandDXCallSearch});
-  auto * decAp = newSub (ui->menuDecode, "nbmMenuAp", tr ("AP and averaging"));
+  auto * decAp = newSub (ui->menuDecode, "nbmMenuAp", tr ("AP and averaging of several periods"));   // voce 567, IK0NHT: «media di cosa, boh»
   // IC8TEM-Claude (16/12, voce 410, tabella approvata da IC8TEM: NBMODES-build/memoria/voce-410-gruppi-e-menu.md): AP
   // storico e filtro a priori in «AP e media»; «Meteor scatter», «Pulizia del segnale» e «Righe da mostrare» nuovi
-  place (decAp, {act ("nbmActApHistory"), act ("nbmActApFilter"), ui->actionEnable_AP_FT8, ui->actionEnable_AP_JT65, ui->actionEnable_AP_DXcall, ui->actionHide_AP_info, SEP,
-                 ui->actionInclude_averaging, ui->actionInclude_correlation, ui->actionAuto_Clear_Avg});
+  // IC8TEM-Claude (22/12, voce 567, IK0NHT; bozzetto approvato docs/bozzetti/V567-568-proposta.html): due gruppi col titolo
+  // (una voce spenta in grassetto, come nei Profili). Il titolo delle medie si vede solo se ne segue almeno una
+  auto heading = [this] (char const * name, QString const& text) {
+      auto * a = new QAction {text, this};
+      a->setObjectName (QLatin1String {name});
+      a->setEnabled (false);
+      auto f = a->font ();
+      f.setBold (true);
+      a->setFont (f);
+      return a;
+    };
+  auto * apHead = heading ("nbmActApHeading", tr ("AP (a priori)"));
+  auto * avgHead = heading ("nbmActAvgHeading", tr ("Averaging of several periods"));
+  place (decAp, {apHead, ui->actionEnable_AP_FT8, ui->actionEnable_AP_JT65, ui->actionEnable_AP_DXcall, act ("nbmActApFilter"), act ("nbmActApVhf"),
+                 ui->actionHide_AP_info, act ("nbmActApHistory"), act ("nbmActApParams"), SEP,
+                 avgHead, ui->actionInclude_averaging, ui->actionInclude_correlation, ui->actionAuto_Clear_Avg});
+  connect (decAp, &QMenu::aboutToShow, avgHead, [this, avgHead] {
+      avgHead->setVisible (ui->actionInclude_averaging->isVisible () || ui->actionInclude_correlation->isVisible ()
+                           || ui->actionAuto_Clear_Avg->isVisible ());
+    });
   auto * decMs = newSub (ui->menuDecode, "nbmMenuMs", tr ("Meteor scatter"));
   place (decMs, {act ("nbmActMskDouble"), act ("nbmActFsk441N"), act ("nbmActSwl")});
   auto * decClean = newSub (ui->menuDecode, "nbmMenuClean", tr ("Signal cleaning"));
@@ -381,11 +403,12 @@ void MainWindow::nbmMenuTree ()
   place (decPc, {m_nbmAdaptLoad, sub ("nbmMenuThinning")});
   place (ui->menuDecode, {ui->menuMode->menuAction (), SEP,
                           ui->actionQuickDecode, ui->actionMediumDecode, ui->actionDeepestDecode, SEP,
-                          act ("nbmActSensitive"), act ("nbmActRc9"), act ("nbmActB8Extra"), m_nbmLateAct, ui->actionReduce_false_decodes, act ("nbmActDriftRecovery"),
+                          act ("nbmActSensitive"), act ("nbmActRc9"), act ("nbmActB8Extra"), m_nbmLateAct, sub ("nbmMenuLateDecodium"), ui->actionReduce_false_decodes, act ("nbmActDriftRecovery"),
                           sub ("nbmMenuDriftMax"), act ("nbmActDualSdr"), act ("nbmActRigRxBw"), SEP,
                           ui->menuParameters->menuAction (), decAp->menuAction (), decMs->menuAction (), decPc->menuAction (), SEP,
                           decClean->menuAction (), decRows->menuAction (), SEP,
-                          ui->actionDisable_clicks_on_waterfall, ui->actionFull_Duplex_Mode, act ("nbmActQ65Pileup")});
+                          ui->actionDisable_clicks_on_waterfall, ui->actionFull_Duplex_Mode, act ("nbmActQ65Pileup"),
+                          act ("nbmActQ65MultiFtol")});
 
   // ---- Accessori: «Chi mi ascolta» (PSK Reporter) va in Finestre, accanto a «WSPR: chi ti ha ricevuto» ----
   if (m_nbmWinMenu)
@@ -408,7 +431,7 @@ void MainWindow::nbmMenuTree ()
   // IC8TEM-Claude (8/12, B5): i due benchmark passano da Vista a Strumenti › Prove e confronti
   place (toolsTests, {act ("nbmActAcceptance"), m_nbmJtdxAct, m_nbmMshvAct, act ("nbmActAutoTest"), SEP,
                       act ("nbmApBenchmarkAction"), act ("nbmActDecoderBench")});
-  place (ui->menuTools, {act ("nbmActCrossband"), act ("nbmActHfWide"), act ("nbmActStation"), act ("nbmActRotator"), act ("nbmActMsHot"), act ("nbmActMsMacros"), SEP,
+  place (ui->menuTools, {act ("nbmActCrossband"), act ("nbmActRs44"), act ("nbmActHfWide"), act ("nbmActMap65Qmap"), act ("nbmActStation"), act ("nbmActRotator"), act ("nbmActMsHot"), act ("nbmActMsMacros"), SEP,
                          toolsTx->menuAction (), toolsSrv->menuAction (), toolsPower ? toolsPower->menuAction () : nullptr, toolsCal->menuAction (), toolsTests->menuAction ()});
 
   // ---- Aiuto ----
@@ -421,7 +444,7 @@ void MainWindow::nbmMenuTree ()
                         helpGuides->menuAction (), helpDl->menuAction (), SEP,
                         ui->actionKeyboard_shortcuts, ui->actionSpecial_mouse_commands,
                         ui->actionShort_list_of_add_on_prefixes_and_suffixes, SEP,
-                        act ("nbmActAdaptComputer"), act ("nbmActResources"), act ("nbmActUpdates"), act ("nbmActReport"), act ("nbmActSupportBundle"), act ("nbmActSplashAgain"), SEP,
+                        act ("nbmActAdaptComputer"), act ("nbmActResources"), act ("nbmActUpdates"), act ("nbmActNotices"), act ("nbmActReport"), act ("nbmActSupportBundle"), act ("nbmActSplashAgain"), SEP,
                         ui->actionCopyright_Notice, ui->actionTrademark_Policy, SEP,
                         ui->actionAbout});
 

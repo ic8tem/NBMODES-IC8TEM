@@ -603,6 +603,13 @@ AD1CCty::Record::Record ()
 {
 }
 
+bool AD1CCty::isCountryName (QString const& name) const
+{
+  for (auto const& e : m_->entities_)
+    if (!name.compare (e.name_, Qt::CaseInsensitive) || !name.compare (e.abbreviated_name_, Qt::CaseInsensitive)) return true;
+  return false;
+}
+
 auto AD1CCty::Record::identity (EntityView view) const -> EntityIdentity const&
 {
   return view == EntityView::WAE || dxcc.name.isEmpty () ? wae : dxcc;

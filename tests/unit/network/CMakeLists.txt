@@ -2,6 +2,16 @@ add_executable (test_linrad_packet test_linrad_packet.cpp)
 target_link_libraries (test_linrad_packet Qt5::Test Qt5::Network)
 add_test (NAME test_linrad_packet COMMAND test_linrad_packet)
 
+# IC8TEM-Claude (22/12, voce 565): pacchetti persi nella ricezione dalla rete di MAP65 e QMAP
+add_executable (test_linrad_sequence test_linrad_sequence.cpp)
+target_link_libraries (test_linrad_sequence Qt5::Test)
+add_test (NAME test_linrad_sequence COMMAND test_linrad_sequence)
+
+# IC8TEM-Claude (22/12, voce 565): opzioni di avvio --nbmodes-iq e --test-mode di MAP65 e QMAP
+add_executable (test_nbm_iq_launch test_nbm_iq_launch.cpp)
+target_link_libraries (test_nbm_iq_launch Qt5::Test)
+add_test (NAME test_nbm_iq_launch COMMAND test_nbm_iq_launch)
+
 add_executable (test_lotw_users
   test_lotw_users.cpp
   ${CMAKE_SOURCE_DIR}/Logger.cpp
@@ -137,3 +147,15 @@ target_include_directories (test_nbm_wavelog_queue PRIVATE ${CMAKE_SOURCE_DIR} $
 target_link_libraries (test_nbm_wavelog_queue Boost::log Qt5::Test Qt5::Network Qt5::Widgets)
 add_test (NAME test_nbm_wavelog_queue COMMAND test_nbm_wavelog_queue)
 set_tests_properties (test_nbm_wavelog_queue PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+# IC8TEM-Claude (23/12, voce 698): la domanda sui certificati non ferma il programma
+add_executable (test_nbm_ssl_question
+  test_nbm_ssl_question.cpp
+  ${CMAKE_SOURCE_DIR}/Network/NetworkAccessManager.cpp
+  ${CMAKE_SOURCE_DIR}/Network/NetworkAccessManager.hpp
+  ${CMAKE_SOURCE_DIR}/widgets/MessageBox.cpp
+  )
+target_include_directories (test_nbm_ssl_question PRIVATE ${CMAKE_SOURCE_DIR} ${CMAKE_SOURCE_DIR}/widgets)
+target_link_libraries (test_nbm_ssl_question Qt5::Test Qt5::Network Qt5::Widgets)
+add_test (NAME test_nbm_ssl_question COMMAND test_nbm_ssl_question)
+set_tests_properties (test_nbm_ssl_question PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

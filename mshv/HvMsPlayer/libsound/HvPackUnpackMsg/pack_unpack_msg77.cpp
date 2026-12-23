@@ -13,6 +13,7 @@
 
 //#include <QtGui>
 
+#include <mutex>//IC8TEM-Claude (22/12, voce 551)
 #include "pack_unpack_msg77.h"
 #include "../../../config_str_exc.h"
 
@@ -35,6 +36,17 @@ static int ihash22d[MAXHASHD+12];  			//+5=for any case
 static QString callsign_hashd[MAXHASHD+12];	//+5=for any case
 static int nzhash_pos_writed   = START_POS_MAM + MAM_SLOT_HASH;//=4+6+6
 static int nzhash_start_writed = START_POS_MAM + MAM_SLOT_HASH;//4+6+6
+// IC8TEM-Claude (22/12, voce 551, revisione avversaria): questa tabella e' una sola per tutti i decoder di MSHV del
+// processo (fase tardiva FT8/FT4, secondo canale, WideWatch, QO-100) e non aveva lucchetto: due thread che salvano un
+// nominativo nuovo nello stesso istante liberavano due volte la stessa QString, e chi risolveva un <...> poteva copiarne
+// una gia' liberata. Ora chi legge o scrive la tabella dei decoder prende questo mutex; nessuna di queste funzioni ne
+// chiama un'altra, quindi basta un mutex semplice. La tabella dei generatori la usa solo la finestra. Con un decoder
+// solo nessuno aspetta e i risultati sono gli stessi. Mai distrutto: un thread puo' finire dopo i distruttori statici
+static std::mutex &hashTableMutex()
+{
+    static std::mutex * const m = new std::mutex;
+    return *m;
+}
 //// static decoders array end ////////////////////////
 //// static generators array ////////////////////////
 #define MAXHASHG 14//2.67.2 for SF max is=10, 2.76.2 for MAM=14 <-tested, to->2.76.1->old=generators max 3 cals need
@@ -84,6 +96,7 @@ void PackUnpackMsg77::hash10(int n10,QString &c13,QString z001,QString z002)
     c002.remove('>');
     if (sf_dec_gen)
     {
+        std::lock_guard<std::mutex> held(hashTableMutex());   // voce 551
         for (int i = 0; i < MAXHASHD; ++i)
         {
             if (ihash10d[i]==n10)
@@ -140,6 +153,7 @@ void PackUnpackMsg77::hash12(int n12,QString &c13,QString z001)
     c001.remove('>');
     if (sf_dec_gen)
     {
+        std::lock_guard<std::mutex> held(hashTableMutex());   // voce 551
         for (int i = 0; i < MAXHASHD; ++i)
         {
             if (ihash12d[i]==n12)
@@ -192,6 +206,7 @@ void PackUnpackMsg77::hash22(int n22,QString &c13)
     c13="<...>";
     if (sf_dec_gen)
     {
+        std::lock_guard<std::mutex> held(hashTableMutex());   // voce 551
         for (int i = 0; i < MAXHASHD; ++i)
         {
             if (ihash22d[i]==n22)
@@ -1084,6 +1099,7 @@ int PackUnpackMsg77::ihashcall(QString c0,int m)
 void PackUnpackMsg77::save_hash_call_mam(QStringList ls)
 {
     if (!sf_dec_gen) return;// only decoders
+    std::lock_guard<std::mutex> held(hashTableMutex());   // voce 551
     int f_pos = START_POS_MAM;
     for (int i = 0; i < ls.count(); ++i)
     {
@@ -1119,6 +1135,7 @@ void PackUnpackMsg77::save_hash_call_my_his_r1_r2(QString call,int pos)
     n10=ihashcall(c13,10);
     n12=ihashcall(c13,12);
     n22=ihashcall(c13,22);
+    std::lock_guard<std::mutex> held(hashTableMutex());   // voce 551
     if (n10>=0 && n10<=1023) ihash10d[pos]=n10;
     if (n12>=0 && n12<=4095) ihash12d[pos]=n12;
     ihash22d[pos]=n22;
@@ -1162,6 +1179,7 @@ void PackUnpackMsg77::save_hash_call(QString c13,int &n10,int &n12,int &n22)
         n10=ihashcall(c13,10);
         n12=ihashcall(c13,12);
         n22=ihashcall(c13,22); //qDebug()<<c13<<n10<<n12<<n22;
+        std::lock_guard<std::mutex> held(hashTableMutex());   // voce 551: dalla ricerca all'avanzamento del posto
         for (int i = nzhash_start_writed; i<MAXHASHD; ++i)
         {
             if (ihash22d[i]==n22) return; // !This one is already in the table

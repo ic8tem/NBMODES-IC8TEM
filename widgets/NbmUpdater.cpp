@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "NbmUpdater.hpp"
+#include "lib/nbm_qt_thread_stack.hpp"   // IC8TEM-Claude (20/12, voce 551)
 #include "NbmKeychain.hpp"
 #include "NbmVersionCompare.hpp"
+#include "NbmInstallSource.hpp"   // voce 552: su Linux, da dove arriva NBMODES
+#include "NbmUpdateRestart.hpp"   // voce 546: script, riavvio e impostazioni di prima
 #include "NbmTestNoNet.hpp"   // voce 492: niente download in prova
 #include "Logger.hpp"
 #include "nbm_variant.h"   // voce 29: NBM_SVILUPPO
@@ -62,15 +65,16 @@ namespace
   // IC8TEM-Claude (16/12, voce 454, IC8TEM: «Strada A», «controllo all'avvio e ogni 24 ore con ETag»): prima ogni
   // 30 minuti per ogni istanza; l'API senza autenticazione concede 60 richieste all'ora per indirizzo IP, condivise
   // da tutti i PC dietro lo stesso IP (radio club, rete mobile).
-  // IC8TEM-Claude (17/12, voce 454 seguito, IC8TEM: «All'avvio, max 1 al giorno»): niente piu' controllo ogni 24 ore
-  // col programma acceso; all'avvio solo se l'ultimo controllo riuscito ha piu' di 20 ore (version::startupCheckDue)
+  // IC8TEM-Claude (22/12, voce 563, IC8TEM: «Avvio e ogni 24 ore»): a ogni avvio e poi ogni 24 ore col programma acceso
+  // (version::checkDue); dal 17/12 (voce 454) era al massimo uno al giorno e solo all'avvio
   int const kStartupCheckDelayMs = 90 * 1000;
   char const * const kLastCheckKey = "NBM/Update/LastCheckUtc";
   int const kGoodStartMs = 60 * 1000;   // voce 454: dopo 60 s con la finestra aperta l'avvio e' riuscito
-  int const kRetryAfterErrorMs = 60 * 60 * 1000;   // dopo un errore di rete (V2)
+  int const kRetryAfterErrorMs = 60 * 60 * 1000;   // dopo un errore di rete (V2); anche ogni quanto si guarda se sono 24 ore
   int const kTransferTimeoutMs = 60 * 1000;        // voce 454: senza dati per 60 s la richiesta si chiude
-  // voce 454: oltre, non e' un pacchetto (i veri pesano 40-100 MB)
-  qint64 const kMaxPackageBytes = 200LL * 1024 * 1024;
+  // voce 454: oltre, non e' un pacchetto. Voce 563: da 200 a 400 MiB, quello x64 della 1.12.0 pesa gia' 172 MiB (il file si
+  // legge e si scompatta un pezzo alla volta). La 1.11.0 e la 1.12.0 si fermano a 200
+  qint64 const kMaxPackageBytes = 400LL * 1024 * 1024;
   int const kAskEveryMs = 10 * 1000;
   // IC8TEM-Claude (17/12, voce 454 seguito, verifica 451 punto 5: «Scrivi su file a pezzi, calcola lo SHA-256 in
   // streaming e metti in pausa il download durante la TX»): Qt tiene al massimo 512 kB non letti; durante la TX non si
@@ -81,6 +85,32 @@ namespace
   // testi tradotti nello stesso contesto della finestra principale (wsjtx_it.ts)
   // IC8TEM-Claude (4/12, L2a): niente piu' funzione T(): lupdate non vedeva i testi passati a T() e
   // non li metteva negli altri .ts; ora ogni chiamata e' QCoreApplication::translate ("MainWindow", ...)
+
+  // IC8TEM-Claude (20/12, voce 552, IC8TEM: «si può usare update manager su linux per le distro?»): fuori da Windows
+  // l'aggiornatore non scarica niente; su Linux dice almeno da dove arrivano gli aggiornamenti, cosi' non si scontra
+  // con apt o pacman (che sono i padroni di /opt/nbmodes-ic8tem)
+#ifndef Q_OS_WIN
+  QString notWindowsStatus ()
+  {
+#ifdef Q_OS_LINUX
+    switch (nbm::installSource (QCoreApplication::applicationDirPath (), qEnvironmentVariable ("APPIMAGE")))
+      {
+      case nbm::InstallSource::Deb:
+        return QCoreApplication::translate ("MainWindow", "Installed with the .deb package: updates arrive from your distribution's update manager "
+                                            "(Update Manager, Software Updater or «sudo apt update && sudo apt upgrade») once the NBMODES "
+                                            "repository has been added, see the manual");
+      case nbm::InstallSource::Pacman:
+        return QCoreApplication::translate ("MainWindow", "Installed with the Arch package: updates arrive with «sudo pacman -Syu» (or Pamac) "
+                                            "once the NBMODES repository has been added, see the manual");
+      case nbm::InstallSource::AppImage:
+        return QCoreApplication::translate ("MainWindow", "AppImage: update it with AppImageUpdate or Gear Lever");
+      case nbm::InstallSource::Other:
+        break;
+      }
+#endif
+    return QCoreApplication::translate ("MainWindow", "Automatic updates are only available on Windows");
+  }
+#endif
 
   struct Staged
   {
@@ -142,77 +172,6 @@ namespace
     return keep + grow + 64 * 1024 * 1024;
   }
 
-  // lo script che aspetta la chiusura, fa la copia di riserva, copia la nuova versione e riavvia. Percorsi e argomenti
-  // stanno nelle variabili d'ambiente NBM_UPD_* (vedi applyAndRestart). Una funzione a parte per provarlo da solo.
-  QString applyScript (QString const& pid)
-  {
-    QString script;
-    script += "@echo off\r\n";
-    script += "set S=%SystemRoot%\\System32\r\n";
-    script += "set n=0\r\n";
-    script += QString {"echo %date% %time% NBMODES %NBM_UPD_FROM% verso %NBM_UPD_TO%: attendo la chiusura (PID %1)> \"%NBM_UPD_LOG%\"\r\n"}.arg (pid);
-    script += ":wait\r\n";
-    script += QString {"\"%S%\\tasklist.exe\" /FI \"PID eq %1\" 2>nul | \"%S%\\find.exe\" \" %1 \" >nul\r\n"}.arg (pid);
-    script += "if errorlevel 1 goto copy\r\n";
-    script += "set /a n+=1\r\n";
-    // IC8TEM-Claude (17/12, voce 454 seguito, verifica 451 R5-8): prima, dopo 120 giri (2-4 minuti) si copiava anche col
-    // processo vecchio ancora vivo (chiusura bloccata da CAT o Hamlib): robocopy saltava exe e DLL bloccati e sostituiva
-    // il resto (installazione mista), poi partiva una seconda istanza sulla stessa radio. Ora si rinuncia: niente copia,
-    // niente avvio, una riga nel registro; al prossimo avvio NBMODES lo dice e riprova (al massimo due volte).
-    script += "if %n% GEQ 120 goto giveup\r\n";
-    script += "\"%S%\\ping.exe\" -n 2 127.0.0.1 >nul\r\n";
-    script += "goto wait\r\n";
-    script += ":copy\r\n";
-    script += "\"%S%\\ping.exe\" -n 3 127.0.0.1 >nul\r\n";
-    // IC8TEM-Claude (17/12, voce 454 seguito, sessione generale): copia di riserva dei soli file che si sostituiscono in
-    // <installazione>\.nbm-old. Primo robocopy: l'albero della nuova versione con file vuoti (/CREATE); secondo: da
-    // installazione a riserva solo i file che ci sono gia' (/XL salta quelli che la riserva non ha). Se la copia vera
-    // si ferma a meta' (antivirus, disco) si rimettono i vecchi (/MIN:1 salta i segnaposto vuoti dei file nuovi).
-    // Senza /IS i file rimasti uguali (quelli che la copia non e' riuscita a scrivere, magari ancora bloccati) si saltano.
-    script += "if exist \"%NBM_UPD_BAK%.ok\" del /f /q \"%NBM_UPD_BAK%.ok\"\r\n";
-    script += "if exist \"%NBM_UPD_BAK%\" rmdir /s /q \"%NBM_UPD_BAK%\"\r\n";
-    script += "\"%S%\\robocopy.exe\" \"%NBM_UPD_SRC%\" \"%NBM_UPD_BAK%\" /E /CREATE /XJ /R:2 /W:1 /NP /NJH /NJS /NFL /NDL >> \"%NBM_UPD_LOG%\"\r\n";
-    script += "if errorlevel 8 goto nobackup\r\n";
-    script += "\"%S%\\robocopy.exe\" \"%NBM_UPD_DST%\" \"%NBM_UPD_BAK%\" /E /XL /IS /IT /XJ /XD \"%NBM_UPD_BAK%\" /R:15 /W:1 /NP /NJH /NJS /NFL /NDL >> \"%NBM_UPD_LOG%\"\r\n";
-    script += "if errorlevel 8 goto nobackup\r\n";
-    script += "echo %date% %time% copia di riserva fatta>> \"%NBM_UPD_LOG%\"\r\n";
-    script += "\"%S%\\robocopy.exe\" \"%NBM_UPD_SRC%\" \"%NBM_UPD_DST%\" /E /XJ /R:15 /W:1 /NP /NJH /NJS >> \"%NBM_UPD_LOG%\"\r\n";
-    script += "set rc=%errorlevel%\r\n";
-    // redirezione in testa: con «echo robocopy 1>> file» cmd prende «1>>» per un handle e il numero si perde
-    script += ">> \"%NBM_UPD_LOG%\" echo robocopy %rc%\r\n";
-    script += "if %rc% GEQ 8 goto restore\r\n";
-    // IC8TEM-Claude (17/12, voce 454, IC8TEM: la copia di riserva si tiene «Fino al primo avvio riuscito»): qui non si
-    // cancella piu'; il segno <installazione>\.nbm-old.ok (fuori dalla riserva, cosi' la riserva contiene solo i file
-    // vecchi) dice a NBMODES che la copia e' finita bene e che, se la versione nuova parte bene, la riserva si puo'
-    // togliere (Updater::dropBackupIfStartedWell). Se l'avvio fallisce, resta.
-    // via i segnaposto vuoti dei file nuovi (/CREATE): nella riserva restano solo i file della versione di prima, e chi
-    // torna indietro a mano puo' ricopiarla tutta sopra l'installazione senza mettere file vuoti al posto dei nuovi
-    script += "for /r \"%NBM_UPD_BAK%\" %%f in (*) do if %%~zf==0 del /f /q \"%%f\" >nul 2>&1\r\n";
-    script += "> \"%NBM_UPD_BAK%.ok\" echo %NBM_UPD_FROM% %NBM_UPD_TO%\r\n";
-    script += "echo %date% %time% copia riuscita: la copia di riserva resta fino al primo avvio riuscito>> \"%NBM_UPD_LOG%\"\r\n";
-    script += "start \"\" \"%NBM_UPD_EXE%\"%NBM_UPD_ARGS%\r\n";
-    script += "goto :eof\r\n";
-    script += ":restore\r\n";
-    script += "\"%S%\\robocopy.exe\" \"%NBM_UPD_BAK%\" \"%NBM_UPD_DST%\" /E /MIN:1 /XJ /R:15 /W:1 /NP /NJH /NJS /NFL /NDL >> \"%NBM_UPD_LOG%\"\r\n";
-    script += "if errorlevel 8 goto restorefailed\r\n";
-    script += "echo %date% %time% copia non riuscita: rimessa la versione di prima dalla copia di riserva>> \"%NBM_UPD_LOG%\"\r\n";
-    script += "rmdir /s /q \"%NBM_UPD_BAK%\"\r\n";
-    script += "start \"\" \"%NBM_UPD_EXE%\"%NBM_UPD_ARGS%\r\n";
-    script += "goto :eof\r\n";
-    script += ":restorefailed\r\n";
-    script += "echo %date% %time% copia non riuscita e versione di prima NON rimessa del tutto: i file vecchi restano in \"%NBM_UPD_BAK%\">> \"%NBM_UPD_LOG%\"\r\n";
-    script += "start \"\" \"%NBM_UPD_EXE%\"%NBM_UPD_ARGS%\r\n";
-    script += "goto :eof\r\n";
-    script += ":nobackup\r\n";
-    script += "echo %date% %time% copia di riserva non riuscita: aggiornamento non fatto, niente copiato>> \"%NBM_UPD_LOG%\"\r\n";
-    script += "if exist \"%NBM_UPD_BAK%\" rmdir /s /q \"%NBM_UPD_BAK%\"\r\n";
-    script += "start \"\" \"%NBM_UPD_EXE%\"%NBM_UPD_ARGS%\r\n";
-    script += "goto :eof\r\n";
-    script += ":giveup\r\n";
-    script += QString {"echo %date% %time% NBMODES (PID %1) ancora aperto dopo 4 minuti: aggiornamento non fatto, niente copiato>> \"%NBM_UPD_LOG%\"\r\n"}.arg (pid);
-    return script;
-  }
-
   // IC8TEM-Claude (17/12, voce 454 seguito, revisione avversaria): un thread solo, a priorita' minima, tutto per
   // l'aggiornatore (come voce 174, NbmAircraftAsync). Nel pool globale di Qt, su un PC a 2 core, la verifica in pausa
   // per la TX teneva uno dei due posti per minuti, e la decodifica veloce e i WAV aspettavano.
@@ -221,6 +180,7 @@ namespace
     static QThreadPool p;
     static bool const once = [] {
         p.setMaxThreadCount (1);
+        nbm::applySafeStack (&p);   // IC8TEM-Claude (20/12, voce 551): pila sicura sul Mac (lib/nbm_qt_thread_stack.hpp), su Windows invariata
         p.setExpiryTimeout (10000);
         return true;
       } ();
@@ -337,9 +297,8 @@ namespace nbm
     , askTimer_ {new QTimer {this}}
     , pumpTimer_ {new QTimer {this}}
   {
-    timer_->setSingleShot (true);
     timer_->setInterval (kRetryAfterErrorMs);
-    connect (timer_, &QTimer::timeout, this, [this] {autoCheck (true);});
+    connect (timer_, &QTimer::timeout, this, [this] {autoCheck (false);});
     askTimer_->setInterval (kAskEveryMs);
     connect (askTimer_, &QTimer::timeout, this, [this] {maybeAsk ();});
     pumpTimer_->setInterval (kPumpMs);
@@ -490,39 +449,32 @@ namespace nbm
   {
     forgetLegacyToken ();   // voce 454: al primo avvio della versione nuova, con una riga nel registro
 #ifndef Q_OS_WIN
-    setStatus (QCoreApplication::translate ("MainWindow", "Automatic updates are only available on Windows"));
+    setStatus (notWindowsStatus ());   // voce 552
     return;
 #endif
     started_ = true;
-    QTimer::singleShot (kStartupCheckDelayMs, this, [this] {autoCheck (false);});
+    timer_->start ();   // voce 563: ogni ora si guarda se l'ultimo controllo riuscito ha 24 ore
+    QTimer::singleShot (kStartupCheckDelayMs, this, [this] {autoCheck (true);});
     QTimer::singleShot (kGoodStartMs, this, [this] {dropBackupIfStartedWell ();});
   }
 
-  // IC8TEM-Claude (17/12, voce 454 seguito, IC8TEM: «All'avvio, max 1 al giorno»): il controllo all'avvio si salta se
-  // l'ultimo riuscito ha meno di 20 ore (margine sul giorno); la ripresa dopo un errore (V2: «tace e riprova dopo un'ora») non guarda la
-  // data, si ferma al primo controllo riuscito. Mai durante la TX: si riprova 30 s dopo. Il controllo a mano dal menu
-  // (checkNow (true)) non passa di qui e si fa sempre
-  void Updater::autoCheck (bool retry)
+  // IC8TEM-Claude (22/12, voce 563, IC8TEM: «Avvio e ogni 24 ore»): all'avvio sempre, poi (ogni ora) solo se l'ultimo
+  // controllo riuscito ha 24 ore. Dopo un errore la data si toglie (retryLater), quindi si riprova dopo un'ora fino al
+  // primo riuscito (V2). Mai durante la TX: si riprova 30 s dopo. Il controllo a mano dal menu (checkNow (true)) non passa
+  // di qui e si fa sempre
+  void Updater::autoCheck (bool atStartup)
   {
     // revisione: gia' in corso (un «Controlla ora» nei primi 90 s), versione gia' pronta o aggiornamenti spenti:
     // niente da fare, e la riga di stato non si tocca
     if (busy_ || !stagedVersion_.isEmpty () || !enabled ()) return;
+    auto const last = version::lastCheckFromText (settings_->value (kLastCheckKey).toString ());
+    if (!version::checkDue (atStartup, last, QDateTime::currentDateTimeUtc ())) return;
     if (g_iptt != 0)
       {
-        QTimer::singleShot (30 * 1000, this, [this, retry] {autoCheck (retry);});
+        if (waitingTx_) return;   // un rinvio solo, anche se il giro dell'ora cade nella stessa TX
+        waitingTx_ = true;
+        QTimer::singleShot (30 * 1000, this, [this, atStartup] {waitingTx_ = false; autoCheck (atStartup);});
         return;
-      }
-    if (!retry)
-      {
-        auto const last = version::lastCheckFromText (settings_->value (kLastCheckKey).toString ());
-        if (!version::startupCheckDue (last, QDateTime::currentDateTimeUtc ()))
-          {
-            LOG_INFO ("AGGIORNAMENTO: ultimo controllo riuscito " << version::lastCheckText (last).toStdString ()
-                      << ", meno di 20 ore fa: niente controllo all'avvio (voce 454, al massimo uno al giorno)");
-            setStatus (QCoreApplication::translate ("MainWindow", "Up to date (%1), checked at %2")
-                       .arg (current_, last.toLocalTime ().toString ("dd/MM HH:mm")));
-            return;
-          }
       }
     checkNow (false);
   }
@@ -532,13 +484,13 @@ namespace nbm
   // uno scaricamento interrotto riprende e una domanda rifiutata si rifa' («lo richiede al prossimo avvio»)
   void Updater::noteCheckOk ()
   {
-    timer_->stop ();
     settings_->setValue (kLastCheckKey, version::lastCheckText (QDateTime::currentDateTimeUtc ()));
   }
 
   void Updater::retryLater ()
   {
-    if (started_) timer_->start ();
+    settings_->remove (kLastCheckKey);   // voce 563: senza data il prossimo giro del timer controlla di sicuro
+    if (started_) timer_->start ();       // un'ora da adesso
   }
 
   // IC8TEM-Claude (17/12, voce 454, IC8TEM: copia di riserva «Fino al primo avvio riuscito»): avvio riuscito = finestra
@@ -709,8 +661,9 @@ namespace nbm
   void Updater::onReleaseList (QByteArray const& json, bool fake)
   {
     QString const chan = channel ();
-    // voce 454: anche i pacchetti scartati in questa sessione (SHA-256 sbagliato, pacchetto rovinato) non si riprovano
-    auto const failed = settings_->value ("NBM/Update/Failed").toStringList () + rejected_;
+    // voce 563: i pacchetti scartati (SHA-256 sbagliato, pacchetto rovinato) li ferma «rejectedBefore» qui sotto; toglierli
+    // anche dall'elenco faceva dire «aggiornato» o scegliere una versione piu' vecchia al controllo dopo
+    auto const failed = settings_->value ("NBM/Update/Failed").toStringList ();
     // voce 29: canale (stabile / sviluppo), suffisso e ordine in version::pickRelease (provata da sola);
     // voce 454 (16/12): solo il pacchetto .nbmpkg2 della stessa architettura
     auto const pick = version::pickRelease (json, chan, current_, version::buildArch (), failed);
@@ -1156,7 +1109,6 @@ namespace nbm
     lock_.reset ();
     if (persist)
       {
-        if (!rejected_.contains (version)) rejected_ << version;
         auto keys = settings_->value ("NBM/Update/Rejected").toStringList ();
         auto const key = version::rejectedKey (version, digest);
         if (!keys.contains (key)) keys << key;
@@ -1201,7 +1153,10 @@ namespace nbm
         "NBMODES %1 is downloaded and verified (SHA-256).\n\n"
         "Install now? NBMODES restarts with the same radio as soon as you are not transmitting "
         "and Enable Tx is off for 2 minutes.\n\n"
-        "Later: you will be asked again at the next start.").arg (stagedVersion_), dlg};
+        "Later: you will be asked again at the next start.").arg (stagedVersion_)
+        // voce 696: frase a parte, cosi' le altre lingue tengono la traduzione della domanda
+        + QStringLiteral ("\n\n") + QCoreApplication::translate ("MainWindow",
+        "Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts."), dlg};
     text->setWordWrap (true);
     l->addWidget (text);
     auto * row = new QHBoxLayout;
@@ -1334,6 +1289,48 @@ namespace nbm
 #endif
   }
 
+  qint64 Updater::inputIdleMs ()
+  {
+#ifdef Q_OS_WIN
+    LASTINPUTINFO last;
+    last.cbSize = sizeof last;
+    last.dwTime = 0;
+    if (!GetLastInputInfo (&last)) return -1;
+    return qint64 (DWORD (GetTickCount () - last.dwTime));   // giusto anche quando il contatore riparte da zero (49 giorni)
+#else
+    return -1;
+#endif
+  }
+
+  QStringList Updater::programsInUse (QString const& binDir)
+  {
+    QVector<updrestart::RunningProgram> running;
+#ifdef Q_OS_WIN
+    HANDLE snap = CreateToolhelp32Snapshot (TH32CS_SNAPPROCESS, 0);
+    if (snap == INVALID_HANDLE_VALUE) return {};
+    PROCESSENTRY32W pe;
+    pe.dwSize = sizeof pe;
+    if (Process32FirstW (snap, &pe))
+      do
+        {
+          auto const name = QString::fromWCharArray (pe.szExeFile);
+          if (name.compare ("map65.exe", Qt::CaseInsensitive) && name.compare ("qmap.exe", Qt::CaseInsensitive)) continue;
+          QString path;
+          if (HANDLE h = OpenProcess (PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pe.th32ProcessID))   // Windows 7 compreso
+            {
+              wchar_t buf[2048];
+              DWORD n = sizeof buf / sizeof buf[0];
+              if (QueryFullProcessImageNameW (h, 0, buf, &n)) path = QString::fromWCharArray (buf, int (n));
+              CloseHandle (h);
+            }
+          running.append ({name, path});
+        }
+      while (Process32NextW (snap, &pe));
+    CloseHandle (snap);
+#endif
+    return updrestart::programsHoldingFolder (running, binDir);
+  }
+
   bool Updater::applyAndRestart (QStringList const& arguments)
   {
 #ifndef Q_OS_WIN
@@ -1341,6 +1338,11 @@ namespace nbm
     return false;
 #else
     if (!ready ()) return false;
+    // IC8TEM-Claude (20/12, voce 546, IU1DOF: «esce questa finestra ogni 15min»): uno script per processo. Se la
+    // finestra non si chiude dopo il primo (chiusura rimandata), il timer di MainWindow ci riproverebbe ogni 2 minuti
+    // di stazione ferma, e ogni script riavvierebbe nbmodes.exe con NBMODES ancora aperto
+    if (launched_) return false;
+    waiting_ = Wait::None;
     {
       // prima di tutto (anche prima di aspettare le altre finestre)
       // voce 454 seguito: la cartella pronta puo' essere rimasta in %TEMP% per giorni (pulizia di Windows, antivirus):
@@ -1383,6 +1385,17 @@ namespace nbm
     if (runningInstances () > 1)
       {
         setStatus (QCoreApplication::translate ("MainWindow", "Version %1 ready: waiting until the other NBMODES windows are closed").arg (stagedVersion_));
+        waiting_ = Wait::OtherWindows;
+        return false;
+      }
+    // IC8TEM-Claude (22/12, voce 631): prima dello script e di PendingTries: l'attesa non conta come tentativo fallito e il
+    // controllo della finestra principale riprova da solo
+    auto const inUse = programsInUse (QCoreApplication::applicationDirPath ());
+    if (!inUse.isEmpty ())
+      {
+        LOG_INFO ("AGGIORNAMENTO: pronto, aspetta che si chiudano " << inUse.join (", ").toStdString () << " aperti dalla cartella di NBMODES");
+        setStatus (QCoreApplication::translate ("MainWindow", "Version %1 ready: waiting until MAP65 and QMAP are closed").arg (stagedVersion_));
+        waiting_ = Wait::Programs;
         return false;
       }
     // IC8TEM-Claude (17/12, voce 454 seguito, sessione generale): sui PC vecchi il disco e' piccolo. Senza spazio per la
@@ -1419,7 +1432,11 @@ namespace nbm
     env.insert ("NBM_UPD_EXE", nat (QDir {inst}.filePath ("bin/nbmodes.exe")));
     env.insert ("NBM_UPD_ARGS", args);
     env.insert ("NBM_UPD_BAK", nat (QDir {inst}.filePath (".nbm-old")));
-    QString const script = applyScript (pid);
+    // IC8TEM-Claude (20/12, voce 546, IU1DOF): il NBMODES che lo script riavvia sa di essere il riavvio
+    // dell'aggiornamento (nbm::updrestart::fromEnvironment in main.cpp): niente seconda istanza, niente domande se
+    // trova NBMODES gia' aperto
+    env.insert ("NBM_UPD_RESTART", "1");
+    QString const script = updrestart::applyScript (pid);
     QString const path = QDir {stagingRoot ()}.filePath ("apply.cmd");
     QSaveFile f {path};
     if (!f.open (QIODevice::WriteOnly) || f.write (script.toLatin1 ()) < 0 || !f.commit ())
@@ -1445,6 +1462,14 @@ namespace nbm
     settings_->setValue ("NBM/Update/PendingFrom", current_);
     settings_->setValue ("NBM/Update/PendingTries", before + 1);
     settings_->sync ();
+    launched_ = true;
+    // IC8TEM-Claude (20/12, voce 546, IC8TEM: «appena si aggiorna lui si riavvia e recupera le impostazioni»): copia
+    // del .ini di adesso (con le righe Pending appena scritte); al primo avvio dopo, main.cpp la rimette se trova il
+    // .ini assente, rovinato o senza nominativo (nbm::updrestart::recoverAfterUpdate)
+    bool const savedIni = updrestart::saveBeforeUpdate (settings_->fileName ());
+    LOG_INFO ("AGGIORNAMENTO: impostazioni " << (savedIni ? "salvate" : "NON salvate (il .ini non e' sano)") << " in "
+              << QDir::toNativeSeparators (updrestart::settingsBackupPath (settings_->fileName ())).toStdString ()
+              << " prima del riavvio");
     LOG_INFO ("AGGIORNAMENTO: riavvio per passare dalla " << current_.toStdString () << " alla " << stagedVersion_.toStdString ()
               << " (cartella " << nat (inst).toStdString () << ", argomenti" << args.toStdString () << ")");
     return true;
@@ -1453,6 +1478,23 @@ namespace nbm
 
   void Updater::reportPreviousUpdate ()
   {
+    // IC8TEM-Claude (20/12, voce 546): qui il .ini e' gia' stato letto (ed eventualmente rimesso da main.cpp): la copia
+    // fatta prima dell'aggiornamento non serve piu'. Revisione: solo se le impostazioni lette hanno il nominativo (o la
+    // copia non ne ha uno): se il recupero non e' riuscito (antivirus, .ini bloccato) la copia resta per il prossimo avvio
+    {
+      QString const ini = settings_->fileName ();
+      QString const bak = updrestart::settingsBackupPath (ini);
+      bool const haveCall = !settings_->value ("Configuration/MyCall").toString ().trimmed ().isEmpty ();
+      if (QFileInfo::exists (bak) && !haveCall && !updrestart::callsignIn (bak).isEmpty ())
+        LOG_WARN ("AGGIORNAMENTO: impostazioni senza nominativo, la copia di prima dell'aggiornamento resta in "
+                  << QDir::toNativeSeparators (bak).toStdString () << " (si riprova al prossimo avvio)");
+      else if (QFileInfo::exists (bak))
+        {
+          bool const gone = updrestart::dropBackup (ini);
+          LOG_INFO ("AGGIORNAMENTO: copia delle impostazioni di prima dell'aggiornamento " << (gone ? "cancellata" : "NON cancellata")
+                    << " (" << QDir::toNativeSeparators (updrestart::settingsBackupPath (ini)).toStdString () << ")");
+        }
+    }
     auto const pending = settings_->value ("NBM/Update/Pending").toString ();
     if (pending.isEmpty ()) return;
     auto const from = settings_->value ("NBM/Update/PendingFrom").toString ();

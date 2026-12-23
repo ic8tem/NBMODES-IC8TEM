@@ -12,10 +12,11 @@
 #include <QString>
 
 #include "TransceiverFactory.hpp"
-#include "PollingTransceiver.hpp"
+#include "IcomSatmodeTransceiver.hpp"
+#include "NbmIcomCiv.hpp"
 
 class IcomLanTransceiver final
-  : public PollingTransceiver
+  : public IcomSatmodeTransceiver
 {
   Q_OBJECT;                     // per il contesto delle traduzioni
 
@@ -41,6 +42,17 @@ protected:
   void do_ptt (bool on) override;
   void do_poll () override;
   bool frequency_readback_expected (RigFrequency::Path, Frequency) const override;
+  // voce 660: bande satellite, IC-9700 (IcomSatmodeTransceiver)
+  bool sat_available () const override {return nbm::IcomSatMode::available (civ_);}
+  bool sat_is_on () override {return satmode_civ_.on (civ_);}
+  void sat_switch (bool on) override;
+  void sat_select (bool sub) override;
+  void sat_frequency (bool sub, Frequency) override;
+  void sat_mode (MODE) override;
+  MODE sat_read_mode () override {return read_mode ();}
+  bool has_data_modes () const override {return mode_split_.hasDataModes ();}
+  MODE split_read_mode () override;
+  void split_mode (MODE) override;
 
 private:
   // manda un comando CI-V e rende la risposta (dal byte di comando); vuoto = FB (va bene)
@@ -54,7 +66,9 @@ private:
   QString address_;
   int civ_ {0x94};
   int frequency_bytes_ {5};
-  bool data_mode_supported_ {true};
+  nbm::IcomModeSplit mode_split_ {[this] (QByteArray const& body, bool * ok) {return command (body, ok);}};   // voce 557
+  nbm::IcomSatMode satmode_civ_ {[this] (QByteArray const& body, bool * ok) {return command (body, ok);}};    // voce 660
+  bool rig_split_ {false};                   // split acceso sulla radio e non chiesto da NBMODES
   bool keyed_ {false};
 };
 

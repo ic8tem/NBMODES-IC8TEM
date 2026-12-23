@@ -340,6 +340,15 @@ namespace BeaconTx
     return actions;
   }
 
+  // Senza l'accordo sulla banda nuova quel periodo si ascolta soltanto; poi si riparte. Prima nessuno lo diceva qui: il
+  // beacon restava «in accordo» per sempre, con Abilita TX acceso e senza piu' trasmettere ne' cambiare banda
+  Controller::Actions Controller::tuneRefused (PlanId planId)
+  {
+    if (m_tuneKind != TuneKind::Automatic || planId != m_tunePlanId) return {};
+    if (m_hasFuturePlan && m_futurePlan.id == planId) m_futurePlan.disposition = Disposition::Receive;
+    return tuneCompleted (planId);
+  }
+
   Controller::Actions Controller::txStartRequested ()
   {
     Actions actions;

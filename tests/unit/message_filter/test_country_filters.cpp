@@ -79,12 +79,14 @@ private Q_SLOTS:
     for (bool include_wae : {false, true})
       {
         for (auto const * call : {"TA1ABC", "TA2ABC"})
-          for (auto const * territory : {"Turkey", "AS Turkey", "EU Turkey", "turkey"})
+          for (auto const * territory : {"Turkey", "AS Turkey", "EU Turkey", "turkey", "Asiatic Turkey", "european turkey", "Turk", "urkey", "turk"})
             {
               QString const name = !include_wae || QString {call}.startsWith ("TA2") ? "AS Turkey" : "EU Turkey";
               auto const row = QString {"%1-%2-%3"}.arg (include_wae ? "WAE" : "DXCC").arg (call).arg (territory);
               QTest::newRow (qPrintable (row)) << include_wae << QString {call} << QString {territory}
-                                             << name.contains (territory);
+                                             // voce 685: anche senza maiuscole e col nome intero di cty.dat
+                                             << ((name.contains (territory) && QString {territory} != "urkey") || QString {territory} == "turkey"
+                                                 || !QString {territory}.compare (name.startsWith ("AS") ? "Asiatic Turkey" : "European Turkey", Qt::CaseInsensitive));
             }
         for (auto const * call : {"2M0BDR", "G0FBJ"})
           for (auto const * territory : {"Scotland", "Shetland"})
@@ -121,7 +123,41 @@ private Q_SLOTS:
     visibility_context.countryName = [this, view] (QString const& sender_call) {
       return logbook_->countries ()->lookup (sender_call).identity (view).abbreviated_name;
     };
+    visibility_context.countryFullName = [this, view] (QString const& sender_call) {
+      return logbook_->countries ()->lookup (sender_call).identity (view).name;
+    };
     QCOMPARE (DecodeOutputPlan::decideVisibilityFilter (decoded, visibility_context).filtered, expected);
+  }
+
+  // voce 617: «guarda solo il nominativo di chi chiama» nei modi meteor scatter, dalla riga vera: prima leggeva la seconda parola, cioe'
+  // la sigla di «CQ POTA» o il locatore
+  void theCallerIsReadFromTheLine_data ()
+  {
+    QTest::addColumn<QString> ("message");
+    QTest::addColumn<QString> ("caller");
+    QTest::newRow ("CQ") << "CQ K1ABC FN42" << "K1ABC";
+    QTest::newRow ("CQ DX") << "CQ DX K1ABC FN20" << "K1ABC";
+    QTest::newRow ("CQ POTA") << "CQ POTA W1AW FN31" << "W1AW";
+    QTest::newRow ("risposta") << "K1ABC W9XYZ EN37" << "W9XYZ";
+    QTest::newRow ("DXpedition") << "K1ABC RR73; W9XYZ <KH7Z> -08" << "KH7Z";
+  }
+
+  void theCallerIsReadFromTheLine ()
+  {
+    QFETCH (QString, message);
+    QFETCH (QString, caller);
+    DecodedText const line {"060522 -10  0.3  815 &  " + message};
+    MessageFilterLogic::FilterContext words;
+    words.filtersForWord2 = true;
+    words.blacklisted = true;
+    words.blacklistKeywords = QStringList {caller};
+    auto const hidden = MessageFilterLogic::evaluateMSK144 (line, words, logbook_.get ());
+    QVERIFY (hidden.filtered && hidden.shouldReturn);
+    // nessun'altra parola della riga conta
+    words.blacklistKeywords.clear ();
+    for (auto word : message.split (' '))
+      if (word.remove (QRegularExpression {"[<>;]"}) != caller) words.blacklistKeywords << word;
+    QVERIFY (!MessageFilterLogic::evaluateMSK144 (line, words, logbook_.get ()).filtered);
   }
 };
 

@@ -147,6 +147,7 @@ void MainWindow::nbmCpuLoadSetup ()
   box ("drift", QStringLiteral ("nbmDriftBox"));
   action ("superfox", QStringLiteral ("nbmActSuperFoxProbe"));
   action ("q65_avg", QStringLiteral ("actionInclude_averaging"));
+  action ("q65_multi", QStringLiteral ("nbmActQ65MultiFtol"));   // voce 564
 
   // decoder in piu' e fase tardiva
   action ("late", QStringLiteral ("nbmActLatePhase"));
@@ -156,12 +157,12 @@ void MainWindow::nbmCpuLoadSetup ()
   // (m_nbmLateDecOff, mainwindow_late.cpp): li' la riga dice spento e non conta nella stima
   page->bind (QStringLiteral ("late_decodium"), Binding {
       [this] {
-        if (m_nbmLateDecOff || QOperatingSystemVersion::current () < QOperatingSystemVersion::Windows10) return 0;
+        if (nbmLateDecodiumOff () || QOperatingSystemVersion::current () < QOperatingSystemVersion::Windows10) return 0;
         return int (m_settings->value (QStringLiteral ("NBM/Late/Decodium"), true).toBool ());
       },
       [this] (int v) {m_settings->setValue (QStringLiteral ("NBM/Late/Decodium"), v != 0);},
       false,
-      [this] {return !m_nbmLateDecOff && QOperatingSystemVersion::current () >= QOperatingSystemVersion::Windows10;}});
+      [this] {return !nbmLateDecodiumOff () && QOperatingSystemVersion::current () >= QOperatingSystemVersion::Windows10;}});
   action ("jtdx_par", QStringLiteral ("nbmActJtdxParallel"));
   action ("mshv_par", QStringLiteral ("nbmActMshvParallel"));
   group ("msk_dec", {QStringLiteral ("nbmActMskDec0"), QStringLiteral ("nbmActMskDec1"), QStringLiteral ("nbmActMskDec2"),
@@ -214,7 +215,8 @@ void MainWindow::nbmCpuLoadSetup ()
   key ("sdr_ch2", QStringLiteral ("NBM/Sdr/Ch2Enabled"), false, [this] (bool) {nbmApplySdrConfig (true);});
   // ascolto a banda larga: solo lo stato (si apre e si chiude dalla sua finestra: chiuderla non ferma sempre i canali)
   page->bind (QStringLiteral ("wide"), Binding {[this] {return int (m_nbmWide && m_nbmWide->isVisible ());}, {}});
-  key ("iq_out", QStringLiteral ("NBM/Sdr/IqOut"), false, [this] (bool) {nbmApplySdrConfig (false);});
+  // voce 669: mai durante la TX, come ogni apertura e chiusura del ricevitore (voce 634)
+  key ("iq_out", QStringLiteral ("NBM/Sdr/IqOut"), false, [this] (bool) {m_nbmIqApply = qMax (m_nbmIqApply, 1); nbmIqOutApply ();});
   action ("tci_server", QStringLiteral ("nbmActTci"));
   action ("rigctld", QStringLiteral ("nbmActRigctld"));
 

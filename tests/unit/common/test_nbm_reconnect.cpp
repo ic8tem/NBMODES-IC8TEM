@@ -166,6 +166,21 @@ private Q_SLOTS:
     QVERIFY (!Reconnect::shouldLog (13));
     QVERIFY (Reconnect::shouldLog (24));
   }
+
+  // voce 592: Test CAT riuscito durante i tentativi e poi Annulla: la radio di prova si chiude, va riaperta quella di prima
+  void settingsCancelledAfterAGoodTestCat ()
+  {
+    Reconnect r;
+    r.failed (0);
+    bool const was = r.retrying ();
+    QVERIFY (!Reconnect::reopenAfterCancel (false, was, r.retrying (), false));   // Test CAT fallito o non fatto: si riprova gia'
+    r.restored (1000);                                                     // Test CAT verde
+    QVERIFY (Reconnect::reopenAfterCancel (false, was, r.retrying (), false));
+    QVERIFY (!Reconnect::reopenAfterCancel (false, was, r.retrying (), true));    // radio rimasta aperta
+    QVERIFY (!Reconnect::reopenAfterCancel (false, false, false, false));  // chiusa gia' prima (radio spenta a mano)
+    QVERIFY (Reconnect::reopenAfterCancel (true, false, false, false));    // caduta a Impostazioni aperte
+    QVERIFY (!Reconnect::reopenAfterCancel (true, false, false, true));
+  }
 };
 
 QTEST_GUILESS_MAIN (TestNbmReconnect)

@@ -124,6 +124,72 @@ namespace nbm
       return true;
     }
 
+    // IC8TEM-Claude (22/12, voce 554, IW1ACL: «troppo spazio perso nella gui principale»): larghezza che serve a una voce
+    // perche' si legga tutta (0 se nascosta): per i widget la misura preferita e non la minima, che per «Ignora» e' 0 (politica
+    // Ignored) e per le tendine e' piu' corta del testo
+    inline int itemNeed (QLayoutItem * it)
+    {
+      if (!it || it->isEmpty ()) return 0;
+      if (auto * w = it->widget ())
+        return std::min (std::max (w->minimumWidth (), std::max (w->sizeHint ().width (), w->minimumSizeHint ().width ())), w->maximumWidth ());
+      if (auto * b = qobject_cast<QBoxLayout *> (it->layout ()))
+        {
+          bool const across = b->direction () == QBoxLayout::LeftToRight || b->direction () == QBoxLayout::RightToLeft;
+          int need = 0, n = 0;
+          for (int i = 0; i < b->count (); ++i)
+            if (int const w = itemNeed (b->itemAt (i)))
+              {
+                need = across ? need + w : std::max (need, w);
+                ++n;
+              }
+          return need + (across ? std::max (0, b->spacing ()) * std::max (0, n - 1) : 0);
+        }
+      return it->sizeHint ().width ();
+    }
+
+    // larghezza che serve alla griglia dei parametri del modo su una riga o su due (regridForm con lo stesso splitAt),
+    // senza spostare niente: le due righe hanno le colonne in comune, le voci nascoste non contano
+    inline int formNeed (QGridLayout * g, bool twoRows, int splitAt)
+    {
+      if (!g) return 0;
+      struct Cell {int r; int c; int w;};
+      std::vector<Cell> cells;
+      bool two = false;
+      for (int i = 0; i < g->count (); ++i)
+        {
+          int r = 0, c = 0, rs = 1, cs = 1;
+          g->getItemPosition (i, &r, &c, &rs, &cs);
+          cells.push_back ({r, c, itemNeed (g->itemAt (i))});
+          two = two || r > 0;
+        }
+      std::sort (cells.begin (), cells.end (), [] (Cell const& a, Cell const& b) {return std::tie (a.r, a.c) < std::tie (b.r, b.c);});
+      std::vector<int> rows[2];
+      for (int k = 0; k < int (cells.size ()); ++k)
+        if (cells[k].w > 0) rows[two ? std::min (1, cells[k].r) : k < splitAt ? 0 : 1].push_back (cells[k].w);
+      if (!twoRows)
+        {
+          rows[0].insert (rows[0].end (), rows[1].begin (), rows[1].end ());
+          rows[1].clear ();
+        }
+      int need = 0;
+      size_t const n = std::max (rows[0].size (), rows[1].size ());
+      for (size_t i = 0; i < n; ++i)
+        need += std::max (i < rows[0].size () ? rows[0][i] : 0, i < rows[1].size () ? rows[1][i] : 0);
+      return need + std::max (0, g->horizontalSpacing ()) * std::max (0, int (n) - 1);
+    }
+
+    // Disposizione di «Blocca la Freq Tx» e dei parametri del modo nella scheda stretta: quella con meno righe fra quelle
+    // che entrano in avail. beside = le caselle accanto ai parametri invece che sopra; twoRows = parametri su due righe
+    struct ModeRows {bool beside; bool twoRows;};
+    inline ModeRows modeRows (int avail, int checks, int form1, int form2, int gap)
+    {
+      int const side = checks > 0 ? checks + gap : 0;
+      if (side + form1 <= avail) return {true, false};    // una riga
+      if (side + form2 <= avail) return {true, true};     // due
+      if (form1 <= avail) return {false, false};          // due
+      return {false, true};                               // tre
+    }
+
     // Griglia dei parametri del modo (Tx, sottomodo, frecce/F Tol, F Tol, deriva, Rx, Rapporto, opzioni, T/R, sync):
     // NBMODES la mette su una riga sola (colonne 0..n-1). twoRows: le prime splitAt voci sulla riga 0, le altre sulla
     // riga 1 (in FT8: «Tx 1500 Hz» e le frecce sopra, «Rx 1500 Hz» e «Rapporto» sotto). L'ordine di partenza si

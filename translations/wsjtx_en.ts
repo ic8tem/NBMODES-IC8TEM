@@ -8740,7 +8740,7 @@ RR73 messages should only be used when you are reasonably confident that no mess
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -11135,7 +11135,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -17423,6 +17423,9 @@ Split operation is off: transmission refused</source>
     <message>
         <location filename="../widgets/NbmGpu.cpp" line="237"/>
         <source>drawn by the CPU: less than 3 GB of RAM</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmGpu.cpp" line="229"/>
         <source>drawn by the CPU: less than 6 GB of RAM</source>
         <translation type="unfinished"></translation>
@@ -22805,7 +22808,7 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -23020,7 +23023,7 @@ Choose Retry after closing the other instance.</source>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

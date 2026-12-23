@@ -20,7 +20,7 @@ div.indice { background-color: #f6f8fb; }
 <body>
 <a name="inizio"></a>
 <p class="titolo">NBMODES-IC8TEM — Wait and Pounce</p>
-<p class="sottotitolo">Dedicated manual · version 1.9.0 · December
+<p class="sottotitolo">Dedicated manual · version 1.13.0 · December
 2026</p>
 <div class="indice">
 <ul>
@@ -129,8 +129,8 @@ class="header-section-number">1</span> What Wait and Pounce is</h1>
 band, wait for an interesting station to call <strong>CQ</strong> and
 answer it at once. It is the way of working of those who hunt DX and new
 countries instead of calling CQ.</p>
-<p>NBMODES-IC8TEM 1.9.0 has four commands that work this way. They look
-alike, but they are not the same thing:</p>
+<p>NBMODES-IC8TEM has four commands that work this way. They look alike,
+but they are not the same thing:</p>
 <table>
 <colgroup>
 <col width="20%" />
@@ -194,8 +194,10 @@ cannot be on together: turning one on turns the other off.</p>
 <blockquote>
 <p><strong>A note on names.</strong> Commands are written as they appear
 in English: <em>Menu › Submenu › Item</em>. In another language the
-names change but the position stays the same. The general manual is in
-<strong>Help › NBMODES manual…</strong>.</p>
+names change but the position stays the same. Since 1.11.0 all the menus
+are inside <strong>☰</strong>: «Accessories › …» means «☰ ›
+Accessories › …». The general manual is in <strong>☰ › Help › NBMODES
+manual…</strong>.</p>
 </blockquote>
 <h1 id="before-you-start"><a name="before-you-start"></a><span class="header-section-number">2</span>
 Before you start</h1>
@@ -217,16 +219,16 @@ chapter «The choice: the CQ: drop-down».</li>
 <strong>Settings › General</strong> and, in the normal view, in the
 command row at the bottom. It stops transmitting if you touch nothing
 for that time.</li>
-<li>Optional, also in <strong>Settings › General</strong>, in the row
-below the watchdog: <strong>Stop TX if the DX is not decoded
-for</strong> (<em>never</em>), <strong>Pause while the DX works another
+<li>Optional, also in <strong>Settings › General</strong>, below the
+watchdog: <strong>Stop TX if the DX is not decoded for</strong>
+(<em>never</em>), <strong>Pause while the DX works another
 station</strong> (<em>off</em>), <strong>Directed CQ only if for
 me</strong> (<em>on</em>). They are explained in the chapter «Options
 that work with W&amp;P».</li>
 </ol>
-<p>In 1.9.0 <strong>Q65 and JT65 are off by default</strong> (not yet
-tested on the air): to use them, W&amp;P included, unlock them in
-<em>Settings › General › Modes not yet tested on the air</em>.</p>
+<p><strong>Q65 and JT65 are off by default</strong> (not yet tested on
+the air): to use them, W&amp;P included, unlock them in <em>Settings ›
+General › Modes not yet tested on the air</em>.</p>
 <h1 id="the-wp-button"><a name="the-wp-button"></a><span class="header-section-number">3</span> The
 W&amp;P button</h1>
 <h2 id="where-it-is"><a name="where-it-is"></a><span class="header-section-number">3.1</span>
@@ -238,15 +240,17 @@ everywhere.</p>
 <li><strong>Normal view</strong>: bottom right, in the command row, just
 before <strong>Hunt W&amp;P+</strong> and its ⚙.</li>
 <li><strong>Compact view</strong> and <strong>MSHV view</strong>: in the
-top strip.</li>
+top strip; if the window is narrow the button disappears: use the menu.
+In the <strong>1024 view</strong> (since 1.12.0) there is no button: use
+the menu.</li>
 <li><strong>JTDX view</strong>: to the right of
 <strong>SkipTx1</strong>, together with <strong>DXCC…</strong>; if the
 window is narrow the two buttons move below the button grid.</li>
-<li><strong>Menu</strong>: in the <strong>☰</strong> menu, after Multi
-Answer and Hunt W&amp;P+, and in <strong>Accessories › FT8/FT4 › Wait
-and Pounce</strong>. Next to it is the <strong>Answer to CQ
-(CQ:)</strong> choice, useful in the compact, MSHV and JTDX views, where
-the «CQ:» drop-down is not visible.</li>
+<li><strong>Menu</strong>: in <strong>☰ › Automation › Wait and
+Pounce</strong>, after Multi Answer and Hunt W&amp;P+, and in
+<strong>Accessories › FT8/FT4 › Wait and Pounce</strong>. Next to it is
+the <strong>Answer to CQ (CQ:)</strong> choice, useful where the «CQ:»
+drop-down is not visible, for example in the JTDX and 1024 views.</li>
 </ul>
 <p>The button exists only in the modes with automatic answer to CQ:
 <strong>FT8, FT4, FST4, Q65, MSK144</strong> (also the MSHV MS modes:
@@ -262,8 +266,8 @@ test mode, without transmitting (Italian interface).</div>
 </div>
 <div class="float">
 <img src="wp-img/wp-menu.png" width="420"
-alt="The ☰ menu: at the top Multi Answer, Hunt W&amp;P+, Wait and Pounce, Answer to CQ (CQ:), «answer everyone» and Locators and DXCC… (Italian interface)." />
-<div class="figcaption">The ☰ menu: at the top Multi Answer, Hunt
+alt="The ☰ › Automation submenu: Multi Answer, Hunt W&amp;P+, Wait and Pounce, Answer to CQ (CQ:), «answer everyone» and Locators and DXCC… (Italian interface)." />
+<div class="figcaption">The ☰ › Automation submenu: Multi Answer, Hunt
 W&amp;P+, Wait and Pounce, Answer to CQ (CQ:), «answer everyone» and
 Locators and DXCC… (Italian interface).</div>
 </div>
@@ -304,9 +308,10 @@ earlier.</li>
 </ol>
 <div class="float">
 <img src="wp-img/wp-armato-compatta.png" width="520"
-alt="Compact view with W&amp;P armed: W&amp;P button green at the top right, Enable Tx orange (Italian interface)." />
-<div class="figcaption">Compact view with W&amp;P armed: W&amp;P button
-green at the top right, Enable Tx orange (Italian interface).</div>
+alt="Compact view: W&amp;P button green at the top right; W&amp;P took the CQ of F5RXL and Enable Tx is red (Italian interface)." />
+<div class="figcaption">Compact view: W&amp;P button green at the top
+right; W&amp;P took the CQ of F5RXL and Enable Tx is red (Italian
+interface).</div>
 </div>
 <p>W&amp;P is <strong>single-shot</strong>: it answers one CQ and then
 turns off. To wait for the next one, press <strong>W&amp;P</strong>
@@ -330,8 +335,9 @@ case</h2>
 <td>«CQ: None»</td>
 <td>stays off; a tooltip asks you to choose another «CQ:» item. In the
 views where the drop-down is not visible, the warning appears on the
-W&amp;P button and in the status bar, with the menu path (<strong>☰ ›
-Answer to CQ (CQ:)</strong>)</td>
+W&amp;P button (on Enable Tx, if the button is not visible) and, in the
+JTDX view, also in the status bar, with the menu path (<strong>☰ ›
+Automation › Answer to CQ (CQ:)</strong>)</td>
 </tr>
 <tr>
 <td>Enable Tx on</td>
@@ -367,7 +373,8 @@ W&amp;P’s;</li>
 <li>a click on one of the <strong>Tx1–Tx6</strong> messages or on the
 radio buttons next to them;</li>
 <li><strong>Alt+G</strong> (generate messages) or
-<strong>Ctrl+L</strong> (log lookup) with a DX Call typed;</li>
+<strong>Ctrl+L</strong> (looks up the locator in <code>CALL3.TXT</code>)
+with a DX Call typed;</li>
 <li><strong>Stop</strong> of the receiver (Monitor off);</li>
 <li>a line selected by another program through UDP (for example
 JTAlert);</li>
@@ -380,10 +387,15 @@ W&amp;P turns on only with its button or from the menu.</p>
 class="header-section-number">4</span> The choice: the «CQ:»
 drop-down</h1>
 <p>The <strong>«CQ:»</strong> drop-down (in the normal view next to Auto
-Seq; in the other views in <strong>☰ › Answer to CQ (CQ:)</strong> and
-<strong>Accessories › FT8/FT4 › Answer to CQ (CQ:)</strong>) tells
-W&amp;P <strong>which</strong> CQ to take. <strong>Alt+C</strong> also
-changes it, moving to the next item.</p>
+Seq; in every view also in <strong>☰ › Automation › Answer to CQ
+(CQ:)</strong> and <strong>Accessories › FT8/FT4 › Answer to CQ
+(CQ:)</strong>) tells W&amp;P <strong>which</strong> CQ to take.
+<strong>Alt+C</strong> also changes it, moving to the next item (in a
+few languages, Italian among them, that key presses a button instead).
+Without the mouse there is also the menu
+(<strong>Ctrl+Shift+M</strong>), or <strong>F6</strong>, which moves to
+the next item if the box <strong>Alternate F1-F6 bindings</strong> in
+<strong>Settings › General</strong> is on (but then F1–F5 transmit).</p>
 <table>
 <colgroup>
 <col width="33%" />
@@ -433,10 +445,11 @@ on the band; on a tie the farthest</td>
 </tbody>
 </table>
 <p>«Already in the log» here means that the callsign appears in the
-program’s QSO log (<code>wsjtx.log</code>), on any band. The check is on
-the text of the log: a callsign contained in a longer one counts as
-already in the log (K1AB is skipped if K1ABC is in the log). With
-<strong>Multi Answer</strong> on, «DXCC+Dist» works like «First».</p>
+program’s QSO log (<code>wsjtx.log</code>, plus the Multi Answer files
+when its log is separate), on any band. The check is on the text of the
+log: a callsign contained in a longer one counts as already in the log
+(K1AB is skipped if K1ABC is in the log). With <strong>Multi
+Answer</strong> on, «DXCC+Dist» works like «First».</p>
 <p>The same drop-down also applies when <strong>you call CQ</strong>
 with Auto Seq: if several stations answer in the same period, it picks
 whom to answer with the same rule.</p>
@@ -445,14 +458,31 @@ class="header-section-number">4.1</span> Lines W&amp;P never takes</h2>
 <ul>
 <li>lines <strong>hidden</strong> or <strong>ignored</strong> by the
 filters (<strong>Filters</strong> window, <em>Hide</em> and
-<em>Ignore</em> rows). <strong>Ignore stations worked before on
-band</strong> applies when W&amp;P is armed or Enable Tx is on: a
-station already worked on the band is not called (from 1.10.0 in every
-mode; in 1.9.0 only in MSK144). In the JTDX view the <strong>Ans.
-B4</strong> button is the opposite of this box (on = answer also
-stations worked before). The <strong>ignored</strong> list always
-applies; <em>Ignore</em> does not apply to whoever answers your CQ when
-Hunt’s «answer all» is on;</li>
+<em>Ignore</em> rows). The filters by <strong>country (DXCC), grids,
+continents and only new</strong> of the same window count for W&amp;P,
+Best S+P and the Hunt only if the pill <strong>Wait and Pounce</strong>
+(or <strong>only for W&amp;P and CQ: First</strong>) is on, and never
+for the <strong>always pass</strong> words; when both are off, as by
+default, W&amp;P can also call a station that those filters hide (the
+pill works from the version after 1.12.0: before, it had no effect). The
+continents do not hide a station whose country NBMODES does not know
+(<code>/MM</code>, <code>/AM</code>, a new prefix), so W&amp;P can call
+it: if you do not want it, switch on <strong>unknown DXCC</strong> in
+the Filters window (it has no effect in the meteor scatter modes).
+<strong>Ignore stations worked before on band</strong> applies when
+W&amp;P is armed or Enable Tx is on: a station already worked on the
+band is not called (from 1.10.0 in every mode; in 1.9.0 only in MSK144).
+In the JTDX view the <strong>Ans. B4</strong> button is the opposite of
+this box (on = answer also stations worked before). The <strong>ignore
+list</strong> applies only if its pill is on in the <em>Ignore</em> row
+or in the <em>Hide</em> row (by default both are off). With
+<strong>Bypass</strong> on, the pills of the <em>Hide</em> row and
+<strong>Ignore stations worked before on band</strong> do not count; in
+the meteor scatter modes the <em>Hide</em> row never counts. The
+<strong>ignore list</strong> pill of the <em>Ignore</em> row always
+counts. The <strong>worked before</strong> and <strong>worked
+today</strong> pills of both rows do not apply to whoever answers your
+CQ when Hunt’s «answer all» is on;</li>
 <li><strong>directed CQs not for you</strong>, if <em>Directed CQ only
 if for me</em> is on (it is by default);</li>
 <li>lines of the <strong>late phase</strong> (with <strong>(L)</strong>
@@ -603,11 +633,11 @@ there, counts the QSOs. It works <strong>only in FT8 and
 FT4</strong>.</p>
 <ul>
 <li>It is turned on with the <strong>Hunt W&amp;P+</strong> button
-(normal view, next to W&amp;P; green dot = on), from <strong>☰ › Hunt
-W&amp;P+</strong>, and in the JTDX view with the <strong>Wanted</strong>
-box.</li>
+(normal view, next to W&amp;P; green dot = on), from <strong>☰ ›
+Automation › Hunt W&amp;P+</strong>, and in the JTDX view with the
+<strong>Wanted</strong> box.</li>
 <li>Options: the <strong>⚙</strong> button next to it, or <strong>☰ ›
-Hunt W&amp;P+ options…</strong>.</li>
+Automation › Hunt W&amp;P+ options…</strong>.</li>
 <li>While it is on, a status line shows the target, the criterion, the
 QSOs of the session, Auto CQ and listening.</li>
 </ul>
@@ -680,8 +710,8 @@ this or other bands)</strong></td>
 <td>off</td>
 <td>whoever answers your CQ is served even if already in the log; the
 «worked before» and «worked today» filters do not drop the answer.
-Hunting the CQs of others does not change. Same item in
-<strong>☰</strong> and <strong>Accessories › FT8/FT4</strong></td>
+Hunting the CQs of others does not change. Same item in <strong>☰ ›
+Automation</strong> and <strong>Accessories › FT8/FT4</strong></td>
 </tr>
 <tr>
 <td><strong>LoTW users only</strong></td>
@@ -864,12 +894,12 @@ class="header-section-number">8</span> Common mistakes and FAQ</h1>
 <p><strong>I press W&amp;P and it stays off.</strong> Check, in this
 order: «CQ:» must not be <em>CQ: None</em>; <strong>Enable Tx</strong>
 must be off; <strong>Enable Wait features</strong> on; you must not be
-in <strong>Fox</strong> mode. The tooltip and the status bar say which
-one is missing.</p>
-<p><strong>I cannot see the W&amp;P button.</strong> You are in a mode
-without automatic answer to CQ (WSPR, FST4W, Echo, JT4): there it is
-hidden. The command is back in the <strong>☰</strong> menu when you
-return to FT8/FT4.</p>
+in <strong>Fox</strong> mode. A tooltip says which one is missing.</p>
+<p><strong>I cannot see the W&amp;P button.</strong> Either you are in a
+mode without automatic answer to CQ (WSPR, FST4W, Echo, JT4): there it
+is hidden, and it comes back in FT8/FT4. Or you are in the <strong>1024
+view</strong>, or in the compact or MSHV view with a narrow window:
+there use <strong>☰ › Automation › Wait and Pounce</strong>.</p>
 <p><strong>W&amp;P is green but calls nobody.</strong> - <strong>Auto
 Seq</strong> off: the «CQ:» drop-down disappears and no choice is made.
 - The CQs you hear are <strong>hidden or ignored</strong> by the

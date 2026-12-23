@@ -134,6 +134,9 @@ namespace DecodedMessageReaction
     bool waitAndCallControlChecked {false};
     bool fullDuplexEnabled {false};
     bool txing {false};
+    // IC8TEM-Claude (22/12, voce 651): un guasto o lo standby ha spento la TX e l'operatore non l'ha ancora riaccesa: non lo
+    // fanno nemmeno Wait & Reply e i programmi che rispondono via UDP
+    bool automaticReplyHeld {false};
 
   };
 
@@ -223,7 +226,18 @@ namespace DecodedMessageReaction
     // IC8TEM-Claude (17/12, voce 482): la regola di WSJT-X «il DX risponde a un altro sulla mia frequenza TX, fermo la
     // TX» sarebbe scattata ma la scelta dell'operatore la salta: MainWindow lo scrive nel registro verboso
     bool txOnDxFrequencyKept {false};
+    // voce 651: qui la TX si sarebbe accesa, l'ha tenuta spenta automaticReplyHeld: MainWindow lo dice all'operatore
+    bool heldAfterFault {false};
   };
+
+  // IC8TEM-Claude (22/12, voce 575): riga col «?» senza sigla (Motore sensibile): il «?» resta nel testo e il messaggio non
+  // risulta standard. Quelle a priori («? a3») sono standard e si seguono come in WSJT-X.
+  bool isDoubtfulText(DecodedText const& message);
+  // la stessa riga riletta senza il «?», come se fosse sicura
+  DecodedText withoutDoubtMark(DecodedText const& message);
+  // 73, RR73 o RRR di una riga dubbia che non e' del mio DX per me (di terzi, di un altro per me, testo libero): non chiude e
+  // non registra. Con tutti e due i nominativi giusti vale come una riga normale: bloccarla perderebbe i QSO deboli
+  bool isDoubtfulForeignSignoff(DecodedText const& message, QString const& myCall, QString const& dxCall);
 
   bool shouldDeferAutoTxStopAfterRrr(QString const& mode, bool repeatTx, bool sendRr73);
   void applyAutoTxStopAfterLogging(QString const& mode, bool repeatTx, bool sendRr73,

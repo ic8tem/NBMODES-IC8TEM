@@ -2787,7 +2787,10 @@ void DecoderMs::filbig(double *dd,int npts,double f0,bool &newdat,double complex
 
     //if(npts<0) goto c900;  //!Clean up at end of program //c++   ==.EQ. !=.NE. >.GT. <.LT. >=.GE. <=.LE.
     //qDebug()<<"first_filbig"<<first_filbig<<"newdat"<<newdat<<npts;
-    plan2_fb=fftw_plan_dft_1d(NFFT2,c4a,c4a,-1,FFTW_ESTIMATE_PATIENT);
+    {
+        std::lock_guard<std::mutex> held(nbm_mshv_fftw_plan_mutex());   // IC8TEM-Claude (20/12, voce 551)
+        plan2_fb=fftw_plan_dft_1d(NFFT2,c4a,c4a,-1,FFTW_ESTIMATE_PATIENT);
+    }
     if (first_filbig_)
     {
         fftw_plan plan3_fb = NULL;
@@ -2797,7 +2800,10 @@ void DecoderMs::filbig(double *dd,int npts,double f0,bool &newdat,double complex
         //call fftwf_plan_with_nthreads(nthreads)
         //plan1_fb=fftw_plan_dft_r2c_1d(NFFT1,rca,ca_65,FFTW_ESTIMATE_PATIENT);
         //plan2_fb=fftw_plan_dft_1d(NFFT2,c4a,c4a,-1,FFTW_ESTIMATE_PATIENT);
-        plan3_fb=fftw_plan_dft_1d(NFFT2,cfilt,cfilt,+1,FFTW_ESTIMATE_PATIENT);
+        {
+            std::lock_guard<std::mutex> held(nbm_mshv_fftw_plan_mutex());   // voce 551
+            plan3_fb=fftw_plan_dft_1d(NFFT2,cfilt,cfilt,+1,FFTW_ESTIMATE_PATIENT);
+        }
         //!$omp end critical(fftw)
 
         //! Convert impulse response to filter function
@@ -2822,14 +2828,20 @@ void DecoderMs::filbig(double *dd,int npts,double f0,bool &newdat,double complex
 
         //double df=DEC_SAMPLE_RATE/(double)NFFT1;
         first_filbig_=false;
-        fftw_destroy_plan(plan3_fb);
+        {
+            std::lock_guard<std::mutex> held(nbm_mshv_fftw_plan_mutex());   // voce 551
+            fftw_destroy_plan(plan3_fb);
+        }
         delete [] cfilt;
     }
     if (newdat)//(newdat!=0)
     {
         fftw_plan plan1_fb = NULL;
         double *rca = new double[NFFT1+5];
-        plan1_fb=fftw_plan_dft_r2c_1d(NFFT1,rca,ca_65,FFTW_ESTIMATE_PATIENT);
+        {
+            std::lock_guard<std::mutex> held(nbm_mshv_fftw_plan_mutex());   // voce 551
+            plan1_fb=fftw_plan_dft_r2c_1d(NFFT1,rca,ca_65,FFTW_ESTIMATE_PATIENT);
+        }
         int nz=fmin(npts,NFFT1);
         for (int i = 0; i < nz; i++)
             rca[i]=dd[i];
@@ -2853,7 +2865,10 @@ void DecoderMs::filbig(double *dd,int npts,double f0,bool &newdat,double complex
         }
 
         newdat=false;//newdat=0;
-        fftw_destroy_plan(plan1_fb);
+        {
+            std::lock_guard<std::mutex> held(nbm_mshv_fftw_plan_mutex());   // voce 551
+            fftw_destroy_plan(plan1_fb);
+        }
         delete [] rca;
     }
 
@@ -2904,7 +2919,10 @@ void DecoderMs::filbig(double *dd,int npts,double f0,bool &newdat,double complex
     //c900: // continue
 
     //fftw_destroy_plan(plan1_fb);
-    fftw_destroy_plan(plan2_fb);
+    {
+        std::lock_guard<std::mutex> held(nbm_mshv_fftw_plan_mutex());   // voce 551
+        fftw_destroy_plan(plan2_fb);
+    }
     //fftw_destroy_plan(plan3_fb);
 }
 

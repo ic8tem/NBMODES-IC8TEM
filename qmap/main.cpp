@@ -15,6 +15,8 @@
 #include "mainwindow.h"
 #include "qmap_runtime_config.h"
 #include "runtime_paths.h"
+#include "Network/NbmIqLaunch.hpp"
+#include "lib/nbm_qt_thread_stack.hpp"
 
 extern "C" {
   // Fortran procedures we need
@@ -28,6 +30,10 @@ extern "C" {
 
 int main(int argc, char *argv[])
 {
+  // IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): NBMODES apre QMAP con
+  // --nbmodes-iq=PORTA; --test-mode va messo prima di qualunque percorso
+  NbmIqLaunch::current () = NbmIqLaunch::parse (argc, argv);
+  if (NbmIqLaunch::current ().testMode) QStandardPaths::setTestModeEnabled (true);
   QCoreApplication::setApplicationName ("QMAP");
   QString dataDir = QStandardPaths::writableLocation (QStandardPaths::AppLocalDataLocation);
   if (dataDir.isEmpty ())
@@ -38,6 +44,9 @@ int main(int argc, char *argv[])
   QApplication::setAttribute (Qt::AA_EnableHighDpiScaling);
 
   QApplication a {argc, argv};
+  // IC8TEM-Claude (22/12, voce 706): il decoder gira in un thread di Qt e usa circa 200 KB di pila; il Mac gliene da' 512.
+  // La stessa pila larga di NBMODES (voce 551). Su Windows non cambia niente
+  nbm::applySafeStack (QThreadPool::globalInstance ());
 
   // Override programs executable basename as application name.
   a.setApplicationName ("QMAP");
@@ -66,6 +75,7 @@ int main(int argc, char *argv[])
     settings.beginGroup ("Common");
     int rate = settings.value ("IQRate", qmap_runtime::BASELINE_RATE).toInt ();
     if (!qmap_runtime::isSupportedRate (rate)) rate = qmap_runtime::BASELINE_RATE;
+    if (NbmIqLaunch::current ().active ()) rate = qmap_runtime::BASELINE_RATE;   // voce 565: NBMODES manda 96000 Hz
     qmap_runtime::setActive (rate, qmap_runtime::nfftForRate (rate));
   }
   // switch off as we share an Info.plist file with WSJT-X

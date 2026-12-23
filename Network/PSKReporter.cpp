@@ -17,6 +17,7 @@
 #include <QTcpSocket>
 #include <QQueue>
 #include <QTimer>
+#include <QElapsedTimer>
 #if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)
 #include <QRandomGenerator>
 #include <QStandardPaths>
@@ -24,6 +25,7 @@
 
 #include "Logger.hpp"
 #include "PSKReporterIPFIX.hpp"
+#include "PSKReporterRules.hpp"
 #include "pimpl_impl.hpp"
 
 
@@ -82,6 +84,7 @@ public:
                                                        }
                                                    });
     eclipse_load(options_.eclipse_file_path);
+    clock_.start ();
   }
 
   void check_connection ()
@@ -106,7 +109,7 @@ public:
             send_report (true);
             socket_->close ();
           }
-        else
+        else if (retry_.due (clock_.elapsed ()))   // voce 522: dopo un errore si aspetta, gli spot restano in coda
           {
             reconnect ();
           }
@@ -116,6 +119,7 @@ public:
   void handle_socket_error (QAbstractSocket::SocketError e)
   {
     LOG_LOG_LOCATION (logger_, warning, "socket error: " << qPrintable (socket_->errorString ()));
+    if (QAbstractSocket::TemporaryError != e) retry_.failed (clock_.elapsed ());
     switch (e)
       {
       case QAbstractSocket::RemoteHostClosedError:
@@ -126,7 +130,8 @@ public:
         break;
 
       default:
-        spots_.clear ();
+        // IC8TEM-Claude (22/12, voce 522, log di IW2DNI del 19/12): niente spots_.clear (), con il DNS giu' gli spot in
+        // coda si perdevano a ogni tentativo; partono quando la rete torna (al massimo MAX_PENDING_SPOTS)
         Q_EMIT self_->errorOccurred (socket_->errorString ());
         break;
       }
@@ -157,6 +162,8 @@ public:
     connect (socket_.data (), static_cast<void (QAbstractSocket::*) (QAbstractSocket::SocketError)> (&QAbstractSocket::error), this, &PSKReporter::impl::handle_socket_error);
 #endif
 
+    connect (socket_.data (), &QAbstractSocket::connected, this, [this] () {retry_.reset ();});
+
     // use this for pseudo connection with UDP, allows us to use
     // QIODevice::write() instead of QUDPSocket::writeDatagram()
     socket_->connectToHost (options_.destination_host, options_.destination_port,
@@ -184,6 +191,7 @@ public:
       }
     descriptor_timer_.stop ();
     report_timer_.stop ();
+    retry_.reset ();
   }
 
   void send_report (bool send_residue = false);
@@ -192,9 +200,7 @@ public:
 
   bool flushing ()
   {
-    bool flush =  FLUSH_INTERVAL && !(++flush_counter_ % FLUSH_INTERVAL);
-    LOG_LOG_LOCATION (logger_, trace, "flush: " << flush);
-    return flush;
+    return FLUSH_INTERVAL && !(++flush_counter_ % FLUSH_INTERVAL);
   }
 
   QList<QDateTime> eclipseDates;
@@ -213,6 +219,10 @@ public:
   QString rx_ant_;
   QString rigInformation_;
   QQueue<PSKReporterIPFIX::Spot> spots_;
+  int repeated_ {0};   // voce 522: dall'ultimo invio, per la riga del registro
+  int dropped_ {0};
+  PSKReporterRules::Retry retry_;
+  QElapsedTimer clock_;
   QTimer report_timer_;
   QTimer descriptor_timer_;
 };
@@ -274,10 +284,18 @@ void PSKReporter::impl::eclipse_load(QString eclipse_file)
 
 void PSKReporter::impl::send_report (bool send_residue)
 {
-  LOG_LOG_LOCATION (logger_, trace, "sending residue: " << send_residue);
   check_connection ();
   if (!socket_ || QAbstractSocket::ConnectedState != socket_->state ())
     {
+      if (!spots_.isEmpty ()) LOG_LOG_LOCATION (logger_, debug, "collegamento non pronto, " << spots_.size () << " spot in attesa");
+      return;
+    }
+
+  // IC8TEM-Claude (22/12, voce 670): senza il nominativo di chi riceve uno spot non serve: aspetta in coda setLocalStation.
+  // Il limite e' per chi il nominativo non l'ha mai scritto
+  if (rx_call_.isEmpty ())
+    {
+      while (spots_.size () > MAX_PENDING_SPOTS / 4) spots_.dequeue ();
       return;
     }
 
@@ -317,13 +335,39 @@ void PSKReporter::impl::send_report (bool send_residue)
                             )
     , max_payload_bytes);
 
+  int bytes {0};
+  int sent {0};
+  int sent_spots {0};
   for (auto const& packet : packets)
     {
       Q_ASSERT (packet.payload.size () <= max_payload_bytes);
-      socket_->write (packet.payload);
+      if (socket_->write (packet.payload) != packet.payload.size ()) break;
+      ++sent;
+      sent_spots += packet.spot_count;
       sequence_number_ += packet.spot_count;
-      LOG_LOG_LOCATION (logger_, debug, "sent packet bytes: " << packet.payload.size () << " spots: " << packet.spot_count);
+      bytes += packet.payload.size ();
     }
+  if (sent == packets.size ()) Q_EMIT self_->networkOk ();
+  else
+    {
+      // IC8TEM-Claude (22/12, voce 522, revisione): in UDP il collegamento resta «aperto» anche con la rete staccata e
+      // nessun segnale lo dice: si vede solo qui. Gli spot non partiti tornano in testa alla coda. Se il primo pacchetto
+      // non parte si riapre dopo l'attesa; se ne sono partiti alcuni e' pieno il buffer (8 KB su Windows 7, coda lunga
+      // dopo ore senza rete): si continua fra poco
+      for (int i = spots.size () - 1; i >= sent_spots; --i) spots_.prepend (spots[i]);
+      spots.erase (spots.begin () + sent_spots, spots.end ());
+      if (sent) QTimer::singleShot (200, this, [this] {send_report (true);});
+      else
+        {
+          LOG_LOG_LOCATION (logger_, warning, "invio non riuscito, " << spots_.size () << " spot in attesa: " << qPrintable (socket_->errorString ()));
+          retry_.failed (clock_.elapsed ());
+          socket_->abort ();
+          return;
+        }
+    }
+  // IC8TEM-Claude (22/12, voce 522): una riga per invio (prima una per spot sentito e una per pacchetto)
+  LOG_LOG_LOCATION (logger_, debug, PSKReporterRules::sentLine (spots, sent, bytes, repeated_, dropped_).toStdString ());
+  repeated_ = dropped_ = 0;
 }
 
 PSKReporter::PSKReporter (Options const& options)
@@ -341,7 +385,13 @@ PSKReporter::~PSKReporter ()
 void PSKReporter::reconnect ()
 {
   LOG_LOG_LOCATION (m_->logger_, trace, "");
+  m_->retry_.reset ();
   m_->reconnect ();
+}
+
+void PSKReporter::retryNow ()
+{
+  m_->retry_.reset ();
 }
 
 bool PSKReporter::eclipse_active(QDateTime now)
@@ -351,11 +401,20 @@ bool PSKReporter::eclipse_active(QDateTime now)
 
 void PSKReporter::setLocalStation (QString const& call, QString const& gridSquare, QString const& antenna, QString const& rigInformation)
 {
-  LOG_LOG_LOCATION (m_->logger_, trace, "call: " << qPrintable (call) << " grid: " << qPrintable (gridSquare) << " ant: " << qPrintable (antenna));
   m_->check_connection ();
   if (call != m_->rx_call_ || gridSquare != m_->rx_grid_ || antenna != m_->rx_ant_ || rigInformation != m_->rigInformation_)
     {
-      LOG_LOG_LOCATION (m_->logger_, trace, "updating information");
+      LOG_LOG_LOCATION (m_->logger_, trace, "updating information, call: " << qPrintable (call) << " grid: " << qPrintable (gridSquare) << " ant: " << qPrintable (antenna));
+      // IC8TEM-Claude (22/12, voce 522): gli spot in coda li ha sentiti la stazione di prima, e nominativo e locatore vanno
+      // una volta per pacchetto. Senza rete ora la coda resta: partono coi dati giusti o non partono
+      if ((call != m_->rx_call_ || gridSquare != m_->rx_grid_) && !m_->rx_call_.isEmpty () && !m_->spots_.isEmpty ())
+        {
+          m_->send_report (true);
+          if (!m_->spots_.isEmpty ())
+            LOG_LOG_LOCATION (m_->logger_, warning, m_->spots_.size () << " spot di " << qPrintable (m_->rx_call_) << ' '
+                              << qPrintable (m_->rx_grid_) << " non mandati: stazione cambiata prima che partissero");
+          m_->spots_.clear ();
+        }
       m_->rx_call_ = call;
       m_->rx_grid_ = gridSquare;
       m_->rx_ant_ = antenna;
@@ -366,7 +425,6 @@ void PSKReporter::setLocalStation (QString const& call, QString const& gridSquar
 bool PSKReporter::addRemoteStation (QString const& call, QString const& grid, Radio::Frequency freq
                                      , QString const& mode, int snr, QDateTime qSpotTime)
 {
-  LOG_LOG_LOCATION (m_->logger_, trace, "call: " << qPrintable (call) << " grid: " << qPrintable (grid) << " freq: " << freq << " mode: " << qPrintable (mode) << " snr: " << snr);
   // IC8TEM-Claude (9/12, voce 12): con --test-mode niente spot a PSK Reporter (ne' collegamento)
   if (QStandardPaths::isTestModeEnabled ()) return false;
   m_->check_connection ();
@@ -399,6 +457,7 @@ bool PSKReporter::addRemoteStation (QString const& call, QString const& grid, Ra
     }
   else
     {
+      ++m_->repeated_;
 #ifdef DEBUGPSK
       removed++;
       if (fs.is_open()) fs << "Removing " << call << " " << time(NULL) << " reduction=" << removed/(double)added*100 << "%" << std::endl;
@@ -409,6 +468,8 @@ bool PSKReporter::addRemoteStation (QString const& call, QString const& grid, Ra
   while (m_->spots_.size () > MAX_PENDING_SPOTS)
     {
       m_->spots_.dequeue ();
+      // IC8TEM-Claude (22/12, voce 522): senza rete la coda resta piena per ore: si avvisa la prima volta, poi si conta
+      if (m_->dropped_++) continue;
       accepted = false;
       LOG_LOG_LOCATION (m_->logger_, warning, "PSKReporter pending spot queue exceeded " << MAX_PENDING_SPOTS << "; dropped oldest spot");
     }
@@ -424,7 +485,6 @@ bool PSKReporter::addRemoteStation (QString const& call, QString const& grid, Ra
 
 void PSKReporter::sendReport (bool last)
 {
-  LOG_LOG_LOCATION (m_->logger_, trace, "last: " << last);
   if (QStandardPaths::isTestModeEnabled ()) return;   // IC8TEM-Claude (9/12, voce 12): --test-mode, niente spot
   m_->check_connection ();
   if (m_->socket_ && QAbstractSocket::ConnectedState == m_->socket_->state ())

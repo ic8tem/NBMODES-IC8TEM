@@ -7,6 +7,7 @@
 #include <QTemporaryDir>
 
 #include "widgets/astro.h"
+#include "widgets/nbm_eme_trx.hpp"
 #include "widgets/itoneAndicw.h"
 
 int volatile itone[MAX_NUM_SYMBOLS] {};
@@ -163,7 +164,64 @@ private slots:
   void doppler_jpl_matches_analytic_fallback ();
   void rig_step_rounding_is_symmetric ();
   void cfom_echo_offset_after_rig_rounding ();
+  void blank_dx_grid_has_no_doppler ();
+  void tx_shift_checkbox_selects_method ();
+  void noise_temperature_per_band ();
 };
+
+// IC8TEM-Claude (22/12, voce 558): senza locatore DX il Doppler del DX e' zero anche quando non si scrive azel.dat
+void TestAstro::blank_dx_grid_has_no_doppler ()
+{
+  auto r = mshv_reference[3];   // 10 GHz: lo sbaglio era di migliaia di Hz
+  auto const with_grid = nbm_doppler (r);
+  QVERIFY (qAbs (with_grid.dop) > 1000);
+  r.hisgrid = "      ";
+  auto const blank = nbm_doppler (r);
+  QCOMPARE (blank.result, 0);
+  QCOMPARE (blank.dop, 0);
+  QCOMPARE (blank.dop00, with_grid.dop00);
+  r.hisgrid = "";
+  QCOMPARE (nbm_doppler (r).dop, 0);
+}
+
+// voce 558: con «No Doppler» la spunta Tx Shift vale subito, senza ripremere il pulsante
+void TestAstro::tx_shift_checkbox_selects_method ()
+{
+  QTemporaryDir directory;
+  QVERIFY (directory.isValid ());
+  QSettings settings {directory.filePath ("settings.ini"), QSettings::IniFormat};
+  settings.setValue ("Astro/DopplerTracking", true);
+  Astro window {&settings, nullptr};
+  auto const shift = window.findChild<QCheckBox *> ("cbEnableShift");
+  QVERIFY (shift);
+  int updates = 0;
+  connect (&window, &Astro::tracking_update, this, [&updates] {++updates;});
+  QCOMPARE (window.DopplerMethod (), 0);
+  shift->setChecked (true);
+  QCOMPARE (window.DopplerMethod (), 10);
+  QVERIFY (window.doppler_tracking ());
+  QCOMPARE (updates, 1);
+  shift->setChecked (false);
+  QCOMPARE (window.DopplerMethod (), 0);
+  QCOMPARE (updates, 2);
+  window.selectOwnEcho ();        // con un metodo Doppler scelto la spunta non lo cambia
+  shift->setChecked (true);
+  QCOMPARE (window.DopplerMethod (), 3);
+  disconnect (&window, nullptr, this, nullptr);
+}
+
+// voce 558: la temperatura di rumore scritta dall'operatore si legge, e i valori di serie sono unici
+void TestAstro::noise_temperature_per_band ()
+{
+  QTemporaryDir directory;
+  QVERIFY (directory.isValid ());
+  QSettings settings {directory.filePath ("settings.ini"), QSettings::IniFormat};
+  QCOMPARE (nbm::emetrx::value (&settings, "144"), 80.0);
+  QCOMPARE (nbm::emetrx::value (&settings, "432"), 60.0);
+  QCOMPARE (nbm::emetrx::value (&settings, "1296"), 40.0);
+  settings.setValue (nbm::emetrx::key ("432"), 95.0);
+  QCOMPARE (nbm::emetrx::value (&settings, "432"), 95.0);
+}
 
 void TestAstro::restores_visible_position ()
 {

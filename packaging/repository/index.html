@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- NBMODES-IC8TEM - pagina dei repository Linux (voce 552). @BASE@, @VERSIONE@ e @IMPRONTA@ li mette
+     .github/workflows/nbmodes-carica-release.yml (job «repository»). -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NBMODES-IC8TEM - repository Linux</title>
+<style>
+  body {font-family: system-ui, sans-serif; max-width: 52rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #1d2733}
+  pre {background: #f1f4f7; padding: .8rem; overflow-x: auto; border-radius: 4px}
+  code {font-size: .95em}
+  h2 {margin-top: 2.2rem; border-bottom: 1px solid #d5dde5}
+</style>
+</head>
+<body>
+<h1>NBMODES-IC8TEM - repository Linux</h1>
+<p>Versione nel repository / version in the repository: <b>@VERSIONE@</b><br>
+Impronta della chiave / key fingerprint: <code>@IMPRONTA@</code></p>
+<p>Si fa una volta sola; poi gli aggiornamenti arrivano dal gestore aggiornamenti della distribuzione.
+Il manuale (capitolo Linux) spiega tutto passo passo.<br>
+Do it once; then updates arrive from your distribution's update manager. The manual (Linux chapter) explains every step.</p>
+
+<h2>Ubuntu, Linux Mint, Debian (apt)</h2>
+<pre><code>sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL @BASE@/apt/nbmodes-ic8tem.gpg | sudo tee /etc/apt/keyrings/nbmodes-ic8tem.gpg &gt; /dev/null
+printf 'Types: deb\nURIs: @BASE@/apt\nSuites: stable\nComponents: main\nArchitectures: amd64\nSigned-By: /etc/apt/keyrings/nbmodes-ic8tem.gpg\n' | sudo tee /etc/apt/sources.list.d/nbmodes-ic8tem.sources
+sudo apt update
+sudo apt install nbmodes-ic8tem</code></pre>
+
+<h2>Arch Linux, Manjaro, EndeavourOS (pacman)</h2>
+<pre><code>curl -fsSL @BASE@/apt/nbmodes-ic8tem.asc | sudo pacman-key --add -
+sudo pacman-key --lsign-key @IMPRONTA@
+printf '\n[nbmodes-ic8tem]\nSigLevel = Required DatabaseRequired\nServer = @BASE@/arch/$arch\n' | sudo tee -a /etc/pacman.conf
+sudo pacman -Syu nbmodes-ic8tem</code></pre>
+
+<h2>AppImage</h2>
+<p>L'AppImage si aggiorna con AppImageUpdate o Gear Lever. / Update the AppImage with AppImageUpdate or Gear Lever.</p>
+
+<p><a href="https://github.com/ic8tem/NBMODES-IC8TEM/releases/latest">Release su GitHub / GitHub releases</a></p>
+</body>
+</html>

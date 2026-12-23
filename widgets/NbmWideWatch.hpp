@@ -45,7 +45,7 @@ namespace nbm
     // IC8TEM-Claude (10/12, voce 115): canali che l'SDR non riceve (SdrAudioInput::wideBand): riquadro rosso con
     // quali e perche', invece di saltarli in silenzio
     // voce 380: tciCenter = sorgente TCI (il centro e' il DDS della radio): il consiglio dice di spostare il DDS
-    void setBandCheck (QList<int> const& outOfBand, double loRfHz, double hiRfHz, bool tciCenter = false);
+    void setBandCheck (QList<int> const& outOfBand, double loRfHz, double hiRfHz, int centre = 0);   // centre: nbm::wide::CentreBy
     QString bandWarning () const;
     // IC8TEM-Claude (11/12, voce 13): stato del flusso I/Q (SdrAudioInput::streamHealth, codici nbm::tciiq::Cause):
     // riga gialla sotto le frequenze finche' la correzione automatica lavora, rossa se ha finito i tentativi
@@ -143,6 +143,7 @@ namespace nbm
     QList<QStringList> explicit_;           // modi scritti nell'elenco (vuoti = modo della finestra)
     QVector<Lane> lanes_;
     QQueue<Job> jobs_;
+    bool curLost_ {false};   // voce 713: periodo in corso non decodificato da MSHV
     int skipped_ {0};
     int current_ {-1};
     QPointer<MshvEngine> engine_;

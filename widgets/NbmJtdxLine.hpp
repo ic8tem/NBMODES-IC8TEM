@@ -3,7 +3,8 @@
 // lo stile di jtdx»): riga di decodifica come JTDX.
 //   - un solo spazio fra livello del segnale e DT, e uno solo dopo il segno del modo (~, +, #...);
 //   - dopo il messaggio: un carattere di controllo (sfondo = colore della notifica, dentro il pallino LoTW),
-//     poi il paese DXCC, poi la sigla a priori (a1..a9, q.., d, (L)) che WSJT-X scrive in fondo al messaggio.
+//     poi la marca del filtro a priori ([PSK], [BYP]…, voce 646), se c'e', e il paese DXCC, poi la sigla a priori
+//     (a1..a9, q.., d, (L)) che WSJT-X scrive in fondo al messaggio.
 // La riga resta divisa dal separatore (nbsp) fra messaggio e aggiunte, come prima: il doppio clic legge solo la
 // parte prima del separatore. La riga compattata si riallarga con expand () prima di essere letta a colonne
 // fisse (DecodedText). Funzioni pure, provate da test_nbm_jtdx_line.

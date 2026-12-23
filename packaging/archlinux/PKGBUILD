@@ -10,7 +10,7 @@
 # Versione mostrata dal programma: NBM_VERSION (di serie = pkgver), per le compilazioni di prova.
 
 pkgname=nbmodes-ic8tem
-pkgver=1.12.0
+pkgver=1.13.0
 pkgrel=1
 pkgdesc="NBMODES-IC8TEM: narrow band digital modes for amateur radio (VHF/UHF, meteor scatter), based on WSJT-X"
 arch=('x86_64')
@@ -31,6 +31,8 @@ source=("$pkgname-$pkgver.tar.gz::https://github.com/ic8tem/NBMODES-IC8TEM/archi
         "nbmodes.sh" "LEGGIMI-portatile.txt" "qt5-build.sh")
 sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
 _prefix=/opt/nbmodes-ic8tem
+# voce 706: INTERRUTTORE DI QMAP. Per fare il pacchetto senza QMAP scrivere ON: basta questa riga
+_skip_qmap=OFF
 
 build() {
   # Qt 5.15 propria: gia' pronta in NBM_QT5_PREFIX (la CI la tiene in cache) oppure compilata qui (1-2 ore)
@@ -65,10 +67,11 @@ build() {
     -DWSJT_GENERATE_DOCS=OFF \
     -DWSJT_SKIP_MANPAGES=ON \
     -DWSJT_BUILD_UTILS=OFF \
-    -DWSJT_SKIP_QMAP=ON \
     -DWSJT_SKIP_BUNDLE_FIXUP=ON \
+    -DWSJT_SKIP_QMAP="$_skip_qmap" \
     -DNBM_WERROR=OFF
-  cmake --build build
+  # se non si compila riprova senza QMAP, cosi' NBMODES esce lo stesso
+  bash "$src/.github/scripts/compila-qmap.sh" build cmake
 }
 
 package() {
@@ -85,9 +88,17 @@ package() {
   find "$pkgdir$_prefix/qt5/lib" \( -name '*.prl' -o -name '*.la' -o -name '*.a' \) -delete
   printf '[Paths]\nPrefix = ../qt5\n' > "$pkgdir$_prefix/bin/qt.conf"
   DESTDIR="$pkgdir" cmake --install build
+  # voce 706: MAP65 e QMAP accanto a nbmodes, dove li cerca la finestra «MAP65 / QMAP dall'SDR»
+  # senza MAP65 ci si ferma; senza QMAP il pacchetto esce lo stesso (interruttore, oppure ripiego di compila-qmap.sh)
+  [ -x "$pkgdir$_prefix/bin/map65" ] || { echo "manca map65 nel pacchetto" >&2; return 1; }
+  [ -x "$pkgdir$_prefix/bin/qmap" ] || echo "::warning::pacchetto senza QMAP"
   # niente intestazioni e librerie statiche di Hamlib nel pacchetto
   rm -rf "$pkgdir$_prefix/include" "$pkgdir$_prefix/lib/pkgconfig" "$pkgdir$_prefix/share/aclocal"
   find "$pkgdir$_prefix/lib" -name '*.la' -delete
+  # IC8TEM-Claude (22/12, voce 557, note di IK0NHT): regola udev dell'IC-7610 ([USB 2], 0c26:0029) attiva col pacchetto:
+  # prima era solo fra i documenti e un utente normale non vedeva la radio finche' non la copiava a mano (ARM: non c'e')
+  local _regola="$pkgdir$_prefix/share/doc/wsjtx/drivers/99-icom-ic7610-d3xx.rules"
+  [ -f "$_regola" ] && install -Dm644 "$_regola" "$pkgdir/usr/lib/udev/rules.d/99-icom-ic7610-d3xx.rules"
   install -d "$pkgdir/usr/bin"
   ln -s "$_prefix/bin/nbmodes" "$pkgdir/usr/bin/nbmodes"
   install -Dm644 /dev/stdin "$pkgdir/usr/share/applications/nbmodes-ic8tem.desktop" <<EOF

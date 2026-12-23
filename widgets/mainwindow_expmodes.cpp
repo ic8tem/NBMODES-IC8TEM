@@ -117,7 +117,7 @@ bool MainWindow::nbmExpModeAllowed (QString const& mode)
       LOG_INFO ("Modo " << mode.toStdString () << " non ancora collaudato e bloccato: cambio chiesto da un programma "
                 "o da un automatismo, si resta in " << m_mode.toStdString ());
     }
-  statusBar ()->showMessage (tr ("%1 is not yet tested on the air and is off: you can enable it from the Mode menu "
+  nbmRefuse (tr ("%1 is not yet tested on the air and is off: you can enable it from the Mode menu "
                                  "or in Settings > General").arg (mode), 10000);
   return false;
 }

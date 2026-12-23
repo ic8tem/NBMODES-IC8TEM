@@ -1,5 +1,6 @@
 #include "DecodeOutputPlan.hpp"
 #include "NbmCallLists.hpp"
+#include "logbook/NbmTerritory.hpp"
 #include "widgets/NbmTxLogIndex.hpp"
 
 #include "MessageFilter.hpp"
@@ -20,6 +21,12 @@ namespace
   // Matches a standalone signal report token, e.g. " R-10"; shared by right-window
   // routing and the competing-Fox alert so the two rules cannot drift.
   QRegularExpression const fox_report_regexp {" R\\W\\d"};
+  // IC8TEM-Claude (22/12, voce 550): espressioni compilate una volta sola (prima 2-4 nuove per ogni riga decodificata)
+  QRegularExpression const two_portable_regexp {"(\\w+)/P (\\w+)/P "};
+  QRegularExpression const two_rover_regexp {"(\\w+)/R (\\w+)/R "};
+  QRegularExpression const hash_call_regexp {"<[^<>]*>"};
+  QRegularExpression const eight_letters_regexp {"\\w\\w\\w\\w\\w\\w\\w\\w"};
+  QRegularExpression const six_digits_regexp {"\\d\\d\\d \\d\\d\\d"};
 
   void appendAction(QVector<Action>& actions, ActionKind kind, QString text = QString {})
   {
@@ -55,8 +62,8 @@ namespace
     // impossibile: scartiamo solo se resta almeno un «<...>».
     bool const suspiciousLowSnr = SpecOp::NONE == context.specOp && decoded.snr() < -12
       && ((message.contains("> <") && message.contains("<...>"))
-          || message.contains(QRegularExpression {"(\\w+)/P (\\w+)/P "})
-          || message.contains(QRegularExpression {"(\\w+)/R (\\w+)/R "})
+          || message.contains(two_portable_regexp)
+          || message.contains(two_rover_regexp)
           || (message.contains("/R ") && message.contains("?"))
           || (message.contains(";") && message.contains(" R ")));
     if (earlyMode && (duplicate || suspiciousLowSnr)) {
@@ -68,21 +75,22 @@ namespace
     // «<DL50SANTA> <7O73T> -10» con i due hash risolti spariva ancora per la regola delle 8 lettere di fila:
     // i nominativi composti fra < > sono lunghi per natura. Solo per quella regola togliamo quello che sta
     // fra < > quando ci sono due hash («> <») e nessuno è irrisolto («<...>»).
+    // voce 550: la forma serve solo alla regola «Riduci le false decodifiche» in FT8, sotto
+    bool const reduceActive = SpecOp::NONE == context.specOp && context.reduceFalseDecodes && context.mode == "FT8";
+    if (!reduceActive) return false;
     QString shapeText = message;
     if (message.contains("> <") && !message.contains("<...>"))
-      shapeText.remove(QRegularExpression {"<[^<>]*>"});
+      shapeText.remove(hash_call_regexp);
     bool const suspiciousShape = (message.contains("/P ") && message.contains(" R "))
       || (message.contains(";") && message.contains("/R "))
       || (message.contains(";") && message.contains("/P "))
       || (message.contains("<...>") && message.contains(" R "))
       || (message.contains("<...>") && message.contains("/P "))
       || (message.contains("<...>") && message.contains(";"))
-      || shapeText.contains(QRegularExpression {"\\w\\w\\w\\w\\w\\w\\w\\w"})
-      || message.contains(QRegularExpression {"\\d\\d\\d \\d\\d\\d"})
+      || shapeText.contains(eight_letters_regexp)
+      || message.contains(six_digits_regexp)
       || message.contains("3.") || message.contains("2.");
-    bool const reduceFalseDecode = SpecOp::NONE == context.specOp && context.reduceFalseDecodes
-      && context.mode == "FT8"
-      && ((suspiciousShape && decoded.snr() < -15)
+    bool const reduceFalseDecode = ((suspiciousShape && decoded.snr() < -15)
           || ((message.contains("/R ") || message.contains(" R ")) && decoded.snr() < -18)
           || ((message.contains("<...>") || message.contains(";")
                || message.contains("? a") || message.contains("/R ")
@@ -127,11 +135,6 @@ namespace
     averaged = count >= 2;
   }
 
-  bool shouldResetScores(DecodeOutputPlan::KeywordFilterContext const& context)
-  {
-    return context.pounce && isScoringAutoRespondPolicy (context.respondPolicy);
-  }
-
   bool hiddenByGeographyOrWorkedBefore(
     DecodeOutputPlan::VisibilityFilterContext const& context,
     QString const& deCall, QString const& deGrid)
@@ -143,14 +146,15 @@ namespace
       || (context.hideTerritory4 && !context.territory4.isEmpty());
     if (usesTerritory && context.countryName) {
       auto const countryName = context.countryName(deCall);
+      auto const fullName = context.countryFullName ? context.countryFullName(deCall) : QString {};
       if (context.hideTerritory1 && !context.territory1.isEmpty()
-          && countryName.contains(context.territory1)) return true;
+          && nbm::territoryMatches (context.territory1, countryName, fullName)) return true;
       if (context.hideTerritory2 && !context.territory2.isEmpty()
-          && countryName.contains(context.territory2)) return true;
+          && nbm::territoryMatches (context.territory2, countryName, fullName)) return true;
       if (context.hideTerritory3 && !context.territory3.isEmpty()
-          && countryName.contains(context.territory3)) return true;
+          && nbm::territoryMatches (context.territory3, countryName, fullName)) return true;
       if (context.hideTerritory4 && !context.territory4.isEmpty()
-          && countryName.contains(context.territory4)) return true;
+          && nbm::territoryMatches (context.territory4, countryName, fullName)) return true;
     }
     if (context.hideWorkedBefore && context.workedBeforeOnBand
         && context.workedBeforeOnBand(deCall, deGrid)) return true;
@@ -307,6 +311,27 @@ namespace DecodeOutputPlan
     return decision;
   }
 
+  // la parola che decide con «guarda solo il nominativo di chi chiama». IC8TEM-Claude (22/12, voce 617): il mittente lo legge
+  // DecodedText, come nel resto del programma. Prima qui si contavano colonne e parole, e usciva «POTA» da «CQ POTA W1AW FN31»,
+  // il locatore dai CQ in Q65 e FST4 da 60 s in su (ora di 4 cifre: il messaggio comincia due colonne prima) e «579» da
+  // «TU; K1ABC W9XYZ 579 PA». Da un testo libero puo' uscire una parola qualunque («73» da «TNX 73 GL»), come prima
+  static QString callerWord(DecodedText const& message)
+  {
+    QString call;
+    QString grid;
+    message.deCallAndGrid(call, grid);
+    return call;
+  }
+
+  bool alwaysPasses(DecodedText const& message, KeywordFilterContext const& context)
+  {
+    if (!context.alwaysPass || context.specOp != SpecOp::NONE) return false;
+    QString const text = message.string().replace("<", "").replace(">", "");
+    return context.filterBySecondWord
+      ? MessageFilter::startsWithAny(callerWord(message), context.passKeywords)
+      : MessageFilter::containsAny(text, context.passKeywords);
+  }
+
   KeywordFilterDecision decideKeywordFilter(DecodedText const& message,
                                             KeywordFilterContext const& context)
   {
@@ -315,34 +340,19 @@ namespace DecodeOutputPlan
     QString const text = message.string().replace("<", "").replace(">", "");
 
     QString selectedWord;
-    bool passMatch = false;
     bool blacklistMatch = false;
     bool whitelistMiss = false;
     if (context.filterBySecondWord) {
-      int const payloadOffset = context.mode == "FT8" || context.mode == "FT4"
-        || context.mode == "Q65" || context.mode == "FST4" ? 24 : 22;
-      auto const words = text.mid(payloadOffset).split(" ", SkipEmptyParts);
-      if (words.size() < 2) {
-        selectedWord = "___";
-      } else if (words[1].length() == 2
-                 && words[1].contains(QRegularExpression {"\\w\\w"})) {
-        selectedWord = words.size() > 2 ? words[2] : "___";
-      } else if (text.contains(";")) {
-        selectedWord = words.size() > 3 ? words[3] : "___";
-      } else {
-        selectedWord = words[1];
-      }
-      passMatch = MessageFilter::startsWithAny(selectedWord, context.passKeywords);
+      selectedWord = callerWord(message);
       blacklistMatch = MessageFilter::startsWithAny(selectedWord, context.blacklistKeywords);
       whitelistMiss = !MessageFilter::startsWithAny(selectedWord, context.whitelistKeywords);
     } else {
-      passMatch = MessageFilter::containsAny(text, context.passKeywords);
       blacklistMatch = MessageFilter::containsAny(text, context.blacklistKeywords);
       whitelistMiss = !MessageFilter::containsAny(text, context.whitelistKeywords);
     }
     decision.selectedWord = selectedWord;
 
-    decision.alwaysPassed = context.specOp == SpecOp::NONE && context.alwaysPass && passMatch;
+    decision.alwaysPassed = alwaysPasses(message, context);
     if (decision.alwaysPassed) return decision;
 
     bool rejectedByList = false;
@@ -357,13 +367,35 @@ namespace DecodeOutputPlan
     }
     if (rejectedByList) {
       if (!context.bypass) decision.filtered = true;
-      if (!context.waitAndPounceOnly && !context.bypass) {
+      // voce 684: qui si azzeravano i punteggi del W&P («CQ: Max Dist»...) e vinceva una stazione peggiore di quella gia'
+      // trovata. Non serve: col Bypass la parola chiave non conta, senza la riga e' «filtered» e il W&P non la sceglie
+      bool const seesAll = context.waitAndPounceOnly || context.bypass;
+      if (!seesAll && !context.alwaysShown) {   // voce 616: la riga per me o del DX in corso continua, «filtered»
         decision.continueProcessing = false;
         return decision;
       }
-      if (shouldResetScores(context)) decision.resetPounceScores = true;
     }
     return decision;
+  }
+
+  bool freeTextWithoutSender(DecodedText const& message)
+  {
+    if (classifyMessageKind (message) != MessageKind::FreeText) return false;
+    // il testo libero non puo' contenere «<»: «<PA9XYZ> DL1TST/P R-12» non e' standard, ma dice chi parla
+    if (message.message0 ().contains ('<')) return false;
+    if (!message.isLowConfidence ()) return true;
+    // il «?» della colonna 37 resta nel testo e basta lui a renderlo non standard: si rilegge la riga senza. Non si
+    // guarda la forma delle parole, perche' anche «100W» e «2M» somigliano a un nominativo («TNX 100W 73»)
+    QString line = message.string ();
+    line.replace (line.lastIndexOf ('?'), 1, ' ');
+    return classifyMessageKind (DecodedText {line}) == MessageKind::FreeText;
+  }
+
+  bool withoutAutomaticAnswer(DecodedText const& message, bool filtered, bool ignored)
+  {
+    if (!filtered && !ignored) return false;
+    static QRegularExpression const continuesQso {QStringLiteral ("^(?:R|RO|R[-+]\\d+|RRR|RR73|73)$")};
+    return !continuesQso.match (parseDecodedMessage (message.message ()).exchange).hasMatch ();
   }
 
   MessageKind classifyMessageKind(DecodedText const& message)

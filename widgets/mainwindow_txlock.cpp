@@ -107,7 +107,7 @@ bool MainWindow::nbmTxLockOk ()
         {
           LOG_WARN ("TX BLOCCATA DA ISTANZA «" << who.toStdString () << "» (gruppo «" << m_nbmTxLockGroup.toStdString ()
                     << "», PID " << out.owner << ", ultimo battito " << out.ageTicks * 100 << " ms fa)");
-          statusBar ()->showMessage (tr ("Tx blocked: the instance “%1” of the lock group “%2” is transmitting. "
+          nbmRefuse (tr ("Tx blocked: the instance “%1” of the lock group “%2” is transmitting. "
                                          "Tx starts when it ends, if still in time, otherwise in the next Tx period.")
                                      .arg (who, m_nbmTxLockGroup), 8000);
         }
@@ -145,7 +145,7 @@ void MainWindow::nbmTxLockTick ()
       LOG_WARN ("TX BLOCCATA DA ISTANZA: il gruppo «" << m_nbmTxLockGroup.toStdString ()
                 << "» e' passato a un'altra istanza durante la TX (questa era ferma da oltre "
                 << nbm::txlock::kExpireTicks / 10 << " s): TX fermata");
-      statusBar ()->showMessage (tr ("Tx stopped: another instance of the lock group “%1” took over while this one was stuck.")
+      nbmRefuse (tr ("Tx stopped: another instance of the lock group “%1” took over while this one was stuck.")
                                  .arg (m_nbmTxLockGroup), 10000);
       m_nbmTxLockIdleSinceMs = 0;
       if (!m_nbmTxLockFake && (g_iptt == 1 || m_transmitting || m_tune)) on_stopTxButton_clicked ();

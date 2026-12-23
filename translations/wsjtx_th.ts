@@ -1563,12 +1563,12 @@
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>แอดเดรสและพอร์ตของเซิร์ฟเวอร์ TCI สำหรับการกำหนดค่านี้
+        <translation>แอดเดรสและพอร์ตของเซิร์ฟเวอร์ TCI สำหรับโปรไฟล์นี้
 ว่าง = localhost:40001
 ExpertSDR3 / SunSDR: พอร์ต 40001; Thetis: พอร์ต 50001
 เพิ่ม #2 เพื่อใช้เครื่องรับที่สอง (เช่น localhost:40001#2)
@@ -2364,6 +2364,10 @@ Reverted Hamlib will be used after restart</source>
         <source>QO-100</source>
         <translation>QO-100</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: ตัวถอดรหัสที่ 2 (N)</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -2811,6 +2815,10 @@ Error: %2 - %3</source>
         <location filename="../widgets/displaytext.cpp" line="205"/>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>สถานีที่เรียกฉัน คงไว้ให้เห็นขณะรายการเลื่อน: คลิกเพื่อแสดงบรรทัด ดับเบิลคลิกเพื่อตอบ</translation>
+    </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>บรรทัดนี้มาจากโปรไฟล์ที่ใช้ก่อนหน้า: ใช้เฉพาะคอลล์ไซน์ ไม่มีการส่งออกอากาศ</translation>
     </message>
 </context>
 <context>
@@ -5952,6 +5960,18 @@ Error: %2 - %3</source>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>คำสั่งของโหมด: Tx/Rx Hz, รายงาน, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>แสดงกล่องคำสั่งของมุมมองแบบย่อใต้ปุ่ม ช่องความถี่ RX จะสั้นลง</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>คลิกเพื่อแสดงคำสั่งที่นี่ ใต้ปุ่ม</translation>
+    </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="20"/>
         <source>NBMODES-IC8TEM</source>
@@ -9361,8 +9381,8 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>ซ่อนสัญญาณเรียกขานที่ไม่ได้อัปโหลดไป LoTW ภายในจำนวนวันที่กำหนดไว้ (การตั้งค่า › สี) สถานีที่เรียกคุณจะแสดงอยู่เสมอ</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>ซ่อนสัญญาณเรียกขานที่ไม่ได้อัปโหลดไป LoTW ภายในจำนวนวันที่กำหนดไว้ (การตั้งค่า › บันทึกและ LoTW) สถานีที่เรียกคุณจะแสดงอยู่เสมอ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -12624,8 +12644,8 @@ There is never an average between different pings or periods.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>หนึ่งรายการต่อบรรทัด: สัญญาณเรียกขาน (K1ABC) คำนำหน้าพร้อมดอกจัน (3Y*) เอนทิตี DXCC ในเครื่องหมายคำพูด ("Bouvet") หรือตัวระบุตำแหน่ง 4 ตัวอักษร (JN70) การถอดรหัสของรายการเหล่านี้จะได้สี Wanted หรือ DXpedition (การตั้งค่า › สี)</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>หนึ่งรายการต่อบรรทัด: สัญญาณเรียกขาน (K1ABC) คำนำหน้าพร้อมดอกจัน (3Y*) เอนทิตี DXCC ในเครื่องหมายคำพูด (&quot;Bouvet&quot;) หรือตัวระบุตำแหน่ง 4 ตัวอักษร (JN70) การถอดรหัสของรายการเหล่านี้จะได้การแจ้งเตือน Wanted หรือ DXpedition (การตั้งค่า › การแจ้งเตือน)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -16995,6 +17015,21 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <translation>RX: เฉพาะคาบที่ 2 (คู่)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: ทั้งสอง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: ที่ 1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: ที่ 2</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 และ FSK441: รับเฉพาะในคาบ T/R เดียวเมื่อไม่ได้ส่ง (พื้นที่หนาแน่น สถานีแรงที่ไม่ต้องการ) ในคาบที่ยกเว้นจะไม่ถอดรหัสอะไรเลย และจอแสดง MS จะแสดงคาบนั้นเป็นสีเทา คลิกที่จอแสดง MS เพื่อถอดรหัสคาบนั้นได้อยู่ดี เมื่อเปิดใช้ TX ลำดับ QSO เป็นตัวกำหนด และคาบของอีกสถานีจะถูกรับเสมอ จดจำแยกตามแต่ละโหมด</translation>
@@ -17218,6 +17253,308 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="217"/>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>ทรานสพอนเดอร์แบบกลับเฟส: ต้องส่ง uplink ใน LSB (ตั้ง การตั้งค่า › วิทยุ › โหมด เป็น “ไม่มี” และตั้ง VFO ส่งของวิทยุเป็น LSB/LSB-D) มิฉะนั้นโทน FT8 จะมาถึงกลับหัว</translation>
+    </message>
+    <message>
+        <source>Rename profile</source>
+        <translation>เปลี่ยนชื่อโปรไฟล์</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>โปรไฟล์ใหม่เป็นสำเนาของโปรไฟล์ที่ใช้งานอยู่</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>สลับไปใช้โปรไฟล์นี้เลย แล้วเลือกวิทยุและเสียงในการตั้งค่า</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>ชื่อต้องไม่มี / หรือ \</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>จูนเนอร์สายอากาศกำลังทำงาน: รอให้เสร็จก่อนเปลี่ยนโปรไฟล์</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>Multi Answer กำลังติดต่อกับบางสถานี: รอให้เสร็จหรือปิดก่อนเปลี่ยนโปรไฟล์</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>ปิด Hunt W&amp;P+ ก่อนเปลี่ยนโปรไฟล์</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>ปิดล็อกสัญญาณก่อนเปลี่ยนโปรไฟล์</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>กำลังนำเข้า QSO: รอให้เสร็จก่อนเปลี่ยนโปรไฟล์</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>ปิดหน้าต่างที่เปิดอยู่ก่อนเปลี่ยนโปรไฟล์</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>กำลังเปลี่ยนโปรไฟล์: %1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>กำลังตัดการเชื่อมต่อวิทยุและเสียง…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>กำลังเปิดโปรไฟล์…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>กำลังอ่านการตั้งค่า…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>กำลังเริ่มวิทยุและเสียง…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>โปรไฟล์: วิทยุ เสียง และการตั้งค่า</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>แต่ละโปรไฟล์มีวิทยุ เสียง และการตั้งค่าของตัวเอง รวมถึงสัญญาณเรียกขานและตัวระบุตำแหน่งของตัวเอง</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>ใช้งานอยู่</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>อินพุตเสียง</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>สลับไปใช้โปรไฟล์นี้</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>ใหม่…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>เปลี่ยนชื่อ…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>ลบโปรไฟล์ที่ใช้งานอยู่ไม่ได้: สลับไปใช้โปรไฟล์อื่นก่อน</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>เขียนไฟล์การตั้งค่าไม่ได้: ไม่มีการเปลี่ยนแปลง</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>ลบโปรไฟล์ %1 พร้อมวิทยุ เสียง และการตั้งค่าทั้งหมดหรือไม่?
+การลบนี้ย้อนกลับไม่ได้</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>ไม่มีโปรไฟล์ชื่อ %1 โปรแกรมเปิดโปรไฟล์ที่ใช้ล่าสุดแทน: %2</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>MAP65 หรือ QMAP ยังเปิดอยู่ แต่โปรไฟล์ %1 ไม่ได้ส่งสัญญาณไปให้</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>สัญญาณเรียกขานและตัวระบุตำแหน่ง</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>วิทยุ เสียง และการตั้งค่า</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>ใหม่, เปลี่ยนชื่อ, ลบ…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>วิทยุ เสียง และการตั้งค่า: %1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>โปรไฟล์: สัญญาณเรียกขานและตัวระบุตำแหน่ง หรือวิทยุ เสียง และการตั้งค่า; การถอดรหัสยังอยู่</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>โปรไฟล์</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>ชื่อโปรไฟล์</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>ค่า %1 รายการจะถูกใช้เมื่อเริ่ม NBMODES ครั้งถัดไป (รหัสผ่าน ตำแหน่งหน้าต่าง โปรไฟล์อื่น โฟลเดอร์ พอร์ตวิทยุ การ์ดเสียง สัญญาณเรียกขาน และตัวระบุตำแหน่งจะไม่ถูกแตะต้อง) ดำเนินการต่อหรือไม่?</translation>
+    </message>
+    <message>
+        <source>New profile</source>
+        <translation>โปรไฟล์ใหม่</translation>
+    </message>
+    <message>
+        <source>Edit profile</source>
+        <translation>แก้ไขโปรไฟล์</translation>
+    </message>
+    <message>
+        <source>Grid locator</source>
+        <translation>ตัวระบุตำแหน่ง</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>ป้อนชื่อ</translation>
+    </message>
+    <message>
+        <source>That name is already used.</source>
+        <translation>ชื่อนั้นถูกใช้แล้ว</translation>
+    </message>
+    <message>
+        <source>Enter a valid callsign.</source>
+        <translation>ป้อนสัญญาณเรียกขานที่ถูกต้อง</translation>
+    </message>
+    <message>
+        <source>Enter a grid locator like JN35 or JN35ab.</source>
+        <translation>ป้อนตัวระบุตำแหน่ง เช่น JN35 หรือ JN35ab</translation>
+    </message>
+    <message>
+        <source>Stop transmitting before changing profile</source>
+        <translation>หยุดส่งก่อนเปลี่ยนโปรไฟล์</translation>
+    </message>
+    <message>
+        <source>Turn off Enable Tx and Tune before changing profile</source>
+        <translation>ปิดทั้ง Enable Tx และจูนก่อนเปลี่ยนโปรไฟล์</translation>
+    </message>
+    <message>
+        <source>A QSO is in progress: finish it or clear the DX call before changing profile</source>
+        <translation>มี QSO กำลังดำเนินอยู่: ทำให้เสร็จหรือล้าง DX Call ก่อนเปลี่ยนโปรไฟล์</translation>
+    </message>
+    <message>
+        <source>Close the Log QSO window before changing profile</source>
+        <translation>ปิดหน้าต่างบันทึก QSO ก่อนเปลี่ยนโปรไฟล์</translation>
+    </message>
+    <message>
+        <source>Log the finished QSO before changing profile</source>
+        <translation>บันทึก QSO ที่เสร็จแล้วก่อนเปลี่ยนโปรไฟล์</translation>
+    </message>
+    <message>
+        <source>Profiles</source>
+        <translation>โปรไฟล์</translation>
+    </message>
+    <message>
+        <source>Your changes were not saved.</source>
+        <translation>ไม่ได้บันทึกการเปลี่ยนแปลงของคุณ</translation>
+    </message>
+    <message>
+        <source>Delete profile</source>
+        <translation>ลบโปรไฟล์</translation>
+    </message>
+    <message>
+        <source>Delete profile %1?</source>
+        <translation>ลบโปรไฟล์ %1 หรือไม่?</translation>
+    </message>
+    <message>
+        <source>Delete…</source>
+        <translation>ลบ…</translation>
+    </message>
+    <message>
+        <source>New profile…</source>
+        <translation>โปรไฟล์ใหม่…</translation>
+    </message>
+    <message>
+        <source>Edit this profile…</source>
+        <translation>แก้ไขโปรไฟล์นี้…</translation>
+    </message>
+    <message>
+        <source>Delete this profile…</source>
+        <translation>ลบโปรไฟล์นี้…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Fox ยังมี QSO ที่กำลังดำเนินอยู่: ทำให้เสร็จ หรือกด “รีเซ็ต” ก่อนเปลี่ยนโปรไฟล์</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>QSO บางรายการของโปรไฟล์นี้ยังรอส่งไปยัง Wavelog, QRZ.com หรือ Club Log: จะไม่ถูกส่ง แต่ยังอยู่ในล็อก</translation>
+    </message>
+    <message>
+        <source>Profile: %1</source>
+        <translation>โปรไฟล์: %1</translation>
+    </message>
+    <message>
+        <source>Profile 1</source>
+        <translation>โปรไฟล์ 1</translation>
+    </message>
+    <message>
+        <source>New profile: name, callsign and grid locator</source>
+        <translation>โปรไฟล์ใหม่: ชื่อ สัญญาณเรียกขาน และตัวระบุตำแหน่ง</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, การชดเชย AGC (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>การลดตัวเลือกสัญญาณ FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 มีและไม่มี (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>ตั้งแต่ 50 MHz ขึ้นไปด้วย (6 m, 4 m, 2 m ขึ้นไป)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>พารามิเตอร์ AP…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>กักเฉพาะการถอดรหัส AP ที่อ่อนกว่าระดับนี้</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>ตั้งแต่ 50 MHz ขึ้นไปด้วย</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 m, 4 m, 2 m ขึ้นไป</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP และการหาค่าเฉลี่ยหลายคาบ</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (a priori)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>การหาค่าเฉลี่ยหลายคาบ</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>รายการเมนูเรียงแนวนอน (ถ้ามีที่พอ)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>การแจ้งเตือนล่าสุด</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>ไม่มีผลใน Fox และ Hound</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>กักการถอดรหัส AP ที่อ่อนและยังไม่ยืนยัน</translation>
     </message>
 </context>
 <context>
@@ -19987,8 +20324,8 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>การเปลี่ยนแปลงมีผลหลังรีสตาร์ท WSJT-X ใช้ร่วมกันในการกำหนดค่าสถานีทั้งหมดของอินสแตนซ์นี้</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>การเปลี่ยนแปลงมีผลหลังรีสตาร์ท NBMODES ใช้ร่วมกันในทุกโปรไฟล์ของอินสแตนซ์นี้</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
@@ -20370,8 +20707,8 @@ quiet period when decoding is done.</source>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;เมื่อออก ไม่เก็บ DX Call และ DX Grid: จะว่างเปล่าในการเริ่มครั้งถัดไป การสลับการกำหนดค่าจะรีสตาร์ทโปรแกรม จึงถูกล้างในตอนนั้นด้วย&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;เมื่อออก ไม่เก็บ DX Call และ DX Grid: จะว่างเปล่าในการเริ่มครั้งถัดไป การสลับไปใช้โปรไฟล์ที่มีวิทยุ เสียง และการตั้งค่าของตัวเองจะเปิดหน้าต่างอีกครั้ง จึงถูกล้างในตอนนั้นด้วย&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -22712,6 +23049,10 @@ Right click for insert and delete options.</source>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Discard (Cancel) or apply (OK) configuration changes including&lt;/p&gt;&lt;p&gt;resetting the radio interface and applying any soundcard changes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ทิ้ง (ยกเลิก) หรือใช้ (ตกลง) การเปลี่ยนแปลงการกำหนดค่า รวมถึง&lt;/p&gt;&lt;p&gt;การรีเซ็ตอินเทอร์เฟซวิทยุและการใช้การเปลี่ยนแปลงการ์ดเสียง&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;เมื่อคุณปิด NBMODES และยืนยันการออก จะปิดวิทยุผ่าน CAT จะไม่ปิดเลยระหว่างการส่งหรือขณะเปิดใช้ TX หลังเกิดข้อผิดพลาด CAT หรือโปรแกรมล่ม เมื่อ CAT เริ่มใหม่ เมื่อเปลี่ยนโปรไฟล์หรืออัปเดต หรือขณะที่ NBMODES แชร์วิทยุ (เซิร์ฟเวอร์ Rigctl หรือ TCI) ใช้ได้กับ Hamlib และ CAT ในตัวบนพอร์ตอนุกรมหรือ USB ไม่ใช้กับ TCI หรือวิทยุเครือข่าย ปิดเป็นค่าเริ่มต้น&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -23075,6 +23416,18 @@ Choose Retry after closing the other instance.</source>
         <source>Trusted for this session: %1</source>
         <translation>เชื่อถือสำหรับเซสชันนี้: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>เมื่อเปิด «ข้าม» การถอดรหัสที่ค้างไว้จะแสดงทันทีพร้อมเครื่องหมาย [BYP]</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>กักเฉพาะการถอดรหัส AP ที่อ่อนกว่า</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>กักการถอดรหัส AP ที่อ่อนและยังไม่ยืนยัน</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -23382,8 +23735,8 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>ถูกปิดโดยเซิร์ฟเวอร์: อาจมีโปรแกรมอื่นใช้ %1 บนคลัสเตอร์นี้อยู่ (ใช้ SSID เช่น %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>ถูกปิดโดยเซิร์ฟเวอร์: อาจมีโปรแกรมอื่นใช้ %1 บนคลัสเตอร์นี้อยู่ (ใช้ SSID เช่น %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -23603,8 +23956,8 @@ Choose Retry after closing the other instance.</source>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>ไม่มีการยืนยัน LoTW ในบันทึก ดาวน์โหลดรายงานของคุณจาก LoTW (lotwreport.adi พร้อมรายละเอียด QSL) และเพิ่มใน การตั้งค่า › สี › แหล่งประวัติ…: การยืนยันจะถูกอ่านจากไฟล์นั้นโดยไม่นับ QSO ซ้ำสองครั้ง</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>ไม่มีการยืนยัน LoTW ในบันทึก ดาวน์โหลดรายงานของคุณจาก LoTW (lotwreport.adi พร้อมรายละเอียด QSL) และเพิ่มใน การตั้งค่า › บันทึกและ LoTW › แหล่งประวัติ…: การยืนยันจะถูกอ่านจากไฟล์นั้นโดยไม่นับ QSO ซ้ำสองครั้ง</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
@@ -26969,6 +27322,38 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <source>Copies: %1</source>
         <translation>สำเนา: %1</translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (ไม่พบประเทศใน cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (ไม่ได้อ่าน cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, เฉพาะ WAE: ตัวกรองใช้ประเทศตาม DXCC)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>ตัวกรองปิดอยู่และมีตัวกรองอื่นตั้งไว้: เปิด «ตัวกรอง» เองด้วยมือ</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>ตัวกรองใน JTDX ปิดอยู่ รายการที่ไม่ได้คัดลอก: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>รายการเพิกเฉยมีสัญญาณเรียกขานอยู่แล้ว (%1): เปิด «ซ่อน › รายการเพิกเฉย» เองด้วยมือ</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES ไม่มีโหมดนี้)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES เริ่ม MSK144 ที่ %2 Hz เสมอ)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -27250,6 +27635,193 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ดับเบิลคลิกที่สีเพื่อแก้ไข&lt;/p&gt;&lt;p&gt;คลิกขวาเพื่อแทรกหรือลบสี&lt;/p&gt;&lt;p&gt;สีที่ด้านบนแทนสัญญาณอ่อน&lt;/p&gt;&lt;p&gt;และสีที่ด้านล่างแทนสัญญาณ&lt;/p&gt;&lt;p&gt;แรง คุณมีได้สูงสุด 256 สี&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMenuTips</name>
+    <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>โปรไฟล์มีสองแบบ: เฉพาะสัญญาณเรียกขานและตัวระบุตำแหน่ง หรือวิทยุ เสียง และการตั้งค่าทั้งหมด</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>โปรไฟล์เหล่านี้เปลี่ยนเฉพาะสัญญาณเรียกขานและตัวระบุตำแหน่งทันที: วิทยุ เสียง และการตั้งค่าคงเดิม</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>โปรไฟล์เหล่านี้เปลี่ยนทุกอย่าง: วิทยุ เสียง การตั้งค่า สัญญาณเรียกขาน และตัวระบุตำแหน่ง หน้าต่างจะปิดแล้วเปิดใหม่ในไม่กี่วินาที</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>ใช้สัญญาณเรียกขานและตัวระบุตำแหน่งของโปรไฟล์นี้ วิทยุและเสียงไม่เปลี่ยน</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>รายการโปรไฟล์ที่มีวิทยุ เสียง และการตั้งค่า: สร้าง เปลี่ยนชื่อ หรือลบ</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>เปลี่ยนวิทยุ เสียง และการตั้งค่าทั้งหมดเป็นของโปรไฟล์นี้ การถอดรหัสบนหน้าจอยังอยู่</translation>
+    </message>
+    <message>
+        <source>Creates another profile, for example portable or a special callsign.</source>
+        <translation>สร้างอีกโปรไฟล์หนึ่ง เช่น สำหรับใช้งานแบบพกพาหรือสัญญาณเรียกขานพิเศษ</translation>
+    </message>
+    <message>
+        <source>Changes name and callsign of the profile in use.</source>
+        <translation>เปลี่ยนชื่อและสัญญาณเรียกขานของโปรไฟล์ที่ใช้งานอยู่</translation>
+    </message>
+    <message>
+        <source>Deletes the profile in use, after a confirmation.</source>
+        <translation>ลบโปรไฟล์ที่ใช้งานอยู่ หลังจากยืนยัน</translation>
+    </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>วางไฟล์ มุมมอง ถอดรหัส และเมนูอื่นๆ ไว้ข้าง ☰ เมนู ด้วย เมื่อหน้าต่างกว้างพอสำหรับทุกเมนู</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (a priori): ตัวถอดรหัสจะลองข้อความที่น่าจะเป็นไปได้ เช่น ข้อความที่มีสัญญาณเรียกขานของคุณ</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>กักการถอดรหัส AP ที่อ่อนตั้งแต่ 50 MHz ขึ้นไปด้วย; ปิดเป็นค่าเริ่มต้น</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>เปิดตัวเลือกการรับ พร้อมระดับเป็น dB ที่การถอดรหัส AP ซึ่งต่ำกว่านี้จะถูกกักไว้</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>การแจ้งเตือนสั้นๆ 20 รายการล่าสุดพร้อมเวลา: QSO ที่บันทึก การปฏิเสธ ข้อผิดพลาด</translation>
+    </message>
+</context>
+<context>
+    <name>NbmViewCfg</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>โปรไฟล์ที่ใช้งานอยู่: %1</translation>
+    </message>
+    <message>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>โปรไฟล์ที่ขอด้วย --config: %1 (--view-cfg ไม่นำไปใช้)</translation>
+    </message>
+</context>
+<context>
+    <name>NbmStationCheck</name>
+    <message>
+        <source>Profile in use</source>
+        <translation>โปรไฟล์ที่ใช้งานอยู่</translation>
+    </message>
+</context>
+<context>
+    <name>NbmListen</name>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>ใน FT4 AP เปิดตลอด ยกเว้นเมื่อใช้ความลึก «เร็ว»</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>ที่นี่ AP เปิดตลอดและปิดไม่ได้</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>ใน JT65 AP ต้องใช้อย่างใดอย่างหนึ่งต่อไปนี้: ฟีเจอร์ VHF, โหมดย่อย B หรือ C, «Sh»</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>ใน FT4 AP ปิดเมื่อใช้ความลึก «เร็ว» และเมื่ออยู่ใน Fox หรือ Hound</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>ที่นี่ AP ปิดอยู่และเปิดไม่ได้</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>%1 ไม่มีสวิตช์ AP</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 มีและไม่มี (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, การชดเชย AGC (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>การลดตัวเลือกสัญญาณ FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › ถอดรหัส › พลังงานพีซี › การลดตัวเลือกสัญญาณ FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>ปรับตัวถอดรหัสให้เหมาะกับกำลังของ PC</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › ถอดรหัส › AP และการหาค่าเฉลี่ยหลายคาบ</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>เปิดใช้ AP</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › ถอดรหัส › การกู้คืน drift (จาก 144 MHz)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>เฟสท้ายของ FT8/FT4</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>กักการถอดรหัส AP ที่อ่อนและยังไม่ยืนยัน</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>รายการเมนูเรียงแนวนอน (ถ้ามีที่พอ)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>ปิดเป็นค่าเริ่มต้น ไฟล์ มุมมอง ถอดรหัส และเมนูอื่นๆ จะอยู่ข้าง ☰ เมนู ในแถบสีน้ำเงินด้วย ทั้งในมุมมองปกติและมุมมอง JTDX ถ้าใส่ได้ไม่ครบ จะเหลือเพียง ☰ เมนู</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Panel</name>
+    <message>
+        <source>Receive options</source>
+        <translation>ตัวเลือกการรับ</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>คลิก: การแจ้งเตือนล่าสุด</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>การแจ้งเตือนล่าสุด</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>เวลา UTC รายการใหม่สุดอยู่บนสุด; สีแดงคือสิ่งที่ถูกปฏิเสธหรือล้มเหลว</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>ยังไม่มีการแจ้งเตือน</translation>
     </message>
 </context>
 </TS>

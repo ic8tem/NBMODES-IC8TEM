@@ -144,6 +144,7 @@ void MainWindow::nbmListenSetup ()
                               "with many countries worked it can hide almost everything"), [this] (bool on) {
       m_settings->setValue ("NBM/Filter/OnlyNew", on);
       m_nbmFilter.onlyNew = on;
+      nbmClusterRefresh ();   // voce 600
       LOG_INFO ("Filtri: solo nuovi DXCC o quadrati sulla banda " << (on ? "acceso" : "spento"));
     });
   if (m_nbmApf)
@@ -152,7 +153,14 @@ void MainWindow::nbmListenSetup ()
                           tr ("The a-priori filter; statistics and held lines are in Tools › A-priori benchmark"),
                           [this] (bool on) {m_nbmApf->setEnabled (on);});
       connect (m_nbmApf, &nbm::ApFilterService::settingsChanged, this, [this] {nbmListenRefresh ();});
+      // IC8TEM-Claude (22/12, voce 567, IK0NHT): la casella della finestra Benchmark anche nel menu AP e in «Altro…»
+      m_nbmApVhfAct = make ("nbmActApVhf", tr ("Also from 50 MHz up (6 m, 4 m, 2 m and above)"),
+                            QCoreApplication::translate ("nbm::ApBenchmark", "Off by default: from 50 MHz up a-priori decodes are shown at once, as without the filter."),
+                            [this] (bool on) {m_nbmApf->setVhf (on);});
     }
+  auto * apParams = new QAction {tr ("AP parameters…"), this};
+  apParams->setObjectName (QStringLiteral ("nbmActApParams"));
+  connect (apParams, &QAction::triggered, this, [this] {nbmListenOpenPanel ();});
 
   // voci di menu che ripetono una casella della finestra (BP, CQ/73, SWL): stessa strada, nei due versi
   auto mirrorBox = [this] (char const * name, QString const& text, QAbstractButton * box) {
@@ -166,7 +174,7 @@ void MainWindow::nbmListenSetup ()
       return a;
     };
   mirrorBox ("nbmActBypass", tr ("Bypass"), ui->cbBypass);
-  mirrorBox ("nbmActCqOnly", tr ("CQ/73 (CQ only)"), ui->cbCQonly);
+  mirrorBox ("nbmActCqOnly", tr ("CQ/73"), ui->cbCQonly);   // voce 567: un nome solo
   mirrorBox ("nbmActSwl", tr ("MSK144: short messages of others (SWL)"), ui->cbSWL);
   // «gia' lavorati» e LoTW: voci nuove in «Righe da mostrare»; le azioni di WSJT-X restano dov'erano
   auto mirrorAction = [this] (char const * name, QString const& text, QAction * src) {
@@ -193,6 +201,32 @@ void MainWindow::nbmListenSetup ()
   hub->bind (ApHistory, box ("nbmApHistoryBox"), true);
   hub->bind (ApFilter, m_nbmApfAct, true);
   if (m_nbmApf) hub->bindChoice (ApFilter, [this] {return !m_nbmApf->enabled () || m_nbmApf->holdBelow () != -22;});
+  // IC8TEM-Claude (22/12, voce 646): dai 50 MHz in su il filtro di serie non vale; la frase e' quella della finestra Benchmark
+  hub->bindReason (ApFilter, [this] {
+      return m_operatingFrequency.rx () >= Radio::Frequency (nbm::kApFilterVhfHz) && !nbm::apFilterVhf ()
+        ? QCoreApplication::translate ("nbm::ApBenchmark", "Off by default: from 50 MHz up a-priori decodes are shown at once, as without the filter.")
+        : QString {};
+    });
+  // voce 567: «AP» comanda la voce di menu del modo; dove non si comanda dice com'e' davvero
+  hub->bind (ApFt8, ui->actionEnable_AP_FT8, true);
+  hub->bind (ApJt65, ui->actionEnable_AP_JT65, false);
+  hub->bindAp ([this] {
+      auto const special = SpecOp::HOUND == m_specOp ? ApSpecial::Hound : SpecOp::FOX == m_specOp ? ApSpecial::Fox : ApSpecial::None;
+      return apUse (nbmListenMode (), special, ui->actionEnable_AP_FT8->isVisible (), ui->actionEnable_AP_JT65->isVisible (),
+                    ui->actionUse_multithreaded_FT8_decoder->isChecked (),
+                    // Veloce scelta dall'operatore, oppure da «Adatta il decoder» su un PC al limite
+                    ui->actionQuickDecode->isChecked ()
+                    || (m_nbmDepthMode == m_mode && nbmAdaptActive () && nbm::adapt_by_depth (m_mode, nbmUsesFt8Mtd ())
+                        && nbm::depth_at (m_ndepth & 7, m_nbmLoad.level ()) == 1));
+    });
+  for (auto * a : {ui->actionQuickDecode, ui->actionMediumDecode, ui->actionDeepestDecode})
+    connect (a, &QAction::toggled, hub, &Hub::refresh);   // anche il pannello «Altro…» aperto
+  connect (ui->actionUse_multithreaded_FT8_decoder, &QAction::toggled, hub, &Hub::refresh);
+  hub->bind (ApVhf, m_nbmApVhfAct, false);
+  hub->bind (HideApInfo, ui->actionHide_AP_info, false);
+  hub->bindReason (HideApInfo, [this] {
+      return m_mode == "FT8" && !ui->actionHide_AP_info->isVisible () ? tr ("No effect in Fox and Hound.") : QString {};
+    });
   hub->bind (ReduceFalse, ui->actionReduce_false_decodes, false);
   hub->bind (Drift, box ("nbmDriftBox"), false);
   hub->bindChoice (DriftMax, [this] {return nbmDriftMax () != 5;});
@@ -266,6 +300,7 @@ void MainWindow::nbmListenRefresh ()
   tick (m_nbmNoClicksAct, "NBM/Fsk441ScartoImpulsi", true);
   if (m_nbmOnlyNewAct) m_nbmOnlyNewAct->setChecked (m_nbmFilter.onlyNew);
   if (m_nbmApfAct && m_nbmApf) m_nbmApfAct->setChecked (m_nbmApf->enabled ());
+  if (m_nbmApVhfAct && m_nbmApf) m_nbmApVhfAct->setChecked (m_nbmApf->vhf ());   // voce 567
   m_nbmListen->setMode (nbmListenMode ());
   // CQ/73 e SWL nei menu: fuori dal loro modo si possono solo spegnere
   for (auto const& it : {std::make_pair (nbm::listen::CqOnly, "nbmActCqOnly"), std::make_pair (nbm::listen::Swl, "nbmActSwl")})
@@ -281,6 +316,10 @@ QWidget * MainWindow::nbmListenNewBlock (QWidget * parent, bool captions)
   auto * b = new nbm::listen::Block {m_nbmListen, {ui->actionQuickDecode, ui->actionMediumDecode, ui->actionDeepestDecode},
                                      captions, parent};
   connect (b, &nbm::listen::Block::moreRequested, this, [this] {nbmListenOpenPanel ();});
+  // voce 567: clic destro su AP, il menu di ☰ › Decodifica (lo stesso, non una copia)
+  connect (b, &nbm::listen::Block::apMenuRequested, this, [this] (QPoint const& pos) {
+      if (auto * m = findChild<QMenu *> (QStringLiteral ("nbmMenuAp"))) m->popup (pos);
+    });
   // clic destro su Filtri: lo stesso menu del «Filtri» della fascia di prima
   connect (b, &nbm::listen::Block::filtersMenuRequested, this, [this] (QPoint const& pos) {
       QMenu menu {this};
@@ -325,24 +364,28 @@ void MainWindow::nbmListenOpenPanel ()
       row (Group::Decoding, Rc9Jtdx, tr ("JTDX rc9 front end (experimental)"), note (Rc9Jtdx), true);
       row (Group::Decoding, B8Extra, tr ("WSJT-X b8 in addition (experimental)"), note (B8Extra), true);
       row (Group::Decoding, LatePhase, tr ("FT8/FT4 late phase"), note (LatePhase), true);
-      row (Group::Decoding, ApHistory, tr ("AP history"), note (ApHistory), true);
+      // voce 567, bozzetto approvato docs/bozzetti/V567-568-proposta.html: i comandi dell'AP tutti insieme
+      row (Group::Decoding, ApDecode, tr ("Enable AP"), QStringLiteral ("FT8, JT65"), true);
       if (m_nbmApf)
         {
           auto& r = row (Group::Decoding, ApFilter, tr ("Hold weak unconfirmed AP decodes"), tr ("AP lines"), true);
           auto * spin = new QSpinBox;
-          spin->setRange (-24, 0);
+          spin->setRange (nbm::kApHoldMinDb, nbm::kApHoldMaxDb);   // voce 646: come nella finestra Benchmark
           spin->setSuffix (QStringLiteral (" dB"));
-          spin->setToolTip (tr ("Only a-priori decodes weaker than this are held"));
+          spin->setToolTip (tr ("Hold only AP decodes weaker than this"));
           connect (spin, QOverload<int>::of (&QSpinBox::valueChanged), this, [this] (int db) {
               m_nbmApf->setHoldBelow (db);
               nbmListenRefresh ();
             });
           r.extra = spin;
           r.syncExtra = [this, spin] {QSignalBlocker k {spin}; spin->setValue (m_nbmApf->holdBelow ());};
+          row (Group::Decoding, ApVhf, tr ("Also from 50 MHz up"), tr ("6 m, 4 m, 2 m and above"), true);
         }
+      row (Group::Decoding, HideApInfo, tr ("Hide AP information"), note (HideApInfo), true);
+      row (Group::Decoding, ApHistory, tr ("AP history"), note (ApHistory), true);
       row (Group::Decoding, ReduceFalse, tr ("Reduce false decodes"), note (ReduceFalse), true);
       {
-        auto& r = row (Group::Decoding, Drift, tr ("Drift recovery"), tr ("FT8, from 144 MHz"), true);
+        auto& r = row (Group::Decoding, Drift, tr ("Drift recovery (from 144 MHz)"), note (Drift), true);
         if (auto * src = findChild<QComboBox *> (QStringLiteral ("nbmDriftMax")))
           {
             auto * c = new QComboBox;
@@ -356,15 +399,15 @@ void MainWindow::nbmListenOpenPanel ()
             r.syncExtra = [c, s = QPointer<QComboBox> {src}] {if (s) {QSignalBlocker k {c}; c->setCurrentIndex (s->currentIndex ());}};
           }
       }
-      row (Group::Decoding, AdaptLoad, tr ("Adapt the decoder to the PC"), tr ("live"), true);
+      row (Group::Decoding, AdaptLoad, tr ("Adapt the decoder to the PC's power"), tr ("live"), true);
       if (auto * m = findChild<QMenu *> (QStringLiteral ("nbmMenuThinning")))
         {
-          auto& r = row (Group::Decoding, CandThin, tr ("Candidate thinning (CL)"), note (CandThin), false, m->toolTip ());
+          auto& r = row (Group::Decoding, CandThin, tr ("FT8 candidate thinning (CL)"), {}, false, m->toolTip ());
           auto * c = comboOfActions (actionsOf (m, 8), &r.syncExtra);
           connect (c, QOverload<int>::of (&QComboBox::activated), this, [this] {nbmListenRefresh ();});
           r.extra = c;
         }
-      row (Group::Decoding, Fsk441SecondDecoder, tr ("2nd decoder (N)"), note (Fsk441SecondDecoder), true);
+      row (Group::Decoding, Fsk441SecondDecoder, tr ("FSK441: 2nd decoder (N)"), {}, true);
       if (auto * a = findChild<QAction *> (QStringLiteral ("nbmActMskDouble")))
         if (a->menu ())
           {
@@ -373,16 +416,16 @@ void MainWindow::nbmListenOpenPanel ()
             connect (c, QOverload<int>::of (&QComboBox::activated), this, [this] {nbmListenRefresh ();});
             r.extra = c;
           }
-      row (Group::Decoding, Swl, tr ("SWL: short messages of others"), note (Swl), true);
+      row (Group::Decoding, Swl, tr ("MSK144: short messages of others (SWL)"), {}, true);
       row (Group::Decoding, DualSdr, tr ("Dual listening SDR + radio"), tr ("with SDR"), true);
       row (Group::Decoding, RigRxFilter, tr ("Only inside the radio RX filter"), tr ("FT8, FT4, TCI"), true);
 
       // ---- Pulizia del segnale
-      row (Group::Cleaning, Nb2, tr ("NB2 with and without"), note (Nb2), true);
-      row (Group::Cleaning, Agcc, tr ("AGCc, AGC compensation"), note (Agcc), true);
-      row (Group::Cleaning, Nb2Pings, tr ("NB2 that spares the pings"), note (Nb2Pings), true);
-      row (Group::Cleaning, Zap, tr ("ZAP carriers"), note (Zap), true);
-      row (Group::Cleaning, NoClicks, tr ("No clicks"), note (NoClicks), true);
+      row (Group::Cleaning, Nb2, tr ("NB2 with and without (FT8, FT4, Q65)"), {}, true);
+      row (Group::Cleaning, Agcc, tr ("AGCc, AGC compensation (FT8)"), {}, true);
+      row (Group::Cleaning, Nb2Pings, tr ("NB2 that spares the pings (MSK144)"), {}, true);
+      row (Group::Cleaning, Zap, tr ("ZAP carriers (MSK144)"), {}, true);
+      row (Group::Cleaning, NoClicks, tr ("No clicks (FSK441)"), {}, true);
       {
         auto& r = row (Group::Cleaning, Fst4Blanker, tr ("Noise blanker"), note (Fst4Blanker), false,
                        tr ("Noise blanker: percentage of the impulses to remove (0 = off)"));
@@ -401,12 +444,12 @@ void MainWindow::nbmListenOpenPanel ()
 
       // ---- Righe da mostrare
       row (Group::Rows, Filters, tr ("Filters on"), tr ("DXCC, grids, continents"), true);
-      row (Group::Rows, OnlyNew, tr ("Only new"), tr ("with Filters on"), true);
+      row (Group::Rows, OnlyNew, tr ("Only new DXCC or grids on the band"), {}, true);
       row (Group::Rows, Bypass, tr ("Bypass"), tr ("switches Filters off"), true);
       row (Group::Rows, CqOnly, tr ("CQ/73"), note (CqOnly), true);
       row (Group::Rows, HideWorked, tr ("Hide worked before"), tr ("on this band"), true);
       if (m_nbmHideNonLotw) row (Group::Rows, LotwOnly, tr ("Only LoTW stations"), {}, true);
-      row (Group::Rows, WorkedByGroup, tr ("Worked = whole band group"), tr ("HF, VHF-up"), true);
+      row (Group::Rows, WorkedByGroup, tr ("Worked = whole band group (HF / VHF-up)"), {}, true);
       row (Group::Rows, HideDupes, tr ("Hide FT8 dupe messages"), note (HideDupes), true);
 
       auto * filters = new QPushButton {tr ("Filters window…")};

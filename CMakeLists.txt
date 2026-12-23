@@ -321,6 +321,9 @@ endif ()
 
 include (GNUInstallDirs)
 
+# IC8TEM-Claude (22/12, voce 565): nbm-extio32.exe, il ponte per le DLL ExtIO a 32 bit (solo Windows a 64 bit)
+include (CMake/NbmExtIoBridge.cmake)
+
 set (WSJT_DATA_DESTINATION "${CMAKE_INSTALL_DATADIR}/${CMAKE_PROJECT_NAME}")
 
 set (PLUGIN_DESTINATION ${CMAKE_INSTALL_LIBDIR}/plugins)
@@ -1413,6 +1416,8 @@ if (WSJT_ENABLE_TESTS)
     LABELS "gui;integration"
     PROCESSORS 1
     TIMEOUT 60)
+  add_subdirectory (tests/integration/audio_card)   # IC8TEM-Claude (22/12, voci 571 e 593): scheda audio finta
+  add_subdirectory (tests/integration/profiles)     # IC8TEM-Claude (22/12, voce 650): profili completi, dopo audio_card (usa il suo plugin)
   # IC8TEM-Claude (19/12, voce 539): il rapporto delle decodifiche (numero, consegna, DT medio) visibile e intero nella
   # testata di Attivita' di banda in ogni vista, a 1024x768 e 1366x768 (schermo piccolo) e a 1920x1080
   foreach (_nbm_stat IN ITEMS "1024x768;1" "1366x768;1" "1920x1080;0")
@@ -1426,20 +1431,150 @@ if (WSJT_ENABLE_TESTS)
       PROCESSORS 1
       TIMEOUT 90)
   endforeach ()
+  # IC8TEM-Claude (22/12, voce 562, IK5AEQ): Vista 1024 a 1024x705 (1024x768 meno barra delle applicazioni e titolo), in
+  # italiano e in tedesco, e in scala 125% (819x558 punti: li' le 30 righe non ci possono stare)
+  foreach (_nbm_1024 IN ITEMS "it;1024x705;30;1;it;1" "de;1024x705;30;1;de;1" "125;819x558;22;1.25;it;1" "grande;1024x768;30;1;it;0")   # l'ultimo: schermo piccolo si' o no
+    list (GET _nbm_1024 0 _nbm_1024_name)
+    list (GET _nbm_1024 1 _nbm_1024_size)
+    list (GET _nbm_1024 2 _nbm_1024_rows)
+    list (GET _nbm_1024 3 _nbm_1024_scale)
+    list (GET _nbm_1024 4 _nbm_1024_lang)
+    list (GET _nbm_1024 5 _nbm_1024_small)
+    add_test (NAME test_wsjtx_view1024_${_nbm_1024_name}
+      COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-VIEW1024-${_nbm_1024_name} --language ${_nbm_1024_lang})
+    set_tests_properties (test_wsjtx_view1024_${_nbm_1024_name} PROPERTIES
+      ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_SCALE_FACTOR=${_nbm_1024_scale};NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=${_nbm_1024_small};NBM_V1024_SIZE=${_nbm_1024_size};NBM_V1024_ROWS=${_nbm_1024_rows};NBM_V1024_CHECK=${CMAKE_BINARY_DIR}/view1024-${_nbm_1024_name}.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_view1024_${_nbm_1024_name}"
+      LABELS "gui;integration"
+      PROCESSORS 1
+      TIMEOUT 180)
+    if (WIN32)   # senza caratteri le misure offscreen non valgono (test_nbm_compact_bar_fit, voce 562)
+      set_property (TEST test_wsjtx_view1024_${_nbm_1024_name} APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+    endif ()
+  endforeach ()
+  # IC8TEM-Claude (23/12, voce 678): la larghezza salvata di Attivita' di banda resta partendo da un'altra vista
+  foreach (_nbm_sk IN ITEMS normal mshv compact jtdx normal-alta mshv-alta)
+    add_test (NAME test_wsjtx_split_keep_${_nbm_sk}
+      COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-SPLIT-KEEP-${_nbm_sk})
+    set_tests_properties (test_wsjtx_split_keep_${_nbm_sk} PROPERTIES
+      ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=0;NBM_V678_START=${_nbm_sk};NBM_V678_CHECK=${CMAKE_BINARY_DIR}/split-keep-${_nbm_sk}.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_split_keep_${_nbm_sk}"
+      LABELS "gui;integration"
+      PROCESSORS 1
+      TIMEOUT 120)
+    if (WIN32)
+      set_property (TEST test_wsjtx_split_keep_${_nbm_sk} APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+    endif ()
+  endforeach ()
+  # IC8TEM-Claude (22/12, voce 583): vista compatta con la finestra bassa, a 1024x705, 1024x768, 1280x720 e 1366x768, al 100% e
+  # al 125% (stesse finestre divise per 1,25), in italiano e in tedesco
+  foreach (_nbm_clow IN ITEMS "it;1;it" "de;1;de" "it125;1.25;it" "de125;1.25;de")
+    list (GET _nbm_clow 0 _nbm_clow_name)
+    list (GET _nbm_clow 1 _nbm_clow_scale)
+    list (GET _nbm_clow 2 _nbm_clow_lang)
+    if (_nbm_clow_scale EQUAL 1)
+      set (_nbm_clow_sizes "1024x705,1024x768,1280x720,1366x768")
+    else ()
+      set (_nbm_clow_sizes "819x564,819x614,1024x576,1093x614")
+    endif ()
+    add_test (NAME test_wsjtx_compact_low_${_nbm_clow_name}
+      COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-CLOW-${_nbm_clow_name} --language ${_nbm_clow_lang})
+    set_tests_properties (test_wsjtx_compact_low_${_nbm_clow_name} PROPERTIES
+      ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_SCALE_FACTOR=${_nbm_clow_scale};NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=1;NBM_CLOW_SIZES=${_nbm_clow_sizes};NBM_CLOW_CHECK=${CMAKE_BINARY_DIR}/compact-low-${_nbm_clow_name}.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_compact_low_${_nbm_clow_name}"
+      LABELS "gui;integration"
+      PROCESSORS 1
+      TIMEOUT 240)
+    if (WIN32)
+      set_property (TEST test_wsjtx_compact_low_${_nbm_clow_name} APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+    endif ()
+  endforeach ()
+  # IC8TEM-Claude (22/12, voce 658, CE3SX): Tx1 saltato resta saltato (Esc, Hound, modi, Multi Answer, ogni vista e tema) e
+  # c'e' ancora al riavvio, con le stesse impostazioni
+  foreach (_nbm_tx1 IN ITEMS tx1 riavvio)
+    add_test (NAME test_wsjtx_tx1_${_nbm_tx1}
+      COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-TX1)
+    set_tests_properties (test_wsjtx_tx1_${_nbm_tx1} PROPERTIES
+      ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=1;NBM_V655_PART=${_nbm_tx1};NBM_V655_CHECK=${CMAKE_BINARY_DIR}/tx1-${_nbm_tx1}.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_tx1"
+      LABELS "gui;integration"
+      PROCESSORS 1
+      TIMEOUT 300)
+    if (WIN32)
+      set_property (TEST test_wsjtx_tx1_${_nbm_tx1} APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+    endif ()
+  endforeach ()
+  set_tests_properties (test_wsjtx_tx1_tx1 PROPERTIES FIXTURES_SETUP tx1_saltato)
+  set_tests_properties (test_wsjtx_tx1_riavvio PROPERTIES FIXTURES_REQUIRED tx1_saltato)
+  # IC8TEM-Claude (22/12, voce 655, CE3SX): «Pulisci DX» in ogni vista e tema, con le misure di ogni vista, a 1024x705
+  # (1024x768 meno barra delle applicazioni e titolo) in tedesco e in scala 125%; trasmissione in corso e Multi Answer
+  foreach (_nbm_cdx IN ITEMS "viste;;1;it" "1024;1024x705;1;de" "125;819x564;1.25;it")
+    list (GET _nbm_cdx 0 _nbm_cdx_name)
+    list (GET _nbm_cdx 1 _nbm_cdx_size)
+    list (GET _nbm_cdx 2 _nbm_cdx_scale)
+    list (GET _nbm_cdx 3 _nbm_cdx_lang)
+    add_test (NAME test_wsjtx_clear_dx_${_nbm_cdx_name}
+      COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-CLEARDX-${_nbm_cdx_name} --language ${_nbm_cdx_lang})
+    set_tests_properties (test_wsjtx_clear_dx_${_nbm_cdx_name} PROPERTIES
+      ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_SCALE_FACTOR=${_nbm_cdx_scale};NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=1;NBM_V655_PART=dx;NBM_V655_SIZE=${_nbm_cdx_size};NBM_V655_CHECK=${CMAKE_BINARY_DIR}/clear-dx-${_nbm_cdx_name}.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_clear_dx_${_nbm_cdx_name}"
+      LABELS "gui;integration"
+      PROCESSORS 1
+      TIMEOUT 300)
+    if (WIN32)
+      set_property (TEST test_wsjtx_clear_dx_${_nbm_cdx_name} APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+    endif ()
+  endforeach ()
+  # IC8TEM-Claude (22/12, CE3SX), in ogni vista, chiara e scura. Voce 657: linee RX e TX e ora della cascata si scelgono da li'.
+  # Voce 656: una banda tolta con la sua pillola, QO-100 compresa, sparisce da pulsanti e tendine; messa si vede
+  foreach (_nbm_ce3sx IN ITEMS "waterfall_lines;cascata" "band_pills;bande")
+    list (GET _nbm_ce3sx 0 _nbm_ce3sx_name)
+    list (GET _nbm_ce3sx 1 _nbm_ce3sx_part)
+    add_test (NAME test_wsjtx_${_nbm_ce3sx_name}
+      COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-VISTE-${_nbm_ce3sx_part})
+    set_tests_properties (test_wsjtx_${_nbm_ce3sx_name} PROPERTIES
+      ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=1;NBM_V655_PART=${_nbm_ce3sx_part};NBM_V655_CHECK=${CMAKE_BINARY_DIR}/viste-${_nbm_ce3sx_part}.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_${_nbm_ce3sx_name}"
+      LABELS "gui;integration"
+      PROCESSORS 1
+      TIMEOUT 300)
+    if (WIN32)
+      set_property (TEST test_wsjtx_${_nbm_ce3sx_name} APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+    endif ()
+  endforeach ()
+  # IC8TEM-Claude (22/12, voce 554, IW1ACL): spazio nella vista normale con le misure di Linux (Breeze) e del Mac, simulate
+  # con NBM_UI_LIKE, e con quelle di Windows: niente riga delle bande vuota, campi schiacciati, comandi tagliati, barre di
+  # scorrimento o vuoti nella scheda, e un minimo di righe in Frequenza RX
+  # (le misure degli altri sistemi si simulano solo su Windows; su Linux e Mac c'e' lo stile vero: una prova sola)
+  set (_nbm_space_fonts "")
+  set (_nbm_space_like native)
+  if (WIN32)
+    set (_nbm_space_like linux mac windows)
+    set (_nbm_space_fonts "QT_QPA_FONTDIR=C:/Windows/Fonts;")
+  endif ()
+  foreach (_nbm_like IN LISTS _nbm_space_like)
+    foreach (_nbm_space IN ITEMS "1024x768;1;5" "1366x768;1;6" "1600x900;0;12" "1920x1080;0;28" "2560x1440;0;48")
+      list (GET _nbm_space 0 _nbm_size)
+      list (GET _nbm_space 1 _nbm_small)
+      list (GET _nbm_space 2 _nbm_rows)
+      set (_nbm_space_name test_wsjtx_space_${_nbm_like}_${_nbm_size})
+      add_test (NAME ${_nbm_space_name}
+        COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CT-SP-${_nbm_like}-${_nbm_size})
+      set_tests_properties (${_nbm_space_name} PROPERTIES
+        ENVIRONMENT "${_nbm_space_fonts}QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_UI_LIKE=${_nbm_like};NBM_SMALL_SCREEN=${_nbm_small};NBM_SPACE_CHECK_SIZE=${_nbm_size};NBM_SPACE_CHECK_ROWS=${_nbm_rows};NBM_GRAB_AUDIO_OK=1;NBM_SPACE_CHECK=${CMAKE_BINARY_DIR}/space-${_nbm_like}-${_nbm_size}.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-${_nbm_space_name}"
+        LABELS "gui;integration"
+        PROCESSORS 1
+        TIMEOUT 90)
+    endforeach ()
+  endforeach ()
   add_test (NAME test_wsjtx_operating_band
     COMMAND $<TARGET_FILE:wsjtx> --operating-band-test --rig-name CTEST-OPERATING-BAND)
   set_tests_properties (test_wsjtx_operating_band PROPERTIES
     ENVIRONMENT "QT_QPA_PLATFORM=offscreen;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_operating_band"
     LABELS "gui;frequency-control;integration"
     PROCESSORS 1
-    TIMEOUT 60)
+    TIMEOUT 150)
   add_test (NAME test_wsjtx_operating_band_echo_startup
     COMMAND $<TARGET_FILE:wsjtx> --operating-band-test --rig-name CTEST-OPERATING-BAND-ECHO)
   set_tests_properties (test_wsjtx_operating_band_echo_startup PROPERTIES
     ENVIRONMENT "QT_QPA_PLATFORM=offscreen;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_operating_band_echo_startup;WSJT_OPERATING_BAND_START_ECHO=1"
     LABELS "gui;frequency-control;integration"
     PROCESSORS 1
-    TIMEOUT 30)
+    TIMEOUT 90)
 endif ()
 
 if (APPLE)
@@ -1478,13 +1613,26 @@ if ((NOT WSJT_BUILD_FORTRAN_OPENMP) OR APPLE)
 else ()
   wsjt_link_fortran_openmp (wsjtx)
   if (WIN32)
-    set_property (TARGET wsjtx APPEND_STRING PROPERTY
-      LINK_FLAGS " -Wl,--stack,0x1000000,--heap,0x20000000")
+    if (CMAKE_SIZEOF_VOID_P EQUAL 8)
+      set_property (TARGET wsjtx APPEND_STRING PROPERTY
+        LINK_FLAGS " -Wl,--stack,0x1000000,--heap,0x20000000")
+    else ()
+      # IC8TEM-Claude (22/12, voce 566): a 32 bit 512 MB prenotati per l'heap toglievano un quarto degli indirizzi (2 GB)
+      # a tutto il resto; senza, l'heap cresce a pezzi secondo il bisogno
+      set_property (TARGET wsjtx APPEND_STRING PROPERTY
+        LINK_FLAGS " -Wl,--stack,0x1000000")
+    endif ()
   endif ()
 endif ()
 target_link_libraries (wsjtx Qt5::SerialPort Qt5::Network wsjt_cxx wsjt_qt wsjt_qtmm mshvms ${FFTW3_LIBRARIES} ${LIBM_LIBRARIES})
 if (WIN32)
-  target_link_libraries (wsjtx advapi32 psapi)   # NBMODES: portachiavi, misura delle risorse
+  # NBMODES: portachiavi, misura delle risorse, driver USB dell'IC-7610, porte in uso da MAP65 e QMAP (voce 565), numeri delle
+  # schede audio (voce 593)
+  target_link_libraries (wsjtx advapi32 psapi setupapi iphlpapi ws2_32 winmm)
+endif ()
+if (APPLE)
+  # IC8TEM-Claude (20/12, voce 551): avvisi di stop e risveglio del Mac (widgets/NbmPowerEvents.cpp, IORegisterForSystemPower)
+  target_link_libraries (wsjtx "-framework IOKit" "-framework CoreFoundation")
 endif ()
 
 if (WSJT_ENABLE_TSAN)

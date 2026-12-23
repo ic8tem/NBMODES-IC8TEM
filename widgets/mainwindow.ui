@@ -722,6 +722,22 @@
            </property>
           </widget>
          </item>
+         <item row="1" column="15">
+          <widget class="QPushButton" name="pbRS44">
+           <property name="minimumSize">
+            <size>
+             <width>25</width>
+             <height>0</height>
+            </size>
+           </property>
+           <property name="toolTip">
+            <string>RS-44 satellite in FT4: receive on 435.612 MHz in USB, transmit on 145.993 MHz in LSB, with the Doppler correction</string>
+           </property>
+           <property name="text">
+            <string notr="true">RS-44</string>
+           </property>
+          </widget>
+         </item>
          <item row="1" column="8">
           <widget class="QPushButton" name="pb13">
            <property name="minimumSize">
@@ -1072,7 +1088,7 @@
           </widget>
          </item>
          <item>
-          <widget class="QPushButton" name="autoButton">
+          <widget class="nbm::WaitButton" name="autoButton">
            <property name="minimumSize">
             <size>
              <width>0</width>
@@ -6918,6 +6934,11 @@ QPushButton[state=&quot;ok&quot;] {
    <header>widgets/DoubleClickablePushButton.hpp</header>
   </customwidget>
   <customwidget>
+   <class>nbm::WaitButton</class>
+   <extends>QPushButton</extends>
+   <header>widgets/NbmWaitButton.hpp</header>
+  </customwidget>
+  <customwidget>
    <class>BandComboBox</class>
    <extends>QComboBox</extends>
    <header>widgets/BandComboBox.hpp</header>
@@ -6959,6 +6980,7 @@ QPushButton[state=&quot;ok&quot;] {
   <tabstop>pb144</tabstop>
   <tabstop>pb220</tabstop>
   <tabstop>pb432</tabstop>
+  <tabstop>pbRS44</tabstop>
   <tabstop>pb902</tabstop>
   <tabstop>pb23</tabstop>
   <tabstop>pb13</tabstop>

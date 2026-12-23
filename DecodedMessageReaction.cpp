@@ -484,7 +484,12 @@ namespace
       appendBoolEffect(plan, QsoReactionEffect::Kind::SetRestart, true);
     }
     if (snapshot.autoSequenceEnabled && !snapshot.doubleClicked && snapshot.mode != "FT4") return;
-    if (snapshot.quickCall && snapshot.doubleClicked) {
+    if (snapshot.quickCall && snapshot.doubleClicked && snapshot.automaticReplyHeld
+        && snapshot.selectionOrigin == DecodedMessageReaction::SelectionOrigin::Udp) {
+      // IC8TEM-Claude (22/12, voce 651): come dopo la ROS alta (voce 396), un programma che risponde da solo ai CQ prende il
+      // nominativo e basta: con la scheda audio caduta rimetteva la radio in TX senza nessuno davanti
+      plan.heldAfterFault = true;
+    } else if (snapshot.quickCall && snapshot.doubleClicked) {
       QsoReactionEffect effect;
       effect.kind = QsoReactionEffect::Kind::SetAutoEnabled;
       effect.boolValue = true;
@@ -498,6 +503,33 @@ namespace
 
 namespace DecodedMessageReaction
 {
+  bool isDoubtfulText(DecodedText const& message)
+  {
+    return message.isLowConfidence() && !message.isStandardMessage();
+  }
+
+  DecodedText withoutDoubtMark(DecodedText const& message)
+  {
+    if (!message.isLowConfidence()) return message;
+    auto line = message.string();
+    line[(line.indexOf(' ') > 4 ? 24 : 22) + 36] = QChar {' '};   // colonna di DecodedText::isLowConfidence
+    return DecodedText {line};
+  }
+
+  // IC8TEM-Claude (22/12, voce 575): «EA8TST DL1TST 73 ... ?», di terzi, passava per un testo libero di saluto entro 25 Hz e
+  // chiudeva il mio QSO. Si rilegge la riga senza il «?» e si guarda chi parla e a chi
+  bool isDoubtfulForeignSignoff(DecodedText const& message, QString const& myCall, QString const& dxCall)
+  {
+    if (!isDoubtfulText(message)) return false;
+    static QRegularExpression const signoff {"^(73|RR73;?|RRR)$"};
+    auto const sure = withoutDoubtMark(message);
+    auto const words = sure.messageWords();
+    bool const dual = sure.isStandardMessage() && !words.value(1).isEmpty();   // «IO RR73; ALTRO <DX> -10»
+    if (!dual && words.indexOf(signoff) < 0) return false;
+    if (!sure.isStandardMessage()) return true;
+    return !sameStation(words.value(dual ? 1 : 2), myCall) || !sameStation(words.value(3), dxCall);
+  }
+
   bool shouldDeferAutoTxStopAfterRrr(QString const& mode, bool repeatTx, bool sendRr73)
   {
     return !sendRr73 && (mode == "MSK144" || (mode == "Q65" && repeatTx));
@@ -513,12 +545,25 @@ namespace DecodedMessageReaction
 
   QsoReactionPlan planProcessMessage(DecodedText const& message, QsoReactionSnapshot const& snapshot)
   {
+    // IC8TEM-Claude (22/12, voce 582): quando sceglie l'operatore (doppio clic, Invio, UDP) la riga col «?» del Motore
+    // sensibile si legge come se fosse sicura. Prima il clic non faceva niente, nemmeno su un CQ, e su «EA8TST DL1TST 73 ?»
+    // mandava il 73 al DX di prima. Le scelte automatiche continuano a scartarla
+    if (isExplicitStationSelection(snapshot.selectionOrigin) && isDoubtfulText(message))
+      return planProcessMessage(withoutDoubtMark(message), snapshot);
+
     QsoReactionPlan plan;
     if (appendFinalReplyPlan(message, parseFinalReply (message), snapshot, plan,
                             isExplicitStationSelection(snapshot.selectionOrigin))) return plan;
     EntryAnalysis const analysis = analyzeEntry(message, snapshot, plan);
     if (!analysis.continueProcessing) {
       plan.reason = analysis.reason;
+      return plan;
+    }
+
+    if (!isExplicitStationSelection(snapshot.selectionOrigin)
+        && isDoubtfulForeignSignoff(message, snapshot.baseCall, snapshot.dxCall)) {
+      plan.effects.clear();
+      plan.reason = "uncertain decode from another station never ends a QSO";
       return plan;
     }
 
@@ -949,6 +994,11 @@ namespace DecodedMessageReaction
       return plan;
     }
 
+    if (isDoubtfulForeignSignoff(message, snapshot.baseCall, snapshot.dxCall)) {
+      plan.reason = "uncertain decode from another station never ends a QSO";
+      return plan;
+    }
+
     bool const acceptable73 = isAcceptableFreeText73(message, messageWords, snapshot);
     bool const directlyForUs = sameStation(messageWords.at(2), snapshot.baseCall)
       && (sameStation(messageWords.at(3), snapshot.dxCall) || euVhfSerial);
@@ -1023,16 +1073,18 @@ namespace DecodedMessageReaction
     }
 
     bool const fullDuplexBlocked = fastPolicy && snapshot.fullDuplexEnabled && snapshot.txing;
-    bool const reply = direct && fields.exchange != "73" && !fullDuplexBlocked
+    bool const answers = direct && fields.exchange != "73" && !fullDuplexBlocked
       && ((snapshot.waitFeaturesEnabled && !snapshot.autoButtonChecked) || nccc);
+    bool const reply = answers && !snapshot.automaticReplyHeld;   // voce 651
 
-    if (reply && slowPolicy && snapshot.specOp == SpecOp::HOUND
+    if (answers && slowPolicy && snapshot.specOp == SpecOp::HOUND
         && (message.mid(4, 2).contains("15") || message.mid(4, 2).contains("45"))) {
       plan.disposition = ReactionDisposition::IgnoreDecode;
       plan.reason = "hound ignores slow decode from wrong time slot";
       return plan;
     }
 
+    plan.heldAfterFault = answers && !reply;
     if (reply) {
       appendEffect(plan, QsoReactionEffect::Kind::ResetWatchdog);
       appendEffect(plan, QsoReactionEffect::Kind::ProcessAutomaticSelectionNow);

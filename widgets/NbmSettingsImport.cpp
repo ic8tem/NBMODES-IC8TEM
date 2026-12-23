@@ -103,7 +103,13 @@ namespace
     out << "/opt" << "/usr/share";
 #endif
     auto const home = QDir::homePath ();
-    out << home << home + "/Desktop" << home + "/Downloads";
+    out << home;
+#ifndef Q_OS_MACOS
+    // IC8TEM-Claude (22/12, voce 604, avvio sul Mac): non sul Mac. Da macOS 10.15 la prima lettura di Scrivania e di Download
+    // aspetta la risposta a una domanda di sistema per cartella, e qui siamo nel thread della finestra: al primo avvio NBMODES
+    // restava fermo, con la domanda magari sotto la schermata iniziale. MSHV per Mac non c'e'; la cartella si sceglie a mano
+    out << home + "/Desktop" << home + "/Downloads";
+#endif
     return out;
   }
 
@@ -332,6 +338,7 @@ namespace
     QVariant nbmValue;
     QVariantMap pending;     // IC8TEM-Claude (10/12, voce 122): chiavi NBMODES applicate al prossimo avvio
     QString detail;          // elenco completo, nel fumetto della riga
+    QString advice;          // voce 645, revisione: che cosa deve accendere l'operatore; si legge anche col gruppo gia' uguale
     bool importable {true};
     bool safe {false};
     int keys {1};            // IC8TEM-Claude (17/12, voce 465): chiavi del file di origine portate dalla riga (registro)
@@ -719,6 +726,7 @@ namespace
     // IC8TEM-Claude (10/12, voce 122, IC8TEM: «le impostazioni di jtdx siano importabili totalmente»): tutte le
     // altre chiavi di JTDX (2.2.160 e contest 3.0) che hanno un equivalente in NBMODES, a gruppi; si applicano al
     // prossimo avvio (NbmImportPending.hpp), perche' NBMODES le riscrive alla chiusura
+    QStringList never;
     if (jtdx)
       {
         QStringList allKeys;
@@ -735,9 +743,8 @@ namespace
             }
             current["Common/NDepth"] = settings->value ("Common/NDepth", 3);
             current["NBM/Wanted"] = settings->value ("NBM/Wanted");   // voce 465: le liste Wanted si aggiungono
-            // revisione 465: Filtri e Avvisi si accendono solo se non riaccendono altro di gia' impostato
-            for (auto const& k : nbm::jtdxFull::otherFilterKeys () + nbm::jtdxFull::otherAlertKeys ()
-                                 + QStringList {"NBM/Filter/On", "Configuration/alert_Enabled"})
+            // revisione 465: i Filtri si accendono solo se non riaccendono altro di gia' impostato
+            for (auto const& k : nbm::jtdxFull::otherFilterKeys () + QStringList {"NBM/Filter/On"})
               if (settings->contains (k)) current[k] = settings->value (k);
             // IC8TEM-Claude (17/12, voce 465, risposte di IC8TEM): l'elenco ignorati di adesso (niente doppioni) e il
             // cty.dat che usa il programma (quello aggiornato nella cartella dei dati, se c'e'), per i paesi di JTDX
@@ -758,6 +765,7 @@ namespace
                         << ctyTable.entities.size () << " paesi (per i paesi Wanted e il filtro paesi)");
             }
             auto const res = nbm::jtdxFull::convert (fullVals, allKeys, current, &ctyTable);
+            never = res.never;
             QString const groupName[] {
               nbm::SettingsImportDialog::tr ("Transmission and station"), nbm::SettingsImportDialog::tr ("Decoder"),
               nbm::SettingsImportDialog::tr ("Spectrum and waterfall"), nbm::SettingsImportDialog::tr ("Main window and operating"),
@@ -766,7 +774,7 @@ namespace
             for (int g = 0; g < nbm::jtdxFull::GroupCount; ++g)
               {
                 Item it;
-                QStringList lines;
+                QStringList lines, advice;
                 int total = 0, different = 0;
                 for (auto const& c : res.changes)
                   {
@@ -787,6 +795,11 @@ namespace
                       }
                     if (changed) ++different;
                     lines << QString {"%1%2 = %3"}.arg (changed ? QString {"• "} : QString {"   "}, c.jtdxKey, c.jtdxText);
+                    if (!c.advice.isEmpty ())
+                      {
+                        lines << "      " + c.advice;
+                        if (!advice.contains (c.advice)) advice << c.advice;
+                      }
                   }
                 if (!total) continue;
                 it.keys = total;
@@ -798,6 +811,11 @@ namespace
                 it.note = g == nbm::jtdxFull::Radio
                   ? warn (nbm::SettingsImportDialog::tr ("DTR/RTS can key the radio: check the PTT before transmitting"))
                   : nbm::SettingsImportDialog::tr ("used from the next start of NBMODES");
+                if (!advice.isEmpty ())   // voce 645, revisione
+                  {
+                    it.advice = warn (advice.join ("; "));
+                    it.note = it.advice + QStringLiteral (" · ") + it.note;
+                  }
                 spectrumStartNote (it, settings);   // voce 483
                 L.items << it;
               }
@@ -832,6 +850,7 @@ namespace
       Item it;
       it.label = jtdx ? nbm::SettingsImportDialog::tr ("Window positions, JTDX folders, macros, frequency list, passwords")
                       : nbm::SettingsImportDialog::tr ("Macros, colours, log uploads, passwords");
+      it.detail = never.join ('\n');   // voce 597: solo i nomi delle chiavi; ci sono anche gli avvisi sonori di JTDX
       it.importable = false;
       it.note = nbm::SettingsImportDialog::tr ("never imported");
       L.items << it;
@@ -1260,6 +1279,8 @@ namespace nbm
     table->setSelectionMode (QAbstractItemView::NoSelection);
     table->setEditTriggers (QAbstractItemView::NoEditTriggers);
     table->setWordWrap (true);
+    // voce 645, revisione: contate una volta sola, prima di mostrare la finestra, le altezze tagliavano le note lunghe al primo rigo
+    table->verticalHeader ()->setSectionResizeMode (QHeaderView::ResizeToContents);
     table->horizontalHeader ()->setSectionResizeMode (QHeaderView::Interactive);
     table->horizontalHeader ()->setStretchLastSection (true);
     v->addWidget (table, 1);
@@ -1298,11 +1319,12 @@ namespace nbm
             c0->setData (Qt::UserRole, i);
             auto * c1 = new QTableWidgetItem {it.oldText};
             auto * c2 = new QTableWidgetItem {it.newText};
-            auto * c3 = new QTableWidgetItem {it.same () ? nbm::SettingsImportDialog::tr ("same value") : it.note};
+            auto const same = nbm::SettingsImportDialog::tr ("same value") + (it.advice.isEmpty () ? QString {} : QStringLiteral (" · ") + it.advice);
+            auto * c3 = new QTableWidgetItem {it.same () ? same : it.note};
             for (auto * c : {c1, c2, c3}) c->setFlags (Qt::ItemIsEnabled);
             if (!it.detail.isEmpty ()) for (auto * c : {c0, c1, c2, c3}) c->setToolTip (it.detail);   // voce 122
             if (it.same ()) for (auto * c : {c0, c1, c2, c3}) c->setForeground (grey);
-            else if (!it.importable || it.note.startsWith (QString {"⚠"})) c3->setForeground (orange);
+            if (it.same () ? !it.advice.isEmpty () : !it.importable || it.note.startsWith (QString {"⚠"})) c3->setForeground (orange);
             table->setItem (i, 0, c0);
             table->setItem (i, 1, c1);
             table->setItem (i, 2, c2);

@@ -252,6 +252,38 @@ private Q_SLOTS:
     QVERIFY (feed (quiet, seq2).isEmpty ());
     QVERIFY (!quiet.cpuOn ());
   }
+
+  // IC8TEM-Claude (22/12, voce 522, dal registro di IW2DNI del 19/12): «MEMORIA: +N MB in <fase>» solo da 50 MB in su
+  void memoryStepLine ()
+  {
+    auto const phase = QStringLiteral ("via completa di CALL3");
+    // picco gia' reso alla fine: e' quello che conta
+    QCOMPARE (nbm::memoryStepText (812.2, 1057.4, 824.0, phase),
+              QStringLiteral ("MEMORIA: +245 MB in via completa di CALL3 (tutto il programma: da 812 a 1057 MB, alla fine 824 MB)"));
+    // cresce e resta
+    QCOMPARE (nbm::memoryStepText (812., 812., 900., phase),
+              QStringLiteral ("MEMORIA: +88 MB in via completa di CALL3 (tutto il programma: da 812 a 900 MB, alla fine 900 MB)"));
+    QCOMPARE (nbm::memoryStepText (812., 861.9, 820., phase), QString {});   // sotto la soglia
+    QCOMPARE (nbm::memoryStepText (812., 700., 600., phase), QString {});    // scende
+    QCOMPARE (nbm::memoryStepText (-1., -1., -1., phase), QString {});       // nessuna misura (Linux)
+  }
+
+  // la misura vera: 80 MB presi e resi dentro la fase
+  void memoryStepSeesATemporaryPeak ()
+  {
+    nbm::MemoryStep step {"prova"};
+    if (nbm::ownCommitMB () < 0) QSKIP ("qui la memoria impegnata non si misura");
+    QCOMPARE (step.text (), QString {});
+    {
+      QByteArray const big (80 * 1024 * 1024, 'x');
+      QCOMPARE (big.at (big.size () / 2), 'x');
+      step.sample ();
+    }
+    auto const text = step.text ();
+    QVERIFY2 (text.startsWith (QStringLiteral ("MEMORIA: +")) && text.contains (QStringLiteral (" MB in prova (tutto il programma: da ")), qPrintable (text));
+    auto const mb = text.section (QLatin1Char {'+'}, 1).section (QLatin1Char {' '}, 0, 0).toInt ();
+    QVERIFY2 (mb >= 75 && mb <= 100, qPrintable (text));
+  }
 };
 
 QTEST_GUILESS_MAIN (TestNbmResourcesSim)

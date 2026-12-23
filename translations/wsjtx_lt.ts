@@ -1565,12 +1565,12 @@
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>Šios konfigūracijos TCI serverio adresas ir prievadas.
+        <translation>Šio profilio TCI serverio adresas ir prievadas.
 Tuščia = localhost:40001.
 ExpertSDR3 / SunSDR: prievadas 40001; Thetis: prievadas 50001.
 Pridėkite #2, kad naudotumėte antrąjį imtuvą (pvz. localhost:40001#2).
@@ -2366,6 +2366,10 @@ Grąžinta Hamlib bus naudojama paleidus iš naujo</translation>
         <source>QO-100</source>
         <translation>QO-100</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2-as dekoderis (N)</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -2813,6 +2817,10 @@ Klaida: %2 - %3</translation>
         <location filename="../widgets/displaytext.cpp" line="205"/>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>Mane šaukiančios stotys, matomos ir slenkant sąrašui: spustelėkite, kad pamatytumėte eilutę, dukart spustelėkite, kad atsakytumėte</translation>
+    </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>Ši eilutė yra iš anksčiau naudoto profilio: paimamas tik šaukinys, nieko nesiunčiama.</translation>
     </message>
 </context>
 <context>
@@ -5954,6 +5962,18 @@ Klaida: %2 - %3</translation>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>Režimo komandos: Tx/Rx Hz, raportas, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>Po mygtukais rodo kompaktiško rodinio komandų langelį; RX dažnio skydelis sutrumpėja</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>Spustelėkite, kad komandos būtų rodomos čia, po mygtukais.</translation>
+    </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="20"/>
         <source>NBMODES-IC8TEM</source>
@@ -9363,8 +9383,8 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>Slepia šaukinius, kurie per nustatytą dienų skaičių neįkėlė į LoTW (Nustatymai › Spalvos). Jus šaukiančios stotys visada lieka matomos.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>Slepia šaukinius, kurie per nustatytą dienų skaičių neįkėlė į LoTW (Nustatymai › Žurnalas ir LoTW). Jus šaukiančios stotys visada lieka matomos.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -12626,8 +12646,8 @@ Vidurkis tarp skirtingų pingų ar periodų niekada neskaičiuojamas.</translati
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>Po vieną įrašą eilutėje: šaukinys (K1ABC), prefiksas su žvaigždute (3Y*), DXCC teritorija kabutėse ("Bouvet") arba 4 simbolių lokatorius (JN70). Jų dekodavimai gauna Ieškomų arba DX ekspedicijos spalvą (Nustatymai › Spalvos).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>Po vieną įrašą eilutėje: šaukinys (K1ABC), prefiksas su žvaigždute (3Y*), DXCC teritorija kabutėse (&quot;Bouvet&quot;) arba 4 simbolių lokatorius (JN70). Jų dekodavimai gauna Ieškomų arba DX ekspedicijos spalvą (Nustatymai › Pranešimai).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -16999,6 +17019,21 @@ jau yra CALL3.TXT, ar norite jį pakeisti?</translation>
         <translation>RX: tik 2-as (lyginis)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: abu</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: 1-as</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: 2-as</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 ir FSK441: priimti tik viename T/R periode, kai neperduodama (perpildytos vietovės, stiprios nepageidaujamos stotys). Neįtrauktame periode nieko nedekoduojama, o MS ekranas jį rodo pilkai; spustelėjus MS ekraną jis vis tiek dekoduojamas. Kai Įjungti TX įjungtas, sprendžia seka, o korespondento periodas visada priimamas. Įrašoma kiekvienam režimui.</translation>
@@ -17222,6 +17257,308 @@ jau yra CALL3.TXT, ar norite jį pakeisti?</translation>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="217"/>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>Invertuojantis transponderis: aukštynkryptis signalas turi būti perduodamas LSB (nustatykite Nustatymai › Radijas › Režimas į „Nėra“ ir radijo TX VFO perjunkite į LSB/LSB-D), kitaip FT8 tonai ateis apversti.</translation>
+    </message>
+    <message>
+        <source>Rename profile</source>
+        <translation>Pervadinti profilį</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>Naujasis profilis yra naudojamo profilio kopija.</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>Perjungti į jį dabar, tada Nustatymuose pasirinkti jo radiją ir garsą</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>Pavadinime negali būti / ar \.</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>Veikia antenos derintuvas: prieš keisdami profilį, palaukite, kol jis baigs darbą</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>Multi Answer dirba su keliomis stotimis: prieš keisdami profilį, palaukite, kol baigs, arba jį išjunkite</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>Prieš keisdami profilį, išjunkite Medžioti W&amp;P+</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>Prieš keisdami profilį, išjunkite šaukinio užraktą</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>Importuojami QSO: prieš keisdami profilį, palaukite, kol importas baigsis</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>Prieš keisdami profilį, uždarykite atidarytą langą</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>Keičiamas profilis: %1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>Atjungiami radijas ir garsas…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>Atidaromas profilis…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>Skaitomi nustatymai…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>Paleidžiami radijas ir garsas…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>Profiliai: radijas, garsas ir nustatymai</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>Kiekvienas profilis turi savo radiją, garsą ir nustatymus, taip pat savo šaukinį ir lokatorių.</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>Naudojamas</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Garso įvestis</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>Perjungti į šį profilį</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>Naujas…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>Pervadinti…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>Naudojamo profilio ištrinti negalima: pirmiausia perjunkite į kitą.</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Į nustatymų failą įrašyti negalima: niekas nepakeista.</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>Ištrinti profilį %1 su jo radiju, garsu ir visais nustatymais?
+Šio veiksmo negalima atšaukti.</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>Profilio pavadinimu %1 nėra. Programa atidarė paskutinį naudotą: %2.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>MAP65 arba QMAP vis dar atidaryta, bet profilis %1 nesiunčia jai jokio signalo.</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>Šaukinys ir lokatorius</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>Radijas, garsas ir nustatymai</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>Naujas, pervadinti, ištrinti…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>Radijas, garsas ir nustatymai: %1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>Profilis: šaukinys ir lokatorius arba radijas, garsas ir nustatymai; dekodavimai lieka</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>Profilis</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>Profilio pavadinimas</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>Kitą kartą paleidus NBMODES bus pritaikyta reikšmių: %1 (slaptažodžiai, langų padėtys, kiti profiliai, aplankai, radijo prievadai, garso plokštės, šaukinys ir lokatorius nekeičiami). Tęsti?</translation>
+    </message>
+    <message>
+        <source>New profile</source>
+        <translation>Naujas profilis</translation>
+    </message>
+    <message>
+        <source>Edit profile</source>
+        <translation>Redaguoti profilį</translation>
+    </message>
+    <message>
+        <source>Grid locator</source>
+        <translation>Lokatorius</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Įveskite pavadinimą.</translation>
+    </message>
+    <message>
+        <source>That name is already used.</source>
+        <translation>Šis pavadinimas jau naudojamas.</translation>
+    </message>
+    <message>
+        <source>Enter a valid callsign.</source>
+        <translation>Įveskite tinkamą šaukinį.</translation>
+    </message>
+    <message>
+        <source>Enter a grid locator like JN35 or JN35ab.</source>
+        <translation>Įveskite lokatorių, pavyzdžiui, JN35 arba JN35ab.</translation>
+    </message>
+    <message>
+        <source>Stop transmitting before changing profile</source>
+        <translation>Prieš keisdami profilį, nutraukite perdavimą</translation>
+    </message>
+    <message>
+        <source>Turn off Enable Tx and Tune before changing profile</source>
+        <translation>Prieš keisdami profilį, išjunkite Įjungti Tx ir Derinti</translation>
+    </message>
+    <message>
+        <source>A QSO is in progress: finish it or clear the DX call before changing profile</source>
+        <translation>Vyksta QSO: prieš keisdami profilį, užbaikite jį arba išvalykite DX šaukinį</translation>
+    </message>
+    <message>
+        <source>Close the Log QSO window before changing profile</source>
+        <translation>Prieš keisdami profilį, uždarykite langą Įrašyti QSO</translation>
+    </message>
+    <message>
+        <source>Log the finished QSO before changing profile</source>
+        <translation>Prieš keisdami profilį, įrašykite baigtą QSO</translation>
+    </message>
+    <message>
+        <source>Profiles</source>
+        <translation>Profiliai</translation>
+    </message>
+    <message>
+        <source>Your changes were not saved.</source>
+        <translation>Jūsų pakeitimai neįrašyti.</translation>
+    </message>
+    <message>
+        <source>Delete profile</source>
+        <translation>Ištrinti profilį</translation>
+    </message>
+    <message>
+        <source>Delete profile %1?</source>
+        <translation>Ištrinti profilį %1?</translation>
+    </message>
+    <message>
+        <source>Delete…</source>
+        <translation>Ištrinti…</translation>
+    </message>
+    <message>
+        <source>New profile…</source>
+        <translation>Naujas profilis…</translation>
+    </message>
+    <message>
+        <source>Edit this profile…</source>
+        <translation>Redaguoti šį profilį…</translation>
+    </message>
+    <message>
+        <source>Delete this profile…</source>
+        <translation>Ištrinti šį profilį…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Fox dar turi nebaigtų QSO: užbaikite juos arba paspauskite „Atstatyti“ prieš keisdami profilį</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Kai kurie šio profilio QSO dar laukia išsiuntimo į Wavelog, QRZ.com arba Club Log: jie nebus išsiųsti. Žurnale jie lieka.</translation>
+    </message>
+    <message>
+        <source>Profile: %1</source>
+        <translation>Profilis: %1</translation>
+    </message>
+    <message>
+        <source>Profile 1</source>
+        <translation>Profilis 1</translation>
+    </message>
+    <message>
+        <source>New profile: name, callsign and grid locator</source>
+        <translation>Naujas profilis: pavadinimas, šaukinys ir lokatorius</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC kompensavimas (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>FT8 kandidatų retinimas (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 su ir be (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>Taip pat nuo 50 MHz (6 m, 4 m, 2 m ir aukščiau)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>AP parametrai…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>Sulaikyti tik AP dekodavimus, silpnesnius už šį lygį</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>Taip pat nuo 50 MHz</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 m, 4 m, 2 m ir aukščiau</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP ir kelių periodų vidurkinimas</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (a priori)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>Kelių periodų vidurkinimas</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Meniu punktai vienoje eilėje (jei yra vietos)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>Paskutiniai pranešimai</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>Fox ir Hound režimuose neveikia.</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Sulaikyti silpnus nepatvirtintus AP dekodavimus</translation>
     </message>
 </context>
 <context>
@@ -19991,8 +20328,8 @@ Pavyzdys: radijas ties 144 MHz, kad būtų rodoma 10368 MHz -&gt; poslinkis -102
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>Pakeitimai įsigalios paleidus WSJT-X iš naujo. Bendra visoms stoties konfigūracijoms šiame egzemplioriuje.</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>Pakeitimai įsigalios paleidus NBMODES iš naujo. Bendra visiems profiliams šiame egzemplioriuje.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
@@ -20374,8 +20711,8 @@ tyliuoju periodu, kai vyksta dekodavimas.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Išeinant neišsaugoti DX šaukinio ir DX kvadrato: kitą kartą paleidus jie bus tušti. Perjungus konfigūraciją programa paleidžiama iš naujo, todėl tada jie taip pat išvalomi.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Išeinant neišsaugoti DX šaukinio ir DX kvadrato: kitą kartą paleidus jie bus tušti. Perjungus į profilį su savo radiju, garsu ir nustatymais langas atidaromas iš naujo, todėl tada jie taip pat išvalomi.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -22716,6 +23053,10 @@ Dešiniuoju spustelėjimu – įterpimo ir trynimo parinktys.</translation>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Discard (Cancel) or apply (OK) configuration changes including&lt;/p&gt;&lt;p&gt;resetting the radio interface and applying any soundcard changes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Atmesti (Atšaukti) arba pritaikyti (OK) konfigūracijos pakeitimus, įskaitant&lt;/p&gt;&lt;p&gt;radijo sąsajos paleidimą iš naujo ir garso plokštės pakeitimų pritaikymą&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kai uždarote NBMODES ir patvirtinate išėjimą, radijas išjungiamas per CAT. Niekada neišjungiamas perdavimo metu arba kai TX įjungtas, po CAT klaidos ar programos strigties, kai CAT paleidžiamas iš naujo, keičiant profilį arba atnaujinant programą, taip pat kol NBMODES dalijasi radiju (Rigctl arba TCI serveris). Hamlib ir įtaisytasis CAT per nuoseklųjį arba USB prievadą; ne TCI ir ne tinklo radijai. Pagal nutylėjimą išjungta.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -23079,6 +23420,18 @@ Uždarę kitą egzempliorių, pasirinkite Bandyti dar kartą.</translation>
         <source>Trusted for this session: %1</source>
         <translation>Patikima šiai sesijai: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Įjungus „Aplenkti“, sulaikytas dekodavimas parodomas iš karto su žyma [BYP].</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>Sulaikyti tik AP dekodavimus, silpnesnius nei</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Sulaikyti silpnus nepatvirtintus AP dekodavimus</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -23386,8 +23739,8 @@ Uždarę kitą egzempliorių, pasirinkite Bandyti dar kartą.</translation>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>uždarė serveris: kita programa šiame klasteryje gali naudoti %1 (naudokite SSID, pvz., %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>uždarė serveris: kita programa šiame klasteryje gali naudoti %1 (naudokite SSID, pvz., %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -23607,8 +23960,8 @@ Uždarę kitą egzempliorių, pasirinkite Bandyti dar kartą.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>Žurnale nėra LoTW patvirtinimų. Atsisiųskite savo ataskaitą iš LoTW (lotwreport.adi, su QSL duomenimis) ir pridėkite ją Nustatymai › Spalvos › Istorijos šaltiniai…: patvirtinimai iš jos nuskaitomi, QSO neskaičiuojant dukart.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>Žurnale nėra LoTW patvirtinimų. Atsisiųskite savo ataskaitą iš LoTW (lotwreport.adi, su QSL duomenimis) ir pridėkite ją Nustatymai › Žurnalas ir LoTW › Istorijos šaltiniai…: patvirtinimai iš jos nuskaitomi, QSO neskaičiuojant dukart.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
@@ -26977,6 +27330,38 @@ Paspaudus OK radijas prijungiamas iš naujo: prieš perduodami patikrinkite PTT.
         <source>Copies: %1</source>
         <translation>Kopijos: %1</translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (šalis nerasta cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat neperskaitytas)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, tik WAE: Filtrai naudoja DXCC šalį)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>Filtrai išjungti, o kiti filtrai nustatyti: įjunkite juos rankiniu būdu</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>JTDX filtras išjungtas, nenukopijuoti įrašai: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>ignoravimo sąraše jau yra šaukinių (%1): įjunkite „Slėpti › ignoravimo sąrašas“ rankiniu būdu</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES neturi šio režimo)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES visada pradeda MSK144 nuo %2 Hz)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -27258,6 +27643,193 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dukart spustelėkite spalvą, kad ją redaguotumėte.&lt;/p&gt;&lt;p&gt;Dešiniuoju spustelėjimu įterpiamos arba ištrinamos spalvos.&lt;/p&gt;&lt;p&gt;Viršuje esančios spalvos atitinka silpnus signalus,&lt;/p&gt;&lt;p&gt;o apačioje esančios spalvos – stiprius&lt;/p&gt;&lt;p&gt;signalus. Galite turėti iki 256 spalvų.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMenuTips</name>
+    <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>Dviejų rūšių profiliai: tik šaukinys ir lokatorius arba radijas, garsas ir visi nustatymai.</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>Šie profiliai iš karto pakeičia tik šaukinį ir lokatorių: radijas, garsas ir nustatymai lieka tokie, kokie yra.</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>Šie profiliai pakeičia viską: radiją, garsą, nustatymus, šaukinį ir lokatorių. Langas užsidaro ir po kelių sekundžių vėl atsidaro.</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>Naudoja šio profilio šaukinį ir lokatorių. Radijas ir garsas nesikeičia.</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>Profilių su radiju, garsu ir nustatymais sąrašas: sukurti, pervadinti arba ištrinti.</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>Perjungia į šio profilio radiją, garsą ir visus nustatymus. Dekodavimai ekrane lieka.</translation>
+    </message>
+    <message>
+        <source>Creates another profile, for example portable or a special callsign.</source>
+        <translation>Sukuria kitą profilį, pavyzdžiui, portatyviniam darbui arba specialiam šaukiniui.</translation>
+    </message>
+    <message>
+        <source>Changes name and callsign of the profile in use.</source>
+        <translation>Pakeičia naudojamo profilio pavadinimą ir šaukinį.</translation>
+    </message>
+    <message>
+        <source>Deletes the profile in use, after a confirmation.</source>
+        <translation>Ištrina naudojamą profilį, jums patvirtinus.</translation>
+    </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>Failas, Rodymas, Dekoduoti ir kiti meniu rodomi ir šalia ☰ Meniu, kai langas pakankamai platus jiems visiems.</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (a priori): dekoderis išbando tikėtinus pranešimus, pavyzdžiui, su jūsų šaukiniu.</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>Sulaiko silpnus AP dekodavimus ir nuo 50 MHz; pagal numatymą išjungta.</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>Atveria priėmimo parinktis, tarp jų lygį dB, žemiau kurio AP dekodavimai sulaikomi.</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>Paskutiniai 20 trumpų pranešimų su laiku: įrašyti QSO, atmetimai, klaidos.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmViewCfg</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>Naudojamas profilis: %1</translation>
+    </message>
+    <message>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>Su --config nurodytas profilis: %1 (--view-cfg jo nepritaiko)</translation>
+    </message>
+</context>
+<context>
+    <name>NbmStationCheck</name>
+    <message>
+        <source>Profile in use</source>
+        <translation>Naudojamas profilis</translation>
+    </message>
+</context>
+<context>
+    <name>NbmListen</name>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>FT4 režime AP visada įjungtas, išskyrus esant gyliui «Greitas».</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>Čia AP visada įjungtas ir jo išjungti negalima.</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>JT65 režime AP reikia vieno iš šių: VHF funkcijų, porežimio B arba C, «Sh».</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>FT4 režime AP išjungtas esant gyliui «Greitas» ir Fox arba Hound režime.</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>Čia AP išjungtas ir jo įjungti negalima.</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>%1 neturi AP jungiklio.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 su ir be (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC kompensavimas (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>FT8 kandidatų retinimas (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › Dekoduoti › Kompiuterio galia › FT8 kandidatų retinimas (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>Pritaikyti dekoderį prie kompiuterio galios</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › Dekoduoti › AP ir kelių periodų vidurkinimas</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>Įjungti AP</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › Dekoduoti › Dreifo atkūrimas (nuo 144 MHz)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>FT8/FT4 vėlyvoji fazė</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Sulaikyti silpnus nepatvirtintus AP dekodavimus</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Meniu punktai vienoje eilėje (jei yra vietos)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>Pagal numatymą išjungta. Failas, Rodymas, Dekoduoti ir kiti meniu rodomi ir šalia ☰ Meniu mėlynoje juostoje, įprastame ir JTDX rodinyje. Jei visi netelpa, lieka tik ☰ Meniu.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Panel</name>
+    <message>
+        <source>Receive options</source>
+        <translation>Priėmimo parinktys</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>Spustelėkite: paskutiniai pranešimai</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>Paskutiniai pranešimai</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>UTC laikas. Naujausias yra viršuje; raudonai pažymėta, kas atmesta ar nepavyko.</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>Pranešimų dar nėra.</translation>
     </message>
 </context>
 </TS>

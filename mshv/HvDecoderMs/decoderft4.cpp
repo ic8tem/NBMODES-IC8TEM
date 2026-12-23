@@ -99,7 +99,6 @@ void DecoderFt4::SetStQSOProgress(int i)
 {
     s_nQSOProgress4 = i;
 }
-static QString s_time4 = "000000";
 static int s_mousebutton4 = 0;
 static bool s_fopen4 = false;
 void DecoderFt4::SetStDecode(QString time,int mousebutton,bool ffopen)

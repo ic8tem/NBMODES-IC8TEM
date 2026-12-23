@@ -8,6 +8,7 @@
 #ifndef NBM_DECODER_MISSING_HPP
 #define NBM_DECODER_MISSING_HPP
 
+#include <QCoreApplication>
 #include <QFileInfo>
 #include <QString>
 #include <QStringList>
@@ -79,6 +80,56 @@ namespace nbm
           if (!found) out << alts.first ();
         }
       return out;
+    }
+
+    // IC8TEM-Claude (22/12, voce 651): che cosa fare dipende dal sistema. L'antivirus che mette in quarantena il decoder e' il
+    // caso di Windows; sul Mac e su Linux il file manca da un'installazione rimasta a meta', e si rimette installando di nuovo
+    enum class Os {Windows, Mac, Linux};
+
+    inline Os thisOs ()
+    {
+#if defined (Q_OS_WIN)
+      return Os::Windows;
+#elif defined (Q_OS_MACOS)
+      return Os::Mac;
+#else
+      return Os::Linux;
+#endif
+    }
+
+    inline QString popupText (Os os, QString const& file)
+    {
+      switch (os)
+        {
+        case Os::Windows:
+          break;
+        case Os::Mac:
+          return QCoreApplication::translate ("MainWindow", "NBMODES cannot start the decoder because this file is missing or "
+                                              "blocked:\n\n%1\n\nQuit NBMODES and install it again: open the downloaded .dmg, drag "
+                                              "NBMODES to the Applications folder and choose Replace, then start it from there. "
+                                              "Your settings and your log stay.\n\n"
+                                              "Until the file is back, decoding does not start.").arg (file);
+        case Os::Linux:
+          return QCoreApplication::translate ("MainWindow", "NBMODES cannot start the decoder because this file is missing or "
+                                              "blocked:\n\n%1\n\nInstall NBMODES again: download the package, or use the "
+                                              "reinstall command of your package manager (with apt: sudo apt install "
+                                              "--reinstall nbmodes-ic8tem). Your settings and your log stay.\n\n"
+                                              "Until the file is back, decoding does not start.").arg (file);
+        }
+      return QCoreApplication::translate ("MainWindow", "NBMODES cannot start the decoder because this file is missing or blocked:\n\n%1\n\n"
+                                          "Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine "
+                                          "(or protection history), restore the file and allow it, for example by adding the NBMODES folder "
+                                          "to the exclusions. Otherwise reinstall NBMODES.\n\n"
+                                          "Until the file is back, decoding does not start.").arg (file);
+    }
+
+    // suggerimento della scritta rossa nella barra di stato
+    inline QString barTip (Os os)
+    {
+      return Os::Windows == os
+        ? QCoreApplication::translate ("MainWindow", "A decoder file is missing or blocked, often by the antivirus. "
+                                       "Click to see which file and how to restore it.")
+        : QCoreApplication::translate ("MainWindow", "A decoder file is missing or blocked. Click to see which file and what to do.");
     }
 
     // popup una volta sola per file (lo stesso errore puo' arrivare piu' volte prima della chiusura): vero se va

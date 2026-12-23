@@ -1564,12 +1564,12 @@
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>כתובת ויציאה של שרת ה-TCI עבור תצורה זו.
+        <translation>כתובת ויציאה של שרת ה-TCI עבור פרופיל זה.
 ריק = localhost:40001.
 ExpertSDR3 / SunSDR: יציאה 40001; Thetis: יציאה 50001.
 הוסף #2 כדי להשתמש במקלט השני (למשל localhost:40001#2).
@@ -2365,6 +2365,10 @@ Hamlib שהוחזר ישמש לאחר הפעלה מחדש</translation>
         <source>QO-100</source>
         <translation>QO-100</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: מפענח שני (N)</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -2812,6 +2816,10 @@ Error: %2 - %3</source>
         <location filename="../widgets/displaytext.cpp" line="205"/>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>תחנות שקוראות לי, נשארות גלויות בזמן שהרשימה נגללת: לחיצה מציגה את השורה, לחיצה כפולה עונה</translation>
+    </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>השורה הזו היא מהפרופיל הקודם: נלקח רק סימן הקריאה, שום דבר אינו משודר.</translation>
     </message>
 </context>
 <context>
@@ -5953,6 +5961,18 @@ Error: %2 - %3</source>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>פקודות האופן: Tx/Rx Hz, דיווח, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>מציג מתחת ללחצנים את תיבת הפקודות של התצוגה הקומפקטית; לוח תדר RX מתקצר</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>לחצו כדי להציג את הפקודות כאן, מתחת ללחצנים.</translation>
+    </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="20"/>
         <source>NBMODES-IC8TEM</source>
@@ -9362,8 +9382,8 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>מסתיר אותות קריאה שלא העלו ל-LoTW במספר הימים שהוגדר (הגדרות › צבעים). תחנות הקוראות לך תמיד נשארות גלויות.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>מסתיר אותות קריאה שלא העלו ל-LoTW במספר הימים שהוגדר (הגדרות › יומן ו-LoTW). תחנות הקוראות לך תמיד נשארות גלויות.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -12625,8 +12645,8 @@ There is never an average between different pings or periods.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>רשומה אחת בכל שורה: אות קריאה (K1ABC), קידומת עם כוכבית (3Y*), ישות DXCC במירכאות ("Bouvet") או לוקטור בן 4 תווים (JN70). הפענוחים שלהם מקבלים את צבע המבוקש או ה-DXpedition (הגדרות › צבעים).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>רשומה אחת בכל שורה: אות קריאה (K1ABC), קידומת עם כוכבית (3Y*), ישות DXCC במירכאות (&quot;Bouvet&quot;) או לוקטור בן 4 תווים (JN70). הפענוחים שלהם מקבלים את צבע המבוקש או ה-DXpedition (הגדרות › התראות).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -16997,6 +17017,21 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <translation>RX: רק שני (זוגי)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: שתיהן</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: ראשון</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: שני</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 ו-FSK441: קלוט רק בתקופת T/R אחת כשלא משדרים (אזורים צפופים, תחנות חזקות לא רצויות). בתקופה המוחרגת לא מפוענח דבר ותצוגת MS מציגה אותה באפור; לחיצה על תצוגת MS מפענחת אותה בכל זאת. כאשר «אפשר TX» פעיל הרצף קובע, ותקופת התחנה השנייה נקלטת תמיד. נשמר לכל מצב.</translation>
@@ -17220,6 +17255,308 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="217"/>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>משדר-משיב מהפך: יש לשדר את ה-uplink ב-LSB (קבע את הגדרות › רדיו › מצב ל-“ללא” והעבר את ה-VFO של TX ל-LSB/LSB-D במכשיר), אחרת טוני ה-FT8 מגיעים הפוכים.</translation>
+    </message>
+    <message>
+        <source>Rename profile</source>
+        <translation>שנה שם פרופיל</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>הפרופיל החדש הוא עותק של הפרופיל שבשימוש.</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>עבור אליו עכשיו, ולאחר מכן בחר את הרדיו והשמע שלו בהגדרות</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>השם לא יכול להכיל / או \.</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>טיונר האנטנה פועל: המתן עד שיסיים לפני החלפת פרופיל</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>כרגע Multi Answer עובד עם כמה תחנות: המתן עד שיסיים, או כבה אותו, לפני החלפת פרופיל</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>כבה את ציד W&amp;P+ לפני החלפת פרופיל</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>כבה את נעילת הקריאה לפני החלפת פרופיל</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>מתבצע ייבוא QSO: המתן עד שיסתיים לפני החלפת פרופיל</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>סגור את החלון הפתוח לפני החלפת פרופיל</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>מחליף פרופיל: %1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>סוגר את הרדיו ואת השמע…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>פותח את הפרופיל…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>קורא את ההגדרות…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>מפעיל את הרדיו ואת השמע…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>פרופילים: רדיו, שמע והגדרות</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>לכל פרופיל יש רדיו, שמע והגדרות משלו, וגם אות קריאה ולוקטור משלו.</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>בשימוש</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>כניסת שמע</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>עבור לפרופיל זה</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>חדש…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>שנה שם…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>לא ניתן למחוק את הפרופיל שבשימוש: עבור תחילה לפרופיל אחר.</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>לא ניתן לכתוב לקובץ ההגדרות: שום דבר לא השתנה.</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>למחוק את הפרופיל %1, עם הרדיו, השמע וכל ההגדרות שלו?
+לא ניתן לבטל פעולה זו.</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>אין פרופיל בשם %1. התוכנה פתחה את האחרון שהיה בשימוש: %2.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>התוכנה MAP65 או QMAP עדיין פתוחה, אבל הפרופיל %1 לא שולח אליה שום אות.</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>אות קריאה ולוקטור</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>רדיו, שמע והגדרות</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>חדש, שנה שם, מחק…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>רדיו, שמע והגדרות: %1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>פרופיל: אות קריאה ולוקטור, או רדיו, שמע והגדרות; הפענוחים נשארים</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>פרופיל</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>שם הפרופיל</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 ערכים יוחלו בהפעלה הבאה של NBMODES (סיסמאות, מיקומי חלונות, פרופילים אחרים, תיקיות, פורטים של הרדיו, כרטיסי קול, אות קריאה ולוקטור לא ישתנו). להמשיך?</translation>
+    </message>
+    <message>
+        <source>New profile</source>
+        <translation>פרופיל חדש</translation>
+    </message>
+    <message>
+        <source>Edit profile</source>
+        <translation>עריכת פרופיל</translation>
+    </message>
+    <message>
+        <source>Grid locator</source>
+        <translation>לוקטור</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>הזן שם.</translation>
+    </message>
+    <message>
+        <source>That name is already used.</source>
+        <translation>השם הזה כבר בשימוש.</translation>
+    </message>
+    <message>
+        <source>Enter a valid callsign.</source>
+        <translation>הזן אות קריאה תקין.</translation>
+    </message>
+    <message>
+        <source>Enter a grid locator like JN35 or JN35ab.</source>
+        <translation>הזן לוקטור כמו JN35 או JN35ab.</translation>
+    </message>
+    <message>
+        <source>Stop transmitting before changing profile</source>
+        <translation>הפסק לשדר לפני החלפת פרופיל</translation>
+    </message>
+    <message>
+        <source>Turn off Enable Tx and Tune before changing profile</source>
+        <translation>כבה את אפשר Tx ואת כוונון לפני החלפת פרופיל</translation>
+    </message>
+    <message>
+        <source>A QSO is in progress: finish it or clear the DX call before changing profile</source>
+        <translation>יש QSO בעיצומו: סיים אותו או נקה את DX Call לפני החלפת פרופיל</translation>
+    </message>
+    <message>
+        <source>Close the Log QSO window before changing profile</source>
+        <translation>סגור את חלון רשום QSO לפני החלפת פרופיל</translation>
+    </message>
+    <message>
+        <source>Log the finished QSO before changing profile</source>
+        <translation>רשום את ה-QSO שהסתיים לפני החלפת פרופיל</translation>
+    </message>
+    <message>
+        <source>Profiles</source>
+        <translation>פרופילים</translation>
+    </message>
+    <message>
+        <source>Your changes were not saved.</source>
+        <translation>השינויים שלך לא נשמרו.</translation>
+    </message>
+    <message>
+        <source>Delete profile</source>
+        <translation>מחק פרופיל</translation>
+    </message>
+    <message>
+        <source>Delete profile %1?</source>
+        <translation>למחוק את הפרופיל %1?</translation>
+    </message>
+    <message>
+        <source>Delete…</source>
+        <translation>מחק…</translation>
+    </message>
+    <message>
+        <source>New profile…</source>
+        <translation>פרופיל חדש…</translation>
+    </message>
+    <message>
+        <source>Edit this profile…</source>
+        <translation>ערוך פרופיל זה…</translation>
+    </message>
+    <message>
+        <source>Delete this profile…</source>
+        <translation>מחק פרופיל זה…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>ל-Fox יש עדיין QSO בעיצומם: סיים אותם או לחץ על “איפוס” לפני החלפת פרופיל</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>חלק מה-QSO של הפרופיל הזה עדיין ממתינים לשליחה אל Wavelog, QRZ.com או Club Log: הם לא יישלחו. הם נשארים ביומן.</translation>
+    </message>
+    <message>
+        <source>Profile: %1</source>
+        <translation>פרופיל: %1</translation>
+    </message>
+    <message>
+        <source>Profile 1</source>
+        <translation>פרופיל 1</translation>
+    </message>
+    <message>
+        <source>New profile: name, callsign and grid locator</source>
+        <translation>פרופיל חדש: שם, אות קריאה ולוקטור</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, פיצוי AGC (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>דילול מועמדי FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 עם ובלי (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>גם מ-50 MHz ומעלה (6 מ&apos;, 4 מ&apos;, 2 מ&apos; ומעלה)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>פרמטרי AP…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>החזק רק פענוחי AP חלשים מערך זה</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>גם מ-50 MHz ומעלה</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 מ&apos;, 4 מ&apos;, 2 מ&apos; ומעלה</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP וממוצע של כמה תקופות</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (a priori)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>ממוצע של כמה תקופות</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>פריטי תפריט בשורה (אם יש מקום)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>הודעות אחרונות</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>אין השפעה ב-Fox וב-Hound.</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>החזק פענוחי AP חלשים שלא אושרו</translation>
     </message>
 </context>
 <context>
@@ -19989,8 +20326,8 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>השינויים נכנסים לתוקף אחרי הפעלה מחדש של WSJT-X. משותף לכל תצורות התחנה במופע זה.</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>השינויים נכנסים לתוקף אחרי הפעלה מחדש של NBMODES. משותף לכל הפרופילים במופע זה.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
@@ -20372,8 +20709,8 @@ quiet period when decoding is done.</source>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ביציאה, אל תשמור את DX Call ואת DX Grid: הם ריקים בהפעלה הבאה. החלפת תצורה מפעילה מחדש את התוכנה, ולכן הם מתרוקנים גם אז.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ביציאה, אל תשמור את DX Call ואת DX Grid: הם ריקים בהפעלה הבאה. מעבר לפרופיל עם רדיו, שמע והגדרות משלו פותח מחדש את החלון, ולכן הם מתרוקנים גם אז.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -22714,6 +23051,10 @@ Right click for insert and delete options.</source>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Discard (Cancel) or apply (OK) configuration changes including&lt;/p&gt;&lt;p&gt;resetting the radio interface and applying any soundcard changes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;בטל (ביטול) או החל (אישור) את שינויי התצורה, כולל&lt;/p&gt;&lt;p&gt;איפוס ממשק הרדיו והחלת שינויים בכרטיס הקול&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;כשאתה סוגר את NBMODES ומאשר את היציאה, הרדיו נכבה דרך CAT. לעולם לא בזמן שידור או כש-TX מאופשר, אחרי שגיאת CAT או קריסה, כש-CAT מופעל מחדש, בהחלפת פרופיל או בעדכון, או בזמן ש-NBMODES משתף את הרדיו (שרת Rigctl או TCI). Hamlib ו-CAT מובנה בפורט טורי או USB; לא TCI ולא מכשירי רדיו ברשת. כבוי כברירת מחדל.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -23077,6 +23418,18 @@ Choose Retry after closing the other instance.</source>
         <source>Trusted for this session: %1</source>
         <translation>מהימן לסשן זה: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>כש-Bypass מופעל, פענוח מוחזק מוצג מיד עם הסימון [BYP].</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>החזק רק פענוחי AP חלשים מ-</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>החזק פענוחי AP חלשים שלא אושרו</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -23384,8 +23737,8 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>נסגר על ידי השרת: ייתכן שתוכנה אחרת משתמשת ב-%1 בקלאסטר זה (השתמש ב-SSID, למשל %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>נסגר על ידי השרת: ייתכן שתוכנה אחרת משתמשת ב-%1 בקלאסטר זה (השתמש ב-SSID, למשל %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -23605,8 +23958,8 @@ Choose Retry after closing the other instance.</source>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>אין אישורי LoTW ביומן. הורד את הדוח שלך מ-LoTW ‏(lotwreport.adi, עם פרטי QSL) והוסף אותו בהגדרות › צבעים › מקורות היסטוריה…: האישורים נקראים ממנו בלי לספור את ה-QSO פעמיים.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>אין אישורי LoTW ביומן. הורד את הדוח שלך מ-LoTW ‏(lotwreport.adi, עם פרטי QSL) והוסף אותו בהגדרות › יומן ו-LoTW › מקורות היסטוריה…: האישורים נקראים ממנו בלי לספור את ה-QSO פעמיים.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
@@ -26973,6 +27326,38 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <source>Copies: %1</source>
         <translation>עותקים: %1</translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (המדינה לא נמצאה ב-cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat לא נקרא)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, WAE בלבד: המסננים משתמשים במדינת ה-DXCC)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>המסננים כבויים ומוגדרים מסננים אחרים: הפעל ידנית את «מסננים»</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>המסנן כבוי ב-JTDX, רשומות שלא הועתקו: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>ברשימת ההתעלמות כבר יש אותות קריאה (%1): הפעל ידנית את «הסתר › רשימת התעלמות»</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (מצב זה אינו קיים ב-NBMODES)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES מתחיל תמיד את MSK144 מ-%2 Hz)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -27254,6 +27639,193 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;לחץ לחיצה כפולה על צבע כדי לערוך אותו.&lt;/p&gt;&lt;p&gt;לחיצה ימנית להוספה או מחיקה של צבעים.&lt;/p&gt;&lt;p&gt;הצבעים למעלה מייצגים אותות חלשים&lt;/p&gt;&lt;p&gt;והצבעים למטה מייצגים אותות&lt;/p&gt;&lt;p&gt;חזקים. אפשר עד 256 צבעים.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMenuTips</name>
+    <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>שני סוגי פרופילים: רק אות קריאה ולוקטור, או רדיו, שמע וכל ההגדרות.</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>פרופילים אלה משנים רק את אות הקריאה והלוקטור, מיד: הרדיו, השמע וההגדרות נשארים כמו שהם.</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>פרופילים אלה משנים הכול: רדיו, שמע, הגדרות, אות קריאה ולוקטור. החלון נסגר ונפתח שוב תוך כמה שניות.</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>משתמש באות הקריאה ובלוקטור של פרופיל זה. הרדיו והשמע לא משתנים.</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>רשימת הפרופילים עם רדיו, שמע והגדרות: ליצור, לשנות שם או למחוק.</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>מחליף את הרדיו, השמע וכל ההגדרות לאלה של פרופיל זה. הפענוחים שעל המסך נשארים.</translation>
+    </message>
+    <message>
+        <source>Creates another profile, for example portable or a special callsign.</source>
+        <translation>יוצר פרופיל נוסף, למשל לעבודה ניידת או לאות קריאה מיוחד.</translation>
+    </message>
+    <message>
+        <source>Changes name and callsign of the profile in use.</source>
+        <translation>משנה את השם ואת אות הקריאה של הפרופיל שבשימוש.</translation>
+    </message>
+    <message>
+        <source>Deletes the profile in use, after a confirmation.</source>
+        <translation>מוחק את הפרופיל שבשימוש, אחרי אישור.</translation>
+    </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>מציב את קובץ, תצוגה, פענוח והשאר גם ליד ☰ תפריט, כשהחלון רחב מספיק לכולם.</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (a priori): המפענח מנסה הודעות סבירות, כמו אלה עם אות הקריאה שלך.</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>מחזיק את פענוחי ה-AP החלשים גם מ-50 MHz ומעלה; כבוי כברירת מחדל.</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>פותח את אפשרויות הקליטה, עם הרמה ב-dB שמתחתיה פענוחי AP מוחזקים.</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>20 ההודעות הקצרות האחרונות עם השעה שלהן: QSO שנרשמו, דחיות, שגיאות.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmViewCfg</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>הפרופיל שבשימוש: %1</translation>
+    </message>
+    <message>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>הפרופיל שהתבקש עם --config: %1 (לא מוחל על ידי --view-cfg)</translation>
+    </message>
+</context>
+<context>
+    <name>NbmStationCheck</name>
+    <message>
+        <source>Profile in use</source>
+        <translation>הפרופיל שבשימוש</translation>
+    </message>
+</context>
+<context>
+    <name>NbmListen</name>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>ב-FT4 ה-AP תמיד פועל, חוץ מאשר בעומק «מהיר».</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>כאן ה-AP תמיד פועל ואי אפשר לכבות אותו.</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>ב-JT65 ה-AP דורש אחד מאלה: תכונות VHF, תת-מצב B או C, «Sh».</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>ב-FT4 ה-AP כבוי בעומק «מהיר» וב-Fox או Hound.</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>כאן ה-AP כבוי ואי אפשר להפעיל אותו.</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>ל-%1 אין מתג AP.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 עם ובלי (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, פיצוי AGC (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>דילול מועמדי FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › פענוח › הספק המחשב › דילול מועמדי FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>התאם את המפענח לעוצמת המחשב</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › פענוח › AP וממוצע של כמה תקופות</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>הפעל AP</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › פענוח › שחזור drift (מ-144 MHz)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>שלב מאוחר FT8/FT4</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>החזק פענוחי AP חלשים שלא אושרו</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>פריטי תפריט בשורה (אם יש מקום)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>כבוי כברירת מחדל. קובץ, תצוגה, פענוח והשאר גם ליד ☰ תפריט בפס הכחול, בתצוגה הרגילה ובתצוגת JTDX. אם לא כולם נכנסים, נשאר רק ☰ תפריט.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Panel</name>
+    <message>
+        <source>Receive options</source>
+        <translation>אפשרויות קליטה</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>לחיצה: ההודעות האחרונות</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>הודעות אחרונות</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>שעת UTC. החדשה ביותר למעלה; באדום מה שנדחה או נכשל.</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>אין עדיין הודעות.</translation>
     </message>
 </context>
 </TS>

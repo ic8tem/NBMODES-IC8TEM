@@ -14,18 +14,15 @@
 
 #include <pthread.h>
 
+/* IC8TEM-Claude (20/12, voce 545, Mac di DV6YDG Rick): questo aiuto c'era ma non lo usava nessuno, e la sua condizione
+ * _MACOS_ non e' mai definita (Mshv.cmake definisce _LINUX_ anche su Mac): i thread di DecoderMs nascevano con 512K e
+ * la fase tardiva FT8 a fine periodo sforava la pila. Ora decoderms.cpp lo usa e la decisione sta in
+ * lib/nbm_thread_stack.h: almeno 16 MB fuori da Windows, Windows come prima. */
+#include "../lib/nbm_thread_stack.h"
+
 static inline int mshv_pthread_create(pthread_t *thr, void *(*fn)(void *), void *arg)
 {
-#if defined _MACOS_
-    pthread_attr_t attr;
-    pthread_attr_init(&attr);
-    pthread_attr_setstacksize(&attr, 8 * 1024 * 1024);
-    int r = pthread_create(thr, &attr, fn, arg);
-    pthread_attr_destroy(&attr);
-    return r;
-#else
-    return pthread_create(thr, NULL, fn, arg);
-#endif
+    return nbm_pthread_create(thr, fn, arg);
 }
 
 #endif

@@ -1565,12 +1565,12 @@
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>Adresa și portul serverului TCI pentru această configurație.
+        <translation>Adresa și portul serverului TCI pentru acest profil.
 Gol = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Adaugă #2 pentru a folosi al doilea receptor (de ex. localhost:40001#2).
@@ -2366,6 +2366,10 @@ Hamlib-ul readus va fi folosit după repornire</translation>
         <source>QO-100</source>
         <translation>QO-100</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: al 2-lea decodor (N)</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -2813,6 +2817,10 @@ Eroare: %2 - %3</translation>
         <location filename="../widgets/displaytext.cpp" line="205"/>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>Stațiile care mă cheamă, ținute la vedere cât timp lista se derulează: clic pentru a afișa rândul, dublu clic pentru a răspunde</translation>
+    </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>Această linie este din profilul folosit înainte: se preia doar indicativul, nu se transmite nimic.</translation>
     </message>
 </context>
 <context>
@@ -5954,6 +5962,18 @@ Eroare: %2 - %3</translation>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>Comenzile modului: Tx/Rx Hz, raport, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>Arată sub butoane caseta de comenzi a vederii compacte; Frecvența RX devine mai scurtă</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>Clic pentru a arăta comenzile aici, sub butoane.</translation>
+    </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="20"/>
         <source>NBMODES-IC8TEM</source>
@@ -9363,8 +9383,8 @@ Sufixe de tip 1:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>Ascunde indicativele care nu au încărcat în LoTW în numărul de zile configurat (Setări › Culori). Stațiile care te cheamă rămân mereu vizibile.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>Ascunde indicativele care nu au încărcat în LoTW în numărul de zile configurat (Setări › Jurnal și LoTW). Stațiile care te cheamă rămân mereu vizibile.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -12626,8 +12646,8 @@ Nu se face niciodată o medie între pinguri sau perioade diferite.</translation
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>O intrare pe linie: un indicativ (K1ABC), un prefix cu asterisc (3Y*), o entitate DXCC între ghilimele ("Bouvet") sau un locator de 4 caractere (JN70). Decodările lor primesc culoarea Căutat sau DXpediție (Setări › Culori).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>O intrare pe linie: un indicativ (K1ABC), un prefix cu asterisc (3Y*), o entitate DXCC între ghilimele (&quot;Bouvet&quot;) sau un locator de 4 caractere (JN70). Decodările lor primesc culoarea Căutat sau DXpediție (Setări › Notificări).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -16999,6 +17019,21 @@ este deja în CALL3.TXT, vrei să-l înlocuiești?</translation>
         <translation>RX: doar a doua (pară)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: ambele</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: 1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: 2</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 și FSK441: recepție doar într-o singură perioadă T/R când nu transmiți (zone aglomerate, stații puternice nedorite). În perioada exclusă nu se decodează nimic, iar afișajul MS o arată în gri; un clic pe afișajul MS o decodează oricum. Cu Activează Tx pornit decide secvența, iar perioada celeilalte stații este recepționată întotdeauna. Salvat pentru fiecare mod.</translation>
@@ -17222,6 +17257,308 @@ este deja în CALL3.TXT, vrei să-l înlocuiești?</translation>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="217"/>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>Transponder inversor: uplink-ul trebuie transmis în LSB (setează Setări › Radio › Mod pe „Niciunul” și pune VFO-ul TX în LSB/LSB-D pe radio), altfel tonurile FT8 ajung inversate.</translation>
+    </message>
+    <message>
+        <source>Rename profile</source>
+        <translation>Redenumește profilul</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>Noul profil este o copie a celui în uz.</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>Comută la el acum, apoi alege radioul și audio-ul lui în Setări</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>Numele nu poate conține / sau \.</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>Tunerul de antenă lucrează: așteaptă să termine înainte de a schimba profilul</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>Multi Answer lucrează cu câteva stații: așteaptă să termine, sau oprește-l, înainte de a schimba profilul</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>Oprește Hunt W&amp;P+ înainte de a schimba profilul</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>Oprește blocarea indicativului înainte de a schimba profilul</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>Se importă QSO-uri: așteaptă să se termine înainte de a schimba profilul</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>Închide fereastra deschisă înainte de a schimba profilul</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>Se schimbă profilul: %1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>Se deconectează radioul și audio-ul…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>Se deschide profilul…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>Se citesc setările…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>Se pornesc radioul și audio-ul…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>Profiluri: radio, audio și setări</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>Fiecare profil are radioul, audio-ul și setările lui, precum și indicativul și locatorul lui.</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>În uz</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Intrare audio</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>Comută la acest profil</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>Nou…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>Redenumește…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>Profilul în uz nu poate fi șters: comută mai întâi la altul.</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Fișierul de setări nu poate fi scris: nu s-a schimbat nimic.</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>Ștergi profilul %1, cu radioul, audio-ul și toate setările lui?
+Acțiunea nu poate fi anulată.</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>Nu există niciun profil cu numele %1. Programul a deschis ultimul profil folosit: %2.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>MAP65 sau QMAP este încă deschis, dar profilul %1 nu îi trimite niciun semnal.</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>Indicativ și locator</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>Radio, audio și setări</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>Nou, redenumește, șterge…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>Radio, audio și setări: %1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>Profil: indicativ și locator, sau radio, audio și setări; decodările rămân</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>Profil</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>Numele profilului</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 valori vor fi aplicate la următoarea pornire a NBMODES (parolele, pozițiile ferestrelor, celelalte profiluri, dosarele, porturile radioului, plăcile de sunet, indicativul și locatorul nu sunt atinse). Continui?</translation>
+    </message>
+    <message>
+        <source>New profile</source>
+        <translation>Profil nou</translation>
+    </message>
+    <message>
+        <source>Edit profile</source>
+        <translation>Editează profilul</translation>
+    </message>
+    <message>
+        <source>Grid locator</source>
+        <translation>Locator</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Introdu un nume.</translation>
+    </message>
+    <message>
+        <source>That name is already used.</source>
+        <translation>Acest nume este deja folosit.</translation>
+    </message>
+    <message>
+        <source>Enter a valid callsign.</source>
+        <translation>Introdu un indicativ valid.</translation>
+    </message>
+    <message>
+        <source>Enter a grid locator like JN35 or JN35ab.</source>
+        <translation>Introdu un locator precum JN35 sau JN35ab.</translation>
+    </message>
+    <message>
+        <source>Stop transmitting before changing profile</source>
+        <translation>Oprește transmisia înainte de a schimba profilul</translation>
+    </message>
+    <message>
+        <source>Turn off Enable Tx and Tune before changing profile</source>
+        <translation>Oprește Activează Tx și Tune înainte de a schimba profilul</translation>
+    </message>
+    <message>
+        <source>A QSO is in progress: finish it or clear the DX call before changing profile</source>
+        <translation>Un QSO este în curs: termină-l sau șterge indicativul DX înainte de a schimba profilul</translation>
+    </message>
+    <message>
+        <source>Close the Log QSO window before changing profile</source>
+        <translation>Închide fereastra Log QSO înainte de a schimba profilul</translation>
+    </message>
+    <message>
+        <source>Log the finished QSO before changing profile</source>
+        <translation>Înregistrează QSO-ul terminat înainte de a schimba profilul</translation>
+    </message>
+    <message>
+        <source>Profiles</source>
+        <translation>Profiluri</translation>
+    </message>
+    <message>
+        <source>Your changes were not saved.</source>
+        <translation>Modificările tale nu au fost salvate.</translation>
+    </message>
+    <message>
+        <source>Delete profile</source>
+        <translation>Șterge profilul</translation>
+    </message>
+    <message>
+        <source>Delete profile %1?</source>
+        <translation>Ștergi profilul %1?</translation>
+    </message>
+    <message>
+        <source>Delete…</source>
+        <translation>Șterge…</translation>
+    </message>
+    <message>
+        <source>New profile…</source>
+        <translation>Profil nou…</translation>
+    </message>
+    <message>
+        <source>Edit this profile…</source>
+        <translation>Editează acest profil…</translation>
+    </message>
+    <message>
+        <source>Delete this profile…</source>
+        <translation>Șterge acest profil…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Fox are încă QSO-uri în curs: termină-le sau apasă „Resetează” înainte de a schimba profilul</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Unele QSO-uri ale acestui profil așteaptă încă să fie trimise la Wavelog, QRZ.com sau Club Log: nu vor fi trimise. Rămân în log.</translation>
+    </message>
+    <message>
+        <source>Profile: %1</source>
+        <translation>Profil: %1</translation>
+    </message>
+    <message>
+        <source>Profile 1</source>
+        <translation>Profil 1</translation>
+    </message>
+    <message>
+        <source>New profile: name, callsign and grid locator</source>
+        <translation>Profil nou: nume, indicativ și locator</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, compensare AGC (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>Reducerea candidaților FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 cu și fără (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>Și de la 50 MHz în sus (6 m, 4 m, 2 m și mai sus)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>Parametri AP…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>Reține doar decodările AP mai slabe decât această valoare</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>Și de la 50 MHz în sus</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 m, 4 m, 2 m și mai sus</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP și mediere pe mai multe perioade</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (a priori)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>Mediere pe mai multe perioade</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Meniuri unul lângă altul (dacă este loc)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>Ultimele notificări</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>Fără efect în Fox și Hound.</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Reține decodările AP slabe neconfirmate</translation>
     </message>
 </context>
 <context>
@@ -19991,8 +20328,8 @@ Exemplu: radio pe 144 MHz pentru a afișa 10368 MHz -&gt; decalaj -10224 MHz.</t
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>Modificările se aplică după repornirea WSJT-X. Comune tuturor configurațiilor de stație din această instanță.</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>Modificările se aplică după repornirea NBMODES. Comune tuturor profilurilor din această instanță.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
@@ -20374,8 +20711,8 @@ perioada liniștită în care se face decodarea.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;La ieșire nu păstra Indicativul DX și Grila DX: sunt goale la pornirea următoare. Schimbarea configurației repornește programul, deci sunt golite și atunci.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;La ieșire nu păstra Indicativul DX și Grila DX: sunt goale la pornirea următoare. Comutarea la un profil cu radio, audio și setări proprii deschide din nou fereastra, deci sunt golite și atunci.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -22716,6 +23053,10 @@ Clic dreapta pentru opțiunile de inserare și ștergere.</translation>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Discard (Cancel) or apply (OK) configuration changes including&lt;/p&gt;&lt;p&gt;resetting the radio interface and applying any soundcard changes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Renunță (Anulare) sau aplică (OK) modificările configurației, inclusiv&lt;/p&gt;&lt;p&gt;resetarea interfeței radio și aplicarea oricăror modificări ale plăcii de sunet&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Când închizi NBMODES și confirmi ieșirea, oprește radioul prin CAT. Niciodată în timpul unei transmisii sau cu Tx activat, după o eroare CAT sau o cădere a programului, când CAT repornește, când schimbi profilul sau actualizezi, ori cât timp NBMODES partajează radioul (server Rigctl sau TCI). Hamlib și CAT nativ pe port serial sau USB; nu pentru TCI sau radiouri în rețea. Oprit implicit.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -23079,6 +23420,18 @@ Alege Reîncearcă după ce închizi cealaltă instanță.</translation>
         <source>Trusted for this session: %1</source>
         <translation>De încredere pentru această sesiune: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Cu «Ocolire» pornită, o decodare reținută este afișată imediat cu marcajul [BYP].</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>Reține doar decodările AP mai slabe de</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Reține decodările AP slabe neconfirmate</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -23386,8 +23739,8 @@ Alege Reîncearcă după ce închizi cealaltă instanță.</translation>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>închis de server: alt program poate folosi %1 pe acest cluster (folosește un SSID, ex. %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>închis de server: alt program poate folosi %1 pe acest cluster (folosește un SSID, ex. %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -23607,8 +23960,8 @@ Alege Reîncearcă după ce închizi cealaltă instanță.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>Nicio confirmare LoTW în jurnal. Descarcă raportul tău din LoTW (lotwreport.adi, cu detaliile QSL) și adaugă-l în Setări › Culori › Surse de istoric…: confirmările sunt citite din el fără a număra QSO-urile de două ori.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>Nicio confirmare LoTW în jurnal. Descarcă raportul tău din LoTW (lotwreport.adi, cu detaliile QSL) și adaugă-l în Setări › Jurnal și LoTW › Surse de istoric…: confirmările sunt citite din el fără a număra QSO-urile de două ori.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
@@ -26977,6 +27330,38 @@ Radioul se reconectează când apeși OK: verifică PTT-ul înainte de a transmi
         <source>Copies: %1</source>
         <translation>Copii: %1</translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (țară negăsită în cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat necitit)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, doar WAE: Filtrele folosesc țara DXCC)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>Filtrele sunt oprite și există alte filtre setate: activează-le manual</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>filtru oprit în JTDX, intrări necopiate: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>lista de ignorare are deja indicative (%1): activează manual «Ascunde › listă de ignorare»</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES nu are acest mod)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES pornește întotdeauna MSK144 de la %2 Hz)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -27258,6 +27643,193 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dublu clic pe o culoare pentru a o edita.&lt;/p&gt;&lt;p&gt;Clic dreapta pentru a insera sau șterge culori.&lt;/p&gt;&lt;p&gt;Culorile de sus reprezintă semnale slabe&lt;/p&gt;&lt;p&gt;iar culorile de jos reprezintă semnale&lt;/p&gt;&lt;p&gt;puternice. Poți avea până la 256 de culori.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMenuTips</name>
+    <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>Două feluri de profiluri: doar indicativ și locator, sau radio, audio și toate setările.</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>Aceste profiluri schimbă doar indicativul și locatorul, imediat: radioul, audio-ul și setările rămân cum sunt.</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>Aceste profiluri schimbă tot: radioul, audio-ul, setările, indicativul și locatorul. Fereastra se închide și se deschide din nou în câteva secunde.</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>Folosește indicativul și locatorul acestui profil. Radioul și audio-ul nu se schimbă.</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>Lista profilurilor cu radio, audio și setări: creează, redenumește sau șterge unul.</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>Schimbă radioul, audio-ul și toate setările cu cele ale acestui profil. Decodările de pe ecran rămân.</translation>
+    </message>
+    <message>
+        <source>Creates another profile, for example portable or a special callsign.</source>
+        <translation>Creează un alt profil, de exemplu pentru portabil sau pentru un indicativ special.</translation>
+    </message>
+    <message>
+        <source>Changes name and callsign of the profile in use.</source>
+        <translation>Schimbă numele și indicativul profilului în uz.</translation>
+    </message>
+    <message>
+        <source>Deletes the profile in use, after a confirmation.</source>
+        <translation>Șterge profilul în uz, după o confirmare.</translation>
+    </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>Pune Fișier, Vizualizare, Decodare și celelalte și lângă ☰ Meniu, când fereastra este destul de lată pentru toate.</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (a priori): decodorul încearcă mesaje probabile, cum ar fi cele cu indicativul tău.</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>Reține decodările AP slabe și de la 50 MHz în sus; oprit implicit.</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>Deschide opțiunile de recepție, cu nivelul în dB sub care decodările AP sunt reținute.</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>Ultimele 20 de notificări scurte, cu ora lor: QSO-uri înregistrate, refuzuri, erori.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmViewCfg</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>Profil în uz: %1</translation>
+    </message>
+    <message>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>Profil cerut cu --config: %1 (--view-cfg nu îl aplică)</translation>
+    </message>
+</context>
+<context>
+    <name>NbmStationCheck</name>
+    <message>
+        <source>Profile in use</source>
+        <translation>Profil în uz</translation>
+    </message>
+</context>
+<context>
+    <name>NbmListen</name>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>În FT4 AP este mereu activ, cu excepția adâncimii «Rapid».</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>Aici AP este mereu activ și nu poate fi oprit.</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>În JT65 AP are nevoie de una dintre acestea: funcții VHF, submod B sau C, «Sh».</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>În FT4 AP este oprit cu adâncimea «Rapid» și în Fox sau Hound.</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>Aici AP este oprit și nu poate fi pornit.</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>%1 nu are comutator AP.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 cu și fără (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, compensare AGC (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>Reducerea candidaților FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › Decodare › Putere PC › Reducerea candidaților FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>Adaptează decodorul la puterea PC-ului</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › Decodare › AP și mediere pe mai multe perioade</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>Activează AP</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › Decodare › Recuperare derivă (de la 144 MHz)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>Faza târzie FT8/FT4</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Reține decodările AP slabe neconfirmate</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Meniuri unul lângă altul (dacă este loc)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>Oprit implicit. Fișier, Vizualizare, Decodare și celelalte și lângă ☰ Meniu în bara albastră, în vizualizările normală și JTDX. Dacă nu încap toate, rămâne doar ☰ Meniu.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Panel</name>
+    <message>
+        <source>Receive options</source>
+        <translation>Opțiuni de recepție</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>Clic: ultimele notificări</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>Ultimele notificări</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>Ora UTC. Cea mai nouă este sus; cu roșu ce a fost refuzat sau a eșuat.</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>Nicio notificare încă.</translation>
     </message>
 </context>
 </TS>

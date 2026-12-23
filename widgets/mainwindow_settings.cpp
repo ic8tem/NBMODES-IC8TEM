@@ -26,6 +26,7 @@
 #include <QMessageBox>
 #include "widgets/NbmFtolStart.hpp"
 #include "widgets/NbmApFilter.hpp"   // voce 541: valore di serie di «Abilita AP»
+#include "widgets/NbmSavedFiles.hpp"   // voce 514: giorni di serie dei WAV salvati
 #include "widgets/NbmExperimentalModes.hpp"   // IC8TEM-Claude (11/12, voce 270)
 #include "widgets/NbmFirstStartWindow.hpp"      // IC8TEM-Claude (17/12, voce 456): ingrandita al primo avvio
 #include <QStatusBar>
@@ -413,7 +414,7 @@ void MainWindow::readSettings()
     ui->sbSubmode->setValue(m_nSubMode);
     ui->sbFtol->setValue (m_settings->value("Ftol_JT9", 50).toInt());
     ui->sbTR->setValue (m_settings->value ("TRPeriod", 15).toInt());
-    QTimer::singleShot (50, [=] {blocked = false;});
+    QTimer::singleShot (50, this, [=] {blocked = false;});
   }
   if (m_mode=="FT8") {
     ui->sbFtol->setValue (m_settings->value("Ftol_SF", 50).toInt());
@@ -440,7 +441,7 @@ void MainWindow::readSettings()
     m_msk144_tr2=m_settings->value ("TRPeriod_MSK144_2m", 30).toInt();
     m_msk144_tr6=m_settings->value ("TRPeriod_MSK144_6m", 15).toInt();
     m_msk144_tr=m_settings->value ("TRPeriod_MSK144", 30).toInt();
-    QTimer::singleShot (3000, [=] {
+    QTimer::singleShot (3000, this, [=] {
       if (nominalRxBand ()=="2m") ui->sbTR->setValue (m_msk144_tr2);
       else if (nominalRxBand ()=="6m" or nominalRxBand ()=="4m") ui->sbTR->setValue (m_msk144_tr6);
       else ui->sbTR->setValue (m_msk144_tr);
@@ -450,6 +451,11 @@ void MainWindow::readSettings()
   if (m_mode=="Q65") m_bShMsgs=m_settings->value("ShMsgs_Q65",false).toBool();
   if (m_mode=="JT65") m_bShMsgs=m_settings->value("ShMsgs_JT65",false).toBool();
   if (m_mode=="JT4") m_bShMsgs=m_settings->value("ShMsgs_JT4",false).toBool();
+
+  // IC8TEM-Claude (22/12, voce 514): fuori dal gruppo [Common], dove li leggono il menu File e la pulizia
+  if (nbm::savedfiles::applyDefaultKeepDays (*m_settings, QDate::currentDate ()))
+    LOG_INFO ("WAV salvati: conservati " << int (nbm::savedfiles::defaultKeepDays) << " giorni, come da manuale"
+              << (nbm::savedfiles::pruneWaits (*m_settings, QDate::currentDate ()) ? "; profilo gia' in uso: la pulizia parte da domani" : ""));
 
   m_settings->beginGroup("Common");
   ui->cb160m->setChecked(m_settings->value("bh_160m", false).toBool());
@@ -539,9 +545,8 @@ void MainWindow::readSettings()
       m_settings->setValue("SaveNone", false);
       m_settings->setValue("SaveDecoded", false);
       m_settings->setValue("SaveAll", true);
-      if (m_settings->value("NBM/WavKeepDays", 0).toInt() == 0) m_settings->setValue("NBM/WavKeepDays", 7);
       m_settings->setValue("NBM/WavOnByDefault", true);
-      LOG_INFO ("WAV: registrazione attivata di partenza (Salva tutto, conservati 7 giorni)");
+      LOG_INFO ("WAV: registrazione attivata di partenza (Salva tutto)");   // voce 514: i giorni sono scritti prima del gruppo
     }
   ui->actionNone->setChecked(m_settings->value("SaveNone",false).toBool());
   ui->actionSave_decoded->setChecked(m_settings->value("SaveDecoded",false).toBool());
@@ -575,7 +580,7 @@ void MainWindow::readSettings()
   m_operatingFrequency.loadRemembered (m_settings->value ("DialFreq",
     QVariant::fromValue<Frequency> (default_frequency)).value<Frequency> ());
   m_skedFreq=m_settings->value("SkedFreq",1296.065).toDouble();
-  QTimer::singleShot (1000, [=] {if (m_astroWidget) m_astroWidget->setSkedFreq(m_skedFreq);});
+  QTimer::singleShot (1000, this, [=] {if (m_astroWidget) m_astroWidget->setSkedFreq(m_skedFreq);});
   if(m_mode=="MSK144") m_msk144basefreq = m_operatingFrequency.remembered ();  // MSK144 QSY
   ui->WSPRfreqSpinBox->setValue(0); // ensure a change is signaled
   ui->WSPRfreqSpinBox->setValue(m_settings->value("WSPRfreq",1500).toInt());

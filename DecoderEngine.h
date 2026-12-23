@@ -82,6 +82,7 @@ typedef struct {
   int32_t wide_dx_search;
   int32_t multiple_instances;
   int32_t skip_first_message;
+  int32_t no_heard_history;   /* IC8TEM-Claude (22/12, voce 577): 1 = "AP history" off; 0 (zeroed request) = on, as before */
   float eme_delay_seconds;
   char mycall[12];
   char my_base_call[12];
@@ -163,12 +164,15 @@ typedef struct {
    or longer. Drift is measured
    in symbol rates over a transmission. now_seconds supplies Unix time for caller
    expiry; no clock is read by the engine. Frequencies and tolerance are bounded
-   to 0..5000 Hz; search_low_hz must be less than search_high_hz. */
+   to 0..5000 Hz; search_low_hz must be less than search_high_hz.
+   NBMODES-IC8TEM (voce 564): windows = 1 listens in many narrow side-by-side windows, each with its own sync;
+   window_budget_ms = longest time for them, counted from the start of the whole decode (0 = no limit). */
 typedef struct {
   int32_t utc, period_seconds, submode, receive_frequency_hz, tolerance_hz;
   int32_t search_low_hz, search_high_hz, depth, max_drift_symbol_rates;
   int32_t qso_progress, contest, averaging, auto_clear, single_decode;
   int32_t extended_eme_search, pileup, ap_cq_only, now_seconds;
+  int32_t windows, window_budget_ms;
   char mycall[12], hiscall[12], hisgrid[6];
 } decoder_q65_options;
 

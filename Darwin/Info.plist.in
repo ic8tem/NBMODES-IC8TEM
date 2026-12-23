@@ -44,6 +44,9 @@
     <!-- NBMODES-IC8TEM (voce 543): niente App Nap, che in secondo piano rallenta timer, audio e decoder -->
     <key>LSAppNapIsDisabled</key>
     <true/>
+    <!-- NBMODES-IC8TEM (voce 551): sui MacBook a due schede grafiche OpenGL non accende da solo quella piu' potente -->
+    <key>NSSupportsAutomaticGraphicsSwitching</key>
+    <true/>
     <key>NSMicrophoneUsageDescription</key>
     <string>This app requires microphone access to receive signals.</string>
     <key>UIDesignRequiresCompatibility</key>

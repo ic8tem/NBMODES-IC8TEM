@@ -7,8 +7,10 @@
 #include <QSignalBlocker>
 #include <QMessageBox>
 #include <QPushButton>
+#include <QSplashScreen>
 #include "Logger.hpp"
 #include "widgets/NbmWheelGuard.hpp"   // IC8TEM-Claude (16/12, voce 446): nbm::VolumeCauseScope
+#include "widgets/NbmTrPeriodRoute.hpp"
 #include "widgets/NbmBandPill.hpp"   // IC8TEM-Claude (16/12, voce 453): esito del clic su una pillola di banda
 #include <limits>
 
@@ -78,7 +80,7 @@ OperatingBand::Context MainWindow::operatingBandContext () const
       context.rememberTxPower = m_config.pwrBandTxMemory ();
       context.eraseActivity = m_config.erase_BandActivity ();
       context.preserveActivity = not_erase;
-      context.reportingEnabled = m_config.spot_to_psk_reporter ();
+      context.reportingEnabled = m_config.psk_reporter_open ();   // voce 579: manda gli spot gia' in coda
       context.bandButtonsVisible = ui->actionBand_Buttons->isChecked ();
       context.temporaryMskQsy = msk144qsy;
       context.preserveMskBase = keep_msk144_frequency;
@@ -106,6 +108,7 @@ void MainWindow::synchronizeOperatingBandState (FrequencyChangeIntent intent)
   applyOperatingBandPlan (plan, state, context);
   // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Ferma MA e Caccia»): banda cambiata dalla manopola con MA o Caccia accese
   nbmBandKnobObserve (intent != FrequencyChangeIntent::Observation);
+  nbmAircraftBandSync ();   // IC8TEM-Claude (22/12, voce 603): aerei in pausa sotto i 2 m e su QO-100
 }
 
 void MainWindow::completeBandReportingTransition (quint64 identity)
@@ -114,6 +117,7 @@ void MainWindow::completeBandReportingTransition (quint64 identity)
   if (!report) return;
   m_bandReportingTimer.stop ();
   m_freqNominalPeriod = report->rx;
+  m_nbmSpotWatch.setPeriodKnown (nbmDialKnown ());   // voce 579
   m_currentBandPeriod = report->band;
   m_displayBand = true;
   no_decodes_to_UDP = false;
@@ -126,6 +130,9 @@ void MainWindow::applyOperatingBandPlan (OperatingBand::Plan const& plan,
 {
   auto const current = [this, &plan] {return m_operatingBandController.current (plan.revision);};
   if (plan.rxBandChanged) endQsoRepeat (QsoRepeatEnd::Superseded);
+  if (plan.rxBandChanged) nbmListenRefresh ();   // voce 646: il filtro a priori dai 50 MHz in su di serie non vale
+  // voce 558: le medie Q65 di una banda non si sommano a quelle della banda nuova
+  if (plan.rxBandChanged && context.mode == "Q65") m_q65ClearAveragesPending = true;
   if (plan.rxChanged)
     {
       if (context.mode == "JTTY") updateJttyReceiveContext ();
@@ -275,7 +282,7 @@ auto MainWindow::freqCalStartTarget () -> std::optional<Frequency>
       tr ("FreqCal starts at the %1 MHz reference; lower references are outside the radio's range (check Ignore range to use them).")
       .arg (m_frequency_list_fcal_iter->frequency_ / 1.e6, 0, 'f', 3), 10000);
   else if (skipped)
-    statusBar ()->showMessage (tr ("No FreqCal reference is within the radio's range (check Ignore range to use them)."), 10000);
+    nbmRefuse (tr ("No FreqCal reference is within the radio's range (check Ignore range to use them)."), 10000);
   return target;
 }
 
@@ -287,6 +294,7 @@ bool MainWindow::nbmRecoverWithFrequency (Frequency frequency)
 {
   if (!frequency || m_transmitting) return false;
   m_operatingFrequency.requestNominal (frequency, [] (RigFrequency::Request const&) { return true; }, false);
+  if (m_nbmMonitorNoRig.active ()) m_operatingFrequency.loadRemembered (frequency);   // voce 572: vedi tryRequestNominalFrequencyChange
   LOG_INFO ("CAT: frequenza rifiutata in precedenza, si riparte con " << frequency << " Hz scelta dall'operatore");
   if (m_nbmRigBandBox) m_nbmRigBandBox->close ();
   m_nbmRecoverDispatch = true;     // anche a Monitor spento, come un normale cambio di banda
@@ -364,6 +372,8 @@ void MainWindow::nbmRigBandWarning (Frequency failed, bool rejectedBeforeSend, b
                  QTimer::singleShot (0, this, SLOT (on_actionSettings_triggered ()));
                }
            });
+  // voce 604: non modale, la schermata d'avvio (sempre in primo piano per 20 s) la copriva
+  if (m_splash && m_splash->isVisible ()) m_splash->hide ();
   box->show ();
   box->raise ();
 }
@@ -437,7 +447,7 @@ void MainWindow::nbmBandPillCheck (quint64 seq, QString const& wantedBand, QStri
     }
   LOG_WARN ("BANDA: " << text.toStdString () << " [radio " << rigName.toStdString () << " su " << rig << " Hz, finestra "
             << now << " Hz, frequenza da rileggere: " << (recovery ? "si'" : "no") << "]");
-  statusBar ()->showMessage (text, 30000);
+  nbmRefuse (text, 30000);
 }
 
 void MainWindow::on_freqcal_range_check_box_toggled (bool checked)
@@ -489,7 +499,8 @@ void MainWindow::completeModeFrequencyChange (ModeEntry::Operation const& operat
     }
   context.acceptedRetune = accepted;
   context.selectionEffects = policy.selectionEffects;
-  if (m_tci_audio && !operatingBand ().isEmpty ()) Q_EMIT m_config.transceiver_period (context.period);
+  if (nbm::trperiod::route (m_tci_audio, m_tci_tx_audio).tci && !operatingBand ().isEmpty ())   // voce 558: anche solo TX
+    Q_EMIT m_config.transceiver_period (context.period);
   OperatingBand::State const state {m_operatingFrequency.snapshot (), displayedDialFrequency (), nominalRxBand (), operatingBand ()};
   auto const plan = m_operatingBandController.transition (state, context, OperatingBand::Event::ModeConfigured);
   applyOperatingBandPlan (plan, state, context);

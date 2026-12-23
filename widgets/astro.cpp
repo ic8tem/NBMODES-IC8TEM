@@ -19,6 +19,7 @@
 #include "mycustomspinbox.h"
 #include "nbm_echo_txshift.hpp"
 #include "nbm_doppler_step.hpp"
+#include "nbm_eme_trx.hpp"
 
 #include "ui_astro.h"
 #include "moc_astro.cpp"
@@ -39,9 +40,8 @@ extern "C" {
 
 namespace
 {
-  // NBMODES: temperatura di rumore di sistema per banda, da NBM/EME/Trx/<banda>. Valori di default
-  // per banda (2m 80 K = WSJT-X/MSHV, 70cm 60 K, 23cm 40 K; resto 80 K), modificabili dall'utente.
-  // La banda si ricava dalla frequenza della Luna.
+  // NBMODES: temperatura di rumore di sistema per banda, da NBM/EME/Trx/<banda> (valori di serie in nbm_eme_trx.hpp),
+  // modificabile dall'utente. La banda si ricava dalla frequenza della Luna. Da chiamare fuori da un SettingsGroup.
   double nbmTrxForFreq (double freqMoonHz, QSettings * s)
   {
     QString band {"144"};
@@ -54,10 +54,7 @@ namespace
     else if (f >= 100e6)   band = "144";
     else if (f >= 60e6)    band = "70";
     else                   band = "50";
-    double def = 80.0;                    // default per banda (l'utente li regola nelle impostazioni EME)
-    if (band == "432")       def = 60.0;  // 70 cm
-    else if (band == "1296") def = 40.0;  // 23 cm
-    return s ? s->value ("NBM/EME/Trx/" + band, def).toDouble () : def;
+    return nbm::emetrx::value (s, band);
   }
 }
 
@@ -85,7 +82,14 @@ Astro::Astro(QSettings * settings, Configuration const * configuration, QWidget 
   setAutoFillBackground (true);
   connect (ui_->cbDopplerTracking, &QAbstractButton::toggled, ui_->doppler_widget, &QWidget::setVisible);
   // voce 80: la riga Tx dello sked segue subito il Tx Shift (prima solo al cambio di frequenza)
-  connect (ui_->cbEnableShift, &QAbstractButton::toggled, this, [this] {show_sked_tx ();});
+  // IC8TEM-Claude (22/12, voce 558): con «No Doppler» il Tx Shift vale solo col metodo 10, che si sceglieva solo
+  // ripremendo «No Doppler»: la spunta messa dopo mostrava la TX spostata ma alla radio non andava niente
+  connect (ui_->cbEnableShift, &QAbstractButton::toggled, this, [this] (bool on) {
+      show_sked_tx ();
+      if (m_DopplerMethod != 0 && m_DopplerMethod != 10) return;
+      m_DopplerMethod = on ? 10 : 0;
+      Q_EMIT tracking_update ();
+    });
   connect (ui_->sbibShift, QOverload<double>::of (&QDoubleSpinBox::valueChanged), this, [this] {show_sked_tx ();});
   read_settings ();
   ui_->text_label->clear ();
@@ -207,11 +211,14 @@ auto Astro::astroUpdate(QDateTime const& t, QString const& mygrid, QString const
   if(freq_moon < 1) freq_moon = 144000000;
   auto const& AzElFileName = QDir::toNativeSeparators (configuration_->azel_directory ().absoluteFilePath ("azel.dat"));
   auto const& jpleph = configuration_->data_dir ().absoluteFilePath ("JPLEPH");
+  // voce 558: prima di aprire il gruppo, altrimenti si leggeva «Configuration/NBM/EME/Trx/...» che non esiste e la
+  // temperatura scritta dall'operatore non aveva effetto
+  auto const trx = nbmTrxForFreq (static_cast<double> (freq_moon), settings_);
   SettingsGroup g (settings_, "Configuration");
   bool extraazel=settings_->value("AzElExtraLines",false).toBool();
   
   // changed argument from &dgrd to &m_dgrd added for Bob KA1GT
-  nbm_set_trx (nbmTrxForFreq (static_cast<double> (freq_moon), settings_));
+  nbm_set_trx (trx);
   astrosub(nyear, month, nday, uth, static_cast<double> (freq_moon),
            mygrid.toLatin1 ().data (),
            hisgrid.toLatin1().data(), use_home_coordinates, home_latitude, home_longitude,
@@ -339,7 +346,7 @@ auto Astro::astroUpdate(QDateTime const& t, QString const& mygrid, QString const
         int nmin {target_date_time.time().minute()};
         double sec {target_date_time.time().second() + 0.001*target_date_time.time().msec()};
         double uth {nhr + nmin/60.0 + sec/3600.0};
-        nbm_set_trx (nbmTrxForFreq (static_cast<double> (freq_moon), settings_));
+        nbm_set_trx (trx);
         astrosub(nyear, month, nday, uth, static_cast<double> (freq_moon),
                   mygrid.toLatin1 ().data (),
                   hisgrid.toLatin1().data(), use_home_coordinates, home_latitude, home_longitude,

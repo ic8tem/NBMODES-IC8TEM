@@ -1564,12 +1564,12 @@
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>इस कॉन्फ़िगरेशन के लिए TCI सर्वर का पता और पोर्ट।
+        <translation>इस प्रोफ़ाइल के लिए TCI सर्वर का पता और पोर्ट।
 खाली = localhost:40001।
 ExpertSDR3 / SunSDR: पोर्ट 40001; Thetis: पोर्ट 50001।
 दूसरे रिसीवर के उपयोग के लिए #2 जोड़ें (जैसे localhost:40001#2)।
@@ -2365,6 +2365,10 @@ Reverted Hamlib will be used after restart</source>
         <source>QO-100</source>
         <translation>QO-100</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: दूसरा डिकोडर (N)</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -2812,6 +2816,10 @@ Error: %2 - %3</source>
         <location filename="../widgets/displaytext.cpp" line="205"/>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>मुझे कॉल करने वाले स्टेशन, सूची स्क्रॉल होने पर भी दिखते रहते हैं: पंक्ति देखने के लिए क्लिक, उत्तर देने के लिए डबल क्लिक</translation>
+    </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>यह पंक्ति पिछली प्रोफ़ाइल की है: केवल कॉलसाइन लिया जाता है, कुछ भी प्रसारित नहीं होता।</translation>
     </message>
 </context>
 <context>
@@ -5953,6 +5961,18 @@ Error: %2 - %3</source>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>मोड के कमांड: Tx/Rx Hz, रिपोर्ट, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>बटनों के नीचे कॉम्पैक्ट दृश्य का कमांड बॉक्स दिखाता है; RX आवृत्ति पैनल छोटा हो जाता है</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>कमांड यहाँ, बटनों के नीचे दिखाने के लिए क्लिक करें।</translation>
+    </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="20"/>
         <source>NBMODES-IC8TEM</source>
@@ -9362,8 +9382,8 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>उन कॉलसाइन को छिपाता है जिन्होंने कॉन्फ़िगर किए गए दिनों में LoTW पर अपलोड नहीं किया है (सेटिंग्स › रंग)। आपको कॉल करने वाले स्टेशन हमेशा दिखते रहते हैं।</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>उन कॉलसाइन को छिपाता है जिन्होंने कॉन्फ़िगर किए गए दिनों में LoTW पर अपलोड नहीं किया है (सेटिंग्स › लॉग और LoTW)। आपको कॉल करने वाले स्टेशन हमेशा दिखते रहते हैं।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -12625,8 +12645,8 @@ There is never an average between different pings or periods.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>प्रति पंक्ति एक प्रविष्टि: एक कॉलसाइन (K1ABC), तारांकन के साथ एक उपसर्ग (3Y*), उद्धरण चिह्नों में एक DXCC इकाई ("Bouvet") या 4-अक्षर लोकेटर (JN70)। उनके डिकोड को वांछित या DXpedition रंग मिलता है (सेटिंग्स › रंग)।</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>प्रति पंक्ति एक प्रविष्टि: एक कॉलसाइन (K1ABC), तारांकन के साथ एक उपसर्ग (3Y*), उद्धरण चिह्नों में एक DXCC इकाई (&quot;Bouvet&quot;) या 4-अक्षर लोकेटर (JN70)। उनके डिकोड को वांछित या DXpedition सूचनाएँ मिलता है (सेटिंग्स › सूचनाएँ)।</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -16997,6 +17017,21 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <translation>RX: केवल दूसरी (सम)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: दोनों</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: पहली</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: दूसरी</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 और FSK441: जब प्रसारण न हो रहा हो तो केवल एक T/R अवधि में रिसीव करें (भीड़ वाले क्षेत्र, तेज़ अवांछित स्टेशन)। बाहर रखी अवधि में कुछ भी डिकोड नहीं होता और MS डिस्प्ले उसे धूसर दिखाता है; MS डिस्प्ले पर क्लिक करने से वह फिर भी डिकोड हो जाती है। Enable Tx चालू होने पर अनुक्रम तय करता है और दूसरे स्टेशन की अवधि हमेशा रिसीव होती है। हर मोड के लिए सहेजा जाता है।</translation>
@@ -17220,6 +17255,308 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="217"/>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>उलटने वाला ट्रांसपोंडर: अपलिंक LSB में प्रसारित होना चाहिए (सेटिंग्स › रेडियो › मोड को “कोई नहीं” पर सेट करें और रिग पर TX VFO को LSB/LSB-D में रखें), अन्यथा FT8 टोन उलटे पहुँचते हैं।</translation>
+    </message>
+    <message>
+        <source>Rename profile</source>
+        <translation>प्रोफ़ाइल का नाम बदलें</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>नई प्रोफ़ाइल उपयोग की जा रही प्रोफ़ाइल की प्रति है।</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>अभी इस पर जाएँ, फिर सेटिंग्स में इसका रेडियो और ऑडियो चुनें</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>नाम में / या \ नहीं हो सकता।</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>एंटीना ट्यूनर काम कर रहा है: प्रोफ़ाइल बदलने से पहले इसके पूरा होने की प्रतीक्षा करें</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>Multi Answer कुछ स्टेशनों से संपर्क कर रहा है: प्रोफ़ाइल बदलने से पहले इसके पूरा होने की प्रतीक्षा करें या इसे बंद करें</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>प्रोफ़ाइल बदलने से पहले Hunt W&amp;P+ बंद करें</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>प्रोफ़ाइल बदलने से पहले कॉल लॉक बंद करें</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>QSO आयात हो रहे हैं: प्रोफ़ाइल बदलने से पहले आयात पूरा होने की प्रतीक्षा करें</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>प्रोफ़ाइल बदलने से पहले खुली विंडो बंद करें</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>प्रोफ़ाइल बदल रही है: %1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>रेडियो और ऑडियो बंद हो रहे हैं…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>प्रोफ़ाइल खुल रही है…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>सेटिंग्स पढ़ी जा रही हैं…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>रेडियो और ऑडियो शुरू हो रहे हैं…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>प्रोफ़ाइल: रेडियो, ऑडियो और सेटिंग्स</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>हर प्रोफ़ाइल का रेडियो, ऑडियो और सेटिंग्स अलग होती हैं, और कॉलसाइन और लोकेटर भी।</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>उपयोग में</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>ऑडियो इनपुट</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>इस प्रोफ़ाइल पर जाएँ</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>नई…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>नाम बदलें…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>उपयोग की जा रही प्रोफ़ाइल हटाई नहीं जा सकती: पहले किसी दूसरी पर जाएँ।</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>सेटिंग्स फ़ाइल में लिखा नहीं जा सकता: कुछ भी नहीं बदला गया।</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>प्रोफ़ाइल %1 को उसके रेडियो, ऑडियो और सभी सेटिंग्स के साथ हटाएँ?
+इसे पूर्ववत नहीं किया जा सकता।</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>%1 नाम की कोई प्रोफ़ाइल नहीं है। प्रोग्राम ने पिछली बार उपयोग की गई प्रोफ़ाइल खोली: %2।</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>MAP65 या QMAP अभी भी खुला है, लेकिन प्रोफ़ाइल %1 उसे कोई सिग्नल नहीं भेजती।</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>कॉलसाइन और लोकेटर</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>रेडियो, ऑडियो और सेटिंग्स</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>नई, नाम बदलें, हटाएँ…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>रेडियो, ऑडियो और सेटिंग्स: %1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>प्रोफ़ाइल: कॉलसाइन और लोकेटर, या रेडियो, ऑडियो और सेटिंग्स; डिकोड बने रहते हैं</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>प्रोफ़ाइल</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>प्रोफ़ाइल का नाम</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>NBMODES के अगले प्रारंभ पर %1 मान लागू होंगे (पासवर्ड, विंडो की स्थितियाँ, अन्य प्रोफ़ाइल, फ़ोल्डर, रेडियो पोर्ट, साउंड कार्ड, कॉलसाइन और लोकेटर नहीं बदलेंगे)। जारी रखें?</translation>
+    </message>
+    <message>
+        <source>New profile</source>
+        <translation>नई प्रोफ़ाइल</translation>
+    </message>
+    <message>
+        <source>Edit profile</source>
+        <translation>प्रोफ़ाइल संपादित करें</translation>
+    </message>
+    <message>
+        <source>Grid locator</source>
+        <translation>लोकेटर</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>नाम दर्ज करें।</translation>
+    </message>
+    <message>
+        <source>That name is already used.</source>
+        <translation>यह नाम पहले से उपयोग में है।</translation>
+    </message>
+    <message>
+        <source>Enter a valid callsign.</source>
+        <translation>मान्य कॉलसाइन दर्ज करें।</translation>
+    </message>
+    <message>
+        <source>Enter a grid locator like JN35 or JN35ab.</source>
+        <translation>JN35 या JN35ab जैसा लोकेटर दर्ज करें।</translation>
+    </message>
+    <message>
+        <source>Stop transmitting before changing profile</source>
+        <translation>प्रोफ़ाइल बदलने से पहले प्रसारण रोकें</translation>
+    </message>
+    <message>
+        <source>Turn off Enable Tx and Tune before changing profile</source>
+        <translation>प्रोफ़ाइल बदलने से पहले Enable Tx और ट्यून बंद करें</translation>
+    </message>
+    <message>
+        <source>A QSO is in progress: finish it or clear the DX call before changing profile</source>
+        <translation>QSO जारी है: प्रोफ़ाइल बदलने से पहले इसे पूरा करें या DX Call साफ़ करें</translation>
+    </message>
+    <message>
+        <source>Close the Log QSO window before changing profile</source>
+        <translation>प्रोफ़ाइल बदलने से पहले QSO लॉग करने की विंडो बंद करें</translation>
+    </message>
+    <message>
+        <source>Log the finished QSO before changing profile</source>
+        <translation>प्रोफ़ाइल बदलने से पहले पूरा हुआ QSO लॉग करें</translation>
+    </message>
+    <message>
+        <source>Profiles</source>
+        <translation>प्रोफ़ाइल</translation>
+    </message>
+    <message>
+        <source>Your changes were not saved.</source>
+        <translation>आपके परिवर्तन सहेजे नहीं गए।</translation>
+    </message>
+    <message>
+        <source>Delete profile</source>
+        <translation>प्रोफ़ाइल हटाएँ</translation>
+    </message>
+    <message>
+        <source>Delete profile %1?</source>
+        <translation>प्रोफ़ाइल %1 हटाएँ?</translation>
+    </message>
+    <message>
+        <source>Delete…</source>
+        <translation>हटाएँ…</translation>
+    </message>
+    <message>
+        <source>New profile…</source>
+        <translation>नई प्रोफ़ाइल…</translation>
+    </message>
+    <message>
+        <source>Edit this profile…</source>
+        <translation>इस प्रोफ़ाइल को संपादित करें…</translation>
+    </message>
+    <message>
+        <source>Delete this profile…</source>
+        <translation>इस प्रोफ़ाइल को हटाएँ…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Fox के QSO अभी जारी हैं: प्रोफ़ाइल बदलने से पहले उन्हें पूरा करें या “रीसेट” दबाएँ</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>इस प्रोफ़ाइल के कुछ QSO अभी Wavelog, QRZ.com या Club Log को भेजे जाने की प्रतीक्षा में हैं: वे नहीं भेजे जाएँगे। वे लॉग में बने रहेंगे।</translation>
+    </message>
+    <message>
+        <source>Profile: %1</source>
+        <translation>प्रोफ़ाइल: %1</translation>
+    </message>
+    <message>
+        <source>Profile 1</source>
+        <translation>प्रोफ़ाइल 1</translation>
+    </message>
+    <message>
+        <source>New profile: name, callsign and grid locator</source>
+        <translation>नई प्रोफ़ाइल: नाम, कॉलसाइन और लोकेटर</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC क्षतिपूर्ति (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>FT8 उम्मीदवारों की छंटाई (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 के साथ और बिना (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>50 MHz से ऊपर भी (6 m, 4 m, 2 m और ऊपर)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>AP पैरामीटर…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>केवल इससे कमज़ोर AP डिकोड रोकें</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>50 MHz से ऊपर भी</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 m, 4 m, 2 m और ऊपर</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP और कई अवधियों का औसत</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (a priori)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>कई अवधियों का औसत</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>मेन्यू प्रविष्टियाँ एक पंक्ति में (यदि जगह हो)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>पिछली सूचनाएँ</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>Fox और Hound में कोई असर नहीं।</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>कमज़ोर अपुष्ट AP डिकोड रोकें</translation>
     </message>
 </context>
 <context>
@@ -19989,8 +20326,8 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>परिवर्तन WSJT-X फिर से शुरू करने के बाद लागू होते हैं। इस इंस्टेंस में स्टेशन कॉन्फ़िगरेशन के बीच साझा।</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>परिवर्तन NBMODES फिर से शुरू करने के बाद लागू होते हैं। इस इंस्टेंस की सभी प्रोफ़ाइल के बीच साझा।</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
@@ -20372,8 +20709,8 @@ quiet period when decoding is done.</source>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;बाहर निकलने पर DX Call और DX Grid न रखें: अगली शुरुआत में वे खाली होंगे। कॉन्फ़िगरेशन बदलने से प्रोग्राम फिर से शुरू होता है, इसलिए तब भी वे खाली हो जाते हैं।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;बाहर निकलने पर DX Call और DX Grid न रखें: अगली शुरुआत में वे खाली होंगे। अपने अलग रेडियो, ऑडियो और सेटिंग्स वाली प्रोफ़ाइल पर जाने से विंडो फिर से खुलती है, इसलिए तब भी वे खाली हो जाते हैं।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -22714,6 +23051,10 @@ Right click for insert and delete options.</source>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Discard (Cancel) or apply (OK) configuration changes including&lt;/p&gt;&lt;p&gt;resetting the radio interface and applying any soundcard changes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;कॉन्फ़िगरेशन परिवर्तन रद्द करें (रद्द करें) या लागू करें (ठीक है), जिसमें&lt;/p&gt;&lt;p&gt;रेडियो इंटरफ़ेस रीसेट करना और साउंडकार्ड के कोई भी परिवर्तन लागू करना शामिल है&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;जब आप NBMODES बंद करते हैं और बाहर निकलने की पुष्टि करते हैं, तो CAT से रेडियो बंद हो जाता है। प्रसारण के दौरान या TX सक्षम होने पर, CAT त्रुटि या क्रैश के बाद, CAT के पुनः आरंभ होने पर, प्रोफ़ाइल बदलते या अद्यतन करते समय, या जब NBMODES रेडियो साझा कर रहा हो (Rigctl या TCI सर्वर), तब ऐसा कभी नहीं होता। सीरियल या USB पोर्ट पर Hamlib और अंतर्निहित CAT; TCI या नेटवर्क रेडियो नहीं। डिफ़ॉल्ट रूप से बंद।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -23077,6 +23418,18 @@ Choose Retry after closing the other instance.</source>
         <source>Trusted for this session: %1</source>
         <translation>इस सत्र के लिए विश्वसनीय: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>«बाईपास» चालू होने पर रोका गया डिकोड तुरंत [BYP] चिह्न के साथ दिखाया जाता है।</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>केवल इससे कमज़ोर AP डिकोड रोकें</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>कमज़ोर अपुष्ट AP डिकोड रोकें</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -23384,8 +23737,8 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>सर्वर द्वारा बंद: शायद कोई अन्य प्रोग्राम इस क्लस्टर पर %1 का उपयोग कर रहा है (SSID उपयोग करें, उदा. %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>सर्वर द्वारा बंद: शायद कोई अन्य प्रोग्राम इस क्लस्टर पर %1 का उपयोग कर रहा है (SSID उपयोग करें, उदा. %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -23605,8 +23958,8 @@ Choose Retry after closing the other instance.</source>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>लॉग में कोई LoTW पुष्टि नहीं। LoTW से अपनी रिपोर्ट (lotwreport.adi, QSL विवरण के साथ) डाउनलोड करें और उसे सेटिंग्स › रंग › इतिहास स्रोत… में जोड़ें: पुष्टियाँ उससे QSO को दो बार गिने बिना पढ़ी जाती हैं।</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>लॉग में कोई LoTW पुष्टि नहीं। LoTW से अपनी रिपोर्ट (lotwreport.adi, QSL विवरण के साथ) डाउनलोड करें और उसे सेटिंग्स › लॉग और LoTW › इतिहास स्रोत… में जोड़ें: पुष्टियाँ उससे QSO को दो बार गिने बिना पढ़ी जाती हैं।</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
@@ -26973,6 +27326,38 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <source>Copies: %1</source>
         <translation>प्रतियाँ: %1</translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (देश cty.dat में नहीं मिला)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat पढ़ी नहीं गई)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, केवल WAE: फ़िल्टर DXCC देश का उपयोग करते हैं)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>फ़िल्टर बंद हैं और अन्य फ़िल्टर सेट हैं: «फ़िल्टर» स्वयं चालू करें</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>JTDX में फ़िल्टर बंद है, कॉपी न की गई प्रविष्टियाँ: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>अनदेखा सूची में पहले से कॉलसाइन हैं (%1): «छिपाएँ › अनदेखा सूची» स्वयं चालू करें</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES में यह मोड नहीं है)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES MSK144 को हमेशा %2 Hz से शुरू करता है)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -27254,6 +27639,193 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;किसी रंग को संपादित करने के लिए उस पर डबल क्लिक करें।&lt;/p&gt;&lt;p&gt;रंग जोड़ने या हटाने के लिए दायाँ क्लिक करें।&lt;/p&gt;&lt;p&gt;ऊपर के रंग कमज़ोर सिग्नल दर्शाते हैं&lt;/p&gt;&lt;p&gt;और नीचे के रंग मज़बूत&lt;/p&gt;&lt;p&gt;सिग्नल दर्शाते हैं। आपके पास 256 तक रंग हो सकते हैं।&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMenuTips</name>
+    <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>दो तरह की प्रोफ़ाइल: केवल कॉलसाइन और लोकेटर, या रेडियो, ऑडियो और सभी सेटिंग्स।</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>ये प्रोफ़ाइल केवल कॉलसाइन और लोकेटर तुरंत बदलती हैं: रेडियो, ऑडियो और सेटिंग्स वैसे ही रहते हैं।</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>ये प्रोफ़ाइल सब कुछ बदलती हैं: रेडियो, ऑडियो, सेटिंग्स, कॉलसाइन और लोकेटर। विंडो बंद होकर कुछ सेकंड में फिर खुलती है।</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>इस प्रोफ़ाइल की कॉलसाइन और लोकेटर का उपयोग करता है। रेडियो और ऑडियो नहीं बदलते।</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>रेडियो, ऑडियो और सेटिंग्स वाली प्रोफ़ाइल की सूची: नई बनाएँ, नाम बदलें या हटाएँ।</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>इस प्रोफ़ाइल का रेडियो, ऑडियो और सभी सेटिंग्स लागू करता है। स्क्रीन के डिकोड बने रहते हैं।</translation>
+    </message>
+    <message>
+        <source>Creates another profile, for example portable or a special callsign.</source>
+        <translation>एक और प्रोफ़ाइल बनाता है, जैसे पोर्टेबल या विशेष कॉलसाइन के लिए।</translation>
+    </message>
+    <message>
+        <source>Changes name and callsign of the profile in use.</source>
+        <translation>उपयोग की जा रही प्रोफ़ाइल का नाम और कॉलसाइन बदलता है।</translation>
+    </message>
+    <message>
+        <source>Deletes the profile in use, after a confirmation.</source>
+        <translation>पुष्टि के बाद उपयोग की जा रही प्रोफ़ाइल हटाता है।</translation>
+    </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>जब विंडो सबके लिए पर्याप्त चौड़ी हो, तो फ़ाइल, दृश्य, डिकोड और बाकी मेन्यू को ☰ मेन्यू के बगल में भी रखता है।</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (a priori): डिकोडर संभावित संदेशों को आज़माता है, जैसे वे जिनमें आपका कॉलसाइन हो।</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>कमज़ोर AP डिकोड 50 MHz से ऊपर भी रोकता है; डिफ़ॉल्ट रूप से बंद।</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>रिसीव विकल्प खोलता है, जिनमें dB में वह स्तर है जिससे नीचे AP डिकोड रोके जाते हैं।</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>पिछली 20 छोटी सूचनाएँ, समय सहित: लॉग किए गए QSO, अस्वीकृतियाँ, त्रुटियाँ।</translation>
+    </message>
+</context>
+<context>
+    <name>NbmViewCfg</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>उपयोग की जा रही प्रोफ़ाइल: %1</translation>
+    </message>
+    <message>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>--config से माँगी गई प्रोफ़ाइल: %1 (--view-cfg इसे लागू नहीं करता)</translation>
+    </message>
+</context>
+<context>
+    <name>NbmStationCheck</name>
+    <message>
+        <source>Profile in use</source>
+        <translation>उपयोग की जा रही प्रोफ़ाइल</translation>
+    </message>
+</context>
+<context>
+    <name>NbmListen</name>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>FT4 में AP हमेशा चालू रहता है, सिवाय «तेज़» गहराई के।</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>यहाँ AP हमेशा चालू रहता है और बंद नहीं किया जा सकता।</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>JT65 में AP के लिए इनमें से एक चाहिए: VHF सुविधाएँ, उप-मोड B या C, «Sh»।</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>FT4 में «तेज़» गहराई पर और Fox या Hound में AP बंद रहता है।</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>यहाँ AP बंद है और चालू नहीं किया जा सकता।</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>%1 में AP का स्विच नहीं है।</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 के साथ और बिना (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC क्षतिपूर्ति (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>FT8 उम्मीदवारों की छंटाई (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › डिकोडिंग › PC शक्ति › FT8 उम्मीदवारों की छंटाई (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>डिकोडर को PC की क्षमता के अनुसार ढालें</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › डिकोडिंग › AP और कई अवधियों का औसत</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>AP सक्षम करें</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › डिकोडिंग › बहाव पुनर्प्राप्ति (144 MHz से)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>FT8/FT4 विलंबित चरण</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>कमज़ोर अपुष्ट AP डिकोड रोकें</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>मेन्यू प्रविष्टियाँ एक पंक्ति में (यदि जगह हो)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>डिफ़ॉल्ट रूप से बंद। सामान्य और JTDX दृश्यों में फ़ाइल, दृश्य, डिकोड और बाकी मेन्यू नीली पट्टी में ☰ मेन्यू के बगल में भी दिखते हैं। यदि सब न समाएँ, तो केवल ☰ मेन्यू रहता है।</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Panel</name>
+    <message>
+        <source>Receive options</source>
+        <translation>रिसीव विकल्प</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>क्लिक: पिछली सूचनाएँ</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>पिछली सूचनाएँ</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>UTC समय। सबसे नई सूचना सबसे ऊपर है; जो अस्वीकृत या विफल हुआ वह लाल रंग में।</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>अभी तक कोई सूचना नहीं।</translation>
     </message>
 </context>
 </TS>

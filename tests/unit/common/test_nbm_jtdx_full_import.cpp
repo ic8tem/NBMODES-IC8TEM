@@ -1,6 +1,8 @@
 // IC8TEM-Claude (10/12, voce 122): import completo delle impostazioni JTDX (tabella, conversioni, intervalli)
 // e valori applicati al riavvio. JTDX.ini finto, scritto qui: nessun dato personale.
 #include <QtTest>
+#include <QDir>
+#include <QFile>
 #include <QTemporaryDir>
 #include "widgets/NbmJtdxFullImport.hpp"
 #include "widgets/NbmImportPending.hpp"
@@ -15,6 +17,13 @@ class TestNbmJtdxFullImport : public QObject
   Q_OBJECT
 
   QTemporaryDir dir_;
+
+  // voce 645, revisione: importata, ma l'interruttore lo accende l'operatore
+  static QString advice (jtdxFull::Result const& r, QString const& jtdxKey)
+  {
+    for (auto const& c : r.changes) if (c.jtdxKey == jtdxKey) return c.advice;
+    return {};
+  }
 
   QString writeIni (QByteArray const& text)
   {
@@ -231,8 +240,60 @@ private Q_SLOTS:
     QVERIFY (res.skipped.contains ("MainWindow/WantedGridCommaList: ZZ99"));   // scartata, ma elencata
     // i paesi di JTDX sono prefissi DXCC: senza cty.dat non si convertono, e lo si dice (voce 465, domanda 2)
     QVERIFY (!res.unavailable.contains ("MainWindow/WantedCountryCommaList"));
-    QVERIFY (res.skipped.contains ("MainWindow/WantedCountryCommaList: S0 (cty.dat non letto)"));
+    QVERIFY (res.skipped.contains ("MainWindow/WantedCountryCommaList: S0 (cty.dat not read)"));
     QVERIFY (res.unavailable.contains ("MainWindow/ShowWanted"));
+  }
+
+  // voce 645, revisione: la nota «accendili tu a mano» si legge nella riga, per intero e anche se il gruppo e' gia' uguale
+  void adviceIsReadInTheRow ()
+  {
+    QFile f {QStringLiteral (NBM_SOURCE_DIR "/widgets/NbmSettingsImport.cpp")};
+    QVERIFY (f.open (QIODevice::ReadOnly | QIODevice::Text));
+    auto const window = QString::fromUtf8 (f.readAll ()).simplified ();
+    QVERIFY (window.contains ("it.advice = warn (advice.join (\"; \")); it.note = it.advice + QStringLiteral (\" · \") + it.note;"));
+    QVERIFY (window.contains ("tr (\"same value\") + (it.advice.isEmpty () ? QString {} : QStringLiteral (\" · \") + it.advice);"));
+    QVERIFY (window.contains ("if (it.same () ? !it.advice.isEmpty () : !it.importable || it.note.startsWith (QString {\"⚠\"})) c3->setForeground (orange);"));
+    // le altezze seguono la finestra: prima una nota di quattro righi si vedeva tagliata al primo
+    QVERIFY (window.contains ("table->verticalHeader ()->setSectionResizeMode (QHeaderView::ResizeToContents);"));
+  }
+
+  // voce 645: perche' una chiave non entra si legge nella finestra dell'importazione. Erano sei testi solo in italiano: ora ogni
+  // lingua ha i suoi, con gli stessi segnaposto
+  void voce645ReasonsInEveryLanguage ()
+  {
+    QList<QByteArray> const reasons {
+      "%1 (country not found in cty.dat)",
+      "%1 (cty.dat not read)",
+      "%1 (%2, WAE only: the Filters use the DXCC country)",
+      "the Filters are off and other filters are set: switch them on yourself",
+      "filter off in JTDX, entries not copied: %1",
+      "the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself",
+      "%1 (NBMODES does not have this mode)",                      // questi due dall'importazione di MSHV, stessa finestra
+      "%1 (NBMODES always starts MSK144 from %2 Hz)"};
+    QDir const dir {QStringLiteral (NBM_SOURCE_DIR "/translations")};
+    auto files = dir.entryList ({"wsjtx_*.ts"}, QDir::Files);
+    files.removeAll ("wsjtx_en.ts");
+    QVERIFY (files.size () > 30);
+    for (auto const& name : files)
+      {
+        QFile file {dir.filePath (name)};
+        QVERIFY2 (file.open (QIODevice::ReadOnly), qPrintable (name));
+        auto const all = file.readAll ();
+        int const from = all.indexOf ("<name>nbm::SettingsImportDialog</name>");
+        QVERIFY2 (from > 0, qPrintable (name));
+        auto const context = all.mid (from, all.indexOf ("</context>", from) - from);
+        for (auto const& reason : reasons)
+          {
+            QByteArray const where {name.toUtf8 () + ": " + reason};
+            int const source = context.indexOf ("<source>" + reason + "</source>");
+            QVERIFY2 (source > 0, where.constData ());
+            int const begin = context.indexOf ("<translation>", source) + 13;
+            QVERIFY2 (begin > source && begin < context.indexOf ("</message>", source), where.constData ());   // non «unfinished»
+            auto const words = context.mid (begin, context.indexOf ("</translation>", begin) - begin);
+            QVERIFY2 (!words.trimmed ().isEmpty () && (words != reason || name == "wsjtx_en_GB.ts"), where.constData ());
+            for (auto const& mark : {"%1", "%2"}) QVERIFY2 (words.count (mark) == reason.count (mark), where.constData ());
+          }
+      }
   }
 
   void voce465OwnContinentOffLeavesFilters ()
@@ -250,27 +311,45 @@ private Q_SLOTS:
     auto const res = jtdxFull::convert (vals, vals.keys (), {{"NBM/Filter/On", "false"}, {"NBM/Filter/DxccNo", "OH, SP"}});
     QCOMPARE (target (res, "NBM/Filter/HideMyContinent").toBool (), true);
     QVERIFY (!target (res, "NBM/Filter/On").isValid ());
-    QCOMPARE (res.skipped.size (), 1);
+    QVERIFY (res.skipped.isEmpty ());   // voce 645, revisione: la scelta e' importata, resta da accendere l'interruttore
+    QCOMPARE (advice (res, "Configuration/HideMsgsWithOwnContinent"), QString {"the Filters are off and other filters are set: switch them on yourself"});
     auto const res2 = jtdxFull::convert (vals, vals.keys (), {{"NBM/Filter/On", "false"}, {"NBM/Filter/OnlyNew", "false"},
                                                               {"NBM/Filter/Continents", QStringList {}}});
     QCOMPARE (target (res2, "NBM/Filter/On").toBool (), true);       // niente altro impostato: si accendono
   }
 
-  void voce465Alerts ()
+  // IC8TEM-Claude (22/12, voce 597, IC8TEM: «avvisi sonori mai»): gli avvisi sonori di JTDX non si portano piu'. Dalla
+  // voce 465 accendevano le caselle della linguetta «Avvisi sonori», che non faceva suonare niente e ora non c'e' piu'
+  void alertSoundsOfJtdxStayOut ()
   {
-    QVariantMap const on {{"Configuration/AlertOnNewDXCCOB", "true"}, {"Configuration/AlertOnNewPx", "true"}};
-    auto const res = jtdxFull::convert (on, on.keys ());
-    QCOMPARE (target (res, "Configuration/alert_DXCCOB").toBool (), true);
-    QCOMPARE (target (res, "Configuration/alert_Enabled").toBool (), true);   // se no non suona
-    QVERIFY (res.unavailable.contains ("Configuration/AlertOnNewPx"));        // NBMODES non ha l'avviso prefisso
-    QVariantMap const off {{"Configuration/AlertOnMyCall", "false"}};
-    auto const res2 = jtdxFull::convert (off, off.keys ());
-    QCOMPARE (target (res2, "Configuration/alert_MyCall").toBool (), false);
-    QVERIFY (!target (res2, "Configuration/alert_Enabled").isValid ());      // spento: l'interruttore non si tocca
-    // revisione 465: avvisi spenti con l'avviso CQ di NBMODES preparato: l'interruttore resta com'e'
-    auto const res3 = jtdxFull::convert (on, on.keys (), {{"Configuration/alert_Enabled", "false"}, {"Configuration/alert_CQ", "true"}});
-    QCOMPARE (target (res3, "Configuration/alert_DXCCOB").toBool (), true);
-    QVERIFY (!target (res3, "Configuration/alert_Enabled").isValid ());
+    QStringList const keys {
+      "Configuration/AlertOnMyCall", "Configuration/AlertOnDXCall", "Configuration/AlertOnNewDXCC",
+      "Configuration/AlertOnNewDXCCOB", "Configuration/AlertOnNewGrid", "Configuration/AlertOnNewGridOB",
+      "Configuration/AlertOnNewCQZ", "Configuration/AlertOnNewCQZOB", "Configuration/AlertOnNewITUZ",
+      "Configuration/AlertOnNewITUZOB", "Configuration/AlertOnNewPx", "Configuration/AlertOnNewPxOB"};
+    QVariantMap on;
+    for (auto const& k : keys) on[k] = "true";
+    for (auto const& current : QList<QVariantMap> {
+             {}, {{"Configuration/alert_Enabled", "false"}, {"Configuration/alert_CQ", "true"}}})
+      {
+        auto const res = jtdxFull::convert (on, keys, current);
+        QVERIFY (res.changes.isEmpty ());   // nessuna casella accesa, e nemmeno l'interruttore generale
+        QVERIFY (res.skipped.isEmpty ());   // nessun consiglio di accendere a mano una linguetta che non c'e'
+        for (auto const& k : keys)
+          {
+            QVERIFY2 (res.never.contains (k), qPrintable (k));          // di proposito, come le password
+            QVERIFY2 (!res.unavailable.contains (k), qPrintable (k));   // non «manca ancora»: non arrivera'
+          }
+      }
+    // e la finestra di importazione le elenca nel fumetto dell'ultima riga, coi nomi soltanto
+    QFile f {QStringLiteral (NBM_SOURCE_DIR "/widgets/NbmSettingsImport.cpp")};
+    QVERIFY (f.open (QIODevice::ReadOnly | QIODevice::Text));
+    auto const window = QString::fromUtf8 (f.readAll ());
+    QVERIFY (window.contains ("never = res.never;"));
+    QVERIFY (window.contains ("it.detail = never.join ('\\n');"));
+    // nessun'altra chiave di JTDX accende gli avvisi sonori di NBMODES
+    for (auto const& m : jtdxFull::table ())
+      QVERIFY2 (!QString::fromLatin1 (m.nbm).contains ("alert_"), m.jtdx);
   }
 
   // voce 465: il locatore di JTDX si importa a 4, 6 e 8 caratteri (JN70CN83), non a 5, 7 o 9
@@ -383,11 +462,11 @@ private Q_SLOTS:
     auto const list = jtdxFull::countryEntries ("S0,YN,TI,C6,H4,8R,ZB,YJ,R1FJ,JW,JD1/O,JD1/M,IS0,IT9,Q9Q", &t, true, {}, &dropped);
     QCOMPARE (list.size (), 14);
     QVERIFY (list.contains ("\"Sicily\"") && list.contains ("\"Sardinia\"") && list.contains ("\"Ogasawara\""));
-    QCOMPARE (dropped, QStringList {"Q9Q (paese non trovato nel cty.dat)"});
+    QCOMPARE (dropped, QStringList {"Q9Q (country not found in cty.dat)"});
     // per «DXCC no» le entita' solo WAE non servono (i Filtri guardano il paese DXCC): scartate col perche'
     dropped.clear ();
     QCOMPARE (jtdxFull::countryEntries ("IS0,IT9,JD1/O", &t, false, {}, &dropped), (QStringList {"IS", "JD/O"}));
-    QCOMPARE (dropped, QStringList {"IT9 (Sicily, solo WAE: i Filtri guardano il paese DXCC)"});
+    QCOMPARE (dropped, QStringList {"IT9 (Sicily, WAE only: the Filters use the DXCC country)"});
     for (auto const& e : list) QVERIFY2 (e.startsWith ('"') && e.endsWith ('"') && e.size () > 2, qPrintable (e));
   }
 
@@ -401,7 +480,7 @@ private Q_SLOTS:
     for (auto const& c : res.changes) if (c.nbm.contains ("NBM/Wanted+")) last = c.nbm.value ("NBM/Wanted+");
     // «"sicily"» c'era gia' (niente doppione); il nominativo resta; ogni prefisso col suo nome
     QCOMPARE (last.toStringList (), (QStringList {"N0CALL", "\"Sardinia\"", "\"Italy\"", "\"Ogasawara\""}));
-    QVERIFY (res.skipped.contains ("MainWindow/WantedCountryCommaList: XX9 (paese non trovato nel cty.dat)"));
+    QVERIFY (res.skipped.contains ("MainWindow/WantedCountryCommaList: XX9 (country not found in cty.dat)"));
     QVERIFY (!res.unavailable.contains ("MainWindow/WantedCountryCommaList"));
   }
 
@@ -418,7 +497,7 @@ private Q_SLOTS:
     QCOMPARE (target (res, "NBM/IgnoreList+").toStringList (), (QStringList {"N0AAA", "N0BBB/P"}));
     // voce 461: Nascondi gia' acceso e Filtri spenti: il filtro nominativi non tocca i Filtri e non avvisa
     QVERIFY (!target (res, "NBM/Filter/On").isValid ());
-    for (auto const& s : res.skipped) QVERIFY2 (!s.contains ("Filtri spenti"), qPrintable (s));
+    for (auto const& c : res.changes) QVERIFY2 (!c.advice.contains ("the Filters are off"), qPrintable (c.jtdxKey));
     QVERIFY (res.skipped.contains ("Configuration/CallsignFilterList: THIS IS TEXT"));
     QVERIFY (!res.unavailable.contains ("Configuration/EnableCallsignFilter"));
     // filtro spento in JTDX: niente in NBMODES (nasconderebbe subito), detto nell'elenco
@@ -426,14 +505,16 @@ private Q_SLOTS:
     res = jtdxFull::convert (vals, vals.keys (), {{"NBM/IgnoreList", QStringList {"N0ZZZ"}}});
     QCOMPARE (target (res, "NBM/IgnoreList+").toStringList (), (QStringList {"N0AAA", "N0BBB/P", "N0CCC"}));
     QVERIFY (!target (res, "Common/HideIgnored").isValid ());
-    QVERIFY (res.skipped.contains ("Configuration/CallsignFilterList: elenco ignorati gia' in uso (1): accendi a mano «Nascondi › elenco ignorati»"));
+    // i nominativi sono copiati: l'avviso sta con loro, non fra i valori «non importati»
+    QCOMPARE (advice (res, "Configuration/CallsignFilterList"), QString {"the ignore list already has callsigns (1): switch on «Hide › ignore list» yourself"});
+    QCOMPARE (res.skipped, QStringList {"Configuration/CallsignFilterList: THIS IS TEXT"});
     res = jtdxFull::convert (vals, vals.keys (), {{"NBM/IgnoreList", QStringList {"N0ZZZ"}}, {"Common/HideIgnored", "true"}});
-    QVERIFY (!res.skipped.contains ("Configuration/CallsignFilterList: elenco ignorati gia' in uso (1): accendi a mano «Nascondi › elenco ignorati»"));
+    QVERIFY (advice (res, "Configuration/CallsignFilterList").isEmpty ());
     vals["Configuration/EnableCallsignFilter"] = "false";
     res = jtdxFull::convert (vals, vals.keys ());
     QVERIFY (!target (res, "NBM/IgnoreList+").isValid ());
     QVERIFY (!target (res, "Common/HideIgnored").isValid ());
-    QVERIFY (res.skipped.contains ("Configuration/CallsignFilterList: filtro spento in JTDX, 4 voci non copiate"));
+    QVERIFY (res.skipped.contains ("Configuration/CallsignFilterList: filter off in JTDX, entries not copied: 4"));
     // lista vuota: niente e nessuna riga
     vals = {{"Configuration/EnableCallsignFilter", "true"}, {"Configuration/CallsignFilterList", ""}};
     res = jtdxFull::convert (vals, vals.keys ());
@@ -447,7 +528,8 @@ private Q_SLOTS:
     auto res = jtdxFull::convert (vals, vals.keys (), {{"NBM/Filter/DxccNo", "I, OH"}}, &t);
     QCOMPARE (target (res, "NBM/Filter/DxccNo+").toStringList (), (QStringList {"IS", "JD/O"}));   // «I» c'era gia'
     QVERIFY (!target (res, "NBM/Filter/On").isValid ());   // DxccNo gia' impostato = altri filtri: non li riaccende
-    QVERIFY (res.skipped.contains ("Configuration/CountryFilterList: Filtri spenti con altri filtri impostati, accendili a mano"));
+    QCOMPARE (advice (res, "Configuration/CountryFilterList"), QString {"the Filters are off and other filters are set: switch them on yourself"});
+    QVERIFY (res.skipped.isEmpty ());   // i paesi sono copiati
     res = jtdxFull::convert (vals, vals.keys (), {}, &t);
     QCOMPARE (target (res, "NBM/Filter/On").toBool (), true);
     res = jtdxFull::convert (vals, vals.keys (), {{"NBM/Filter/On", "true"}}, &t);

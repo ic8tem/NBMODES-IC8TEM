@@ -97,6 +97,8 @@ contains
        request%q65%single_decode=merge(1,0,iand(args%nexp_decode,32)/=0)
        request%q65%extended_eme_search=merge(1,0,period==60.d0)
        request%q65%pileup=merge(1,0,iand(args%nexp_decode,128)/=0)
+       request%q65%windows=merge(1,0,btest(args%nexp_decode,16))   ! voce 564, come params_to_request
+       request%q65%window_budget_ms=100*ibits(args%nexp_decode,17,7)
        request%q65%now_seconds=now
        request%q65%mycall=transfer(args%mycall,request%q65%mycall)
        request%q65%hiscall=transfer(args%hiscall,request%q65%hiscall)
@@ -157,6 +159,13 @@ contains
           request%ft8%wide_dx_search=merge(1,0,args%lwidedxcsearch)
        endif
        request%ft8%mtd=merge(1,0,pass_mtd)
+       ! IC8TEM-Claude (22/12, voce 577): solo per le misure, NBM_APHISTORY=0 spegne «AP storico» da riga di comando
+       block
+         character(len=4) :: hv
+         integer :: hl, hst
+         call get_environment_variable('NBM_APHISTORY', hv, hl, hst)
+         if (hst == 0 .and. hl == 1 .and. hv(1:1) == '0') request%ft8%no_heard_history=1
+       end block
        request%ft8%standard_mycall=merge(1,0,standard_call(args%mycall))
        request%ft8%standard_hiscall=merge(1,0,standard_call(args%hiscall))
        request%ft8%mycall=transfer(args%mycall,request%ft8%mycall)

@@ -67,6 +67,22 @@ namespace nbm
       // si scopre solo a radio accesa). powerOff: dopo identify; eccezione Error se la radio rifiuta.
       virtual bool powerOn () {return false;}
       virtual void powerOff () = 0;
+      // IC8TEM-Claude (22/12, voce 557, IK0NHT, IC-7610): split acceso sulla radio (tasto SPLIT, altro programma). Con lo
+      // split la TX esce sull'altra banda o VFO. Solo Icom (0F); le altre famiglie rendono false. splitOff: false = rifiuto
+      virtual bool splitOn () {return false;}
+      virtual bool splitOff () {return true;}
+      // IC8TEM-Claude (22/12, voce 660, IC8TEM: QO-100 e RS-44): modalita' satellite, solo IC-9700, IC-9100 e IC-910H. Main =
+      // ricezione, Sub = trasmissione; un rifiuto e' un'eccezione Error
+      virtual bool satellite () const {return false;}
+      virtual bool satelliteOn () {return false;}
+      virtual void setSatellite (bool) {}
+      virtual void selectBand (bool /*sub*/) {}
+      virtual void setBandFrequency (bool /*sub*/, quint64 /*hz*/) {}
+      // false = la radio non ha i modi dati: DataU e DataL diventano USB e LSB (TS-2000, IC-910H)
+      virtual bool dataModes () const {return true;}
+      // IC8TEM-Claude (23/12, voce 712, IC8TEM): IC-9700, IC-9100 e IC-910H rifiutano una banda che e' gia' sull'altro
+      // ricevitore: si scambiano Main e Sub e si riprova. Falso in trasmissione
+      bool exchangeBands {true};
 
       QString model () const {return model_;}
       Family family () const {return family_;}

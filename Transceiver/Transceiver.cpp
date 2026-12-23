@@ -12,6 +12,7 @@ Transceiver::Transceiver (logger_type * logger, QObject * parent)
   qRegisterMetaType<RigFrequency::Result> ("RigFrequency::Result");
   qRegisterMetaType<RigFrequency::Evidence> ("RigFrequency::Evidence");
   qRegisterMetaType<ModeStatus> ("Transceiver::ModeStatus");
+  qRegisterMetaType<ForeignTxPhase> ("Transceiver::ForeignTxPhase");   // voce 509
 }
 
 #if !defined (QT_NO_DEBUG_STREAM)
@@ -47,8 +48,9 @@ QDebug operator << (QDebug d, Transceiver::TransceiverState const& s)
     << "; ALC: " << s.alc_
     << "; TUNING_RANGES: " << s.tuning_ranges_.size ()
     << "; TX_SESSION: " << s.tx_request_.session_id.value ()
-    << "; TX_GENERATION: " << s.tx_request_.generation.value ()
-    << ")\n";
+    << "; TX_GENERATION: " << s.tx_request_.generation.value ();
+  if (s.satellite_) d << "; SATELLITE, modo TX: " << s.tx_mode_ << (s.duplex_ ? ", duplex" : "");   // voce 660
+  d << ")\n";
   return d.space (); 
 }
 #endif
@@ -61,7 +63,7 @@ std::ostream& operator << (std::ostream& os, Transceiver::MODE m)
 
 std::ostream& operator << (std::ostream& os, Transceiver::TransceiverState const& s)
 {
-  return os
+  os
     << "Transceiver::TransceiverState(online: " << (s.online_ ? "yes" : "no")
     << " Frequency {" << s.rx_frequency_ << "Hz, " << s.tx_frequency_ << "Hz} Mode: " << s.mode_
     << "; SPLIT: " << (Transceiver::TransceiverState::Split::on == s.split_ ? "on" : Transceiver::TransceiverState::Split::off == s.split_ ? "off" : "unknown")
@@ -71,8 +73,10 @@ std::ostream& operator << (std::ostream& os, Transceiver::TransceiverState const
     << "; ALC: " << s.alc_
     << "; TUNE: " << s.tune_
     << "; TX_SESSION: " << s.tx_request_.session_id.value ()
-    << "; TX_GENERATION: " << s.tx_request_.generation.value ()
-    << ")\n";
+    << "; TX_GENERATION: " << s.tx_request_.generation.value ();
+  if (s.satellite_) os << "; SATELLITE, modo TX: " << s.tx_mode_ << (s.duplex_ ? ", duplex" : "");   // voce 660
+  return os
+    << ")";   // IC8TEM-Claude (22/12, voce 522): senza a capo, nel registro lasciava una riga vuota dopo ogni stato
 }
 
 ENUM_QDATASTREAM_OPS_IMPL (Transceiver, MODE);
@@ -106,7 +110,10 @@ bool operator != (Transceiver::TransceiverState const& lhs, Transceiver::Transce
     || lhs.power_ != rhs.power_
     || lhs.swr_ != rhs.swr_
     || lhs.alc_ != rhs.alc_
-    || lhs.tuning_ranges_ != rhs.tuning_ranges_;
+    || lhs.tuning_ranges_ != rhs.tuning_ranges_
+    || lhs.satellite_ != rhs.satellite_
+    || lhs.tx_mode_ != rhs.tx_mode_
+    || lhs.duplex_ != rhs.duplex_;
 }
 
 bool operator == (Transceiver::TransceiverState const& lhs, Transceiver::TransceiverState const& rhs)

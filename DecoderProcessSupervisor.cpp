@@ -6,6 +6,8 @@
 
 #include <QIODevice>
 
+#include "widgets/NbmDecoderRestart.hpp"
+
 #ifdef Q_OS_WIN
 #ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN
@@ -91,15 +93,17 @@ DecoderProcessSupervisor::DecoderProcessSupervisor (Transport& transport,
       // non si da' per perso dopo 5 s; si aspetta ancora fino a m_startLimitMs. Un decoder che esce o non parte
       // fallisce subito come prima (processFinished, processError).
       auto const waited = m_startClock.elapsed ();
-      if (QProcess::NotRunning != m_process.state () && waited + 100 < m_startLimitMs)
+      auto const limit = currentStartLimit ();   // voce 551
+      if (QProcess::NotRunning != m_process.state () && waited + 100 < limit)
         {
           drainDiagnostics (false);
           m_diagnostics.append (QByteArrayLiteral ("NBMODES: decoder non ancora pronto dopo ")
                                 + QByteArray::number (int ((waited + 500) / 1000))
                                 + QByteArrayLiteral (" s (PC carico?): attesa prolungata\n"));
-          m_startTimer.start (int (std::min<qint64> (kStartStepMs, m_startLimitMs - waited)));
+          m_startTimer.start (int (std::min<qint64> (kStartStepMs, limit - waited)));
           return;
         }
+      ++m_startTimeouts;
       failStartup (DecoderBackend::Failure::Kind::StartTimeout);
     });
 }
@@ -162,8 +166,14 @@ void DecoderProcessSupervisor::restart ()
 void DecoderProcessSupervisor::markReady ()
 {
   m_startTimer.stop ();
+  m_startTimeouts = 0;
   m_phase = Phase::Ready;
   Q_EMIT becameReady ();
+}
+
+int DecoderProcessSupervisor::currentStartLimit () const
+{
+  return nbm::decrestart::startLimitMs (m_startLimitMs, m_startTimeouts);
 }
 
 void DecoderProcessSupervisor::failStartup (DecoderBackend::Failure::Kind kind,

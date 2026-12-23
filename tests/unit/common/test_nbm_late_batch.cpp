@@ -300,6 +300,298 @@ private slots:
     // frequenza fuori scala: niente -f, jt9 tiene i suoi 1500 Hz
     QVERIFY (!nbm::late::beta8Args (false, "IC8TEM", "JN70", "", "", 0, "D", "T", "w.wav").contains ("-f"));
   }
+
+  // voce 516: Decodium solo quando serve
+  void decodiumOnCrowdedBand ()
+  {
+    for (qint64 i = 0; i < 40; ++i)
+      {
+        QVERIFY (nbm::late::decodiumDue (10, i));
+        QVERIFY (nbm::late::decodiumDue (67, i));
+      }
+  }
+
+  void decodiumOnQuietBand ()
+  {
+    // 29 dicembre 2026 circa, periodi FT8 di fila: uno per ogni gruppo di quattro, con 0 come con 9 righe
+    qint64 const first = Q_INT64_C (1798500000000) / 15000 / 4 * 4;
+    for (int const lines : {0, 1, 9})
+      for (qint64 g = first; g < first + 400; g += 4)
+        {
+          int n = 0;
+          for (int k = 0; k < 4; ++k) n += nbm::late::decodiumDue (lines, g + k);
+          QCOMPARE (n, 1);
+        }
+  }
+
+  // chi trasmette nei periodi pari si sente solo nei dispari e viceversa: il periodo su 4 deve toccare tutti e due
+  void decodiumQuietReachesBothSequences ()
+  {
+    int even = 0, odd = 0, longest = 0, gap = 0;
+    for (qint64 i = 0; i < 1600; ++i)
+      if (nbm::late::decodiumDue (3, i)) {++(i % 2 ? odd : even); longest = qMax (longest, gap); gap = 0;}
+      else ++gap;
+    QCOMPARE (even, 200);
+    QCOMPARE (odd, 200);
+    QVERIFY (longest <= 6);   // mai piu' di 6 periodi FT8 di fila (un minuto e mezzo) senza Decodium
+  }
+
+  // 6 metri, QO-100: banda quasi vuota e la riga tardiva e' la risposta del DX. Con un QSO o un DX parte sempre
+  void decodiumAlwaysInQso ()
+  {
+    for (int const lines : {0, 1, 5, 9, 10, 40})
+      for (qint64 i = 0; i < 16; ++i) QVERIFY (nbm::late::decodiumDue (lines, i, true));
+  }
+
+  // il conto delle righe puo' essere del periodo prima (nessuna riga in questo) o a meta' (finale ancora in coda)
+  void mainLinesOfThisPeriod ()
+  {
+    using nbm::late::mainLines;
+    auto const p = QStringLiteral ("174130");
+    QCOMPARE (mainLines (p, p, 67, true), 67);
+    QCOMPARE (mainLines (QStringLiteral ("174115"), p, 67, true), 0);
+    QCOMPARE (mainLines (QString {}, p, 0, true), 0);
+    QCOMPARE (mainLines (p, QString {}, 12, true), 12);      // periodo sconosciuto: il conto com'e'
+    QCOMPARE (mainLines (p, p, 8, false), nbm::late::kLinesUnknown);
+    for (qint64 i = 0; i < 16; ++i)                          // PC lento, 8 righe anticipate e la finale in coda: parte
+      QVERIFY (nbm::late::decodiumDue (mainLines (p, p, 8, false), i));
+  }
+
+  void unresolvedCallAlreadyShown ()
+  {
+    using nbm::late::lateNorm;
+    auto const same = [] (char const * late, char const * shown) {
+        return nbm::late::sameUnresolved (lateNorm (QString::fromLatin1 (late)), lateNorm (QString::fromLatin1 (shown)));
+      };
+    // righe del decoder principale, periodo 174130
+    QVERIFY (same ("<...> IK1WGX JN44", "<9A670KC> IK1WGX JN44"));
+    QVERIFY (same ("<...> RV3X R-15                       a2", "<9A670KC> RV3X R-15"));
+    QVERIFY (same ("YO9IAB <...> +14", "YO9IAB <TC26YOTA> +14"));
+    QVERIFY (same ("CQ <...>", "CQ <EN35UARL>"));
+    // altra stazione, altro rapporto, piu' parole: restano da filtrare come prima
+    QVERIFY (!same ("<...> HL3KPJ PM36", "<9A670KC> IK1WGX JN44"));
+    QVERIFY (!same ("<...> RV3X R-14", "<9A670KC> RV3X R-15"));
+    QVERIFY (!same ("<...> JR5JAQ/P", "CQ JR5JAQ/P"));          // CQ non e' un nominativo
+    QVERIFY (!same ("<...> JR5JAQ/P", "9A6T K1ABC JR5JAQ/P"));  // due parole al posto di una
+    QVERIFY (!same ("<...> <...> RR73", "9A670KC RV3X RR73"));   // troppo poco per dire che e' la stessa
+    QVERIFY (!same ("<...>", "9A670KC"));
+    QVERIFY (!same ("9A670KC RV3X R-15", "9A670KC RV3X R-15"));  // risolta: vale il confronto di sempre
+    QVERIFY (!same ("<...> RV3X R-15", ""));
+    QVERIFY (!same ("9A6T K1ABC <...>", "9A6T K1ABC"));
+  }
+
+  // voci 642 e 643 (IK0NHT): i nominativi che il filtro anti-falsi cerca negli elenchi; le altre parole della riga al loro
+  // posto non lo sono. Righe vere dei registri di IK0NHT e di IC8TEM, tranne quelle dei contest
+  void callsignsToCheck_data ()
+  {
+    QTest::addColumn<QStringList> ("calls");
+    auto const row = [] (char const * message, QStringList const& calls) {QTest::newRow (message) << calls;};
+    row ("CQ DX MI7XHT IO64", {"MI7XHT"});
+    row ("CQ RU IK5AFJ JN53", {"IK5AFJ"});
+    row ("CQ CERT LU4OC FG75", {"LU4OC"});
+    row ("CQ ASIA K3RA FM19", {"K3RA"});
+    row ("CQ DX AM150H", {"AM150H"});
+    row ("CQ WWFF JL1IOC/P QM08", {"JL1IOC/P"});
+    row ("SP2LQR RR73; SP9IML <...> -06", {"SP2LQR", "SP9IML"});
+    row ("IU0XBI RR73; S54E <4S7KKG> -14", {"IU0XBI", "S54E"});
+    row ("SV1AVT RR73; F4IOE <EM35UARL> -04     a7", {"SV1AVT", "F4IOE"});
+    row ("K1ABC W9XYZ 3A EMA", {"K1ABC", "W9XYZ"});              // Field Day
+    row ("K1ABC W9XYZ R 17B EMA", {"K1ABC", "W9XYZ"});
+    row ("TU; K1ABC W9XYZ 579 PA", {"K1ABC", "W9XYZ"});          // RTTY Roundup
+    row ("K1ABC W9XYZ 589 0013", {"K1ABC", "W9XYZ"});
+    row ("<G4ABC> <PA9XYZ> 570007 JO22DB", {"G4ABC", "PA9XYZ"}); // VHF europei
+    // come prima
+    row ("CQ RA9UFJ NO33", {"RA9UFJ"});
+    row ("QRZ IK0NHT", {"IK0NHT"});
+    row ("DE IK0NHT JN61", {"IK0NHT"});
+    row ("SV2CWV JA2JBT -16", {"SV2CWV", "JA2JBT"});
+    row ("9A1CCB GJ0KYZ RR73", {"9A1CCB", "GJ0KYZ"});
+    row ("IK1WGX JR5JAQ JN44", {"IK1WGX", "JR5JAQ"});
+    row ("EA5GQB/P M8SFC R-13", {"EA5GQB/P", "M8SFC"});
+    // dopo la direzione e dopo «RR73;» deve esserci un nominativo: la parola resta da cercare, e lì la riga si scarta
+    row ("CQ DX RR73", {"RR73"});
+    row ("CQ DX", {"DX"});
+    row ("SP2LQR RR73;", {"SP2LQR", "RR73;"});
+    row ("SP2LQR RR73; JN61", {"SP2LQR", "JN61"});
+    row ("TU; K1ABC 579", {"K1ABC", "579"});
+    row ("CQ 253 TI8AGV JK77", {"253", "TI8AGV"});               // con un numero: falsa
+    row ("CQ ZL4DXX/7 AB12", {"ZL4DXX/7"});
+    row ("TNX 73 GL", {"TNX", "73"});
+  }
+
+  void callsignsToCheck ()
+  {
+    QFETCH (QStringList, calls);
+    auto const w = nbm::late::lateNorm (QString::fromUtf8 (QTest::currentDataTag ())).split (' ');
+    QStringList got;
+    for (int i = 0; i < w.size (); ++i) if (!nbm::late::notACallsign (w, i)) got << w[i];
+    QCOMPARE (got, calls);
+  }
+
+  void hourlyLine ()
+  {
+    nbm::late::LateHour h;
+    QVERIFY (h.take (1000).isEmpty ());
+    h.decodiumRun = 60;
+    h.decodiumSkipped = 180;
+    h.beta8.add (10);
+    h.beta8.add (40);
+    QVERIFY (h.take (3600 * 1000).isEmpty ());      // manca un secondo
+    auto const l = h.take (3601 * 1000);
+    QVERIFY (l.contains (QStringLiteral ("ultimi 60 minuti")));
+    QVERIFY (l.contains (QStringLiteral ("avviato in 60 periodi, saltato in 180")));
+    QVERIFY (l.contains (QStringLiteral ("beta8 2 avvii, media 25 ms, massimo 40 ms")));
+    QVERIFY (l.contains (QStringLiteral ("Decodium nessun avvio")));
+    QVERIFY (h.take (2 * 3601 * 1000).isEmpty ());  // conto ripartito e niente di nuovo
+    h.decodiumSkipped = 3;
+    QVERIFY (h.take (2 * 3601 * 1000 + 60000).isEmpty ());
+    QVERIFY (h.take (2 * 3601 * 1000 + 120000, true).contains (QStringLiteral ("ultimi 2 minuti")));   // chiusura
+    QVERIFY (h.take (2 * 3601 * 1000 + 120000, true).isEmpty ());   // chiamata due volte: una riga sola
+  }
+  void decodiumChoiceFromSettings ()
+  {
+    using nbm::late::DecodiumChoice;
+    using nbm::late::decodiumChoice;
+    QCOMPARE (int (decodiumChoice (true, false)), int (DecodiumChoice::Automatic));   // di serie
+    QCOMPARE (int (decodiumChoice (true, true)), int (DecodiumChoice::Always));
+    QCOMPARE (int (decodiumChoice (false, false)), int (DecodiumChoice::Never));      // .ini di prima con false
+    QCOMPARE (int (decodiumChoice (false, true)), int (DecodiumChoice::Never));       // casella delle Impostazioni spenta
+  }
+
+  void trialTurnsOffBelowThreePercent ()
+  {
+    nbm::late::DecodiumTrial t;
+    auto const u = [] (int i) {return QStringLiteral ("%1").arg (i, 6, 10, QLatin1Char {'0'});};
+    // registro di IC8TEM: 30 righe a periodo, una sola in piu' in 10 periodi (0,3%)
+    for (int i = 0; i < 9; ++i)
+      {
+        t.begin (u (i), 30);
+        QVERIFY (!t.pass (u (i), i == 3 ? 1 : 0));
+      }
+    QCOMPARE (t.passes, 9);
+    QVERIFY (!t.off);
+    t.begin (u (9), 30);
+    QVERIFY (t.pass (u (9), 0));
+    QVERIFY (t.off);
+    QCOMPARE (t.own, 1);
+    QCOMPARE (t.lines, 301);
+    t.begin (u (10), 30);
+    QVERIFY (!t.pass (u (10), 30));   // gia' spento: lo si dice una volta sola e il conto resta fermo
+    QCOMPARE (t.passes, 10);
+  }
+
+  void trialKeepsAUsefulDecodium ()
+  {
+    nbm::late::DecodiumTrial t;
+    auto const u = [] (int i) {return QStringLiteral ("%1").arg (i, 6, 10, QLatin1Char {'0'});};
+    // 3 righe su 100 giuste giuste: non e' «sotto il 3%»
+    for (int i = 0; i < 10; ++i)
+      {
+        t.begin (u (i), i < 3 ? 9 : 10);
+        QVERIFY (!t.pass (u (i), i < 3 ? 1 : 0));
+      }
+    QCOMPARE (t.lines, 100);
+    QCOMPARE (t.percent (), 3.);
+    QVERIFY (!t.off);
+    t.begin (u (11), 10);             // il giudizio continua: un passaggio a vuoto e scende sotto
+    QVERIFY (t.pass (u (11), 0));
+  }
+
+  void startPauseOnSlowPcs ()
+  {
+    using nbm::late::decodiumStartPause;
+    QCOMPARE (decodiumStartPause (true, 3000), 4);      // 2 core o 4 GB
+    QCOMPARE (decodiumStartPause (false, 24768), 4);    // registro di IC8TEM: finestra dopo 25 s
+    QCOMPARE (decodiumStartPause (false, 8791), 0);     // la mediana
+    QCOMPARE (decodiumStartPause (false, 15000), 0);
+    QCOMPARE (decodiumStartPause (false, 0), 0);        // non misurato
+  }
+
+  void trialCountsOnlyRealPasses ()
+  {
+    nbm::late::DecodiumTrial t;
+    auto const a = QStringLiteral ("174130");
+    auto const b = QStringLiteral ("174145");
+    for (int i = 0; i < 50; ++i)      // banda vuota: mai un passaggio, mai spento
+      {
+        t.begin (a, 0);
+        QVERIFY (!t.pass (a, 0));
+      }
+    QCOMPARE (t.passes, 0);
+    t.begin (a, 20);
+    QVERIFY (!t.pass (b, 1));         // altro periodo
+    QVERIFY (!t.pass (a, -1));        // lotto scartato
+    QCOMPARE (t.passes, 0);
+    t.other (a, 2);
+    t.other (b, 5);
+    t.pass (a, 1);
+    QCOMPARE (t.passes, 1);
+    QCOMPARE (t.lines, 23);           // 20 del principale, 2 delle altre fonti, 1 sua
+    t.pass (a, 1);                    // lo stesso periodo due volte: una sola
+    QCOMPARE (t.passes, 1);
+    t.begin (b, nbm::late::kLinesUnknown);
+    t.pass (b, 1);                    // quante righe c'erano non si sa
+    QCOMPARE (t.passes, 1);
+    t.begin (b, nbm::late::kLinesUnknown);
+    t.pass (b, 1, 9);                 // la finale e' arrivata nel frattempo
+    QCOMPARE (t.passes, 2);
+    QCOMPARE (t.lines, 33);
+    t.begin (b, nbm::late::kLinesUnknown);   // PC lento: Decodium finisce quando il principale conta gia' il periodo dopo
+    t.mainDone (a, 40);
+    t.mainDone (b, 12);
+    t.mainDone (b, 99);                      // vale il primo, quello intero
+    t.pass (b, 0);
+    QCOMPARE (t.passes, 3);
+    QCOMPARE (t.lines, 45);
+    t.begin (b, 10);
+    t.mainDone (b, 99);                      // conto gia' noto alla partenza
+    t.pass (b, 0);
+    QCOMPARE (t.lines, 55);
+  }
+
+  // IC8TEM-Claude (22/12, voce 522, dal registro di IW2DNI del 19/12): niente di nuovo = una riga sola a periodo, scritta
+  // alla partenza (se il programma si chiude di colpo si vede che la fase tardiva era partita), con l'esito di quello prima
+  void oneLineForAQuietPeriod ()
+  {
+    nbm::late::PeriodLine p;
+    QCOMPARE (p.begin ("080515", "finale in 2858 ms, 11 righe note", {"MSHV", "Decodium", "beta8"}),
+              QStringLiteral ("FASE TARDIVA 080515: avviata (finale in 2858 ms, 11 righe note; MSHV, Decodium, beta8)"));
+    QCOMPARE (p.done ("080515", "MSHV", "3721 ms, 9 righe"), QString {});
+    QCOMPARE (p.done ("080515", "beta8", "5590 ms, 11 righe"), QString {});
+    QCOMPARE (p.done ("080515", "Decodium", "8832 ms, 10 righe"), QString {});
+    QCOMPARE (p.begin ("080530", "finale in 1900 ms, 14 righe note", {"beta8"}),
+              QStringLiteral ("FASE TARDIVA 080530: avviata (finale in 1900 ms, 14 righe note; beta8); prima, 080515: niente di "
+                              "nuovo da MSHV (3721 ms, 9 righe), beta8 (5590 ms, 11 righe), Decodium (8832 ms, 10 righe)"));
+  }
+
+  void newsKeepTheirOwnLine ()
+  {
+    nbm::late::PeriodLine p;
+    p.begin ("134345", "finale in 2144 ms, 41 righe note", {"MSHV", "beta8"});
+    QCOMPARE (p.done ("134345", "beta8", {}), QString {});   // ha gia' scritto la sua riga
+    p.done ("134345", "MSHV", "2698 ms, 29 righe");
+    QCOMPARE (p.begin ("134400", "finale in 2000 ms, 50 righe note", {"beta8"}),
+              QStringLiteral ("FASE TARDIVA 134400: avviata (finale in 2000 ms, 50 righe note; beta8); prima, 134345: niente di "
+                              "nuovo da MSHV (2698 ms, 29 righe)"));
+    p.done ("134400", "beta8", {});   // novita' da tutte: niente da aggiungere
+    QCOMPARE (p.outcome (), QString {});
+  }
+
+  void aSourceThatNeverEndsIsNamed ()
+  {
+    nbm::late::PeriodLine p;
+    p.begin ("220845", "finale in 2144 ms, 41 righe note", {"MSHV", "Decodium", "beta8"});
+    p.done ("220845", "beta8", "3327 ms, 40 righe");
+    QVERIFY (p.begin ("220900", "finale in 2200 ms, 43 righe note", {"MSHV", "beta8"})
+             .endsWith ("; prima, 220845: niente di nuovo da beta8 (3327 ms, 40 righe); senza esito MSHV, Decodium"));
+    // quella di prima arriva adesso: una riga sua, e il periodo in corso non ne risente
+    QCOMPARE (p.done ("220845", "Decodium", "16000 ms, 40 righe"),
+              QStringLiteral ("FASE TARDIVA 220845 (Decodium): 16000 ms, 40 righe, niente di nuovo"));
+    QCOMPARE (p.done ("220845", "MSHV", {}), QString {});
+    // chiusura o periodo saltato: l'esito esce lo stesso, una volta sola
+    QCOMPARE (p.outcome (), QStringLiteral ("; prima, 220900: senza esito MSHV, beta8"));
+    QCOMPARE (p.outcome (), QString {});
+  }
 };
 
 QTEST_GUILESS_MAIN (TestNbmLateBatch)

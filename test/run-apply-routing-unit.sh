@@ -33,7 +33,7 @@ if ! command -v "$FC" >/dev/null 2>&1; then
   exit 2
 fi
 for f in "$SRC_CTRL" "$SRC_INIT" "$SRC_APPLY" "$DRV" \
-         "$REPO_ROOT/lib/jt9com.f90" "$REPO_ROOT/lib/constants.f90"; do
+         "$REPO_ROOT/lib/jt9com.f90" "$REPO_ROOT/lib/jt9com_params.f90" "$REPO_ROOT/lib/constants.f90"; do
   if [[ ! -f "$f" ]]; then
     echo "ERROR: missing source: $f" >&2
     exit 2
@@ -52,7 +52,7 @@ echo ""
 
 # Copy the textual includes (jt9com.f90 -> constants.f90) into the work dir so the
 # INCLUDE chain resolves with cwd=$WORK and lib/ never lands on the search path.
-cp "$REPO_ROOT/lib/jt9com.f90" "$REPO_ROOT/lib/constants.f90" "$WORK/"
+cp "$REPO_ROOT/lib/jt9com.f90" "$REPO_ROOT/lib/jt9com_params.f90" "$REPO_ROOT/lib/constants.f90" "$WORK/"   # voce 550: params_block in jt9com_params.f90
 
 # Compile FROM the work dir as cwd: gfortran searches the current directory for
 # .mod files (and INCLUDE files) first, so a stray repo-root *.mod / jt9com.f90

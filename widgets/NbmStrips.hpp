@@ -19,6 +19,7 @@ class QAction;
 class QComboBox;
 class QHBoxLayout;
 class QLabel;
+class QMenu;
 class QMenuBar;
 class QPushButton;
 
@@ -81,12 +82,14 @@ namespace nbm
     QWidget * profileSlot () const {return profileSlot_;}
     void refitHeader () {scheduleHeaderFit ();}
     void setHeaderWants (bool profile, bool combos);   // la vista chiede la pillola; la vista usa le righe (quindi le tendine se nascoste)
+    void setMenuRow (QMenu * root, bool wanted);   // voce 568: le voci di «☰» in orizzontale nella barra blu, se ci stanno
     bool profileInHeader () const {return profileInHeader_;}
     bool headerFitted () const {return headerFitted_;}   // la barra blu e' stata misurata almeno una volta
     int headerFirstButtonIndex () const;   // dove inserire Fox/Hound nell'angolo destro: dopo le tendine
     Q_SIGNAL void profileHeaderChanged (bool inHeader);
     int pillsNeed () const;   // larghezza che serve perche' le due fasce di pillole stiano ognuna su una riga
     void setSelectedTest (std::function<bool (QWidget const *)> test) {selected_ = std::move (test);}   // banda corrente
+    void setBandNow (std::function<QString ()> name) {bandNow_ = std::move (name);}   // voce 656: banda in uso, per la tendina
     // pulsante «Stato» della barra in alto: apre e piega la colonna Stato sulle finestre piccole
     QPushButton * asideButton () const {return asideButton_;}
     Q_SIGNAL void asideToggled (bool shown);
@@ -104,6 +107,8 @@ namespace nbm
     void syncOneRow ();
     QComboBox * makeCombo (QWidget * parent, char const * name, FlowLayout * pills);
     void applyRowsVisibility ();
+    bool bandRowUsed () const;               // voce 554: c'e' almeno un pulsante di banda da mostrare
+    void checkBandRow ();                    // ... e se cambia si rifanno riga, «Stato» e tendine
     void placeAsideButton ();
     void fitHeader ();
     void scheduleHeaderFit ();
@@ -115,10 +120,13 @@ namespace nbm
     QHBoxLayout * toggles_ {nullptr};
     QComboBox * modeCombo_ {nullptr};
     QComboBox * bandCombo_ {nullptr};
+    QLabel * bandComboLabel_ {nullptr};
     QPushButton * asideButton_ {nullptr};
-    enum class AsideAt {Bands, OneRow, Header};
+    enum class AsideAt {Bands, OneRow, Header, Modes};
     AsideAt asideAt_ {AsideAt::Bands};
     bool rowsShown_ {true};
+    bool bandRow_ {false};                   // ultimo valore di bandRowUsed ()
+    bool bandCheckPending_ {false};
     bool visibleWanted_ {true};
     bool subtitleFit_ {true};
     int cornerKey_ {-1};
@@ -128,6 +136,9 @@ namespace nbm
     bool headerFitted_ {false};
     bool fitPending_ {false};
     QPointer<QMenuBar> bar_;
+    QPointer<QMenu> menuRoot_;
+    bool wantMenuRow_ {false};
+    bool menuRow_ {false};
     QLabel * title_ {nullptr};
     QWidget * headerExtra_ {nullptr};          // nell'angolo destro: tendine Modo e Banda, «Stato» (nascosto se vuoto)
     QHBoxLayout * extraLayout_ {nullptr};
@@ -137,6 +148,7 @@ namespace nbm
     QComboBox * hdrMode_ {nullptr};
     QComboBox * hdrBand_ {nullptr};
     std::function<bool (QWidget const *)> selected_;
+    std::function<QString ()> bandNow_;
     QMap<QString, QPushButton *> modePills_;
     QStringList modeOrder_;
     QWidget * headerLeft_;

@@ -1563,12 +1563,12 @@
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>이 구성의 TCI 서버 주소와 포트.
+        <translation>이 프로필의 TCI 서버 주소와 포트.
 비어 있음 = localhost:40001.
 ExpertSDR3 / SunSDR: 포트 40001, Thetis: 포트 50001.
 두 번째 수신기를 사용하려면 #2를 추가하십시오 (예: localhost:40001#2).
@@ -2364,6 +2364,10 @@ Reverted Hamlib will be used after restart</source>
         <source>QO-100</source>
         <translation>QO-100</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 두 번째 디코더 (N)</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -2811,6 +2815,10 @@ Error: %2 - %3</source>
         <location filename="../widgets/displaytext.cpp" line="205"/>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>나를 호출하는 국, 목록이 스크롤되어도 계속 표시됨: 클릭하면 해당 줄 표시, 더블클릭하면 응답</translation>
+    </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>이 줄은 이전 프로필의 것입니다: 콜사인만 가져오며 아무것도 송신하지 않습니다.</translation>
     </message>
 </context>
 <context>
@@ -5952,6 +5960,18 @@ Error: %2 - %3</source>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>모드 명령: Tx/Rx Hz, 리포트, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>버튼 아래에 간략 보기의 명령 상자를 표시합니다. RX 주파수 창이 짧아집니다</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>클릭하면 버튼 아래에 명령을 표시합니다.</translation>
+    </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="20"/>
         <source>NBMODES-IC8TEM</source>
@@ -9361,8 +9381,8 @@ Type 1 서픽스:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>설정된 일수 안에 LoTW에 업로드하지 않은 호출부호를 숨깁니다 (설정 › 색상). 나를 호출하는 국은 항상 표시됩니다.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>설정된 일수 안에 LoTW에 업로드하지 않은 호출부호를 숨깁니다 (설정 › 로그 및 LoTW). 나를 호출하는 국은 항상 표시됩니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -12624,8 +12644,8 @@ There is never an average between different pings or periods.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>한 줄에 항목 하나: 호출부호 (K1ABC), 별표가 붙은 프리픽스 (3Y*), 따옴표 안의 DXCC 엔티티 ("Bouvet") 또는 4자리 로케이터 (JN70). 이들의 디코딩에는 Wanted 또는 DXpedition 색상이 적용됩니다 (설정 › 색상).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>한 줄에 항목 하나: 호출부호 (K1ABC), 별표가 붙은 프리픽스 (3Y*), 따옴표 안의 DXCC 엔티티 (&quot;Bouvet&quot;) 또는 4자리 로케이터 (JN70). 이들의 디코딩에는 Wanted 또는 DXpedition 알림이 적용됩니다 (설정 › 알림).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -16995,6 +17015,21 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <translation>RX: 2번째(짝수)만</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: 모두</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: 1번째</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: 2번째</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 및 FSK441: 송신하지 않을 때 하나의 T/R 주기에서만 수신합니다 (혼잡한 지역, 원치 않는 강한 국). 제외된 주기에는 아무것도 디코딩하지 않으며 MS 표시에 회색으로 나타납니다. MS 표시를 클릭하면 그래도 디코딩합니다. Enable Tx가 켜져 있으면 시퀀스가 결정하며 상대국의 주기는 항상 수신합니다. 모드마다 저장됩니다.</translation>
@@ -17218,6 +17253,308 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="217"/>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>반전 트랜스폰더: 업링크는 LSB로 송신해야 합니다 (설정 › 무전기 › 모드를 “없음”으로 설정하고 무전기의 TX VFO를 LSB/LSB-D로 두십시오). 그렇지 않으면 FT8 톤이 뒤집혀 도착합니다.</translation>
+    </message>
+    <message>
+        <source>Rename profile</source>
+        <translation>프로필 이름 바꾸기</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>새 프로필은 사용 중인 프로필의 사본입니다.</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>지금 이 프로필로 전환한 다음 설정에서 무전기와 오디오 선택</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>이름에 / 또는 \ 문자를 사용할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>안테나 튜너가 작동 중입니다: 프로필을 변경하기 전에 끝날 때까지 기다리십시오</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>Multi Answer가 여러 국과 교신 중입니다: 프로필을 변경하기 전에 끝날 때까지 기다리거나 끄십시오</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>프로필을 변경하기 전에 Hunt W&amp;P+를 끄십시오</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>프로필을 변경하기 전에 호출부호 잠금을 해제하십시오</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>QSO를 가져오는 중입니다: 프로필을 변경하기 전에 끝날 때까지 기다리십시오</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>프로필을 변경하기 전에 열려 있는 창을 닫으십시오</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>프로필 변경 중: %1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>무전기와 오디오 연결을 끊는 중…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>프로필을 여는 중…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>설정을 읽는 중…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>무전기와 오디오를 시작하는 중…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>프로필: 무전기, 오디오 및 설정</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>프로필마다 무전기, 오디오 및 설정이 따로 있으며, 호출부호와 로케이터도 따로 있습니다.</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>사용 중</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>오디오 입력</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>이 프로필로 전환</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>새로 만들기…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>이름 바꾸기…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>사용 중인 프로필은 삭제할 수 없습니다: 먼저 다른 프로필로 전환하십시오.</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>설정 파일에 쓸 수 없습니다: 아무것도 변경되지 않았습니다.</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>프로필 %1을(를) 무전기, 오디오 및 모든 설정과 함께 삭제하시겠습니까?
+이 작업은 되돌릴 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>%1(이)라는 프로필이 없습니다. 프로그램이 마지막으로 사용한 프로필을 열었습니다: %2.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>MAP65 또는 QMAP이 아직 열려 있지만 프로필 %1은(는) 신호를 보내지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>호출부호 및 로케이터</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>무전기, 오디오 및 설정</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>새로 만들기, 이름 바꾸기, 삭제…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>무전기, 오디오 및 설정: %1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>프로필: 호출부호 및 로케이터, 또는 무전기, 오디오 및 설정. 디코딩은 그대로 남습니다</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>프로필</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>프로필 이름</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>NBMODES 다음 시작 시 값 %1개가 적용됩니다 (비밀번호, 창 위치, 다른 프로필, 폴더, 무전기 포트, 사운드 카드, 호출부호 및 로케이터는 변경되지 않습니다). 계속하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>New profile</source>
+        <translation>새 프로필</translation>
+    </message>
+    <message>
+        <source>Edit profile</source>
+        <translation>프로필 편집</translation>
+    </message>
+    <message>
+        <source>Grid locator</source>
+        <translation>로케이터</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>이름을 입력하십시오.</translation>
+    </message>
+    <message>
+        <source>That name is already used.</source>
+        <translation>이미 사용 중인 이름입니다.</translation>
+    </message>
+    <message>
+        <source>Enter a valid callsign.</source>
+        <translation>유효한 호출부호를 입력하십시오.</translation>
+    </message>
+    <message>
+        <source>Enter a grid locator like JN35 or JN35ab.</source>
+        <translation>JN35 또는 JN35ab와 같은 로케이터를 입력하십시오.</translation>
+    </message>
+    <message>
+        <source>Stop transmitting before changing profile</source>
+        <translation>프로필을 변경하기 전에 송신을 중지하십시오</translation>
+    </message>
+    <message>
+        <source>Turn off Enable Tx and Tune before changing profile</source>
+        <translation>프로필을 변경하기 전에 Enable Tx와 튠을 끄십시오</translation>
+    </message>
+    <message>
+        <source>A QSO is in progress: finish it or clear the DX call before changing profile</source>
+        <translation>QSO가 진행 중입니다: 프로필을 변경하기 전에 교신을 마치거나 DX Call을 지우십시오</translation>
+    </message>
+    <message>
+        <source>Close the Log QSO window before changing profile</source>
+        <translation>프로필을 변경하기 전에 QSO 기록 창을 닫으십시오</translation>
+    </message>
+    <message>
+        <source>Log the finished QSO before changing profile</source>
+        <translation>프로필을 변경하기 전에 끝난 QSO를 기록하십시오</translation>
+    </message>
+    <message>
+        <source>Profiles</source>
+        <translation>프로필</translation>
+    </message>
+    <message>
+        <source>Your changes were not saved.</source>
+        <translation>변경 내용이 저장되지 않았습니다.</translation>
+    </message>
+    <message>
+        <source>Delete profile</source>
+        <translation>프로필 삭제</translation>
+    </message>
+    <message>
+        <source>Delete profile %1?</source>
+        <translation>프로필 %1을(를) 삭제하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Delete…</source>
+        <translation>삭제…</translation>
+    </message>
+    <message>
+        <source>New profile…</source>
+        <translation>새 프로필…</translation>
+    </message>
+    <message>
+        <source>Edit this profile…</source>
+        <translation>이 프로필 편집…</translation>
+    </message>
+    <message>
+        <source>Delete this profile…</source>
+        <translation>이 프로필 삭제…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Fox의 QSO가 아직 진행 중입니다: 프로필을 변경하기 전에 교신을 마치거나 &apos;초기화&apos;를 누르십시오</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>이 프로필의 일부 QSO가 아직 Wavelog, QRZ.com 또는 Club Log로 전송되기를 기다리고 있습니다: 전송되지 않습니다. 로그에는 남아 있습니다.</translation>
+    </message>
+    <message>
+        <source>Profile: %1</source>
+        <translation>프로필: %1</translation>
+    </message>
+    <message>
+        <source>Profile 1</source>
+        <translation>프로필 1</translation>
+    </message>
+    <message>
+        <source>New profile: name, callsign and grid locator</source>
+        <translation>새 프로필: 이름, 호출부호 및 로케이터</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC 보상 (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>FT8 후보 솎아내기 (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 적용 및 미적용 (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>50 MHz 이상에서도 (6 m, 4 m, 2 m 이상)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>AP 매개변수…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>이보다 약한 AP 디코딩만 보류</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>50 MHz 이상에서도</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 m, 4 m, 2 m 이상</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP 및 여러 주기 평균화</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (사전 정보)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>여러 주기 평균화</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>메뉴 항목을 가로로 나열 (공간이 있을 때)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>최근 알림</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>Fox와 Hound에서는 효과가 없습니다.</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>확인되지 않은 약한 AP 디코딩 보류</translation>
     </message>
 </context>
 <context>
@@ -19987,8 +20324,8 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>변경 내용은 WSJT-X를 다시 시작한 후 적용됩니다. 이 인스턴스의 스테이션 구성 간에 공유됩니다.</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>변경 내용은 NBMODES를 다시 시작한 후 적용됩니다. 이 인스턴스의 모든 프로필 간에 공유됩니다.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
@@ -20370,8 +20707,8 @@ quiet period when decoding is done.</source>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;종료할 때 DX Call과 DX Grid를 유지하지 않습니다: 다음 시작 시 비어 있습니다. 구성을 바꾸면 프로그램이 다시 시작되므로 그때도 비워집니다.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;종료할 때 DX Call과 DX Grid를 유지하지 않습니다: 다음 시작 시 비어 있습니다. 무전기, 오디오 및 설정이 따로 있는 프로필로 전환하면 창이 다시 열리므로 그때도 비워집니다.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -22712,6 +23049,10 @@ Right click for insert and delete options.</source>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Discard (Cancel) or apply (OK) configuration changes including&lt;/p&gt;&lt;p&gt;resetting the radio interface and applying any soundcard changes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;무전기 인터페이스 재설정 및 사운드 카드 변경 적용을 포함한&lt;/p&gt;&lt;p&gt;구성 변경을 버리거나 (취소) 적용합니다 (확인)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NBMODES를 닫고 종료를 확인하면 CAT으로 무전기 전원을 끕니다. 송신 중이거나 TX가 활성화되어 있을 때, CAT 오류나 비정상 종료 후, CAT이 다시 시작될 때, 프로필을 전환하거나 프로그램을 업데이트할 때, NBMODES가 무전기를 공유하는 동안(Rigctl 또는 TCI 서버)에는 절대 끄지 않습니다. 시리얼 또는 USB 포트의 Hamlib 및 네이티브 CAT에만 해당하며, TCI 또는 네트워크 무전기에는 해당하지 않습니다. 기본값은 꺼짐.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -23075,6 +23416,18 @@ WSJT-X가 비정상 종료되었거나 다시 시작되지 않으면 잠금 파�
         <source>Trusted for this session: %1</source>
         <translation>이 세션에서 신뢰함: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>«우회»가 켜져 있으면 보류된 디코딩이 [BYP] 표시와 함께 즉시 나타납니다.</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>다음보다 약한 AP 디코딩만 보류</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>확인되지 않은 약한 AP 디코딩 보류</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -23382,8 +23735,8 @@ WSJT-X가 비정상 종료되었거나 다시 시작되지 않으면 잠금 파�
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>서버가 연결을 닫음: 다른 프로그램이 이 클러스터에서 %1을(를) 사용 중일 수 있습니다 (SSID를 사용하십시오. 예: %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>서버가 연결을 닫음: 다른 프로그램이 이 클러스터에서 %1을(를) 사용 중일 수 있습니다 (SSID를 사용하십시오. 예: %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -23603,8 +23956,8 @@ WSJT-X가 비정상 종료되었거나 다시 시작되지 않으면 잠금 파�
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>로그에 LoTW 확인이 없습니다. LoTW에서 리포트 (QSL 세부 정보가 포함된 lotwreport.adi)를 다운로드하여 설정 › 색상 › 이력 소스…에 추가하십시오: QSO를 두 번 세지 않고 확인 정보만 읽어 옵니다.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>로그에 LoTW 확인이 없습니다. LoTW에서 리포트 (QSL 세부 정보가 포함된 lotwreport.adi)를 다운로드하여 설정 › 로그 및 LoTW › 이력 소스…에 추가하십시오: QSO를 두 번 세지 않고 확인 정보만 읽어 옵니다.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
@@ -26969,6 +27322,38 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <source>Copies: %1</source>
         <translation>복사: %1</translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (국가가 cty.dat에 없음)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat 읽지 않음)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, WAE만 해당: 필터는 DXCC 국가를 사용합니다)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>필터가 꺼져 있고 다른 필터 조건이 설정되어 있습니다: 필터를 직접 켜십시오</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>JTDX에서 필터가 꺼져 있음, 복사하지 않은 항목: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>무시 목록에 이미 호출부호가 있습니다 (%1): «숨기기 › 무시 목록»을 직접 켜십시오</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES에는 이 모드가 없음)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES는 MSK144를 항상 %2 Hz로 시작함)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -27250,6 +27635,193 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;색상을 더블클릭하면 편집합니다.&lt;/p&gt;&lt;p&gt;색상을 삽입하거나 삭제하려면 오른쪽 클릭하십시오.&lt;/p&gt;&lt;p&gt;위쪽 색상은 약한 신호를 나타내고&lt;/p&gt;&lt;p&gt;아래쪽 색상은 강한&lt;/p&gt;&lt;p&gt;신호를 나타냅니다. 최대 256색까지 사용할 수 있습니다.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMenuTips</name>
+    <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>프로필은 두 종류입니다: 호출부호와 로케이터만, 또는 무전기, 오디오 및 모든 설정.</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>이 프로필들은 호출부호와 로케이터만 즉시 변경합니다: 무전기, 오디오 및 설정은 그대로입니다.</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>이 프로필들은 모든 것을 변경합니다: 무전기, 오디오, 설정, 호출부호 및 로케이터. 창이 닫혔다가 몇 초 후에 다시 열립니다.</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>이 프로필의 호출부호와 로케이터를 사용합니다. 무전기와 오디오는 바뀌지 않습니다.</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>무전기, 오디오 및 설정이 포함된 프로필 목록: 만들기, 이름 바꾸기, 삭제를 할 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>무전기, 오디오 및 모든 설정을 이 프로필의 것으로 변경합니다. 화면의 디코딩은 그대로 남습니다.</translation>
+    </message>
+    <message>
+        <source>Creates another profile, for example portable or a special callsign.</source>
+        <translation>포터블 운용이나 특별 호출부호 등을 위한 다른 프로필을 만듭니다.</translation>
+    </message>
+    <message>
+        <source>Changes name and callsign of the profile in use.</source>
+        <translation>사용 중인 프로필의 이름과 호출부호를 변경합니다.</translation>
+    </message>
+    <message>
+        <source>Deletes the profile in use, after a confirmation.</source>
+        <translation>확인을 거쳐 사용 중인 프로필을 삭제합니다.</translation>
+    </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>창이 모두 들어갈 만큼 넓으면 파일, 보기, 디코딩 등의 메뉴를 ☰ 메뉴 옆에도 표시합니다.</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (사전 정보): 내 호출부호가 들어간 메시지처럼 가능성이 높은 메시지를 디코더가 시도합니다.</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>약한 AP 디코딩을 50 MHz 이상에서도 보류합니다. 기본값은 꺼짐입니다.</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>수신 옵션을 엽니다. AP 디코딩을 보류하는 기준 레벨(dB)도 여기에 있습니다.</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>최근의 짧은 알림 20개를 시각과 함께 표시합니다: 기록된 QSO, 거부, 오류.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmViewCfg</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>사용 중인 프로필: %1</translation>
+    </message>
+    <message>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>--config로 지정한 프로필: %1 (--view-cfg는 적용하지 않음)</translation>
+    </message>
+</context>
+<context>
+    <name>NbmStationCheck</name>
+    <message>
+        <source>Profile in use</source>
+        <translation>사용 중인 프로필</translation>
+    </message>
+</context>
+<context>
+    <name>NbmListen</name>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>FT4에서는 디코딩 깊이가 «빠름»일 때를 제외하고 AP가 항상 켜져 있습니다.</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>여기서는 AP가 항상 켜져 있으며 끌 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>JT65에서 AP를 쓰려면 VHF 기능, 서브모드 B 또는 C, «Sh» 중 하나가 필요합니다.</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>FT4에서는 디코딩 깊이가 «빠름»이거나 Fox 또는 Hound일 때 AP가 꺼집니다.</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>여기서는 AP가 꺼져 있으며 켤 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>%1에는 AP 스위치가 없습니다.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 적용 및 미적용 (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC 보상 (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>FT8 후보 솎아내기 (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › 디코딩 › PC 전원 › FT8 후보 솎아내기 (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>PC 성능에 맞게 디코더 조정</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › 디코딩 › AP 및 여러 주기 평균화</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>AP 사용</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › 디코딩 › 드리프트 복구 (144 MHz부터)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>FT8/FT4 후반 단계</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>확인되지 않은 약한 AP 디코딩 보류</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>메뉴 항목을 가로로 나열 (공간이 있을 때)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>기본값은 꺼짐입니다. 일반 보기와 JTDX 보기에서 파일, 보기, 디코딩 등의 메뉴를 파란색 막대의 ☰ 메뉴 옆에도 표시합니다. 모두 들어가지 않으면 ☰ 메뉴만 남습니다.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Panel</name>
+    <message>
+        <source>Receive options</source>
+        <translation>수신 옵션</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>클릭: 최근 알림</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>최근 알림</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>시각은 UTC입니다. 최신 알림이 맨 위에 있고, 거부되거나 실패한 것은 빨간색입니다.</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>아직 알림이 없습니다.</translation>
     </message>
 </context>
 </TS>

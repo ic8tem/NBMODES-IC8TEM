@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // NBMODES-IC8TEM: aggiornamenti da GitHub (richiesta IC8TEM 30/11 sera, rivisti con la voce 454 del 16/12).
-// All'avvio, al massimo una volta al giorno (voce 454 seguito), chiede a GitHub, senza autenticazione, l'elenco delle release pubbliche; se ce
+// A ogni avvio e poi ogni 24 ore (voce 563), chiede a GitHub, senza autenticazione, l'elenco delle release pubbliche; se ce
 // n'e' una piu' recente con il pacchetto di aggiornamento della stessa architettura (.nbmpkg2), lo scarica, controlla
 // lo SHA-256 e lo prepara in una cartella temporanea. Poi chiede all'operatore «Installo ora?» (mai durante la TX):
 // solo dopo il si' la finestra principale chiama applyAndRestart(), a stazione ferma; un piccolo script copia i file
@@ -49,9 +49,9 @@ namespace nbm
     QString statusText () const {return status_;}
     // pronto da installare: pacchetto verificato E confermato dall'operatore (voce 454)
     bool ready () const {return !stagedVersion_.isEmpty () && confirmed_;}
+    bool launched () const {return launched_;}   // voce 696: lo script e' gia' partito, da qui non si riprova
 
-    // voce 454 seguito (IC8TEM: «All'avvio, max 1 al giorno»): controllo 90 s dopo l'avvio solo se l'ultimo
-    // controllo riuscito ha piu' di 20 ore (margine sul giorno); niente controlli periodici col programma acceso
+    // voce 563 (IC8TEM: «Avvio e ogni 24 ore»): controllo 90 s dopo l'avvio e poi ogni 24 ore col programma acceso
     void start ();
     void checkNow (bool manual = false);
     // copia i file e riavvia; false (con il motivo in statusText) se non si puo'
@@ -71,6 +71,11 @@ namespace nbm
                         std::function<bool ()> const& keepGoing = {});
     static bool installDirWritable (QString * dir = nullptr);
     static int runningInstances ();
+    static qint64 inputIdleMs ();   // voce 696: ms da quando non si toccano mouse e tastiera, in tutto Windows (-1 = non si sa)
+    static QStringList programsInUse (QString const& binDir);   // voce 631: MAP65 e QMAP aperti da questa cartella
+    // IC8TEM-Claude (22/12, voce 671): che cosa aspetta la versione pronta, dopo un applyAndRestart falso
+    enum class Wait {None, OtherWindows, Programs};
+    Wait waiting () const {return waiting_;}
 
     Q_SIGNAL void stateChanged ();
     Q_SIGNAL void updateReady (QString const& version);
@@ -91,7 +96,7 @@ namespace nbm
     void stage (QString const& version, QString const& digest, qint64 bytes);
     void reject (QString const& version, QString const& digest, QString const& why, bool persist);
     void maybeAsk ();
-    void autoCheck (bool retry);         // voce 454 seguito: controllo automatico (all'avvio o ripresa dopo un errore)
+    void autoCheck (bool atStartup);     // voce 563: controllo automatico, all'avvio e poi ogni 24 ore
     void noteCheckOk ();                 // voce 454 seguito: data dell'ultimo controllo riuscito, in UTC
     void retryLater ();                  // dopo un errore: un tentativo fra un'ora (V2), solo se start () e' stata chiamata
     bool acquireLock ();
@@ -104,8 +109,9 @@ namespace nbm
     QSettings * settings_;
     QString current_;
     QNetworkAccessManager * net_;
-    QTimer * timer_;                     // voce 454 seguito: solo la ripresa dopo un errore (una volta)
+    QTimer * timer_;                     // voce 563: ogni ora, controllo se sono passate 24 ore o dopo un errore
     bool started_ {false};
+    bool waitingTx_ {false};             // voce 563: controllo automatico rinviato di 30 s per la TX
     QTimer * askTimer_;
     QTimer * pumpTimer_;                 // voce 454 seguito: legge lo scaricamento e mette in pausa durante la TX
     struct Download;
@@ -119,7 +125,6 @@ namespace nbm
     QString stagedDir_;
     QString stagedDigest_;
     qint64 wantSize_ {0};                // dimensione dell'allegato secondo GitHub (0 = non nota)
-    QStringList rejected_;               // voce 454: pacchetti scartati in questa sessione (non si riscaricano)
     QByteArray etag_;                    // voce 454: ETag dell'ultimo elenco, per If-None-Match
     QByteArray lastList_;                // ultimo elenco ricevuto (si riusa con la risposta 304)
     QPointer<QWidget> askBox_;
@@ -128,6 +133,8 @@ namespace nbm
     bool confirmed_ {false};
     bool goodStartSeen_ {false};   // voce 454: primo controllo di avvio riuscito gia' passato
     bool refused_ {false};
+    bool launched_ {false};        // voce 546: script di aggiornamento gia' lanciato da questo processo
+    Wait waiting_ {Wait::None};    // voce 671
   };
 }
 

@@ -5,6 +5,7 @@
 #include "NbmLogBook.hpp"
 #include "NbmAircraft.hpp"
 #include "NbmImport.hpp"
+#include "NbmResources.hpp"   // voce 522: nbm::MemoryStep
 #include "logbook/WorkedBefore.hpp"
 
 #include <QApplication>
@@ -88,6 +89,14 @@ namespace nbm
     connect (nbm::named (menu->addAction (tr ("Add ADIF to the log (without duplicates)…")), "nbmActLogAddAdif"), &QAction::triggered, this, [this] {
         auto const src = QFileDialog::getOpenFileName (this, tr ("Add ADIF to the log"), QDir::homePath (), tr ("ADIF (*.adi *.adif)"));
         if (src.isEmpty ()) return;
+        // IC8TEM-Claude (22/12, voce 517): nel thread della finestra un ADIF grande fermava decodifica e TX; ora lo fa
+        // MainWindow in un thread a parte (riepilogo e «gia' lavorato» a fine lavoro)
+        if (hooks_.importAdif)
+          {
+            // a fine lavoro MainWindow chiama refreshIfIdle: niente reload qui, cancellerebbe le modifiche fatte intanto
+            hooks_.importAdif (src, {});
+            return;
+          }
         auto const r = nbm::importQsos (nbm::ImportKind::Adif, src, path_);
         if (!r.error.isEmpty ()) {QMessageBox::warning (this, windowTitle (), r.error); return;}
         reload ();
@@ -214,9 +223,12 @@ namespace nbm
     loadedSize_ = info.exists () ? info.size () : -1;
     loadedTime_ = info.lastModified ();
     QFile f {path_};
+    // IC8TEM-Claude (22/12, voce 522, log di IW2DNI del 19/12): 4 s dopo ogni QSO, con un log grande decine di MB insieme
+    nbm::MemoryStep memory {"rilettura della finestra Log"};
     QString text;
     if (f.open (QIODevice::ReadOnly)) text = QString::fromUtf8 (f.readAll ());
     auto const b = nbm::logbook::parse (text);
+    memory.sample ();
     header_ = b.header;
     records_ = b.records;
     loaded_ = records_;

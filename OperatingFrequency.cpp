@@ -19,6 +19,26 @@ OperatingFrequency::Frequency OperatingFrequency::correctedTx () const
   return tx_ + (txState_.established ? txState_.established->correction : 0);
 }
 
+bool OperatingFrequency::deferred (Path path) const
+{
+  auto const& s = state (path);
+  return online_ && !recoveryRequired_ && s.deferred && s.deferred->request.generation == generation_
+    && s.deferred->nominal == (path == Path::Rx ? rx_ : tx_) && s.deferred->correction == s.desiredCorrection;
+}
+
+std::optional<OperatingFrequency::Delta> OperatingFrequency::sentCorrection (Path path) const
+{
+  auto const& s = state (path);
+  auto const& last = s.pending ? s.pending : s.deferred ? s.deferred : s.established;
+  if (!last || last->nominal != (path == Path::Rx ? rx_ : tx_)) return std::nullopt;
+  return last->correction;
+}
+
+bool OperatingFrequency::queued () const
+{
+  return (rxState_.pending && rxState_.pending->queued) || (txState_.pending && txState_.pending->queued);
+}
+
 void OperatingFrequency::setDesiredCorrection (Delta rx, Delta tx)
 {
   rxState_.desiredCorrection = rx;
@@ -28,21 +48,30 @@ void OperatingFrequency::setDesiredCorrection (Delta rx, Delta tx)
 bool OperatingFrequency::dispatch (Path path, Frequency nominal, Dispatch const& send)
 {
   auto& pathState = state (path);
-  if (!online_ || recoveryRequired_ || pathState.pending) return false;
+  if (!online_ || recoveryRequired_) return false;
+  // IC8TEM-Claude (22/12, voce 660, IC8TEM): col Doppler la radio riceve una correzione a ogni periodo e la conferma dopo mezzo
+  // secondo. Un clic su un'altra banda in quel momento veniva rifiutato in silenzio. Una correzione non ferma una frequenza nuova:
+  // FrequencyAdapter la tiene in fila e parte appena la radio ha risposto
+  auto const before = pathState.pending;
+  if (before && (!before->correctionOnly || before->nominal == nominal)) return false;
   auto const target = nominal + pathState.desiredCorrection;
-  if (!pathState.needsReapplication && pathState.established
+  bool const known = !pathState.needsReapplication && pathState.established
       && pathState.established->request.generation == generation_
-      && pathState.established->nominal == nominal
+      && pathState.established->nominal == nominal;
+  if (known && !pathState.deferred
       && pathState.established->correction == pathState.desiredCorrection)
     return true;
 
   Mapping mapping {{generation_, ++nextRequest_, path, target}, nominal,
                    pathState.desiredCorrection};
+  mapping.correctionOnly = known;
+  mapping.queued = bool (before);
   pathState.pending = mapping;
+  pathState.deferred.reset ();
   if (send (mapping.request)) return true;
   if (pathState.pending
       && RigFrequency::same_operation (pathState.pending->request, mapping.request))
-    pathState.pending.reset ();
+    pathState.pending = before;
   return false;
 }
 
@@ -153,8 +182,11 @@ OperatingFrequency::Transition OperatingFrequency::handleResult (RigFrequency::R
     }
   switch (result.outcome)
     {
-    case RigFrequency::Outcome::Pending: break;
+    case RigFrequency::Outcome::Pending:
+      pathState.pending->queued = false;   // la radio la sta eseguendo
+      break;
     case RigFrequency::Outcome::Deferred:
+      pathState.deferred = pathState.pending;
       pathState.pending.reset ();
       break;
     case RigFrequency::Outcome::Established:
@@ -258,6 +290,8 @@ void OperatingFrequency::retry (quint64 generation)
 {
   rxState_.pending.reset ();
   txState_.pending.reset ();
+  rxState_.deferred.reset ();
+  txState_.deferred.reset ();
   rxState_.lastEvidenceSerial = txState_.lastEvidenceSerial = 0;
   rxState_.needsReapplication = txState_.needsReapplication = true;
   generation_ = generation;

@@ -73,6 +73,9 @@ public:
   // in tutto, poi StartTimeout come prima. startLimitMs <= 5000 = il comportamento di prima.
   void setStartLimit (int startLimitMs) {m_startLimitMs = startLimitMs;}
   int startLimit () const {return m_startLimitMs;}
+  // IC8TEM-Claude (22/12, voce 551): il limite dell'avvio in corso. Fuori da Windows cresce a ogni avvio di fila scaduto
+  // (nbm::decrestart::startLimitMs) e torna startLimit () quando il decoder e' pronto
+  int currentStartLimit () const;
   static constexpr int kStartStepMs = 5000;
   static constexpr int kStartLimitMs = 30000;
 
@@ -114,6 +117,7 @@ private:
   QTimer m_startTimer;
   QElapsedTimer m_startClock;
   int m_startLimitMs {kStartLimitMs};
+  int m_startTimeouts {0};   // voce 551: avvii di fila scaduti
 };
 
 #endif

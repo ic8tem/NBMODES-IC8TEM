@@ -7,6 +7,7 @@
 #include <QDateTime>
 
 #include "qt_helpers.hpp"
+#include "Transceiver/NbmCatTiming.hpp"   // IC8TEM-Claude (22/12, voce 556): durata di ogni passaggio dell'apertura
 #include "Network/NetworkServerLookup.hpp"
 
 #include "moc_DXLabSuiteCommanderTransceiver.cpp"
@@ -61,6 +62,7 @@ int DXLabSuiteCommanderTransceiver::do_start ()
   CAT_TRACE ("starting");
   if (wrapped_) wrapped_->start (0);
 
+  nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::Server);   // voce 556
   auto server_details = network_server_lookup (server_, 52002u, QHostAddress::LocalHost, QAbstractSocket::IPv4Protocol);
 
   if (!commander_)
@@ -81,6 +83,7 @@ int DXLabSuiteCommanderTransceiver::do_start ()
   // arbitrary but hopefully enough as the actual time required is rig
   // and Commander setting dependent
   int resolution {0};
+  nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::Answer);   // voce 556
   QThread::msleep (2000);
   auto reply = command_with_reply ("<command:10>CmdGetFreq<parameters:0>");
   if (0 == reply.indexOf ("<CmdFreq:"))
@@ -88,6 +91,7 @@ int DXLabSuiteCommanderTransceiver::do_start ()
       auto f = string_to_frequency (reply.mid (reply.indexOf ('>') + 1));
       if (f && !(f % 10))
         {
+          nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::Resolution);   // voce 556
           auto test_frequency = f - f % 100 + 55;
           auto f_string = frequency_to_string (test_frequency);
           auto params =  ("<xcvrfreq:%1>" + f_string).arg (f_string.size ());
@@ -230,6 +234,9 @@ void DXLabSuiteCommanderTransceiver::do_frequency (Frequency f, MODE m, bool /*n
 
 void DXLabSuiteCommanderTransceiver::do_tx_frequency (Frequency tx, MODE mode, bool /*no_ignore*/)
 {
+  // IC8TEM-Claude (22/12, voce 660, IC8TEM): Commander ha un modo solo per i due VFO: se la salita del satellite ne vuole un
+  // altro non lo tocca, resta quello messo a mano sulla radio
+  if (satellite_tx_mode (mode) != mode) mode = UNK;
   CAT_TRACE (tx << ' ' << state ());
   if (tx)
     {

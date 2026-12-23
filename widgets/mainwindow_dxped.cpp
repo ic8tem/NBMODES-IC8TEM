@@ -290,8 +290,7 @@ void MainWindow::nbmDxpedApply (nbm::dxped::Choice wanted)
       ui->houndButton->setChecked (false);
       if (restoreSuperFox) nbmSuperFoxSetMode (savedSuperFox);
       configureHound (false, m_mode == "FT8" ? ModeEntry::RetunePolicy::Preserve : ModeEntry::RetunePolicy::Working);
-      ui->tx1->setEnabled (elide_tx1_not_allowed () || m_tx1_enabled_preference);
-      ui->txb1->setEnabled (true);
+      nbmApplyTx1 ();   // voce 658: vale la scelta dell'operatore
     }
   m_nbmHoundAutoBusy = false;
   // usciti dal Fox: la scheda «Coda Fox» non resta davanti ai messaggi

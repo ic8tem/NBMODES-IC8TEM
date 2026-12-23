@@ -74,6 +74,7 @@ public:
   QModelIndex add (Station);
   FrequencyDelta offset (Frequency) const;
   FrequencyDelta tx_offset (Frequency) const;
+  QString offset_band (Frequency) const;   // voce 660
 
   // Implement the QAbstractTableModel interface.
   int rowCount (QModelIndex const& parent = QModelIndex {}) const override;
@@ -239,7 +240,7 @@ QModelIndex StationList::impl::add (Station s)
 
 auto StationList::impl::tx_offset (Frequency f) const -> FrequencyDelta
 {
-  auto const& band = bands_->find (f);
+  auto const& band = offset_band (f);
   if (!band.isEmpty ())
     {
       for (auto const& s : stations_)
@@ -252,10 +253,18 @@ auto StationList::impl::tx_offset (Frequency f) const -> FrequencyDelta
   return 0;
 }
 
+// IC8TEM-Claude (22/12, voce 660): RS-44 sta dentro i 70cm e prende sempre il loro offset, anche con una riga sua: col Doppler il
+// dial della radio esce dai bordi di RS-44 e a meta' passaggio l'offset cambierebbe
+QString StationList::impl::offset_band (Frequency f) const
+{
+  auto const band = bands_->find (f);
+  return band == QLatin1String {"RS-44"} ? QStringLiteral ("70cm") : band;
+}
+
 auto StationList::impl::offset (Frequency f) const -> FrequencyDelta
 {
   // Lookup band for frequency
-  auto const& band = bands_->find (f);
+  auto const& band = offset_band (f);
   if (!band.isEmpty ())
     {
       // Lookup station for band

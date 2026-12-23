@@ -41,6 +41,7 @@ namespace nbm
       qint64 scanned {0};
       int files {0};
       bool cancelled {false};
+      bool noMemory {false};   // IC8TEM-Claude (22/12, voce 551)
     };
 
     void startSearch ();

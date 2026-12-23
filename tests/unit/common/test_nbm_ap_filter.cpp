@@ -4,6 +4,8 @@
 #include "widgets/NbmApFilter.hpp"
 #include "widgets/NbmPskConfirm.hpp"
 
+#include <QDir>
+#include <QFile>
 #include <QSettings>
 #include <QTemporaryDir>
 #include <QtTest>
@@ -122,6 +124,59 @@ private slots:
     QVERIFY (apMyCallExpired (false, end - 1000, end));     // orologio portato indietro
     // voce 541, «Scelta A»: «Abilita AP» accesa di serie (chi non ha la chiave FT8AP non perde le AP del multithread)
     QVERIFY (kFt8ApDefault);
+  }
+
+  // voce 577: «AP storico» si riaccende una volta sola per profilo, poi vale la scelta salvata
+  void apHistoryMigration ()
+  {
+    using namespace nbm;
+    QTemporaryDir dir;
+    QVERIFY (dir.isValid ());
+    QString const ini = dir.filePath (QStringLiteral ("nbmodes.ini"));
+    QCOMPARE (apHistoryKey (), QStringLiteral ("NBM/ApHistory"));   // la chiave gia' salvata nei profili non cambia
+    QString const marca = apHistoryMigrationKey ();
+    QCOMPARE (marca, QStringLiteral ("NBM/ApHistoryMigrated1130"));
+
+    {   // profilo nuovo: accesa, anche al riavvio
+      for (int avvio = 0; avvio < 2; ++avvio)
+        {
+          QSettings s {ini, QSettings::IniFormat};
+          QVERIFY (loadApHistorySetting (s));
+          QVERIFY (s.value (marca).toBool ());
+        }
+    }
+    {   // spenta prima dell'aggiornamento: accesa una volta, scritta subito nel file
+      {
+        QSettings s {ini, QSettings::IniFormat};
+        s.clear ();
+        s.setValue (apHistoryKey (), false);
+      }
+      {
+        QSettings s {ini, QSettings::IniFormat};
+        QVERIFY (loadApHistorySetting (s));
+      }
+      QSettings rilettura {ini, QSettings::IniFormat};
+      QVERIFY (rilettura.value (apHistoryKey ()).toBool ());
+      QVERIFY (rilettura.value (marca).toBool ());
+    }
+    {   // rispenta dall'operatore dopo l'aggiornamento: resta spenta a ogni riavvio
+      {
+        QSettings s {ini, QSettings::IniFormat};
+        s.setValue (apHistoryKey (), false);
+      }
+      for (int avvio = 0; avvio < 3; ++avvio)
+        {
+          QSettings s {ini, QSettings::IniFormat};
+          QVERIFY (!loadApHistorySetting (s));
+        }
+    }
+    {   // le due riaccensioni non si confondono: la marca di «Abilita AP» non vale per «AP storico»
+      QSettings s {ini, QSettings::IniFormat};
+      s.clear ();
+      s.setValue (ft8ApMigrationKey (), true);
+      s.setValue (apHistoryKey (), false);
+      QVERIFY (loadApHistorySetting (s));
+    }
   }
 
   // voce 541, IC8TEM «Sì, accendila»: alla 1.12.0 FT8AP si accende una volta sola, poi vale la scelta salvata
@@ -652,6 +707,90 @@ private slots:
     QCOMPARE (c.totals ().qsoExempt, 1);
   }
 
+  // voce 646 (IC8TEM: «bypass supera tutte le filtrazioni a prescindere»): con Bypass la riga trattenuta si vede, ma resta
+  // trattenuta per il resto; la conferma non la scrive una seconda volta
+  void bypassShowsWithoutConfirming ()
+  {
+    auto c = ctx ();
+    c.bypass = true;
+    ApFilterCore core;
+    auto r = core.onDecode (ft8 ("120000", 640, "CQ VK9ZZZ QH70", "a1"), c, 1000);
+    QCOMPARE (int (r.action), int (ApResult::Action::Hold));                 // chi chiama non la usa
+    QCOMPARE (core.waitingCount (), 1);
+    // a schermo una volta sola, anche se un'altra passata dello stesso periodo la ritrova
+    QVERIFY (core.markSeen (r.id));
+    auto const again = core.onDecode (ft8 ("120000", 640, "CQ VK9ZZZ QH70", "a3"), c, 2000);
+    QCOMPARE (int (again.action), int (ApResult::Action::Hold));
+    QCOMPARE (again.id, r.id);
+    QVERIFY (!core.markSeen (again.id));
+    QVERIFY (!core.markSeen (again.id + 1));                                 // mai trattenuta
+    // lo stesso messaggio nel periodo dopo: la prima riga e' confermata, e si sa che era a schermo in grigio
+    r = core.onDecode (ft8 ("120030", 642, "CQ VK9ZZZ QH70", "a1"), c, 31000);
+    QCOMPARE (int (r.action), int (ApResult::Action::Show));
+    QCOMPARE (r.released.size (), 1);
+    QVERIFY (r.released.first ().seen);
+    // ritrovata senza a priori nello stesso periodo: si chiude, e si sa che quella grigia va tolta
+    r = core.onDecode (ft8 ("120045", 1200, "CQ W9XYZ EN37", "a1"), c, 45000);
+    QVERIFY (core.markSeen (r.id));
+    r = core.onDecode (ft8 ("120045", 1201, "CQ W9XYZ EN37", ""), c, 46000);
+    QCOMPARE (r.closed.size (), 1);
+    QVERIFY (r.closed.first ().seen);
+
+    // confermate da PSKReporter: una a schermo in grigio, l'altra no
+    r = core.onDecode (ft8 ("120100", 900, "CQ F4MAK JN18", "a1"), c, 61000);
+    QVERIFY (core.markSeen (r.id));
+    c.bypass = false;
+    core.onDecode (ft8 ("120100", 1500, "CQ 5B4ATR KM64", "a1"), c, 61000);
+    auto const out = core.onPskAnswer ({"F4MAK", "5B4ATR"}, kBand, 62000, 63000);
+    QCOMPARE (out.size (), 2);
+    for (auto const& e : out) QCOMPARE (e.seen, e.parties.sender == "F4MAK");
+    // voce 597, seguito: PSK Reporter puo' rispondere dopo 5 minuti, e la riga di allora non comincia un periodo
+    QVERIFY (out.first ().startsPeriod (63000) && out.first ().startsPeriod (120999));
+    QVERIFY (!out.first ().startsPeriod (121000) && !out.first ().startsPeriod (61000 + 3600000));
+
+    QFile f {QStringLiteral (NBM_SOURCE_DIR "/widgets/mainwindow_apfilter.cpp")};
+    QVERIFY (f.open (QIODevice::ReadOnly));
+    auto const source = f.readAll ();
+    QVERIFY (source.contains ("c.bypass = ui->cbBypass->isChecked () && SpecOp::FOX != m_specOp;"));
+    // la fase tardiva deve poter confermare la riga che si vede solo per il Bypass: non e' «gia' vista»
+    QVERIFY (source.contains ("bool const held = mark == QLatin1String (\"[BYP]\");") && source.contains ("if (!held) nbmLateNoteDecode (e.d.message);"));
+    // si scrive solo se e' ancora in attesa: confermata nello stesso gruppo di righe, quella buona c'e' gia'
+    QVERIFY (source.contains ("if (now && now->outcome == nbm::ApOutcome::Waiting) nbmApShowReleased (e, mark);"));
+    // e' solo la vista: niente sequenza, risposte, spot, altri programmi
+    auto const shown = source.mid (source.indexOf ("void MainWindow::nbmApShowReleased"));
+    for (auto const * never : {"auto_sequence", "processWaitReplyCall", "nbmMaCollect", "pskPost", "postDecode", "write_all"})
+      QVERIFY2 (!shown.contains (never), never);
+    QFile main {QStringLiteral (NBM_SOURCE_DIR "/widgets/mainwindow.cpp")};
+    QVERIFY (main.open (QIODevice::ReadOnly));
+    auto const all = main.readAll ();
+    auto const replay = all.mid (all.indexOf ("void MainWindow::replayDecodes ()"), 1200);
+    QVERIFY (replay.contains ("if (DisplayText::nbmHeldRow (block)) continue;"));
+    QVERIFY (replay.contains ("auto message = DisplayText::nbmLineText (block);"));   // le colonne di WSJT-X, dove taglia postDecode
+  }
+
+  // la marca nuova e' spiegata nella finestra Benchmark, in tutte le lingue
+  void bypassTextInEveryLanguage ()
+  {
+    QByteArray const text {"With Bypass on, a held decode is shown at once with the mark [BYP]."};
+    QFile window {QStringLiteral (NBM_SOURCE_DIR "/widgets/NbmApBenchmark.cpp")};
+    QVERIFY (window.open (QIODevice::ReadOnly) && window.readAll ().contains ("tr (\"" + text + "\")"));
+    QDir const dir {QStringLiteral (NBM_SOURCE_DIR "/translations")};
+    auto files = dir.entryList ({"wsjtx_*.ts"}, QDir::Files);
+    files.removeAll ("wsjtx_en.ts");
+    QVERIFY (files.size () > 30);
+    for (auto const& name : files)
+      {
+        QFile file {dir.filePath (name)};
+        QVERIFY2 (file.open (QIODevice::ReadOnly), qPrintable (name));
+        auto const all = file.readAll ();
+        int const at = all.indexOf ("<source>" + text + "</source>", all.indexOf ("<name>nbm::ApBenchmark</name>"));
+        QVERIFY2 (at > 0, qPrintable (name));
+        int const from = all.indexOf ("<translation>", at) + 13;
+        auto const words = all.mid (from, all.indexOf ("</translation>", from) - from);
+        QVERIFY2 (from - at < 200 && words.contains ("[BYP]") && (words != text || name == "wsjtx_en_GB.ts"), qPrintable (name));
+      }
+  }
+
   void releaseAllWhenFilterOff ()
   {
     ApFilterCore c;
@@ -832,6 +971,22 @@ private slots:
     QVERIFY (why.contains ("ripetuta"));
     // righe normali passano sempre
     QVERIFY (apWidePass (g2, down, sc, "CQ K1ABC FN42", {}, "120030", 15, kBand, t + 30000, &why));
+  }
+
+  // IC8TEM-Claude (22/12, voce 522): nel registro solo le righe di cui il filtro si e' occupato davvero
+  void onlyRealOutcomesAreLogged ()
+  {
+    ApFilterCore core;
+    ApContext ctx;
+    ctx.holdBelowSnr = -22;
+    auto strong = ft8 (QStringLiteral ("120000"), 1200, QStringLiteral ("CQ K1ABC FN42"), QStringLiteral ("a1"));
+    strong.snr = -10;     // sopra la soglia: mostrata, il filtro non c'entra
+    auto const shown = core.onDecode (strong, ctx, 1000);
+    QCOMPARE (shown.action, ApResult::Action::Show);
+    QVERIFY (!apWorthALine (shown.outcome));
+    for (auto o : {ApOutcome::Waiting, ApOutcome::ShownActive, ApOutcome::ConfirmedPsk, ApOutcome::ConfirmedRepeat, ApOutcome::QsoExempt,
+                   ApOutcome::Trusted, ApOutcome::Doubtful, ApOutcome::ReleasedByHand})
+      QVERIFY2 (apWorthALine (o), qPrintable (apOutcomeName (o)));
   }
 
   void sharedCacheIsOne ()

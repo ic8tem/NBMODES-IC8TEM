@@ -14,6 +14,7 @@
 #include "commons.h"
 #include "map65_decode_display_filter.h"
 #include "sleep.h"
+#include "Network/NbmIqLaunch.hpp"
 #include <QtConcurrent/QtConcurrent>
 #include <QByteArray>
 
@@ -353,6 +354,10 @@ private:
   SoundInThread soundInThread;             //Instantiate the audio threads
   SoundOutThread soundOutThread;
 
+  // IC8TEM-Claude (22/12, voce 565): aperto da NBMODES (--nbmodes-iq), valori dell'operatore da lasciare nel .ini
+  NbmIqOperatorSettings m_operatorInput;
+  NbmIqOperatorSettings m_operatorSpan;
+
   QTimer* m_decodeIdleTimer = nullptr;
   int     m_decodeIdleTimeoutMs = 2500;  // tweak 150–300 as needed
   int m_decodeFinishedCount = 0;
@@ -362,6 +367,7 @@ private:
   void createStatusBar();
   void updateStatusBar();
   void msgBox(QString t);
+  void startupNotice(QString t);
   bool stopSoundIn(bool report = true);
 public:
   bool soundInRunning() const { return soundInThread.isRunning(); }

@@ -5,7 +5,8 @@
 //   - il registro verboso (attuale e gli ultimi due giorni messi a riposo), con un limite di peso;
 //   - la configurazione .ini dell'istanza SENZA password, chiavi API, token, e-mail e altri segreti (filtro sul nome
 //     della chiave, piu' le e-mail riconosciute nei valori);
-//   - un file di testo con versione, commit, Windows, RAM, CPU, schermi, audio scelto, radio e porte.
+//   - un file di testo con versione, commit, Windows, RAM, CPU, schermi, audio scelto, radio e porte;
+//   - i rapporti di crash degli ultimi 7 giorni, i nostri e quelli di macOS, e un minidump (22/12, voce 518).
 // Niente log ADIF, WAV, ALL.TXT ne' altri dati personali. Prima di scrivere lo zip si mostra l'elenco di cosa contiene.
 // Lo zip e' quello a mano di NbmCollaudo (deflate con qCompress): si apre con Esplora risorse di Windows 7, senza
 // PowerShell 5 ne' API di Windows 8. Le funzioni di filtro sono pure, per i test (test_nbm_support_bundle).
@@ -45,6 +46,7 @@ namespace nbm
       qint64 size {0};     // peso del file sul disco
       qint64 limit {0};    // se il file e' piu' grande, si prende solo la parte finale
       bool ini {false};    // da filtrare come .ini
+      bool dump {false};   // minidump: binario, non passa dal filtro del testo (voce 518)
     };
 
     struct Inputs
@@ -55,12 +57,19 @@ namespace nbm
       QString instance;     // nome dell'applicazione (con l'istanza)
       bool testMode {false};
       QString screens;      // descrizione degli schermi, preparata nel thread dell'interfaccia (screensText)
+      // voce 518 (revisione): il minidump non si puo' filtrare: solo dove prima si mostra l'elenco (showAndCreate), mai nel
+      // pacchetto che il cane da guardia prepara da solo o in quello senza finestre
+      bool memoryDump {false};
     };
 
     // limiti di peso (non compressi): file attuale 32 MB, ogni giorno a riposo 16 MB, al massimo 2 giorni
     qint64 constexpr kCurrentLogLimit = 32ll * 1024 * 1024;
     qint64 constexpr kArchiveLogLimit = 16ll * 1024 * 1024;
     int constexpr kArchiveDays = 2;
+    // voce 518: rapporti di crash degli ultimi 7 giorni, al massimo 5 dei nostri e 5 di macOS, ognuno sotto i 4 MB
+    int constexpr kCrashDays = 7;
+    int constexpr kCrashReports = 5;
+    qint64 constexpr kCrashFileLimit = 4ll * 1024 * 1024;
 
     QList<Item> plan (Inputs const&);
     QString screensText ();                     // solo nel thread dell'interfaccia

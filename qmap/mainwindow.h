@@ -13,6 +13,7 @@
 #include "signalmeter.h"
 #include "commons.h"
 #include "sleep.h"
+#include "Network/NbmIqLaunch.hpp"
 #include <QtConcurrent/QtConcurrent>
 
 
@@ -205,12 +206,17 @@ private:
   QFile *cqlfi;          //liveCQ
   std::unique_ptr<LiveCQUpload> m_livecq;
 
+  // IC8TEM-Claude (22/12, voce 565): aperto da NBMODES (--nbmodes-iq), valori dell'operatore da lasciare nel .ini
+  NbmIqOperatorSettings m_operatorInput;
+  NbmIqOperatorSettings m_operatorSpan;
+
   //---------------------------------------------------- private functions
   void readSettings();
   void writeSettings();
   void createStatusBar();
   void updateStatusBar();
   void msgBox(QString t);
+  void startupNotice(QString t);
   bool isGrid4(QString g);
   void clearDecodeLabels();
   void CreateLiveCQ(QStringList cqliveText);           //liveCQ

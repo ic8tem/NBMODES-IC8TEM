@@ -1,12 +1,16 @@
 #include "Bands.hpp"
 
 #include <algorithm>
+#include <atomic>
 
 #include <QString>
 #include <QVariant>
 
 namespace
 {
+  constexpr char rs44_name[] = "RS-44";
+  std::atomic<bool> rs44_on {false};
+
   // Table of ADIF band definitions as defined in the ADIF
   // specification as at ADIF v3.0.6
   struct ADIFBand
@@ -34,6 +38,10 @@ namespace
     {"4m",  	70000000u,  	71000000u},
     {"2m",  	144000000u,   148000000u},
     {"1.25m", 222000000u,   225000000u},
+    // IC8TEM-Claude (22/12, voce 660, IC8TEM: «introduci una nuova banda RS-44 FT4»): discesa del trasponder di RS-44. Come la
+    // QO-100 sta prima della banda che la contiene e non e' ADIF (Bands::adif). C'e' solo quando RS-44 e' accesa (Bands::rs44):
+    // per chi non la usa quel tratto resta 70cm
+    {rs44_name, 435610000u, 435670000u},
     {"70cm",  420000000u,   450000000u},
     {"33cm",  902000000u,   928000000u},
     {"23cm",  1240000000u,  1300000000u},
@@ -67,18 +75,31 @@ Bands::Bands (QObject * parent)
 {
 }
 
+namespace
+{
+  QString band_of (Radio::Frequency f, bool with_rs44)
+  {
+    QString result;
+    auto const& end_iter = ADIF_bands + table_rows ();
+    auto const& row_iter = std::find_if (ADIF_bands, end_iter, [f, with_rs44] (ADIFBand const& band) {
+        return band.lower_bound_ <= f && f <= band.upper_bound_ && (band.name_ != rs44_name || with_rs44);
+      });
+    if (row_iter != end_iter)
+      {
+        result = row_iter->name_;
+      }
+    return result;
+  }
+}
+
 QString Bands::find (Frequency f) const
 {
-  QString result;
-  auto const& end_iter = ADIF_bands + table_rows ();
-  auto const& row_iter = std::find_if (ADIF_bands, end_iter, [f] (ADIFBand const& band) {
-      return band.lower_bound_ <= f && f <= band.upper_bound_;
-    });
-  if (row_iter != end_iter)
-    {
-      result = row_iter->name_;
-    }
-  return result;
+  return band_of (f, rs44_on.load ());
+}
+
+QString Bands::findListed (Frequency f) const
+{
+  return band_of (f, true);
 }
 
 int Bands::find (QString const& band) const
@@ -94,10 +115,21 @@ int Bands::find (QString const& band) const
   return result;
 }
 
-// IC8TEM-Claude (9/12, QO-100): nome ADIF di una banda (QO-100 -> 3cm, le altre uguali)
+// IC8TEM-Claude (9/12, QO-100): nome ADIF di una banda (QO-100 -> 3cm, le altre uguali); voce 660: RS-44 -> 70cm
 QString Bands::adif (QString const& band)
 {
-  return band == QLatin1String {"QO-100"} ? QStringLiteral ("3cm") : band;
+  return band == QLatin1String {"QO-100"} ? QStringLiteral ("3cm")
+    : band == QLatin1String {rs44_name} ? QStringLiteral ("70cm") : band;
+}
+
+void Bands::rs44 (bool on)
+{
+  rs44_on.store (on);
+}
+
+bool Bands::rs44 ()
+{
+  return rs44_on.load ();
 }
 
 QString const& Bands::oob ()

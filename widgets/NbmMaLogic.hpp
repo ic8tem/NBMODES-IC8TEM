@@ -31,6 +31,19 @@ namespace nbm
     // 10 minuti: un QSO registrato non si registra di nuovo (log 13:00-13:01 G4NSO)
     constexpr qint64 kRelogGuardMs = 600000;
 
+    // IC8TEM-Claude (22/12, voce 668): QSO nel file del log diviso (voce 553). Si dice sempre il totale, e solo se ce ne sono di
+    // nuovi: spegnendo la MA con degli RR73 in aria quelli si scrivono a fine TX, e l'avviso ripetuto diceva «1 QSO nel file»
+    struct LogTally
+    {
+      int qsos {0};
+      int told {0};
+      int noticed {0};
+      bool news () const {return qsos > told;}
+      int tell () {return told = qsos;}
+      // nbm::malog::addNotice somma: se la chiusura era gia' stata provata si aggiungono solo quelli dopo
+      int notice () {int const more = qsos - noticed; noticed = told = qsos; return more;}
+    };
+
     // IC8TEM-Claude (11/12, voce 196 = proposta Q3, IC8TEM: «Q3 mi serve per il pileup mode»): modi in cui la
     // Multi Answer serve la coda. Q65 solo in seriale (un segnale TX: gli slot simultanei restano dell'FT8) e senza
     // fase tardiva; il resto (prima chi e' a meta' QSO, N prove poi il successivo, chi e' nel log non entra) e' quello
@@ -66,6 +79,8 @@ namespace nbm
     inline bool rogerHasReport (QString const& w) {return w.startsWith ('R') && isReport (w);}
 
     // QSO registrato negli ultimi 10 minuti (nominativo base: «/P» e simili contano come lo stesso)
+    // IC8TEM-Claude (22/12, voce 624): il programma non le usa piu' (la MA legge la guardia dei 10 minuti con nominativo,
+    // banda e modo, nbm::logguard); restano per il simulatore di test_nbm_multianswer_sim, che gira su una banda sola
     inline bool recentlyLogged (QHash<QString, qint64> const& logged, QString const& call, qint64 nowMs)
     {
       auto const it = logged.constFind (Radio::base_callsign (call));
@@ -98,11 +113,29 @@ namespace nbm
     // (Q65-300: 16 periodi sarebbero 80 minuti)
     inline qint64 queueExpiryMs (qint64 periodMs) {return std::min<qint64> (16 * periodMs, 30 * 60 * 1000);}
 
-    // voce 196 (revisione, voce 190): in Q65 EME dopo il log l'RRR resta in aria finche' il DX non manda il 73
-    // (W7GJ): la MA aspetta tante prove quante ne ha scelte l'operatore (almeno 2 periodi) invece di uno solo
-    inline qint64 holdAfterLogMs (qint64 periodMs, bool q65Eme, int tries)
+    // voce 196 (revisione, voce 190): in Q65 EME dopo il log l'RRR resta in aria finche' il DX non manda il 73 (W7GJ).
+    // IC8TEM-Claude (23/12, voce 677): l'attesa lunga vale solo mentre l'RRR si ripete (rrrRepeats), non dopo il 73 del DX o
+    // il mio: prima restava muta per 4 periodi a QSO finito. Una prova e' un RRR piu' il periodo d'ascolto; mezzo periodo in
+    // meno perche' la decodifica dell'ultimo ascolto finisce prima del periodo dopo
+    inline qint64 holdAfterLogMs (qint64 periodMs, bool rrrRepeats, int tries)
     {
-      return (q65Eme ? std::max (2, tries) : 1) * periodMs + 500;
+      return rrrRepeats ? 2 * std::max (1, tries) * periodMs - periodMs / 2 : periodMs + 500;
+    }
+
+    // voce 677: QSO gia' chiuso per la MA (closed) col mio RRR che si ripete. Prima, finita l'attesa, la MA riadottava la
+    // stessa stazione e l'RRR andava avanti senza limite, con la coda ferma. timedOut = limite di WSJT-X (20 periodi)
+    enum class RrrWait {None, Wait, Over};
+    inline RrrWait rrrWait (bool closed, bool repeats, bool timedOut, qint64 nowMs, qint64 holdUntilMs)
+    {
+      if (!closed || !(repeats || timedOut)) return RrrWait::None;
+      return timedOut || nowMs >= holdUntilMs ? RrrWait::Over : RrrWait::Wait;
+    }
+
+    // voce 677: periodo finito senza nessuna riga (in EME e' la norma): la chiave che avrebbero avuto le sue righe. Prima la MA
+    // restava ferma al periodo di prima e il silenzio non contava come prova
+    inline QString emptyPeriodKey (QDateTime const& startUtc, double trPeriod)
+    {
+      return startUtc.toUTC ().toString (trPeriod >= 60.0 ? QStringLiteral ("hhmm") : QStringLiteral ("hhmmss"));
     }
 
     // IC8TEM-Claude (19/12, voce 538, DK5EW: «dopo il QSO la Multi Answer non e' tornata al CQ, si e' fermata»; log
@@ -122,6 +155,18 @@ namespace nbm
       return maOn && slotsEffective <= 1 && automatic && !closedAlready && !call.trimmed ().isEmpty ();
     }
 
+    // IC8TEM-Claude (22/12, voce 587, controllo incrociato): Multi Answer a uno slot. Il corrispondente ha chiuso (RR73) e il
+    // mio 73 deve ancora partire: per la TX che sta per iniziare, o rimandato al periodo dopo perche' l'RR73 e' arrivato
+    // troppo tardi per il cambio in corsa. La MA prendeva subito il prossimo della coda: il 73 non partiva mai e il QSO, che
+    // si registra alla partenza del 73, non andava nel log. Ora si aspetta il 73, al massimo 4 periodi (due mie TX) e solo
+    // con Abilita TX acceso. due = il 73 e' da mandare; sinceMs = da quando si aspetta (0 = non si aspetta)
+    inline bool waitForMy73 (bool due, bool txOn, qint64& sinceMs, qint64 nowMs, qint64 periodMs)
+    {
+      if (!due || !txOn) {sinceMs = 0; return false;}
+      if (sinceMs <= 0) sinceMs = nowMs;
+      return nowMs - sinceMs < 4 * periodMs;
+    }
+
     // registrazione vera di un QSO (OK nella finestra Log QSO, o registrazione automatica)
     enum class LoggedStep
     {
@@ -129,15 +174,22 @@ namespace nbm
       Advance,         // QSO in corso (bersaglio o campo DX): la MA va avanti adesso, come prima della voce 538
       Other            // un altro nominativo (finestra di un QSO vecchio, nominativo corretto a mano): non tocca la MA
     };
-    inline LoggedStep loggedStep (bool closedBefore, QString const& loggedCall, QString const& target, QString const& hisCall)
+    // alone (voce 697): registrato senza il mio 73 (voce 649), quando il QSO era gia' stato lasciato. Col DX cancellato non c'e'
+    // niente da chiudere: la MA aspettava un periodo in piu' e poi riaccendeva la TX col CQ
+    inline LoggedStep loggedStep (bool closedBefore, QString const& loggedCall, QString const& target, QString const& hisCall,
+                                  bool alone = false)
     {
       if (closedBefore) return LoggedStep::AlreadyClosed;
-      if (target.isEmpty () && hisCall.isEmpty ()) return LoggedStep::Advance;   // come prima: niente da confrontare
+      if (target.isEmpty () && hisCall.isEmpty ()) return alone ? LoggedStep::Other : LoggedStep::Advance;   // niente da confrontare
       auto const b = Radio::base_callsign (loggedCall);
       if ((!target.isEmpty () && Radio::base_callsign (target) == b) || (!hisCall.isEmpty () && Radio::base_callsign (hisCall) == b))
         return LoggedStep::Advance;
       return LoggedStep::Other;
     }
+
+    // voce 697: dopo un QSO si torna al CQ riaccendendo la TX, che il 73 ha spento. Un QSO registrato da solo non l'ha spenta
+    // lui: se e' spenta l'ha spenta l'operatore, e resta spenta
+    inline bool cqAfterLog (bool serving, bool alone, bool txOn) {return serving && (!alone || txOn);}
 
     // gruppo nella coda: «rispondi subito» (punteggio massimo), poi chi e' a meta' QSO con me, poi tutti gli altri
     template <class Entry>
@@ -250,6 +302,85 @@ namespace nbm
       int best = -1;
       for (int i = 0; i < q.size (); ++i)
         if (allowed (q[i]) && better (q, i, best)) best = i;
+      return best;
+    }
+
+    // voce 694 (IU1DOF, 22/12): il prossimo da servire. Chi e' stato scelto dall'operatore (clicked) va prima di chi mi chiama;
+    // solo un QSO gia' a meta' (R+rapporto, RRR) gli passa davanti
+    template <class Entry, class Pred>
+    int pickNext (QList<Entry> const& q, Pred allowed)
+    {
+      int const best = pickBest (q, allowed);
+      if (best < 0 || q[best].qso) return best;
+      int const chosen = pickBest (q, [&allowed] (Entry const& e) {return e.clicked && allowed (e);});
+      return chosen >= 0 ? chosen : best;
+    }
+
+    // voci 693 e 695 (IU1DOF, 22/12, IC8TEM: «Sì, tutte e quattro»): doppio clic su una stazione con la MA a uno slot. Prima
+    // finiva sempre in coda fino alla decodifica dopo: a TX ferma la TX accesa dal clic partiva col CQ, e chi non rispondeva
+    // si teneva la TX fino a prove finite
+    struct ClickFacts
+    {
+      bool ft {true};          // FT8 o FT4 (nel Q65 Pile-up solo il clic a TX ferma)
+      bool txWasOff {false};   // Abilita TX era spento: lo ha acceso questo clic
+      bool finishing {false};  // il mio RR73/73 e' in aria o deve ancora partire
+      bool busy {false};       // un bersaglio della MA, o un QSO dell'operatore
+      bool answered {false};   // quella stazione mi ha gia' risposto: QSO avviato
+      bool onAir {false};      // sto trasmettendo
+      bool cqOnAir {false};    // ... ed e' il CQ: il cambio lo fa la voce 555
+      bool hearsMe {true};     // la stazione cliccata non trasmette nel mio stesso periodo
+    };
+
+    enum class ClickStep
+    {
+      Queue,         // in coda: tocca a lei quando il QSO in corso e' finito
+      Now,           // la chiamo subito
+      AtNextDecode   // sto trasmettendo nel suo stesso periodo: prende il posto alla prossima decodifica
+    };
+
+    inline ClickStep clickStep (ClickFacts const& f)
+    {
+      if (f.finishing || (f.onAir && f.cqOnAir)) return ClickStep::Queue;
+      if (!f.ft) return f.txWasOff && !f.onAir ? ClickStep::Now : ClickStep::Queue;
+      if (f.busy && f.answered && !f.txWasOff) return ClickStep::Queue;
+      if (f.onAir && !f.hearsMe) return f.busy ? ClickStep::AtNextDecode : ClickStep::Queue;
+      return ClickStep::Now;
+    }
+
+    // voce 695: chi lascia il posto torna in coda come uno che mi chiama e basta: ne' «scelto» ne' «rispondi subito», se no
+    // passerebbe di nuovo davanti a chi e' stato cliccato dopo di lui
+    template <class Entry>
+    Entry backToQueue (Entry e)
+    {
+      e.clicked = false;
+      if (e.score == std::numeric_limits<int>::max ()) e.score = 0;
+      return e;
+    }
+
+    // voce 695, il cambio rimandato (ClickStep::AtNextDecode): solo con la TX accesa, se nel frattempo non mi ha risposto e se
+    // c'e' ancora una stazione cliccata che aspetta. Se no resta tutto com'e'
+    enum class Yield {Now, Later, Never};
+    inline Yield yieldStep (bool answered, bool chosenWaits, bool txOn)
+    {
+      return answered || !chosenWaits ? Yield::Never : txOn ? Yield::Now : Yield::Later;
+    }
+
+    // voce 694, ripetizioni finite: chi va servito prima di fermare la TX, un'altra stazione cliccata o un QSO a meta'
+    template <class Entry>
+    bool waitsForMe (Entry const& e) {return e.clicked || e.qso;}
+
+    // voce 695, slot simultanei tutti occupati: lo slot da liberare per chi e' stato cliccato (-1 = nessuno). Solo chi non mi
+    // ha mai risposto e non e' stato scelto dall'operatore; fra questi quello chiamato piu' volte
+    template <class Slot>
+    int slotToYield (QList<Slot> const& slotList)
+    {
+      int best = -1;
+      for (int i = 0; i < slotList.size (); ++i)
+        {
+          auto const& s = slotList[i];
+          if (s.clicked || s.answered || s.state != 0) continue;
+          if (best < 0 || s.tries > slotList[best].tries) best = i;
+        }
       return best;
     }
 
@@ -449,8 +580,12 @@ namespace nbm
 
     template <class Slot>
     SlotStep slotStep (Slot& sl, QString const& w, bool firstRun, bool finalPass, QString const& period, int maxTries,
-                       bool recentlyLoggedCall)
+                       bool recentlyLoggedCall, bool chosen = false)
     {
+      // voce 694: scelto dall'operatore (chosen), maxTries sono le ripetizioni delle Impostazioni, 0 = nessun limite
+      auto const over = [&sl, maxTries, chosen] {
+          return chosen ? maxTries > 0 && sl.tries >= maxTries : sl.tries >= triesLimit (maxTries, slotAnswered (sl));
+        };
       if (answeredNow (w, sl.state, sl.tx1, period, sl.since)) sl.answered = true;   // voce 499
       if (tx1Answered (sl, w)) return SlotStep::Keep;
       bool const roger = isRoger (w, sl.rFirst, sl.state);
@@ -474,7 +609,7 @@ namespace nbm
               return SlotStep::RogerLaterPass;
             }
           if (isReport (w)) sl.rcvd = w;
-          return sl.tries >= triesLimit (maxTries, slotAnswered (sl)) && finalPass ? SlotStep::NoAnswer : SlotStep::Keep;
+          return over () && finalPass ? SlotStep::NoAnswer : SlotStep::Keep;
         }
       if (sl.state == 2)
         {
@@ -490,7 +625,8 @@ namespace nbm
           return SlotStep::Keep;
         }
       if (sl.state == 0 && isReport (w)) sl.rcvd = w;   // ha mandato il rapporto: il prossimo resta il mio
-      return ++sl.tries >= triesLimit (maxTries, slotAnswered (sl)) && finalPass ? SlotStep::NoAnswer : SlotStep::Keep;
+      ++sl.tries;
+      return over () && finalPass ? SlotStep::NoAnswer : SlotStep::Keep;
     }
 
     // riga della fase tardiva (trovata dopo l'inizio della mia TX) per una stazione in uno slot
@@ -660,6 +796,17 @@ namespace nbm
       return msgs;
     }
 
+    // IC8TEM-Claude (22/12, voce 611, revisione della 590; registro dell'8/12, FT4: la fase tardiva finisce a 6,2-7,4 s, 168
+    // volte su 168 prima della fine del periodo): la riga e' del periodo ancora in corso, quindi la mia TX deve ancora
+    // partire e la risposta e' quella normale, senza limite di secondi. Col PC avanti andava per caso (per l'orologio di
+    // Windows era gia' il periodo dopo); con l'orologio giusto si rispondeva un giro dopo
+    inline bool linePeriodOpen (qint64 nowMs, double trPeriodS, QString const& linePeriod)
+    {
+      qint64 const per = qint64 (trPeriodS * 1000.0 + 0.5);
+      if (per <= 0 || linePeriod.size () < 6) return false;
+      return linePeriod.left (6) == QDateTime::fromMSecsSinceEpoch (nowMs / per * per, Qt::UTC).toString (QStringLiteral ("hhmmss"));
+    }
+
     // IC8TEM-Claude (6/12, IC8TEM: «se entro 3 secondi prelevi una decodifica in multianswer la puoi inserire in
     // chiamata sul periodo, se hai la coda vuota»; log 11:30:02 DK1ZB trovato dalla fase tardiva a 2,2 s e servito
     // solo un periodo dopo): una riga raccolta a periodo iniziato si serve subito (onda rifatta a TX in corso) solo se
@@ -679,7 +826,7 @@ namespace nbm
     // periodo prima non deve riportarlo indietro e cancellare le risposte gia' raccolte)
     inline bool lateLineStale (qint64 nowMs, double trPeriodS, QString const& linePeriod, QString const& maPeriod)
     {
-      if (linePeriod == maPeriod) return false;
+      if (linePeriod == maPeriod || linePeriodOpen (nowMs, trPeriodS, linePeriod)) return false;   // voce 611
       if (!answerInPeriod (nowMs, trPeriodS, linePeriod, trPeriodS)) return true;
       qint64 const per = qint64 (trPeriodS * 1000.0 + 0.5);
       return maPeriod == QDateTime::fromMSecsSinceEpoch (nowMs / per * per, Qt::UTC).toString (QStringLiteral ("hhmmss"));
@@ -697,6 +844,35 @@ namespace nbm
         return false;
       txMsgs << qMakePair (cq, base + 60 * int (txMsgs.size ()));
       return true;
+    }
+
+    // IC8TEM-Claude (22/12, voce 555): onda rifatta a TX in corso: chi e' gia' in aria resta sulla sua frequenza (gli RR73
+    // passano davanti ai rapporti e con «base + 60 Hz per posto» gli altri messaggi si spostavano a meta' trasmissione).
+    // Chi entra adesso prende il primo posto libero.
+    template <typename PairList>
+    void keepFrequencies (PairList& txMsgs, PairList const& wave, int base)
+    {
+      auto const who = [] (QString s) {
+          auto const w = s.remove ('<').remove ('>').section (' ', 0, 0);
+          return w == QLatin1String ("CQ") ? w : Radio::base_callsign (w);
+        };
+      QList<int> used;
+      QList<int> toPlace;
+      for (int i = 0; i < txMsgs.size (); ++i)
+        {
+          int hz = -1;
+          for (auto const& m : wave)
+            if (who (m.first) == who (txMsgs[i].first) && !used.contains (m.second)) {hz = m.second; break;}
+          if (hz < 0) toPlace << i;
+          else {txMsgs[i].second = hz; used << hz;}
+        }
+      for (int i : toPlace)
+        {
+          int hz = base;
+          while (used.contains (hz)) hz += 60;
+          txMsgs[i].second = hz;
+          used << hz;
+        }
     }
 
     // il CQ dello slot libero non nomina nessuno: conta come QSO solo cio' che non e' un CQ

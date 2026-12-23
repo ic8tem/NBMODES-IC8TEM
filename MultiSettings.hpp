@@ -4,6 +4,7 @@
 #include <QObject>
 #include <QVariant>
 #include <QString>
+#include <QStringList>
 
 #include "pimpl_h.hpp"
 
@@ -102,6 +103,25 @@ public:
   // IC8TEM-Claude (16/12, voce 413): true fra la richiesta di cambio di configurazione e la nuova finestra
   // (la finestra si chiude per riaprirsi): li' non si spegne la radio. Solo lettura, non tocca exit ().
   bool restarting () const;
+
+  // IC8TEM-Claude (22/12, voce 569): da chiamare in closeEvent quando l'operatore risponde «No» alla chiusura. Se la
+  // chiusura veniva da un cambio, «Azzera» o copia nella configurazione attuale, tutto torna come prima e si puo' riprovare;
+  // true se c'era qualcosa da annullare. NON quando la finestra rimanda solo la chiusura (JTTY): li' il cambio resta valido.
+  bool cancelRestart ();
+
+  // IC8TEM-Claude (22/12, voce 650, chiesta da Luca IZ5MMT, Maurizio IU1MJS e Carmelo IT9RWB): i profili completi senza i
+  // menu di WSJT-X, per la finestra unica dei profili (widgets/mainwindow_profili.cpp). Nomi come nel .ini
+  // (nbm::fullprof::shown per mostrarli). Nessuna di queste chiude la finestra; false = non fatto
+  QStringList configurations () const;   // tutti, quello in uso compreso, in ordine alfabetico
+  QVariant configuration_value (QString const& name, QString const& key, QVariant const& default_value = QVariant {}) const;
+  QString name_problem (QString const& typed, QString const& renaming = QString {}) const;   // vedi nbm::fullprof::nameProblem
+  bool copy_configuration (QString const& new_name);   // copia di quello in uso, com'e' salvato nel .ini
+  bool rename_configuration (QString const& name, QString const& new_name);
+  bool remove_configuration (QString const& name);     // mai quello in uso
+  // --config dopo il costruttore, prima della finestra: main.cpp lo usa se l'istanza era ancora aperta quando il .ini e' stato letto
+  void open_configuration (QString const& name);
+  // --config: il nome chiesto all'avvio che non esiste (prima si partiva con l'altro senza dire niente)
+  QString missing_configuration () const;
 
   // emitted when the name of the current configuration changes
   Q_SIGNAL void configurationNameChanged (QString name) const;

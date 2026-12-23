@@ -5,6 +5,7 @@
 #include <QtGui>
 #endif
 #include <QApplication>
+#include <QStandardPaths>
 #ifdef _WIN32
 #include <windows.h>
 #endif
@@ -15,6 +16,7 @@
 #include "globals.h"
 #include "runtime_paths.h"
 #include "sample_rates.h"
+#include "Network/NbmIqLaunch.hpp"
 
 #include <cstdio>
 
@@ -45,6 +47,10 @@ int main(int argc, char *argv[])
 #    pragma message("MAP_GUI_SUBSYSTEM is NOT defined in C++")
 #  endif
 #endif
+  // IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): NBMODES apre MAP65 con
+  // --nbmodes-iq=PORTA; --test-mode va messo prima di qualunque percorso
+  NbmIqLaunch::current () = NbmIqLaunch::parse (argc, argv);
+  if (NbmIqLaunch::current ().testMode) QStandardPaths::setTestModeEnabled (true);
   QApplication a {argc, argv};
   a.setApplicationName ("MAP65");
   a.setApplicationVersion ("3.8.5");
@@ -56,6 +62,7 @@ int main(int argc, char *argv[])
   settings.beginGroup("Common");
   int srFlag = readFSam96000(settings, 1);
   settings.endGroup();
+  if (NbmIqLaunch::current ().active ()) srFlag = 1;   // voce 565: NBMODES manda 96000 Hz, qualunque cosa dica il .ini
   g_sampleRate = sampleRateForCode(srFlag);
   if (g_sampleRate == 95238) g_sampleRate = 96000;   // 95238 still sizes buffers at 96000
 

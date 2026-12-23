@@ -82,6 +82,14 @@ void MainWindow::on_monitorButton_clicked (bool checked)
   if (!m_transmitting) {
     if (checked)
       {
+        // IC8TEM-Claude (22/12, voce 572): Monitor acceso senza radio e riacceso dal programma (OK delle Impostazioni che
+        // cambia l'audio): solo l'audio, senza mettere in coda una QRG per una radio che non ha mai risposto
+        if (m_nbmMonitorNoRig.active ())
+          {
+            monitor (true);
+            if (m_mode == "Echo") m_echoRunning = false;
+            return;
+          }
         if (m_config.radio_mode_yielded ())
           {
             applyMonitorEffects (true, false);
@@ -120,23 +128,28 @@ void MainWindow::applyMonitorEffects (bool checked, bool restored)
       else
         on_RxFreqSpinBox_valueChanged (ui->RxFreqSpinBox->value ());
     }
-  m_config.sync_transceiver (true, checked);
+  if (!m_nbmMonitorNoRig.active ()) m_config.sync_transceiver (true, checked);   // voce 572: nessun comando senza radio
   if (m_mode == "Echo") m_echoRunning = false;
   check_button_color ();
 }
 
 void MainWindow::on_autoButton_clicked (bool checked)
 {
+  if (checked) nbmTxNoteClick ("Abilita TX");   // voce 555
   setAutoTxEnabled (checked, TxControlOrigin::Local);
 }
 
 bool MainWindow::canEnableAutoTx (TxControlOrigin origin, TxEnableIntent intent) const
 {
+  // voce 584 (revisione): uscita confermata: niente (Aggancio, Reply UDP, Wait) riaccende la TX mentre si salva l'estratto
+  if (m_closing || m_nbmExitConfirmed) return false;
   // IC8TEM-Claude (10/12, voce 202): ascolto a rotazione (solo RX): Abilita TX non si accende da nessuna origine
   // (pulsante, tasti, UDP, Multi Answer, Caccia, Ricercati)
   if (nbm::rxhop::txBlocked (m_nbmRxHopOn)) return false;
   // IC8TEM-Claude (17/12, voce 485): radio comandata da un altro NBMODES (solo ascolto): da nessuna origine
   if (m_config.rig_listen_only ()) return false;
+  // voci 604 e 651: un messaggio di guasto aspetta l'operatore e Halt TX non si puo' premere (NbmTxMessage.hpp)
+  if (nbmTxHeldByMessage ()) return false;
   // IC8TEM-Claude (12/12, voce 396, registri di IW2DNI): dopo lo stop per ROS alta nessun percorso automatico (Reply UDP
   // di un programma esterno, Aggancio, Wait, Caccia…) riaccende la TX; la riaccende solo l'operatore (origine Local)
   if (origin == TxControlOrigin::Automatic && nbmSwrTxBlocked ()) return false;
@@ -159,7 +172,7 @@ bool MainWindow::prepareAutoTxEnable (TxControlOrigin origin, TxEnableIntent int
   if (origin == TxControlOrigin::Local && !nbmTxMacrosConfirm ()) return false;
   // IC8TEM-Claude (5/12, B2): coppia crossband attiva senza split: Abilita TX non si accende
   // 11/12, voce 300 (IT9FTP): in split libero lo split non serve (la radio fa solo il PTT)
-  if (nbmCrossbandEngaged () && !m_config.split_mode () && !m_nbmXbandFree)
+  if (nbmSplitMissing ())   // voce 659: non serve nemmeno quando riceve l'SDR
     {
       LOG_WARN ("Crossband " << m_nbmXband.name.toStdString () << ": Abilita TX rifiutato, manca lo Split operation");
       nbmShowError (tr ("Crossband: transmission refused"),
@@ -169,6 +182,7 @@ bool MainWindow::prepareAutoTxEnable (TxControlOrigin origin, TxEnableIntent int
   cancelRigTune ();
   if (m_config.prepare_radio_mode ()) return true;
   updateRadioModeStatus ();
+  if (origin == TxControlOrigin::Local) nbmNoRigTxNote ();   // voce 572
   return false;
 }
 
@@ -217,7 +231,9 @@ bool MainWindow::installAutoTxEnabled (bool checked)
   // fanno eccezione solo le pause della Caccia stessa e la fine normale del QSO (che ripristinano il valore).
   // Conta solo il passaggio accesa -> spenta: un «spegni» a TX gia' spenta non blocca una pausa della Caccia.
   if (!checked && m_auto) m_nbmHuntTxBlocked = true;
+  if (checked) nbmFaultTxHoldEnd ();   // IC8TEM-Claude (22/12, voce 651): riaccesa, le risposte automatiche tornano
   if (!checked) nbmRepeatReset ();   // IC8TEM-Claude (5/12 notte): Enable TX spento, le ripetizioni ripartono da capo
+  if (!checked) nbmTxDeferEnd ("Abilita TX spento");   // voce 521
   m_config.transceiver_tune (false);  // reset rig tuning
   if (checked) cancelWaitRetry (true);
   else invalidateWaitRetries ();
@@ -291,11 +307,22 @@ void MainWindow::on_stopButton_clicked()                       //stopButton
     }
   }
   cancelAutomaticCQSelection ();
+  nbmTxOffForStop ("Stop");
   ui->autoButton->setChecked(false);  // ensure auoButton is unchecked
   filtered = false;
   ignored = false;
   m_muted = false;
   check_button_color();
+}
+
+// IC8TEM-Claude (23/12, voce 699): «Stop» e l'apertura di un WAV spegnevano solo il pulsante: «Abilita TX» sembrava spento,
+// m_auto restava acceso e la TX partiva al suo periodo, a Monitor spento. Vale come togliere «Abilita TX» a mano: un messaggio
+// gia' in aria finisce, e niente la riaccende da solo. WSPR e FST4W tengono il loro stato nel BeaconTxController
+void MainWindow::nbmTxOffForStop (char const * why)
+{
+  if (!m_auto && !m_beaconTxController.autoEnabled ()) return;
+  LOG_INFO ("TX: «Abilita TX» spento da " << why);
+  setAutoTxEnabled (false, TxControlOrigin::Local);
 }
 
 void MainWindow::on_pbBandHopping_clicked()
@@ -320,7 +347,7 @@ void MainWindow::on_DecodeButton_clicked (bool /* checked */) //Decode request
         {
           ui->DecodeButton->setChecked (false);
           // voce 496 pezzo 4: decoder fermo perche' manca un file, la scritta fissa nella barra lo dice gia'
-          if (m_nbmMissingFile.isEmpty ()) showStatusMessage (tr ("Decoder is starting; decode request skipped."));
+          if (m_nbmMissingFile.isEmpty ()) showStatusRefusal (tr ("Decoder is starting; decode request skipped."));
           return;
         }
       m_manualDecode=true;
@@ -335,6 +362,7 @@ void MainWindow::on_ClrAvgButton_clicked()
 {
   m_nclearave=1;
   if (m_mode == "Q65") m_q65ClearAveragesPending = true;
+  if (m_mode == "JT65") m_jt65ClearAveragesPending = true;   // voce 558: vale anche se la prossima decodifica salta
   if(m_mode=="Echo") {
     echocom_.nsum=0;
     m_echoGraph->clearAvg();
@@ -376,6 +404,7 @@ void MainWindow::on_txb1_clicked()
     m_QSOProgress = REPLYING;
     ui->txrb1->setChecked(true);
     if(m_transmitting) m_restart=true;
+    if (m_auto) nbmTxNoteClick ("Tx1");   // voce 555
   }
   else {
     on_txb2_clicked ();
@@ -389,6 +418,7 @@ void MainWindow::on_txb2_clicked()
     m_QSOProgress = REPORT;
     ui->txrb2->setChecked(true);
     if(m_transmitting) m_restart=true;
+    if (m_auto) nbmTxNoteClick ("Tx2");   // voce 555
 }
 
 void MainWindow::on_txb3_clicked()
@@ -398,6 +428,7 @@ void MainWindow::on_txb3_clicked()
     m_QSOProgress = ROGER_REPORT;
     ui->txrb3->setChecked(true);
     if(m_transmitting) m_restart=true;
+    if (m_auto) nbmTxNoteClick ("Tx3");   // voce 555
 }
 
 void MainWindow::on_txb4_clicked()
@@ -407,6 +438,7 @@ void MainWindow::on_txb4_clicked()
     m_QSOProgress = ROGERS;
     ui->txrb4->setChecked(true);
     if(m_transmitting) m_restart=true;
+    if (m_auto) nbmTxNoteClick ("Tx4");   // voce 555
 }
 
 void MainWindow::on_txb5_clicked()
@@ -416,12 +448,14 @@ void MainWindow::on_txb5_clicked()
     m_QSOProgress = SIGNOFF;
     ui->txrb5->setChecked(true);
     if(m_transmitting) m_restart=true;
+    if (m_auto) nbmTxNoteClick ("Tx5");   // voce 555
 }
 
 void MainWindow::on_txb6_clicked()
 {
   cancelAutomaticCQSelection ();
   selectTx6Message ();
+  if (m_auto) nbmTxNoteClick ("Tx6");   // voce 555
 }
 
 void MainWindow::selectTx6Message ()
@@ -566,6 +600,8 @@ void MainWindow::on_DX_Call_Button_clicked (bool checked)
   };
   if (checked && wait_and_call_arming_eligible (waitContext)) {
       wait_and_call = true;       // toggle Wait & Call on when allowed
+      // IC8TEM-Claude (22/12, voce 651): armato dopo un guasto: se il DX lo chiama direttamente risponde Wait & Reply
+      nbmFaultTxHoldEnd ();
   } else {
       wait_and_call = false;      // toggle Wait & Call off in any other case
       ui->DX_Call_Button->setChecked (false);
@@ -598,18 +634,30 @@ void MainWindow::on_tuneButton_clicked (bool checked)
 
 void MainWindow::setTuneEnabled (bool checked, TxControlOrigin origin)
 {
+  if (checked && nbmTxHeldByMessage ())   // voci 604 e 651: come in canEnableAutoTx; il pedale funziona anche con un messaggio aperto
+    {
+      ui->tuneButton->setChecked (false);
+      return;
+    }
   // IC8TEM-Claude (10/12, voce 202): ascolto a rotazione (solo RX): Tune non si accende
   if (checked && nbm::rxhop::txBlocked (m_nbmRxHopOn))
     {
       ui->tuneButton->setChecked (false);
-      showStatusMessage (tr ("Band rotation listening (RX only): transmission blocked"));
+      showStatusRefusal (tr ("Band rotation listening (RX only): transmission blocked"));
       return;
     }
   // IC8TEM-Claude (17/12, voce 485): radio comandata da un altro NBMODES (solo ascolto): Tune non si accende
   if (checked && m_config.rig_listen_only ())
     {
       ui->tuneButton->setChecked (false);
-      showStatusMessage (tr ("Listen only: the radio is controlled by another NBMODES, no transmission."));
+      showStatusRefusal (tr ("Listen only: the radio is controlled by another NBMODES, no transmission."));
+      return;
+    }
+  // IC8TEM-Claude (22/12, voce 591): radio che si sta collegando: la portante partirebbe sulla sua frequenza
+  if (checked && nbmNoRigBlocksTx (origin == TxControlOrigin::Local))
+    {
+      ui->tuneButton->setChecked (false);
+      updateRadioModeStatus ();
       return;
     }
   if (checked) endQsoRepeat (QsoRepeatEnd::Superseded);
@@ -620,6 +668,7 @@ void MainWindow::setTuneEnabled (bool checked, TxControlOrigin origin)
     {
       ui->tuneButton->setChecked (false);
       updateRadioModeStatus ();
+      if (origin == TxControlOrigin::Local) nbmNoRigTxNote ();   // voce 572
       return;
     }
   if (checked) m_autoRespondPeriodState.disarm();
@@ -636,7 +685,7 @@ void MainWindow::setTuneEnabled (bool checked, TxControlOrigin origin)
     }
   }
   m_config.transceiver_tune (false);  // reset rig tuning
-  if (blocked) return;
+  if (blocked && (checked || !m_tune)) return;   // voce 623: lo stop di un Tune acceso non si perde mai
   if (checked && (m_mode=="WSPR" || m_mode=="FST4W")
       && m_beaconTxController.tuneKind () == BeaconTx::TuneKind::None)
     {
@@ -722,6 +771,8 @@ void MainWindow::requestTxStop (TxEvidence::TxStopReason reason)
   nbmRepeatReset ();   // IC8TEM-Claude (5/12 notte): dopo uno stop le ripetizioni ripartono da capo
   // IC8TEM-Claude (8/12, voce 0): RR73 cambiato in aria e TX fermata prima della fine: niente registrazione
   if (m_transmitting || g_iptt == 1) nbmTxSwitchTxEnded (true);
+  nbmTxSwitchMaDrop ();          // voce 555: gli RR73 della MA non ancora partiti
+  nbmTxSwitchFlushOwed ({});     // e i QSO gia' confermati col mio 73 interrotto vanno nel registro
   if (reason == TxEvidence::TxStopReason::UserHalt)
     endQsoRepeat (QsoRepeatEnd::OperatorStop);
   else endQsoRepeat (QsoRepeatEnd::Fault);
@@ -731,6 +782,8 @@ void MainWindow::requestTxStop (TxEvidence::TxStopReason reason)
   // IC8TEM-Claude (4/12, revisione): stop vero (Halt, errore, DX occupato): Caccia e MA non riaccendono la TX.
   // Non in noteTxStopReason: li' passano anche gli errori audio solo segnalati, con la TX che continua.
   m_nbmHuntTxBlocked = m_nbmMaHalt = true;
+  m_nbmTxClickPeriod = -1;   // voce 555: dopo uno stop serve un clic nuovo
+  nbmTxDeferEnd ("TX fermata");   // voce 521
   bool const pending_start = m_tx_when_ready || ptt1Timer.isActive ();
   m_tx_when_ready = false;
   ptt1Timer.stop ();
@@ -809,9 +862,9 @@ void MainWindow::on_cbFast9_clicked(bool b)
     if (!(m_modeSetupActive && (m_modeSetupMode == "FreqCal" || m_modeSetupMode == "JT65"))) {
       blocked=true;   // needed to prevent a loop
       on_actionJT9_triggered();
-      QTimer::singleShot (50, [=] {blocked = false;});   // needed to prevent a loop
+      QTimer::singleShot (50, this, [=] {blocked = false;});   // needed to prevent a loop
     }
-    QTimer::singleShot (200, [=] {
+    QTimer::singleShot (200, this, [=] {
       if(m_mode=="JT9") m_settings->setValue("JT9_Fast",m_bFast9);
     });
   }
@@ -941,6 +994,7 @@ void MainWindow::cancelBestSPForCQSelection ()
 void MainWindow::setBestSPArmed (bool armed, QString const& feedback)
 {
   bool const wasArmed = m_bestSP.armed ();
+  bool const wanted = armed;
   auto status = feedback;
   if (armed && (!m_config.best_sp_new_dxcc () && !m_config.best_sp_new_call_on_band ()))
     {
@@ -987,7 +1041,8 @@ void MainWindow::setBestSPArmed (bool armed, QString const& feedback)
   if (status.isEmpty ()) return;
   ui->pbBestSP->setAccessibleDescription (status);
   ui->pbBestSP->setStatusTip (status);
-  showStatusMessage (status);
+  if (wanted && !armed) showStatusRefusal (status);   // voce 581: rifiutato
+  else showStatusMessage (status);
 }
 
 void MainWindow::on_houndButton_clicked (bool checked)
@@ -1004,12 +1059,11 @@ void MainWindow::configureHound (bool checked, ModeEntry::RetunePolicy policy)
     HoldTxFreqStatus = ui->cbHoldTxFreq->isChecked();  // save state of the Hold Tx Freq checkbox
     m_config.setSpecial_Hound();
     ui->tx1->setVisible(true);
-    ui->tx1->setEnabled(true);
-    ui->txb1->setEnabled(true);
   } else {
     m_config.setSpecial_None();
   }
   m_specOp=m_config.special_op_id();
+  nbmApplyTx1 ();   // voce 658: Hound usa sempre Tx1; uscendo, anche col ritorno automatico, torna la scelta dell'operatore
   set_mode ("FT8", policy);
   check_button_color();
 }
@@ -1046,8 +1100,7 @@ void MainWindow::on_q65Button_clicked()
       m_config.setSpecial_None();
       m_specOp=m_config.special_op_id();
       // Pileup temporarily skips Tx1; the current callsign can require it on exit.
-      ui->tx1->setEnabled(elide_tx1_not_allowed () || m_tx1_enabled_preference);
-      ui->txb1->setEnabled(true);
+      nbmApplyTx1 ();   // voce 658
     }
     on_actionQ65_triggered();
 }
@@ -1201,6 +1254,14 @@ void MainWindow::on_pb432_clicked()
   requestBandButtonFrequency (432174000, 432177000, m_msk144_tr);
 }
 
+// IC8TEM-Claude (22/12, voce 660, IC8TEM: «introduci una nuova banda RS-44 FT4: in uplink siamo a 145993 LSB e downlink 435612
+// USB»): modo, coppia di frequenze, split e Doppler si mettono a posto da soli (mainwindow_satelliti.cpp, mainwindow_rs44.cpp)
+void MainWindow::on_pbRS44_clicked()
+{
+  nbmSatPrepare (nbm::satband::Band::Rs44);
+  requestBandButtonFrequency (435612000, 435612000, m_msk144_tr);
+}
+
 void MainWindow::on_pb902_clicked()
 {
   requestBandButtonFrequency (902174000, 902177000, m_msk144_tr);
@@ -1217,8 +1278,10 @@ void MainWindow::on_pb13_clicked()
 }
 
 // IC8TEM-Claude (9/12, QO-100): trasponder a banda stretta, discesa 10489,540 (FT8 e FT4)
+// voce 659: un clic mette a posto anche la coppia di frequenze, l'SDR e lo split (widgets/mainwindow_satelliti.cpp)
 void MainWindow::on_pbQO100_clicked()
 {
+  nbmSatPrepare (nbm::satband::Band::Qo100);
   requestBandButtonFrequency (10489540000, 10489540000, m_msk144_tr);
 }
 

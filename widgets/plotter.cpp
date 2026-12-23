@@ -8,6 +8,7 @@
 #include <QAction>
 #include <QMenu>
 #include <QPainter>
+#include <QVarLengthArray>
 #include <QDateTime>
 #include <QElapsedTimer>
 #include <cmath>
@@ -348,25 +349,34 @@ void CPlotter::draw(float swide[], bool bScroll, bool bRed)
     m_pendingJttyRow = {};
   }
   QPainter painter1(&m_WaterfallPixmap);
-  if(m_bFirst or bRed or !m_bQ65_Sync or m_mode!=m_mode0
-     or m_bResized or m_rxFreq!=m_rxFreq0) {
+  // IC8TEM-Claude (20/12, voce 550): nel rifacimento della cascata (m_bReplot, fuori dal Q65) draw () esce dopo la riga
+  // della cascata (sotto, «m_bReplot and m_mode!="Q65"») senza disegnare niente nello spettro: prima pero' copiava lo
+  // strato dello spettro (circa 1 MB) e apriva un QPainter per ognuna delle 400-500 righe rifatte a ogni
+  // ridimensionamento, Gain, Zero o cambio di inizio. Ora lo fa una volta sola alla fine del rifacimento
+  // (nbmReplot2DEnd): lo stato finale e' lo stesso di prima.
+  bool const nbmNeed2D = !(m_bReplot && m_mode != "Q65");
+  if(nbmNeed2D && (m_bFirst or bRed or !m_bQ65_Sync or m_mode!=m_mode0
+     or m_bResized or m_rxFreq!=m_rxFreq0)) {
     m_2DPixmap = m_OverlayPixmap.copy(0,0,m_scale.width(),m_h2);
     m_bFirst=false;
     m_bResized=false;
     m_rxFreq0=m_rxFreq;
   }
-  m_mode0=m_mode;
-  QPainter painter2D(&m_2DPixmap);
-  if(!painter2D.isActive()) return;
+  QPainter painter2D;
   QFont Font = m_nbmFont12;   // voce 397 C9: Arial 12 normale (copia condivisa del carattere fatto nel costruttore)
-  painter2D.setFont(Font);
+  if(nbmNeed2D) {
+    m_mode0=m_mode;
+    painter2D.begin(&m_2DPixmap);
+    if(!painter2D.isActive()) return;
+    painter2D.setFont(Font);
 
-  if(m_bLinearAvg) {
-    painter2D.setPen(Qt::yellow);
-  } else if(m_bReference) {
-    painter2D.setPen(Qt::blue);
-  } else {
-    painter2D.setPen(Qt::green);
+    if(m_bLinearAvg) {
+      painter2D.setPen(Qt::yellow);
+    } else if(m_bReference) {
+      painter2D.setPen(Qt::blue);
+    } else {
+      painter2D.setPen(Qt::green);
+    }
   }
   j=0;
   j0=int(m_scale.startHz()/m_scale.fftBinWidthHz() + 0.5);
@@ -613,6 +623,7 @@ void CPlotter::drawSavedWaterfall()
     plotsave_(m_replotRow.data(),&waterfallWidth,&m_h1,&irow);
     draw(m_replotRow.data(),false,false);
   }
+  if (m_h1 > 0) nbmReplot2DEnd ();   // voce 550: la copia dello strato una volta sola (fuori dal Q65)
   if(m_mode=="Q65" and m_bQ65_Sync) {
     draw(m_replotRow.data(),false,true);
   }
@@ -622,6 +633,22 @@ void CPlotter::drawSavedWaterfall()
   }
   refresh ();                                    //trigger a new paintEvent
   m_bReplot=false;
+}
+
+// IC8TEM-Claude (20/12, voce 550): fine di un rifacimento con m_bReplot. Prima ogni riga rifatta (fuori dal Q65) copiava
+// lo strato dello spettro e consumava i segnali m_bFirst, m_bResized, m_rxFreq0 e m_mode0; alla fine restava la copia
+// dello strato senza curva. Qui la stessa cosa una volta sola, con le stesse condizioni della prima riga di prima.
+void CPlotter::nbmReplot2DEnd ()
+{
+  if (!m_bReplot || m_mode == "Q65") return;   // nel Q65 draw () lo fa ancora a ogni riga, come prima
+  if (m_bFirst or !m_bQ65_Sync or m_mode != m_mode0 or m_bResized or m_rxFreq != m_rxFreq0)
+    {
+      m_2DPixmap = m_OverlayPixmap.copy (0, 0, m_scale.width (), m_h2);
+      m_bFirst = false;
+      m_bResized = false;
+      m_rxFreq0 = m_rxFreq;
+    }
+  m_mode0 = m_mode;
 }
 
 // IC8TEM-Claude (12/12, voce 397 C9, IC8TEM: «Decodifica più leggera»): «nascosta» secondo gli eventi di Qt (hideEvent
@@ -672,6 +699,7 @@ void CPlotter::nbmRebuildAfterHidden (bool redraw2D)
       plotsave_ (m_replotRow.data (), &width, &m_h1, &irow);
       draw (m_replotRow.data (), false, false);
     }
+    nbmReplot2DEnd ();   // voce 550
     m_bReplot = false;
     refresh ();
   } else {
@@ -1112,6 +1140,9 @@ void CPlotter::DrawOverlay()                   //DrawOverlay()
     overPainter.setCompositionMode(QPainter::CompositionMode_Source);
     overPainter.fillRect(0, 0, m_Size.width(), m_h, Qt::transparent);
   }
+  // IC8TEM-Claude (22/12, voce 657): linee RX e TX intere, o solo un segno accanto alle etichette RX e TX (alte fino a 26 px).
+  // I segni sulla scala restano. Vale anche con la GPU, che stende questo stesso strato (paintTo)
+  int const barBottom = drawablePixel (m_barsOnTop ? 26 : m_h, m_h);
 
   if(m_mode.startsWith("FT") or m_mode.startsWith("JT") or m_mode=="Q65" or m_mode.startsWith("FST4")) {
     x1=XfromFreq(m_rxFreq);
@@ -1122,11 +1153,10 @@ void CPlotter::DrawOverlay()                   //DrawOverlay()
     }
     if (m_bars) {
       overPainter.setPen(Qt::green);                   // Rx bars
-      int const overlayBottom = drawablePixel(m_h, m_h);
       overPainter.drawLine(drawablePixel(x1, m_DialOverlayPixmap.width()), 0,
-                           drawablePixel(x1, m_DialOverlayPixmap.width()), overlayBottom);
+                           drawablePixel(x1, m_DialOverlayPixmap.width()), barBottom);
       overPainter.drawLine(drawablePixel(x2, m_DialOverlayPixmap.width()), 0,
-                           drawablePixel(x2, m_DialOverlayPixmap.width()), overlayBottom);
+                           drawablePixel(x2, m_DialOverlayPixmap.width()), barBottom);
     }
   }
 
@@ -1142,11 +1172,10 @@ void CPlotter::DrawOverlay()                   //DrawOverlay()
     }
     if (m_bars) {
       overPainter.setPen(Qt::red);                   // Tx bars
-      int const overlayBottom = drawablePixel(m_h, m_h);
       overPainter.drawLine(drawablePixel(x1, m_DialOverlayPixmap.width()), 0,
-                           drawablePixel(x1, m_DialOverlayPixmap.width()), overlayBottom);
+                           drawablePixel(x1, m_DialOverlayPixmap.width()), barBottom);
       overPainter.drawLine(drawablePixel(x2, m_DialOverlayPixmap.width()), 0,
-                           drawablePixel(x2, m_DialOverlayPixmap.width()), overlayBottom);
+                           drawablePixel(x2, m_DialOverlayPixmap.width()), barBottom);
     }
   }
 
@@ -1237,7 +1266,43 @@ void CPlotter::DrawOverlay()                   //DrawOverlay()
       // IC8TEM-Claude (11/12, voce 178, proposta 15): in FSK441 la radio resta in MSK144 (m_mode non e' mai "FSK441"):
       // la finestra la passa MainWindow (setNbmMsWindow) ed e' quella del decoder, DF massimo attorno ai quattro toni
       bool const msWin = m_mode == "MSK144" && m_nbmMsHighHz > m_nbmMsLowHz;   // solo con la radio in MSK144
-      if (msWin || (tolMode && m_tol > 0 && m_tol < 1000))
+      // didascalia di una finestra, in basso: voce 463, con la cascata stretta e RX vicino al bordo destro restava tagliata
+      auto const caption = [&] (int left, QString const& cap) {
+          QFont f {"Arial"};
+          f.setPointSize (9);
+          overPainter.setFont (f);
+          QRect const r = overPainter.fontMetrics ().boundingRect (cap).adjusted (-5, -2, 5, 2);
+          QRect const box {WaterfallScale::keepInside (left + 2, r.width (), m_DialOverlayPixmap.width ()),
+                           std::max (40, (m_h - 30) * 9 / 10) - r.height (), r.width (), r.height ()};
+          overPainter.fillRect (box, QColor {10, 16, 42, 200});
+          overPainter.setPen (QColor {220, 230, 255});
+          overPainter.drawText (box, Qt::AlignCenter, cap);
+        };
+      // IC8TEM-Claude (22/12, voce 564): Q65, FTOL multiplo, colori del bozzetto Spettro. Nel Pile-up le finestre si
+      // sovrappongono (in 60D un segnale e' largo 870 Hz): ogni punto si riempie una volta sola, se no dieci chiamanti
+      // vicini coprirebbero la cascata. L'F Tol scelto resta segnato in verde sulla scala, come sempre
+      if (m_mode == "Q65" && m_nbmQ65HalfHz > 0)
+        {
+          int const width = m_DialOverlayPixmap.width ();
+          QRegion area;
+          QVarLengthArray<int, 64> edges;
+          auto const window = [&] (int hz) {
+              int const xa = drawablePixel (XfromFreq (hz - m_nbmQ65HalfHz), width);
+              int const xb = drawablePixel (XfromFreq (hz + bw + m_nbmQ65HalfHz), width);
+              if (xb <= xa) return;   // fuori dalla cascata
+              area += QRect {QPoint {xa, 0}, QPoint {xb, h}};
+              edges.append (xa);
+              edges.append (xb);
+            };
+          window (m_rxFreq);
+          for (int const hz : m_nbmQ65CallerHz)
+            if (qAbs (hz - m_rxFreq) > 1) window (hz);
+          for (auto const& r : area) overPainter.fillRect (r, QColor {120, 170, 255, 26});
+          overPainter.setPen (QPen {QColor {0x6f, 0x9b, 0xe8}, 1, Qt::DashLine});
+          for (int const x : edges) overPainter.drawLine (x, 0, x, h);
+          if (!area.isEmpty ()) caption (area.boundingRect ().left (), m_nbmQ65Caption);
+        }
+      else if (msWin || (tolMode && m_tol > 0 && m_tol < 1000))
         {
           int const xa = drawablePixel (XfromFreq (msWin ? m_nbmMsLowHz : m_rxFreq - m_tol), m_DialOverlayPixmap.width ());
           int const xb = drawablePixel (XfromFreq (msWin ? m_nbmMsHighHz : m_rxFreq + bw + m_tol), m_DialOverlayPixmap.width ());
@@ -1245,17 +1310,7 @@ void CPlotter::DrawOverlay()                   //DrawOverlay()
           overPainter.setPen (QPen {QColor {150, 180, 255}, 1, Qt::DashLine});
           overPainter.drawLine (xa, 0, xa, h);
           overPainter.drawLine (xb, 0, xb, h);
-          QFont f {"Arial"};
-          f.setPointSize (9);
-          overPainter.setFont (f);
-          auto const cap = msWin ? m_nbmMsCaption : tr ("FTOL ±%1 Hz").arg (m_tol);
-          QRect const r = overPainter.fontMetrics ().boundingRect (cap).adjusted (-5, -2, 5, 2);
-          // voce 463: con la cascata stretta e RX vicino al bordo destro la didascalia restava tagliata
-          QRect const box {WaterfallScale::keepInside (std::min (xa, xb) + 2, r.width (), m_DialOverlayPixmap.width ()),
-                           std::max (40, (m_h - 30) * 9 / 10) - r.height (), r.width (), r.height ()};
-          overPainter.fillRect (box, QColor {10, 16, 42, 200});
-          overPainter.setPen (QColor {220, 230, 255});
-          overPainter.drawText (box, Qt::AlignCenter, cap);
+          caption (std::min (xa, xb), msWin ? m_nbmMsCaption : tr ("FTOL ±%1 Hz").arg (m_tol));
         }
       // IC8TEM-Claude (17/12, voce 463, IC8TEM: «lo voglio che si restringa anche a 3000 Hz»): con la cascata stretta
       // le etichette RX e TX uscivano dal bordo (RX vicino a 0 Hz, TX vicino alla fine della scala, o fuori scala):
@@ -1645,7 +1700,20 @@ void CPlotter::setNbmMsWindow (int lowHz, int highHz, QString const& caption)
   m_nbmMsHighHz = highHz;
   m_nbmMsCaption = caption;
   DrawOverlay ();
-  update ();
+  // IC8TEM-Claude (22/12, voce 648, dalla 564): con la cascata sulla GPU update () non ridisegna la vista GL, e la finestra MS
+  // restava quella di prima fino alla riga dopo (con Monitor spento, per sempre)
+  refresh ();
+}
+
+void CPlotter::setNbmQ65Windows (QVector<int> const& callerHz, int halfHz, QString const& caption)
+{
+  if (halfHz == m_nbmQ65HalfHz && callerHz == m_nbmQ65CallerHz && caption == m_nbmQ65Caption) return;
+  m_nbmQ65CallerHz = callerHz;
+  m_nbmQ65HalfHz = halfHz;
+  m_nbmQ65Caption = caption;
+  if (m_mode != "Q65") return;   // negli altri modi non si vedono: niente ridisegno
+  DrawOverlay ();
+  refresh ();
 }
 
 void CPlotter::setFST4_FreqRange(int fLow,int fHigh)
@@ -1708,6 +1776,14 @@ void CPlotter::setBars(bool b)
   setMouseTracking(b || m_freq);
   m_bars=b;
   DrawOverlay();
+  refresh ();
+}
+
+void CPlotter::setBarsOnTop (bool on)
+{
+  if (on == m_barsOnTop) return;
+  m_barsOnTop = on;
+  DrawOverlay ();
   refresh ();
 }
 

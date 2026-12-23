@@ -86,6 +86,8 @@ public:
 
   enum MODE {UNK, CW, CW_R, USB, LSB, FSK, FSK_R, DIG_U, DIG_L, AM, FM, DIG_FM};
   Q_ENUM (MODE)
+  // IC8TEM-Claude (22/12, voce 660, IC8TEM): lo stesso modo su una radio senza modi dati (TS-2000, FT-847)
+  static MODE without_data (MODE m) {return DIG_U == m ? USB : DIG_L == m ? LSB : m;}
 
   // Applied permits command completion when receive-mode readback is unavailable.
   enum class ModeStatusKind { Preparing, Observed, Applied, Unavailable };
@@ -158,6 +160,11 @@ public:
     unsigned int swr () const {return swr_;}
     unsigned int alc () const {return alc_;}   // NBMODES (R4): ALC 0-1000 (permille), 0 = non letto
     RigFrequency::Ranges const& tuning_ranges () const {return tuning_ranges_;}
+    // IC8TEM-Claude (22/12, voce 660, IC8TEM): banda satellite scelta (QO-100, RS-44). RS-44 inverte la banda laterale:
+    // ricezione in USB, trasmissione in LSB. Sono comandi per la radio, le letture non li riempiono
+    bool satellite () const {return satellite_;}
+    MODE tx_mode () const {return tx_mode_;}      // modo del VFO di trasmissione, UNK = come mode ()
+    bool duplex () const {return duplex_;}        // ricezione e trasmissione insieme su due bande (Main e Sub)
     QString jtmode () const {return tx_request_.mode;}  //w3sz tci
     bool fastmode () const {return tx_request_.fast_mode;}  //w3sz tci
     TxEvidence::TxSessionId tx_session_id () const {return tx_request_.session_id;}
@@ -198,6 +205,9 @@ public:
     void swr (unsigned int mswr) {swr_ = mswr;}
     void alc (unsigned int a) {alc_ = a;}
     void tuning_ranges (RigFrequency::Ranges const& ranges) {tuning_ranges_ = ranges;}
+    void satellite (bool state) {satellite_ = state;}      // voce 660
+    void tx_mode (MODE m) {tx_mode_ = m;}
+    void duplex (bool state) {duplex_ = state;}
     void jtmode(QString jtmode) {tx_request_.mode = jtmode;}  //w3sz tci
     void fastmode(bool fastmode) {tx_request_.fast_mode = fastmode;}  //w3sz tci
     void tx_session_id (TxEvidence::TxSessionId value) {tx_request_.session_id = value;}
@@ -230,6 +240,9 @@ public:
     unsigned int swr_;
     unsigned int alc_;
     RigFrequency::Ranges tuning_ranges_;  // empty when the backend does not report them
+    bool satellite_ = false;              // voce 660
+    MODE tx_mode_ = UNK;
+    bool duplex_ = false;
 
     // Don't forget to update the debug print and != operator if you
     // add more members here
@@ -302,6 +315,10 @@ public:
   // IC8TEM-Claude (17/12, voce 485): collegamento col programma della radio (TCI) perso / tornato mentre la radio resta
   // aperta e si riprova da soli ogni 5 s; stale: il server non rispondeva piu' con il collegamento aperto
   Q_SIGNAL void link_state_changed (bool up, bool stale) const;
+  // IC8TEM-Claude (22/12, voce 509): la radio e' in TX senza richiesta di NBMODES (solo TCI, nbm::tciptt::ForeignTx)
+  enum class ForeignTxPhase {Ended, Warned, Stopped, NotStopped};
+  Q_ENUM (ForeignTxPhase)
+  Q_SIGNAL void foreign_tx (Transceiver::ForeignTxPhase phase) const;
   // IC8TEM-Claude (16/12, voce 413, IZ0BTV): spegne la radio via CAT. Lo chiede solo Configuration alla
   // chiusura normale di NBMODES, subito prima di stop (mai per un riavvio del CAT o un errore). Ogni motore
   // controlla da se' di essere collegato e fuori dalla TX; di serie non fa nulla (motore senza comando).
@@ -310,6 +327,10 @@ public:
   // guardia (altro thread) chiede, in coda a questo thread, di tornare in ricezione: PTT, Tune e audio TCI tolti, la
   // radio resta collegata (non e' stop). I motori derivati da TransceiverBase lo fanno; di serie non fa nulla
   Q_SLOT virtual void release_ptt () noexcept {}
+
+  // IC8TEM-Claude (22/12, voce 660, IC8TEM): la radio aperta sa ricevere e trasmettere insieme su due bande con la sua
+  // modalita' satellite. Lo dice il CAT nativo delle Icom da satellite al Fake It che lo avvolge (thread della radio)
+  virtual bool satellite_duplex () const noexcept {return false;}
 
   // rig audio data transfer  w3sz tci
   Q_SIGNAL void tci_mod_active (bool);

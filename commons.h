@@ -12,6 +12,7 @@
 #include <cstddef>
 #else
 #include <stdbool.h>
+#include <stddef.h>   /* voce 550: size_t di nbm_foxwave_set_allocator */
 #endif
 
 #include "DecoderParams.h"
@@ -79,6 +80,10 @@ extern struct {
 #define NBM_FOXWAVE_N ((85+2)*41472*4)
 float * nbm_foxwave (void);
 float * nbm_foxwave_if_allocated (void);
+/* IC8TEM-Claude (20/12, voce 550, G1): allocatore dell'onda, da registrare prima della prima nbm_foxwave (). La GUI
+   registra nbm::lazy_zero_alloc_or_null (NbmLazyAlloc.hpp): impegna solo i pezzi da 1 MB usati (FT8 2,4 MB invece di
+   57,7). Deve dare n byte a zero o NULL (allora si torna a calloc). Senza registrazione resta calloc. */
+void nbm_foxwave_set_allocator (void * (*zero_alloc) (size_t));
 
 extern struct {
   int   nslots;

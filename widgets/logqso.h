@@ -29,11 +29,15 @@ public:
   explicit LogQSO(QString const& programTitle, QSettings *, Configuration const *, LogBook *, QWidget *parent = 0);
   ~LogQSO();
   void initLogQSO(QsoLogData const&);
+  // voce 585: il programma si chiude, accept () registra senza finestre di avviso
+  void setAtClose (bool on) {m_atClose = on;}
+  void acceptAtClose ();   // come OK sulla finestra aperta, con quello che l'operatore ci ha gia' scritto
 
 public slots:
   void accept();
 
 signals:
+  void nbmProblem (QString const& title, QString const& text);   // voce 698: da far sapere, senza aspettare un OK
   void acceptQSO (QDateTime const& QSO_date_off, QString const& call, QString const& grid
                   , Radio::Frequency dial_freq, QString const& mode
                   , QString const& rpt_sent, QString const& rpt_received
@@ -64,6 +68,8 @@ private:
   QString m_comments_temp = "";
   QsoLogData m_data;
   QString m_freqRx;
+  bool m_atClose {false};   // voce 585
+  bool m_accepting {false}; // voce 585: accept () in corso, magari fermo su un suo avviso
   // IC8TEM-Claude (5/12, V9): valori di propagazione, satellite e frequenza RX prima del
   // riempimento automatico di un QSO crossband: rimessi alla chiusura, cosi' i QSO normali
   // successivi (e le impostazioni salvate) non ereditano SAT/QO-100/FREQ_RX
@@ -71,6 +77,7 @@ private:
   void restoreCrossbandFields ();   // voce 300 (revisione 11/12)
   int m_xbProp {-1};
   int m_xbSat {-1};
+  int m_xbSatMode {-1};   // voce 660
   QString m_xbFreqRxText;
   QString m_xbFreqRx;
 };

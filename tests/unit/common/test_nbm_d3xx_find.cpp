@@ -228,6 +228,55 @@ private slots:
     tried << old;
     QVERIFY (failureMessage (tried, "C:/NB/bin").contains ("does not contain the D3XX functions"));
   }
+
+  // IC8TEM-Claude (22/12, voce 557): libreria su Linux e macOS
+  void unixLibraryList ()
+  {
+    auto const lin = unixCandidates ("", "/opt/nb/bin", false);
+    QCOMPARE (lin, (QStringList {"ftd3xx", "/usr/local/lib/libftd3xx.so", "/usr/lib/libftd3xx.so", "/opt/nb/bin/../lib/libftd3xx.so"}));
+    auto const mac = unixCandidates ("/Users/x/libftd3xx.1.0.dylib", "/Applications/N.app/Contents/MacOS", true);
+    QCOMPARE (mac.first (), QString {"/Users/x/libftd3xx.1.0.dylib"});
+    QVERIFY (mac.contains ("/usr/local/lib/libftd3xx.dylib"));
+    for (auto const& f : mac) QVERIFY (!f.endsWith (".so"));
+    // valori di altre sorgenti nella stessa casella: ignorati
+    for (auto const& other : {"C:/x/prova.wav", "192.168.1.20:1234 gain=30", "/x/ExtIO.dll"}) QCOMPARE (unixCandidates (other, "/opt/nb/bin", false), lin);
+    QTemporaryDir dir;
+    QCOMPARE (unixCandidates (dir.path (), "/opt/nb/bin", false).first (), dir.path () + "/libftd3xx.so");
+    QVERIFY (unixMissingMessage (true).contains (".dylib") && !unixMissingMessage (true).contains ("Icom"));
+    QVERIFY (unixMissingMessage (false).contains (".so"));
+  }
+
+  // IC8TEM-Claude (22/12, voce 557, IK0NHT, IC-7610): driver che Windows ha dato alla porta [USB 2]
+  // voce 596: I/Q aperto a radio spenta, poi la radio arriva col suo driver
+  void dllForTheDriverThatShowsUpLater ()
+  {
+    QCOMPARE (waitStep (UsbDriver::NotSeen, false), WaitStep::Keep);
+    QCOMPARE (waitStep (UsbDriver::NotSeen, true), WaitStep::Keep);
+    QCOMPARE (waitStep (UsbDriver::WinUsb, false), WaitStep::LoadWu);
+    QCOMPARE (waitStep (UsbDriver::WinUsb, true), WaitStep::Keep);
+    QCOMPARE (waitStep (UsbDriver::D3xx, false), WaitStep::Keep);
+    QCOMPARE (waitStep (UsbDriver::D3xx, true), WaitStep::ClassicMissing);
+    QCOMPARE (waitStep (UsbDriver::NoDriver, true), WaitStep::Keep);      // Windows sta ancora mettendo il driver
+    QCOMPARE (waitStep (UsbDriver::Unknown, false), WaitStep::Keep);
+  }
+
+  void usbDriverOfTheRadio ()
+  {
+    QCOMPARE (usbDriverOf (false, {}), UsbDriver::NotSeen);
+    QCOMPARE (usbDriverOf (true, {}), UsbDriver::NoDriver);
+    QCOMPARE (usbDriverOf (true, {"usbccgp"}), UsbDriver::NoDriver);        // solo il contenitore di Windows
+    QCOMPARE (usbDriverOf (true, {"usbccgp", "FTDIBUS3"}), UsbDriver::D3xx);
+    QCOMPARE (usbDriverOf (true, {"WinUSB"}), UsbDriver::WinUsb);
+    QCOMPARE (usbDriverOf (true, {"WINUSB", "FTDIBUS3"}), UsbDriver::D3xx);
+    QCOMPARE (usbDriverOf (true, {"libusbK"}), UsbDriver::Other);
+    QVERIFY (noDeviceMessage (UsbDriver::NotSeen).startsWith ("Windows does not see"));
+    auto const noDriver = noDeviceMessage (UsbDriver::NoDriver);
+    // guida Icom: radio spenta e cavo staccato finche' il driver non e' installato
+    QVERIFY (noDriver.contains ("icom-ic7610-usb-iq") && noDriver.contains ("setup64.exe"));
+    QVERIFY (noDriver.indexOf ("unplug") < noDriver.indexOf ("install the Icom"));
+    QVERIFY (noDeviceMessage (UsbDriver::D3xx).startsWith ("no D3XX device"));
+    QVERIFY (usbDriverLine (UsbDriver::WinUsb, "WINUSB").endsWith ("[WINUSB]"));
+  }
 };
 
 QTEST_GUILESS_MAIN (TestNbmD3xxFind)

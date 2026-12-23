@@ -104,6 +104,7 @@ private slots:
   void manualTuneAcrossBoundaryRestoresAutoAndPrepares ();
   void automaticTuneCompletesExistingPlanWithoutRedraw ();
   void staleAutomaticTuneEventsAreIgnored ();
+  void refusedAutomaticTuneListensThenGoesOn ();
   void expiredAutomaticTunePreparesOnceAfterTail ();
   void txNextSurvivesTuneAndResync ();
   void txNextClearsOnlyWhenMessageStarts ();
@@ -276,6 +277,32 @@ void TestBeaconTxController::staleAutomaticTuneEventsAreIgnored ()
   QVERIFY (h.controller.tuneCompleted (stale).empty ());
   QCOMPARE (h.controller.tuneKind (), TuneKind::Automatic);
   QCOMPARE (count (h.controller.tuneCompleted (id), ActionKind::RestoreAuto), 1);
+}
+
+// IC8TEM-Claude (22/12, voce 663): Tune automatico rifiutato (radio che si sta aprendo a fine ricezione). Prima il beacon
+// restava «in accordo» per sempre, con Abilita TX acceso e senza piu' trasmettere
+void TestBeaconTxController::refusedAutomaticTuneListensThenGoesOn ()
+{
+  Harness h;
+  h.initialize ();
+  auto const request = h.controller.receiveCompleted ();
+  auto const id = first (request, ActionKind::RequestScheduleProposal)->planId;
+  h.controller.proposalDelivered (id, hoppingProposal (Disposition::Transmit, true));
+  h.controller.bandChangeOutcome (id, true);
+  h.controller.tuneStarted (TuneKind::Automatic, id);
+  auto stale = id;
+  ++stale.epoch;
+  QVERIFY (h.controller.tuneRefused (stale).empty ());
+  QCOMPARE (h.controller.tuneKind (), TuneKind::Automatic);
+
+  h.controller.tuneRefused (id);
+  QCOMPARE (h.controller.tuneKind (), TuneKind::None);
+  QVERIFY (!h.controller.observeUtc (1100).front ().enabled);   // banda nuova senza accordo: solo ascolto
+  auto const next = h.controller.receiveCompleted ();
+  QCOMPARE (count (next, ActionKind::RequestScheduleProposal), 1);
+  auto const nextId = first (next, ActionKind::RequestScheduleProposal)->planId;
+  h.controller.proposalDelivered (nextId, proposal (Disposition::Transmit));
+  QVERIFY (h.controller.observeUtc (2100).front ().enabled);
 }
 
 void TestBeaconTxController::expiredAutomaticTunePreparesOnceAfterTail ()

@@ -98,6 +98,30 @@ namespace nbm
     auto * fill = new QPushButton {tr ("Fill"), this};
     fill->setToolTip (tr ("Puts in the list one channel every 2.8 kHz over the whole segment; then press Apply. Channels the decoder cannot follow in time are skipped, the status line says how many"));
     segRow->addWidget (fill);
+    // IC8TEM-Claude (20/12, IC8TEM: «cerca le frequenze di ft2, unisci con 144,177 e 432,177 e 1296,177»): le frequenze
+    // di chiamata FT2 pronte (wide::ft2Frequencies), aggiunte al campo con il modo FT2
+    segRow->addSpacing (12);
+    segRow->addWidget (new QLabel {QStringLiteral ("FT2"), this});
+    auto * ft2Box = new QComboBox {this};
+    for (auto const& q : wide::ft2Frequencies ())
+      {
+        ft2Box->addItem (QStringLiteral ("%1  %2").arg (QString::fromLatin1 (q.band), wide::formatMHz (q.mhz * 1e6)));
+        ft2Box->setItemData (ft2Box->count () - 1, tr ("Source: %1").arg (QString::fromLatin1 (q.source)), Qt::ToolTipRole);
+      }
+    ft2Box->setCurrentIndex (std::max (0, ft2Box->findText (QStringLiteral ("20 m  14.084"))));
+    ft2Box->setToolTip (tr ("FT2 calling frequencies (dial, USB). No IARU band plan lists them yet: they are the defaults "
+                            "of Decodium (IU8LMC) and MSHV (LZ2HV). 40 m has two in use, 7.052 and 7.062"));
+    segRow->addWidget (ft2Box);
+    auto * ft2Add = new QPushButton {tr ("Add"), this};
+    ft2Add->setToolTip (tr ("Adds the chosen FT2 frequency to the list, with the FT2 mode; then press Apply"));
+    segRow->addWidget (ft2Add);
+    connect (ft2Add, &QPushButton::clicked, this, [this, ft2Box] {
+        auto const& all = wide::ft2Frequencies ();
+        int const i = ft2Box->currentIndex ();
+        if (i < 0 || i >= all.size ()) return;
+        edit_->setText (wide::addChannel (edit_->text (), all[i].mhz, QStringLiteral ("FT2")));
+        LOG_INFO ("Ascolto a banda larga: aggiunta la frequenza FT2 " << all[i].band << " " << all[i].mhz << " MHz");
+      });
     segRow->addStretch (1);
     v->addLayout (segRow);
     connect (fill, &QPushButton::clicked, this, [this, segBox] {
@@ -467,11 +491,11 @@ namespace nbm
       }
   }
 
-  void WideWatch::setBandCheck (QList<int> const& outOfBand, double loRfHz, double hiRfHz, bool tciCenter)
+  void WideWatch::setBandCheck (QList<int> const& outOfBand, double loRfHz, double hiRfHz, int centre)
   {
     QList<int> out;
     for (int i : outOfBand) if (i >= 0 && i < dials_.size ()) out << i;
-    QString const t = wide::outOfBandWarning (dials_, out, loRfHz, hiRfHz, tciCenter);   // voce 380: col TCI il DDS
+    QString const t = wide::outOfBandWarning (dials_, out, loRfHz, hiRfHz, centre);   // voce 380: col TCI il DDS
     bandWarn_->setText (t.isEmpty () ? QString {} : QStringLiteral ("⚠ ") + t);
     bandWarn_->setVisible (!t.isEmpty ());
     if (!t.isEmpty ()) LOG_INFO ("Ascolto a banda larga: " << out.size () << " canali su " << dials_.size () << " fuori dalla banda dell'SDR");
@@ -576,7 +600,13 @@ namespace nbm
                      // voce 394, revisione: i dB MSK144 di MSHV (da -4 a +24) sulla scala di WSJT-X, come il secondo canale
                      onDecoded (utc, cur_.mode == QLatin1String ("MSK144") ? MshvEngine::msk144DbToWsjtx (db) : db, df, msg);
                    });
-        connect (engine_.data (), &MshvEngine::finished, this, [this] {if (current_ >= 0) n6Learn (cur_, curDecodes_); decodeNext ();});
+        connect (engine_.data (), &MshvEngine::finished, this, [this] {
+            // IC8TEM-Claude (23/12, voce 713): un periodo che MSHV non ha potuto decodificare conta fra i saltati e non insegna
+            // alla rete che il canale e' vuoto (i pesi restano su disco)
+            if (current_ >= 0) {if (curLost_) ++skipped_; else n6Learn (cur_, curDecodes_);}
+            decodeNext ();
+          });
+        connect (engine_.data (), &MshvEngine::periodSkipped, this, [this] {curLost_ = true;});
       }
     // N6: prima i canali con piu' probabilita' di segnale; quelli quasi certamente vuoti si saltano se c'e' coda,
     // ma uno ogni cinque si decodifica lo stesso perche' la rete continui a imparare
@@ -591,6 +621,7 @@ namespace nbm
         }
     cur_ = jobs_.takeAt (best);
     curDecodes_ = 0;
+    curLost_ = false;
     current_ = cur_.index;
     // IC8TEM-Claude (4/12, T2): il modo del periodo, non quello attuale. (5/12, T3 multimodo): setMode solo la prima
     // volta (thread fermo); poi il modo lo cambia il motore quando il thread del periodo prima ha finito

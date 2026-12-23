@@ -34,7 +34,16 @@ namespace nbm
     bool forDecodes {true};
     bool forCluster {true};
     bool forWaitPounce {false};
-    bool forSounds {false};
+    // IC8TEM-Claude (22/12, voce 561, IK0NHT: «come mai nella finestra RX mi compaiono mw7 e pa0»; IC8TEM: «lo
+    // rendiamo opzionale l'inserimento di filtri pure nella finestra della freq rx»): spento di serie, come JTDX, perche'
+    // cosi' si vede chi chiama sopra la stazione DX
+    bool forRxFrequency {false};
+
+    // IC8TEM-Claude (22/12, voce 576): onlyForPounce = «solo per W&P e CQ: il primo (si vede tutto)», la chiave di
+    // WSJT-X FiltersForWaitAndPounceOnly. Prima valeva solo per le parole chiave e per le scelte «Nascondi»: i paesi, i
+    // quadrati e i continenti sparivano lo stesso, e la pillola «Wait and Pounce» non faceva niente
+    bool hidesLines (bool onlyForPounce) const {return enabled && forDecodes && !onlyForPounce;}
+    bool limitsPounce (bool onlyForPounce) const {return enabled && (forWaitPounce || onlyForPounce);}
 
     static QStringList parseList (QString const& text)
     {
@@ -49,9 +58,20 @@ namespace nbm
       if (grid.size () < 4) return false;
       auto const p = pattern.toUpper ();
       auto const g = grid.toUpper ();
+      // IC8TEM-Claude (22/12, voce 550): senza jolly basta l'inizio (prima un'espressione compilata per voce e per riga)
+      if (!p.contains ('*')) return g.startsWith (p);
       auto re = QRegularExpression::escape (p).replace ("\\*", ".*");
       // un quadrato a 4 caratteri vale anche per i suoi sotto-quadrati
       return QRegularExpression {"^" + re + (p.contains ('*') ? "$" : ".*$")}.match (g).hasMatch ();
+    }
+
+    // IC8TEM-Claude (22/12, voce 644): i messaggi portano 4 caratteri. «KN05AB» in «mostra solo» non trovava mai niente e
+    // toglieva tutti: vale per il suo quadrato, come negli elenchi dei colori. In «nascondi» no: toglierebbe tutto KN05
+    static bool gridShown (QString const& pattern, QString const& grid)
+    {
+      auto const square = pattern.left (4);
+      return gridMatches (pattern, grid)
+          || (pattern.size () > 4 && !square.contains ('*') && square.compare (grid, Qt::CaseInsensitive) == 0);
     }
 
     static bool dxccMatches (QStringList const& list, QString const& name, QString const& prefix)
@@ -84,6 +104,14 @@ namespace nbm
       return false;
     }
 
+    // IC8TEM-Claude (22/12, voce 600): con i continenti scelti sparivano anche le stazioni senza paese noto (marittimi
+    // mobili, prefissi nuovi che cty.dat non ha ancora): AD1CCty::continent dice «UN», che non e' fra i sette. La scelta dei
+    // continenti non le tocca; chi non le vuole ha «Nascondi messaggi: DXCC sconosciuto»
+    static bool continentKnown (QString const& continent)
+    {
+      return !continent.isEmpty () && continent.compare (QLatin1String {"UN"}, Qt::CaseInsensitive) != 0;
+    }
+
     // true = la riga si mostra. grid puo' essere vuoto (messaggio senza locatore):
     // in quel caso i filtri sui quadrati "si" non la scartano.
     // countriesOnly (voce 145, modi meteor scatter): valgono solo DXCC si'/no
@@ -98,13 +126,10 @@ namespace nbm
               || (!dxccShortName.isEmpty () && dxccMatches (list, dxccShortName, {}));
         };
       if (!enabled) return true;
-      if (!countriesOnly)
+      if (!countriesOnly && continentKnown (continent))
         {
-          if (hideMyContinent && !myContinent.isEmpty () && !continent.isEmpty ()
-              && continent.compare (myContinent, Qt::CaseInsensitive) == 0)
-            return false;
-          if (!continents.isEmpty () && !continent.isEmpty () && !continents.contains (continent.toUpper ()))
-            return false;
+          if (hideMyContinent && continent.compare (myContinent, Qt::CaseInsensitive) == 0) return false;
+          if (!continents.isEmpty () && !continents.contains (continent.toUpper ())) return false;
         }
       if (!dxccYes.isEmpty () && !inList (dxccYes, dxccYesNames)) return false;
       if (inList (dxccNo, dxccNoNames)) return false;
@@ -114,7 +139,7 @@ namespace nbm
           if (!gridYes.isEmpty ())
             {
               bool any {false};
-              for (auto const& p : gridYes) any = any || gridMatches (p, grid);
+              for (auto const& p : gridYes) any = any || gridShown (p, grid);
               if (!any) return false;
             }
           for (auto const& p : gridNo) if (gridMatches (p, grid)) return false;
@@ -152,22 +177,17 @@ namespace nbm
   }
 
   // IC8TEM-Claude (10/12, voce 114, regola ferma di IC8TEM: i messaggi per me non si nascondono MAI).
-  // La riga e' per me se contiene il mio nominativo (com'era prima) o una parola che, senza <> e senza
-  // prefissi/suffissi, e' il mio nominativo base: «IC8TEM/P» vede anche «K1ABC IC8TEM -10» e «<IC8TEM>».
+  // La riga e' per me se una sua parola, senza <> e senza prefissi/suffissi, e' il mio nominativo base: «IC8TEM/P»
+  // vede anche «K1ABC IC8TEM -10» e «<IC8TEM>». Dal 22/12 (voce 616, revisione) si guardano solo parole intere: a «K1AB»
+  // passavano come sue anche le righe di «K1ABC» e «OK1AB».
   inline bool addressedToMe (QString const& message, QString const& myCall,
                              QString (*baseOf) (QString const&))
   {
-    auto const me = myCall.trimmed ().toUpper ();
-    if (me.isEmpty ()) return false;
-    if (message.toUpper ().contains (me)) return true;
-    auto const myBase = baseOf (me);
+    auto const myBase = baseOf (myCall.trimmed ().toUpper ());
     if (myBase.isEmpty ()) return false;
-    static QRegularExpression const brackets {"[<>]"};
-    for (auto word : message.toUpper ().split (' ', Qt::SkipEmptyParts))
-      {
-        word.remove (brackets);
-        if (!word.isEmpty () && baseOf (word) == myBase) return true;
-      }
+    static QRegularExpression const notCall {"[^A-Z0-9/]+"};   // spazi, <>, «;», «?»
+    for (auto const& word : message.toUpper ().split (notCall, Qt::SkipEmptyParts))
+      if (baseOf (word) == myBase) return true;
     return false;
   }
 
@@ -176,6 +196,69 @@ namespace nbm
                            QString (*baseOf) (QString const&))
   {
     return addressedToMe (message, myCall, baseOf) || involvesCurrentDx (message, dxBaseCalls, baseOf);
+  }
+
+  // IC8TEM-Claude (22/12, voce 561): che cosa si sa di una riga che andrebbe in Frequenza RX
+  struct RxFrequencyLine
+  {
+    bool averaged {false};             // media di piu' periodi: si vede solo in quella finestra
+    bool alwaysShown {false};          // per me o del DX in corso (alwaysShown)
+    bool freeTextInQso {false};        // testo libero con un DX in corso: «TNX 73 GL» non porta nominativi, puo' essere suo
+    bool hiddenByVisibility {false};   // gia' nascosta in Attivita' di banda: gia' lavorati, LoTW, territori...
+    bool hiddenByCqOnly {false};       // «CQ/73» acceso e la riga non e' ne' un CQ ne' un 73
+    bool onlyForPounce {false};        // voce 576: «solo per W&P…», la finestra Filtri non nasconde righe
+  };
+
+  // La riga si nasconde anche in Frequenza RX? Solo se l'operatore lo ha scelto, e solo se un filtro la nasconde in
+  // Attivita' di banda. accepts () = passa la finestra Filtri; si chiede solo se serve. Con «decodifiche» spenta la
+  // finestra Filtri non tocca le decodifiche, quindi nemmeno qui.
+  template<typename Accepts>
+  bool hiddenInRxFrequency (DecodeFilter const& filter, RxFrequencyLine const& line, Accepts accepts)
+  {
+    if (!filter.forRxFrequency || line.averaged || line.alwaysShown || line.freeTextInQso) return false;
+    if (line.hiddenByVisibility || line.hiddenByCqOnly) return true;
+    return filter.hidesLines (line.onlyForPounce) && !accepts ();
+  }
+
+  // IC8TEM-Claude (22/12, voci 599 e 600): uno spot si toglie dall'elenco del cluster? Solo coi Filtri accesi (Bypass li spegne)
+  // e la pillola «cluster». accepts () = passa paesi, quadrati e continenti. Chi non ha un paese (/MM, prefisso nuovo) non e' di
+  // nessun continente: lo toglie «DXCC sconosciuti». alwaysPass () = una parola di «passa sempre», che vince su tutto
+  template<typename Accepts, typename AlwaysPass>
+  bool hidesClusterSpot (DecodeFilter const& filter, bool noCountry, bool hideUnknownDxcc, Accepts accepts, AlwaysPass alwaysPass)
+  {
+    if (!filter.enabled || !filter.forCluster) return false;
+    return ((noCountry && hideUnknownDxcc) || !accepts ()) && !alwaysPass ();
+  }
+
+  // IC8TEM-Claude (22/12, voce 576): dove va una riga che non arriva insieme al suo periodo, cioe' tardiva «(L)» o a
+  // priori confermata dopo. Le stesse regole delle righe normali: prima qui «solo per W&P» non valeva, e una a priori
+  // confermata che chiamava me spariva del tutto se una scelta «Nascondi» la toglieva da Attivita' di banda
+  enum class LineView {Everywhere, RxFrequencyOnly, Nowhere};
+  struct LineFacts
+  {
+    bool keywordRejected {false};      // parole chiave: la riga si scarta (mai le righe alwaysShown, voce 616)
+    bool hiddenByVisibility {false};   // scelte «Nascondi»: gia' lavorati, LoTW, territori...
+    bool hiddenByFilters {false};      // finestra Filtri: DXCC, quadrati, continenti (mai le righe alwaysShown)
+    bool onlyForPounce {false};        // «solo per W&P e CQ: il primo (si vede tutto)»
+    bool alwaysShown {false};          // per me o del DX in corso
+    bool mineOnlyLeft {false};         // per me, ma Frequenza RX non la scrive (mineOnlyLeft)
+  };
+  inline LineView lineView (LineFacts const& line)
+  {
+    if (line.keywordRejected) return LineView::Nowhere;
+    if (line.onlyForPounce) return LineView::Everywhere;
+    if (line.hiddenByFilters) return LineView::Nowhere;
+    if (!line.hiddenByVisibility || line.mineOnlyLeft) return LineView::Everywhere;
+    return line.alwaysShown ? LineView::RxFrequencyOnly : LineView::Nowhere;
+  }
+
+  // IC8TEM-Claude (22/12, voce 576, revisione; regola della voce 114: i messaggi per me non si nascondono MAI): le scelte
+  // «Nascondi» tolgono da Attivita' di banda anche chi chiama me, perche' lo scrive Frequenza RX. Ma quella finestra e'
+  // chiusa mentre il W&P aspetta e con Best S+P armato in FT4 (rightClosed), e non prende un nominativo base fuori dalla
+  // frequenza RX (routedRight falso): allora la riga resta in Attivita' di banda. In Fox le due finestre hanno altri usi
+  inline bool mineOnlyLeft (bool forMe, bool routedRight, bool rightClosed, bool fox)
+  {
+    return forMe && !fox && (rightClosed || !routedRight);
   }
 }
 

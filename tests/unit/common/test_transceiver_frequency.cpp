@@ -5,6 +5,7 @@
 #include <QTimer>
 
 #include "Transceiver/TransceiverBase.hpp"
+#include "Transceiver/NbmRigStateLog.hpp"
 #include "FrequencyAdapter.hpp"
 #include "RadioModePolicy.hpp"
 
@@ -94,6 +95,67 @@ namespace
     void refresh_mode_observation () override {if (mode_refresh) mode_refresh ();}
   };
 
+  // IC8TEM-Claude (22/12, voce 660, IC8TEM: QO-100 e RS-44): segna in ordine quello che arriva alla radio
+  class SatelliteRig final : public TransceiverBase
+  {
+  public:
+    explicit SatelliteRig (logger_type * logger) : TransceiverBase {logger, nullptr} {}
+    using TransceiverBase::satellite_residue;
+    static constexpr unsigned retries = satellite_retries;
+    QStringList log;
+    int refusals = 0;          // quanti cambi di satellite rifiuta ancora
+    bool radio_ptt = false;
+    void poll ()
+    {
+      update_PTT (radio_ptt);
+      frequency_poll_complete ();
+    }
+
+  private:
+    static QString name (MODE m) {return QString::fromLatin1 (QMetaEnum::fromType<MODE> ().valueToKey (m));}
+    int do_start () override
+    {
+      update_rx_frequency (14074000, Basis::Readback);
+      update_mode (USB);
+      return 0;
+    }
+    void do_stop () override {}
+    void do_satellite (Satellite const& now, MODE back) override
+    {
+      log << (now.active ? "entra " + name (now.rx) + ' ' + name (now.tx) : "esce " + name (back));
+      update_rx_frequency (1296000000, Basis::Readback);   // Main e Sub si scambiano da soli
+      if (refusals)
+        {
+          --refusals;
+          throw std::runtime_error {"rifiutato"};
+        }
+      satellite_residue ().tx = now.active ? now.tx : UNK;
+    }
+    void do_frequency (Frequency value, MODE mode, bool) override
+    {
+      log << QStringLiteral ("rx %1 %2").arg (value).arg (name (mode));
+      update_rx_frequency (value);
+      if (UNK != mode) update_mode (mode);
+    }
+    void do_tx_frequency (Frequency value, MODE mode, bool) override
+    {
+      log << QStringLiteral ("tx %1 %2").arg (value).arg (name (satellite_tx_mode (mode)));
+      update_other_frequency (value);
+      update_split (value != 0);
+    }
+    void do_mode (MODE mode) override
+    {
+      log << "modo " + name (mode);
+      update_mode (mode);
+    }
+    void do_ptt (bool value) override
+    {
+      log << (value ? "PTT acceso" : "PTT spento");
+      radio_ptt = value;
+      update_PTT (value);
+    }
+  };
+
   State request (quint64 id, Transceiver::Frequency rx, Transceiver::Frequency tx)
   {
     State state;
@@ -110,7 +172,157 @@ class TestTransceiverFrequency : public QObject
 {
   Q_OBJECT
 
+  // RS-44: discesa in USB, salita in LSB
+  static State rs44 (quint64 id)
+  {
+    auto state = request (id, 435612000, 145993000);
+    state.split (true);
+    state.satellite (true);
+    state.mode (Transceiver::DIG_U);
+    state.tx_mode (Transceiver::DIG_L);
+    return state;
+  }
+
+  // ultimo esito della ricezione e della trasmissione
+  static QVector<Outcome> outcomes (QVector<Result> const& results)
+  {
+    QVector<Outcome> last (2, Outcome::Pending);
+    for (auto const& r : results) last[r.request.path == Path::Tx] = r.outcome;
+    return last;
+  }
+
 private Q_SLOTS:
+  // IC8TEM-Claude (22/12, voce 660, IC8TEM): entrata prima di frequenze e modi, uscita col modo di ricezione e senza split. I
+  // VFO che la radio sposta da sola nel cambio non sono manopole girate dall'operatore
+  void satellite_comes_before_frequencies_and_modes ()
+  {
+    Transceiver::logger_type logger;
+    SatelliteRig rig {&logger};
+    QSignalSpy failures {&rig, &Transceiver::failure};
+    QVector<Result> results;
+    connect (&rig, &Transceiver::frequency_result, &rig, [&] (Result const& r) {results.append (r);});
+    rig.start (1);
+    QSignalSpy observations {&rig, &Transceiver::frequency_observation};
+    auto state = rs44 (10);
+    rig.set (state, 2);
+    QCOMPARE (rig.log, (QStringList {"entra DIG_U DIG_L", "rx 435612000 DIG_U", "tx 145993000 DIG_L"}));
+    QCOMPARE (outcomes (results), (QVector<Outcome> {Outcome::Established, Outcome::Established}));
+    for (auto const& o : observations)
+      QVERIFY (Transceiver::Frequency {1296000000} != qvariant_cast<Evidence> (o.at (0)).value);
+
+    rig.log.clear ();
+    state = request (20, 435611990, 145993010);          // Doppler: solo le frequenze
+    state.split (true);
+    state.satellite (true);
+    state.tx_mode (Transceiver::DIG_L);
+    rig.set (state, 3);
+    QCOMPARE (rig.log, (QStringList {"rx 435611990 UNK", "tx 145993010 DIG_L"}));
+
+    rig.log.clear ();
+    observations.clear ();
+    State away;                                          // fuori dal satellite, split «Nessuno»
+    away.online (true);
+    away.frequency (14074000);
+    away.mode (Transceiver::DIG_U);
+    away.frequency_request ({1, 30, Path::Rx, 14074000});
+    rig.set (away, 4);
+    QCOMPARE (rig.log, (QStringList {"esce DIG_U", "tx 0 UNK", "rx 14074000 DIG_U"}));
+    QVERIFY (!rig.state ().split ());
+    QVERIFY (!rig.satellite_residue ().active);
+    for (auto const& o : observations)
+      QVERIFY (Transceiver::Frequency {1296000000} != qvariant_cast<Evidence> (o.at (0)).value);
+    QCOMPARE (failures.size (), 0);
+  }
+
+  // Modo «Nessuno»: all'uscita torna il modo che la radio aveva prima del satellite
+  void leaving_a_satellite_restores_the_mode_of_the_radio ()
+  {
+    Transceiver::logger_type logger;
+    SatelliteRig rig {&logger};
+    rig.start (1);
+    rig.set (rs44 (10), 2);
+    rig.log.clear ();
+    State away;
+    away.online (true);
+    away.frequency (14074000);
+    rig.set (away, 3);
+    QCOMPARE (rig.log, (QStringList {"esce USB", "modo USB", "tx 0 UNK", "rx 14074000 UNK"}));
+  }
+
+  // Mai mentre la radio trasmette, anche se il PTT acceso lo legge soltanto (coda dell'IC-9700, voce 538)
+  void satellite_never_changes_while_transmitting ()
+  {
+    Transceiver::logger_type logger;
+    SatelliteRig rig {&logger};
+    QVector<Result> results;
+    connect (&rig, &Transceiver::frequency_result, &rig, [&] (Result const& r) {results.append (r);});
+    rig.start (1);
+    rig.radio_ptt = true;
+    rig.poll ();
+    rig.set (rs44 (10), 2);
+    QVERIFY (rig.log.isEmpty ());
+    QCOMPARE (outcomes (results), (QVector<Outcome> {Outcome::Deferred, Outcome::Deferred}));
+    rig.poll ();
+    QVERIFY (rig.log.isEmpty ());
+    rig.radio_ptt = false;
+    rig.poll ();
+    QCOMPARE (rig.log, (QStringList {"entra DIG_U DIG_L", "modo DIG_U"}));
+    results.clear ();
+    auto again = rs44 (20);                               // Configuration rimanda le frequenze
+    again.mode (Transceiver::UNK);
+    rig.set (again, 3);
+    QCOMPARE (rig.log.mid (2), (QStringList {"rx 435612000 UNK", "tx 145993000 DIG_L"}));
+    QCOMPARE (outcomes (results), (QVector<Outcome> {Outcome::Established, Outcome::Established}));
+  }
+
+  // La radio rifiuta: si riprova a ogni lettura e le frequenze aspettano, poi si va avanti. Il CAT non si chiude mai
+  void refused_satellite_is_retried_and_never_closes_the_radio_data ()
+  {
+    QTest::addColumn<int> ("refusals");
+    QTest::newRow ("accetta alla terza") << 2;
+    QTest::newRow ("non accetta mai") << 1000;
+  }
+  void refused_satellite_is_retried_and_never_closes_the_radio ()
+  {
+    QFETCH (int, refusals);
+    Transceiver::logger_type logger;
+    SatelliteRig rig {&logger};
+    QSignalSpy failures {&rig, &Transceiver::failure};
+    QVector<Result> results;
+    connect (&rig, &Transceiver::frequency_result, &rig, [&] (Result const& r) {results.append (r);});
+    rig.start (1);
+    rig.refusals = refusals;
+    rig.set (rs44 (10), 2);
+    QCOMPARE (rig.log, QStringList {"entra DIG_U DIG_L"});
+    QCOMPARE (outcomes (results), (QVector<Outcome> {Outcome::Deferred, Outcome::Deferred}));
+    for (int i = 0; i < 10; ++i) rig.poll ();
+    QCOMPARE (rig.log.count ("entra DIG_U DIG_L"), qMin (refusals + 1, int (SatelliteRig::retries)));
+    QCOMPARE (rig.log.last (), QString {"modo DIG_U"});
+    results.clear ();
+    rig.log.clear ();
+    rig.set (rs44 (20), 3);
+    QCOMPARE (rig.log, (QStringList {"rx 435612000 DIG_U", "tx 145993000 DIG_L"}));
+    QCOMPARE (outcomes (results), (QVector<Outcome> {Outcome::Established, Outcome::Established}));
+    QCOMPARE (failures.size (), 0);
+  }
+
+  void without_a_satellite_nothing_is_added ()
+  {
+    Transceiver::logger_type logger;
+    SatelliteRig rig {&logger};
+    rig.start (1);
+    auto state = request (10, 14074000, 14075000);
+    state.split (true);
+    state.mode (Transceiver::DIG_U);
+    state.tx_mode (Transceiver::DIG_L);                  // senza satellite non conta
+    rig.set (state, 2);
+    rig.poll ();
+    QCOMPARE (rig.log, (QStringList {"rx 14074000 DIG_U", "tx 14075000 DIG_U"}));
+    QVERIFY (!rig.satellite_residue ().active);
+    rig.stop ();
+    QVERIFY (rig.log.filter ("esce").isEmpty ());
+  }
+
   void mode_preparation_is_not_lost_when_audio_changes ()
   {
     Transceiver::logger_type logger;
@@ -1109,6 +1321,112 @@ private Q_SLOTS:
     rig.set (state, 2);
     QCOMPARE (rig.tx_commands, 0);
     QCOMPARE (rig.ptt_on_commands, 1);
+  }
+
+  // IC8TEM-Claude (22/12, voce 522, dal registro di IW2DNI del 19/12): la riga dello stato della radio nel registro
+  // verboso, a ogni cambio vero e non a ogni lettura degli strumenti
+  void state_line_only_when_something_changes ()
+  {
+    nbm::RigStateLog log;
+    State s;
+    s.online (true);
+    s.frequency (14074000);
+    s.mode (Transceiver::DIG_U);
+    QVERIFY (log.worthALine (s, 1, false));    // la prima sempre
+    QVERIFY (!log.worthALine (s, 1, false));   // uguale
+    s.level (-73);
+    QVERIFY (!log.worthALine (s, 1, false));   // S-meter
+    QVERIFY (log.worthALine (s, 2, false));    // un comando ha risposto
+    std::function<void ()> const changes[] {
+      [&s] {s.frequency (14074100);}, [&s] {s.tx_frequency (14075000);}, [&s] {s.split (true);},
+      [&s] {s.mode (Transceiver::USB);}, [&s] {s.tune (true);}, [&s] {s.tune (false);}, [&s] {s.ptt (true);},
+      [&s] {s.ptt (false);}, [&s] {s.online (false);}, [&s] {s.online (true);}};
+    int n = 0;
+    for (auto const& change : changes)
+      {
+        change ();
+        QVERIFY2 (log.worthALine (s, 2, true), qPrintable (QString::number (n)));
+        QVERIFY2 (!log.worthALine (s, 2, true), qPrintable (QString::number (n)));
+        ++n;
+      }
+  }
+
+  void meters_go_in_one_line_when_the_transmission_ends ()
+  {
+    nbm::RigStateLog log;
+    State s;
+    s.online (true);
+    // radio che non da' misure: niente riga a fine TX
+    s.ptt (true);
+    QVERIFY (log.worthALine (s, 1, true));
+    s.ptt (false);
+    QVERIFY (log.worthALine (s, 1, false));
+    QCOMPARE (log.finishedTx (), QString {});
+
+    s.ptt (true);
+    QVERIFY (log.worthALine (s, 1, true));
+    QCOMPARE (log.finishedTx (), QString {});
+    // potenza (mW), ROS (centesimi), ALC (millesimi): dalle letture vere, con la portante che sale e scende
+    unsigned const readings[][3] {{40000, 110, 200}, {98000, 130, 400}, {96000, 120, 300}, {0, 0, 0}};
+    for (auto const& r : readings)
+      {
+        s.power (r[0]);
+        s.swr (r[1]);
+        s.alc (r[2]);
+        QCOMPARE (log.worthALine (s, 1, true), !r[0]);   // potenza caduta a zero: riga con l'ora
+        QCOMPARE (log.finishedTx (), QString {});
+      }
+    s.ptt (false);
+    QVERIFY (log.worthALine (s, 1, false));
+    QCOMPARE (log.finishedTx (), QStringLiteral ("TX finita: potenza media 78.0 W, massima 98.0 W; ROS medio 1.20, massimo 1.30; "
+                                                 "ALC medio 30%, massimo 40%; 5 letture"));
+    QCOMPARE (log.finishedTx (), QString {});   // una volta sola
+
+    // PTT letto acceso dopo la fine (IC-9700) o premuto a mano: niente misure, non e' una TX a 0 W
+    s.ptt (true);
+    QVERIFY (log.worthALine (s, 1, false));
+    s.ptt (false);
+    QVERIFY (log.worthALine (s, 1, false));
+    QCOMPARE (log.finishedTx (), QString {});
+
+    // TX fermata prima della prima lettura: c'e' solo l'eco del PTT, della potenza non si sa niente
+    s.ptt (true);
+    QVERIFY (log.worthALine (s, 1, true));
+    s.ptt (false);
+    QVERIFY (log.worthALine (s, 1, false));
+    QCOMPARE (log.finishedTx (), QString {});
+
+    // la TX dopo riparte da zero; la radio le misure le da', quindi una TX chiesta e uscita a 0 W si vede
+    s.ptt (true);
+    QVERIFY (log.worthALine (s, 1, true));
+    QVERIFY (!log.worthALine (s, 1, true));
+    s.ptt (false);
+    QVERIFY (log.worthALine (s, 1, false));
+    QCOMPARE (log.finishedTx (), QStringLiteral ("TX finita: potenza media 0.0 W, massima 0.0 W; 2 letture"));
+  }
+
+  // il CAT cade in TX (rientro di RF): lo stato col PTT spento non arriva mai, le misure prima del guasto si scrivono li'
+  void meters_are_kept_when_the_radio_drops ()
+  {
+    nbm::RigStateLog log;
+    State s;
+    s.online (true);
+    s.ptt (true);
+    s.power (50000);
+    s.swr (290);
+    log.worthALine (s, 1, true);
+    QCOMPARE (log.closed (), QStringLiteral ("TX finita: potenza media 50.0 W, massima 50.0 W; ROS medio 2.90, massimo 2.90; 1 letture"));
+    QCOMPARE (log.closed (), QString {});
+    // radio riaperta, o un'altra che non da' misure: si riparte da capo
+    State other;
+    other.online (true);
+    QVERIFY (log.worthALine (other, 1, false));
+    QCOMPARE (log.finishedTx (), QString {});
+    other.ptt (true);
+    log.worthALine (other, 1, true);
+    other.ptt (false);
+    log.worthALine (other, 1, false);
+    QCOMPARE (log.finishedTx (), QString {});
   }
 };
 

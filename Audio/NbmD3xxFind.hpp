@@ -84,7 +84,7 @@ namespace nbm
 
     // il campo si guarda sul disco come cartella solo se puo' esserlo: un .wav della sorgente «file», un indirizzo con
     // opzioni («host:porta gain=30») e i percorsi di rete \\server\... no (QFileInfo::isDir su un server spento si
-    // ferma per secondi, e qui siamo nel thread dell'audio)
+    // ferma per secondi, e intanto la radio non si apre)
     inline bool mayBeDir (QString const& u)
     {
       return !u.isEmpty () && !u.contains (QLatin1Char ('=')) && !u.startsWith (QStringLiteral ("\\\\")) && !u.startsWith (QStringLiteral ("//"))
@@ -183,6 +183,83 @@ namespace nbm
           else e += QStringLiteral (", caricata");
         }
       return QStringLiteral ("FTD3XX: %1 -> %2").arg (QDir::toNativeSeparators (t.path), e);
+    }
+
+    // IC8TEM-Claude (22/12, voce 557, note di IK0NHT: «verifica prima quale driver è associato a 0c26:0029»): driver che
+    // Windows ha dato alla porta [USB 2] dell'IC-7610, dal nome del servizio (FTDIBUS3 = D3XX classico del pacchetto
+    // Icom, WINUSB = driver WinUSB). «usbccgp» e' il contenitore di Windows per i dispositivi a piu' interfacce: non conta
+    enum class UsbDriver {Unknown, NotSeen, NoDriver, D3xx, WinUsb, Other};
+
+    inline UsbDriver usbDriverOf (bool present, QStringList const& services)
+    {
+      if (!present) return UsbDriver::NotSeen;
+      bool winUsb = false, other = false;
+      for (auto const& s : services)
+        {
+          if (s.startsWith (QStringLiteral ("ftdibus3"), Qt::CaseInsensitive)) return UsbDriver::D3xx;
+          if (!s.compare (QStringLiteral ("winusb"), Qt::CaseInsensitive)) winUsb = true;
+          else if (!s.isEmpty () && s.compare (QStringLiteral ("usbccgp"), Qt::CaseInsensitive)) other = true;
+        }
+      return winUsb ? UsbDriver::WinUsb : other ? UsbDriver::Other : UsbDriver::NoDriver;
+    }
+
+    // IC8TEM-Claude (22/12, voce 596, controllo incrociato con la 413): I/Q aperto con la radio ancora spenta (NBMODES la
+    // accende dopo). La DLL caricata allora puo' non essere quella del driver che Windows da' alla radio appena arriva: la
+    // classica non vede una radio WinUSB e la FTD3XXWU non vede una radio col driver FTDIBUS3. Mentre si aspetta:
+    enum class WaitStep {Keep, LoadWu, ClassicMissing};
+    inline WaitStep waitStep (UsbDriver d, bool usingWu)
+    {
+      if (d == UsbDriver::WinUsb && !usingWu) return WaitStep::LoadWu;
+      if (d == UsbDriver::D3xx && usingWu) return WaitStep::ClassicMissing;
+      return WaitStep::Keep;
+    }
+
+    // riga di registro
+    inline QString usbDriverLine (UsbDriver d, QString const& services)
+    {
+      QString e;
+      switch (d)
+        {
+        case UsbDriver::Unknown: e = QStringLiteral ("elenco USB di Windows non leggibile"); break;
+        case UsbDriver::NotSeen: e = QStringLiteral ("Windows non la vede (radio spenta o cavo staccato?)"); break;
+        case UsbDriver::NoDriver: e = QStringLiteral ("Windows la vede ma non ha un driver"); break;
+        case UsbDriver::D3xx: e = QStringLiteral ("driver D3XX classico (serve la FTD3XX.dll)"); break;
+        case UsbDriver::WinUsb: e = QStringLiteral ("driver WinUSB (serve la FTD3XXWU.dll)"); break;
+        case UsbDriver::Other: e = QStringLiteral ("driver non riconosciuto"); break;
+        }
+      return QStringLiteral ("IC-7610 diretto: porta [USB 2] (USB 0c26:0029): %1%2").arg (e, services.isEmpty () ? QString {} : QStringLiteral (" [%1]").arg (services));
+    }
+
+    // messaggio per l'operatore quando la DLL c'e' ma non elenca nessun dispositivo
+    inline QString noDeviceMessage (UsbDriver d)
+    {
+      if (d == UsbDriver::NotSeen)
+        return QCoreApplication::translate ("nbm::SdrAudioInput", "Windows does not see the IC-7610 on the [USB 2] port: turn the radio on and connect its [USB 2] port directly to a USB 3 port of the PC, without a hub.");
+      if (d == UsbDriver::NoDriver)
+        return QCoreApplication::translate ("nbm::SdrAudioInput", "Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.");
+      return QCoreApplication::translate ("nbm::SdrAudioInput", "no D3XX device: is the IC-7610 connected to the [USB 2] port with a USB 3 cable?");
+    }
+
+    // IC8TEM-Claude (22/12, voce 557): Linux e macOS. Prima «File o DLL» non si guardava, la .dylib di macOS non si trovava
+    // mai col percorso intero e senza libreria si consigliava il pacchetto Icom, che e' solo per Windows.
+    // userPath conta solo se e' un file libftd3xx* o una cartella (la casella e' la stessa delle altre sorgenti)
+    inline QStringList unixCandidates (QString const& userPath, QString const& appDir, bool mac)
+    {
+      QStringList out;
+      QString const file = mac ? QStringLiteral ("libftd3xx.dylib") : QStringLiteral ("libftd3xx.so");
+      auto const user = cleanUserPath (userPath);
+      if (QFileInfo {user}.fileName ().startsWith (QStringLiteral ("libftd3xx"), Qt::CaseInsensitive)) out << user;
+      else if (mayBeDir (user) && QFileInfo {user}.isDir ()) out << QDir::cleanPath (user) + QLatin1Char ('/') + file;
+      out << QStringLiteral ("ftd3xx") << QStringLiteral ("/usr/local/lib/") + file;
+      if (mac) out << QStringLiteral ("/opt/homebrew/lib/") + file;
+      else out << QStringLiteral ("/usr/lib/") + file << appDir + QStringLiteral ("/../lib/") + file;
+      return out;
+    }
+
+    inline QString unixMissingMessage (bool mac)
+    {
+      return QCoreApplication::translate ("nbm::SdrAudioInput", "FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.")
+        .arg (mac ? QStringLiteral ("libftd3xx.dylib") : QStringLiteral ("libftd3xx.so"));
     }
 
     // messaggio per l'operatore quando nessuna DLL va bene (inglese, tradotto con il contesto nbm::SdrAudioInput)

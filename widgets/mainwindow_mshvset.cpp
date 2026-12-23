@@ -5,6 +5,7 @@
 // Qui solo il collegamento con la finestra principale; le decisioni stanno in NbmMshvSettings.hpp (test_nbm_mshv_settings).
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
+#include "widgets/NbmSafeResult.hpp"   // IC8TEM-Claude (20/12, voce 551)
 
 #include <algorithm>
 
@@ -383,7 +384,7 @@ void MainWindow::nbmLogDailyCopy ()
   auto * watcher = new QFutureWatcher<NbmLogCopyResult> {this};
   connect (watcher, &QFutureWatcher<NbmLogCopyResult>::finished, this, [watcher, day] {
       nbmLogCopyBusy = false;
-      auto const r = watcher->result ();
+      auto const r = nbm::safeResult (*watcher, NbmLogCopyResult {}, "Copia giornaliera del log");   // voce 551
       for (auto const& w : r.shrunk)
         LOG_WARN ("Copia giornaliera: " << w << ": copia tenuta, controlla il log");
       if (r.copied) LOG_DEBUG ("Copia giornaliera del log in log-copies/" << day << " (" << r.copied << " file)");
@@ -439,7 +440,7 @@ void MainWindow::nbmSettingsImport ()
   // IC8TEM-Claude (17/12, voce 483, IU8MHG: il 16/12 aveva importato da qui il suo WSJT-X.ini con StartFreq=500 e
   // lo spettro e la decodifica partivano da 500 Hz senza che lo sapesse): se il file porta un inizio sopra 0 si dice
   QString question = tr ("%1 values will be applied at the next start of NBMODES (passwords, window positions, "
-                         "other configurations, folders, radio ports, sound cards, call and locator are not "
+                         "other profiles, folders, radio ports, sound cards, call and locator are not "
                          "touched). Continue?").arg (values.size ());
   int const startHz = nbm::importSpectrum::startHz (values);
   if (startHz && m_settings->value (nbm::importSpectrum::key (), 0).toInt () != startHz)
@@ -493,7 +494,7 @@ void MainWindow::nbmPowerWarnFeed (Transceiver::TransceiverState const& s)
   else if (k == nbm::mshvset::PowerWarn::LowPower)
     {
       LOG_WARN ("Avviso potenza: " << s.power () / 1000. << " W contro " << m_nbmLastTxPeakMw / 1000. << " W della TX prima");
-      statusBar ()->showMessage (tr ("Power %1 W, under half of the last transmission (%2 W): check antenna and cables")
+      nbmRefuse (tr ("Power %1 W, under half of the last transmission (%2 W): check antenna and cables")
                                    .arg (s.power () / 1000., 0, 'f', 0).arg (m_nbmLastTxPeakMw / 1000., 0, 'f', 0), 15000);
     }
 }

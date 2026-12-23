@@ -52,7 +52,7 @@ SuggestedFrequenciesDialog::SuggestedFrequenciesDialog (
   QSet<int> modes_seen;
   for (auto const& item : catalog_)
     {
-      bands_seen.insert (bands_.find (item.frequency_));
+      bands_seen.insert (bands_.findListed (item.frequency_));
       if (item.mode_ != Modes::ALL) modes_seen.insert (item.mode_);
     }
   auto band_names = bands_seen.values ();
@@ -183,7 +183,7 @@ void SuggestedFrequenciesDialog::refresh ()
   for (int index = 0; index < catalog_.size (); ++index)
     {
       auto const& item = catalog_.at (index);
-      auto const band = bands_.find (item.frequency_);
+      auto const band = bands_.findListed (item.frequency_);
       auto const present = FrequencySuggestions::is_present (item, working_);
       auto const is_new = new_keys_.contains (FrequencySuggestions::key (item));
       if (selected_only_->isChecked ())

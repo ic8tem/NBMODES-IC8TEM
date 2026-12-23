@@ -64,6 +64,8 @@ private Q_SLOTS:
   void mode_names_are_normalized ();
   void eligibility_filters ();
   void selection_uses_eligible_frequencies ();
+  void rs44_row_is_not_70cm_data ();
+  void rs44_row_is_not_70cm ();
 };
 
 void TestFrequencyList::json_round_trip_data ()
@@ -292,6 +294,42 @@ void TestFrequencyList::selection_uses_eligible_frequencies ()
             Radio::Frequency {14080000});
   QCOMPARE (model.best_working_frequency (Radio::Frequency {7074000}), -1);
   QCOMPARE (model.best_working_frequency (QString {"40m"}), -1);
+}
+
+// IC8TEM-Claude (22/12, voce 660, IC8TEM: RS-44): la riga 435,612 di serie c'e' anche a banda spenta, perche' nella vista JTDX la banda
+// si sceglie solo dall'elenco. Chi va sui 70 cm in un modo senza righe sue (FT4) non deve trovarsi sul satellite
+void TestFrequencyList::rs44_row_is_not_70cm_data ()
+{
+  QTest::addColumn<bool> ("on");
+  QTest::newRow ("banda RS-44 spenta") << false;
+  QTest::newRow ("banda RS-44 accesa") << true;
+}
+
+void TestFrequencyList::rs44_row_is_not_70cm ()
+{
+  QFETCH (bool, on);
+  struct Restore {bool was {Bands::rs44 ()}; ~Restore () {Bands::rs44 (was);}} const restore;
+  Bands::rs44 (on);
+  Bands bands;
+  WorkingFrequencies model {&bands};
+  model.frequency_list (WorkingFrequencies::default_items ());
+  model.filter (IARURegions::R1, Modes::FT4, true);
+  auto const satellite = Radio::Frequency {435612000};
+  QCOMPARE (visible_frequencies (model).count (satellite), 1);
+  QVERIFY (selected_frequency (model, model.best_working_frequency (Radio::Frequency {432174000})) != satellite);
+  QVERIFY (selected_frequency (model, model.best_working_frequency (QString {"70cm"})) != satellite);
+  QCOMPARE (selected_frequency (model, model.best_working_frequency (QString {"RS-44"})), satellite);
+  if (on) QCOMPARE (selected_frequency (model, model.best_working_frequency (satellite)), satellite);
+  // nella tendina si legge RS-44, non 70cm
+  QString text;
+  for (int row = 0; row < model.rowCount (); ++row)
+    if (satellite == selected_frequency (model, row))
+      text = model.index (row, WorkingFrequencies::frequency_mhz_column).data ().toString ();
+  QVERIFY2 (text.contains ("(RS-44)"), qPrintable (text));
+  // le rotazioni delle bande la propongono solo a chi la usa
+  QCOMPARE (model.all_bands (IARURegions::R1, Modes::FT4).contains ("RS-44"), on);
+  QVERIFY (!model.all_bands (IARURegions::R1, Modes::FT4).contains ("70cm"));
+  QVERIFY (model.all_bands (IARURegions::R1, Modes::FT8).contains ("70cm"));
 }
 
 QTEST_GUILESS_MAIN (TestFrequencyList)

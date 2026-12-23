@@ -69,6 +69,7 @@ set (wsjt_qt_CXXSRCS
   widgets/NbmSettingsSearch.cpp  # ricerca, voci 232-233): altrimenti i test che collegano wsjt_qt non si collegano
   widgets/NbmCpuLoadPage.cpp     # IC8TEM-Claude (19/12, voce 531, IT9SVJ): linguetta «CPU LOAD» di Configuration, nella libreria
   widgets/NbmCpuLoadCatalog.cpp  # come la scheda Varie; catalogo delle opzioni e dei carichi (provato da test_nbm_cpu_load)
+  widgets/NbmCfgMore.cpp         # IC8TEM-Claude (20/12, voce 526): impostazioni NBMODES nelle linguette di WSJT-X, nella libreria
   SampleDownloader.cpp
   SampleDownloader/DirectoryDelegate.cpp
   SampleDownloader/Directory.cpp
@@ -88,6 +89,8 @@ set (wsjt_qt_CXXSRCS
   widgets/NbmQo100Page.cpp
   widgets/NbmDxccAlert.cpp
   widgets/NbmListenBlock.cpp
+  widgets/NbmNotices.cpp
+  widgets/mainwindow_v581.cpp
   logbook/logbook.cpp
   logbook/AdifQso.cpp
   logbook/EmeCabrillo.cpp
@@ -120,6 +123,7 @@ set (wsjt_qt_CXXSRCS
   models/CabrilloLog.cpp
   logbook/AD1CCty.cpp
   logbook/WorkedBefore.cpp
+  logbook/NbmOtherAdif.cpp   # IC8TEM-Claude (22/12, voce 560): ADIF di un altro programma per il «gia' lavorato»
   logbook/Multiplier.cpp
   Network/NetworkAccessManager.cpp
   widgets/LazyFillComboBox.cpp
@@ -197,9 +201,12 @@ set (wsjtx_CXXSRCS
   Audio/soundout.cpp
   Audio/soundin.cpp
   Audio/NbmSdrInput.cpp
+  Audio/NbmIqSources.hpp   # voce 705: nomi delle sorgenti SDR; qui perche' lupdate li trovi
   Audio/NbmSmartBlanker.cpp
   Audio/NbmSdrExtIo.cpp
+  Audio/NbmSdrExtIoBridge.cpp
   Audio/NbmSdrPlay.cpp
+  Audio/NbmSdrWorker.hpp   # voce 707: ha una frase da tradurre; qui perche' lupdate la trovi
   Audio/NbmSdrTci.cpp
   Audio/NbmTciIq.cpp
   Audio/NbmSdrAngel.cpp
@@ -299,6 +306,8 @@ set (wsjtx_CXXSRCS
   widgets/NbmTropoAlert.cpp
   widgets/NbmRotator.cpp
   widgets/NbmStationWindow.cpp     # IC8TEM-Claude (16/12, voce 428): finestra «Stazione»
+  widgets/NbmMap65Window.cpp       # IC8TEM-Claude (22/12, voce 565): finestra MAP65 e QMAP
+  widgets/NbmIqPrograms.cpp        # IC8TEM-Claude (22/12, voci 639-641): i due programmi visti da NBMODES
   widgets/NbmLogUpload.cpp
   widgets/NbmWavelogQueue.cpp
   widgets/NbmTelegram.cpp          # IC8TEM-Claude (11/12, voce 34 seguito)
@@ -345,6 +354,9 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_decodium.cpp
   widgets/NbmQo100View.cpp
   widgets/mainwindow_qo100.cpp
+  widgets/mainwindow_satelliti.cpp
+  widgets/mainwindow_rs44.cpp
+  widgets/NbmSatElements.cpp
   widgets/mainwindow_modes.cpp
   widgets/mainwindow_jtty.cpp
   widgets/mainwindow_jtty_receive.cpp
@@ -364,6 +376,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_v450.cpp   # IC8TEM-Claude (16/12, voce 450, IV3DXW): doppio ascolto misurabile, freno dei ricevitori lontani
   widgets/mainwindow_v497.cpp   # IC8TEM-Claude (18/12, voce 497): memoria della x86, modo della radio, ALL.TXT mensile, QSO doppi
   widgets/mainwindow_v496.cpp   # IC8TEM-Claude (18/12, voce 496): decoder riavviato da solo, ADIF di riserva, finestre sullo schermo
+  widgets/mainwindow_v526.cpp   # IC8TEM-Claude (20/12, voce 526): menu allineati alle impostazioni NBMODES nelle linguette di WSJT-X
   widgets/mainwindow_v499.cpp   # IC8TEM-Claude (18/12, voce 499): comportamenti anomali, quarto giro
   widgets/mainwindow_v524.cpp   # IC8TEM-Claude (19/12, voce 524): scheda Multi Answer nascondibile, pillola «MA accesa»
   widgets/mainwindow_v529.cpp   # IC8TEM-Claude (19/12, voce 529, IZ8EDJ): CQ selettivo in FT8/FT4 in tutte le viste
@@ -379,6 +392,10 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_nbmmenus.cpp
   widgets/mainwindow_nbmlisten.cpp   # voce 410
   widgets/mainwindow_v528.cpp   # voce 528: vista 1024 essenziale FT8
+  widgets/mainwindow_v583.cpp   # voce 583: prova della vista compatta con la finestra bassa
+  widgets/mainwindow_v678.cpp   # voce 678: prova della larghezza salvata di Attivita' di banda
+  widgets/mainwindow_v655.cpp   # voci 655-658 (CE3SX): Pulisci DX, Tx1 saltato
+  widgets/mainwindow_v655check.cpp   # voci 655-658: prove senza schermo
   widgets/mainwindow_waitpounce.cpp
   widgets/mainwindow_multianswer.cpp
   widgets/mainwindow_txmacros.cpp
@@ -388,6 +405,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_txswitch.cpp
   widgets/NbmImport.cpp
   widgets/NbmSettingsImport.cpp
+  widgets/NbmOtherAdifDialog.cpp   # IC8TEM-Claude (22/12, voce 560)
   widgets/mainwindow_show_messages.cpp
   widgets/mainwindow_anomalie.cpp
   widgets/mainwindow_arrl_digi.cpp
@@ -500,6 +518,7 @@ set (wsjt_FSRCS
   lib/q65_codec.f90
   lib/qra/q65/q65_callers.F90
   lib/qra/q65/q65.f90
+  lib/qra/q65/q65_windows.f90
   lib/q65_decode.f90
   lib/q65_host_support.f90
   lib/readwav.f90
@@ -895,6 +914,7 @@ set (qra_CSRCS
   lib/qra/q65/qra15_65_64_irr_e23.c
   lib/qra/q65/q65.c
   lib/qra/q65/q65_subs.c
+  lib/qra/q65/q65_window_plan.c
   )
 
 set (wsjt_CSRCS

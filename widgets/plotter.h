@@ -96,12 +96,17 @@ public:
   void setColours(QVector<QColor> const& cl);
   void setTimestamp(int n);
   void setBars(bool b);
+  void setBarsOnTop (bool on);   // IC8TEM-Claude (22/12, voce 657, CE3SX): linee RX e TX solo in alto
   void showFreq(bool b);
   void setFlatten(bool b1, bool b2);
   void setTol(int n);
   // IC8TEM-Claude (11/12, voce 178, proposta FSK441 15): finestra DF vera del decoder MSHV (FSK441: toni 882-2205 Hz
   // ±400 Hz) al posto di quella F Tol di MSK144; lowHz = highHz = 0 la toglie
   void setNbmMsWindow (int lowHz, int highHz, QString const& caption);
+  // IC8TEM-Claude (22/12, voce 564, bozzetto Spettro approvato): Q65, FTOL multiplo. Finestre strette tratteggiate sulla
+  // frequenza RX (il plotter la sa gia') e su quelle dei chiamanti del Pile-up, larghe ±halfHz piu' il segnale, al
+  // posto di quella F Tol; halfHz = 0 le toglie. Ridisegna solo se qualcosa e' cambiato
+  void setNbmQ65Windows (QVector<int> const& callerHz, int halfHz, QString const& caption);
   void setSuperFox(bool b);
   void setSuperHound(bool b);
   void setRxBand(QString band);
@@ -173,6 +178,7 @@ private:
   // solo i dati (plotsave_, maschera, contatori) e salta il disegno; alla ricomparsa la cascata si rifa' una volta
   bool nbmHidden () const;
   void nbmRebuildAfterHidden (bool redraw2D);
+  void nbmReplot2DEnd ();   // voce 550: copia dello strato dello spettro una volta alla fine del rifacimento
   bool m_nbmHiddenByEvent {true};    // ultimo evento ricevuto: hideEvent (o mai mostrato) = true, showEvent = false
   bool m_nbmNeedRebuild {false};     // righe saltate (o drawSavedWaterfall rimandato) mentre era nascosta
   int m_nbmSkippedRows {0};          // righe nuove saltate da nascosta (revisione: se ne rifanno solo queste)
@@ -208,6 +214,7 @@ private:
   bool    m_bSuperFox=false;
   bool    m_bSuperHound=false;
   bool	  m_bars;
+  bool    m_barsOnTop {false};
   bool    m_freq=false;
   float   m_pdB=0.0;
   float   m_vpixperdiv;
@@ -304,6 +311,9 @@ private:
   qint32  m_tol;
   int m_nbmMsLowHz {0}, m_nbmMsHighHz {0};   // voce 178
   QString m_nbmMsCaption;
+  QVector<int> m_nbmQ65CallerHz;   // voce 564
+  int m_nbmQ65HalfHz {0};
+  QString m_nbmQ65Caption;
   qint32  m_lastMouseX;
   qint32  m_lastPaintedX;
   qint32  m_j;

@@ -38,16 +38,18 @@ contains
     type(attempt_request) :: request
 
     ! Additions can fit in existing padding: two bytes in JT65/Q65/JT4.
-    call check_size(c_sizeof(request%ft8),236_c_size_t,'ft8')
+    call check_size(c_sizeof(request%ft8),240_c_size_t,'ft8')
     call check_size(c_sizeof(request%ft4),56_c_size_t,'ft4')
     call check_size(c_sizeof(request%jt9),32_c_size_t,'jt9')
     ! IC8TEM-Claude (12/12): 108 dalla voce MSHV 233 (max_decodes in engine_jt65_options e decoder_jt65_options, 1.9.0)
     call check_size(c_sizeof(request%jt65),108_c_size_t,'jt65')
-    call check_size(c_sizeof(request%q65),104_c_size_t,'q65')
+    ! IC8TEM-Claude (22/12, voce 564): 112 con windows e window_budget_ms (engine_q65_options e decoder_q65_options)
+    call check_size(c_sizeof(request%q65),112_c_size_t,'q65')
     call check_size(c_sizeof(request%fst4),80_c_size_t,'fst4')
     call check_size(c_sizeof(request%jt4),68_c_size_t,'jt4')
     call check_size(c_sizeof(request%wspr),20_c_size_t,'wspr')
-    call check_size(c_sizeof(request),736_c_size_t,'attempt_request')
+    ! IC8TEM-Claude (22/12): 752 = 736 + 4 di ft8 (voce 577) + 8 di q65 (voce 564), arrotondato a 8
+    call check_size(c_sizeof(request),752_c_size_t,'attempt_request')
   end subroutine check_request_layout
 
   subroutine check_size(actual,expected,name)
@@ -98,6 +100,8 @@ contains
         options%ndepth=3
         options%nrxfreq=1000
         if(period==60.d0) options%nsubmode=3
+        if(period==30.d0) options%nexp_decode=7+128+768                  ! voce 564: qui il blanker, non le finestre
+        if(period==60.d0) options%nexp_decode=ior(ishft(1,16),ishft(32,17))   ! finestre strette, al massimo 3,2 s
       case(240)
         options%ndepth=3
         options%nrxfreq=1331
@@ -226,6 +230,13 @@ contains
       call check(actual%q65%pileup == expected%q65%pileup, 'q65%pileup')
       call check(actual%q65%ap_cq_only == expected%q65%ap_cq_only, 'q65%ap_cq_only')
       call check(actual%q65%now_seconds == expected%q65%now_seconds, 'q65%now_seconds')
+      call check(actual%q65%windows == expected%q65%windows, 'q65%windows')
+      call check(actual%q65%window_budget_ms == expected%q65%window_budget_ms, 'q65%window_budget_ms')
+      if(variant==2.and.period==60.d0) then
+        call check(actual%q65%windows==1.and.actual%q65%window_budget_ms==3200, 'finestre strette del Q65')
+      else
+        call check(actual%q65%windows==0.and.actual%q65%window_budget_ms==0, 'finestre strette del Q65 spente')
+      endif
       call check(all(actual%q65%mycall == expected%q65%mycall), 'q65%mycall')
       call check(all(actual%q65%hiscall == expected%q65%hiscall), 'q65%hiscall')
       call check(all(actual%q65%hisgrid == expected%q65%hisgrid), 'q65%hisgrid')
@@ -290,6 +301,8 @@ contains
       call check(actual%ft8%wide_dx_search == expected%ft8%wide_dx_search, 'ft8%wide_dx_search')
       call check(actual%ft8%multiple_instances == expected%ft8%multiple_instances, 'ft8%multiple_instances')
       call check(actual%ft8%skip_first_message == expected%ft8%skip_first_message, 'ft8%skip_first_message')
+      call check(actual%ft8%no_heard_history == expected%ft8%no_heard_history, 'ft8%no_heard_history')
+      call check(expected%ft8%no_heard_history == 0, 'AP history on by default')
       call check(actual%ft8%eme_delay_seconds == expected%ft8%eme_delay_seconds, 'ft8%eme_delay_seconds')
       call check(all(actual%ft8%mycall == expected%ft8%mycall), 'ft8%mycall')
       call check(all(actual%ft8%my_base_call == expected%ft8%my_base_call), 'ft8%my_base_call')

@@ -2,6 +2,8 @@
 // IC8TEM-Claude (11/12, voce 41): driver CAT nativi. Vedi NbmNativeCat.hpp.
 #include "NbmNativeCat.hpp"
 
+#include "NbmIcomCiv.hpp"
+
 #include <QElapsedTimer>
 #include <QList>
 
@@ -80,7 +82,7 @@ namespace nbm
           model_ = icomModelFromAddress (civ_);
           if (model_.isEmpty ()) model_ = QStringLiteral ("Icom CI-V 0x%1").arg (civ_, 2, 16, QChar {'0'}).toUpper ();
           else model_ = QStringLiteral ("Icom ") + model_;
-          data_mode_supported_ = true;
+          mode_split_.reset ();
           frequency ();                         // misura i byte della frequenza (5 o 6)
           return model_;
         }
@@ -97,23 +99,16 @@ namespace nbm
         void setFrequency (quint64 hz) override
         {
           bool ok {false};
-          command (QByteArray::fromHex ("05") + icomBcd (hz, frequency_bytes_ < 5 ? 5 : frequency_bytes_), &ok);
+          auto const set = QByteArray::fromHex ("05") + icomBcd (hz, frequency_bytes_ < 5 ? 5 : frequency_bytes_);
+          command (set, &ok);
+          if (!ok && exchangeBands && satellite ()) ok = satmode_.otherReceiver (mode_split_, set);   // voci 660 e 712
           if (!ok) throw Error {QStringLiteral ("Icom CI-V: the radio refused the frequency %1 Hz").arg (hz)};
         }
 
         Mode mode () override
         {
-          auto const reply = command (QByteArray::fromHex ("04"));
-          if (reply.size () < 2) return Mode::Unknown;
           bool data {false};
-          if (data_mode_supported_)
-            {
-              bool ok {false};
-              auto const d = command (QByteArray::fromHex ("1A06"), &ok);
-              if (!ok) data_mode_supported_ = false;
-              else if (d.size () >= 3) data = 0 != quint8 (d.at (2));
-            }
-          switch (quint8 (reply.at (1)))
+          switch (mode_split_.mode (&data))
             {
             case 0x00: return data ? Mode::DataL : Mode::LSB;
             case 0x01: return data ? Mode::DataU : Mode::USB;
@@ -143,15 +138,30 @@ namespace nbm
             case Mode::Unknown: return;
             default: civ_mode = 0x01; break;
             }
-          bool ok {false};
-          command (QByteArray::fromHex ("06") + QByteArray {1, char (civ_mode)}, &ok);
-          if (!ok) throw Error {QStringLiteral ("Icom CI-V: the radio refused the mode")};
-          if (data_mode_supported_)
-            {
-              command (data ? QByteArray::fromHex ("1A060101") : QByteArray::fromHex ("1A060000"), &ok);
-              if (!ok) data_mode_supported_ = false;
-            }
+          // voce 557: DATA e filtro dell'operatore restano (Transceiver/NbmIcomCiv.hpp)
+          if (!mode_split_.setMode (civ_mode, data)) throw Error {QStringLiteral ("Icom CI-V: the radio refused the mode")};
         }
+
+        bool splitOn () override {return mode_split_.splitOn ();}
+        bool splitOff () override {return mode_split_.splitOff ();}
+
+        // voce 660
+        bool satellite () const override {return IcomSatMode::available (civ_);}
+        bool satelliteOn () override {return satmode_.on (civ_);}
+        void setSatellite (bool on) override
+        {
+          if (!satmode_.set (civ_, on)) throw Error {QStringLiteral ("Icom CI-V: the radio refused the satellite mode")};
+        }
+        void selectBand (bool sub) override
+        {
+          if (!satmode_.select (sub)) throw Error {QStringLiteral ("Icom CI-V: the radio refused the Main or Sub band")};
+        }
+        void setBandFrequency (bool sub, quint64 hz) override
+        {
+          if (!satmode_.frequency (sub, QByteArray::fromHex ("05") + icomBcd (hz, frequency_bytes_ < 5 ? 5 : frequency_bytes_)))
+            throw Error {QStringLiteral ("Icom CI-V: the radio refused the frequency %1 Hz").arg (hz)};
+        }
+        bool dataModes () const override {return mode_split_.hasDataModes ();}
 
         void setPtt (bool on, bool) override
         {
@@ -224,7 +234,8 @@ namespace nbm
                           return {};
                         }
                       bool const sub = body.size () > 1 && (0x1A == quint8 (body.at (0)) || 0x1C == quint8 (body.at (0))
-                                                           || 0x19 == quint8 (body.at (0)));
+                                                           || 0x19 == quint8 (body.at (0))
+                                                           || 0x16 == quint8 (body.at (0)));   // voce 660: 16 5A
                       if (!payload.isEmpty () && payload.at (0) == body.at (0)
                           && (!sub || (payload.size () > 1 && payload.at (1) == body.at (1))))
                         {
@@ -239,7 +250,8 @@ namespace nbm
 
         int civ_ {0};
         int frequency_bytes_ {5};
-        bool data_mode_supported_ {true};
+        IcomModeSplit mode_split_ {[this] (QByteArray const& body, bool * ok) {return command (body, ok);}};
+        IcomSatMode satmode_ {[this] (QByteArray const& body, bool * ok) {return command (body, ok);}};
         QByteArray buffer_;
       };
 
@@ -424,6 +436,8 @@ namespace nbm
             }
           throw Error {QStringLiteral ("Kenwood: the radio did not return to receive, switch it off by hand")};
         }
+
+        bool dataModes () const override {return elecraft_ || data_command_;}   // voce 660
 
         // IF; campo P8 (0 = RX, 1 = TX) al carattere 28, uguale su TS-480/590/890/990/2000 ed Elecraft.
         // Mai «TX;» per leggere: sulle Kenwood vuol dire trasmetti.

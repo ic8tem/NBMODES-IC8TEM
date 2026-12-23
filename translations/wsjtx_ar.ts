@@ -1568,12 +1568,12 @@
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>عنوان خادم TCI ومنفذه لهذا الإعداد.
+        <translation>عنوان خادم TCI ومنفذه لهذا الملف الشخصي.
 فارغ = localhost:40001.
 ExpertSDR3 / SunSDR: المنفذ 40001؛ Thetis: المنفذ 50001.
 أضف #2 لاستخدام المستقبل الثاني (مثلاً localhost:40001#2).
@@ -2369,6 +2369,10 @@ Reverted Hamlib will be used after restart</source>
         <source>QO-100</source>
         <translation>QO-100</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: مفكك الترميز الثاني (N)</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -2816,6 +2820,10 @@ Error: %2 - %3</source>
         <location filename="../widgets/displaytext.cpp" line="205"/>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>المحطات التي تناديني، تبقى ظاهرة أثناء تمرير القائمة: انقر لإظهار السطر، وانقر نقراً مزدوجاً للرد</translation>
+    </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>هذا السطر من الملف الشخصي المستخدم سابقاً: يؤخذ النداء فقط ولا يُبث أي شيء.</translation>
     </message>
 </context>
 <context>
@@ -5957,6 +5965,18 @@ Error: %2 - %3</source>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>أوامر النمط: Tx/Rx Hz، التقرير، F Tol، T/R، CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>يعرض مربع الأوامر من العرض المدمج أسفل الأزرار؛ ويقصر لوح تردد RX</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>انقر لإظهار الأوامر هنا، أسفل الأزرار.</translation>
+    </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="20"/>
         <source>NBMODES-IC8TEM</source>
@@ -9366,8 +9386,8 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>يخفي النداءات التي لم ترفع إلى LoTW خلال عدد الأيام المضبوط (الإعدادات › الألوان). المحطات التي تناديك تبقى ظاهرة دائماً.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>يخفي النداءات التي لم ترفع إلى LoTW خلال عدد الأيام المضبوط (الإعدادات › السجل وLoTW). المحطات التي تناديك تبقى ظاهرة دائماً.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -12629,8 +12649,8 @@ There is never an average between different pings or periods.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>إدخال واحد في كل سطر: نداء (K1ABC)، أو بادئة مع نجمة (3Y*)، أو كيان DXCC بين علامتي تنصيص ("Bouvet") أو مربع من 4 أحرف (JN70). تأخذ فكوك ترميزها لون المطلوبين أو DXpedition (الإعدادات › الألوان).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>إدخال واحد في كل سطر: نداء (K1ABC)، أو بادئة مع نجمة (3Y*)، أو كيان DXCC بين علامتي تنصيص (&quot;Bouvet&quot;) أو مربع من 4 أحرف (JN70). تأخذ فكوك ترميزها لون المطلوبين أو DXpedition (الإعدادات › الإشعارات).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -17005,6 +17025,21 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <translation>RX: الزوجية (الثانية) فقط</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: كلاهما</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: الأولى</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: الثانية</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 وFSK441: الاستقبال في فترة T/R واحدة فقط عند عدم الإرسال (مناطق مزدحمة، محطات قوية غير مرغوبة). في الفترة المستبعدة لا يُفك ترميز أي شيء وتعرضها شاشة MS باللون الرمادي؛ والنقر على شاشة MS يفك ترميزها رغم ذلك. مع تشغيل تفعيل TX يقرر التسلسل، وتُستقبل فترة المحطة الأخرى دائماً. يُحفظ لكل وضع.</translation>
@@ -17228,6 +17263,308 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="217"/>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>مرحّل عاكس: يجب إرسال الوصلة الصاعدة بـ LSB (اضبط الإعدادات › الراديو › النمط على “لا شيء” وضع VFO الإرسال على LSB/LSB-D في الجهاز)، وإلا تصل نغمات FT8 مقلوبة.</translation>
+    </message>
+    <message>
+        <source>Rename profile</source>
+        <translation>إعادة تسمية الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>الملف الشخصي الجديد نسخة من الملف الشخصي قيد الاستخدام.</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>التبديل إليه الآن، ثم اختيار الراديو والصوت الخاصين به في الإعدادات</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>لا يمكن أن يحتوي الاسم على / أو \.</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>موالف الهوائي يعمل: انتظر حتى ينتهي قبل تغيير الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>ما زال Multi Answer يُجري اتصالات مع بعض المحطات: انتظر حتى ينتهي، أو أوقفه، قبل تغيير الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>أوقف صيد W&amp;P+ قبل تغيير الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>أوقف قفل النداء قبل تغيير الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>جارٍ استيراد اتصالات QSO: انتظر حتى ينتهي الاستيراد قبل تغيير الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>أغلق النافذة المفتوحة قبل تغيير الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>جارٍ تغيير الملف الشخصي: %1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>جارٍ إغلاق الراديو والصوت…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>جارٍ فتح الملف الشخصي…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>جارٍ قراءة الإعدادات…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>جارٍ تشغيل الراديو والصوت…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>الملفات الشخصية: الراديو والصوت والإعدادات</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>لكل ملف شخصي راديو وصوت وإعدادات خاصة به، وكذلك نداء ومحدد خاصان به.</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>قيد الاستخدام</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>دخل الصوت</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>التبديل إلى هذا الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>جديد…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>إعادة تسمية…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>لا يمكن حذف الملف الشخصي قيد الاستخدام: بدّل أولاً إلى ملف شخصي آخر.</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>لا يمكن الكتابة في ملف الإعدادات: لم يتغير شيء.</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>هل تريد حذف الملف الشخصي %1 مع الراديو والصوت وكل الإعدادات الخاصة به؟
+لا يمكن التراجع عن ذلك.</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>لا يوجد ملف شخصي باسم %1. فتح البرنامج آخر ملف شخصي استُخدم: %2.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>ما زال MAP65 أو QMAP مفتوحاً، لكن الملف الشخصي %1 لا يرسل إليه أي إشارة.</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>النداء والمحدد</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>الراديو والصوت والإعدادات</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>جديد، إعادة تسمية، حذف…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>الراديو والصوت والإعدادات: %1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>الملف الشخصي: النداء والمحدد، أو الراديو والصوت والإعدادات؛ تبقى فكوك الترميز</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>اسم الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>سيتم تطبيق %1 قيمة في التشغيل التالي لـ NBMODES (لن تتغير كلمات المرور ومواضع النوافذ والملفات الشخصية الأخرى والمجلدات ومنافذ الراديو وبطاقات الصوت والنداء والمحدد). هل تريد المتابعة؟</translation>
+    </message>
+    <message>
+        <source>New profile</source>
+        <translation>ملف شخصي جديد</translation>
+    </message>
+    <message>
+        <source>Edit profile</source>
+        <translation>تحرير الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>Grid locator</source>
+        <translation>المحدد</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>أدخل اسماً.</translation>
+    </message>
+    <message>
+        <source>That name is already used.</source>
+        <translation>هذا الاسم مستخدم بالفعل.</translation>
+    </message>
+    <message>
+        <source>Enter a valid callsign.</source>
+        <translation>أدخل نداءً صالحاً.</translation>
+    </message>
+    <message>
+        <source>Enter a grid locator like JN35 or JN35ab.</source>
+        <translation>أدخل محدداً مثل JN35 أو JN35ab.</translation>
+    </message>
+    <message>
+        <source>Stop transmitting before changing profile</source>
+        <translation>أوقف الإرسال قبل تغيير الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>Turn off Enable Tx and Tune before changing profile</source>
+        <translation>أوقف تفعيل TX والضبط قبل تغيير الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>A QSO is in progress: finish it or clear the DX call before changing profile</source>
+        <translation>هناك اتصال QSO جارٍ: أنهِه أو امسح خانة DX Call قبل تغيير الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>Close the Log QSO window before changing profile</source>
+        <translation>أغلق نافذة تسجيل QSO قبل تغيير الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>Log the finished QSO before changing profile</source>
+        <translation>سجّل اتصال QSO المنتهي قبل تغيير الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>Profiles</source>
+        <translation>الملفات الشخصية</translation>
+    </message>
+    <message>
+        <source>Your changes were not saved.</source>
+        <translation>لم يتم حفظ تغييراتك.</translation>
+    </message>
+    <message>
+        <source>Delete profile</source>
+        <translation>حذف الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>Delete profile %1?</source>
+        <translation>هل تريد حذف الملف الشخصي %1؟</translation>
+    </message>
+    <message>
+        <source>Delete…</source>
+        <translation>حذف…</translation>
+    </message>
+    <message>
+        <source>New profile…</source>
+        <translation>ملف شخصي جديد…</translation>
+    </message>
+    <message>
+        <source>Edit this profile…</source>
+        <translation>تحرير هذا الملف الشخصي…</translation>
+    </message>
+    <message>
+        <source>Delete this profile…</source>
+        <translation>حذف هذا الملف الشخصي…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>لا يزال لدى Fox اتصالات QSO جارية: أنهِها أو اضغط «إعادة ضبط» قبل تغيير الملف الشخصي</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>بعض اتصالات QSO لهذا الملف الشخصي لا تزال تنتظر الإرسال إلى Wavelog أو QRZ.com أو Club Log: لن تُرسل. وتبقى في السجل.</translation>
+    </message>
+    <message>
+        <source>Profile: %1</source>
+        <translation>الملف الشخصي: %1</translation>
+    </message>
+    <message>
+        <source>Profile 1</source>
+        <translation>الملف الشخصي 1</translation>
+    </message>
+    <message>
+        <source>New profile: name, callsign and grid locator</source>
+        <translation>ملف شخصي جديد: الاسم والنداء والمحدد</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc، تعويض AGC (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>تقليل مرشحي FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 مع وبدون (FT8، FT4، Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>أيضاً من 50 MHz فما فوق (6 م و4 م و2 م وما فوقها)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>معلمات AP…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>حجز فقط فكوك ترميز AP الأضعف من هذا</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>أيضاً من 50 MHz فما فوق</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 م و4 م و2 م وما فوقها</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP ومتوسط عدة فترات</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (مسبق)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>متوسط عدة فترات</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>عناصر القائمة في صف واحد (إن توفرت مساحة)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>آخر التنبيهات</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>لا تأثير له في Fox و Hound.</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>حجز فكوك ترميز AP الضعيفة غير المؤكدة</translation>
     </message>
 </context>
 <context>
@@ -19997,8 +20334,8 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>تسري التغييرات بعد إعادة تشغيل WSJT-X. مشتركة بين إعدادات المحطة في هذه النسخة.</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>تسري التغييرات بعد إعادة تشغيل NBMODES. مشتركة بين كل الملفات الشخصية في هذه النسخة.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
@@ -20380,8 +20717,8 @@ quiet period when decoding is done.</source>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;عند الخروج، لا تحتفظ بـ DX Call وDX Grid: سيكونان فارغين في التشغيل التالي. تبديل الإعداد يعيد تشغيل البرنامج، لذا يُفرّغان حينها أيضاً.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;عند الخروج، لا تحتفظ بـ DX Call وDX Grid: سيكونان فارغين في التشغيل التالي. التبديل إلى ملف شخصي له راديو وصوت وإعدادات خاصة به يفتح النافذة من جديد، لذا يُفرّغان حينها أيضاً.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -22722,6 +23059,10 @@ Right click for insert and delete options.</source>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Discard (Cancel) or apply (OK) configuration changes including&lt;/p&gt;&lt;p&gt;resetting the radio interface and applying any soundcard changes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;تجاهل (إلغاء) أو تطبيق (OK) تغييرات الإعدادات بما في ذلك&lt;/p&gt;&lt;p&gt;إعادة ضبط واجهة الراديو وتطبيق أي تغييرات على بطاقة الصوت&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;عندما تغلق NBMODES وتؤكد الخروج، يُطفأ الراديو عبر CAT. لا يحدث ذلك أبداً أثناء الإرسال أو مع تفعيل TX، ولا بعد خطأ في CAT أو انهيار البرنامج، ولا عند إعادة تشغيل CAT، ولا عند تغيير الملف الشخصي أو التحديث، ولا عندما يشارك NBMODES الراديو (خادم Rigctl أو TCI). Hamlib وCAT المدمج على منفذ تسلسلي أو USB؛ وليس TCI ولا أجهزة الراديو عبر الشبكة. متوقف افتراضياً.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -23085,6 +23426,18 @@ Choose Retry after closing the other instance.</source>
         <source>Trusted for this session: %1</source>
         <translation>موثوق لهذه الجلسة: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>عند تفعيل «تجاوز» يُعرض فك الترميز المحتجز فوراً مع العلامة [BYP].</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>حجز فقط فكوك ترميز AP الأضعف من</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>حجز فكوك ترميز AP الضعيفة غير المؤكدة</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -23392,8 +23745,8 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>أغلقه الخادم: قد يكون برنامج آخر يستخدم %1 على هذا الـ cluster (استخدم SSID، مثلاً %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>أغلقه الخادم: قد يكون برنامج آخر يستخدم %1 على هذا الـ cluster (استخدم SSID، مثلاً %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -23613,8 +23966,8 @@ Choose Retry after closing the other instance.</source>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>لا يوجد تأكيد LoTW في السجل. نزّل تقريرك من LoTW (lotwreport.adi، مع تفاصيل QSL) وأضفه في الإعدادات › الألوان › مصادر السجل…: تُقرأ التأكيدات منه دون احتساب الاتصالات مرتين.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>لا يوجد تأكيد LoTW في السجل. نزّل تقريرك من LoTW (lotwreport.adi، مع تفاصيل QSL) وأضفه في الإعدادات › السجل وLoTW › مصادر السجل…: تُقرأ التأكيدات منه دون احتساب الاتصالات مرتين.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
@@ -26989,6 +27342,38 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <source>Copies: %1</source>
         <translation>النسخ: %1</translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (الدولة غير موجودة في cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (لم يُقرأ cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2، WAE فقط: المرشحات تستخدم دولة DXCC)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>المرشحات متوقفة وهناك مرشحات أخرى مضبوطة: فعّل «المرشحات» يدوياً</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>المرشح متوقف في JTDX، الإدخالات التي لم تُنسخ: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>قائمة التجاهل تحتوي بالفعل على نداءات (%1): فعّل «إخفاء › قائمة التجاهل» يدوياً</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (هذا النمط غير موجود في NBMODES)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (يبدأ NBMODES نمط MSK144 دائماً من %2 Hz)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -27270,6 +27655,193 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;انقر نقراً مزدوجاً على لون لتحريره.&lt;/p&gt;&lt;p&gt;انقر بالزر الأيمن لإدراج ألوان أو حذفها.&lt;/p&gt;&lt;p&gt;الألوان في الأعلى تمثل الإشارات الضعيفة&lt;/p&gt;&lt;p&gt;والألوان في الأسفل تمثل الإشارات&lt;/p&gt;&lt;p&gt;القوية. يمكن أن يكون لديك حتى 256 لوناً.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMenuTips</name>
+    <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>نوعان من الملفات الشخصية: النداء والمحدد فقط، أو الراديو والصوت وكل الإعدادات.</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>تغيّر هذه الملفات الشخصية النداء والمحدد فقط، فوراً: يبقى الراديو والصوت والإعدادات كما هي.</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>تغيّر هذه الملفات الشخصية كل شيء: الراديو والصوت والإعدادات والنداء والمحدد. تُغلق النافذة وتُفتح من جديد خلال بضع ثوانٍ.</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>يستخدم نداء هذا الملف الشخصي ومحدده. لا يتغير الراديو ولا الصوت.</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>قائمة الملفات الشخصية مع الراديو والصوت والإعدادات: لإنشاء ملف شخصي أو إعادة تسميته أو حذفه.</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>يطبّق الراديو والصوت وكل الإعدادات الخاصة بهذا الملف الشخصي. تبقى فكوك الترميز على الشاشة.</translation>
+    </message>
+    <message>
+        <source>Creates another profile, for example portable or a special callsign.</source>
+        <translation>ينشئ ملفاً شخصياً آخر، مثلاً للتشغيل المحمول أو لنداء خاص.</translation>
+    </message>
+    <message>
+        <source>Changes name and callsign of the profile in use.</source>
+        <translation>يغيّر اسم الملف الشخصي قيد الاستخدام ونداءه.</translation>
+    </message>
+    <message>
+        <source>Deletes the profile in use, after a confirmation.</source>
+        <translation>يحذف الملف الشخصي قيد الاستخدام بعد التأكيد.</translation>
+    </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>يضع «ملف» و«عرض» و«فك الترميز» وبقية القوائم أيضاً بجانب ☰ القائمة، عندما تتسع النافذة لها جميعاً.</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (مسبق): يجرّب مفكك الترميز الرسائل المحتملة، مثل التي تحتوي على ندائك.</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>يحجز فكوك ترميز AP الضعيفة أيضاً من 50 MHz فما فوق؛ متوقف افتراضياً.</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>يفتح خيارات الاستقبال، وفيها المستوى بوحدة dB الذي تُحجز دونه فكوك ترميز AP.</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>آخر 20 تنبيهاً قصيراً مع وقتها: اتصالات QSO المسجلة، حالات الرفض، الأخطاء.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmViewCfg</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>الملف الشخصي قيد الاستخدام: %1</translation>
+    </message>
+    <message>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>الملف الشخصي المطلوب عبر --config: %1 (لا يطبّقه --view-cfg)</translation>
+    </message>
+</context>
+<context>
+    <name>NbmStationCheck</name>
+    <message>
+        <source>Profile in use</source>
+        <translation>الملف الشخصي قيد الاستخدام</translation>
+    </message>
+</context>
+<context>
+    <name>NbmListen</name>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>في FT4 يكون AP مفعّلاً دائماً، إلا مع العمق «سريع».</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>هنا AP مفعّل دائماً ولا يمكن إيقافه.</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>في JT65 يحتاج AP إلى أحد هذه: ميزات VHF، أو الوضع الفرعي B أو C، أو «Sh».</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>في FT4 يكون AP متوقفاً مع العمق «سريع» وفي Fox أو Hound.</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>هنا AP متوقف ولا يمكن تشغيله.</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>%1 ليس فيه مفتاح AP.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 مع وبدون (FT8، FT4، Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc، تعويض AGC (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>تقليل مرشحي FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › فك الترميز › طاقة الكمبيوتر › تقليل مرشحي FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>تكييف المفكك مع قدرة الحاسوب</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › فك الترميز › AP ومتوسط عدة فترات</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>تفعيل AP</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › فك الترميز › استعادة الانحراف (من 144 MHz)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>مرحلة FT8/FT4 المتأخرة</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>حجز فكوك ترميز AP الضعيفة غير المؤكدة</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>عناصر القائمة في صف واحد (إن توفرت مساحة)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>متوقف افتراضياً. تظهر «ملف» و«عرض» و«فك الترميز» وبقية القوائم أيضاً بجانب ☰ القائمة في الشريط الأزرق، في العرض العادي وعرض JTDX. إذا لم تتسع المساحة لها جميعاً، تبقى ☰ القائمة وحدها.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Panel</name>
+    <message>
+        <source>Receive options</source>
+        <translation>خيارات الاستقبال</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>انقر: آخر التنبيهات</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>آخر التنبيهات</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>الوقت بتوقيت UTC. الأحدث في الأعلى؛ وبالأحمر ما رُفض أو فشل.</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>لا توجد تنبيهات بعد.</translation>
     </message>
 </context>
 </TS>

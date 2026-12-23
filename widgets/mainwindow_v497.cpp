@@ -155,17 +155,22 @@ bool MainWindow::nbmRigModeFix ()
   // partenza o in chiusura, PTT e Tune letti dalla radio), cosi' un rifiuto di prepare_radio_mode non brucia un tentativo
   s.transmitting = nbmRigBusy ();
   s.observed = rigMode (m_config.radio_mode_observed ());
+  s.wanted = rigMode (m_config.radio_mode_configured ());   // voce 510: con DATA anche USB si rimette a posto
   qint64 const now = QDateTime::currentMSecsSinceEpoch ();
   auto const action = decide (s, m_nbmRigModeAttempts, now);
   if (action == Action::None) return false;
-  QString const wanted = name (rigMode (m_config.radio_mode_configured ()));
+  QString const wanted = name (s.wanted);
   if (action == Action::GiveUp)
     {
       LOG_WARN ("MODO RADIO: la radio e' ancora in " << name (s.observed).toStdString () << " dopo " << kMaxAttempts
                 << " tentativi in 10 minuti di riportarla in " << wanted.toStdString ()
                 << ": niente altri tentativi, TX fermata e Abilita TX spento");
-      nbmV497Tip (tr ("The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, "
-                      "then press Enable Tx.").arg (name (s.observed), wanted));
+      // voce 510: puo' essere una radio che non distingue USB da DATA
+      nbmV497Tip (usbForData (s.wanted, s.observed)
+                  ? tr ("The radio stays in USB and does not accept DATA: transmission stopped. If your radio has no DATA "
+                        "mode, choose USB in Settings, Radio, then press Enable Tx.")
+                  : tr ("The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, "
+                        "then press Enable Tx.").arg (name (s.observed), wanted));
       return false;
     }
   noteAttempt (m_nbmRigModeAttempts, now);

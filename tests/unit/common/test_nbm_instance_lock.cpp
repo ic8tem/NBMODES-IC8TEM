@@ -40,8 +40,44 @@ private Q_SLOTS:
   {
     auto const o = owner (true, 0, false);
     QCOMPARE (judge (o), LockVerdict::Closing);
-    QCOMPARE (afterWait (o), LockVerdict::Hung);          // dopo l'attesa: «chiudi la copia bloccata»
-    QCOMPARE (afterWait (owner (false, 0, false)), LockVerdict::Orphan);   // si e' chiuso da solo nell'attesa
+    QCOMPARE (afterWait (o, false), LockVerdict::Hung);   // dopo l'attesa: «chiudi la copia bloccata»
+    QCOMPARE (afterWait (owner (false, 0, false), false), LockVerdict::Orphan);   // si e' chiuso da solo nell'attesa
+  }
+
+  // voce 681: «Remove Lock File» su Mac e Linux toglieva il blocco anche a un NBMODES aperto
+  void removeLockSparesTheLiveCopy ()
+  {
+    LockOwner o;
+    QVERIFY (mayRemoveLock (o));          // file rovinato: non si sa di chi e', decide l'operatore
+    o.infoKnown = true;
+    o.alive = o.sameProgram = o.surelyOurs = true;
+    for (int windows : {-1, 0, 1}) {o.windows = windows; QVERIFY (!mayRemoveLock (o));}
+    o.saidClosing = true;
+    QVERIFY (!mayRemoveLock (o));         // si sta chiudendo: sta ancora scrivendo
+    o.saidClosing = false;
+    o.alive = false;
+    QVERIFY (mayRemoveLock (o));
+    o.alive = true;
+    o.surelyOurs = false;                 // PID riusato da un processo che non si puo' leggere: l'operatore non resta fuori
+    QVERIFY (mayRemoveLock (o));
+    o.sameProgram = false;                // o da un altro programma
+    QVERIFY (mayRemoveLock (o));
+    o.sameProgram = o.surelyOurs = true;
+    o.sameHost = false;
+    QVERIFY (mayRemoveLock (o));
+
+    // main.cpp chiede il permesso prima di qualunque cancellazione
+    QFile f {QStringLiteral (NBM_SOURCE_DIR "/main.cpp")};
+    QVERIFY (f.open (QIODevice::ReadOnly));
+    auto const text = QString::fromUtf8 (f.readAll ());
+    int const from = text.indexOf ("LockFileRemovalResult remove_stale_lock_file (QLockFile& lock, QString const& path)\n  {");
+    QVERIFY (from > 0);
+    auto const body = text.mid (from, text.indexOf ("\n  }\n", from) - from);
+    int const guard = body.indexOf ("mayRemoveLock (probe_lock_owner (");
+    QVERIFY2 (guard > 0, "si cancella il blocco senza guardare chi lo tiene");
+    QVERIFY (guard < body.indexOf ("removeStaleLockFile ()"));
+    QVERIFY (guard < body.indexOf ("lock_file.remove ()"));
+    QCOMPARE (text.count ("lock_file.remove ()"), 1);
   }
 
   // revisione: doppio clic sull'icona su un PC lento, la prima copia non ha ancora finestre: mai «bloccata»
@@ -50,11 +86,11 @@ private Q_SLOTS:
     auto o = owner (true, 0, false);
     o.ageMs = 5000;
     QCOMPARE (judge (o), LockVerdict::Running);
-    QCOMPARE (afterWait (o), LockVerdict::Running);
+    QCOMPARE (afterWait (o, false), LockVerdict::Running);
     o.ageMs = kYoungMs;
     QCOMPARE (judge (o), LockVerdict::Closing);
     o.ageMs = 3 * 3600 * 1000;   // IK0LYL: ore di funzionamento
-    QCOMPARE (afterWait (o), LockVerdict::Hung);
+    QCOMPARE (afterWait (o, false), LockVerdict::Hung);
     o.alive = false;
     o.ageMs = 1000;              // morto resta orfano, anche se giovane
     QCOMPARE (judge (o), LockVerdict::Orphan);
@@ -68,7 +104,7 @@ private Q_SLOTS:
   void respondingWindowIsRunning ()
   {
     QCOMPARE (judge (owner (true, 1, true)), LockVerdict::Running);
-    QCOMPARE (afterWait (owner (true, 1, true)), LockVerdict::Running);
+    QCOMPARE (afterWait (owner (true, 1, true), false), LockVerdict::Running);
   }
 
   void unknownStaysAsBefore ()
@@ -79,6 +115,122 @@ private Q_SLOTS:
     other.sameHost = false;         // blocco di un altro computer (cartella in rete)
     QCOMPARE (judge (other), LockVerdict::Running);
     QCOMPARE (judge (owner (true, -1, false)), LockVerdict::Running);   // finestre non note (fuori da Windows)
+  }
+
+  // voce 652: fuori da Windows non si vedono le finestre: chi si chiude lo scrive accanto al blocco
+  void aCopyThatSaidItIsClosing ()
+  {
+    QTemporaryDir dir;
+    QVERIFY (dir.isValid ());
+    auto const lock = dir.filePath (QStringLiteral ("NBMODES-IC8TEM.lock"));
+    QVERIFY (!saidClosing (lock, 4711));
+    QVERIFY (noteClosing (lock, 4711));
+    QVERIFY (saidClosing (lock, 4711));
+    QVERIFY (!saidClosing (lock, 4712));       // il foglietto e' di una copia di prima
+    QVERIFY (!saidClosing (lock, 0));
+    QVERIFY (noteClosing (lock, 99));          // corto dopo lungo: niente cifre avanzate
+    QVERIFY (saidClosing (lock, 99));
+    // chiamata di nuovo (closeEvent, poi aboutToQuit) non lo riscrive: chi aspetta poteva trovarlo vuoto
+    {
+      QFile f {closingNotePath (lock)};
+      QVERIFY (f.open (QIODevice::WriteOnly | QIODevice::Truncate) && f.write ("99\n") == 3);
+    }
+    QVERIFY (noteClosing (lock, 99));
+    QCOMPARE (QFileInfo {closingNotePath (lock)}.size (), qint64 (3));
+    forgetClosing (lock);
+    QVERIFY (!saidClosing (lock, 99));
+    forgetClosing (lock);                      // due volte: niente
+
+    auto o = owner (true, -1, false);          // Mac e Linux
+    QCOMPARE (judge (o), LockVerdict::Running);
+    o.saidClosing = true;
+    QCOMPARE (judge (o), LockVerdict::Closing);
+    QCOMPARE (afterWait (o, true), LockVerdict::Hung);   // «chiudi la copia bloccata e riparti normalmente»
+    // chi l'ha scritto finisce da solo entro il limite della chiusura: lo si aspetta di piu' prima di proporre di ucciderlo
+    QVERIFY (closingWaitMs (o) >= 60000);
+    QCOMPARE (closingWaitMs (owner (true, 0, false)), kClosingWaitMs);   // versioni di prima: come prima
+    o.alive = false;
+    QCOMPARE (afterWait (o, true), LockVerdict::Orphan);
+
+    auto w = owner (true, 0, false);           // Windows, aperto e chiuso nel primo minuto e mezzo
+    w.ageMs = 20000;
+    QCOMPARE (judge (w), LockVerdict::Running);
+    w.saidClosing = true;
+    QCOMPARE (judge (w), LockVerdict::Closing);
+    w.windows = 1;                             // la finestra e' tornata (cambio di configurazione)
+    w.responds = true;
+    QCOMPARE (judge (w), LockVerdict::Running);
+    w.sameHost = false;
+    QCOMPARE (judge (w), LockVerdict::Running);
+  }
+
+  // voce 652, seconda revisione: il foglietto sparisce (cambio di configurazione) o compare mentre l'altra copia aspetta. Su
+  // Windows si proponeva subito, come pulsante predefinito, di uccidere una copia sana
+  void theNoteChangesMeanwhile ()
+  {
+    auto o = owner (true, 0, false);           // Windows, aperto da ore, finestra chiusa
+    o.ageMs = 3 * 3600 * 1000;
+    o.saidClosing = true;
+    QCOMPARE (judge (o), LockVerdict::Closing);
+    QCOMPARE (afterWait (o, true), LockVerdict::Hung);
+    QCOMPARE (afterWait (o, false), LockVerdict::Closing);   // comparso nell'attesa, o col messaggio a video: la si aspetta
+    o.saidClosing = false;                     // la finestra sta per tornare
+    QCOMPARE (afterWait (o, true), LockVerdict::Running);
+    QCOMPARE (afterWait (o, false), LockVerdict::Hung);      // mai avuto: come prima (IK0LYL)
+    o.windows = 1;                             // appena mostrata e ancora occupata
+    QCOMPARE (afterWait (o, true), LockVerdict::Running);
+    QCOMPARE (afterWait (o, false), LockVerdict::Hung);
+    o.alive = false;
+    QCOMPARE (afterWait (o, true), LockVerdict::Orphan);
+
+    auto left = owner (true, 1, false);        // una finestra secondaria rimasta a video durante la chiusura
+    left.saidClosing = true;
+    QCOMPARE (judge (left), LockVerdict::Closing);
+    left.responds = true;
+    QCOMPARE (judge (left), LockVerdict::Running);
+  }
+
+  // voce 652: chi ha aspettato la chiusura di un'altra copia e' partito da piu' di 90 s, ma si sta aprendo adesso: un altro
+  // doppio clic lo dava per bloccato
+  void theAgeStartsFromTheLock ()
+  {
+    QCOMPARE (openingAgeMs (95000, 4000), qint64 (4000));
+    QCOMPARE (openingAgeMs (3 * 3600 * 1000, 3 * 3600 * 1000 - 900), qint64 (3 * 3600 * 1000 - 900));   // avvio di sempre
+    QCOMPARE (openingAgeMs (5000, 60000), qint64 (5000));   // file piu' vecchio del processo: non puo' essere suo
+    QCOMPARE (openingAgeMs (95000, -1), qint64 (95000));    // orologio spostato indietro
+    QCOMPARE (openingAgeMs (-1, 4000), qint64 (-1));
+    auto o = owner (true, 0, false);
+    o.ageMs = 95000;
+    QCOMPARE (judge (o), LockVerdict::Closing);
+    o.ageMs = openingAgeMs (95000, 4000);
+    QCOMPARE (judge (o), LockVerdict::Running);
+  }
+
+  // voce 652, seconda revisione: sul Mac il nome del computer cambia con la rete, e il blocco non sembrava piu' suo
+  void theNameOfTheMacChanges ()
+  {
+    QVERIFY (sameComputer (QStringLiteral ("iMac.local"), QStringLiteral ("iMac.local"), false));
+    QVERIFY (sameComputer (QString {}, QStringLiteral ("iMac.local"), false));
+    QVERIFY (!sameComputer (QStringLiteral ("iMac.local"), QStringLiteral ("iMac.lan"), false));   // cartella in rete
+    QVERIFY (sameComputer (QStringLiteral ("iMac.local"), QStringLiteral ("iMac.lan"), true));
+#ifdef Q_OS_MACOS
+    QVERIFY (kTempIsLocal);
+#else
+    QVERIFY (!kTempIsLocal);
+#endif
+  }
+
+  // voce 652: il messaggio «gia' aperto» dice che cosa fare solo se puo' non esserci nessuna finestra
+  void whoMayHaveNoWindow ()
+  {
+    QVERIFY (mayHaveNoWindow (owner (true, -1, false)));
+    QVERIFY (mayHaveNoWindow (owner (true, 0, false)));
+    QVERIFY (!mayHaveNoWindow (owner (true, 1, true)));
+    QVERIFY (!mayHaveNoWindow (owner (false, -1, false)));
+    QVERIFY (!mayHaveNoWindow (LockOwner {}));
+    auto other = owner (true, -1, false);
+    other.sameHost = false;
+    QVERIFY (!mayHaveNoWindow (other));
   }
 
   void programNameIgnoresCaseAndFolder ()
@@ -105,6 +257,9 @@ private Q_SLOTS:
       s.setValue (QStringLiteral ("Configuration/CATSerialPort"), QStringLiteral ("COM5"));
       s.setValue (QStringLiteral ("Configuration/PTTMethod"), 2);
       s.setValue (QStringLiteral ("Configuration/PTTport"), QStringLiteral ("COM6"));
+      // voce 565: lo stesso SDR aperto due volte, e i pacchetti di due copie mescolati sulle porte di MAP65 e QMAP
+      for (auto const * k : {"NBM/Sdr/Enabled", "NBM/Sdr/IqOut", "NBM/Sdr/Ch2Enabled", "NBM/Sdr/SameFreq"}) s.setValue (k, true);
+      s.setValue (QStringLiteral ("NBM/Sdr/IqOutCenterMHz"), 144.120);
       s.setValue (QStringLiteral ("NBM/Instance/Color"), QStringLiteral ("#d93025"));
       s.sync ();
     }
@@ -113,6 +268,8 @@ private Q_SLOTS:
     QCOMPARE (n.value (QStringLiteral ("Configuration/MyCall")).toString (), QStringLiteral ("IK0LYL"));
     QCOMPARE (n.value (QStringLiteral ("Configuration/MyGrid")).toString (), QStringLiteral ("JN61"));
     for (auto const& k : radioKeys ()) QVERIFY2 (!n.contains (k), qPrintable (k));
+    for (auto const * k : {"NBM/Sdr/Enabled", "NBM/Sdr/IqOut", "NBM/Sdr/Ch2Enabled", "NBM/Sdr/SameFreq"}) QVERIFY2 (!n.contains (k), k);
+    QCOMPARE (n.value (QStringLiteral ("NBM/Sdr/IqOutCenterMHz")).toDouble (), 144.120);
     QCOMPARE (n.value (QStringLiteral ("NBM/Instance/CopiedFrom")).toString (), QStringLiteral ("NBMODES-IC8TEM"));
     // la principale resta com'era
     QSettings b {base, QSettings::IniFormat};

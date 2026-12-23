@@ -3,6 +3,7 @@
 // Il protocollo segue riga per riga MSHV-IC8TEM icomlan.cpp (IC8TEM); qui l'audio e' sempre a
 // 48 kHz (niente conversione a 44,1 kHz) e passa per due code al posto degli agganci di MSHV.
 #include "NbmIcomLan.hpp"
+#include "lib/nbm_qt_thread_stack.hpp"   // IC8TEM-Claude (20/12, voce 551)
 
 #include <QCoreApplication>
 #include <QDeadlineTimer>
@@ -1031,7 +1032,7 @@ namespace nbm
   // ---------------------------------------------------------------- sessione
   IcomLanSession & IcomLanSession::instance ()
   {
-    static IcomLanSession * s = new IcomLanSession;   // mai distrutta: si ferma a aboutToQuit
+    static IcomLanSession * s = new IcomLanSession;   // mai distrutta: vedi il costruttore
     return *s;
   }
 
@@ -1067,14 +1068,23 @@ namespace nbm
         Q_EMIT radioDetected (name, civ);
       }, Qt::DirectConnection);
     connect (core_, &IcomLanCore::txInfo, this, &IcomLanSession::txInfo, Qt::DirectConnection);
+    nbm::applySafeStack (thread_);   // IC8TEM-Claude (20/12, voce 551): pila sicura sul Mac (lib/nbm_qt_thread_stack.hpp), su Windows invariata
     thread_->start (QThread::TimeCriticalPriority);
+    // IC8TEM-Claude (22/12, voce 650): aboutToQuit arriva ogni volta che finisce il ciclo degli eventi, anche al cambio di profilo
+    // completo, che chiude e riapre la finestra nello stesso programma. Prima qui si fermava anche il thread e core_ spariva: il
+    // profilo dopo con «Icom LAN» (e l'audio che leggeva ancora) usava un oggetto distrutto. Ora si chiude solo il collegamento;
+    // il thread si ferma alla fine vera del programma, quando radio e audio non ci sono piu'
     if (auto * app = QCoreApplication::instance ())
       connect (app, &QCoreApplication::aboutToQuit, app, [this] {
           if (!thread_->isRunning ()) return;
           QMetaObject::invokeMethod (core_, [this] {core_->stop ();}, Qt::BlockingQueuedConnection);
-          thread_->quit ();
-          thread_->wait (2000);
         });
+    qAddPostRoutine ([] {
+        auto * thread = instance ().thread_;
+        if (!thread->isRunning ()) return;
+        thread->quit ();
+        thread->wait (2000);
+      });
   }
 
   IcomLanSession::~IcomLanSession ()

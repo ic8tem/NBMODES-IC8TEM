@@ -3,6 +3,7 @@
 #include <string>
 #include <exception>
 #include <iostream>
+#include <memory>
 #include <sstream>
 
 #include <boost/version.hpp>
@@ -27,6 +28,8 @@
 #endif
 #include <QDir>
 #include <QFile>
+#include <QLockFile>
+#include <QThread>
 #include <QTextStream>
 #include <QString>
 #include <QStandardPaths>
@@ -171,6 +174,9 @@ namespace
     sys_sink->locked_backend ()->scan_for_files ();
 
     sys_sink->set_filter (WSJTXLogging::default_filter ());
+    // IC8TEM-Claude (22/12, voce 551): questo registro lo scrive un suo thread: senza un gestore l'errore di un file che non
+    // si apre (disco pieno, permessi) usciva da li' e chiudeva il programma. Si perde la riga e basta
+    sys_sink->set_exception_handler (logging::make_exception_suppressor ());
 
     sys_sink->set_formatter
       (
@@ -240,7 +246,12 @@ namespace
       settings["Sinks"]["SYSLOG"][name] = log_string (value);
     };
     sink_setting ("Destination", "TextFile");
-    sink_setting ("Asynchronous", "true");
+    // IC8TEM-Claude (22/12, voce 551, IC8TEM: «sembra che più programmi aperti sul mac mandino in crisi nbmodes, e non va
+    // bene»): questo registro lo scriveva un suo thread. Col disco pieno (sul Mac la memoria virtuale degli altri
+    // programmi sta sullo stesso disco) Boost non riesce a riaprire il file, e da quel thread usciva un errore che nessuno
+    // prendeva: il programma si chiudeva (test_logging_lifecycle; mai visto nel registro di un utente). Scritto da chi
+    // registra, l'errore lo prende il gestore messo in WSJTXLogging::WSJTXLogging. Qui arrivano solo errori: poche righe
+    sink_setting ("Asynchronous", "false");
     sink_setting ("AutoFlush", "false");
 #if BOOST_VERSION / 100 >= 1070
     sink_setting ("FileName", app_data.absoluteFilePath ("wsjtx_syslog.log"));
@@ -278,13 +289,20 @@ namespace
     verbose_setting ("AutoFlush", "true");
     verbose_setting ("FileName", app_data.absoluteFilePath ("NBMODES-verbose.log"));
     verbose_setting ("Append", "true");
-    verbose_setting ("Filter", R"(%Channel% != "RIGCTRL" | %Severity% >= debug)");
+    // IC8TEM-Claude (22/12, voce 549, IK0LYL): stesso filtro di Windows, prima il debug della radio si scriveva sempre
+    verbose_setting ("Filter", nbm::verboseFilter (qEnvironmentVariableIsSet ("NBM_RIG_DEBUG")
+                                                   || nbm::readVerboseOptions (app_data).rigDebug));
     verbose_setting ("Format", R"([%Channel%][%TimeStamp(format="%Y-%m-%d %H:%M:%S.%f")%][%Severity%] %Message%)");
 #endif
     logging::init_from_settings (settings);
     LOG_INFO ("Log Start - NBMODES-IC8TEM " NBM_VERSION_STR " (WSJT-X 3.3.0-beta8 base)");
   }
 #endif
+}
+
+namespace
+{
+  std::unique_ptr<QLockFile> rest_lock;   // il registro verboso e' di questa istanza: vedi il costruttore
 }
 
 // IC8TEM-Claude (4/12, IC8TEM: «non deve creare la cartella logs sul desktop, ma sempre e solo il verbose dove
@@ -301,7 +319,20 @@ WSJTXLogging::WSJTXLogging (QString const& configuration_file, QDir const& app_d
 {
   // IC8TEM-Claude (8/12, IC8TEM: «tronca il log verboso a 1 giorno quello attuale, e gli altri li metti a riposo»): prima
   // che il registro apra il file; il riepilogo si scrive appena il registro e' pronto
-  QString const restSummary = nbm::restVerboseLog (app_data, nbm::readVerboseOptions (app_data), QDateTime::currentDateTime ());
+  // IC8TEM-Claude (22/12, voce 549): solo se il registro non e' di un'altra istanza. Questo punto viene prima del blocco
+  // dell'istanza: un secondo avvio (doppio clic mentre il primo sembra fermo) riscriveva il registro del primo. Il blocco
+  // resta per tutta la sessione; quello lasciato da un crash si toglie, removeStaleLockFile ci riesce solo se nessuno lo
+  // tiene
+  rest_lock.reset (new QLockFile {app_data.absoluteFilePath (QStringLiteral ("NBMODES-verbose.lock"))});
+  rest_lock->setStaleLockTime (0);
+  bool mine = rest_lock->tryLock (0) || rest_lock->error () != QLockFile::LockFailedError;
+  if (!mine && rest_lock->removeStaleLockFile ()) mine = rest_lock->tryLock (0);
+  QString restSummary;
+  if (mine) restSummary = nbm::restVerboseLog (app_data, nbm::readVerboseOptions (app_data), QDateTime::currentDateTime ());
+  // l'altra istanza forse sta ancora archiviando: su Mac e Linux cambierebbe il registro sotto a questa, che l'avesse gia'
+  // aperto. I suoi file di lavoro nascono dopo la lettura del primo MB: almeno 0,3 s si aspettano comunque
+  auto const log = app_data.absoluteFilePath (QStringLiteral ("NBMODES-verbose.log"));
+  for (int i = 0; !mine && (i < 6 || (i < 60 && nbm::verboserest::working (log))); ++i) QThread::msleep (50);
   auto core = logging::core::get ();
   // Catch relevant exceptions from logging.
   core->set_exception_handler
@@ -379,4 +410,5 @@ WSJTXLogging::~WSJTXLogging ()
   auto core = logging::core::get ();
   core->flush ();
   core->remove_all_sinks ();
+  rest_lock.reset ();
 }

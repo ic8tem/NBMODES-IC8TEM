@@ -125,7 +125,8 @@ namespace nbm
         auto done = std::make_shared<std::atomic<bool>> (false);
         try
           {
-            std::thread {[f, done] () mutable {f (); done->store (true);}}.detach ();
+            // IC8TEM-Claude (22/12, voce 551): un'eccezione qui dentro (memoria finita) chiudeva il programma
+            std::thread {[f, done] () mutable {try {f ();} catch (...) {} done->store (true);}}.detach ();
           }
         catch (...)
           {

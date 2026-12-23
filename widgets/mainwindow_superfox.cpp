@@ -170,7 +170,7 @@ bool MainWindow::nbmSuperFoxLineClicked (QString const& line)
   if (m_mode != "FT8" || m_specOp != SpecOp::NONE) return true;   // gia' in Hound (o altro modo): niente da fare
   if (fox.isEmpty ())
     {
-      showStatusMessage (tr ("SuperFox free text: nothing to answer."));
+      showStatusRefusal (tr ("SuperFox free text: nothing to answer."));
       return true;
     }
   if (m_auto) auto_tx_mode (false);   // mai TX in FT8 verso un SuperFox

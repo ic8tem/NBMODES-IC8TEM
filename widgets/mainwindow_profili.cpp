@@ -10,28 +10,70 @@
 //     locatore); Modifica ed Elimina stanno nel menu della pillola. Se la barra blu non ha posto (finestra stretta) e nelle viste
 //     JTDX e compatta: pulsante nella barra di stato (voce 440).
 //   - Niente cambio durante la TX.
+//
+// IC8TEM-Claude (22/12, voce 650, chiesta da Luca IZ5MMT, Maurizio IU1MJS e Carmelo IT9RWB (voce 437); IC8TEM: «dobbiamo invece
+// tornare anche al cambio di impostazioni delle radio, come era originariamente wsjt-x. se vuoi, puoi fare due tipi di profili»):
+//   - Nello stesso menu, sotto «Nominativo e locatore», il gruppo «Radio, audio e impostazioni»: i profili completi, che sono le
+//     Configurazioni di WSJT-X (MultiSettings, regole in NbmFullProfiles.hpp). Un clic sul nome cambia; una finestra sola per
+//     nuovo, rinomina ed elimina.
+//   - Il cambio e' quello di WSJT-X: la finestra si chiude (radio, audio, decoder e server con lei) e si riapre nello stesso
+//     programma con le impostazioni dell'altro profilo. Qui si aggiunge quello che non deve andare perso: le decodifiche a video e,
+//     con la stessa radio e lo stesso modo, la frequenza. I QSO in sospeso li registra la chiusura (voci 585, 621 e 622).
+//   - Mai in TX, col Tune, con l'accordatore, un QSO, la Multi Answer o la Caccia in corso: si dice perche' e non si fa niente.
+//   - L'elenco dei leggeri e' uno solo per tutti i completi (NbmSubProfiles.hpp).
 #include "mainwindow.h"
 #include "NbmMenuTips.hpp"
 #include "ui_mainwindow.h"
 #include "Logger.hpp"
 #include "widgets/NbmStrips.hpp"
 #include "widgets/NbmSubProfiles.hpp"
+#include "widgets/NbmFullProfiles.hpp"
+#include "widgets/NbmMap65Window.hpp"
+#include "widgets/NbmResources.hpp"
+#include "MultiSettings.hpp"
+#include "logbook/WorkedBefore.hpp"
+#include "logbook/NbmClubLogDxcc.hpp"
+#include "widgets/NbmLogUpload.hpp"
+#include "widgets/NbmWavelogQueue.hpp"
 #include "widgets/NbmCompactBarFit.hpp"
 #include "widgets/logqso.h"
 #include <QCoreApplication>
+#include <QAbstractItemView>
+#include <QApplication>
+#include <QCheckBox>
 #include <QComboBox>
+#include <QDir>
 #include <QDialog>
 #include <QDialogButtonBox>
+#include <QElapsedTimer>
 #include <QFormLayout>
+#include <QFrame>
 #include <QHBoxLayout>
+#include <QHeaderView>
 #include <QLabel>
 #include <QLineEdit>
 #include <QMenu>
 #include <QMessageBox>
+#include <QProgressBar>
 #include <QPushButton>
 #include <QSettings>
+#include <QStandardItemModel>
+#include <QStandardPaths>
+#include <QTextDocument>
 #include <QToolButton>
 #include <QTimer>
+#include <QTreeWidget>
+#include <QVBoxLayout>
+
+extern qint32 g_iptt;   // widgets/mainwindow.cpp: PTT acceso
+// widgets/mainwindow.cpp: stati del programma, non della finestra (vedi nbmFullTake)
+extern bool pounce;
+extern bool keepTx5;
+extern bool no_logging;
+extern bool m_txing;
+extern bool first_Fox_alert;
+extern bool second_Fox_alert;
+extern bool no_Fox_alert;
 
 namespace
 {
@@ -71,6 +113,167 @@ namespace
                       : QCoreApplication::translate ("MainWindow", "Enter a grid locator like JN35 or JN35ab."));
       });
     return d.exec () == QDialog::Accepted;
+  }
+
+  // ---- voce 650 ----
+  constexpr int kKeptRows = 1000;   // righe rimesse in ogni pannello dopo un cambio (il pannello ne tiene 5000, 2000 con 4 GB)
+  using nbm::fullprof::kLastFull;
+  QString const kFullItem {QStringLiteral ("full:")};   // voci dei completi nella tendina della vista compatta
+
+  // QSO ancora da mandare fuori (NbmFullProfiles.hpp, holdQueue): file nella cartella dei dati e chiave dove aspettano
+  constexpr char const * kWavelogFile = "wavelog-in-coda.adi";
+  constexpr char const * kWavelogHeld = "NBM/Held/Wavelog";
+  constexpr char const * kUploadsFile = "uploads-in-coda.adi";
+  constexpr char const * kUploadsHeld = "NBM/Held/Uploads";
+  QString dataFile (char const * name)
+  {
+    return QDir {QStandardPaths::writableLocation (QStandardPaths::DataLocation)}.absoluteFilePath (QLatin1String {name});
+  }
+
+  // se nell'altro profilo l'indirizzo, la chiave o il nominativo sono altri, i QSO ancora in coda finirebbero nel log sbagliato:
+  // aspettano nelle impostazioni del loro. Con gli stessi continuano a partire. mine = profilo di cui sono i QSO, other = quello che
+  // si apre (gruppi nel .ini, con «/» in fondo; «» = quello in cima)
+  void holdQueues (QSettings& s, QString const& mine, QString const& other)
+  {
+    using namespace nbm::fullprof;
+    if (differ (s, mine, other, {"Configuration/CloudLog", "Configuration/CloudLogApiUrl", "Configuration/CloudLogStationID"
+                                 , "Configuration/CloudLogKeyAccount"}))
+      holdQueue (s, mine + QLatin1String {kWavelogHeld}, dataFile (kWavelogFile));
+    if (differ (s, mine, other, {"Configuration/MyCall", "NBM/Upload/Qrz", "NBM/Upload/ClubLog"}))
+      holdQueue (s, mine + QLatin1String {kUploadsHeld}, dataFile (kUploadsFile));
+  }
+
+  // dalla finestra che si chiude a quella che si apre, nello stesso programma. Mai distrutto: un QTextDocument non deve
+  // sopravvivere a QApplication
+  struct Handover
+  {
+    bool valid {false};
+    QVariantMap rig;
+    QString mode;
+    QVariant dial;
+    bool dialKept {false};
+    QTextDocument * band {nullptr};
+    QTextDocument * rx {nullptr};
+    QElapsedTimer since;
+  };
+  Handover& handover ()
+  {
+    static auto * h = new Handover;
+    return *h;
+  }
+
+  // «Cambio profilo in corso»: finestra a parte, senza genitore, che resta mentre la principale si chiude e si riapre: su un PC
+  // vecchio sono parecchi secondi e senza avviso sembrava un blocco. Il thread della finestra in quei secondi lavora: ogni passo si
+  // disegna subito con repaint ()
+  class SwitchNotice final
+    : public QFrame
+  {
+  public:
+    static SwitchNotice *& current () {static SwitchNotice * n {nullptr}; return n;}
+
+    static void show (QWidget * over, QString const& title, QString const& text)
+    {
+      if (!current ()) current () = new SwitchNotice;
+      auto * n = current ();
+      n->title_->setText (title);
+      n->bar_->setValue (0);
+      n->step_->setText (text);
+      n->adjustSize ();
+      if (over) n->move (over->frameGeometry ().center () - n->rect ().center ());
+      n->QFrame::show ();
+      n->raise ();
+    }
+
+    static void step (QString const& text)
+    {
+      auto * n = current ();
+      if (!n) return;
+      n->step_->setText (text);
+      n->bar_->setValue (n->bar_->value () + 1);
+      n->raise ();
+      n->repaint ();
+    }
+
+    static void done ()
+    {
+      if (auto * n = current ()) {n->hide (); n->deleteLater ();}
+      current () = nullptr;
+    }
+
+  private:
+    SwitchNotice ()
+      : QFrame {nullptr, Qt::Tool | Qt::FramelessWindowHint | Qt::WindowStaysOnTopHint}
+      , title_ {new QLabel {this}}
+      , step_ {new QLabel {this}}
+      , bar_ {new QProgressBar {this}}
+    {
+      setObjectName (QStringLiteral ("nbmProfileSwitchNotice"));
+      setAttribute (Qt::WA_ShowWithoutActivating);
+      setAttribute (Qt::WA_QuitOnClose, false);   // non deve tenere aperto il ciclo degli eventi della finestra che si chiude
+      title_->setTextFormat (Qt::PlainText);
+      step_->setTextFormat (Qt::PlainText);
+      bar_->setRange (0, 4);
+      bar_->setTextVisible (false);
+      auto * l = new QVBoxLayout {this};
+      l->setContentsMargins (22, 16, 22, 16);
+      l->setSpacing (8);
+      l->addWidget (title_);
+      l->addWidget (step_);
+      l->addWidget (bar_);
+      setMinimumWidth (380);
+      setStyleSheet (QStringLiteral ("QFrame#nbmProfileSwitchNotice {background: #1d2a3f; border: 2px solid #6fa8ff;}"
+                                     "QLabel {color: #ffffff; background: transparent; border: none;}"
+                                     "QProgressBar {background: #2c3a52; border: none; max-height: 6px;}"
+                                     "QProgressBar::chunk {background: #6fa8ff;}"));
+      auto f = title_->font ();
+      f.setBold (true);
+      f.setPointSizeF (f.pointSizeF () * 1.2);
+      title_->setFont (f);
+    }
+    QLabel * title_;
+    QLabel * step_;
+    QProgressBar * bar_;
+  };
+
+  // nome di un profilo completo, nuovo o da rinominare. now = «passa subito» (solo per il nuovo). «» = annullato
+  QString askFullName (QWidget * parent, MultiSettings const& settings, QString const& renaming, bool * now)
+  {
+    QDialog d {parent};
+    d.setObjectName (QStringLiteral ("nbmFullProfName"));
+    d.setWindowTitle (renaming.isEmpty () ? QCoreApplication::translate ("MainWindow", "New profile")
+                      : QCoreApplication::translate ("MainWindow", "Rename profile"));
+    auto * form = new QFormLayout {&d};
+    auto * name = new QLineEdit {nbm::fullprof::shown (renaming), &d};
+    name->setObjectName (QStringLiteral ("nbmFullProfNameEdit"));
+    name->setMaxLength (nbm::fullprof::kMaxName);
+    name->setMinimumWidth (260);
+    form->addRow (QCoreApplication::translate ("MainWindow", "Profile name"), name);
+    QCheckBox * go {nullptr};
+    if (now)
+      {
+        auto * note = new QLabel {QCoreApplication::translate ("MainWindow", "The new profile is a copy of the one in use."), &d};
+        form->addRow (note);
+        go = new QCheckBox {QCoreApplication::translate ("MainWindow", "Switch to it now, then choose its radio and audio in Settings"), &d};
+        go->setObjectName (QStringLiteral ("nbmFullProfNow"));
+        go->setChecked (true);
+        form->addRow (go);
+      }
+    auto * err = new QLabel {&d};
+    err->setStyleSheet (QStringLiteral ("color: #b00020"));
+    form->addRow (err);
+    auto * box = new QDialogButtonBox {QDialogButtonBox::Ok | QDialogButtonBox::Cancel, &d};
+    form->addRow (box);
+    QObject::connect (box, &QDialogButtonBox::rejected, &d, &QDialog::reject);
+    QObject::connect (box, &QDialogButtonBox::accepted, &d, [&] {
+        auto const why = settings.name_problem (name->text (), renaming);
+        if (why.isEmpty ()) {d.accept (); return;}
+        err->setText (why == "name" ? QCoreApplication::translate ("MainWindow", "Enter a name.")
+                      : why == "used" ? QCoreApplication::translate ("MainWindow", "That name is already used.")
+                      : QCoreApplication::translate ("MainWindow", "The name cannot contain / or \\."));
+      });
+    if (d.exec () != QDialog::Accepted) return {};
+    if (now) *now = go->isChecked ();
+    return nbm::fullprof::toStore (name->text ());
   }
 }
 
@@ -159,6 +362,326 @@ void MainWindow::nbmProfRemove (int index)
   if (index < active) --next;
   saveAll (m_settings, list, next);
   nbmProfRebuild ();
+}
+
+// ---- voce 650: profili completi ----
+nbm::fullprof::Busy MainWindow::nbmFullBusy (bool byProgram) const
+{
+  nbm::fullprof::Station s;
+  s.transmitting = m_transmitting || g_iptt == 1 || ptt0Timer.isActive () || m_tx_when_ready || jttyDrainInProgress ();
+  s.enableTx = m_auto;
+  s.tune = m_tune || tuneButtonTimer.isActive () || m_nbmAlcCal.active;
+  s.tuner = m_pendingRigTune || rigTuneTimer.isActive () || tuneATU_Timer.isActive ();
+  // chi aspetta in coda a TX spenta non e' un QSO; uno slot occupato o un bersaglio chiamato si'
+  s.multiAnswer = m_nbmMaOn && (!m_nbmMaSlots.isEmpty () || !m_nbmMaTarget.isEmpty ());
+  s.hunt = m_nbmHuntOn;
+  s.callArm = m_nbmCallArm.armed ();
+  s.fox = !m_foxQSOinProgress.isEmpty ();   // il Fox non usa m_QSOProgress; anche con Abilita TX spento per una pausa
+  s.qso = m_QSOProgress != CALLING && !m_hisCall.isEmpty ();
+  s.logWindow = m_logDlg && m_logDlg->isVisible ();
+  s.logQueue = m_openLogQso || !m_pendingLogQsos.empty ();
+  s.importing = m_nbmImportWatch;
+  // un altro programma puo' chiederlo con una finestra aperta (Impostazioni...): chiudere sotto di lei la finestra principale
+  // farebbe cadere il programma
+  s.window = byProgram && (QApplication::activeModalWidget () || QApplication::activePopupWidget ());
+  return nbm::fullprof::busy (s);
+}
+
+namespace
+{
+  QString busyText (nbm::fullprof::Busy why)
+  {
+    using nbm::fullprof::Busy;
+    switch (why)
+      {
+      case Busy::Tx: return MainWindow::tr ("Stop transmitting before changing profile");
+      case Busy::EnableTx: return MainWindow::tr ("Turn off Enable Tx and Tune before changing profile");
+      case Busy::Tuner: return MainWindow::tr ("The antenna tuner is working: wait until it finishes before changing profile");
+      case Busy::MultiAnswer: return MainWindow::tr ("Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile");
+      case Busy::Hunt: return MainWindow::tr ("Turn off Hunt W&P+ before changing profile");
+      case Busy::CallArm: return MainWindow::tr ("Turn off the call lock before changing profile");
+      case Busy::Fox: return MainWindow::tr ("The Fox still has QSOs in progress: finish them, or press Reset, before changing profile");
+      case Busy::Qso: return MainWindow::tr ("A QSO is in progress: finish it or clear the DX call before changing profile");
+      case Busy::LogWindow: return MainWindow::tr ("Close the Log QSO window before changing profile");
+      case Busy::LogQueue: return MainWindow::tr ("Log the finished QSO before changing profile");
+      case Busy::Importing: return MainWindow::tr ("QSOs are being imported: wait until it finishes before changing profile");
+      case Busy::Window: return MainWindow::tr ("Close the open window before changing profile");
+      case Busy::No: break;
+      }
+    return {};
+  }
+}
+
+void MainWindow::nbmFullSwitch (QString const& name, bool byProgram)
+{
+  using nbm::fullprof::Busy;
+  using nbm::fullprof::shown;
+  if (!m_multi_settings || m_closing || m_nbmSwitchByProgram || m_multi_settings->restarting ()) return;   // uno alla volta
+  auto const to = nbm::fullprof::findName (name, m_multi_settings->configurations ());
+  auto const from = m_multi_settings->configuration_name ();
+  if (to.isEmpty ())
+    {
+      LOG_WARN ("PROFILO COMPLETO: " << name.toStdString () << " non c'e'" << (byProgram ? " (chiesto via UDP)" : ""));
+      return;
+    }
+  if (to == from) return;
+  auto refuse = [this, to, byProgram] (Busy why) {
+      LOG_INFO ("PROFILO COMPLETO: cambio a " << shown (to).toStdString () << " rifiutato: " << nbm::fullprof::busyLog (why)
+                << (byProgram ? " (chiesto via UDP)" : ""));
+      // nessuna finestra da chiudere se l'operatore non c'e', ne' una sopra a un'altra gia' aperta
+      if (byProgram || QApplication::activeModalWidget ()) showStatusRefusal (busyText (why));
+      else QMessageBox::warning (this, tr ("Profiles"), busyText (why));
+      nbmProfRebuild ();   // la tendina torna su quello in uso
+    };
+  if (auto const why = nbmFullBusy (byProgram); Busy::No != why) {refuse (why); return;}
+  LOG_INFO ("PROFILO COMPLETO: da " << shown (from).toStdString () << " a " << shown (to).toStdString ()
+            << (byProgram ? " (chiesto via UDP)" : ""));
+  m_nbmSwitchByProgram = true;   // la domanda di uscita non serve: l'operatore ha appena scelto il profilo
+  handover ().since.start ();
+  SwitchNotice::show (this, tr ("Changing profile: %1").arg (shown (to)), tr ("Closing the radio and the audio…"));
+  // fuori dal menu da cui si e' scelto, e con l'avviso gia' disegnato; intanto puo' essere partita una TX: si guarda di nuovo
+  QTimer::singleShot (80, this, [this, to, byProgram, refuse] {
+      // chi ha chiuso NBMODES in questo istante ha davanti la domanda di uscita: vince lei
+      auto const why = m_closing ? Busy::No : QApplication::activeModalWidget () ? Busy::Window : nbmFullBusy (byProgram);
+      if (Busy::No == why && !m_closing) m_multi_settings->select_configuration (to);
+      if (m_multi_settings->restarting ()) return;
+      m_nbmSwitchByProgram = false;
+      SwitchNotice::done ();
+      if (Busy::No != why) refuse (why);
+    });
+}
+
+// una finestra sola per tutto: nuovo (copia di quello in uso), rinomina, elimina, passa a
+void MainWindow::nbmFullDialog ()
+{
+  using nbm::fullprof::shown;
+  if (!m_multi_settings) return;
+  QDialog d {this};
+  d.setObjectName (QStringLiteral ("nbmFullProfilesDialog"));
+  d.setWindowTitle (tr ("Profiles: radio, audio and settings"));
+  auto * note = new QLabel {tr ("Each profile has its own radio, audio and settings, and its own callsign and grid locator."), &d};
+  note->setWordWrap (true);
+  auto * list = new QTreeWidget {&d};
+  list->setObjectName (QStringLiteral ("nbmFullProfilesList"));
+  list->setRootIsDecorated (false);
+  list->setAllColumnsShowFocus (true);
+  list->setHeaderLabels ({tr ("Profile name"), tr ("In use"), tr ("Callsign"), tr ("Radio"), tr ("Audio input")});
+  auto button = [&d] (QString const& text, char const * name) {
+      auto * b = new QPushButton {text, &d};
+      b->setObjectName (QLatin1String (name));
+      b->setAutoDefault (false);
+      return b;
+    };
+  auto * go = button (tr ("Switch to this profile"), "nbmFullProfSwitch");
+  auto * create = button (tr ("New…"), "nbmFullProfNew");
+  auto * rename = button (tr ("Rename…"), "nbmFullProfRename");
+  auto * remove = button (tr ("Delete…"), "nbmFullProfDelete");
+  auto * close = button (tr ("Close"), "nbmFullProfClose");
+  auto * side = new QVBoxLayout;
+  for (auto * b : {go, create, rename, remove}) side->addWidget (b);
+  side->addStretch (1);
+  side->addWidget (close);
+  auto * row = new QHBoxLayout;
+  row->addWidget (list, 1);
+  row->addLayout (side);
+  auto * all = new QVBoxLayout {&d};
+  all->addWidget (note);
+  all->addLayout (row, 1);
+
+  auto const chosen = [list] {return list->currentItem () ? list->currentItem ()->data (0, Qt::UserRole).toString () : QString {};};
+  auto const inUse = [this] {return m_multi_settings->configuration_name ();};
+  auto const buttons = [=] {
+      bool const other = !chosen ().isEmpty () && chosen () != inUse ();
+      go->setEnabled (other);
+      remove->setEnabled (other);   // quello in uso non si elimina
+      rename->setEnabled (!chosen ().isEmpty ());
+      remove->setToolTip (other ? QString {} : tr ("The profile in use cannot be deleted: switch to another one first."));
+    };
+  auto const fill = [=] (QString const& select) {
+      list->clear ();
+      for (auto const& name : m_multi_settings->configurations ())
+        {
+          auto const value = [&] (char const * key) {return m_multi_settings->configuration_value (name, QStringLiteral ("Configuration/") + QLatin1String (key)).toString ();};
+          bool const current = name == inUse ();
+          auto const rig = value ("Rig");
+          auto * item = new QTreeWidgetItem {list};
+          item->setText (0, shown (name));
+          item->setText (1, current ? QStringLiteral ("✓") : QString {});
+          item->setText (2, value ("MyCall"));
+          item->setText (3, rig == QLatin1String ("None") ? QString {} : rig);
+          item->setText (4, value ("SoundInName"));
+          item->setData (0, Qt::UserRole, name);
+          if (current)
+            {
+              auto f = item->font (0);
+              f.setBold (true);
+              item->setFont (0, f);
+            }
+          if (name == select) list->setCurrentItem (item);
+        }
+      for (int c = 0; c < 4; ++c) list->resizeColumnToContents (c);
+      buttons ();
+    };
+  auto const failed = [&d] {
+      QMessageBox::warning (&d, tr ("Profiles"), tr ("The settings file cannot be written: nothing was changed."));
+    };
+  connect (list, &QTreeWidget::currentItemChanged, &d, [=] {buttons ();});
+  connect (close, &QPushButton::clicked, &d, &QDialog::reject);
+  connect (go, &QPushButton::clicked, &d, &QDialog::accept);
+  connect (list, &QTreeWidget::itemDoubleClicked, &d, [&d, go] {if (go->isEnabled ()) d.accept ();});
+  QString target;
+  connect (create, &QPushButton::clicked, &d, [&] {
+      bool now {false};
+      auto const name = askFullName (&d, *m_multi_settings, {}, &now);
+      if (name.isEmpty ()) return;
+      writeSettings ();   // la copia parte da com'e' il programma adesso, non dall'ultima chiusura
+      if (!m_multi_settings->copy_configuration (name)) {failed (); return;}
+      LOG_INFO ("PROFILO COMPLETO: nuovo " << shown (name).toStdString () << ", copia di " << shown (inUse ()).toStdString ());
+      fill (name);
+      if (now) {target = name; d.accept ();}
+    });
+  connect (rename, &QPushButton::clicked, &d, [&] {
+      auto const old = chosen ();
+      if (old.isEmpty ()) return;
+      auto const name = askFullName (&d, *m_multi_settings, old, nullptr);
+      if (name.isEmpty () || name == old) return;
+      bool const current = old == inUse ();
+      if (!m_multi_settings->rename_configuration (old, name)) {failed (); return;}
+      if (current) m_settings->setValue (kLastFull, name);
+      LOG_INFO ("PROFILO COMPLETO: " << shown (old).toStdString () << " rinominato " << shown (name).toStdString ());
+      fill (name);
+    });
+  connect (remove, &QPushButton::clicked, &d, [&] {
+      auto const name = chosen ();
+      if (name.isEmpty () || name == inUse ()) return;
+      auto ask = tr ("Delete the profile %1, with its radio, its audio and all its settings?\nThis cannot be undone.").arg (shown (name));
+      for (auto const * key : {kWavelogHeld, kUploadsHeld})
+        if (!m_multi_settings->configuration_value (name, QLatin1String {key}).toByteArray ().isEmpty ())
+          {
+            ask += QStringLiteral ("\n\n") + tr ("Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: "
+                                                "they will not be sent. They stay in the log.");
+            break;
+          }
+      if (QMessageBox::question (&d, tr ("Delete profile"), ask, QMessageBox::Yes | QMessageBox::No, QMessageBox::No)
+          != QMessageBox::Yes) return;
+      QString const secret {QStringLiteral ("Configuration/CloudLogKeyAccount")};
+      auto const account = m_multi_settings->configuration_value (name, secret).toString ();
+      if (!m_multi_settings->remove_configuration (name)) {failed (); return;}
+      // la sua chiave Wavelog nel portachiavi, se era solo sua
+      bool used {account.isEmpty ()};
+      for (auto const& other : m_multi_settings->configurations ()) used |= m_multi_settings->configuration_value (other, secret).toString () == account;
+      if (!used) Configuration::forget_secret (account);
+      LOG_INFO ("PROFILO COMPLETO: eliminato " << shown (name).toStdString ());
+      fill (inUse ());
+    });
+  fill (inUse ());
+  d.resize (qMax (640, d.sizeHint ().width ()), qMax (300, d.sizeHint ().height ()));
+  bool const accepted = d.exec () == QDialog::Accepted;
+  if (accepted && target.isEmpty ()) target = chosen ();
+  nbmProfRebuild ();
+  if (accepted && !target.isEmpty ()) nbmFullSwitch (target);
+}
+
+// in fondo a closeEvent, solo se la finestra si riapre: le impostazioni del profilo che si lascia sono gia' scritte in cima al .ini
+void MainWindow::nbmFullTake ()
+{
+  auto& h = handover ();
+  h.valid = true;
+  if (!h.since.isValid ()) h.since.start ();
+  h.rig = nbm::fullprof::rigOf (*m_settings);
+  h.mode = m_settings->value (QStringLiteral ("Common/Mode"), QStringLiteral ("FT8")).toString ();
+  h.dial = m_settings->value (QStringLiteral ("Common/DialFreq"));
+  delete h.band;
+  delete h.rx;
+  // col Fox il riquadro di sinistra e' l'elenco degli Hound che chiamano, non le decodifiche: non passa all'altro profilo
+  h.band = "FT8" == m_mode && SpecOp::FOX == m_specOp ? nullptr : ui->decodedTextBrowser->nbmTakeLines (kKeptRows);
+  h.rx = ui->decodedTextBrowser2->nbmTakeLines (kKeptRows);
+  // gli spot in attesa sono di questo nominativo (come nel cambio dei leggeri)
+  if (m_config.psk_reporter_open ()) m_psk_Reporter.sendReport (true);
+  // QSO ancora in coda per Wavelog, QRZ e Club Log
+  delete m_nbmWavelogQueue;
+  delete m_nbmLogUpload;
+  holdQueues (*m_settings, {}, nbm::fullprof::groupOf (m_multi_settings->configuration_name ()) + '/');
+  // stati che nel programma sono uno solo e che la finestra nuova troverebbe accesi: con Wait & Pounce armato avrebbe chiamato da
+  // sola il primo CQ, col nominativo e la radio dell'altro profilo
+  pounce = keepTx5 = no_logging = m_txing = no_Fox_alert = false;
+  first_Fox_alert = second_Fox_alert = true;
+  nbm::setWorkedCutoffUtc ({});         // «gia' lavorato» dall'inizio della serata: lo rimette chi ha FT8 Activity accesa
+  nbm::clublog::current ().clear ();    // tabella DXCC di Club Log: la rilegge chi ce l'ha accesa
+  SwitchNotice::step (tr ("Opening the profile…"));
+}
+
+void MainWindow::nbmFullOpen ()
+{
+  // aperto con --config, o ripartito da solo con un altro profilo: in coda possono esserci i QSO di quello dell'ultima volta
+  auto const full = m_multi_settings ? m_multi_settings->configuration_name () : QString {};
+  auto const last = m_settings->value (kLastFull).toString ();
+  if (!handover ().valid && last != full && m_multi_settings && m_multi_settings->configurations ().contains (last))
+    holdQueues (*m_settings, nbm::fullprof::groupOf (last) + '/', {});
+  nbm::fullprof::releaseQueue (*m_settings, QLatin1String {kWavelogHeld}, dataFile (kWavelogFile));
+  nbm::fullprof::releaseQueue (*m_settings, QLatin1String {kUploadsHeld}, dataFile (kUploadsFile));
+  auto& h = handover ();
+  if (!h.valid) return;
+  h.dialKept = nbm::fullprof::keepDial (h.rig, h.mode, nbm::fullprof::rigOf (*m_settings)
+                                        , m_settings->value (QStringLiteral ("Common/Mode"), QStringLiteral ("FT8")).toString (), h.dial);
+  if (h.dialKept)
+    {
+      m_settings->setValue (QStringLiteral ("Common/DialFreq"), h.dial);
+      // senza CAT la frequenza dell'avvio viene da qui (voce 448)
+      m_settings->setValue (QStringLiteral ("NBM/QrgNoCat/Freq"), h.dial.toLongLong ());
+      m_settings->setValue (QStringLiteral ("NBM/QrgNoCat/Mode"), h.mode);
+    }
+  SwitchNotice::step (tr ("Reading the settings…"));
+}
+
+void MainWindow::nbmFullPut ()
+{
+  using nbm::fullprof::shown;
+  static bool missingTold {false};   // una volta per programma, non a ogni cambio di profilo
+  if (m_multi_settings && !missingTold && !m_multi_settings->missing_configuration ().isEmpty ())
+    {
+      missingTold = true;
+      auto const name = m_multi_settings->missing_configuration ();
+      LOG_WARN ("PROFILO COMPLETO: " << name.toStdString () << " chiesto all'avvio non c'e'");
+      nbmShowAlert (QStringLiteral ("profmissing"), nbm::alerts::Rank::Info, nbm::alerts::Kind::Once, tr ("Profiles"),
+                    tr ("There is no profile named %1. The program opened the last one used: %2.")
+                    .arg (name, shown (m_multi_settings->configuration_name ())));
+    }
+  auto& h = handover ();
+  if (!h.valid) return;
+  auto const name = shown (m_multi_settings->configuration_name ());
+  SwitchNotice::step (tr ("Starting the radio and the audio…"));
+  auto const line = QStringLiteral ("=== %1 ===").arg (name);
+  if ("FT8" == m_mode && SpecOp::FOX == m_specOp)   // elenco degli Hound: Invio chiama la prima riga, che sarebbe una vecchia
+    {
+      delete h.band;
+      h.band = nullptr;
+    }
+  int const band = ui->decodedTextBrowser->nbmPutLines (h.band, line);
+  int const rx = ui->decodedTextBrowser2->nbmPutLines (h.rx, line);
+  SwitchNotice::done ();
+  auto const ms = h.since.elapsed ();
+  auto const usage = nbm::measureProcesses ();   // per primo il programma
+  LOG_INFO ("PROFILO COMPLETO: " << name.toStdString () << " pronto in " << ms << " ms, rimesse " << band
+            << " righe di Attivita' di banda e " << rx << " di Frequenza RX, frequenza " << (h.dialKept ? "tenuta " : "del profilo ")
+            << m_operatingFrequency.remembered () << " Hz, memoria " << (usage.isEmpty () ? 0 : qRound (usage.first ().commitMB)) << " MB");
+  h.valid = h.dialKept = false;
+  h.band = h.rx = nullptr;   // ora sono dei pannelli
+  h.since.invalidate ();
+  // MAP65 e QMAP sono programmi a parte e restano aperti: se questo profilo non gli manda l'I/Q lo si dice
+  if (!m_settings->value ("NBM/Sdr/IqOut").toBool () && nbm::Map65Window::programListening (*m_settings))
+    nbmShowAlert (QStringLiteral ("profmap65"), nbm::alerts::Rank::Info, nbm::alerts::Kind::Once, tr ("Profiles"),
+                  tr ("MAP65 or QMAP is still open, but the profile %1 does not send it any signal.").arg (name));
+}
+
+void nbm::fullprof::hideNotice ()
+{
+  SwitchNotice::done ();
+}
+
+bool nbm::fullprof::dialKept ()
+{
+  return handover ().dialKept;
 }
 
 // dalle Impostazioni: se cambiano nominativo o locatore, il profilo attivo li segue
@@ -251,10 +774,65 @@ void MainWindow::nbmProfRefresh ()
       }
 }
 
+// le voci dei due gruppi di profili, uguali nel pulsante «▾» (e nelle sue copie) e in ☰ › Profili, che lo rifa' a ogni apertura
+void MainWindow::nbmProfFillMenu (QMenu * menu)
+{
+  auto const list = loadList (m_settings);
+  int const active = loadActive (m_settings, list.size ());
+  menu->clear ();
+  // titolo dei gruppi: una voce spenta in grassetto; addSection in certi temi e' solo una riga
+  auto head = [menu] (QString const& text, char const * name) {
+      auto * a = nbm::named (menu->addAction (text), name);
+      a->setEnabled (false);
+      auto f = a->font ();
+      f.setBold (true);
+      a->setFont (f);
+    };
+  head (tr ("Callsign and grid locator"), "nbmActProfHeadLight");
+  for (int i = 0; i < list.size (); ++i)
+    {
+      auto * a = menu->addAction (QString {list[i].call.isEmpty () ? list[i].name : QString {"%1 · %2"}.arg (list[i].name, list[i].call)}
+                                  .replace ('&', "&&"));
+      a->setObjectName (QStringLiteral ("nbmActProfSwitch"));   // voce 412
+      a->setCheckable (true);
+      a->setChecked (i == active);
+      connect (a, &QAction::triggered, this, [this, i] {nbmProfSwitch (i);});
+    }
+  menu->addSeparator ();
+  auto * create = menu->addAction (tr ("New profile…"));
+  create->setObjectName (QStringLiteral ("nbmActProfNew"));   // voce 412
+  connect (create, &QAction::triggered, this, [this] {nbmProfEdit (-1);});
+  auto * edit = menu->addAction (tr ("Edit this profile…"));
+  edit->setObjectName (QStringLiteral ("nbmActProfEdit"));
+  connect (edit, &QAction::triggered, this, [this, active] {nbmProfEdit (active);});
+  if (list.size () > 1)
+    connect (nbm::named (menu->addAction (tr ("Delete this profile…")), "nbmActProfDelete"), &QAction::triggered, this, [this, active] {nbmProfRemove (active);});
+  if (!m_multi_settings) return;
+  menu->addSeparator ();
+  head (tr ("Radio, audio and settings"), "nbmActProfHeadFull");
+  auto const full = m_multi_settings->configuration_name ();
+  for (auto const& name : m_multi_settings->configurations ())
+    {
+      auto * a = nbm::named (menu->addAction (nbm::fullprof::shown (name).replace ('&', "&&")), "nbmActConfigSwitch");
+      a->setData (name);
+      a->setCheckable (true);
+      a->setChecked (name == full);
+      connect (a, &QAction::triggered, this, [this, name] {
+          if (name == m_multi_settings->configuration_name ()) nbmProfRebuild ();   // resta spuntato
+          else nbmFullSwitch (name);
+        });
+    }
+  menu->addSeparator ();
+  connect (nbm::named (menu->addAction (tr ("New, rename, delete…")), "nbmActProfManage"), &QAction::triggered, this,
+           [this] {nbmFullDialog ();});
+}
+
 void MainWindow::nbmProfRebuild ()
 {
   auto const list = loadList (m_settings);
   int const active = loadActive (m_settings, list.size ());
+  auto const full = m_multi_settings ? m_multi_settings->configuration_name () : QString {};
+  auto const fulls = m_multi_settings ? m_multi_settings->configurations () : QStringList {};
   if (auto const combo = m_nbmProfCombo)
     {
       QSignalBlocker b {combo.data ()};
@@ -266,38 +844,32 @@ void MainWindow::nbmProfRebuild ()
       combo->addItem (tr ("New profile…"), -1);
       combo->addItem (tr ("Edit this profile…"), -2);
       if (list.size () > 1) combo->addItem (tr ("Delete this profile…"), -3);   // l'ultimo non si elimina
+      // voce 650: anche qui i profili completi
+      combo->insertSeparator (combo->count ());
+      combo->addItem (tr ("Radio, audio and settings"), -5);
+      if (auto * m = qobject_cast<QStandardItemModel *> (combo->model ()))
+        if (auto * head = m->item (combo->count () - 1)) head->setEnabled (false);
+      for (auto const& name : fulls)
+        combo->addItem ((name == full ? QStringLiteral ("✓ ") : QString {}) + nbm::fullprof::shown (name), QString {kFullItem + name});
+      combo->addItem (tr ("New, rename, delete…"), -4);
+      combo->view ()->setMinimumWidth (combo->view ()->sizeHintForColumn (0) + 24);   // la tendina e' stretta, l'elenco no
     }
   if (m_nbmProfBtn)   // viste senza la riga dei profili: pulsante col nome e «▾» nella barra di stato, col menu dei profili
     {
       if (active >= 0 && active < list.size ())
         {
-          auto shown = list[active].name;
-          if (shown.size () > 14) shown = shown.left (13) + QStringLiteral ("…");   // un nome lungo non allarga la barra
+          // un nome lungo non allarga la barra (voce 650: con piu' profili completi si legge anche quello)
+          auto shown = nbm::fullprof::buttonText (list[active].name, nbm::fullprof::shown (full), fulls.size ());
           m_nbmProfBtn->setText (shown.replace ('&', "&&") + QStringLiteral (" ▾"));
         }
-      auto * menu = m_nbmProfBtn->menu ();
-      menu->clear ();
-      for (int i = 0; i < list.size (); ++i)
-        {
-          auto * a = menu->addAction (QString {list[i].call.isEmpty () ? list[i].name : QString {"%1 · %2"}.arg (list[i].name, list[i].call)}
-                                      .replace ('&', "&&"));
-          a->setObjectName (QStringLiteral ("nbmActProfSwitch"));   // voce 412
-          a->setCheckable (true);
-          a->setChecked (i == active);
-          connect (a, &QAction::triggered, this, [this, i] {nbmProfSwitch (i);});
-        }
-      menu->addSeparator ();
-      auto * create = menu->addAction (tr ("New profile…"));
-      create->setObjectName (QStringLiteral ("nbmActProfNew"));   // voce 412
-      connect (create, &QAction::triggered, this, [this] {nbmProfEdit (-1);});
-      auto * edit = menu->addAction (tr ("Edit this profile…"));
-      edit->setObjectName (QStringLiteral ("nbmActProfEdit"));
-      connect (edit, &QAction::triggered, this, [this, active] {nbmProfEdit (active);});
-      if (list.size () > 1)
-        connect (nbm::named (menu->addAction (tr ("Delete this profile…")), "nbmActProfDelete"), &QAction::triggered, this, [this, active] {nbmProfRemove (active);});
+      nbmProfFillMenu (m_nbmProfBtn->menu ());
       if (active >= 0 && active < list.size ())
-        m_nbmProfBtn->setToolTip (tr ("Profile: %1").arg (list[active].call.isEmpty () ? list[active].name
-                                                          : QString {"%1 · %2"}.arg (list[active].name, list[active].call)));
+        {
+          auto tip = tr ("Profile: %1").arg (list[active].call.isEmpty () ? list[active].name
+                                             : QString {"%1 · %2"}.arg (list[active].name, list[active].call));
+          if (fulls.size () > 1) tip += '\n' + tr ("Radio, audio and settings: %1").arg (nbm::fullprof::shown (full));
+          m_nbmProfBtn->setToolTip (tip);
+        }
     }
   // voce 478: la pillola nella barra blu ha lo stesso testo, lo stesso fumetto e lo stesso menu del pulsante della barra di stato
   if (m_nbmProfBtn)
@@ -315,25 +887,49 @@ void MainWindow::nbmProfSetup ()
 {
   if (m_nbmProfCombo) return;
   m_nbmProfGuardCall = m_config.my_callsign ().trimmed ().toUpper ();
+  // voce 650: l'elenco dei leggeri e' uno solo; la prima volta si uniscono quelli di tutti i profili completi
+  auto const full = m_multi_settings ? m_multi_settings->configuration_name () : QString {};
+  auto others = m_multi_settings ? m_multi_settings->configurations () : QStringList {};
+  others.removeOne (full);
+  bool const merged = nbm::subprof::shareLists (m_settings, others);
+  bool const sameFull = !merged && m_settings->value (kLastFull).toString () == full;
+  m_settings->setValue (kLastFull, full);
+  auto const call = m_config.my_callsign ().trimmed ().toUpper ();
+  auto const grid = m_config.my_fixed_grid ().trimmed ();
   // primo avvio: un profilo solo, col nominativo e il locatore di adesso
   if (loadList (m_settings).isEmpty ())
     {
-      auto const call = m_config.my_callsign ().trimmed ().toUpper ();
-      saveAll (m_settings, {Profile {call.isEmpty () ? tr ("Profile 1") : call, call, m_config.my_fixed_grid ().trimmed ()}}, 0);
+      saveAll (m_settings, {Profile {call.isEmpty () ? tr ("Profile 1") : call, call, grid}}, 0);
     }
-  else nbmProfFollowSettings ();   // nominativo cambiato fuori dal programma: il profilo attivo lo segue
+  else if (sameFull) nbmProfFollowSettings ();   // nominativo cambiato fuori dal programma: il profilo attivo lo segue
+  else
+    {
+      // un altro profilo completo: valgono il suo nominativo e il suo locatore, come in WSJT-X. Il leggero in uso e' quello che
+      // li ha; se non c'e' si aggiunge, senza toccare gli altri
+      auto list = loadList (m_settings);
+      int at = nbm::subprof::find (list, call, grid, m_settings->value (QString {"%1/Active"}.arg (nbm::subprof::kGroup), 0).toInt ());
+      if (at < 0)
+        {
+          list << Profile {nbm::subprof::freeName (list, call.isEmpty () ? nbm::fullprof::shown (full) : call), call, grid};
+          at = list.size () - 1;
+        }
+      saveAll (m_settings, list, at);
+    }
 
   // tendina nelle viste senza la barra blu: dentro barre che ci sono gia' (nbmProfPlaceCombos), senza etichetta
   auto makeCombo = [this] () {
       auto * c = new QComboBox {this};
-      c->setToolTip (tr ("Profile (callsign and grid locator); the decodes stay"));
+      c->setToolTip (tr ("Profile: callsign and grid locator, or radio, audio and settings; the decodes stay"));
       c->setFocusPolicy (Qt::NoFocus);
       c->setSizeAdjustPolicy (QComboBox::AdjustToContents);
       c->setMaximumWidth (190);
       connect (c, QOverload<int>::of (&QComboBox::activated), this, [this, c] (int i) {
           auto const what = c->itemData (i).toInt ();
           auto const active = loadActive (m_settings, loadList (m_settings).size ());
-          if (what == -1) nbmProfEdit (-1);
+          auto const full = c->itemData (i).toString ();
+          if (full.startsWith (kFullItem)) nbmFullSwitch (full.mid (kFullItem.size ()));   // voce 650
+          else if (what == -4) nbmFullDialog ();
+          else if (what == -1) nbmProfEdit (-1);
           else if (what == -2) nbmProfEdit (active);
           else if (what == -3) nbmProfRemove (active);
           else nbmProfSwitch (i);
@@ -349,6 +945,7 @@ void MainWindow::nbmProfSetup ()
   m_nbmProfBtn->setAutoRaise (true);
   m_nbmProfBtn->setStyleSheet (QStringLiteral ("QToolButton {padding: 0 8px; font-weight: bold;} QToolButton::menu-indicator {image: none;}"));
   statusBar ()->insertPermanentWidget (0, m_nbmProfBtn);
+  config_label.hide ();   // voce 650: il nome del profilo completo sta gia' nel pulsante
   m_nbmProfBtn->setPopupMode (QToolButton::InstantPopup);
   m_nbmProfBtn->setMenu (new QMenu {m_nbmProfBtn});
   m_nbmProfBtn->setFocusPolicy (Qt::NoFocus);
@@ -377,4 +974,5 @@ void MainWindow::nbmProfSetup ()
     }
   nbmProfPlaceCombos ();
   nbmProfRebuild ();
+  nbmFullPut ();   // voce 650: decodifiche della finestra di prima
 }

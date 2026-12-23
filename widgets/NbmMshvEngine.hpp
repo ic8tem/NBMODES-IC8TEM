@@ -28,6 +28,9 @@ namespace nbm
     static void setMskFrameSum (bool on);
     bool setMode (QString const& name);
     QString mode () const {return mode_;}
+    // IC8TEM-Claude (22/12, voce 551): modo delle righe che arrivano da "decoded", cioe' quello della decodifica partita.
+    // Dopo un clic su un altro modo mode () e' gia' quello nuovo, ma le righe in arrivo sono ancora del vecchio
+    QString rowMode () const {return runMode_.isEmpty () ? mode_ : runMode_;}
     // un periodo intero (fine periodo) o una zona cliccata (sinistro = stretta, destro = doppia)
     // IC8TEM-Claude (5/12, T3 multimodo): mode = modo di questo periodo (vuoto = quello attuale). Il motore cambia
     // modo in MSHV solo a thread fermo (DecoderMs::setMode distrugge i piani FFT che il thread potrebbe usare ancora)
@@ -101,11 +104,16 @@ namespace nbm
     // utc, t (s), durata (ms), dB, DF (Hz), messaggio, marca a priori ("a7", vuota se non a priori; solo FT8/FT4/FT2)
     Q_SIGNAL void decoded (QString const& utc, double t, int ms, int db, int df, QString const& message, bool picked,
                            QString const& apTag);
+    // voce 713: il periodo non e' stato decodificato (il sistema non da' il thread, errore interno); arriva subito prima di
+    // finished: zero righe qui non vuol dire «niente segnali»
+    Q_SIGNAL void periodSkipped (QString const& utc);
     Q_SIGNAL void finished ();               // fine di una decodifica (per mettere in fila piu' periodi o canali)
     bool busy () const {return busy_;}
     // IC8TEM-Claude (11/12, voce 210): l'ultima richiesta e' un clic sul display (decodePick), non un periodo intero
     bool picking () const {return picking_;}
     bool threadBusy () const;   // voce 210: il thread di MSHV sta ancora decodificando
+    // IC8TEM-Claude (22/12, voce 551): thread di decodifica di MSHV ancora vivi in tutto il processo (per la chiusura)
+    static int liveThreads ();
     QString runningUtc () const;   // voce 210: periodo che il thread sta decodificando (vuoto se fermo)
 
   private:
@@ -134,6 +142,7 @@ namespace nbm
     int modeSerial_ {0};   // IC8TEM-Claude (5/12, T3 multimodo): cresce a ogni setMode/release da fuori
     int reqSerial_ {0};    // modeSerial_ al momento della richiesta: se cambia durante l'attesa, la richiesta e' vecchia
     QString runUtc_;       // voce 210: utc dell'ultima decodifica partita davvero
+    QString runMode_;      // voce 551: e il suo modo
     int runGen_ {-1};      // IC8TEM-Claude (5/12, T3 multimodo): gen_ della decodifica partita davvero in MSHV
     // IC8TEM-Claude (12/12, log di IZ7NLJ): clic arrivato mentre la decodifica del periodo aspettava il thread o
     // girava: parte dopo la fine del periodo, invece di sostituirlo

@@ -171,6 +171,18 @@ if (WSJT_ENABLE_TSAN)
     ENVIRONMENT "TSAN_OPTIONS=halt_on_error=1:exitcode=66:detect_deadlocks=0")
 endif ()
 
+# IC8TEM-Claude (22/12, voce 580): l'orologio del PC che torna indietro di poco non butta via il periodo in corso
+add_executable (test_nbm_clock_backstep
+  test_nbm_clock_backstep.cpp
+  ${CMAKE_SOURCE_DIR}/Audio/AudioDevice.cpp
+  ${CMAKE_SOURCE_DIR}/DecDataMutex.cpp
+  ${CMAKE_SOURCE_DIR}/Detector/Detector.cpp)
+target_link_libraries (test_nbm_clock_backstep
+  wsjt_fort_common Qt5::Core Qt5::Test Qt5::Multimedia)
+target_include_directories (test_nbm_clock_backstep PRIVATE ${CMAKE_BINARY_DIR})
+add_test (NAME test_nbm_clock_backstep COMMAND test_nbm_clock_backstep)
+set_tests_properties (test_nbm_clock_backstep PROPERTIES TIMEOUT 60 LABELS "receive-handoff")
+
 add_executable (test_fast_decode_ownership
   test_fast_decode_ownership.cpp
   ${CMAKE_SOURCE_DIR}/FastDecode.cpp
@@ -226,6 +238,15 @@ foreach (function ft8 ft4 ft4PhaseWrap fst4 fst4w q65 msk144 jt4 jt9 jt65 wspr t
   set_tests_properties (test_wsjt_codec_slot_encode_${function} PROPERTIES
     LABELS "streaming;encode;runtime" TIMEOUT 300 ENVIRONMENT "${slot_encode_environment}")
 endforeach ()
+
+# IC8TEM-Claude (20/12, voce 550, G1): onda TX con le pagine impegnate solo dove servono (prima +57,7 MB al primo TX)
+add_executable (test_nbm_foxwave_lazy test_nbm_foxwave_lazy.cpp ${CMAKE_SOURCE_DIR}/DecDataMutex.cpp)
+target_include_directories (test_nbm_foxwave_lazy PRIVATE ${CMAKE_BINARY_DIR})
+target_link_libraries (test_nbm_foxwave_lazy wsjt_fort_common Qt5::Core Qt5::Test)
+if (WIN32)
+  target_link_libraries (test_nbm_foxwave_lazy psapi)
+endif ()
+add_test (NAME test_nbm_foxwave_lazy COMMAND test_nbm_foxwave_lazy)
 
 file (MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/fixwav_modules)
 add_executable (fixwav_test_driver

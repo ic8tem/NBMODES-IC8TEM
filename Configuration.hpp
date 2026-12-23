@@ -4,6 +4,7 @@
 #include <QObject>
 #include <QVariant>
 #include <functional>
+#include <QAudio>
 #include <QByteArray>
 #include <QFont>
 #include <QString>
@@ -19,6 +20,7 @@
 #include "Transceiver/Transceiver.hpp"
 #include "Network/CloudlogConfiguration.hpp"
 #include "logbook/HistoryFolder.hpp"
+#include "logbook/NbmOtherAdif.hpp"   // voce 560
 
 // Qt 5 moc generates unqualified argument names for these value types.
 using TxSessionId = TxEvidence::TxSessionId;
@@ -95,6 +97,7 @@ public:
   using SecretLoad = QString (*) (QString const& account);
   using SecretStore = bool (*) (QString const& account, QString const& secret);   // secret vuoto = togli
   static void set_secret_store (SecretLoad load, SecretStore store);
+  static void forget_secret (QString const& account);   // IC8TEM-Claude (22/12, voce 650): profilo completo eliminato
   enum Type2MsgGen {type_2_msg_1_full, type_2_msg_3_full, type_2_msg_5_only};
   Q_ENUM (Type2MsgGen)
 
@@ -106,8 +109,11 @@ public:
   Q_SIGNAL void ui_language_preference_changed (QString const&) const;
 
   void select_tab (int);
+  int advanced_tab_index () const;   // voce 619: Avanzate cambia posto quando si aggiunge o si toglie una scheda
   void select_macros_tab ();   // IC8TEM-Claude (16/12, voce 427): scheda Macro (Strumenti › Macro MS ci arriva)
   void select_frequencies_tab ();   // NBMODES: link «bande» della fascia in alto
+  // voce 679: alla prossima apertura delle Impostazioni, la linguetta col riquadro di questo nome e il riquadro in vista
+  void select_box (QString const& object_name);
   // IC8TEM-Claude (4/12): alla prossima apertura delle Impostazioni parte la ricerca automatica del CAT
   void request_cat_auto_detect ();
   int exec ();
@@ -122,6 +128,11 @@ public:
   AudioDevice::Channel audio_input_channel () const;
   QAudioDeviceInfo const& audio_output_device () const;
   AudioDevice::Channel audio_output_channel () const;
+  // IC8TEM-Claude (22/12, voce 593): una scheda che manca quando NBMODES si apre (radio con l'audio USB spenta) e' nulla qui
+  // sopra, ma il suo nome resta nelle impostazioni: vuoto = nessuna scelta, o audio TCI. nbm_audio_appeared: e' comparsa e
+  // torna quella scelta; falso = no (finestra delle Impostazioni aperta, o scheda gia' scelta)
+  QString nbm_saved_audio_name (QAudio::Mode) const;
+  bool nbm_audio_appeared (QAudioDeviceInfo const&, QAudio::Mode);
 
   // These query methods should be used after a call to exec() to
   // determine if either the audio input or audio output stream
@@ -209,7 +220,11 @@ public:
   bool id_after_73 () const;
   bool tx_frequency_corrections_allowed () const;
   bool progressBar_red () const;
+  // IC8TEM-Claude (22/12, voce 579): vero solo se la frequenza e' vera (rig_frequency_known): da chiedere prima di ogni
+  // spot. psk_reporter_open: casella accesa e radio aperta, anche se non ha ancora risposto (dati della stazione, spot
+  // gia' in coda, chiusura del collegamento)
   bool spot_to_psk_reporter () const;
+  bool psk_reporter_open () const;
   bool psk_reporter_tcpip () const;
   bool send_to_eqsl () const;
   QString eqsl_username () const;
@@ -220,6 +235,7 @@ public:
   bool log_as_RTTY () const;
   bool report_in_comments () const;
   bool distance_in_comments () const;   // IC8TEM-Claude (4/12, da JTDX): distanza nel commento del log
+  bool log_dial_frequency () const;     // IC8TEM-Claude (22/12, voce 553, DK5EW): FREQ del log = dial RX, senza l'audio
   bool specOp_in_comments () const;
   bool cloudlog_enabled () const;
   QString cloudlog_api_url () const override;
@@ -344,6 +360,10 @@ public:
   QString adif_log_file_path () const;
   QStringList const& supplemental_history_files () const;
   HistoryFolders const& supplemental_history_folders () const;
+  // IC8TEM-Claude (22/12, voce 560, IW1DQS): «Usa anche l'ADIF di un altro programma» (logbook/NbmOtherAdif.hpp).
+  // La modifica dal menu si salva e vale subito, come l'OK delle Impostazioni.
+  nbm::otheradif::State nbm_other_adif () const;
+  void nbm_set_other_adif (bool on, QString const& path);
   void set_worked_before_status (QString const& status, QString const& errors);
   bool highlight_only_fields () const;
   bool include_WAE_entities () const;
@@ -455,6 +475,15 @@ public:
   // This method queries if a CAT and PTT connection is operational.
   bool is_transceiver_online () const;
 
+  // IC8TEM-Claude (22/12, voce 579, registro di IK0NHT): la frequenza che si vede e' quella vera? is_transceiver_online e'
+  // vero gia' mentre si tenta il collegamento. Qui serve una frequenza data dalla radio dopo l'apertura; con «None» vale
+  // quella scelta dall'operatore. Da chiedere prima di mandare la frequenza ad altri (spot, WSPRnet)
+  bool rig_frequency_known () const;
+
+  // IC8TEM-Claude (22/12, voce 591): radio vera che non ha ancora dato la sua frequenza (chiusa, in apertura, caduta): la TX
+  // non deve partire, andrebbe sulla frequenza della radio e non su quella a video. Falso con «None»
+  bool rig_awaits_frequency () const;
+
   // IC8TEM-Claude (16/12, voce 455, IZ1DNQ log 19:01:30): dial RX e dial TX che il prossimo comando (PTT compreso)
   // manda alla radio, tolti offset e taratura; TX 0 = simplex. Per il controllo prima della TX (nbm::txwin)
   void outgoing_dials (Frequency * rx, Frequency * tx) const;
@@ -466,6 +495,8 @@ public:
   // check if a real rig is configured
   bool is_dummy_rig () const;
   bool is_tci () const;
+  // IC8TEM-Claude (22/12, voce 511): la radio dice la frequenza solo quando cambia (TCI, OmniRig), non a ogni lettura
+  bool cat_reports_changes_only () const;
 
   // Frequency resolution of the rig
   //
@@ -478,6 +509,11 @@ public:
 
   // Close down connection to rig.
   void transceiver_offline ();
+  // IC8TEM-Claude (22/12, voce 652): scrive subito le impostazioni sul disco, come il distruttore. Alla chiusura, prima delle
+  // attese che possono non finire: il distruttore viene dopo
+  void save_settings_now ();
+  // IC8TEM-Claude (22/12, voce 651): toglie il Test PTT delle Impostazioni, se e' acceso: un messaggio di guasto copre il pulsante
+  void stop_ptt_test ();
   // IC8TEM-Claude (16/12, voce 413, IZ0BTV): come transceiver_offline, ma alla chiusura normale di NBMODES,
   // con «Spegni la radio alla chiusura» spuntata, prima spegne la radio via CAT. Mai se tx_busy (TX, Tune o
   // TX abilitata), se shared (NBMODES fa da server Rigctl/TCI per altri programmi), con la radio scollegata
@@ -533,6 +569,25 @@ public:
   // modo giusto» (MainWindow::nbmRigModeFix)
   Transceiver::MODE radio_mode_observed () const;
   Transceiver::MODE radio_mode_configured () const;   // USB, DIG_U (DATA) o UNK (Mode = None)
+
+  // IC8TEM-Claude (22/12, voci 659 e 660, IC8TEM): banda satellite scelta (QO-100, RS-44). Finche' active, questi valori stanno
+  // al posto di Impostazioni > Radio
+  struct SatelliteRig
+  {
+    bool active {false};
+    Transceiver::MODE rx {Transceiver::UNK};   // modo del VFO di ricezione; UNK = quello delle Impostazioni
+    Transceiver::MODE tx {Transceiver::UNK};   // modo del VFO di trasmissione; UNK = come rx. RS-44 inverte: USB e LSB
+    bool split {false};                        // la radio va in split, anche con «Nessuno» nelle Impostazioni; falso = mai
+    bool duplex {false};                       // RX e TX su due bande insieme: Main/Sub, modalita' satellite della radio
+  };
+  // Mai in trasmissione e sempre prima del cambio di frequenza: il cambio arriva alla radio con quel comando
+  void satellite_rig (SatelliteRig const&);
+  SatelliteRig const& satellite_rig () const;
+  // il motore CAT aperto sa dare al VFO di trasmissione un modo diverso da quello di ricezione
+  bool rig_sets_tx_mode () const;
+  // scelte di Impostazioni > Radio, senza guardare la banda satellite: split chiesto (Rig o Fake It) e modo (USB, DIG_U o UNK)
+  bool settings_split () const;
+  Transceiver::MODE settings_mode () const;
   Q_SIGNAL void radio_mode_control_changed (bool yielded, bool ready) const;
 
   // Set transceiver mode.
@@ -605,9 +660,6 @@ public:
   // i.e. the transceiver is ready for use.
   Q_SLOT void sync_transceiver (bool force_signal = false, bool enforce_mode_and_split = false);
 
-  Q_SLOT void invalidate_audio_input_device (QString error);
-  Q_SLOT void invalidate_audio_output_device (QString error);
-
   //
   // These signals indicate a font has been selected and accepted for
   // the application text and decoded text respectively.
@@ -638,6 +690,10 @@ public:
   Q_SIGNAL void nbm_tci_server_params_changed () const;
   // IC8TEM-Claude (11/12, voci 230-237): cambiata un'opzione della scheda «Varie» (priorita', UDP in piu', ...)
   Q_SIGNAL void extras_changed () const;
+  // IC8TEM-Claude (20/12, voce 526): chiavi NBM/ cambiate nelle linguette (nbm::CfgMore); MainWindow allinea menu e valori
+  Q_SIGNAL void nbm_keys_changed (QStringList const& keys) const;
+  // voce 526 (22/12): i controlli NBMODES delle linguette sono nati (alla prima apertura delle Impostazioni)
+  Q_SIGNAL void nbm_settings_built () const;
   Q_SIGNAL void qo100_wide_view_requested () const;
   Q_SIGNAL void qo100_reset_drift_requested () const;
   // stato dal vivo per la linguetta QO-100 (dialHz, driftHz, snrDb, found, locked, …)
@@ -656,6 +712,8 @@ public:
   Q_SIGNAL void transceiver_rf_power_level (bool available, int percent) const;
   // IC8TEM-Claude (17/12, voce 485): collegamento TCI perso / tornato, la radio resta aperta (MainWindow: avviso, niente TX)
   Q_SIGNAL void transceiver_link_changed (bool up, bool stale) const;
+  // IC8TEM-Claude (22/12, voce 509): radio in TX senza richiesta di NBMODES (TCI): avviso, stop mandato, finita
+  Q_SIGNAL void transceiver_foreign_tx (Transceiver::ForeignTxPhase phase) const;
   Q_SIGNAL void transceiver_TCIframesWritten (qint64) const;
   Q_SIGNAL void transceiverReceiveAudio (ReceiveAudio) const;
   Q_SIGNAL void continuousAudioAvailable (JttyReceiveMailboxPtr) const;
@@ -680,6 +738,8 @@ public:
   // CAT or PTT is about to be opened on the port the live footswitch uses
   Q_SIGNAL void footswitch_port_needed () const;
   Q_SIGNAL void transceiver_closing (bool failed) const;
+  // IC8TEM-Claude (22/12, voce 651): messaggio di guasto della radio che aspetta l'operatore: vero prima di aprirlo, falso dopo
+  Q_SIGNAL void rig_fault_message (bool open) const;
   Q_SIGNAL void leavingSettings (bool) const;
 
   // Signals a failure of a control rig CAT or PTT connection.

@@ -4,13 +4,18 @@
 #include <objbase.h>
 #include <QThread>
 #include <QEventLoop>
+#include <QElapsedTimer>
 
 #include "qt_helpers.hpp"
+#include "Transceiver/NbmCatTiming.hpp"   // IC8TEM-Claude (22/12, voce 556): durata di ogni passaggio dell'apertura
 
 #include "moc_OmniRigTransceiver.cpp"
 
 namespace
 {
+  // IC8TEM-Claude (22/12, voce 556): ultimo rilascio di OmniRig (solo nel thread della radio)
+  QElapsedTimer omni_rig_released;
+
   auto constexpr OmniRig_transceiver_one_name = "OmniRig Rig 1";
   auto constexpr OmniRig_transceiver_two_name = "OmniRig Rig 2";
 }
@@ -127,6 +132,13 @@ int OmniRigTransceiver::do_start ()
     {
       if (wrapped_) wrapped_->start (0);
 
+      nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::Server);   // voce 556
+      // voce 556: fra il rilascio di OmniRig e il nuovo collegamento restano i 200 ms di sempre
+      if (omni_rig_released.isValid ())
+        {
+          auto const left = 200 - omni_rig_released.elapsed ();   // una lettura sola: msleep non accetta negativi
+          if (left > 0) QThread::msleep (static_cast<unsigned long> (left));
+        }
       omni_rig_.reset (new OmniRig::OmniRigX {this});
       if (omni_rig_->isNull ())
         {
@@ -168,6 +180,7 @@ int OmniRigTransceiver::do_start ()
       offline_timer_->setSingleShot (true);
       connect (offline_timer_.data (), &QTimer::timeout, [this] () {offline ("Rig went offline");});
 
+      nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::Answer);   // voce 556
       for (int i = 0; i < 5; ++i)
         {
           // leave some time for Omni-Rig to do its first poll
@@ -184,6 +197,7 @@ int OmniRigTransceiver::do_start ()
           throw_qstring ("OmniRig: " + rig_->StatusStr ());
         }
 
+      nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::FirstRead);   // voce 556
       if (use_for_ptt_ && (TransceiverFactory::PTT_method_DTR == ptt_type_ || TransceiverFactory::PTT_method_RTS == ptt_type_))
         {
           // fetch the interface for the serial port if we need it for PTT
@@ -323,7 +337,10 @@ int OmniRigTransceiver::do_start ()
 void OmniRigTransceiver::do_stop ()
 {
   CAT_TRACE ("stopping");
-  QThread::msleep (200);        // leave some time for pending
+  // IC8TEM-Claude (22/12, voce 556): TransceiverBase::start chiama do_stop anche su una radio appena creata, con
+  // OmniRig mai collegato: li' non c'e' nessun comando in sospeso e i 200 ms allungavano solo l'apertura
+  if (omni_rig_)
+    QThread::msleep (200);      // leave some time for pending
                                 // commands at the server end
 
   offline_timer_.reset ();      // destroy here rather than in
@@ -346,6 +363,7 @@ void OmniRigTransceiver::do_stop ()
         }
       omni_rig_->clear ();
       omni_rig_.reset ();
+      omni_rig_released.start ();   // voce 556
     }
   
   if (wrapped_) wrapped_->stop ();
@@ -742,6 +760,9 @@ void OmniRigTransceiver::do_frequency (Frequency f, MODE m, bool /*no_ignore*/)
 
 void OmniRigTransceiver::do_tx_frequency (Frequency tx, MODE m, bool /*no_ignore*/)
 {
+  // IC8TEM-Claude (22/12, voce 660, IC8TEM): OmniRig ha un modo solo per i due VFO: se la salita del satellite ne vuole un
+  // altro non lo tocca, resta quello messo a mano sulla radio
+  if (satellite_tx_mode (m) != m) m = UNK;
   CAT_TRACE (tx << ' ' << state ());
   if (!rig_ || rig_->isNull ()) return;
   bool split {tx != 0};
@@ -806,12 +827,26 @@ void OmniRigTransceiver::do_tx_frequency (Frequency tx, MODE m, bool /*no_ignore
     }
 }
 
+// IC8TEM-Claude (22/12, voce 660, IC8TEM): banda satellite con una radio che in OmniRig non ha i modi dati: si usa USB o LSB,
+// senza chiudere la radio, e la lettura USB o LSB vale come il modo chiesto
+bool OmniRigTransceiver::voice_only (MODE mode) const
+{
+  return satellite ().active && ((DIG_U == mode && !(OmniRig::PM_DIG_U & writable_params_))
+                                 || (DIG_L == mode && !(OmniRig::PM_DIG_L & writable_params_)));
+}
+
+void OmniRigTransceiver::observe_mode (MODE mode)
+{
+  auto const asked = satellite ().rx;
+  TransceiverBase::observe_mode (voice_only (asked) && without_data (asked) == mode ? asked : mode);
+}
+
 void OmniRigTransceiver::do_mode (MODE mode)
 {
   CAT_TRACE (mode << ' ' << state ());
   if (!rig_ || rig_->isNull ()) return;
   // TODO: G4WJS OmniRig doesn't seem to have any capability of tracking/setting VFO B mode
-  auto mapped = map_mode (mode);
+  auto mapped = map_mode (voice_only (mode) ? without_data (mode) : mode);
   if (mapped & writable_params_)
     {
       rig_->SetMode (mapped);

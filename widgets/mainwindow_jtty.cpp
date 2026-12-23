@@ -93,7 +93,7 @@ void MainWindow::updateJttyDecodeHeadings()
 
 void MainWindow::jtty_tx(QString message)
 {
-  if (!m_config.prepare_radio_mode ()) return;
+  if (nbmNoRigBlocksTx (true) || !m_config.prepare_radio_mode ()) return;   // voci 572 e 591
   setXIT (ui->TxFreqSpinBox->value ());
   // Render and enqueue immediately; the shared transmit buffer chains messages
   // gaplessly while playback is underway.
@@ -115,10 +115,11 @@ void MainWindow::setJttyPttEnabled(bool on, bool finalOver)
   if (m_mode != "JTTY" || on == m_jttyLiveEntryArmed) return;
 
   if (on) {
-    if (!m_config.prepare_radio_mode ()) {
+    if (nbmNoRigBlocksTx (true) || !m_config.prepare_radio_mode ()) {   // voci 572 e 591
       updateRadioModeStatus ();
       return;
     }
+    nbmFaultTxHoldEnd ();   // IC8TEM-Claude (22/12, voce 651): in JTTY Abilita TX non c'e', la TX la riaccende questo
     setXIT (ui->TxFreqSpinBox->value ());
     m_jttyLiveEntryArmed = true;
     // IC8TEM-Claude (20/12, voce 544): da WSJT-X 15de7da (revisione di pulsanti ed etichette)
@@ -179,7 +180,7 @@ void MainWindow::maybeTopUpJttyFiller()
         m_jttyQueueProgress.served_samples) > 1) return;
   if (jttyQueuedSamples () > kJttyFillerLeadSamples) return;
   if (m_jttyDiddleFrames >= kJttyMaxDiddleFrames) {
-    showStatusMessage (tr ("PTT dropped: JTTY was sending diddle with nothing "
+    showStatusRefusal (tr ("PTT dropped: JTTY was sending diddle with nothing "
                            "to transmit. Press F9 to go back on the air."));
     setJttyPttEnabled (false);
     return;
@@ -225,7 +226,8 @@ void MainWindow::commitJttyLiveEntry()
   if (!m_jttyLiveEntryArmed) {
     // Nothing streaming: send the box once, as this shortcut always did.
     if (!ui->Tx_Message->toPlainText ().mid (m_jttyLiveEntryCommitted).trimmed ().isEmpty ()) {
-      if (!m_config.prepare_radio_mode ()) return;
+      if (nbmNoRigBlocksTx (true) || !m_config.prepare_radio_mode ()) return;   // voci 572 e 591
+      nbmFaultTxHoldEnd ();   // voce 651, come in setJttyPttEnabled
       setXIT (ui->TxFreqSpinBox->value ());
     }
     m_jttyAutoAdvanceIdleTimer.stop ();
@@ -365,7 +367,8 @@ void MainWindow::insertJttyChatOpener()
 // Deprecated alias (Alt+K): appends the sign-off, then stops gracefully.
 void MainWindow::insertJttyChatSignoff()
 {
-  if (m_mode != "JTTY" || !m_config.prepare_radio_mode ()) return;
+  if (m_mode != "JTTY") return;
+  if (nbmNoRigBlocksTx (true) || !m_config.prepare_radio_mode ()) return;   // voci 572 e 591
   setXIT (ui->TxFreqSpinBox->value ());
   insertJttyLiveEntryText (QStringLiteral ("DE %M K "));
   commitJttyLiveEntry ();
@@ -548,7 +551,7 @@ void MainWindow::execute_jtty_tx(qint64 requestId, QString message, bool isFinal
     Q_EMIT jttyTextRejected(requestId, JttyTxRejectReason::Empty);
     return;
   case Jtty::TransmitTextStatus::EncodingFailed:
-    showStatusMessage(tr("JTTY text not sent: a line does not fit in one message once encoded; shorten it and send again"));
+    showStatusRefusal(tr("JTTY text not sent: a line does not fit in one message once encoded; shorten it and send again"));
     Q_EMIT jttyTextRejected(requestId, JttyTxRejectReason::EncodingFailed);
     return;
   case Jtty::TransmitTextStatus::Encoded:
@@ -571,7 +574,9 @@ void MainWindow::enqueueJttySegments(
     qint64 requestId, QVector<Jtty::TransmitSegment> segments)
 {
   if (m_mode != "JTTY" || m_closing || jttyDrainInProgress()
-      || m_config.radio_mode_yielded () || segments.isEmpty()) {
+      || m_config.radio_mode_yielded () || segments.isEmpty()
+      || nbmTxHeldByMessage ()   // voce 651
+      || nbmNoRigBlocksTx ()) {   // voce 591: anche i testi di N1MM e MMTTY
     Q_EMIT jttyTextRejected(requestId, JttyTxRejectReason::NotAvailable);
     return;
   }
@@ -651,8 +656,11 @@ void MainWindow::execute_jtty_tones(qint64 requestId, QString const& message,
 
   bool const newSession = !m_jttyTxLifecycle.active ();
   if (newSession) {
-    auto const backend = m_tci_audio ? JttyTxLifecycle::Backend::Tci
-                                     : JttyTxLifecycle::Backend::Local;
+    // IC8TEM-Claude (22/12, voce 654, trovata dalla 551): conta la strada della TRASMISSIONE, come in tutti gli altri modi
+    // (guiUpdate, stopTx, transmit). Con m_tci_audio, che dice da dove si riceve, chi riceve dalla scheda e trasmette dal
+    // TCI mandava il JTTY a una scheda del PC e non alla radio, e chi fa il contrario lo mandava al TCI
+    auto const backend = m_tci_tx_audio ? JttyTxLifecycle::Backend::Tci
+                                        : JttyTxLifecycle::Backend::Local;
     auto const epoch = m_jttyTxLifecycle.begin (backend);
     if (!epoch.isValid ()) {
       Q_EMIT jttyTextRejected(requestId, JttyTxRejectReason::NotAvailable);

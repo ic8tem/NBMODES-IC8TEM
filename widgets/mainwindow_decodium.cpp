@@ -32,6 +32,7 @@
 #include "Audio/RxGain.hpp"
 #include "Logger.hpp"
 #include "Network/MessageClient.hpp"
+#include "DecodedMessageReaction.hpp"
 #include "Radio.hpp"
 #include "logbook/NbmLists.hpp"
 #include "widgets/NbmDecodeHistory.hpp"
@@ -55,7 +56,7 @@ void MainWindow::nbmDecodiumSetup ()
     auto * act = new QAction {tr ("Calibrate ALC with Tune…"), this};
     act->setObjectName (QStringLiteral ("nbmActAlcCal"));
     act->setToolTip (tr ("Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio's ALC reads the "
-                         "target of Settings › Extras. Needs a radio that reports the ALC via CAT."));
+                         "target of Settings › Radio. Needs a radio that reports the ALC via CAT."));
     connect (act, &QAction::triggered, this, [this] {nbmAlcCalStart ();});
     ui->menuTools->addAction (act);
     m_nbmAlcCalTimer = new QTimer {this};
@@ -274,7 +275,7 @@ void MainWindow::nbmAlcCalStart ()
         case C::Yes: return true;
         case C::TestMode:
           LOG_INFO ("TARATURA ALC (voce 230): non disponibile con --test-mode (niente Tune, niente PTT)");
-          showStatusMessage (tr ("ALC calibration is disabled with --test-mode: it would key the real radio."));
+          showStatusRefusal (tr ("ALC calibration is disabled with --test-mode: it would key the real radio."));
           return false;
         case C::Offline: info (tr ("The radio is not connected via CAT.")); return false;
         case C::Busy: info (tr ("Stop the transmission and turn off Enable Tx first.")); return false;
@@ -394,7 +395,9 @@ void MainWindow::nbmAlcCalFinish (int result)
     default: text = tr ("Stopped: Vol TX restored."); break;
     }
   LOG_INFO ("TARATURA ALC: fine (" << result << "), Vol TX " << finalAtt / 10. << " dB di attenuazione");
-  showStatusMessage (tr ("ALC calibration: %1").arg (text));
+  bool const failed = result == int (R::MaxDrive) || result == int (R::MinDrive) || result == int (R::Timeout) || result == int (R::NoAlc);
+  if (failed) showStatusRefusal (tr ("ALC calibration: %1").arg (text));   // voce 581
+  else showStatusMessage (tr ("ALC calibration: %1").arg (text));
   if (result != -1) QMessageBox::information (this, tr ("ALC calibration"), text);
 }
 
@@ -505,7 +508,7 @@ void MainWindow::nbmWeakRr73PendingClear ()
 // alla partenza dell'RR73 normale); prima, a TX in corso, restava acceso e il periodo dopo l'auto-sequenza mandava il CQ.
 void MainWindow::nbmWeakRr73Collect (DecodedText const& d)
 {
-  if (m_nbmWeakRr73.left <= 0) return;
+  if (m_nbmWeakRr73.left <= 0 || DecodedMessageReaction::isDoubtfulForeignSignoff (d, m_baseCall, m_nbmWeakRr73.call)) return;   // voce 575: «?» di terzi
   if (!nbm::weakrr73::stopOnDecode (m_nbmWeakRr73, m_baseCall, d.message ().simplified ().split (QLatin1Char (' '), Qt::SkipEmptyParts)))
     return;
   LOG_INFO ("RR73 AI DEBOLI (voce 237): «" << d.message ().simplified ().toStdString () << "», niente RR73 in piu'");
@@ -620,7 +623,7 @@ void MainWindow::nbmDxcalDownload (bool manual)
             .arg (nbm::dxcal::activeCalls (events, QDateTime::currentDateTimeUtc ().date ()).size ());
         }
       LOG_INFO ("Calendario DXpedition (voce 235): " << msg.toStdString ());
-      showStatusMessage (msg);
+      if (events.isEmpty ()) showStatusRefusal (msg); else showStatusMessage (msg);   // voce 581
       Q_UNUSED (manual);
       Q_EMIT nbmDxcalUpdated (msg);   // revisione: anche dopo quello automatico (pulsante «Aggiorna ora» bloccato)
     });

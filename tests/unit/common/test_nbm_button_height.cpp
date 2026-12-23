@@ -21,6 +21,7 @@
 #include <QMenu>
 #include <QPushButton>
 #include <QSpinBox>
+#include <QStatusBar>
 #include <QDialog>
 #include <QToolButton>
 #include <QVBoxLayout>
@@ -243,6 +244,22 @@ private slots:
         QVERIFY2 (it.rect.height () >= 15, qPrintable (what));
         QVERIFY2 (it.rect.height () <= std::max (20, it.fontH + 8), qPrintable (what));
         QVERIFY2 (!it.narrow, qPrintable (what + QStringLiteral (": testo troncato")));
+      }
+  }
+
+  // voce 719: il messaggio della barra di stato (vista JTDX) nel colore delle scritte della barra, non in quello della finestra
+  void statusBarMessageReadable ()
+  {
+    Restore const restore;
+    for (auto const * name : {"Chiaro", "Notte"})
+      {
+        auto const theme = QString::fromLatin1 (name);
+        qApp->setStyleSheet (nbm::themeStyleSheet (theme));
+        QMainWindow w;
+        w.statusBar ()->showMessage (QStringLiteral ("Prova"));
+        w.show ();
+        QVERIFY (QTest::qWaitForWindowExposed (&w));
+        QCOMPARE (w.statusBar ()->palette ().windowText ().color (), QColor {nbm::themeColor (theme, QStringLiteral ("barfore"))});
       }
   }
 };

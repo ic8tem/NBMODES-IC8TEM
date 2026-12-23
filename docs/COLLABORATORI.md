@@ -37,9 +37,9 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | IZ0BTV | Simone | richiesta di accendere e spegnere la radio dal programma | 413 |
 | IK3JLT | Angelo | spettro sui monitor 4:3 | 426 |
 | IZ7AUH | Francesco | il CQ continua dopo la risposta con Auto Seq acceso; token e aggiornamenti automatici | 431, 454 |
-| IT9RWB | Carmelo | profili interi (CAT, audio e COM) per più radio | 437 |
-| IU1MJS | Maurizio | senza CAT la frequenza si perdeva a ogni riavvio | 448 |
-| IV3DXW | Claudio | proposta di combinare più ricevitori (ricordando i lavori di S52D), studio | 450 |
+| IT9RWB | Carmelo | ritorno dei profili completi (CAT, audio e COM) per più radio, chiesto per primo il 15/12 | 437, 650 |
+| IU1MJS | Maurizio | senza CAT la frequenza si perdeva a ogni riavvio; ritorno dei profili completi (radio, audio e impostazioni) | 448, 650 |
+| IV3DXW | Claudio | proposta di combinare più ricevitori (ricordando i lavori di S52D), studio; RS-44 in FT4: campi del satellite già compilati nel log (frequenze TX e RX, nome e modo SAT) | 450, 660 |
 | IW1ACL | Paolo | tendina delle schede audio vuota su Linux Mint con tutti i dispositivi ALSA | 449 |
 | IZ1DNQ | Fabrizio | trasmissione nella sotto-banda CW (14,020 MHz) invece che sulla frequenza di ricezione, con HRD e «Fake It» | 455 |
 | IK0LYL | Gaetano | blocco dopo ore con l'FTDX-10 in riconnessione CAT e riavvio come seconda istanza; RAM alta con CALL3 grande; chiusure improvvise su macOS 10.15 con l'FTDX-3000 (registro vuoto nella segnalazione, ALLCALL7 non trovato) | 479, 481, 543 |
@@ -47,8 +47,12 @@ Regole: il nome di persona compare solo se è già pubblico nel README o nella f
 | IK2JUG | Stefano | server TCI per gli altri programmi con parametri cambiabili (porta, indirizzo, audio, CAT) | 525 |
 | IT9SVJ | Salvo | audio TX che cala in FT8 (guardia ALC); barra dei secondi con conto alla rovescia in tutte le viste; pulsanti più stretti; linguetta CPU LOAD | 527, 530, 531 |
 | IZ8EDJ | Oreste | CQ selettivi (CQ NA) bloccati nella vista JTDX da un falso avviso SuperFox | 529 |
-| IZ5MMT | — | richiesta del modo JTTY | 544 |
+| IZ5MMT | Luca | richiesta del modo JTTY; ritorno dei profili completi (radio, audio e impostazioni) | 544, 650 |
 | I2SVA | — | richiesta del modo JTTY | 544 |
+| DV6YDG | Rick | chiusura dopo 39 s su Mac Apple Silicon (macOS 27, «Thread stack size exceeded»), con il rapporto di crash di macOS | 545 |
+| IZ1KGY | Carlo | prova del CAT: «Test CAT» lento rispetto ad altri programmi, prova PTT riuscita | 556 |
+| I5MZY | Massimo | riflessione sugli aerei (aircraft scatter) in 2 QSO, con il segnale passato da -21 a -15 quando NBMODES segnalava l'aereo sulla tratta; MSK144 su un PC con Q8200 e Windows 7 a 64 bit, dove gira bene; con Windows a 32 bit non andava bene | 556 |
+| CE3SX | Felipe | pulsante «Pulisci DX» in tutte le viste, pillole delle bande tolte che restavano (QO-100), linee e ora della cascata a scelta, Tx1 saltato che tornava dopo Esc | 655-658 |
 
 ## Autori di programmi e di idee (dettagli in PROVENIENZA.md)
 

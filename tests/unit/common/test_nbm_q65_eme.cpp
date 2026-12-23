@@ -40,11 +40,8 @@ private Q_SLOTS:
   void disable_on_73_wins_over_eme ()
   {
     using nbm::q65eme::repeatAfter73;
-    QVERIFY (!repeatAfter73 (true, false, true));   // EME, operatore: Tx spenta dopo il 73 -> un solo 73
-    QVERIFY (repeatAfter73 (true, false, false));
-    QVERIFY (repeatAfter73 (true, true, true));     // «Tx fino al 73» scelto dall'operatore: come prima
-    QVERIFY (repeatAfter73 (false, true, true));
-    QVERIFY (!repeatAfter73 (false, false, false));
+    QVERIFY (!repeatAfter73 (false));   // voce 558: anche in EME il proprio 73 parte una volta sola
+    QVERIFY (repeatAfter73 (true));     // «Tx fino al 73» scelto dall'operatore: come prima
   }
 
   void tx4_double_click_toggles_saved_choice ()

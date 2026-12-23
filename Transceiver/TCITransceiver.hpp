@@ -16,6 +16,7 @@
 #include "commons.h"
 #include "Audio/TxAudioQueue.hpp"
 #include "NbmTciLink.hpp"
+#include "NbmTciPtt.hpp"
 
 #include <QtWebSockets/QWebSocket>
 #include <QTimer>
@@ -220,7 +221,14 @@ private:
   void mysleep2 (int ms = 1);
   void mysleep3 (int ms = 1);
   void mysleep4 (int ms = 1);
-  void mysleep5 (int ms = 1);
+  bool wait_split ();            // voce 515: aspetta la conferma dello split, fino a kSplitWaitMs
+  bool split_off_line ();
+  void correct_split ();         // voce 515: split cambiato dall'SDR, comando senza attesa
+  static constexpr int kSplitWaitMs {500};
+  static constexpr int kSplitPauseMs {210};
+  static constexpr int kSplitAttempts {2};
+  QString startup_failure (QString const& text, bool closed_by_server);   // voce 521
+  void send_split (bool on);     // voce 515: «split_enable:rx,true|false;», sempre col numero del ricevitore
   void mysleep6 (int ms = 1);
   void mysleep7 (int ms = 1);
   void mysleep8 (int ms = 1);
@@ -249,7 +257,6 @@ private:
   QTimer * tci_timer4_;
   QEventLoop * tci_loop4_;
   QTimer * tci_timer5_;
-  QEventLoop * tci_loop5_;
   QTimer * tci_timer6_;
   QEventLoop * tci_loop6_;
   QTimer * tci_timer7_;
@@ -334,6 +341,18 @@ private:
   // IC8TEM-Claude (18/12, voce 508, TX bloccato di IW2DNI su SunSDR): PTT-off chiesto durante un PTT-on in attesa
   // di conferma, ora del nostro ultimo PTT-on («true» tardivo della radio), OFF rimandati, avviso MOX gia' scritto
   bool pending_ptt_off_ {false};
+  // IC8TEM-Claude (22/12, voce 509): TX della radio non chiesta da NBMODES
+  void foreign_tx_check ();
+  nbm::tciptt::ForeignTx foreign_tx_;
+  QTimer * foreignTimer_ {nullptr};
+  bool foreign_shown_ {false};
+  QElapsedTimer foreign_stop_sent_;  // ultimo stop mandato alla TX estranea: il suo «false» puo' arrivare durante un PTT-on
+  bool wanted_ptt_ {false};          // ultimo PTT chiesto da NBMODES: a differenza di requested_PTT_ non lo cambia la radio
+  // IC8TEM-Claude (22/12, voce 515): correzioni di fila dello split spento dall'SDR (Cmd_SplitEnable e tci_timer5_)
+  int split_corrections_ {0};
+  QElapsedTimer split_corrected_;
+  static constexpr int kSplitQuietMs {2000};
+  bool startup_closed_ {false};     // voce 521: il server ha chiuso il collegamento durante l'avvio
   QElapsedTimer ptt_on_sent_;
   int ptt_off_resends_ {0};
   bool mox_warned_ {false};

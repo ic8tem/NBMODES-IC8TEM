@@ -2,6 +2,9 @@
 // ricezione», IZ1DNQ log 19:01:30): controllo della dial TX prima del PTT (widgets/NbmTxWindow.hpp)
 #include <QtTest/QtTest>
 
+#include <QFile>
+
+#include "OperatingFrequency.hpp"
 #include "widgets/NbmTxWindow.hpp"
 
 class TestNbmTxWindow : public QObject
@@ -95,6 +98,73 @@ private:
     QVERIFY (nbm::txwin::check (i).ok);
     i.txDialHz = 10368100000LL - 16000;   // stessa distanza dal lato opposto: fuori
     QVERIFY (!nbm::txwin::check (i).ok);
+  }
+
+  // voce 675: Echo a Monitor spento. Il Doppler voluto torna a 0, la radio resta dove l'ha messa l'ultima correzione
+  Q_SLOT void echoWithMonitorOff_data ()
+  {
+    QTest::addColumn<bool> ("deferredTx");   // radio che mette il VFO TX solo al PTT
+    QTest::newRow ("TX confermata") << false;
+    QTest::newRow ("TX rimandata al PTT") << true;
+  }
+  Q_SLOT void echoWithMonitorOff ()
+  {
+    using Path = RigFrequency::Path;
+    QFETCH (bool, deferredTx);
+    qint64 const nominal = 1296065000;
+    qint64 const doppler = 2400;
+    qint64 const shift = 8000;   // Tx Shift della finestra Astro
+    OperatingFrequency f;
+    f.setConnectionGeneration (1);
+    qint64 rxDial = 0, txDial = 0;
+    RigFrequency::Request last;
+    auto const rig = [&] (RigFrequency::Request const& r) {
+        (r.path == Path::Rx ? rxDial : txDial) = qint64 (r.target);
+        last = r;
+        return true;
+      };
+    auto const answer = [&] (RigFrequency::Outcome o) {
+        f.handleResult ({last, o, RigFrequency::Basis::Readback, last.target});
+      };
+    f.setDesiredCorrection (doppler, -doppler + shift);   // Monitor acceso
+    QVERIFY (f.requestNominal (nominal, rig));
+    answer (RigFrequency::Outcome::Established);
+    QVERIFY (!f.sentCorrection (Path::Tx));   // non ancora mandata
+    QVERIFY (f.requestTxPlan ({Radio::Frequency (nominal), 0}, rig));
+    answer (deferredTx ? RigFrequency::Outcome::Deferred : RigFrequency::Outcome::Established);
+    QCOMPARE (rxDial, nominal + doppler);
+    QCOMPARE (txDial, nominal - doppler + shift);
+
+    f.setDesiredCorrection (0, 0);            // Monitor spento: alla radio non parte niente
+    auto i = in (rxDial, txDial);
+    QVERIFY (!nbm::txwin::check (i).ok);      // le volute: TX rifiutata, com'era
+    auto const rx = nbm::txwin::dialCorrection (false, 0, f.sentCorrection (Path::Rx));
+    auto const tx = nbm::txwin::dialCorrection (false, 0, f.sentCorrection (Path::Tx));
+    i.extraHz = tx - rx;
+    QVERIFY (nbm::txwin::check (i).ok);
+    QCOMPARE (nominal + tx, txDial);          // se si rimanda, si rimanda con lo spostamento
+    i.txDialHz = nominal - 54000;             // una TX vecchia resta fuori
+    QVERIFY (!nbm::txwin::check (i).ok);
+
+    // frequenza cambiata senza mandarla alla radio: quella correzione non e' della frequenza nuova
+    QVERIFY (f.requestNominal (432065000, rig, false));
+    QVERIFY (!f.sentCorrection (Path::Rx) && !f.sentCorrection (Path::Tx));
+    QCOMPARE (nbm::txwin::dialCorrection (false, 0, f.sentCorrection (Path::Tx)), qint64 (0));
+    QCOMPARE (nbm::txwin::dialCorrection (true, 700, qint64 (300)), qint64 (700));   // Monitor acceso: quella voluta
+  }
+
+  // il controllo prima del PTT usa davvero queste
+  Q_SLOT void txWindowAsksTheRadioCorrection ()
+  {
+    QFile file {QStringLiteral (NBM_SOURCE_DIR "/widgets/mainwindow.cpp")};
+    QVERIFY (file.open (QIODevice::ReadOnly));
+    auto const main = QString::fromUtf8 (file.readAll ()).simplified ();
+    int const at = main.indexOf ("bool MainWindow::nbmTxWindowOk (qint64 period)");
+    QVERIFY (at > 0);
+    auto const body = main.mid (at, main.indexOf ("void MainWindow::setFreq4", at) - at);
+    QVERIFY (body.contains ("in.extraHz = dopplerTx - dopplerRx;"));
+    QCOMPARE (body.count ("m_nbmDopplerTx"), 1);   // solo dentro dialCorrection
+    QCOMPARE (body.count ("m_nbmDopplerRx"), 1);
   }
 };
 

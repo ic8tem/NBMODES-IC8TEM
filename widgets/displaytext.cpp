@@ -5,6 +5,7 @@
 #include "NbmBandLineFit.hpp"
 #include "NbmEmeDt.hpp"
 #include "NbmLogTally.hpp"
+#include "NbmListenOptions.hpp"
 #include <QToolTip>
 #include <QHelpEvent>
 #include <QAbstractTextDocumentLayout>
@@ -26,6 +27,7 @@
 #include <QTextCharFormat>
 #include <QTextCursor>
 #include <QTextBlock>
+#include <QTextDocumentFragment>
 #include <QMenu>
 #include <QAction>
 #include <QListIterator>
@@ -53,6 +55,7 @@
 #include "logbook/logbook.h"
 #include "Logger.hpp"
 #include "widgets/NbmLineTime.hpp"   // IC8TEM-Claude (17/12, voce 457, R3-8): fine della ricerca dei segni
+#include "widgets/NbmFullProfiles.hpp"      // IC8TEM-Claude (22/12, voce 650): righe del profilo di prima
 #include "widgets/NbmJtdxLineOptions.hpp"   // IC8TEM-Claude (17/12, voce 465): TX interrotte, prefisso accanto al paese
 
 #include "qt_helpers.hpp"
@@ -113,6 +116,15 @@ namespace
     b.setUserState (m.state);
     b.setUserData (m.color.isValid () ? new NbmMarkData {m.color} : nullptr);
   }
+  // IC8TEM-Claude (22/12, voce 650, revisione): righe rimesse dopo un cambio di profilo, sopra «=== profilo ===»: quella stazione
+  // la riceveva un'altra radio. Un doppio clic l'avrebbe chiamata con la radio, la frequenza e il nominativo di adesso: se ne
+  // prende solo il nominativo, senza TX, e il tasto destro non offre ne' la chiamata ne' lo spot
+  bool nbmOfOtherProfile (QTextBlock b)
+  {
+    for (; b.isValid (); b = b.next ()) if (nbm::fullprof::isProfileLine (b.userState ())) return true;
+    return false;
+  }
+  constexpr char const * kOtherProfile = "nbmOtherProfile";   // la riga premuta (captureClick) e' una di quelle
   // IC8TEM-Claude (9/12, voce 8): riga della striscia «chi mi chiama» nel documento (dal fondo, ultime 600)
   QTextBlock nbmFindLine (QTextDocument const * doc, QString const& text)
   {
@@ -171,7 +183,8 @@ DisplayText::DisplayText(QWidget *parent)
   connect (this, &DisplayText::customContextMenuRequested, [this] (QPoint const& position) {
       auto * menu = createStandardContextMenu (position);
       // IC8TEM-Claude (5/12, Tx1 dal clic destro): prima le voci «Chiama con...», poi quelle del cluster
-      if (nbm_call_menu_hook_)
+      bool const other = nbmOfOtherProfile (cursorForPosition (position).block ());   // voce 650
+      if (nbm_call_menu_hook_ && !other)
         {
           auto const line = nbmLineText (cursorForPosition (position).block ());
           auto const before = menu->actions ().size ();
@@ -183,7 +196,7 @@ DisplayText::DisplayText(QWidget *parent)
               delete sep;
             }
         }
-      if (nbm_context_hook_)
+      if (nbm_context_hook_ && !other)
         {
           auto const line = nbmLineText (cursorForPosition (position).block ());
           menu->addSeparator ();
@@ -255,16 +268,24 @@ DisplayText::DisplayText(QWidget *parent)
 }
 
 // IC8TEM-Claude (9/12, voce 8): una riga per mittente, la piu' recente in cima, al massimo kMaxLines
-void nbm::CallsMeList::add (QString const& text, QString const& sender, bool partner, int period)
+// voce 646: una a priori non confermata (held) non prende il posto di chi chiama davvero, ne' della stessa stazione ne' di
+// un'altra: quando non c'e' posto la prima ad andarsene e' lei
+void nbm::CallsMeList::add (QString const& text, QString const& sender, bool partner, int period, bool held)
 {
   auto const key = sender.isEmpty () ? text : Radio::base_callsign (sender);
   for (auto it = m_entries.begin (); it != m_entries.end ();)
     {
       auto const k = it->sender.isEmpty () ? it->text : Radio::base_callsign (it->sender);
+      if (k == key && held && !it->held) return;
       it = k == key ? m_entries.erase (it) : std::next (it);
     }
-  m_entries.prepend ({text, sender, partner, period});
-  while (m_entries.size () > kMaxLines) m_entries.removeLast ();
+  m_entries.prepend ({text, sender, partner, period, held});
+  while (m_entries.size () > kMaxLines)
+    {
+      int last = m_entries.size () - 1;
+      while (last >= 0 && !m_entries[last].held) --last;
+      m_entries.removeAt (last < 0 ? m_entries.size () - 1 : last);
+    }
 }
 
 void nbm::CallsMeList::expire (int period)
@@ -276,7 +297,7 @@ void nbm::CallsMeList::expire (int period)
 void DisplayText::nbmNoteCallsMe (QString const& text, QString const& sender, bool partner)
 {
   if (!high_volume_) return;   // solo Attivita' di banda
-  m_nbmCallsMe.add (text, sender, partner, m_nbmPeriodCount);
+  m_nbmCallsMe.add (text, sender, partner, m_nbmPeriodCount, m_nbmHeldId);
   nbmUpdateCallsMeStrip ();
 }
 
@@ -401,11 +422,21 @@ int nbm::callsMeLineSecs (QString const& text)
   return h * 3600 + m * 60 + s;
 }
 
+static qint64 nbmPeriodMs (double trPeriod)
+{
+  return qMax<qint64> (1000, qint64 (std::lround (trPeriod * 1000.0)));
+}
+
+qint64 nbm::periodStartMs (int secs, double trPeriod)
+{
+  auto const tr = nbmPeriodMs (trPeriod);
+  return (qint64 (secs) * 1000 + 999) / tr * tr;
+}
+
 QList<nbm::CallsMeEntry> nbm::callsMeLastPeriod (QList<CallsMeEntry> const& entries, int nowSecs, double trPeriod)
 {
-  // in millisecondi: FT4 ha periodi di 7,5 s e l'ora della riga e' troncata al secondo (074607 = 07:46:07,5)
-  qint64 const tr = qMax<qint64> (1000, qint64 (std::lround (trPeriod * 1000.0)));
-  auto const start = [tr] (int secs) {return (qint64 (secs) * 1000 + 500) / tr * tr;};
+  auto const tr = nbmPeriodMs (trPeriod);
+  auto const start = [trPeriod] (int secs) {return periodStartMs (secs, trPeriod);};
   auto const age = [nowSecs] (qint64 ms) {return ((qint64 (nowSecs) * 1000 - ms) % 86400000 + 86400000) % 86400000;};
   // inizio del periodo piu' recente fra le righe (vicino ad «adesso», anche a cavallo della mezzanotte)
   qint64 newest {-1};
@@ -737,14 +768,6 @@ DisplayText::NbmRowFit DisplayText::nbmRowFit (QTextBlock const& b) const
   if (t.isEmpty ()) return f;
   qreal const x0 = b.layout ()->position ().x () - horizontalScrollBar ()->value ();
   int const avail = viewport ()->width () - 2;
-  int const marker = nbmMarkerAt (b);
-  int markerX = -1, markerW = 0;
-  if (marker >= 0)
-    {
-      qreal const a = line.cursorToX (marker), z = line.cursorToX (marker + 1);
-      markerX = qRound (x0 + a);
-      markerW = qMax (1, qRound (z - a));
-    }
   // spazio dei segni di fine riga disegnati in paintEvent (rombo PSK, quadratini JTDX), con le stesse misure
   int marksW = 0;
   int const st = b.userState ();
@@ -758,6 +781,29 @@ DisplayText::NbmRowFit DisplayText::nbmRowFit (QTextBlock const& b) const
     }
   QFont bold {char_font_};
   bold.setBold (true);
+  // IC8TEM-Claude (22/12, voce 550): quasi tutte le righe stanno nel pannello. cursorToX rifa' la forma della riga
+  // (glifi) a ogni ridisegno e la lascia in memoria: 2-3 KB per ogni riga passata dalla vista, 4-12 MB a pannello.
+  // naturalTextWidth e' gia' calcolata (senza gli spazi in coda): con gli spazi al massimo della larghezza e' un limite
+  // superiore della fine del testo, quindi se sta cosi' il piano sotto direbbe la stessa cosa. Con altri spazi o
+  // tabulazioni in coda si fa il conto intero.
+  {
+    int trail = 0;
+    while (trail < t.size () && t[t.size () - 1 - trail] == QLatin1Char (' ')) ++trail;
+    if (trail == t.size () || !t[t.size () - 1 - trail].isSpace ())
+      {
+        qreal const spaceW = trail ? qMax (QFontMetricsF {char_font_}.horizontalAdvance (QLatin1Char (' '))
+                                           , QFontMetricsF {bold}.horizontalAdvance (QLatin1Char (' '))) : 0.;
+        if (x0 + line.x () + line.naturalTextWidth () + trail * spaceW + marksW + 1. <= avail) return f;
+      }
+  }
+  int const marker = nbmMarkerAt (b);
+  int markerX = -1, markerW = 0;
+  if (marker >= 0)
+    {
+      qreal const a = line.cursorToX (marker), z = line.cursorToX (marker + 1);
+      markerX = qRound (x0 + a);
+      markerW = qMax (1, qRound (z - a));
+    }
   int const ellW = QFontMetrics {bold}.horizontalAdvance (QChar {0x2026}) + 2;
   int const textEnd = qCeil (x0 + line.cursorToX (t.size ()));
   auto const p = nbm::bandLineFit::plan (textEnd, avail, markerX, markerW, ellW, marksW, qRound (x0 + line.cursorToX (0)));
@@ -841,7 +887,9 @@ void DisplayText::setContentFont(QFont const& font)
   QTextCursor cursor {document ()};
   cursor.select (QTextCursor::Document);
   cursor.beginEditBlock ();
-  auto char_format = cursor.charFormat ();
+  // IC8TEM-Claude (23/12, voce 720): solo il carattere. Con cursor.charFormat () andava su tutto il testo anche il colore dell'ultima
+  // riga: nel tema Notte, dopo una riga scritta in nero, un cambio di modo faceva nere su scuro tutte le altre
+  QTextCharFormat char_format;
   char_format.setFont (char_font_);
   cursor.mergeCharFormat (char_format);
   cursor.clearSelection ();
@@ -884,6 +932,44 @@ QString DisplayText::nbmLineText (QTextBlock const& block)
 {
   auto const t = block.text ();
   return nbm::jtdxLine::expand (t, block.blockFormat ().property (kNbmCompactProperty).toInt ());
+}
+
+// IC8TEM-Claude (22/12, voce 646): la riga grigia della a priori «id» (due righi, se e' una riga doppia) esce dal pannello. I
+// segni e il formato della riga accanto si salvano (vedi nbmSaveMarks) e, se l'operatore legge piu' in alto, la vista sta ferma
+bool DisplayText::nbmRemoveHeldRow (quint64 id)
+{
+  auto last = document ()->lastBlock ();
+  while (last.isValid () && nbmHeldRow (last) != id) last = last.previous ();
+  if (!id || !last.isValid ()) return false;
+  auto first = last;
+  while (first.previous ().isValid () && nbmHeldRow (first.previous ()) == id) first = first.previous ();
+
+  // con «Nuovo periodo in alto» la vista comincia dal periodo in corso: tolta una riga dei periodi prima, resta dov'e'
+  auto const preserve_view = decodesFromTop () || (stickyScrollEnabled () && !following_live_activity_);
+  QTextCursor view_anchor;
+  int anchor_offset {0};
+  if (preserve_view)
+    {
+      view_anchor = cursorForPosition (QPoint {1, 1});
+      anchor_offset = cursorRect (view_anchor).top ();
+    }
+
+  auto const above = first.previous ();
+  auto const kept = above.isValid () ? above : last.next ();   // la riga che resta quando Qt unisce i blocchi
+  auto const marks = nbmSaveMarks (kept);
+  auto const format = kept.isValid () ? kept.blockFormat () : QTextBlockFormat {};
+  QTextCursor c {document ()};
+  c.beginEditBlock ();
+  c.setPosition (above.isValid () ? first.position () - 1 : first.position ());
+  c.setPosition (!above.isValid () && kept.isValid () ? kept.position () : last.position () + last.length () - 1, QTextCursor::KeepAnchor);
+  c.removeSelectedText ();
+  c.setBlockFormat (format);
+  c.endEditBlock ();
+  if (marks.valid) nbmRestoreMarks (c.block (), marks);
+  else c.block ().setUserState (-1);
+  if (preserve_view)
+    verticalScrollBar ()->setValue (verticalScrollBar ()->value () + cursorRect (view_anchor).top () - anchor_offset);
+  return true;
 }
 
 // IC8TEM-Claude (7/12, IC8TEM: «in msk144 i ping che rilevi col metodo wsjt-x li voglio vedere subito»): le righe
@@ -951,6 +1037,7 @@ void DisplayText::captureClick (QMouseEvent const * event)
 {
   auto cursor = cursorForPosition (event->pos ());
   pressed_line_ = nbmLineText (cursor.block ());
+  setProperty (kOtherProfile, nbmOfOtherProfile (cursor.block ()));
   auto click_position = cursor.position () - cursor.block ().position ();
   if (int const mask = cursor.block ().blockFormat ().property (kNbmCompactProperty).toInt ())
     {
@@ -1009,13 +1096,106 @@ void DisplayText::mouseDoubleClickEvent (QMouseEvent * event)
   pressed_button_ = Qt::NoButton;
   click_state_ = ClickState::None;
   auto const token = pressed_token_;
-  Q_EMIT selectCallsign (line, word, event->modifiers (), token);
+  bool const other = property (kOtherProfile).toBool ();   // voce 650: Alt = solo il nominativo, TX spenta
+  Q_EMIT selectCallsign (line, word, other ? Qt::KeyboardModifiers {Qt::AltModifier} : event->modifiers (), token);
+  if (other)
+    QToolTip::showText (event->globalPos ()
+                        , tr ("This line is from the profile used before: only the callsign is taken, nothing is transmitted."), this);
   nbmScrollLeft ();   // voce 132: la selezione della parola poteva portare la vista a destra
 }
 
 void DisplayText::insertLineSpacer(QString const& line)
 {
   insertText (line, "#d3d3d3");
+}
+
+// IC8TEM-Claude (22/12, voce 650): si passa il documento e non il testo: i segni di fine riga e il pallino stanno nello stato e
+// nei dati dei blocchi, che una copia del testo perde; e mille righe si spostano in un istante anche su un PC vecchio
+QTextDocument * DisplayText::nbmTakeLines (int maxLines)
+{
+  auto * lines = document ();
+  if (lines->isEmpty ()) return nullptr;
+  lines->setMaximumBlockCount (qMax (1, maxLines));   // via le piu' vecchie, in una volta
+  m_nbmLastBySender.clear ();                         // cursori del documento ceduto
+  m_nbmLastTxLines.clear ();
+  lines->documentLayout ()->setPaintDevice (nullptr);  // era la vista di questo pannello, che sta per sparire
+  lines->setProperty ("nbmBase", palette ().base ().color ());
+  lines->setParent (nullptr);
+  setDocument (new QTextDocument {this});
+  document ()->setMaximumBlockCount (s_nbmMaxLines);
+  return lines;
+}
+
+// profili con un tema diverso (scuro e chiaro): il testo senza sfondo colorato che sul fondo nuovo non si leggerebbe prende il
+// colore del testo del pannello, con la stessa soglia di insertText
+void DisplayText::nbmReadableOn (QColor const& oldBase)
+{
+  auto const base = palette ().base ().color ();
+  if (!oldBase.isValid () || oldBase == base) return;
+  auto const luma = [] (QColor const& c) {return 0.299 * c.redF () + 0.587 * c.greenF () + 0.114 * c.blueF ();};
+  QTextCursor cursor {document ()};
+  cursor.beginEditBlock ();
+  for (auto b = document ()->begin (); b.isValid (); b = b.next ())
+    {
+      if (b.blockFormat ().hasProperty (QTextFormat::BackgroundBrush)) continue;
+      QVector<QPair<int, int>> spans;   // prima si cercano, poi si cambiano: il cambio rifa' i frammenti
+      for (auto i = b.begin (); !i.atEnd (); ++i)
+        {
+          auto const f = i.fragment ().charFormat ();
+          if (f.hasProperty (QTextFormat::ForegroundBrush) && !f.hasProperty (QTextFormat::BackgroundBrush)
+              && qAbs (luma (f.foreground ().color ()) - luma (base)) < 0.25)
+            spans << qMakePair (i.fragment ().position (), i.fragment ().length ());
+        }
+      for (auto const& s : spans)
+        {
+          cursor.setPosition (s.first);
+          cursor.setPosition (s.first + s.second, QTextCursor::KeepAnchor);
+          QTextCharFormat f;
+          f.setForeground (palette ().text ().color ());
+          cursor.mergeCharFormat (f);
+        }
+    }
+  cursor.endEditBlock ();
+}
+
+int DisplayText::nbmPutLines (QTextDocument * lines, QString const& separator)
+{
+  if (!lines) return 0;
+  int const rows = lines->blockCount ();
+  auto * mine = document ();
+  if (!mine->isEmpty ())   // righe gia' scritte dalla finestra nuova: in fondo, sono le piu' nuove
+    {
+      QTextCursor from {mine};
+      from.select (QTextCursor::Document);
+      QTextCursor to {lines};
+      to.movePosition (QTextCursor::End);
+      to.insertBlock ();
+      to.insertFragment (from.selection ());
+    }
+  auto const lastText = lines->lastBlock ().begin ();
+  auto const before = lastText.atEnd () ? char_font_ : lastText.fragment ().charFormat ().font ();
+  lines->setDefaultFont (mine->defaultFont ());
+  lines->setDocumentMargin (mine->documentMargin ());
+  lines->setParent (this);
+  m_nbmLastBySender.clear ();
+  setDocument (lines);   // elimina il documento vuoto di prima, se era del pannello
+  lines->setUndoRedoEnabled (false);
+  lines->documentLayout ()->setPaintDevice (viewport ());
+  lines->setMaximumBlockCount (s_nbmMaxLines);
+  // il profilo nuovo puo' avere un altro carattere; se e' lo stesso non si tocca (il grassetto delle righe resta)
+  if (before.family () != char_font_.family () || before.pointSizeF () != char_font_.pointSizeF ()) setContentFont (char_font_);
+  nbmReadableOn (lines->property ("nbmBase").value<QColor> ());
+  following_live_activity_ = true;
+  if (!separator.isEmpty ())
+    {
+      insertLineSpacer (separator);
+      document ()->lastBlock ().setUserState (nbm::fullprof::kProfileLine);
+    }
+  nbmFitWholeLines ();
+  live_scroll_position_ = verticalScrollBar ()->maximum ();
+  scrollToLiveActivity ();
+  nbmScrollLeft ();
+  return rows;
 }
 
 nbm::WorkedStyle& nbm::workedStyle ()
@@ -1241,6 +1421,10 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
     auto bf = cursor.blockFormat ();
     if (toMeRow) bf.setProperty (kNbmToMeProperty, true);
     else bf.clearProperty (kNbmToMeProperty);
+    if (m_nbmHeldId) bf.setProperty (kNbmHeldProperty, m_nbmHeldId);   // voce 646; altrimenti la erediterebbe dalla riga sopra
+    else bf.clearProperty (kNbmHeldProperty);
+    // idem: sotto una riga FT8 una WSPR, MSK144, SuperFox o doppia si rileggeva con uno spazio in piu' (replay UDP, doppio clic)
+    if (!m_nbmCompact) bf.clearProperty (kNbmCompactProperty);
     if (bf != cursor.blockFormat ()) cursor.setBlockFormat (bf);
   }
   // IC8TEM-Claude (7/12, stile JTDX): carattere di controllo col colore della notifica e riga compattata
@@ -1253,6 +1437,21 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
           auto bf = block.blockFormat ();
           bf.setProperty (kNbmCompactProperty, m_nbmCompact);
           bc.setBlockFormat (bf);
+        }
+      // IC8TEM-Claude (23/12, voce 722): dopo il segno non c'e' lo sfondo della riga, ma il testo aveva ancora il colore scelto
+      // per quello sfondo. Col tema Notte, nelle righe rosse «mi chiama», il paese era nero su blu scuro
+      if (nbmRowUpToMarker && fg.isValid () && qAbs (luma (fg) - luma (palette ().base ().color ())) < 0.25)
+        {
+          int const from = m_nbmMarkerAt + (m_nbmMarkerBg.isValid () ? 1 : 0);
+          if (from < block.length () - 1)
+            {
+              QTextCursor pc {block};
+              pc.setPosition (block.position () + from);
+              pc.setPosition (block.position () + block.length () - 1, QTextCursor::KeepAnchor);
+              QTextCharFormat pf;
+              pf.setForeground (palette ().text ().color ());
+              pc.mergeCharFormat (pf);
+            }
         }
       // IC8TEM-Claude (7/12, JTDX «Show DX»): paese/prefisso nel colore «mio nominativo nel messaggio»
       // voce 441, revisione: non sulla riga evidenziata, che resta tutta in un colore
@@ -1298,6 +1497,7 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
       }
   }
   cursor.endEditBlock ();
+  if (location == QTextCursor::End) nbmTrimInChunks ();
   m_nbmMarkerAt = -1;
   m_nbmShowDxEnd = -1;
   m_nbmCompact = 0;
@@ -1323,6 +1523,21 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
     }
   nbmScrollLeft ();
   updateReturnToLiveButton ();
+}
+
+// IC8TEM-Claude (22/12, voce 550): al tetto delle righe (2000 sui PC fino a 4 GB e nella x86, 5000 sugli altri) Qt
+// toglieva la prima riga a ogni riga nuova, e per una modifica in cima ridisponeva tutto il documento: misurati 2,0 ms a
+// riga a pannello pieno contro 0,3 a pannello mezzo vuoto (i7, 2000 righe), nel thread della finestra e proprio mentre
+// arrivano le decodifiche. Ora si tolgono 200 righe in una volta: una ridisposizione ogni 200 righe. Restano sempre fra
+// tetto - 200 e tetto righe. Con le decodifiche dall'alto taglia gia' new_period; con la vista ferma su righe vecchie
+// si toglie una riga alla volta come prima, cosi' quello che l'operatore sta leggendo non salta.
+void DisplayText::nbmTrimInChunks ()
+{
+  if (decodesFromTop () || (stickyScrollEnabled () && !following_live_activity_)) return;
+  int const cap = document ()->maximumBlockCount ();
+  if (cap <= 400 || document ()->blockCount () < cap) return;
+  document ()->setMaximumBlockCount (cap - 200);
+  document ()->setMaximumBlockCount (cap);
 }
 
 // IC8TEM-Claude (10/12, voce 132, IC8TEM 1.7.0: righe di Attivita' di banda «partite da meta'», senza ora e dB, e
@@ -1353,7 +1568,26 @@ void DisplayText::extend_vertical_scrollbar (int min, int max)
     }
 }
 
+void DisplayText::nbmPeriodHeard (QString const& line, double trPeriod)
+{
+  if (!m_nbmPeriodHeard (nbm::callsMeLineSecs (line), trPeriod)) return;
+  int const before = m_nbmCallsMe.entries ().size ();
+  m_nbmCallsMe.expire (++m_nbmPeriodCount);
+  if (m_nbmCallsMe.entries ().size () != before) nbmUpdateCallsMeStrip ();   // se il periodo e' tutto nascosto non la ridisegna nessuno
+}
+
+void DisplayText::nbmPeriodLine (QString const& line, double trPeriod)
+{
+  if (m_nbmPeriodStart (nbm::callsMeLineSecs (line), trPeriod)) nbmPeriodView ();
+}
+
 void DisplayText::new_period ()
+{
+  m_nbmCallsMe.expire (++m_nbmPeriodCount);   // voce 8: chi mi chiama resta nella striscia per kKeepPeriods periodi
+  nbmPeriodView ();
+}
+
+void DisplayText::nbmPeriodView ()
 {
   auto const preserve_view = stickyScrollEnabled () && !following_live_activity_;
   QTextCursor view_anchor;
@@ -1364,8 +1598,6 @@ void DisplayText::new_period ()
       anchor_offset = cursorRect (view_anchor).top ();
     }
 
-  // voce 8: chi mi chiama resta nella striscia per kKeepPeriods periodi
-  m_nbmCallsMe.expire (++m_nbmPeriodCount);
   if (m_config->decodes_from_top ()) {
     document ()->setMaximumBlockCount (s_nbmMaxLines - 200);
     document ()->setMaximumBlockCount (s_nbmMaxLines);
@@ -1416,7 +1648,8 @@ QString DisplayText::appendWorkedB4 (QString message, DecodeClassification const
                                      QString extra, QString const& state, bool entityMismatch)
 {
   auto const entity_view = m_config->include_WAE_entities () ? AD1CCty::EntityView::WAE : AD1CCty::EntityView::DXCC;
-  if (!classification.worked || !classification.entity) return message;
+  // voce 646, revisione: col mittente non riconosciuto («IC8TEM <...> RR73») restano la marca [BYP] e la sigla a priori
+  if (!classification.worked || !classification.entity) return m_bDisplayPoints ? message : leftJustifyAppendage (message, extra);
   auto const& looked_up = *classification.entity;
   if (classification.workedOnBand && classification.workedOnBand->call) m_points = 0;
   message = message.trimmed ();
@@ -1517,6 +1750,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
                                      QString const * emeFlagsLine)
 {
   bool nbmGreyRow = false;   // voce 441: riga grigia (dubbia N2/N5/MS, CQ non per me): l'evidenza non la ricolora
+  bool const nbmHeld = m_nbmHeldId != 0;   // voce 646: a priori non confermata, si vede solo per il Bypass
   nbm::colourBand () = logBook.alert_band (currentBand);   // C5; IC8TEM-Claude (5/12, V9): banda di salita col crossband
   auto const ownClassification = classification ? DecodeClassification {}
     : classifyDecode (decodedText, mode, currentBand, logBook, &m_config->lotw_users ());
@@ -1539,18 +1773,16 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
   // che il mittente e' tornato; se no chi chiama CQ e poi fa QSO contava come decodifica falsa
   qint64 const n2Now = QDateTime::currentMSecsSinceEpoch ();
   QString const n2Period = decodedText.string ().left (6).trimmed ();
-  if ((mode == "FT8" || mode == "FT4") && nbm::netBudget ().allowed (nbm::Net::N2))
+  if ((mode == "FT8" || mode == "FT4") && !nbmHeld && nbm::netBudget ().allowed (nbm::Net::N2))
     nbm::n2Seen (facts.sender, n2Period, n2Now, mode + ' ' + currentBand);
-  auto is_73 = decodedText.messageWords().filter (message_73_regexp).size();
+  auto const messageWords = decodedText.messageWords ();
+  auto is_73 = messageWords.filter (message_73_regexp).size();
   if (decodedText.string ().contains (" CQ ")) {
     if (m_config->alert_CQ()) {
       if (!muted) play_CQ = true;
     }
   }
-  if (decodedText.string ().contains (" CQ ")
-      || decodedText.string ().contains (" CQDX ")
-      || decodedText.string ().contains (" QRZ ")
-      || (is_73 && (m_config->highlight_73 ())))
+  if (nbm::listen::keptByCqOnly (decodedText.string (), messageWords, m_config->highlight_73 ()))
     {
       CQcall = true;
     }
@@ -1646,6 +1878,12 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
     {
       extra += QString {"%1"}.arg (fSpread, 5, 'f', fSpread < 0.95 ? 3 : 2) + QChar {' '};
     }
+  // IC8TEM-Claude (22/12, voce 646, revisione): la marca delle a priori mostrate dopo ([PSK], [BIS], [BYP]...) va accanto al paese.
+  // In fondo al messaggio finiva alla colonna 65, fuori dai 60 caratteri di serie del pannello
+  static QRegularExpression const nbmApMarkRe {R"(\s+(\[(?:PSK|BIS|MAN|FID|OFF|BYP)\])$)"};
+  auto const nbmApMarkAt = nbmApMarkRe.match (message);
+  auto const nbmApMark = nbmApMarkAt.captured (1);
+  if (!nbmApMark.isEmpty ()) message = message.left (nbmApMarkAt.capturedStart ());
   auto ap_pos = message.lastIndexOf (ap_regexp);
   // IC8TEM-Claude (6/12): «a7 (L)»: la ricerca dal fondo trova solo «(L)»; se prima c'e' la sigla AP la si prende insieme
   if (ap_pos > 0 && (message.mid (ap_pos).trimmed () == QLatin1String ("(L)") || message.mid (ap_pos).trimmed () == QLatin1String ("(N)")))
@@ -1670,6 +1908,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         }
       message = message.left (ap_pos).trimmed ();
     }
+  if (!nbmApMark.isEmpty ()) extra += nbmApMark + QChar {' '};
   // IC8TEM-Claude (11/12, voce 192, IC8TEM: «Q12 lo estendi anche al JT65»): in EME (Q65/JT65 con «Decode after
   // EME delay») una decodifica aiutata con DT lontano dai ~2,5 s della Luna e' da guardare: «DT?» accanto, mai
   // nascosta (anche con «Hide hint char», perche' non e' una sigla AP ma un avviso)
@@ -1890,7 +2129,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
       auto const& ms = nbm::msPrioriMark ();
       if (!ms.text.isEmpty ())
         message = message.trimmed () + (message.contains (QChar::Nbsp) ? QStringLiteral ("  ") : QString {QChar::Nbsp} + ' ') + ms.text;
-      if (ms.doubtful)
+      if (ms.doubtful || nbmHeld)
         {
           fg = QColor {0x9a, 0x9a, 0x9a};
           bg = QColor {};
@@ -1987,7 +2226,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
   // scrive nel registro. IC8TEM-Claude (11/12, voce 11, IC8TEM: «Decodifica giudicata falsa (N2/N5): SEGNARLA, NON
   // TOGLIERLA»): tolto il modo «nasconde» (n2Mode 2); la rete impara in locale dagli esiti veri (il mittente torna in
   // un altro periodo) e sta sotto il tetto comune del 5% di CPU delle reti: spenta, non segna nulla
-  if ((mode == "FT8" || mode == "FT4"))
+  if ((mode == "FT8" || mode == "FT4") && !nbmHeld)
     {
       auto const raw = decodedText.string ();
       auto const line = raw.left (raw.indexOf (QChar::Nbsp) < 0 ? raw.size () : raw.indexOf (QChar::Nbsp));
@@ -2053,16 +2292,19 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
     }
   // stesso mittente nello stesso periodo e sulla stessa frequenza (±10 Hz): due decodifiche diverse
   // (spesso una a priori, a3/a9) non possono essere entrambe vere; resta solo l'ultima riga, cioe'
-  // quella che il collega ha voluto trasmettere
+  // quella che il collega ha voluto trasmettere. Voce 646: le a priori mostrate dopo (con la marca) non tolgono quella gia'
+  // scritta: di solito e' lei quella giusta (registri: «IC8TEM IW8ELR R-05» a -4 dB, poi «JY4CH IW8ELR JN70 a9» a -23 dB)
   QString const nbmPeriod = decodedText.string ().left (6).trimmed ();
   int const nbmFreq = decodedText.frequencyOffset ();
+  bool nbmHasOther = false;
   if (!facts.sender.isEmpty ())
     {
       auto it = m_nbmLastBySender.find (facts.sender);
-      if (it != m_nbmLastBySender.end () && it->period == nbmPeriod && qAbs (it->freq - nbmFreq) <= 10
+      nbmHasOther = it != m_nbmLastBySender.end () && it->period == nbmPeriod && qAbs (it->freq - nbmFreq) <= 10
           && !it->at.isNull () && it->at.block ().isValid ()
           && it->at.block ().text ().startsWith (nbmPeriod)
-          && it->at.block ().text ().contains (facts.sender))
+          && it->at.block ().text ().contains (facts.sender);
+      if (nbmHasOther && nbmApMark.isEmpty ())
         {
           auto c = it->at;
           auto const above = nbmSaveMarks (c.block ().previous ());
@@ -2093,8 +2335,9 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
             }
         }
     }
-  auto const nbmRemember = [this, &facts, &nbmPeriod, nbmFreq] {
-      if (facts.sender.isEmpty ()) return;
+  bool const nbmForget = facts.sender.isEmpty () || nbmHeld || (nbmHasOther && !nbmApMark.isEmpty ());
+  auto const nbmRemember = [this, &facts, &nbmPeriod, nbmFreq, nbmForget] {
+      if (nbmForget) return;
       QTextCursor c {document ()};
       c.movePosition (QTextCursor::End);
       c.movePosition (QTextCursor::StartOfBlock);
@@ -2179,7 +2422,8 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
         m_nbmBlockMark |= 4;
         m_nbmToMeRow = nbmMyCallLine && toMe (m.captured (2));
         m_nbmHlColor = nbmHlFor (m.captured (2));
-        insertText (prefix + m.captured (2) + ' ' + fox + " RR73", bg, fg, decodedText.call (), dxCall);
+        insertText (prefix + m.captured (2) + ' ' + fox + " RR73" + (nbmApMark.isEmpty () ? QString {} : QString {QChar::Nbsp} + ' ' + nbmApMark),
+                    bg, fg, decodedText.call (), dxCall);   // voce 646, revisione: la marca su tutti e due i righi
         m_nbmPskUnderline = keepPsk;
         m_nbmStrike = keepStrike;
         m_nbmBold = keepBold;
@@ -2829,7 +3073,17 @@ void DisplayText::paintEvent (QPaintEvent * e)
     {
       auto const r = layout->blockBoundingRect (b).translated (-dx, -dy);
       if (r.top () > viewport ()->height ()) break;
+      // voce 550: fuori dalla zona da ridisegnare non si vede niente (4 px di margine per i segni sotto la riga)
+      if (r.top () - 4 > e->rect ().bottom ()) break;
       int const st = b.userState ();
+      if (r.bottom () + 4 < e->rect ().top ())
+        {
+          // rombo e quadratini accendono l'antialiasing anche per le righe sotto: resta cosi' pure se la riga si salta,
+          // altrimenti un ridisegno parziale darebbe linee diverse da quello intero
+          if (st > 0 && ((st & (2 | 8 | 16)) || ((st & 32) && dynamic_cast<NbmMarkData *> (b.userData ()))))
+            p.setRenderHint (QPainter::Antialiasing);
+          continue;
+        }
       // voce 109: riga piu' larga del pannello: «…» al taglio e pallino riportato dentro la vista
       auto const fit = nbmRowFit (b);
       if (fit.elided)

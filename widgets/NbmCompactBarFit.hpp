@@ -50,7 +50,8 @@ namespace nbm
       int spacing {10};
       bool shortText {false};
       bool hideCat {false};
-      bool hideLevel {false};
+      bool hideLevel {false};       // il livello (nella vista 1024 la barretta, all'ultimo scalino)
+      bool hideLevelText {false};   // i dB accanto alla barretta
       bool hideGrid {false};
       bool smallDigits {false};
       bool hideWp {false};
@@ -70,6 +71,9 @@ namespace nbm
       int digitsSave {0};    // pixel risparmiati dalle cifre piccole
       int wp {0};            // pulsante W&P
       int extra {0};         // tendina dei profili (0 = non c'e')
+      // IC8TEM-Claude (22/12, voce 562, IK5AEQ): vista 1024. La barretta del livello audio e' essenziale: allo scalino 4
+      // cedono solo i dB (la barretta e il suggerimento restano), la barretta solo all'ultimo
+      bool keepLevelBar {false};
     };
 
     // la scelta di uno scalino preciso
@@ -80,15 +84,16 @@ namespace nbm
           p.spacing = step >= 1 ? narrow : wide;
           p.shortText = step >= 2;
           p.hideCat = step >= 3 && w.cat > 0;
-          p.hideLevel = step >= 4 && !w.level.isEmpty ();
+          p.hideLevel = step >= (w.keepLevelBar ? lastStep : 4) && !w.level.isEmpty ();
+          p.hideLevelText = step >= 4 && w.level.size () > 1;
           p.hideGrid = step >= 5 && w.grid > 0;
           p.smallDigits = step >= 6 && w.digitsSave > 0;
           p.hideWp = step >= 7 && w.wp > 0;
           p.hideExtra = step >= 1 && w.extra > 0;
           int need = w.full - w.gaps * (wide - p.spacing) - (p.shortText ? w.textSave : 0);
           if (p.hideCat) need -= w.cat + p.spacing;
-          if (p.hideLevel)
-            for (int l : w.level) need -= l + p.spacing;
+          for (int i = 0; i < w.level.size (); ++i)
+            if (i == 0 ? p.hideLevel : p.hideLevelText || p.hideLevel) need -= w.level[i] + p.spacing;
           if (p.hideGrid) need -= w.grid + p.spacing;
           if (p.smallDigits) need -= w.digitsSave;
           if (p.hideWp) need -= w.wp + p.spacing;
@@ -166,6 +171,11 @@ namespace nbm
       // sottoprofili: la tendina dei profili entra nel conto come primo pezzo che cede
       void setExtra (QWidget * x) {extra_ = x; fit ();}
 
+      // voce 562: proprieta' della fascia messa dalla vista 1024 (vedi Widths::keepLevelBar)
+      static char const * keepLevelBarProperty () {return "nbmKeepLevelBar";}
+      // voce 562: livello audio e Vol TX sono sulla riga dei secondi, non nella fascia (vista 1024 con la fascia piena)
+      static char const * levelBelowProperty () {return "nbmLevelBelow";}
+
       Plan const& last () const {return last_;}
       Widths const& widths () const {return widths_;}
       bool small () const {return small_;}
@@ -208,8 +218,16 @@ namespace nbm
         int const nowText = fm.horizontalAdvance (grid_->text ());
         int const fullText = fm.horizontalAdvance (full_);
         int const shortText = fm.horizontalAdvance (short_);
-        w.full += fullText - nowText;
-        w.textSave = std::max (0, fullText - shortText);
+        // IC8TEM-Claude (22/12, voce 562, IK5AEQ, foto della vista 1024 in MSK144: «144,150 00» sotto l'orologio): se il
+        // pulsante Locatori e DXCC l'ha nascosto la vista, e non uno scalino, nella riga non c'e' e la sua scritta corta non
+        // fa risparmiare niente. Prima si contavano ~100 px che non c'erano, la scelta si fermava troppo presto e Qt
+        // schiacciava la frequenza e Vol TX
+        if (shownOrOurs (grid_))
+          {
+            w.full += fullText - nowText;
+            w.textSave = std::max (0, fullText - shortText);
+          }
+        w.keepLevelBar = bar_->property (keepLevelBarProperty ()).toBool ();
         // cifre: quanto rendono piccole, misurato sul testo attuale con il carattere grande e con quello piccolo
         for (auto const& d : digits_)
           if (d && !d->isHidden ())
@@ -266,10 +284,14 @@ namespace nbm
               }
           };
         yieldTo (cat_, p.hideCat, true);
-        for (auto const& l : level_) yieldTo (l, p.hideLevel, false);
+        for (int i = 0, seen = 0; i < level_.size (); ++i)   // il primo della vista di adesso e' il livello, gli altri i dB
+          {
+            bool const first = here (level_[i]) && seen++ == 0;
+            yieldTo (level_[i], first ? p.hideLevel : p.hideLevel || p.hideLevelText, false);
+          }
         yieldTo (extra_, p.hideExtra, true);
         yieldTo (grid_, p.hideGrid, true);
-        if (wp_ && !wpProp_.isEmpty () && wp_->property (wpProp_.constData ()).toBool () != p.hideWp)
+        if (wp_ && here (wp_) && !wpProp_.isEmpty () && wp_->property (wpProp_.constData ()).toBool () != p.hideWp)
           wp_->setProperty (wpProp_.constData (), p.hideWp);
         yieldTo (wp_, p.hideWp, wpProp_.isEmpty ());
         if (setSmall_ && small_ != p.smallDigits)

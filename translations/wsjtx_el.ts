@@ -1564,12 +1564,12 @@
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>Διεύθυνση και θύρα του server TCI για αυτή τη διαμόρφωση.
+        <translation>Διεύθυνση και θύρα του server TCI για αυτό το προφίλ.
 Κενό = localhost:40001.
 ExpertSDR3 / SunSDR: θύρα 40001· Thetis: θύρα 50001.
 Προσθέστε #2 για να χρησιμοποιήσετε τον δεύτερο δέκτη (π.χ. localhost:40001#2).
@@ -2365,6 +2365,10 @@ Reverted Hamlib will be used after restart</source>
         <source>QO-100</source>
         <translation>QO-100</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2ος αποκωδικοποιητής (N)</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -2812,6 +2816,10 @@ Error: %2 - %3</source>
         <location filename="../widgets/displaytext.cpp" line="205"/>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>Σταθμοί που με καλούν, πάντα ορατοί ενώ η λίστα κυλά: κλικ για εμφάνιση της γραμμής, διπλό κλικ για απάντηση</translation>
+    </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>Αυτή η γραμμή είναι από το προηγούμενο προφίλ: λαμβάνεται μόνο το σήμα κλήσης, δεν εκπέμπεται τίποτα.</translation>
     </message>
 </context>
 <context>
@@ -5954,6 +5962,18 @@ Error: %2 - %3</source>
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>Εντολές τρόπου: Tx/Rx Hz, αναφορά, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>Εμφανίζει το πλαίσιο εντολών της συμπαγούς προβολής κάτω από τα κουμπιά· η Συχνότητα RX γίνεται πιο κοντή</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>Κλικ για εμφάνιση των εντολών εδώ, κάτω από τα κουμπιά.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow.ui" line="20"/>
         <source>NBMODES-IC8TEM</source>
         <translation>NBMODES-IC8TEM</translation>
@@ -6229,7 +6249,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="925"/>
         <source>Log &amp;QSO</source>
-        <translation>&amp;Καταγραφή QSO</translation>
+        <translation>Καταγραφή &amp;QSO</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="938"/>
@@ -9362,8 +9382,8 @@ Type 1 Suffixes:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>Κρύβει τα σήματα κλήσης που δεν έχουν ανεβάσει στο LoTW μέσα στον ρυθμισμένο αριθμό ημερών (Ρυθμίσεις › Χρώματα). Οι σταθμοί που σας καλούν μένουν πάντα ορατοί.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>Κρύβει τα σήματα κλήσης που δεν έχουν ανεβάσει στο LoTW μέσα στον ρυθμισμένο αριθμό ημερών (Ρυθμίσεις › Log και LoTW). Οι σταθμοί που σας καλούν μένουν πάντα ορατοί.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -12625,8 +12645,8 @@ There is never an average between different pings or periods.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>Μία καταχώριση ανά γραμμή: ένα σήμα κλήσης (K1ABC), ένα πρόθεμα με αστερίσκο (3Y*), μια οντότητα DXCC σε εισαγωγικά ("Bouvet") ή ένα locator 4 χαρακτήρων (JN70). Οι αποκωδικοποιήσεις τους παίρνουν το χρώμα Ζητούμενο ή DXpedition (Ρυθμίσεις › Χρώματα).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>Μία καταχώριση ανά γραμμή: ένα σήμα κλήσης (K1ABC), ένα πρόθεμα με αστερίσκο (3Y*), μια οντότητα DXCC σε εισαγωγικά (&quot;Bouvet&quot;) ή ένα locator 4 χαρακτήρων (JN70). Οι αποκωδικοποιήσεις τους παίρνουν το χρώμα Ζητούμενο ή DXpedition (Ρυθμίσεις › Ειδοποιήσεις).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -16997,6 +17017,21 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <translation>RX: μόνο 2ο (ζυγό)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: και οι δύο</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: 1ο</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: 2ο</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 και FSK441: λήψη μόνο σε μία περίοδο T/R όταν δεν εκπέμπετε (πολυσύχναστες περιοχές, ισχυροί ανεπιθύμητοι σταθμοί). Στην εξαιρούμενη περίοδο δεν αποκωδικοποιείται τίποτα και η οθόνη MS τη δείχνει γκρι· ένα κλικ στην οθόνη MS την αποκωδικοποιεί παρ' όλα αυτά. Με την Ενεργοποίηση TX ενεργή αποφασίζει η ακολουθία και η περίοδος του άλλου σταθμού λαμβάνεται πάντα. Αποθηκεύεται για κάθε λειτουργία.</translation>
@@ -17220,6 +17255,308 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="217"/>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>Αναστρέφων transponder: το uplink πρέπει να εκπέμπεται σε LSB (ορίστε Ρυθμίσεις › Ραδιόφωνο › Λειτουργία σε “Κανένα” και βάλτε το VFO TX σε LSB/LSB-D στον πομποδέκτη), αλλιώς οι τόνοι FT8 φτάνουν ανεστραμμένοι.</translation>
+    </message>
+    <message>
+        <source>Rename profile</source>
+        <translation>Μετονομασία προφίλ</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>Το νέο προφίλ είναι αντίγραφο του προφίλ σε χρήση.</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>Μετάβαση σε αυτό τώρα και μετά επιλογή του ραδιοφώνου και του ήχου του στις Ρυθμίσεις</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>Το όνομα δεν μπορεί να περιέχει / ή \.</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>Ο συντονιστής κεραίας λειτουργεί: περιμένετε να τελειώσει πριν αλλάξετε προφίλ</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>Το Multi Answer κάνει QSO με μερικούς σταθμούς: περιμένετε να τελειώσει, ή απενεργοποιήστε το, πριν αλλάξετε προφίλ</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>Απενεργοποιήστε το Κυνήγι W&amp;P+ πριν αλλάξετε προφίλ</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>Απενεργοποιήστε το κλείδωμα κλήσης πριν αλλάξετε προφίλ</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>Γίνεται εισαγωγή QSO: περιμένετε να τελειώσει πριν αλλάξετε προφίλ</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>Κλείστε το ανοιχτό παράθυρο πριν αλλάξετε προφίλ</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>Αλλαγή προφίλ: %1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>Κλείσιμο του ραδιοφώνου και του ήχου…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>Άνοιγμα του προφίλ…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>Ανάγνωση των ρυθμίσεων…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>Εκκίνηση του ραδιοφώνου και του ήχου…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>Προφίλ: ραδιόφωνο, ήχος και ρυθμίσεις</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>Κάθε προφίλ έχει δικό του ραδιόφωνο, ήχο και ρυθμίσεις, καθώς και δικό του σήμα κλήσης και locator.</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>Σε χρήση</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Είσοδος ήχου</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>Μετάβαση σε αυτό το προφίλ</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>Νέο…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>Μετονομασία…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>Το προφίλ σε χρήση δεν μπορεί να διαγραφεί: μεταβείτε πρώτα σε άλλο.</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Δεν είναι δυνατή η εγγραφή του αρχείου ρυθμίσεων: δεν άλλαξε τίποτα.</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>Διαγραφή του προφίλ %1, μαζί με το ραδιόφωνο, τον ήχο και όλες τις ρυθμίσεις του;
+Αυτό δεν μπορεί να αναιρεθεί.</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>Δεν υπάρχει προφίλ με το όνομα %1. Το πρόγραμμα άνοιξε το τελευταίο που χρησιμοποιήθηκε: %2.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>Το MAP65 ή το QMAP είναι ακόμη ανοιχτό, αλλά το προφίλ %1 δεν του στέλνει κανένα σήμα.</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>Σήμα κλήσης και locator</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>Ραδιόφωνο, ήχος και ρυθμίσεις</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>Νέο, μετονομασία, διαγραφή…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>Ραδιόφωνο, ήχος και ρυθμίσεις: %1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>Προφίλ: σήμα κλήσης και locator, ή ραδιόφωνο, ήχος και ρυθμίσεις· οι αποκωδικοποιήσεις παραμένουν</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>Προφίλ</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>Όνομα προφίλ</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 τιμές θα εφαρμοστούν στην επόμενη εκκίνηση του NBMODES (κωδικοί, θέσεις παραθύρων, άλλα προφίλ, φάκελοι, θύρες ραδιοφώνου, κάρτες ήχου, σήμα κλήσης και locator δεν αλλάζουν). Συνέχεια;</translation>
+    </message>
+    <message>
+        <source>New profile</source>
+        <translation>Νέο προφίλ</translation>
+    </message>
+    <message>
+        <source>Edit profile</source>
+        <translation>Επεξεργασία προφίλ</translation>
+    </message>
+    <message>
+        <source>Grid locator</source>
+        <translation>Locator</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Εισαγάγετε ένα όνομα.</translation>
+    </message>
+    <message>
+        <source>That name is already used.</source>
+        <translation>Αυτό το όνομα χρησιμοποιείται ήδη.</translation>
+    </message>
+    <message>
+        <source>Enter a valid callsign.</source>
+        <translation>Εισαγάγετε ένα έγκυρο σήμα κλήσης.</translation>
+    </message>
+    <message>
+        <source>Enter a grid locator like JN35 or JN35ab.</source>
+        <translation>Εισαγάγετε ένα locator όπως JN35 ή JN35ab.</translation>
+    </message>
+    <message>
+        <source>Stop transmitting before changing profile</source>
+        <translation>Σταματήστε την εκπομπή πριν αλλάξετε προφίλ</translation>
+    </message>
+    <message>
+        <source>Turn off Enable Tx and Tune before changing profile</source>
+        <translation>Απενεργοποιήστε την Ενεργοποίηση TX και το Tune πριν αλλάξετε προφίλ</translation>
+    </message>
+    <message>
+        <source>A QSO is in progress: finish it or clear the DX call before changing profile</source>
+        <translation>Υπάρχει QSO σε εξέλιξη: ολοκληρώστε το ή καθαρίστε το DX Call πριν αλλάξετε προφίλ</translation>
+    </message>
+    <message>
+        <source>Close the Log QSO window before changing profile</source>
+        <translation>Κλείστε το παράθυρο Καταγραφή QSO πριν αλλάξετε προφίλ</translation>
+    </message>
+    <message>
+        <source>Log the finished QSO before changing profile</source>
+        <translation>Καταγράψτε το ολοκληρωμένο QSO πριν αλλάξετε προφίλ</translation>
+    </message>
+    <message>
+        <source>Profiles</source>
+        <translation>Προφίλ</translation>
+    </message>
+    <message>
+        <source>Your changes were not saved.</source>
+        <translation>Οι αλλαγές σας δεν αποθηκεύτηκαν.</translation>
+    </message>
+    <message>
+        <source>Delete profile</source>
+        <translation>Διαγραφή προφίλ</translation>
+    </message>
+    <message>
+        <source>Delete profile %1?</source>
+        <translation>Διαγραφή του προφίλ %1;</translation>
+    </message>
+    <message>
+        <source>Delete…</source>
+        <translation>Διαγραφή…</translation>
+    </message>
+    <message>
+        <source>New profile…</source>
+        <translation>Νέο προφίλ…</translation>
+    </message>
+    <message>
+        <source>Edit this profile…</source>
+        <translation>Επεξεργασία αυτού του προφίλ…</translation>
+    </message>
+    <message>
+        <source>Delete this profile…</source>
+        <translation>Διαγραφή αυτού του προφίλ…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Το Fox έχει ακόμη QSO σε εξέλιξη: ολοκληρώστε τα ή πατήστε «Επαναφορά» πριν αλλάξετε προφίλ</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Ορισμένα QSO αυτού του προφίλ περιμένουν ακόμη να σταλούν στο Wavelog, στο QRZ.com ή στο Club Log: δεν θα σταλούν. Παραμένουν στο log.</translation>
+    </message>
+    <message>
+        <source>Profile: %1</source>
+        <translation>Προφίλ: %1</translation>
+    </message>
+    <message>
+        <source>Profile 1</source>
+        <translation>Προφίλ 1</translation>
+    </message>
+    <message>
+        <source>New profile: name, callsign and grid locator</source>
+        <translation>Νέο προφίλ: όνομα, σήμα κλήσης και locator</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, αντιστάθμιση AGC (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>Αραίωση υποψηφίων FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 με και χωρίς (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>Και από 50 MHz και πάνω (6 m, 4 m, 2 m και πάνω)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>Παράμετροι AP…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>Κράτημα μόνο των αποκωδικοποιήσεων AP ασθενέστερων από αυτό</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>Και από 50 MHz και πάνω</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 m, 4 m, 2 m και πάνω</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP και μέσος όρος πολλών περιόδων</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (a priori)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>Μέσος όρος πολλών περιόδων</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Στοιχεία μενού σε μία σειρά (αν υπάρχει χώρος)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>Τελευταίες ειδοποιήσεις</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>Καμία επίδραση σε Fox και Hound.</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Κράτημα των ασθενών μη επιβεβαιωμένων αποκωδικοποιήσεων AP</translation>
     </message>
 </context>
 <context>
@@ -19989,8 +20326,8 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>Οι αλλαγές ισχύουν μετά την επανεκκίνηση του WSJT-X. Κοινές για όλες τις διαμορφώσεις σταθμού σε αυτή την παρουσία.</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>Οι αλλαγές ισχύουν μετά την επανεκκίνηση του NBMODES. Κοινές για όλα τα προφίλ σε αυτή την παρουσία.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
@@ -20372,8 +20709,8 @@ quiet period when decoding is done.</source>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Κατά την έξοδο, να μη διατηρούνται τα DX Call και DX Grid: είναι κενά στην επόμενη εκκίνηση. Η αλλαγή διαμόρφωσης επανεκκινεί το πρόγραμμα, οπότε αδειάζουν και τότε.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Κατά την έξοδο, να μη διατηρούνται τα DX Call και DX Grid: είναι κενά στην επόμενη εκκίνηση. Η μετάβαση σε προφίλ με δικό του ραδιόφωνο, ήχο και ρυθμίσεις ανοίγει ξανά το παράθυρο, οπότε αδειάζουν και τότε.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -21896,7 +22233,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3790"/>
         <source>Callsign not worked on this band</source>
-        <translation>Σήμα κλήσης που δεν έχει εργαστεί σε αυτή τη μπάντα</translation>
+        <translation>Νέο σήμα κλήσης σε αυτή τη μπάντα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3797"/>
@@ -21985,7 +22322,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3959"/>
         <source>Report live radio status</source>
-        <translation>Αναφορά κατάστασης ραδιοφώνου σε πραγματικό χρόνο</translation>
+        <translation>Αποστολή κατάστασης πομποδέκτη</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3966"/>
@@ -22714,6 +23051,10 @@ Right click for insert and delete options.</source>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Discard (Cancel) or apply (OK) configuration changes including&lt;/p&gt;&lt;p&gt;resetting the radio interface and applying any soundcard changes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Απόρριψη (Ακύρωση) ή εφαρμογή (OK) των αλλαγών διαμόρφωσης, συμπεριλαμβανομένης&lt;/p&gt;&lt;p&gt;της επαναφοράς της διασύνδεσης πομποδέκτη και της εφαρμογής τυχόν αλλαγών κάρτας ήχου&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Όταν κλείνετε το NBMODES και επιβεβαιώνετε την έξοδο, να σβήνει το ραδιόφωνο μέσω CAT. Ποτέ κατά την εκπομπή ή με ενεργοποιημένο TX, μετά από σφάλμα CAT ή κατάρρευση, όταν επανεκκινεί το CAT, κατά την αλλαγή προφίλ ή την ενημέρωση, ή όσο το NBMODES μοιράζεται το ραδιόφωνο (server Rigctl ή TCI). Hamlib και ενσωματωμένο CAT σε σειριακή θύρα ή USB· όχι TCI ή ραδιόφωνα δικτύου. Ανενεργό από προεπιλογή.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -23077,6 +23418,18 @@ Choose Retry after closing the other instance.</source>
         <source>Trusted for this session: %1</source>
         <translation>Αξιόπιστο για αυτή τη συνεδρία: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Με ενεργό το Bypass, μια κρατημένη αποκωδικοποίηση εμφανίζεται αμέσως με τη σήμανση [BYP].</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>Κράτημα μόνο των αποκωδικοποιήσεων AP ασθενέστερων από</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Κράτημα των ασθενών μη επιβεβαιωμένων αποκωδικοποιήσεων AP</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -23384,8 +23737,8 @@ Choose Retry after closing the other instance.</source>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>έκλεισε από τον διακομιστή: κάποιο άλλο πρόγραμμα μπορεί να χρησιμοποιεί το %1 σε αυτό το cluster (χρησιμοποιήστε SSID, π.χ. %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>έκλεισε από τον διακομιστή: κάποιο άλλο πρόγραμμα μπορεί να χρησιμοποιεί το %1 σε αυτό το cluster (χρησιμοποιήστε SSID, π.χ. %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -23605,8 +23958,8 @@ Choose Retry after closing the other instance.</source>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>Δεν υπάρχει επιβεβαίωση LoTW στο log. Κατεβάστε την αναφορά σας από το LoTW (lotwreport.adi, με λεπτομέρειες QSL) και προσθέστε την στις Ρυθμίσεις › Χρώματα › Πηγές ιστορικού…: οι επιβεβαιώσεις διαβάζονται από εκεί χωρίς να μετρηθούν δύο φορές τα QSO.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>Δεν υπάρχει επιβεβαίωση LoTW στο log. Κατεβάστε την αναφορά σας από το LoTW (lotwreport.adi, με λεπτομέρειες QSL) και προσθέστε την στις Ρυθμίσεις › Log και LoTW › Πηγές ιστορικού…: οι επιβεβαιώσεις διαβάζονται από εκεί χωρίς να μετρηθούν δύο φορές τα QSO.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
@@ -26973,6 +27326,38 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <source>Copies: %1</source>
         <translation>Αντίγραφα: %1</translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (η χώρα δεν βρέθηκε στο cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (το cty.dat δεν διαβάστηκε)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, μόνο WAE: τα Φίλτρα χρησιμοποιούν τη χώρα DXCC)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>τα Φίλτρα είναι ανενεργά και έχουν οριστεί άλλα φίλτρα: ενεργοποιήστε τα χειροκίνητα</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>φίλτρο ανενεργό στο JTDX, καταχωρίσεις που δεν αντιγράφηκαν: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>η λίστα αγνόησης έχει ήδη σήματα κλήσης (%1): ενεργοποιήστε χειροκίνητα το «Απόκρυψη › λίστα αγνόησης»</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (το NBMODES δεν έχει αυτή τη λειτουργία)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (το NBMODES ξεκινά πάντα το MSK144 με %2 Hz)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -27254,6 +27639,193 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Διπλό κλικ σε ένα χρώμα για επεξεργασία.&lt;/p&gt;&lt;p&gt;Δεξί κλικ για εισαγωγή ή διαγραφή χρωμάτων.&lt;/p&gt;&lt;p&gt;Τα χρώματα στο επάνω μέρος αντιστοιχούν σε ασθενή σήματα&lt;/p&gt;&lt;p&gt;και τα χρώματα στο κάτω μέρος σε ισχυρά&lt;/p&gt;&lt;p&gt;σήματα. Μπορείτε να έχετε έως 256 χρώματα.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMenuTips</name>
+    <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>Δύο είδη προφίλ: μόνο σήμα κλήσης και locator, ή ραδιόφωνο, ήχος και όλες οι ρυθμίσεις.</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>Αυτά τα προφίλ αλλάζουν αμέσως μόνο το σήμα κλήσης και το locator: το ραδιόφωνο, ο ήχος και οι ρυθμίσεις μένουν όπως είναι.</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>Αυτά τα προφίλ αλλάζουν τα πάντα: ραδιόφωνο, ήχο, ρυθμίσεις, σήμα κλήσης και locator. Το παράθυρο κλείνει και ανοίγει ξανά σε λίγα δευτερόλεπτα.</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>Χρησιμοποιεί το σήμα κλήσης και το locator αυτού του προφίλ. Το ραδιόφωνο και ο ήχος δεν αλλάζουν.</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>Η λίστα των προφίλ με ραδιόφωνο, ήχο και ρυθμίσεις: δημιουργία, μετονομασία ή διαγραφή.</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>Εφαρμόζει το ραδιόφωνο, τον ήχο και όλες τις ρυθμίσεις αυτού του προφίλ. Οι αποκωδικοποιήσεις στην οθόνη παραμένουν.</translation>
+    </message>
+    <message>
+        <source>Creates another profile, for example portable or a special callsign.</source>
+        <translation>Δημιουργεί ένα ακόμη προφίλ, για παράδειγμα για φορητή λειτουργία ή για ειδικό σήμα κλήσης.</translation>
+    </message>
+    <message>
+        <source>Changes name and callsign of the profile in use.</source>
+        <translation>Αλλάζει το όνομα και το σήμα κλήσης του προφίλ σε χρήση.</translation>
+    </message>
+    <message>
+        <source>Deletes the profile in use, after a confirmation.</source>
+        <translation>Διαγράφει το προφίλ σε χρήση, μετά από επιβεβαίωση.</translation>
+    </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>Βάζει τα Αρχείο, Προβολή, Αποκωδικοποίηση και τα υπόλοιπα και δίπλα στο ☰ Μενού, όταν το παράθυρο είναι αρκετά φαρδύ για να χωρέσουν όλα.</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (a priori): ο αποκωδικοποιητής δοκιμάζει πιθανά μηνύματα, όπως αυτά με το σήμα κλήσης σας.</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>Κρατά τις ασθενείς αποκωδικοποιήσεις AP και από 50 MHz και πάνω· ανενεργό από προεπιλογή.</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>Ανοίγει τις επιλογές λήψης, με τη στάθμη σε dB κάτω από την οποία κρατιούνται οι αποκωδικοποιήσεις AP.</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>Οι τελευταίες 20 σύντομες ειδοποιήσεις με την ώρα τους: καταγεγραμμένα QSO, απορρίψεις, σφάλματα.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmViewCfg</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>Προφίλ σε χρήση: %1</translation>
+    </message>
+    <message>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>Προφίλ που ζητήθηκε με --config: %1 (δεν εφαρμόζεται από το --view-cfg)</translation>
+    </message>
+</context>
+<context>
+    <name>NbmStationCheck</name>
+    <message>
+        <source>Profile in use</source>
+        <translation>Προφίλ σε χρήση</translation>
+    </message>
+</context>
+<context>
+    <name>NbmListen</name>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>Στο FT4 το AP είναι πάντα ενεργό, εκτός από το βάθος «Γρήγορο».</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>Εδώ το AP είναι πάντα ενεργό και δεν μπορεί να απενεργοποιηθεί.</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>Στο JT65 το AP χρειάζεται ένα από αυτά: δυνατότητες VHF, υπολειτουργία B ή C, «Sh».</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>Στο FT4 το AP είναι ανενεργό με το βάθος «Γρήγορο» και σε Fox ή Hound.</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>Εδώ το AP είναι ανενεργό και δεν μπορεί να ενεργοποιηθεί.</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>Το %1 δεν έχει διακόπτη AP.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 με και χωρίς (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, αντιστάθμιση AGC (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>Αραίωση υποψηφίων FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › Αποκωδικοποίηση › Ισχύς Η/Υ › Αραίωση υποψηφίων FT8 (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>Προσαρμογή του αποκωδικοποιητή στην ισχύ του υπολογιστή</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › Αποκωδικοποίηση › AP και μέσος όρος πολλών περιόδων</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>Ενεργοποίηση AP</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › Αποκωδικοποίηση › Ανάκτηση drift (από 144 MHz)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>Όψιμη φάση FT8/FT4</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Κράτημα των ασθενών μη επιβεβαιωμένων αποκωδικοποιήσεων AP</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Στοιχεία μενού σε μία σειρά (αν υπάρχει χώρος)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>Ανενεργό από προεπιλογή. Αρχείο, Προβολή, Αποκωδικοποίηση και τα υπόλοιπα και δίπλα στο ☰ Μενού στην μπλε γραμμή, στην κανονική προβολή και στην προβολή JTDX. Αν δεν χωρούν όλα, μένει μόνο το ☰ Μενού.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Panel</name>
+    <message>
+        <source>Receive options</source>
+        <translation>Επιλογές λήψης</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>Κλικ: οι τελευταίες ειδοποιήσεις</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>Τελευταίες ειδοποιήσεις</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>Ώρα UTC. Η νεότερη είναι επάνω· με κόκκινο ό,τι απορρίφθηκε ή απέτυχε.</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>Καμία ειδοποίηση ακόμη.</translation>
     </message>
 </context>
 </TS>

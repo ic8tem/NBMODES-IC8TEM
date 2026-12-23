@@ -130,7 +130,7 @@ namespace nbm
     {
       auto const k = key.section (QLatin1Char {'/'}, -1);
       auto tr = [] (char const * s) {return QCoreApplication::translate ("NbmStationCheck", s);};
-      if (k == QLatin1String {"CurrentName"}) return tr ("Configuration in use");
+      if (k == QLatin1String {"CurrentName"}) return tr ("Profile in use");
       if (k == QLatin1String {"Rig"}) return tr ("Radio");
       if (k == QLatin1String {"CATSerialPort"}) return tr ("CAT serial port");
       if (k == QLatin1String {"CATSerialRate"}) return tr ("CAT speed (baud)");

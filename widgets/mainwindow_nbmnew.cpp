@@ -156,33 +156,10 @@ void MainWindow::nbmSetupNewFeatures ()
   {
     auto * a = new QAction {tr ("Rotator (rotctld)…"), this};
     a->setObjectName (QStringLiteral ("nbmActRotator"));   // IC8TEM-Claude (5/12, menu ad albero)
-    a->setToolTip (tr ("Click a decode to turn the antenna to its azimuth (Hamlib rotctld). Set the server here."));
-    connect (a, &QAction::triggered, this, [this] {
-        bool ok = false;
-        // IC8TEM-Claude (16/12, voce 428): prima si sceglie il protocollo (di serie PstRotator, porta 12040); prima
-        // la finestrella chiedeva solo l'indirizzo «rotctld» con la porta 4533 anche per PstRotator
-        QStringList const protos {tr ("PstRotator (UDP)"), tr ("Hamlib rotctld (TCP)")};
-        bool const wasPst = m_nbmRotator->protocol () == nbm::Rotator::PstRotatorUdp;
-        auto const proto = QInputDialog::getItem (this, tr ("Rotator (rotctld)"), tr ("Protocol:"), protos, wasPst ? 0 : 1, false, &ok);
-        if (!ok) return;
-        bool const pst = proto == protos.first ();
-        QString const defPort = pst ? QStringLiteral ("12040") : QStringLiteral ("4533");
-        auto const cur = m_settings->value ("NBM/Rotor/Host", "127.0.0.1").toString () + ":"
-          + (pst == wasPst ? m_settings->value ("NBM/Rotor/Port", defPort).toString () : defPort);
-        auto const text = QInputDialog::getText (this, tr ("Rotator (rotctld)"),
-          tr ("Rotator address (host:port), empty to turn the rotator off:"), QLineEdit::Normal, cur, &ok);
-        if (!ok) return;
-        if (text.trimmed ().isEmpty ()) {m_settings->setValue ("NBM/Rotor/On", false); showStatusMessage (tr ("Rotator off")); return;}
-        auto const parts = text.split (':');
-        m_settings->setValue ("NBM/Rotor/Proto", pst ? QStringLiteral ("pst") : QStringLiteral ("rotctld"));
-        m_nbmRotator->setProtocol (pst ? nbm::Rotator::PstRotatorUdp : nbm::Rotator::Rotctld);
-        m_settings->setValue ("NBM/Rotor/Host", parts.value (0).trimmed ());
-        m_settings->setValue ("NBM/Rotor/Port", parts.value (1, defPort).toUInt ());
-        m_settings->setValue ("NBM/Rotor/On", true);
-        m_nbmRotator->setServer (parts.value (0).trimmed (), quint16 (parts.value (1, defPort).toUInt ()));
-        m_nbmRotator->poll ();
-        showStatusMessage (tr ("Rotator: %1").arg (text.trimmed ()));
-      });
+    a->setToolTip (tr ("Double click a decode to turn the antenna to its azimuth. Opens Settings › Extras › Rotator."));
+    // IC8TEM-Claude (23/12, voce 679): protocollo, indirizzo e porta nel riquadro «Rotore» delle Impostazioni (prima due
+    // finestrelle con le stesse chiavi; la casella «acceso» prende il posto dell'indirizzo vuoto)
+    connect (a, &QAction::triggered, this, &MainWindow::nbmOpenRotorSettings);
     if (auto * m = menu_of (ui->actionAstronomical_data)) m->addAction (a);
   }
   nbmSetupMsHot ();   // voce 403: HOT A/B al rotore nei modi MS, subito dopo la voce del rotore
@@ -234,7 +211,8 @@ void MainWindow::nbmSetupNewFeatures ()
     m_nbmLogUpload->setEnabled (nbm::LogUpload::Service::Qrz, m_settings->value ("NBM/Upload/Qrz", false).toBool ());
     m_nbmLogUpload->setEnabled (nbm::LogUpload::Service::ClubLog, m_settings->value ("NBM/Upload/ClubLog", false).toBool ());
     connect (m_nbmLogUpload.data (), &nbm::LogUpload::result, this, [this] (QString s, bool ok, QString d) {
-        showStatusMessage (tr ("Log upload %1: %2").arg (s, ok ? tr ("ok") : tr ("failed — %1").arg (d)));
+        auto const line = tr ("Log upload %1: %2").arg (s, ok ? tr ("ok") : tr ("failed — %1").arg (d));
+        if (ok) showStatusMessage (line); else showStatusRefusal (line);
       });
     // IC8TEM-Claude (10/12, voce 152, idea di IK2JUB): credenziali rifiutate o servizio che chiede di fermarsi:
     // un solo avviso, non modale (si puo' essere in aria), e nessun altro tentativo fino a credenziali nuove
@@ -319,7 +297,7 @@ void MainWindow::nbmSetupNewFeatures ()
           {
             nbmNetProblem (QStringLiteral ("Wavelog"), msg);
             LOG_WARN ("WAVELOG: invio non riuscito, in coda " << left << ": " << msg.toStdString ());
-            showStatusMessage (tr ("Wavelog: upload failed, %1 QSO queued — %2").arg (left).arg (msg));
+            showStatusRefusal (tr ("Wavelog: upload failed, %1 QSO queued — %2").arg (left).arg (msg));
           }
       });
     if (m_nbmWavelogQueue->pending () > 0)
@@ -329,76 +307,16 @@ void MainWindow::nbmSetupNewFeatures ()
       }
   }
 
-  // ---- U8: profili di stazione a un clic ----
-  // Ogni profilo e' una Configurazione di WSJT-X (radio, audio, tutto). Lo switch usa
-  // MultiSettings::select_configuration, cioe' lo stesso meccanismo sicuro del menu
-  // "Configurazioni": qui non tocchiamo mai radio o audio, cambiamo solo profilo con un clic.
+  // ---- U8: profili a un clic ----
+  // IC8TEM-Claude (22/12, voce 650, IC8TEM: «puoi fare due tipi di profili»): le stesse voci del pulsante «▾»: i leggeri («Nominativo e
+  // locatore») e i completi («Radio, audio e impostazioni»), che sono le Configurazioni di WSJT-X. Le scrive nbmProfFillMenu
+  // (mainwindow_profili.cpp), a ogni apertura. Dal 13/12 qui c'erano tutti e due, il pulsante mostrava solo i leggeri
   {
     auto * menu = menuBar ()->addMenu (tr ("&Profiles"));
     menu->setObjectName (QStringLiteral ("nbmMenuProfiles"));   // IC8TEM-Claude (5/12, menu ad albero)
     menu->setToolTipsVisible (true);
     connect (menu, &QMenu::aboutToShow, this, [this, menu] {
-        menu->clear ();
-        // IC8TEM-Claude (13/12, foto 1024x768 della vista JTDX della -13dic-d): il pulsante «▾» dei sottoprofili nella barra
-        // dei menu tagliava ancora «Apri spettro» e «Apri display MS». I sottoprofili (nominativo e locatore) stanno qui in
-        // testa al menu Profili, in tutte le viste; il pulsante resta nascosto. Azioni nuove che richiamano quelle del «▾»
-        // (che nbmProfRebuild ricrea), cosi' clear () qui non tocca le sue
-        if (m_nbmProfBtn && m_nbmProfBtn->menu () && !m_nbmProfBtn->menu ()->actions ().isEmpty ())
-          {
-            menu->addSection (tr ("Callsign sub-profiles"));
-            for (auto * src : m_nbmProfBtn->menu ()->actions ())
-              {
-                if (src->isSeparator ()) {menu->addSeparator (); continue;}
-                auto * a = menu->addAction (src->text ());
-                a->setObjectName (src->objectName ());   // voce 412: stesso fumetto della voce copiata
-                a->setCheckable (src->isCheckable ());
-                a->setChecked (src->isChecked ());
-                connect (a, &QAction::triggered, src, &QAction::trigger);
-              }
-            menu->addSection (tr ("Configurations (radio, audio, everything)"));
-          }
-        // nomi come memorizzati nell'INI (ampersand gia' in forma escaped: vanno bene
-        // sia per il confronto sia come testo del menu, dove '&&' e' un '&' letterale)
-        QString current = m_multi_settings->configuration_name ();
-        QStringList others;
-        {
-          QSettings probe {m_multi_settings->settings ()->fileName (), QSettings::IniFormat};
-          probe.beginGroup ("MultiSettings");
-          if (current.isEmpty ()) current = probe.value ("CurrentName", tr ("Default")).toString ();
-          others = probe.childGroups ();
-          probe.endGroup ();
-        }
-        QStringList all;
-        all << current;
-        for (auto const& n : others) if (n != current && !all.contains (n)) all << n;
-        all.sort (Qt::CaseInsensitive);
-        for (auto const& name : all)
-          {
-            auto * a = menu->addAction (name);
-            a->setObjectName (QStringLiteral ("nbmActConfigSwitch"));   // voce 412
-            a->setCheckable (true);
-            bool const isCur = (name == current);
-            a->setChecked (isCur);
-            a->setEnabled (!isCur);          // il profilo attivo non e' cliccabile
-            if (!isCur)
-              connect (a, &QAction::triggered, this, [this, name] {
-                  // lo stesso switch del menu Configurazioni: chiude e riapre con radio/audio del profilo
-                  m_multi_settings->select_configuration (name);
-                });
-          }
-        if (all.size () < 2)
-          {
-            menu->addSeparator ();
-            auto * hint = menu->addAction (tr ("Create more profiles from Configurations…"));
-            hint->setObjectName (QStringLiteral ("nbmActProfMore"));   // voce 412
-            connect (hint, &QAction::triggered, this, [this] {ui->menuConfig->exec (QCursor::pos ());});
-          }
-        else
-          {
-            menu->addSeparator ();
-            auto * manage = nbm::named (menu->addAction (tr ("Manage profiles (Configurations)…")), "nbmActProfManage");
-            connect (manage, &QAction::triggered, this, [this] {ui->menuConfig->exec (QCursor::pos ());});
-          }
+        nbmProfFillMenu (menu);
       });
   }
 
@@ -426,6 +344,14 @@ void MainWindow::nbmTropoObserve (QString const& call, QString const& grid, QStr
 
 // finestra N7: tabella di chi mi sente, aggiornata ogni 5 minuti
 // IC8TEM-Claude (16/12, voce 428, IZ0JNY): finestra «Stazione». Nasce al primo clic; a finestra chiusa non c'e'
+// voce 679: una strada sola per le scelte del rotore. Passa da File › Impostazioni (con il rinvio a fine periodo che
+// protegge la decodifica); le chiavi cambiate le applica nbmV526Apply (protocollo, server, HOT, finestra Stazione)
+void MainWindow::nbmOpenRotorSettings ()
+{
+  m_config.select_box (QStringLiteral ("nbmRotorGroup"));
+  ui->actionSettings->trigger ();
+}
+
 // nessun timer e nbmStationFeed () esce subito (solo il controllo del puntatore)
 void MainWindow::nbmStationOpen ()
 {

@@ -77,6 +77,37 @@ private:
 
 private Q_SLOTS:
   // IC8TEM-Claude (7/12, voce 22): canali vicini col passo di «Riempi» (2,8 kHz): la riga doppia sparisce
+  // IC8TEM-Claude (20/12): frequenze FT2 dell'ascolto a banda larga, con 144,177 / 432,177 / 1296,177 di IC8TEM
+  void ft2_frequencies ()
+  {
+    auto const& all = nbm::wide::ft2Frequencies ();
+    QStringList mhz;
+    for (auto const& q : all) mhz << nbm::wide::formatMHz (q.mhz * 1e6);
+    for (auto const* f : {"14.084", "144.177", "432.177", "1296.177", "7.052", "7.062", "3.578", "28.184"})
+      QVERIFY2 (mhz.contains (QLatin1String (f)), f);
+    QCOMPARE (mhz.removeDuplicates (), 0);
+    // in ordine di frequenza, ogni voce con banda e fonte
+    for (int i = 1; i < all.size (); ++i) QVERIFY (all[i].mhz > all[i - 1].mhz);
+    for (auto const& q : all) QVERIFY (*q.band && *q.source);
+  }
+
+  void ft2_add_channel ()
+  {
+    using nbm::wide::addChannel;
+    QCOMPARE (addChannel (QString {}, 14.084, "FT2"), QStringLiteral ("14.084 FT2"));
+    QCOMPARE (addChannel ("14.074", 14.084, "FT2"), QStringLiteral ("14.074, 14.084 FT2"));
+    QCOMPARE (addChannel ("144.174, 144.177 FT2", 144.177, "FT2"), QStringLiteral ("144.174, 144.177 FT2"));   // gia' c'e'
+    QCOMPARE (addChannel ("14.084 FT8", 14.084, "FT2"), QStringLiteral ("14.084 FT8+FT2"));                  // solo il modo
+    QCOMPARE (addChannel ("1296.174", 1296.177, "FT2"), QStringLiteral ("1296.174, 1296.177 FT2"));
+    // il campo risultante si rilegge: canale e modo giusti
+    QList<double> dials;
+    QList<QStringList> modes;
+    nbm::wide::parseDials (addChannel ("432.174 FT8", 432.177, "FT2"), dials, modes);
+    QCOMPARE (dials.size (), 2);
+    QCOMPARE (dials[1], 432177000.0);
+    QCOMPARE (modes[1], QStringList {"FT2"});
+  }
+
   void duplicate_rows_between_adjacent_channels ()
   {
     nbm::wide::DupFilter f;
@@ -268,6 +299,11 @@ private Q_SLOTS:
     QVERIFY2 (w3.contains ("DDS") && w3.contains ("channel 5 (24.915 MHz)") && !w3.contains ("Move the SDR centre"), qPrintable (w3));
     QVERIFY (!w.contains ("DDS"));
     // a 384000 S/s (il massimo del TCI) non si consiglia di alzare il campionamento
+    // voce 557: con l'IC-7610 niente consigli impossibili (centro = Main, campionamento fisso)
+    QString const w5 = outOfBandWarning (d, {4}, 13.114e6, 15.034e6, centreBy ("ic7610"));
+    QVERIFY2 (w5.contains ("Main band") && !w5.contains ("Move the SDR centre") && !w5.contains ("raise"), qPrintable (w5));
+    QCOMPARE (centreBy ("tci"), int (CentreByTci));
+    QCOMPARE (centreBy ("extio"), int (CentreByProgram));
     QString const w4 = outOfBandWarning (d, {4}, 13.882e6, 14.266e6, true);
     QVERIFY2 (w4.contains ("DDS") && !w4.contains ("raise"), qPrintable (w4));
     QVERIFY (w3.contains ("raise the TCI I/Q sample rate"));

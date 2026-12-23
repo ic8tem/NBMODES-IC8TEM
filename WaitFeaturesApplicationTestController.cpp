@@ -13,6 +13,7 @@
 #include <QDateTime>
 #include <QDialog>
 #include <QEventLoop>
+#include <QKeyEvent>
 #include <QLineEdit>
 #include <QMessageBox>
 #include <QMouseEvent>
@@ -28,7 +29,9 @@
 #include "commons.h"
 #include "models/Bands.hpp"
 #include "ui_mainwindow.h"
+#include "widgets/NbmKeywordFilters.hpp"
 #include "widgets/mainwindow.h"
+#include "widgets/widegraph.h"
 
 extern dec_data_t& dec_data;
 extern int g_iptt;
@@ -220,6 +223,21 @@ bool WaitFeaturesApplicationTestController::enableTxIs (bool enabled) const
 
 bool WaitFeaturesApplicationTestController::run ()
 {
+  // IC8TEM-Claude (22/12, voce 573, IK0NHT): stesso ordine di readSettings (), prima Frequenza RX e poi la casella
+  // di FST4W: in FT8 la cascata, da cui leggono decoder e pannello, resta sulla frequenza del titolo
+  if (!startReception ("FT8", "the FST4W receive box leaves the FT8 receive frequency alone")) return false;
+  {
+    auto const fst4w = window_->ui->sbFST4W_RxFreq->value ();
+    window_->ui->RxFreqSpinBox->setValue (0);
+    window_->ui->RxFreqSpinBox->setValue (1665);
+    window_->ui->sbFST4W_RxFreq->setValue (0);
+    window_->ui->sbFST4W_RxFreq->setValue (1500);
+    auto const waterfall = window_->m_wideGraph->rxFreq ();
+    window_->ui->sbFST4W_RxFreq->setValue (fst4w);
+    if (!require (window_->ui->RxFreqSpinBox->value () == 1665 && waterfall == 1665,
+                  "Loading the FST4W receive frequency moved the FT8 waterfall and decoder.")) return false;
+  }
+
   if (!startReception ("FT8", "manual Enable Tx off resumes on a directed reply")) return false;
   window_->ui->autoButton->click ();
   if (!require (enableTxIs (true), "Enable Tx did not turn red when enabled.")) return false;
@@ -379,6 +397,18 @@ bool WaitFeaturesApplicationTestController::run ()
                 && !window_->m_waitCallAttempt,
                 "The replacement calling deadline did not complete its own attempt.")) return false;
 
+  // IC8TEM-Claude (22/12, voce 578): Alt+H ferma la TX anche col cursore in un campo, e nel campo non resta una «h»
+  if (!startReception ("FT8", "Alt+H halts the transmission from a text field")) return false;
+  record ("K1ABC W1AW -10");
+  if (!require (enableTxIs (true), "The reply before Alt+H did not enable transmission.")) return false;
+  {
+    QKeyEvent press {QEvent::KeyPress, Qt::Key_H, Qt::AltModifier, QStringLiteral ("h")};
+    QCoreApplication::sendEvent (window_->ui->dxCallEntry, &press);
+  }
+  if (!require (!window_->m_auto && !window_->ui->autoButton->isChecked ()
+                && window_->ui->dxCallEntry->text () == "W1AW",
+                "Alt+H in the DX Call field did not halt the transmission or typed a letter.")) return false;
+
   if (!startReception ("FT8", "Halt Tx cancels the old retry before rearming")) return false;
   record ("K1ABC W1AW -10");
   if (!require (bool (window_->m_waitReplyAttempt), "The initial reply did not create retry state.")) return false;
@@ -493,6 +523,180 @@ bool WaitFeaturesApplicationTestController::correctionScenarios ()
     if (!require (window_->m_auto && window_->m_hisCall == "JA1ABC"
                   && window_->m_waitCallAttempt && window_->stopWCTimer.isActive (),
                   "The same candidate remained blocked after rig Tune ended.")) return false;
+  }
+
+  // IC8TEM-Claude (22/12, voce 576): pillola «Wait and Pounce» della finestra Filtri. Accesa, il W&P non chiama il Giappone
+  // nascosto e prende il CQ dopo; spenta (di serie) sceglie come prima; chi chiama me ha sempre risposta
+  {
+    QScopedValueRollback<nbm::DecodeFilter> const keepFilter {window_->m_nbmFilter};
+    nbm::DecodeFilter withoutAsia;
+    withoutAsia.enabled = true;
+    withoutAsia.continents = QSet<QString> {"EU", "NA", "SA", "AF", "OC", "AN"};
+    for (bool const limited : {true, false}) {
+      if (!startReception ("FT8", limited ? "the Filters window limits Wait and Pounce"
+                                         : "the Filters window leaves Wait and Pounce alone")) return false;
+      window_->m_nbmFilter = withoutAsia;
+      window_->m_nbmFilter.forWaitPounce = limited;
+      selectPolicy (AutoRespondPolicy::First);
+      pounce = true;
+      filtered = ignored = false;
+      window_->m_autoRespondScores.reset ();
+      candidate ("CQ JA1ABC PM95");
+      if (!require (limited ? !window_->m_auto && window_->m_hisCall == "W1AW" && !window_->m_waitCallAttempt
+                              && !window_->m_autoRespondSelectionLatch.isSelected ()
+                            : window_->m_auto && window_->m_hisCall == "JA1ABC",
+                    "The Wait and Pounce pill did not decide whether a hidden station is called.")) return false;
+      if (!limited) continue;
+      candidate ("CQ W9XYZ EN50");          // il cty.dat delle prove ha solo Stati Uniti e Giappone
+      if (!require (window_->m_auto && window_->m_hisCall == "W9XYZ" && window_->m_waitCallAttempt,
+                    "A station the filters show was not called after a hidden one.")) return false;
+    }
+    if (!startReception ("FT8", "the Filters window never hides an answer to me")) return false;
+    window_->m_nbmFilter = withoutAsia;
+    window_->m_nbmFilter.continents = QSet<QString> {"AS"};
+    window_->m_nbmFilter.forWaitPounce = true;
+    record ("K1ABC W1AW R-10");
+    if (!require (enableTxIs (true) && window_->m_ntx == 4,
+                  "A filtered continent blocked the reply to a station calling me.")) return false;
+    // voci 599 e 600: «passa sempre» vince su paesi, quadrati e continenti; chi non ha un paese noto (qui il Sudafrica, che
+    // il cty.dat delle prove non ha) non e' di nessun continente
+    DecodedText const japan {"120000 -10  0.3 1900 ~  CQ JA7XYZ PM95"};
+    DecodedText const unknown {"120000 -10  0.3 1900 ~  CQ ZS6ABC KG33"};
+    window_->m_nbmFilter = withoutAsia;
+    window_->m_nbmFilter.forWaitPounce = true;
+    auto const words = window_->m_config.keyword_filters ();
+    auto withJapan = words;
+    withJapan.alwaysPass = true;
+    withJapan.pass = QStringList {"JA7XYZ"};
+    bool const japanHidden = window_->nbmFilterHides (japan) && window_->nbmFilterSkipsCall (japan, "prova 599");
+    bool const unknownShown = !window_->nbmFilterHides (unknown) && !window_->nbmFilterSkipsCall (unknown, "prova 600");
+    window_->m_config.set_keyword_filters (withJapan);
+    bool const japanShown = !window_->nbmFilterHides (japan) && !window_->nbmFilterSkipsCall (japan, "prova 599");
+    window_->m_config.set_keyword_filters (words);
+    if (!require (japanHidden && japanShown,
+                  "The always pass words did not win over the continents of the Filters window.")) return false;
+    if (!require (unknownShown,
+                  "Choosing continents hid a station whose country is unknown.")) return false;
+
+    // voce 616 (regola della voce 114: i messaggi per me non si nascondono mai): con «mostra solo» CQ la risposta del DX non
+    // arrivava ne' in Frequenza RX ne' all'auto-sequenza. Ora si toglie solo da Attivita' di banda; le altre righe restano fuori
+    if (!startReception ("FT8", "the keyword lists never drop a line for me")) return false;
+    window_->m_nbmFilter = nbm::DecodeFilter {};
+    auto onlyCq = words;
+    onlyCq.whitelisted = true;
+    onlyCq.white = QStringList {"CQ"};
+    window_->m_config.set_keyword_filters (onlyCq);
+    window_->ui->decodedTextBrowser->clear ();
+    window_->ui->decodedTextBrowser2->clear ();
+    record ("CQ JA1ABC PM95", 900);
+    record ("JA2ABC W9XYZ EN50");             // sulla frequenza RX, ma non e' per me
+    record ("TNX 73 GL");                     // testo libero durante il QSO: puo' essere del DX
+    record ("K1ABC W1AW R-10");
+    window_->m_config.set_keyword_filters (words);
+    auto const band = window_->ui->decodedTextBrowser->toPlainText ();
+    auto const rxFrequency = window_->ui->decodedTextBrowser2->toPlainText ();
+    if (!require (band.contains ("CQ JA1ABC PM95") && !band.contains ("JA2ABC W9XYZ") && !rxFrequency.contains ("JA2ABC W9XYZ"),
+                  "The show only list did not hide the other lines.")) return false;
+    if (!require (rxFrequency.contains ("TNX 73 GL") && !band.contains ("TNX 73 GL")
+                  && rxFrequency.contains ("K1ABC W1AW R-10") && !band.contains ("K1ABC W1AW R-10")
+                  && enableTxIs (true) && window_->m_ntx == 4,
+                  "The show only list dropped a line for me.")) return false;
+
+    // con Abilita TX gia' accesa l'attesa della risposta resta fuori: qui il QSO lo porta avanti solo l'auto-sequenza
+    if (!startReception ("FT8", "the keyword lists leave the auto sequence alone")) return false;
+    window_->ui->cbAutoSeq->setVisible (true);
+    window_->ui->cbAutoSeq->setEnabled (true);
+    window_->auto_tx_mode (true);
+    window_->m_config.set_keyword_filters (onlyCq);
+    record ("K1ABC W1AW R-10");
+    int const afterReport = window_->m_ntx;
+    record ("TNX 73 GL");
+    int const afterFreeText = window_->m_ntx;
+    window_->m_config.set_keyword_filters (words);
+    if (!require (afterReport == 4 && afterFreeText == 5 && !window_->m_waitReplyAttempt,
+                  QString {"The auto sequence lost a hidden line: Tx%1 after the report, Tx%2 after the free text."}
+                    .arg (afterReport).arg (afterFreeText))) return false;
+
+    // voce 616 (revisione): in Q65 con le medie accese al mio CQ rispondeva un altro punto del programma, che i filtri non li guardava
+    if (!startReception ("Q65", "CQ: First does not answer a caller the keywords hide, Q65 averaging on")) return false;
+    auto * const averaging = window_->ui->actionInclude_averaging;
+    bool const wasVisible = averaging->isVisible ();
+    bool const wasChecked = averaging->isChecked ();
+    averaging->setVisible (true);
+    averaging->setChecked (true);
+    selectPolicy (AutoRespondPolicy::First);
+    window_->m_QSOProgress = QsoProgress::Calling;
+    window_->m_bCallingCQ = true;
+    window_->setTxMsg (6);
+    window_->auto_tx_mode (true);
+    auto notW9 = words;
+    notW9.blacklisted = true;
+    notW9.black = QStringList {"W9XYZ"};
+    window_->m_config.set_keyword_filters (notW9);
+    // con le funzioni VHF spente, come qui, il programma nasconde da solo «Abilita Media»: la si rimette prima di ogni riga
+    averaging->setVisible (true);
+    record ("K1ABC W9XYZ EN37");
+    QString const hiddenPartner = window_->m_hisCall;
+    window_->m_config.set_keyword_filters (words);
+    bool const next = nextReception ();
+    averaging->setVisible (true);
+    if (next) record ("K1ABC W9XYZ EN37");
+    QString const shownPartner = window_->m_hisCall;
+    averaging->setChecked (wasChecked);
+    averaging->setVisible (wasVisible);
+    if (!next) return false;
+    if (!require (hiddenPartner == "W1AW" && shownPartner == "W9XYZ",
+                  "The Q65 answer to my CQ was wrong: " + hiddenPartner + " while hidden, " + shownPartner + " after.")) return false;
+  }
+
+  // voce 597: la striscia «chi mi chiama» resta 4 periodi, comunque i filtri tolgano le altre righe. Con la riga vuota accesa ogni riga
+  // tolta da «Nascondi» contava come un periodo; con la riga vuota spenta, o con le parole chiave, i periodi non si contavano. Un
+  // periodo tutto nascosto non scrive niente in Attivita' di banda, nemmeno il separatore
+  {
+    enum class By {FiltersWindow, HideAsia, ShowOnly};
+    QScopedValueRollback<nbm::DecodeFilter> const keepFilter {window_->m_nbmFilter};
+    auto * const hideAsia = window_->ui->actionHideAS;
+    bool const wasHidden = hideAsia->isChecked ();
+    auto const words = window_->m_config.keyword_filters ();
+    auto onlyW1 = words;
+    onlyW1.whitelisted = true;
+    onlyW1.white = QStringList {"W1AW"};
+    auto const inStrip = [this] {
+      auto const& callers = window_->ui->decodedTextBrowser->nbmCallsMe ().entries ();
+      return std::any_of (callers.begin (), callers.end (), [] (nbm::CallsMeEntry const& e) {return e.sender == "W1AW";});
+    };
+    auto const hiddenPeriods = [&] (By by, bool blank, int hour) {
+      if (!startReception ("FT8", QString {"a caller stays in the strip for four periods, blank line %1, hidden by %2"}
+                                    .arg (blank ? "on" : "off").arg (int (by)))) return false;
+      window_->m_nbmFilter = nbm::DecodeFilter {};
+      window_->m_nbmFilter.enabled = by == By::FiltersWindow;
+      window_->m_nbmFilter.continents = QSet<QString> {"EU", "NA", "SA", "AF", "OC", "AN"};
+      hideAsia->setChecked (by == By::HideAsia);
+      window_->m_config.set_keyword_filters (by == By::ShowOnly ? onlyW1 : words);
+      window_->m_dateTimeSeqStart = QDateTime {QDate {2026, 11, 8}, QTime {hour, 0}, Qt::UTC};
+      if (!nextReception ()) return false;
+      record ("K1ABC W1AW R-10");
+      if (!require (inStrip (), "A station calling me did not reach the strip.")) return false;
+      auto const written = window_->ui->decodedTextBrowser->toPlainText ();
+      for (int period = 1; period <= nbm::CallsMeList::kKeepPeriods; ++period) {
+        if (!nextReception ()) return false;
+        for (auto const * call : {"JA1ABC", "JA2ABC", "JA3ABC", "JA4ABC", "JA5ABC"})
+          record (QString {"CQ %1 PM95"}.arg (call));
+        if (!require (inStrip () == (period < nbm::CallsMeList::kKeepPeriods),
+                      QString {"The strip was wrong after %1 periods of hidden lines."}.arg (period))) return false;
+      }
+      return require (window_->ui->decodedTextBrowser->toPlainText () == written,
+                      "Hidden periods wrote something in Band Activity.");
+    };
+    int hour = 13;
+    bool good = true;
+    for (bool const blank : {false, true}) {   // si finisce con la scelta di serie
+      good = good && setOption ("insert_blank_check_box", blank);
+      for (By const by : {By::FiltersWindow, By::HideAsia, By::ShowOnly}) good = good && hiddenPeriods (by, blank, hour++);
+    }
+    hideAsia->setChecked (wasHidden);
+    window_->m_config.set_keyword_filters (words);
+    if (!good) return false;
   }
 
   if (!startReception ("FT8", "a rejected current-period First candidate remains eligible")) return false;

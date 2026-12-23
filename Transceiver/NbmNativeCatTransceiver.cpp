@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // IC8TEM-Claude (11/12, voce 41): radio CAT native. Vedi NbmNativeCatTransceiver.hpp.
 #include "NbmNativeCatTransceiver.hpp"
+#include "Transceiver/NbmCatTiming.hpp"   // IC8TEM-Claude (22/12, voce 556): durata di ogni passaggio dell'apertura
 
 #include <QSerialPort>
 #include <QElapsedTimer>
@@ -156,7 +157,7 @@ NbmNativeCatTransceiver::NbmNativeCatTransceiver (logger_type * logger, Family f
                                                   std::unique_ptr<TransceiverBase> wrapped,
                                                   TransceiverFactory::ParameterPack const& params,
                                                   QObject * parent)
-  : PollingTransceiver {logger, params.poll_interval, parent}
+  : IcomSatmodeTransceiver {logger, params.poll_interval, parent}
   , family_ {family}
   , make_port_ {std::move (make_port)}
   , wrapped_ {std::move (wrapped)}
@@ -246,12 +247,14 @@ int NbmNativeCatTransceiver::do_start ()
 {
   CAT_TRACE ("starting");
   keyed_ = false;
+  satmode_reset ();   // voce 660
   // con l'handshake hardware RTS lo comanda Windows (alto finche' la porta e' aperta): non puo' fare il PTT
   if (PortLine::rts == line_ && hardware_handshake_)
     throw error {tr ("native CAT: PTT on RTS of the CAT port does not work with Handshake Hardware, choose None")};
   if (wrapped_) wrapped_->start (0);
   try
     {
+      nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::Port);   // voce 556
       port_ = make_port_ ();
       port_->open ();
       // subito dopo l'apertura, come Hamlib: la linea del PTT bassa; le altre come chieste nelle
@@ -294,11 +297,21 @@ int NbmNativeCatTransceiver::do_start ()
       // IC8TEM-Claude (11/12, revisione voce 41): una radio rimasta in TX (errore o riconnessione)
       // torna in ricezione prima di ogni altra cosa, con la verifica del driver
       if (cat_ptt_) driver_->setPtt (false, rear_audio_);
+      nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::FirstRead);   // voce 556
+      bool const satellite {satmode_found ()};   // voce 660
       auto const f = driver_->frequency ();
       auto const m = driver_->mode ();
       CAT_INFO ("native CAT: " << model << " at " << f << " Hz");
       update_rx_frequency (f);
       observe_mode (to_mode (m));
+      // IC8TEM-Claude (22/12, voce 557, IK0NHT, IC-7610): uno split rimasto acceso sulla radio faceva uscire la TX sul Sub
+      // (o sul VFO B) mentre NBMODES mostrava una frequenza sola. Si spegne all'apertura, come fa Hamlib
+      rig_split_ = !satellite && driver_->splitOn ();
+      if (rig_split_ && driver_->splitOff ())
+        {
+          rig_split_ = false;
+          CAT_INFO ("native CAT: split was on at the radio, switched off");
+        }
     }
   catch (nc::Error const& e)
     {
@@ -364,13 +377,55 @@ void NbmNativeCatTransceiver::power_off ()
 
 bool NbmNativeCatTransceiver::frequency_readback_expected (RigFrequency::Path path, Frequency target) const
 {
-  return !state ().ptt () && (path == RigFrequency::Path::Rx || target);
+  // voce 660: in modalita' satellite il Sub si scrive e basta
+  return !state ().ptt () && (path == RigFrequency::Path::Rx || (target && !satmode ()));
 }
 
-void NbmNativeCatTransceiver::do_frequency (Frequency f, MODE m, bool /*no_ignore*/)
+// IC8TEM-Claude (22/12, voce 660, IC8TEM: QO-100 e RS-44): i comandi della modalita' satellite, le regole sono in
+// IcomSatmodeTransceiver
+nc::Driver& NbmNativeCatTransceiver::connected ()
+{
+  if (!driver_) throw error {tr ("native CAT: the radio is not connected")};
+  return *driver_;
+}
+
+bool NbmNativeCatTransceiver::sat_is_on ()
+{
+  return connected ().satelliteOn ();
+}
+
+void NbmNativeCatTransceiver::sat_switch (bool on)
+{
+  if (on && rig_split_ && connected ().splitOff ()) rig_split_ = false;   // split e modalita' satellite non stanno insieme
+  connected ().setSatellite (on);
+}
+
+void NbmNativeCatTransceiver::sat_select (bool sub)
+{
+  connected ().selectBand (sub);
+}
+
+void NbmNativeCatTransceiver::sat_frequency (bool sub, Frequency f)
+{
+  connected ().setBandFrequency (sub, f);
+}
+
+void NbmNativeCatTransceiver::sat_mode (MODE m)
+{
+  connected ().setMode (from_mode (m));
+}
+
+auto NbmNativeCatTransceiver::sat_read_mode () -> MODE
+{
+  return to_mode (connected ().mode ());
+}
+
+void NbmNativeCatTransceiver::do_frequency (Frequency f, MODE m, bool no_ignore)
 {
   CAT_TRACE (f << ' ' << state ());
+  if (satmode ()) return satmode_frequency (f, m, no_ignore);   // voce 660
   if (!driver_) throw error {tr ("native CAT: the radio is not connected")};
+  driver_->exchangeBands = !keyed_ && !state ().ptt ();   // voce 712
   try
     {
       driver_->setFrequency (f);
@@ -380,9 +435,12 @@ void NbmNativeCatTransceiver::do_frequency (Frequency f, MODE m, bool /*no_ignor
   if (UNK != m) do_mode (m);
 }
 
-void NbmNativeCatTransceiver::do_tx_frequency (Frequency tx, MODE, bool /*no_ignore*/)
+void NbmNativeCatTransceiver::do_tx_frequency (Frequency tx, MODE m, bool no_ignore)
 {
   CAT_TRACE (tx << ' ' << state ());
+  if (satmode ()) return satmode_tx_frequency (tx, m, no_ignore);   // voce 660
+  // la radio non ha accettato la modalita' satellite: il prossimo comando passa dal Fake It
+  if (tx && satellite ().active && !no_ignore) return defer_frequency (RigFrequency::Path::Tx);
   if (tx)
     throw error {tr ("native CAT: split on the radio is not supported, choose Split Operation \"Fake It\"")};
   update_split (false);
@@ -393,6 +451,7 @@ void NbmNativeCatTransceiver::do_mode (MODE m)
 {
   CAT_TRACE (m << ' ' << state ());
   if (!driver_) throw error {tr ("native CAT: the radio is not connected")};
+  if (satmode ()) return satmode_mode (m);   // voce 660
   try
     {
       driver_->setMode (from_mode (m));
@@ -404,6 +463,19 @@ void NbmNativeCatTransceiver::do_mode (MODE m)
 void NbmNativeCatTransceiver::do_ptt (bool on)
 {
   CAT_TRACE (on << ' ' << state ());
+  if (on) satmode_check_ptt ();   // voce 660
+  // voce 557: split riacceso dall'operatore: si spegne prima del PTT. Non si dichiara nello stato: con «Fake It»
+  // EmulateSplitTransceiver chiuderebbe il CAT, e in ascolto l'operatore puo' tenerlo
+  if (on && rig_split_ && driver_)
+    {
+      try
+        {
+          if (!driver_->splitOff ()) throw nc::Error {tr ("native CAT: split is on at the radio and it refuses to switch it off")};
+        }
+      catch (nc::Error const& e) {fail (e);}
+      rig_split_ = false;
+      CAT_INFO ("native CAT: split was on at the radio, switched off before transmitting");
+    }
   if (cat_ptt_)
     {
       if (!driver_)
@@ -451,9 +523,11 @@ void NbmNativeCatTransceiver::do_poll ()
       if (!state ().ptt ())
         {
           auto const f = driver_->frequency ();
+          if (satmode_reads_tx (f)) return;                      // voce 660: Sub scelto a mano, non e' la ricezione
           if (f) update_rx_frequency (f);
+          if (!satmode ()) rig_split_ = driver_->splitOn ();     // voce 557: si spegne in do_ptt, prima della TX
         }
-      observe_mode (to_mode (driver_->mode ()));
+      observe_mode (mode_read (to_mode (driver_->mode ())));     // voce 660: radio senza modi dati
     }
   catch (nc::Error const& e) {fail (e);}
 }

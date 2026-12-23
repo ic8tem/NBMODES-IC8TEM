@@ -42,6 +42,11 @@ namespace nbm
                                      "<p>Automatic: hidden when the window is narrower than 1100 px, shown when it is wider. A choice "
                                      "made here, or by hand in the View menu, holds at every width.</p></body></html>"));
       f->addRow (tr ("Mode and Band rows:"), modeBandRows_);
+      menuRow_ = new QCheckBox {tr ("Menu entries in a row (if there is room)"), g};
+      menuRow_->setObjectName (QStringLiteral ("nbmMenuRowChoice"));
+      menuRow_->setToolTip (tr ("Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and "
+                                "JTDX views. If they do not all fit, only ☰ Menu stays."));
+      f->addRow (menuRow_);
       v->addWidget (g);
     }
     // 232: priorita' dei processi
@@ -61,6 +66,7 @@ namespace nbm
     // 231: livello RX
     {
       auto * g = new QGroupBox {tr ("Receive level"), this};
+      g->setObjectName (QStringLiteral ("nbmExtrasRxLevelBox"));   // voce 526: va in Impostazioni › Audio
       auto * l = new QVBoxLayout {g};
       rxAuto_ = new QCheckBox {tr ("Adjust Vol RX automatically (level meter near 30 dB)"), g};
       rxAuto_->setObjectName (QStringLiteral ("nbmRxAutoLevel"));
@@ -80,6 +86,7 @@ namespace nbm
     // 230: taratura dell'ALC
     {
       auto * g = new QGroupBox {tr ("ALC calibration with Tune"), this};
+      g->setObjectName (QStringLiteral ("nbmExtrasAlcBox"));   // voce 526: va in Impostazioni › Radio › Dati del RIG
       auto * f = new QFormLayout {g};
       alcTarget_ = new QSpinBox {g};
       alcTarget_->setObjectName (QStringLiteral ("nbmAlcTarget"));
@@ -98,6 +105,7 @@ namespace nbm
     // 236: destinatari UDP in piu'
     {
       auto * g = new QGroupBox {tr ("Extra UDP destinations"), this};
+      g->setObjectName (QStringLiteral ("nbmExtrasUdpBox"));   // voce 526: va in Impostazioni › Segnalazione
       auto * l = new QVBoxLayout {g};
       udpExtra_ = new QLineEdit {g};
       udpExtra_->setObjectName (QStringLiteral ("nbmUdpExtra"));
@@ -117,6 +125,7 @@ namespace nbm
     // 237: RR73 ripetuto al corrispondente debole
     {
       auto * g = new QGroupBox {tr ("Weak stations (FT8, FT4, FT2)"), this};
+      g->setObjectName (QStringLiteral ("nbmExtrasWeakBox"));   // voce 526: va in Impostazioni › Generale, sotto Comportamento
       auto * l = new QVBoxLayout {g};
       weakRr73_ = new QCheckBox {tr ("Repeat my RR73 when the other station is weak"), g};
       weakRr73_->setObjectName (QStringLiteral ("nbmWeakRr73"));
@@ -156,6 +165,7 @@ namespace nbm
   void ExtrasPage::load ()
   {
     modeBandRows_->setCurrentIndex (std::max (0, modeBandRows_->findData (nbm::headerfit::rows::textOf (nbm::headerfit::rows::choiceFrom (settings_->value ("NBM/Layout/ModeBandRows").toString ())))));   // voce 478
+    menuRow_->setChecked (settings_->value ("NBM/Layout/MenuRow", false).toBool ());   // voce 568
     priority_->setChecked (settings_->value ("NBM/ProcPriority", false).toBool ());
     rxAuto_->setChecked (settings_->value ("NBM/RxAutoLevel", false).toBool ());
     rxClip_->setChecked (settings_->value ("NBM/RxClipWarn", true).toBool ());
@@ -176,6 +186,7 @@ namespace nbm
         if (settings_->value (key, def) != v) {settings_->setValue (key, v); changed = true;}
       };
     put ("NBM/Layout/ModeBandRows", modeBandRows_->currentData ().toString (), QStringLiteral ("auto"));   // voce 478
+    put ("NBM/Layout/MenuRow", menuRow_->isChecked (), false);   // voce 568
     put ("NBM/ProcPriority", priority_->isChecked (), false);
     put ("NBM/RxAutoLevel", rxAuto_->isChecked (), false);
     put ("NBM/RxClipWarn", rxClip_->isChecked (), true);

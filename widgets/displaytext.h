@@ -5,6 +5,7 @@
 #include <QTextEdit>
 #include <QTextBlock>
 #include <QTextFormat>
+#include <QElapsedTimer>
 #include <QFont>
 #include <QHash>
 #include <QPair>
@@ -60,19 +61,51 @@ namespace nbm
     QString sender;        // mittente (vuoto se non riconosciuto)
     bool partner {false};  // e' il DX del QSO in corso (blu), altrimenti rosso
     int period {0};        // numero del periodo in cui e' arrivata
+    bool held {false};     // voce 646: a priori non confermata, si vede solo per il Bypass
   };
   class CallsMeList
   {
   public:
     static constexpr int kKeepPeriods {4};
     static constexpr int kMaxLines {3};
-    void add (QString const& text, QString const& sender, bool partner, int period);
+    void add (QString const& text, QString const& sender, bool partner, int period, bool held = false);
     void expire (int period);   // toglie le righe arrivate kKeepPeriods periodi fa o prima
     void retext (QString const& from, QString const& to) {for (auto& e : m_entries) if (e.text == from) e.text = to;}
     QList<CallsMeEntry> const& entries () const {return m_entries;}
     void clear () {m_entries.clear ();}
   private:
     QList<CallsMeEntry> m_entries;
+  };
+
+  // inizio, in millisecondi del giorno, del periodo in cui cade l'ora di una riga (callsMeLineSecs). L'ora e' troncata al secondo
+  // (FT4: 074607 = 07:46:07,5), percio' si guarda la fine di quel secondo
+  qint64 periodStartMs (int secs, double trPeriod);
+
+  // IC8TEM-Claude (22/12, voce 597, seguito): la prima riga di ogni periodo, una volta sola. Prima il periodo lo contava la
+  // riga vuota: mai con «Riga vuota tra i periodi di decodifica» spenta; una volta per ogni riga nascosta dai filtri, fino
+  // alla prima visibile, con la scelta accesa (di serie). La striscia «chi mi chiama» restava ferma o spariva subito
+  class PeriodStart
+  {
+  public:
+    // secs: ora in testa alla riga (callsMeLineSecs). Conta il periodo della radio: il secondo canale puo' averne uno piu' corto, e i
+    // suoi ping e clic portano l'ora di adesso
+    bool operator () (int secs, double trPeriod) {return at (secs, trPeriod, m_since.isValid () ? m_since.elapsed () : 0);}
+    // sinceMs: tempo vero passato dall'ultimo periodo contato. Una riga piu' vecchia, fino a lateMs, e' arrivata tardi e non comincia
+    // un periodo. Se e' passato davvero piu' tempo si riparte da li': orologio rimesso indietro, ricevitore riacceso il giorno dopo
+    bool at (int secs, double trPeriod, qint64 sinceMs)
+    {
+      if (secs < 0) return false;
+      auto const start = periodStartMs (secs, trPeriod);
+      if (m_now >= 0 && sinceMs < lateMs (trPeriod) && (m_now - start + kDayMs) % kDayMs < lateMs (trPeriod)) return false;
+      m_now = start;
+      m_since.start ();
+      return true;
+    }
+    static qint64 lateMs (double trPeriod) {return qMax<qint64> (120000, qint64 (2000 * trPeriod));}   // almeno due periodi
+  private:
+    static constexpr qint64 kDayMs {86400000};
+    qint64 m_now {-1};
+    QElapsedTimer m_since;
   };
 
   // IC8TEM-Claude (9/12, voce 40, bozzetto MiChiama A): righe di chi mi chiama sotto il riquadro «TX 00/30»
@@ -102,6 +135,12 @@ public:
   // fissa prima di creare la finestra, vale per i pannelli creati dopo
   static void setNbmMaxLines (int lines) {s_nbmMaxLines = lines;}
   static int nbmMaxLines () {return s_nbmMaxLines;}
+  // IC8TEM-Claude (22/12, voce 650, Luca IZ5MMT, Maurizio IU1MJS e Carmelo IT9RWB; IC8TEM: «le decodifiche a video restano»):
+  // il cambio di profilo completo ricrea la finestra; il documento delle righe (testo, colori, segni) passa intero a quella nuova.
+  // nbmTakeLines: al massimo maxLines righe, le piu' nuove; nullptr = pannello vuoto; il documento diventa di chi chiama.
+  // nbmPutLines: il documento diventa del pannello; in fondo la riga di separazione; torna le righe rimesse
+  QTextDocument * nbmTakeLines (int maxLines);
+  int nbmPutLines (QTextDocument * lines, QString const& separator);
   void set_configuration (Configuration const * configuration, bool high_volume = false);
   void setContentFont (QFont const&);
   QFont contentFont () const {return char_font_;}
@@ -134,6 +173,10 @@ public:
   void displayHoundToBeCalled(QString t, bool bAtTop=false, QColor bg = QColor {}, QColor fg = QColor {});
   void setHighlightedHoundText(QString text);
   void new_period ();
+  // voce 597, seguito: la prima riga di un periodo, una volta sola. nbmPeriodHeard: di ogni riga ricevuta, anche se poi i filtri
+  // la tolgono (la striscia «chi mi chiama» dura 4 periodi); nbmPeriodLine: di una riga che si vede (la vista si sposta)
+  void nbmPeriodHeard (QString const& line, double trPeriod);
+  void nbmPeriodLine (QString const& line, double trPeriod);
   // IC8TEM-Claude (19/12, voce 533): controllo di Attivita' di banda (ogni 15 s dal timer; pubblico per le prove)
   void nbmCheckBandActivity ();
   void setNbmBandActivityChecks (bool on, bool timer = true);
@@ -144,6 +187,13 @@ public:
                                 Qt::KeyboardModifiers, QString const& clicked_token);
   Q_SIGNAL void erased ();
 
+  // IC8TEM-Claude (22/12, voce 646): le righe scritte adesso sono di una a priori non ancora confermata, che si vede solo per
+  // il Bypass (id = il suo numero, 0 = righe normali): grigie, non prendono il posto di quella buona della stessa stazione e
+  // la rete N2 non impara da loro
+  void setNbmHeldRow (quint64 id) {m_nbmHeldId = id;}
+  static quint64 nbmHeldRow (QTextBlock const& block) {return block.blockFormat ().property (kNbmHeldProperty).toULongLong ();}
+  // arrivata la conferma, la riga grigia si toglie; falso se non c'e' piu' (pannello svuotato, tetto delle righe)
+  bool nbmRemoveHeldRow (quint64 id);
   void nbmMarkNextRowToMe () {m_nbmToMeRow = true;}   // voce 442
   void nbmHighlightNextRow (QColor const& c) {m_nbmHlColor = c;}   // voce 441: righe scritte senza displayDecodedText (SuperFox)
   Q_SLOT void insertText (QString const& text, QColor bg = QColor {}, QColor fg = QColor {}
@@ -163,6 +213,7 @@ private:
   void mouseReleaseEvent (QMouseEvent *) override;
   void resizeEvent (QResizeEvent *) override;
   void nbmFitWholeLines ();
+  void nbmReadableOn (QColor const& oldBase);   // voce 650
   bool m_nbmWholeLines {false};
   bool m_nbmElide {false};
   bool viewportEvent (QEvent *) override;   // voce 109: fumetto con la riga intera sopra una riga tagliata
@@ -174,6 +225,7 @@ private:
   void scrollRangeChanged (int minimum, int maximum);
   void userScrolledTo (int position);
   void updateReturnToLiveButton ();
+  void nbmTrimInChunks ();   // voce 550: righe vecchie tolte 200 alla volta
   void nbmScrollLeft ();   // voce 132: barra orizzontale sempre a sinistra
 
   Configuration const * m_config;
@@ -203,6 +255,8 @@ private:
   static constexpr int kNbmCompactProperty = QTextFormat::UserProperty + 71;
   static constexpr int kNbmToMeProperty = QTextFormat::UserProperty + 73;   // voce 442: riga indirizzata a me
   bool m_nbmToMeRow {false};
+  static constexpr int kNbmHeldProperty = QTextFormat::UserProperty + 74;   // voce 646: numero della a priori non confermata
+  quint64 m_nbmHeldId {0};
   static constexpr int kNbmMarkerProperty = QTextFormat::UserProperty + 72;   // voce 109: posizione del pallino nella riga
 public:
   static QString nbmLineText (QTextBlock const& block);
@@ -252,6 +306,9 @@ private:
   // IC8TEM-Claude (9/12, voce 8): «chi mi chiama» sempre visibile
   nbm::CallsMeList m_nbmCallsMe;
   int m_nbmPeriodCount {0};
+  nbm::PeriodStart m_nbmPeriodHeard;   // voce 597
+  nbm::PeriodStart m_nbmPeriodStart;
+  void nbmPeriodView ();
   // IC8TEM-Claude (19/12, voce 533, IK0NHT: «Attivita' di banda non scrive piu' le decodifiche»): controllo periodico
   // (ogni 15 s) e righe nel registro (solo Attivita' di banda). Il registro di IK0NHT non diceva se la vista era ferma, spostata o
   // non ridisegnata: ora si

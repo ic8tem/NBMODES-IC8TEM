@@ -248,7 +248,13 @@ DecoderProcessSupervisor::Command ShmemDecoderBackend::command ()
     "-r", QDir::toNativeSeparators (m_launch.dataDirectory)
   };
   QProcessEnvironment environment {m_launch.environment};
+  // IC8TEM-Claude (22/12, voce 566, sezione 3, punto 6): su Windows una pila chiesta cosi' e' tutta memoria impegnata (10 MB
+  // per ogni thread del decoder). Senza, ogni thread ha la pila scritta nell'exe (16 MB, CMakeLists.txt), solo prenotata
+#ifdef Q_OS_WIN
+  environment.remove ("OMP_STACKSIZE");
+#else
   environment.insert ("OMP_STACKSIZE", "10M");
+#endif
   return {QDir::toNativeSeparators (QDir {m_launch.programDirectory}.filePath (NBM_DECODER_EXE)),
           arguments, environment};
 }

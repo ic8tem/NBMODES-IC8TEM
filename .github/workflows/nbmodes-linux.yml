@@ -5,6 +5,7 @@
 #   - nbmodes-ic8tem_<ver>_amd64.deb         tutto in /opt/nbmodes-ic8tem (non si scontra col pacchetto wsjtx),
 #                                            /usr/bin/nbmodes e voce nel menu; dipendenze calcolate da dpkg-shlibdeps
 #   - NBMODES-IC8TEM-<ver>-x86_64.AppImage   un solo file con Qt e librerie dentro (linuxdeploy + plugin Qt)
+#   - NBMODES-IC8TEM-<ver>-x86_64.AppImage.zsync  per AppImageUpdate e Gear Lever (voce 552, vedi il passo AppImage)
 # I file restano negli artefatti della run (nbmodes-ic8tem-linux-x86_64). Parte col push sul ramo linux-pacchetti
 # oppure a mano (Actions › NBMODES-IC8TEM Linux › Run workflow, se il file e' anche sul ramo principale).
 # IC8TEM-Claude (11/12, voce 290, IC8TEM: «mi servono almeno due pacchetti per mac, pacchetti win 7, win 32-64,
@@ -18,7 +19,7 @@ on:
     inputs:
       version:
         description: "versione mostrata dal programma (es. 1.9.0)"
-        default: "1.12.0"
+        default: "1.13.0"
 
 permissions:
   contents: read
@@ -28,8 +29,10 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 180
     env:
-      NBM_VERSION: ${{ inputs.version || '1.12.0' }}
+      NBM_VERSION: ${{ inputs.version || '1.13.0' }}
       PREFIX: /opt/nbmodes-ic8tem
+      # voce 706: INTERRUTTORE DI QMAP. Per fare il pacchetto senza QMAP scrivere 'ON': basta questa riga
+      WSJT_SKIP_QMAP: 'OFF'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -45,7 +48,7 @@ jobs:
             libqt5websockets5-dev libqt5sql5-sqlite libqt5svg5-dev qt5-image-formats-plugins qtwayland5 \
             libboost-all-dev libfftw3-dev libusb-1.0-0-dev libudev-dev portaudio19-dev libssl-dev \
             libxkbcommon-x11-0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-xinerama0 \
-            libxcb-randr0 libxcb-shape0 libxcb-xfixes0 libfuse2 dpkg-dev fakeroot
+            libxcb-randr0 libxcb-shape0 libxcb-xfixes0 libfuse2 dpkg-dev fakeroot zsync
 
       - name: Hamlib 4.7
         run: |
@@ -72,10 +75,10 @@ jobs:
             -DWSJT_GENERATE_DOCS=OFF \
             -DWSJT_SKIP_MANPAGES=ON \
             -DWSJT_BUILD_UTILS=OFF \
-            -DWSJT_SKIP_QMAP=ON \
             -DWSJT_SKIP_BUNDLE_FIXUP=ON \
+            -DWSJT_SKIP_QMAP="$WSJT_SKIP_QMAP" \
             -DNBM_WERROR=OFF
-          cmake --build build -j"$(nproc)" -- -k 0 2>&1 | tee build.log
+          bash .github/scripts/compila-qmap.sh build cmake -j"$(nproc)" -- -k 0 2>&1 | tee build.log
 
       - name: Registro della compilazione (anche se fallisce)
         if: always()
@@ -94,6 +97,10 @@ jobs:
           D="$PWD/deb"
           rm -rf "$D"
           DESTDIR="$D" cmake --install build
+          # voce 706: MAP65 e QMAP accanto a nbmodes, dove li cerca la finestra «MAP65 / QMAP dall'SDR» (l'AppImage copia da qui)
+          # senza MAP65 ci si ferma; senza QMAP il pacchetto esce lo stesso (interruttore, oppure ripiego di compila-qmap.sh)
+          [ -x "$D$PREFIX/bin/map65" ] || { echo "::error::manca map65 nel pacchetto"; exit 1; }
+          [ -x "$D$PREFIX/bin/qmap" ] || echo "::warning::pacchetto senza QMAP"
           # Hamlib dentro /opt/nbmodes-ic8tem/lib, senza intestazioni ne' librerie statiche
           mkdir -p "$D$PREFIX/lib"
           cp -a "$PREFIX"/lib/libhamlib.so* "$D$PREFIX/lib/"
@@ -101,6 +108,9 @@ jobs:
           find "$D$PREFIX/lib" -name '*.la' -delete
           mkdir -p "$D/usr/bin" "$D/usr/share/applications" "$D/usr/share/pixmaps" "$D/DEBIAN"
           ln -s "$PREFIX/bin/nbmodes" "$D/usr/bin/nbmodes"
+          # IC8TEM-Claude (22/12, voce 557, note di IK0NHT): regola udev dell'IC-7610 ([USB 2], 0c26:0029) attiva col
+          # pacchetto: prima era solo fra i documenti e un utente normale non vedeva la radio finche' non la copiava
+          install -Dm644 contrib/drivers/ftdi-d3xx/99-icom-ic7610-d3xx.rules "$D/usr/lib/udev/rules.d/99-icom-ic7610-d3xx.rules"
           cat > "$D/usr/share/applications/nbmodes-ic8tem.desktop" <<EOF
           [Desktop Entry]
           Version=1.0
@@ -120,7 +130,7 @@ jobs:
           printf 'Source: nbmodes-ic8tem\n\nPackage: nbmodes-ic8tem\nArchitecture: amd64\n' > debian/control
           exes=$(find "$D$PREFIX/bin" -type f -executable -exec sh -c 'file -b "$1" | grep -q ELF' _ {} \; -print)
           deps=$(dpkg-shlibdeps -O -l"$D$PREFIX/lib" --ignore-missing-info $exes 2>/dev/null | sed -n 's/^shlibs:Depends=//p')
-          rm -rf debian
+          rm -f debian/control   # solo questo: la cartella e' dei sorgenti e serve a CMake (prove in fondo, voce 549)
           cat > "$D/DEBIAN/control" <<EOF
           Package: nbmodes-ic8tem
           Version: $NBM_VERSION
@@ -160,11 +170,28 @@ jobs:
           done
           export QMAKE=/usr/bin/qmake LD_LIBRARY_PATH="$A/usr/lib" EXTRA_QT_PLUGINS="multimedia;sqldrivers;printsupport"
           export LDAI_OUTPUT="out/NBMODES-IC8TEM-${NBM_VERSION}-x86_64.AppImage" OUTPUT="out/NBMODES-IC8TEM-${NBM_VERSION}-x86_64.AppImage"
+          # IC8TEM-Claude (20/12, voce 552, IC8TEM: «si può usare update manager su linux per le distro?»): informazione
+          # di aggiornamento dentro l'AppImage (sezione .upd_info) e file .zsync accanto: AppImageUpdate e Gear Lever
+          # guardano l'ultima release di GitHub e scaricano solo i pezzi cambiati. Il .zsync va nella release insieme
+          # all'AppImage (nbmodes-carica-release.yml prende tutti i file dell'artefatto).
+          UPD='gh-releases-zsync|ic8tem|NBMODES-IC8TEM|latest|*x86_64.AppImage.zsync'
+          export LDAI_UPDATE_INFORMATION="$UPD" UPDATE_INFORMATION="$UPD"
           ./linuxdeploy-x86_64.AppImage --appimage-extract-and-run --appdir "$A" \
             --executable "$A/usr/bin/nbmodes" $extra \
             --desktop-file "$A/usr/share/applications/nbmodes-ic8tem.desktop" \
             --icon-file "$A/usr/share/icons/hicolor/256x256/apps/nbmodes-ic8tem.png" \
             --plugin qt --output appimage
+          AI="NBMODES-IC8TEM-${NBM_VERSION}-x86_64.AppImage"
+          objcopy --dump-section .upd_info="$RUNNER_TEMP/upd_info" "out/$AI" "$RUNNER_TEMP/copia-elf"
+          rm -f "$RUNNER_TEMP/copia-elf"
+          dentro=$(tr -d '\0' < "$RUNNER_TEMP/upd_info")
+          echo "informazione di aggiornamento: $dentro"
+          [ "$dentro" = "$UPD" ] || { echo "::error::l'AppImage non contiene l'informazione di aggiornamento"; exit 1; }
+          # il .zsync si rifa' sempre qui con zsyncmake (quello di appimagetool, se c'e', puo' finire nella cartella di
+          # lavoro o con un indirizzo diverso): URL relativo, cosi' vale accanto all'AppImage in ogni release
+          rm -f "$AI.zsync" "out/$AI.zsync"
+          (cd out && zsyncmake -u "$AI" -o "$AI.zsync" "$AI")
+          grep -a -m1 "^URL: $AI$" "out/$AI.zsync" || { echo "::error::$AI.zsync non punta a $AI"; exit 1; }
           ls -l out
 
       - name: SHA-256
@@ -179,3 +206,71 @@ jobs:
           name: nbmodes-ic8tem-linux-x86_64
           path: out/*
           if-no-files-found: error
+
+      # IC8TEM-Claude (22/12, voce 549, IK0LYL su Mac: NBMODES chiuso di colpo, jt9 rimasto vivo che blocca il riavvio,
+      # registro verboso enorme): le parti solo Mac e Linux non si possono provare sul PC, e i flussi di WSJT-X con le
+      # prove (build-macos.yml, build-linux.yml) su NBMODES non ci arrivano. Come le prove a 32 bit della voce 470: DOPO
+      # il caricamento, cosi' una prova che fallisce segna la run ma non fa perdere il pacchetto. Nello stesso albero, si
+      # compilano solo le quattro prove. Niente finestre, niente radio. Con «if» girano anche se fallisce un altro passo dopo
+      # il pacchetto.
+      - name: Prove del decoder e del registro (voce 549)
+        if: ${{ !cancelled() && hashFiles('out/SHA256-linux.txt') != '' }}
+        timeout-minutes: 40
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          set -euo pipefail
+          PROVE="test_decoder_ipc_handshake test_logging_lifecycle test_nbm_verbose_rest test_nbm_housekeeping"
+          cmake build -DWSJT_ENABLE_TESTS=ON -DWSJT_ENABLE_GUI_SMOKE_TESTS=OFF -DWSJT_ENABLE_STREAM_TIMING_TESTS=OFF
+          # una prova che non si compila non ferma le altre: ctest la segna come fallita
+          # shellcheck disable=SC2086
+          cmake --build build -j"$(nproc)" --target $PROVE -- -k 0 || echo "::error::una o piu' prove non si compilano"
+          ctest --test-dir build --output-on-failure --no-tests=error -R "^(${PROVE// /|})\$" | tee prove-549.log
+          grep -q "out of 4" prove-549.log || { echo "::error::non sono girate tutte e 4 le prove"; exit 1; }
+
+      # IC8TEM-Claude (22/12, voce 551): il codice che vale solo per Mac e Linux (segnali, SIGPIPE, pila dei thread, attesa
+      # del decoder) non lo provava nessuno: su Windows quelle prove sono saltate. Come sul Mac (nbmodes-macos.yml): DOPO
+      # il caricamento, nello stesso albero gia' compilato, solo prove da console. Una prova che fallisce segna la run ma
+      # non fa perdere il pacchetto.
+      - name: Prove dei processi su Linux (voce 551)
+        if: ${{ !cancelled() && hashFiles('out/SHA256-linux.txt') != '' }}
+        timeout-minutes: 45
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          set -euo pipefail
+          PROVE="test_nbm_posix_signals test_nbm_qt_thread_stack test_nbm_thread_stack test_nbm_decoder_restart test_nbm_mshv_threads test_nbm_safe_result test_nbm_fftw_lock test_logging_lifecycle test_decoder_process_supervisor"
+          cmake build -DWSJT_ENABLE_TESTS=ON -DWSJT_ENABLE_GUI_SMOKE_TESTS=OFF -DWSJT_ENABLE_STREAM_TIMING_TESTS=OFF
+          # shellcheck disable=SC2086
+          # -k 0: se una prova non si compila le altre girano lo stesso (ctest segna quella che manca come fallita)
+          cmake --build build -j"$(nproc)" --target $PROVE -- -k 0 || echo "::error::una o piu' prove non si compilano"
+          ctest --test-dir build --output-on-failure --no-tests=error -R "^(${PROVE// /|})\$" | tee prove-551.log
+          # tutte e 9: se un nome cambia, ctest salterebbe quella prova senza dirlo
+          grep -q "out of 9" prove-551.log || { echo "::error::non sono girate tutte le 9 prove"; exit 1; }
+
+      # IC8TEM-Claude (22/12, voce 706, seguito della 565): QMAP adesso e' anche in questi pacchetti, e su Linux non l'aveva
+      # mai provato nessuno. Prima il QMAP del pacchetto si apre come fa NBMODES e deve mettersi in ascolto; poi cinque
+      # ricevitori finti (IC-7610, SDRplay, ExtIO, due TCI) fino al suo decoder vero, i pacchetti di rete persi, le opzioni
+      # di avvio e la memoria in comune con NBMODES. Come le prove qui sopra: DOPO il caricamento, niente radio.
+      - name: Prove di QMAP su Linux (voce 706)
+        if: ${{ !cancelled() && hashFiles('out/SHA256-linux.txt') != '' }}
+        timeout-minutes: 30
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          set -euo pipefail
+          ko=0
+          if [ ! -x "$PWD/deb$PREFIX/bin/qmap" ]; then
+            [ "$WSJT_SKIP_QMAP" = ON ] && { echo "QMAP spento con l'interruttore: niente da provare"; exit 0; }
+            echo "::error::QMAP non e' nel pacchetto (NBMODES si'): vedere il registro della compilazione"; exit 1
+          fi
+          bash .github/scripts/prova-avvio-qmap.sh "$PWD/deb$PREFIX/bin/qmap" || ko=1
+          PROVE="test_nbm_iq_qmap test_linrad_sequence test_nbm_iq_launch test_qmap_ipc"
+          cmake build -DWSJT_ENABLE_TESTS=ON -DWSJT_ENABLE_GUI_SMOKE_TESTS=OFF -DWSJT_ENABLE_STREAM_TIMING_TESTS=OFF
+          # shellcheck disable=SC2086
+          cmake --build build -j"$(nproc)" --target $PROVE -- -k 0 || echo "::error::una o piu' prove non si compilano"
+          # test_nbm_iq_qmap e' una prova per ricevitore
+          ctest --test-dir build --output-on-failure --no-tests=error -R "^(test_nbm_iq_qmap_.*|${PROVE// /|})\$" | tee prove-706.log
+          # cinque ricevitori e le altre tre: se un nome cambia, ctest salterebbe quella prova senza dirlo
+          grep -q "out of 8" prove-706.log || { echo "::error::non sono girate tutte le 8 prove"; exit 1; }
+          exit $ko

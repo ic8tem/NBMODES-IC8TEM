@@ -12,6 +12,7 @@
 
 #include "Network/NetworkServerLookup.hpp"
 #include "Transceiver/HRDMessage.hpp"
+#include "Transceiver/NbmCatTiming.hpp"   // IC8TEM-Claude (22/12, voce 556): durata di ogni passaggio dell'apertura
 #include "qt_helpers.hpp"
 
 namespace
@@ -119,6 +120,7 @@ int HRDTransceiver::do_start ()
   reset_discovery ();
   if (wrapped_) wrapped_->start (0);
 
+  nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::Server);   // voce 556
   auto server_details = network_server_lookup (server_, 7809u);
   if (!hrd_)
     {
@@ -166,6 +168,7 @@ int HRDTransceiver::do_start ()
     }
   QTextStream HRD_info {&HRD_info_file};
 
+  nbm::cat::openTiming ().enter (nbm::cat::OpenTiming::Step::FirstRead);   // voce 556
   auto id = send_command ("get id", false, false);
   auto version = send_command ("get version", false, false);
 
@@ -673,6 +676,9 @@ void HRDTransceiver::do_frequency (Frequency f, MODE m, bool /*no_ignore*/)
 
 void HRDTransceiver::do_tx_frequency (Frequency tx, MODE mode, bool /*no_ignore*/)
 {
+  // IC8TEM-Claude (22/12, voce 660, IC8TEM): non tutte le radio di HRD hanno un modo per ogni VFO: se la salita del satellite
+  // ne vuole uno diverso non lo tocca, resta quello messo a mano
+  if (satellite_tx_mode (mode) != mode) mode = UNK;
   CAT_TRACE (tx << "reversed" << reversed_);
 
   // re-check if reversed VFOs
@@ -849,7 +855,7 @@ void HRDTransceiver::do_mode (MODE mode)
     {
       set_dropdown (mode_A_dropdown_, lookup_mode (mode, mode_A_map_));
     }
-  if (mode != UNK && state ().split ()) // rationalise mode if split
+  if (mode != UNK && state ().split () && satellite_tx_mode (mode) == mode) // rationalise mode if split (voce 660: stesso modo)
     {
       if (reversed_)
         {
@@ -1054,7 +1060,13 @@ void HRDTransceiver::do_poll ()
   // rigs, and some HRD setups report the non-data mode (USB for DATA-U)
   if (!state ().ptt ())
     {
-      observe_mode (get_data_mode (lookup_mode (get_dropdown (mode_A_dropdown_), mode_A_map_)));
+      auto const index = get_dropdown (mode_A_dropdown_);
+      auto m = get_data_mode (lookup_mode (index, mode_A_map_));
+      // voce 660: banda satellite con una radio senza modi dati: il DATA chiesto si legge USB o LSB, stessa voce dell'elenco
+      auto const asked = satellite ().active ? satellite ().rx : UNK;
+      if (UNK != asked && m != asked && without_data (asked) == m && data_mode_dropdown_ < 0
+          && lookup_mode (asked, mode_A_map_) == index) m = asked;
+      observe_mode (m);
     }
 }
 

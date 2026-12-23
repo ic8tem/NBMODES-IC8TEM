@@ -552,8 +552,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>SDR: SDRplay, IC-7610, TCI I/Q and ExtIO (same architecture as the program: 64-bit with the 64-bit version, 32-bit with the 32-bit one) controlled by NBMODES-IC8TEM; the other SDRs through SDRangel (F4EXB, GPLv3), a separate program not included. SDRplay API, FTDI D3XX driver and ExtIO DLLs are not included: they are installed from their makers.</source>
-        <translation>SDR: SDRplay, IC-7610, TCI I/Q ve ExtIO (programla aynı mimari: 64 bit sürümle 64 bit, 32 bit sürümle 32 bit) NBMODES-IC8TEM tarafından kontrol edilir; diğer SDR'ler, dahil olmayan ayrı bir program olan SDRangel (F4EXB, GPLv3) üzerinden. SDRplay API, FTDI D3XX sürücüsü ve ExtIO DLL'leri dahil değildir: üreticilerinden kurulur.</translation>
+        <source>SDR: SDRplay, IC-7610, TCI I/Q and ExtIO (32 or 64-bit DLLs) controlled by NBMODES-IC8TEM; the other SDRs through SDRangel (F4EXB, GPLv3), a separate program not included. SDRplay API, FTDI D3XX driver and ExtIO DLLs are not included: they are installed from their makers.</source>
+        <translation>SDR: SDRplay, IC-7610, TCI I/Q ve ExtIO (32 veya 64 bit DLL) NBMODES-IC8TEM tarafından kontrol edilir; diğer SDR'ler, dahil olmayan ayrı bir program olan SDRangel (F4EXB, GPLv3) üzerinden. SDRplay API, FTDI D3XX sürücüsü ve ExtIO DLL'leri dahil değildir: üreticilerinden kurulur.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -1912,12 +1912,12 @@ Geri alınan Hamlib yeniden başlatmadan sonra kullanılacak</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>Bu yapılandırma için TCI sunucusunun adresi ve portu.
+        <translation>Bu profil için TCI sunucusunun adresi ve portu.
 Boş = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 İkinci alıcıyı kullanmak için #2 ekleyin (ör. localhost:40001#2).
@@ -2876,6 +2876,514 @@ Asla yayın sırasında, bir CAT hatası veya çökme sonrasında, ya da NBMODES
         <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on in Tools, where you find these parameters too.</source>
         <translation>TCI konuşan programlar (log programları, paneller, skimmer&apos;lar) buraya bağlanır: RX sesini ve CAT durumunu (frekans, mod, split, TX) alır ve izin verildiyse frekansı ayarlarlar. Gönderim ve mod NBMODES&apos;ta kalır. Sunucu Araçlar menüsünden açılır; bu parametreler de oradadır.</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2. çözücü (N)</translation>
+    </message>
+    <message>
+        <source>closing the previous connection</source>
+        <translation>önceki bağlantı kapatılıyor</translation>
+    </message>
+    <message>
+        <source>opening the port</source>
+        <translation>port açılıyor</translation>
+    </message>
+    <message>
+        <source>connecting to the program or network</source>
+        <translation>programa veya ağa bağlanılıyor</translation>
+    </message>
+    <message>
+        <source>waiting for the answer</source>
+        <translation>yanıt bekleniyor</translation>
+    </message>
+    <message>
+        <source>reading the VFOs</source>
+        <translation>VFO&apos;lar okunuyor</translation>
+    </message>
+    <message>
+        <source>checking the frequency step</source>
+        <translation>frekans adımı denetleniyor</translation>
+    </message>
+    <message>
+        <source>starting the audio</source>
+        <translation>ses başlatılıyor</translation>
+    </message>
+    <message>
+        <source>reading the radio</source>
+        <translation>telsiz okunuyor</translation>
+    </message>
+    <message>
+        <source>Connecting to the radio: %1 (%2 s)</source>
+        <translation>Telsize bağlanılıyor: %1 (%2 sn)</translation>
+    </message>
+    <message>
+        <source>Radio connected in %1 s (longest step: %2, %3 s)</source>
+        <translation>Telsiz %1 sn içinde bağlandı (en uzun adım: %2, %3 sn)</translation>
+    </message>
+    <message>
+        <source>Enable JTTY (experimental)</source>
+        <translation>JTTY&apos;yi etkinleştir (deneysel)</translation>
+    </message>
+    <message>
+        <source>The radio has not given its frequency yet: wait for Test CAT to turn green, or choose a band in the main window, then press Test PTT again.</source>
+        <translation>Telsiz henüz frekansını bildirmedi: CAT Testi yeşile dönene kadar bekleyin veya ana pencerede bir bant seçin, sonra PTT Testi&apos;ne tekrar basın.</translation>
+    </message>
+    <message>
+        <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on here or in Tools.</source>
+        <translation>TCI konuşan programlar (log, panel, skimmer) buraya bağlanır: RX sesini ve CAT durumunu (frekans, mod, split, TX) alır, izin verilirse frekansı ayarlar. Gönderme ve mod NBMODES&apos;te kalır. Sunucuyu buradan veya Araçlar&apos;dan açın.</translation>
+    </message>
+    <message>
+        <source>Lower Vol TX when the radio&apos;s ALC works</source>
+        <translation>Telsizin ALC&apos;si çalışınca Vol TX&apos;i azalt</translation>
+    </message>
+    <message>
+        <source>If the radio reports the ALC (CAT or TCI) and it works during TX, NBMODES lowers Vol TX by itself: cleaner signal. Same choice as Tools › TX power and SWR.</source>
+        <translation>Telsiz ALC bildiriyorsa (CAT veya TCI) ve TX sırasında ALC çalışıyorsa, NBMODES Vol TX&apos;i kendisi azaltır: daha temiz sinyal. Araçlar › TX gücü ve SWR ile aynı seçim.</translation>
+    </message>
+    <message>
+        <source>Warn if ALC stays over half scale</source>
+        <translation>ALC yarı skalanın üstünde kalırsa uyar</translation>
+    </message>
+    <message>
+        <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
+        <translation>TX sırasında telsizin ALC&apos;si 3 saniye boyunca yüzde 50&apos;nin üstünde kalırsa durum çubuğu her gönderimde bir kez uyarır: Vol TX&apos;i azaltın (dijital modlar ALC kullanmamalı). CAT&apos;ten güç ve SWR gerekir</translation>
+    </message>
+    <message>
+        <source>Warn if power drops under half</source>
+        <translation>Güç yarının altına düşerse uyar</translation>
+    </message>
+    <message>
+        <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
+        <translation>TX sırasında telsizden okunan güç, bu banttaki önceki gönderimin yarısının altında 3 saniye kalırsa durum çubuğu bir kez uyarır: anteni, amplifikatörü ve kabloları kontrol edin</translation>
+    </message>
+    <message>
+        <source>TX limits per band</source>
+        <translation>Banda göre TX sınırları</translation>
+    </message>
+    <message>
+        <source>NBMODES warns before transmitting outside these limits. Default: the whole band (ADIF). Narrow them to your licence; «Band default» goes back to the whole band.</source>
+        <translation>NBMODES bu sınırların dışında gönderim yapmadan önce uyarır. Varsayılan: tüm bant (ADIF). Sınırları lisansınıza göre daraltın; «Bant varsayılanı» tüm banda döner.</translation>
+    </message>
+    <message>
+        <source>Band default</source>
+        <translation>Bant varsayılanı</translation>
+    </message>
+    <message>
+        <source>Band:</source>
+        <translation>Bant:</translation>
+    </message>
+    <message>
+        <source>from</source>
+        <translation>başlangıç</translation>
+    </message>
+    <message>
+        <source>to</source>
+        <translation>bitiş</translation>
+    </message>
+    <message>
+        <source>FSK441 and JT6M: CW ID with the 73, even with «CW ID after 73» off</source>
+        <translation>FSK441 ve JT6M: «73 sonrası CW ID» kapalı olsa bile 73 ile CW ID</translation>
+    </message>
+    <message>
+        <source>In FSK441 and JT6M the 73 message carries your call in CW in the last seconds of the period. On by default; off = only if «CW ID after 73» is ticked</source>
+        <translation>FSK441 ve JT6M&apos;de 73 mesajı periyodun son saniyelerinde çağrı işaretinizi CW ile taşır. Varsayılan açık; kapalı = yalnızca «73 sonrası CW ID» işaretliyse</translation>
+    </message>
+    <message>
+        <source>RX frequency follows the DX if it moves (FT8, FT4, Q65)</source>
+        <translation>DX kayarsa RX frekansı onu izler (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>If the station in DX Call transmits far from the RX frequency, the RX frequency moves to it and its line goes to the right window. The TX frequency does not change</source>
+        <translation>DX Çağrı İşareti&apos;ndeki istasyon RX frekansından uzakta gönderiyorsa RX frekansı ona gider ve satırı sağ pencereye düşer. TX frekansı değişmez</translation>
+    </message>
+    <message>
+        <source>FSK441 random: QSY between 144.360 and 144.370</source>
+        <translation>FSK441 random: 144,360 ile 144,370 arasında QSY</translation>
+    </message>
+    <message>
+        <source>Entering FSK441 from MSK144 on 144.360 the radio goes to 144.370, and back to 144.360 when you return to MSK144. A different frequency (a sked) is never touched</source>
+        <translation>MSK144&apos;ten 144,360&apos;ta FSK441&apos;e geçince telsiz 144,370&apos;e gider, MSK144&apos;e dönünce 144,360&apos;a döner. Farklı bir frekansa (sked) asla dokunulmaz</translation>
+    </message>
+    <message>
+        <source>Block TX if another instance is transmitting</source>
+        <translation>Başka bir kopya gönderiyorsa TX&apos;i engelle</translation>
+    </message>
+    <message>
+        <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Same choice as Tools › Lock TX between instances</source>
+        <translation>Anten, amplifikatör veya bant paylaşan iki ya da daha çok NBMODES kopyası için (--rig-name ile başlatılan): aynı kilit grubundaki başka bir kopya gönderirken bir kopya asla göndermeye başlamaz. Araçlar › Kopyalar arasında TX kilidi ile aynı seçim</translation>
+    </message>
+    <message>
+        <source>Only the instances with the same group block each other (capitals and spaces at the ends do not count)</source>
+        <translation>Yalnızca aynı gruptaki kopyalar birbirini engeller (büyük/küçük harf ve uçlardaki boşluklar sayılmaz)</translation>
+    </message>
+    <message>
+        <source>Lock group:</source>
+        <translation>Kilit grubu:</translation>
+    </message>
+    <message>
+        <source>Send 73 after RR73</source>
+        <translation>RR73&apos;ten sonra 73 gönder</translation>
+    </message>
+    <message>
+        <source>FT8/FT4/FT2 auto-sequence: after your RR73 send also a 73 (as WSJT-X). Off: the QSO ends with RR73. Same choice as Accessories › FT8/FT4 in the menu</source>
+        <translation>FT8/FT4/FT2 otomatik sıralama: RR73&apos;ünüzden sonra bir de 73 gönder (WSJT-X gibi). Kapalı: QSO RR73 ile biter. Menüdeki Aksesuarlar › FT8/FT4 ile aynı seçim</translation>
+    </message>
+    <message>
+        <source>End of the QSO (FT8, FT4, FT2)</source>
+        <translation>QSO&apos;nun sonu (FT8, FT4, FT2)</translation>
+    </message>
+    <message>
+        <source>TCI server on</source>
+        <translation>TCI sunucusu açık</translation>
+    </message>
+    <message>
+        <source>The same switch as Tools › Servers for other programs. If the port is busy the server stays off and the main window says so</source>
+        <translation>Araçlar › Diğer programlar için sunucular ile aynı anahtar. Port meşgulse sunucu kapalı kalır ve ana pencere bunu bildirir</translation>
+    </message>
+    <message>
+        <source>Other servers for other programs</source>
+        <translation>Diğer programlar için başka sunucular</translation>
+    </message>
+    <message>
+        <source>rigctld server (Hamlib NET rigctl), port</source>
+        <translation>rigctld sunucusu (Hamlib NET rigctl), port</translation>
+    </message>
+    <message>
+        <source>Loggers and other programs use Hamlib model 2 (NET rigctl) on 127.0.0.1: they read and set NBMODES&apos; frequency without opening the radio&apos;s CAT port. PTT stays with NBMODES.</source>
+        <translation>Loglar ve diğer programlar 127.0.0.1 üzerinde Hamlib model 2 (NET rigctl) kullanır: telsizin CAT portunu açmadan NBMODES&apos;in frekansını okur ve ayarlar. PTT NBMODES&apos;te kalır.</translation>
+    </message>
+    <message>
+        <source>A new port takes effect at the next start of NBMODES</source>
+        <translation>Yeni port NBMODES&apos;in bir sonraki başlatılışında geçerli olur</translation>
+    </message>
+    <message>
+        <source>(new port: at the next start)</source>
+        <translation>(yeni port: bir sonraki başlatmada)</translation>
+    </message>
+    <message>
+        <source>DX cluster server (telnet), port</source>
+        <translation>DX cluster sunucusu (telnet), port</translation>
+    </message>
+    <message>
+        <source>Telnet DX cluster server: «DX de» spots of the stations decoded here and by the radio, for N1MM+, DXLog, Log4OM… (connect the logger to 127.0.0.1 and this port). The same station on the same band is spotted at most every 5 minutes</source>
+        <translation>Telnet DX cluster sunucusu: burada ve telsizde çözülen istasyonların «DX de» spotları, N1MM+, DXLog, Log4OM… için (logu 127.0.0.1 ve bu porta bağlayın). Aynı banttaki aynı istasyon en çok 5 dakikada bir spotlanır</translation>
+    </message>
+    <message>
+        <source>also from the network</source>
+        <translation>ağdan da</translation>
+    </message>
+    <message>
+        <source>Also other computers of the local network can connect (Windows may ask to allow it in the firewall)</source>
+        <translation>Yerel ağdaki diğer bilgisayarlar da bağlanabilir (Windows güvenlik duvarında izin vermeyi isteyebilir)</translation>
+    </message>
+    <message>
+        <source>Warn when calling a station already worked (band and mode)</source>
+        <translation>Zaten çalışılmış bir istasyonu çağırırken uyar (bant ve mod)</translation>
+    </message>
+    <message>
+        <source>After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual</source>
+        <translation>Bir çözüme çift tıkladıktan sonra durum çubuğu, çağrı işaretinin bu bant ve modda logda olup olmadığını söyler. Yalnızca uyarıdır: çağrı her zamanki gibi sürer</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>Logun günlük kopyası (son 14 gün)</translation>
+    </message>
+    <message>
+        <source>Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)</source>
+        <translation>Her gün, sonra da her saat, ADIF logu ve wsjtx.log log-copies klasörüne kopyalanır (her güne bir klasör, son 14&apos;ü tutulur)</translation>
+    </message>
+    <message>
+        <source>Log upload (QRZ, Club Log)</source>
+        <translation>Log yükleme (QRZ, Club Log)</translation>
+    </message>
+    <message>
+        <source>Upload each QSO to QRZ Logbook</source>
+        <translation>Her QSO&apos;yu QRZ Logbook&apos;a yükle</translation>
+    </message>
+    <message>
+        <source>As soon as you save a QSO it is sent to QRZ.com. Needs the key of your Logbook: the first time NBMODES asks for it and keeps it in the system keychain</source>
+        <translation>Bir QSO&apos;yu kaydeder kaydetmez QRZ.com&apos;a gönderilir. Logbook&apos;unuzun anahtarı gerekir: NBMODES ilk seferde sorar ve sistem anahtar zincirinde saklar</translation>
+    </message>
+    <message>
+        <source>Upload each QSO to Club Log</source>
+        <translation>Her QSO&apos;yu Club Log&apos;a yükle</translation>
+    </message>
+    <message>
+        <source>As soon as you save a QSO it is sent to Club Log. Needs your Club Log login: the first time NBMODES asks for it and keeps it in the system keychain</source>
+        <translation>Bir QSO&apos;yu kaydeder kaydetmez Club Log&apos;a gönderilir. Club Log girişiniz gerekir: NBMODES ilk seferde sorar ve sistem anahtar zincirinde saklar</translation>
+    </message>
+    <message>
+        <source>TQSL and daily downloads</source>
+        <translation>TQSL ve günlük indirmeler</translation>
+    </message>
+    <message>
+        <source>found by itself</source>
+        <translation>kendiliğinden bulundu</translation>
+    </message>
+    <message>
+        <source>tqsl.exe used to send the log to LoTW. Empty: NBMODES looks for it by itself</source>
+        <translation>Logu LoTW&apos;ye göndermek için kullanılan tqsl.exe. Boşsa NBMODES kendisi arar</translation>
+    </message>
+    <message>
+        <source>Where is TQSL (TrustedQSL)?</source>
+        <translation>TQSL (TrustedQSL) nerede?</translation>
+    </message>
+    <message>
+        <source>TQSL program:</source>
+        <translation>TQSL programı:</translation>
+    </message>
+    <message>
+        <source>TQSL station location:</source>
+        <translation>TQSL istasyon konumu:</translation>
+    </message>
+    <message>
+        <source>asked at the first upload</source>
+        <translation>ilk yüklemede sorulur</translation>
+    </message>
+    <message>
+        <source>Name of the Station Location in TQSL used to sign the QSOs sent to LoTW</source>
+        <translation>LoTW&apos;ye gönderilen QSO&apos;ları imzalamak için kullanılan TQSL Station Location adı</translation>
+    </message>
+    <message>
+        <source>Update CALL3.TXT and LoTW every day</source>
+        <translation>CALL3.TXT ve LoTW&apos;yi her gün güncelle</translation>
+    </message>
+    <message>
+        <source>Once a day downloads the locators and the list of LoTW users by itself.</source>
+        <translation>Günde bir kez lokatörleri ve LoTW kullanıcı listesini kendiliğinden indirir.</translation>
+    </message>
+    <message>
+        <source>Fill in missing locators from G7VRD</source>
+        <translation>Eksik lokatörleri G7VRD&apos;den tamamla</translation>
+    </message>
+    <message>
+        <source>For decoded callsigns that are missing from CALL3.TXT or have only a 4-character locator, asks the public G7VRD API for the 6-character locator (at most 40 per minute, once a day per callsign) and writes it to CALL3.TXT.</source>
+        <translation>CALL3.TXT&apos;de olmayan veya yalnızca 4 karakterli lokatörü olan çözülmüş çağrı işaretleri için G7VRD&apos;nin herkese açık API&apos;sinden 6 karakterli lokatörü ister (dakikada en çok 40, her çağrı için günde bir kez) ve CALL3.TXT&apos;ye yazar.</translation>
+    </message>
+    <message>
+        <source>Rotator</source>
+        <translation>Rotor</translation>
+    </message>
+    <message>
+        <source>Turn the antenna on a double click on a decode</source>
+        <translation>Çözüme çift tıklayınca anteni döndür</translation>
+    </message>
+    <message>
+        <source>Double click on a decode: the rotator turns the antenna to the azimuth of the station</source>
+        <translation>Çözüme çift tıklama: rotor anteni istasyonun azimutuna döndürür</translation>
+    </message>
+    <message>
+        <source>PstRotator (UDP)</source>
+        <translation>PstRotator (UDP)</translation>
+    </message>
+    <message>
+        <source>Hamlib rotctld (TCP)</source>
+        <translation>Hamlib rotctld (TCP)</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>Protokol:</translation>
+    </message>
+    <message>
+        <source>Host:</source>
+        <translation>Sunucu:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Port:</translation>
+    </message>
+    <message>
+        <source>Antenna lobe (half width):</source>
+        <translation>Anten lobu (yarım genişlik):</translation>
+    </message>
+    <message>
+        <source>After turning, the status bar warns if the station is outside the antenna lobe</source>
+        <translation>Döndürdükten sonra istasyon anten lobunun dışındaysa durum çubuğu uyarır</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>Meteor scatter: rotoru doğrudan yön yerine HOT A veya HOT B&apos;ye gönder</translation>
+    </message>
+    <message>
+        <source>In MSK144, FSK441, JT6M, JTMS and ISCAT send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>MSK144, FSK441, JT6M, JTMS ve ISCAT&apos;te rotoru doğrudan yön yerine HOT A veya HOT B&apos;ye gönder</translation>
+    </message>
+    <message>
+        <source>Hot spot:</source>
+        <translation>HOT noktası:</translation>
+    </message>
+    <message>
+        <source>Automatic (best side for sporadic meteors now)</source>
+        <translation>Otomatik (şu an sporadik meteorlar için en iyi taraf)</translation>
+    </message>
+    <message>
+        <source>HOT A (left of the path)</source>
+        <translation>HOT A (yolun solunda)</translation>
+    </message>
+    <message>
+        <source>HOT B (right of the path)</source>
+        <translation>HOT B (yolun sağında)</translation>
+    </message>
+    <message>
+        <source>AMS Bulletin 203 table (as WSJT-X)</source>
+        <translation>AMS Bulletin 203 tablosu (WSJT-X gibi)</translation>
+    </message>
+    <message>
+        <source>Geometric: distance from the path line</source>
+        <translation>Geometrik: yol çizgisinden uzaklık</translation>
+    </message>
+    <message>
+        <source>Method:</source>
+        <translation>Yöntem:</translation>
+    </message>
+    <message>
+        <source> km</source>
+        <translation> km</translation>
+    </message>
+    <message>
+        <source>Distance of the hot spots from the middle of the path, at right angles (W8WN: 50–150 km)</source>
+        <translation>HOT noktalarının yolun ortasından dik açıyla uzaklığı (W8WN: 50–150 km)</translation>
+    </message>
+    <message>
+        <source>Distance from the path:</source>
+        <translation>Yoldan uzaklık:</translation>
+    </message>
+    <message>
+        <source>Trail height:</source>
+        <translation>İz yüksekliği:</translation>
+    </message>
+    <message>
+        <source>Mean height of the meteor trails (E layer): it changes only the elevation shown, not the azimuth</source>
+        <translation>Meteor izlerinin ortalama yüksekliği (E tabakası): yalnızca gösterilen yükseklik açısını değiştirir, azimutu değil</translation>
+    </message>
+    <message>
+        <source>Theme:</source>
+        <translation>Tema:</translation>
+    </message>
+    <message>
+        <source>Colours of the whole program. Changes at once, without restart. Same choice as View › Appearance › Theme</source>
+        <translation>Tüm programın renkleri. Yeniden başlatmadan hemen değişir. Görünüm › Görünüm › Tema ile aynı seçim</translation>
+    </message>
+    <message>
+        <source>Country prefix beside the name</source>
+        <translation>Adın yanında ülke öneki</translation>
+    </message>
+    <message>
+        <source>Writes the country prefix before the country name on the decoded lines (IT9 Sicily).</source>
+        <translation>Çözülen satırlarda ülke adından önce ülke önekini yazar (IT9 Sicilya).</translation>
+    </message>
+    <message>
+        <source>Menu tooltips</source>
+        <translation>Menü ipuçları</translation>
+    </message>
+    <message>
+        <source>Shows these explanations when the pointer rests on a menu entry.</source>
+        <translation>İşaretçi bir menü öğesinde durunca bu açıklamaları gösterir.</translation>
+    </message>
+    <message>
+        <source>Automatic Hound when a Fox is heard</source>
+        <translation>Fox duyulunca otomatik Hound</translation>
+    </message>
+    <message>
+        <source>In normal FT8, when a DXpedition Fox is decoded switch to Hound without changing the radio frequency, and go back to normal FT8 when the QSO with the Fox is over. TX is never enabled automatically.</source>
+        <translation>Normal FT8&apos;de bir DXpedition Fox&apos;u çözülünce telsiz frekansını değiştirmeden Hound&apos;a geçer, Fox ile QSO bitince normal FT8&apos;e döner. TX asla kendiliğinden açılmaz.</translation>
+    </message>
+    <message>
+        <source>Recognize SuperFox in normal FT8</source>
+        <translation>Normal FT8&apos;de SuperFox&apos;u tanı</translation>
+    </message>
+    <message>
+        <source>In normal FT8 also try the SuperFox decoder in the first (even) periods. Uses some more CPU every 30 seconds.</source>
+        <translation>Normal FT8&apos;de ilk (çift) periyotlarda SuperFox çözücüsünü de dener. Her 30 saniyede biraz daha fazla CPU kullanır.</translation>
+    </message>
+    <message>
+        <source>NTP server:</source>
+        <translation>NTP sunucusu:</translation>
+    </message>
+    <message>
+        <source>Server to compare the PC clock with (right click on the clock offers the same choice)</source>
+        <translation>PC saatinin karşılaştırılacağı sunucu (saate sağ tıklamak aynı seçimi sunar)</translation>
+    </message>
+    <message>
+        <source>Correct the clock used by NBMODES automatically</source>
+        <translation>NBMODES&apos;in kullandığı saati otomatik düzelt</translation>
+    </message>
+    <message>
+        <source>Corrects the time used by NBMODES by itself: from NTP, or from the DT of the decodes when no NTP server answers. The Windows clock does not change.</source>
+        <translation>NBMODES&apos;in kullandığı zamanı kendisi düzeltir: NTP&apos;den veya hiçbir NTP sunucusu yanıt vermezse çözümlerin DT&apos;sinden. Windows saati değişmez.</translation>
+    </message>
+    <message>
+        <source>Waterfall drawing:</source>
+        <translation>Şelale çizimi:</translation>
+    </message>
+    <message>
+        <source>Automatic (GPU if suitable)</source>
+        <translation>Otomatik (uygunsa GPU)</translation>
+    </message>
+    <message>
+        <source>Always with the GPU</source>
+        <translation>Her zaman GPU ile</translation>
+    </message>
+    <message>
+        <source>Always with the CPU</source>
+        <translation>Her zaman CPU ile</translation>
+    </message>
+    <message>
+        <source>Who draws the waterfall: graphics card or processor. Change it only if the waterfall stutters.</source>
+        <translation>Şelaleyi kim çizer: ekran kartı mı işlemci mi. Yalnızca şelale takılıyorsa değiştirin.</translation>
+    </message>
+    <message>
+        <source>Late phase: MSHV engine</source>
+        <translation>Geç aşama: MSHV motoru</translation>
+    </message>
+    <message>
+        <source>Used only with the late phase on (Decode menu). Off saves CPU on old PCs</source>
+        <translation>Yalnızca geç aşama açıkken kullanılır (Kod Çöz menüsü). Kapalıyken eski PC&apos;lerde CPU tasarrufu sağlar</translation>
+    </message>
+    <message>
+        <source>Late phase: Decodium engine</source>
+        <translation>Geç aşama: Decodium motoru</translation>
+    </message>
+    <message>
+        <source>Used only with the late phase on (Decode menu), on Windows 10 and later. Off saves CPU on old PCs</source>
+        <translation>Yalnızca geç aşama açıkken kullanılır (Kod Çöz menüsü), Windows 10 ve sonrasında. Kapalıyken eski PC&apos;lerde CPU tasarrufu sağlar</translation>
+    </message>
+    <message>
+        <source>JT65: maximum decodes per period:</source>
+        <translation>JT65: periyot başına en çok çözüm:</translation>
+    </message>
+    <message>
+        <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
+        <translation>JT65 bir periyotta bu kadar çözümden sonra durur (MSHV&apos;deki «Max decoded signals» gibi): yavaş bilgisayarlarda çözücü zamanında biter. Tümü = sınır yok</translation>
+    </message>
+    <message>
+        <source>Also use the ADIF of another program (read only)</source>
+        <translation>Başka bir programın ADIF&apos;ini de kullan (salt okunur)</translation>
+    </message>
+    <message>
+        <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
+        <translation>WSJT-X, JTDX, MSHV veya istasyon logunuzdaki QSO&apos;lar da seçtiğiniz kurallara göre tüm bant ve modlarda daha önce çalışılmış sayılır. Dosya yalnızca okunur: yeni QSO&apos;lar sadece NBMODES loguna gider, bu dosyadaki QSO&apos;lar hiçbir zaman çevrimiçi hizmetlere gönderilmez.</translation>
+    </message>
+    <message>
+        <source>ADIF file of the other program</source>
+        <translation>Diğer programın ADIF dosyası</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>Dosya seç…</translation>
+    </message>
+    <message>
+        <source>This is the NBMODES log: it is already used.</source>
+        <translation>Bu NBMODES logu: zaten kullanılıyor.</translation>
+    </message>
+    <message>
+        <source>AGC off via CAT in MS modes</source>
+        <translation>MS modlarında AGC CAT ile kapalı</translation>
+    </message>
+    <message>
+        <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
+        <translation>MSK144, FSK441, JT6M, JTMS veya ISCAT moduna geçince NBMODES telsize AGC&apos;yi kapatma komutunu gönderir (Hamlib: IC-7300, IC-9700, IC-7610 ve bunu kabul eden diğer telsizler). İşaretli değilse: «Bir daha gösterme» işaretlenmediyse bunun yerine bir hatırlatma çıkar. Bu hatırlatmadaki düğmeyle aynı seçimdir.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -3387,6 +3895,10 @@ Hata: %2 - %3</translation>
         <location filename="../widgets/displaytext.cpp" line="649"/>
         <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
         <translation>⚠ Şüpheli satır: meteor scatter metin modlarında (hata kontrolü yok) ikiden az çağrı işareti olan bir satır çoğu zaman gürültüdür. Yalnızca işaretlenir, asla silinmez: cevap vermeden önce kontrol edin.</translation>
+    </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>Bu satır önceki profilden: yalnızca çağrı işareti alınır, yayın yapılmaz.</translation>
     </message>
 </context>
 <context>
@@ -5165,6 +5677,10 @@ Hata: %2 - %3</translation>
         <source>. The radio&apos;s port is held by another program, or by a copy of NBMODES that did not close: unplug the radio&apos;s USB cable for a few seconds (or restart Windows).</source>
         <translation>. Telsizin portu başka bir program veya kapanmamış bir NBMODES kopyası tarafından tutuluyor: telsizin USB kablosunu birkaç saniye çıkarın (veya Windows'u yeniden başlatın).</translation>
     </message>
+    <message>
+        <source>setting satellite mode</source>
+        <translation>uydu modu ayarlanıyor</translation>
+    </message>
 </context>
 <context>
     <name>IARURegions</name>
@@ -5356,6 +5872,14 @@ Hata: %2 - %3</translation>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="283"/>
         <source>Icom LAN: the radio refused to transmit</source>
         <translation>Icom LAN: telsiz göndermeyi reddetti</translation>
+    </message>
+    <message>
+        <source>Icom LAN: split is on at the radio and it refuses to switch it off</source>
+        <translation>Icom LAN: telsizde split açık ve telsiz onu kapatmayı reddediyor</translation>
+    </message>
+    <message>
+        <source>Icom LAN: the radio refused the satellite mode</source>
+        <translation>Icom LAN: telsiz uydu modunu reddetti</translation>
     </message>
 </context>
 <context>
@@ -6253,6 +6777,10 @@ Hata: %2 - %3</translation>
         <source>Unexpected modal window: %1</source>
         <translation>Beklenmeyen kalıcı pencere: %1</translation>
     </message>
+    <message>
+        <source>The window did not notice that JTTY receive audio was arriving.</source>
+        <translation>Pencere, JTTY alış sesinin geldiğini fark etmedi.</translation>
+    </message>
 </context>
 <context>
     <name>LogQSO</name>
@@ -6612,6 +7140,26 @@ Hata: %2 - %3</translation>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>Mod komutları: Tx/Rx Hz, rapor, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>Düğmelerin altında sıkışık görünümün komut kutusunu gösterir; RX Frekansı kısalır</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>Komutları burada, düğmelerin altında göstermek için tıklayın.</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>Daha fazla…</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>1024 görünümü (temel FT8)</translation>
+    </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3304"/>
         <source>Audio input level on the WSJT-X scale, averaged over a few seconds. Best on a quiet band: about 20-45 dB. Red: too low (weak signals lost) or too high (overload, decodes lost for everybody).</source>
@@ -11805,8 +12353,8 @@ Tip 1 son ekler:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>Ayarlanan gün sayısı içinde LoTW&apos;ye yükleme yapmamış çağrı işaretlerini gizler (Ayarlar › Renkler). Sizi çağıran istasyonlar her zaman görünür kalır.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>Ayarlanan gün sayısı içinde LoTW&apos;ye yükleme yapmamış çağrı işaretlerini gizler (Ayarlar › Log ve LoTW). Sizi çağıran istasyonlar her zaman görünür kalır.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2224"/>
@@ -13473,8 +14021,8 @@ Send Claude the file:
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>Her satıra bir giriş: bir çağrı işareti (K1ABC), yıldızlı bir ön ek (3Y*), tırnak içinde bir DXCC ülkesi (&quot;Bouvet&quot;) veya 4 karakterli bir lokatör (JN70). Bunların çözümlemeleri Aranan veya DXpedition rengini alır (Ayarlar › Renkler).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>Her satıra bir giriş: bir çağrı işareti (K1ABC), yıldızlı bir ön ek (3Y*), tırnak içinde bir DXCC ülkesi (&quot;Bouvet&quot;) veya 4 karakterli bir lokatör (JN70). Bunların çözümlemeleri Aranan veya DXpedition rengini alır (Ayarlar › Bildirimler).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4506"/>
@@ -17925,6 +18473,21 @@ Bitiş saatinde (veya programı kapatırken) gönderilecek günlüğün ADIF öz
         <translation>RX: yalnızca 2. (çift)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: ikisi de</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: 1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: 2.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 ve FSK441: yayın yapmazken yalnızca tek bir T/R periyodunda al (kalabalık bölgeler, güçlü istenmeyen istasyonlar). Hariç tutulan periyotta hiçbir şey çözülmez ve MS ekranı onu gri gösterir; MS ekranına tıklamak onu yine de çözer. TX Etkinleştir açıkken sıra karar verir ve karşı istasyonun periyodu her zaman alınır. Her mod için ayrı kaydedilir.</translation>
@@ -18484,13 +19047,13 @@ Daha sonra: bir sonraki açılışta yeniden sorulacak.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18950"/>
-        <source>NBMODES looks only at the official releases on GitHub, at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>NBMODES yalnızca GitHub'daki resmî sürümlere bakar, açılışta, günde en fazla bir kez, hiçbir token olmadan. Paket SHA-256 parmak iziyle kontrol edilir; sonra NBMODES “Şimdi kurulsun mu?” diye sorar (asla yayın sırasında değil) ve istasyon boştayken yeniden başlar.</translation>
+        <source>NBMODES looks only at the official releases on GitHub, at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>NBMODES yalnızca GitHub'daki resmî sürümlere bakar, açılışta, ve ardından her 24 saatte bir, hiçbir token olmadan. Paket SHA-256 parmak iziyle kontrol edilir; sonra NBMODES “Şimdi kurulsun mu?” diye sorar (asla yayın sırasında değil) ve istasyon boştayken yeniden başlar.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="19591"/>
-        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up, at most once a day, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
-        <translation>Geliştirme sürümü: NBMODES yalnızca GitHub'daki geliştirme sürümlerine bakar (-dev etiketli), açılışta, günde en fazla bir kez, hiçbir token olmadan. Paket SHA-256 parmak iziyle kontrol edilir; sonra NBMODES “Şimdi kurulsun mu?” diye sorar (asla yayın sırasında değil) ve istasyon boştayken yeniden başlar.</translation>
+        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>Geliştirme sürümü: NBMODES yalnızca GitHub'daki geliştirme sürümlerine bakar (-dev etiketli), açılışta, ve ardından her 24 saatte bir, hiçbir token olmadan. Paket SHA-256 parmak iziyle kontrol edilir; sonra NBMODES “Şimdi kurulsun mu?” diye sorar (asla yayın sırasında değil) ve istasyon boştayken yeniden başlar.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -18875,8 +19438,8 @@ Serbest split: telsize TX frekansı gönderilmez, onu elle ayarlayın (telsiz ka
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
-        <source>ExtIO DLL, same architecture as the program (64-bit with the 64-bit version, 32-bit with the 32-bit one)</source>
-        <translation>ExtIO DLL, programla aynı mimari (64 bit sürümle 64 bit, 32 bit sürümle 32 bit)</translation>
+        <source>ExtIO DLL (32 or 64 bit)</source>
+        <translation>ExtIO DLL (32 veya 64 bit)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7301"/>
@@ -19382,8 +19945,8 @@ QSO'lar kuyrukta kalır ve kimlik bilgileri değiştiğinde (girmek için yükle
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
-        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Extras. Needs a radio that reports the ALC via CAT.</source>
-        <translation>En fazla 25 s bir taşıyıcı (Tune) gönderir ve telsizin ALC'si Ayarlar › Çeşitli'deki hedefi okuyana kadar Vol TX'i ayarlar. ALC'yi CAT üzerinden bildiren bir telsiz gerekir.</translation>
+        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Radio. Needs a radio that reports the ALC via CAT.</source>
+        <translation>En fazla 25 s bir taşıyıcı (Tune) gönderir ve telsizin ALC&apos;si Ayarlar › Telsiz&apos;deki hedefi okuyana kadar Vol TX&apos;i ayarlar. ALC&apos;yi CAT üzerinden bildiren bir telsiz gerekir.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
@@ -19777,6 +20340,152 @@ Başlatılsın mı?</translation>
         <translation>Bu profili sil…</translation>
     </message>
     <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Fox&apos;un hâlâ süren QSO&apos;ları var: profili değiştirmeden önce bitirin veya “Sıfırla” düğmesine basın</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Bu profilin bazı QSO&apos;ları hâlâ Wavelog, QRZ.com veya Club Log&apos;a gönderilmeyi bekliyor: gönderilmeyecekler. Logda kalırlar.</translation>
+    </message>
+    <message>
+        <source>Rename profile</source>
+        <translation>Profili yeniden adlandır</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>Yeni profil, kullanımdaki profilin bir kopyasıdır.</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>Şimdi ona geç, sonra telsizini ve sesini Ayarlar&apos;da seç</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>Ad / veya \ içeremez.</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>Anten tuneri çalışıyor: profili değiştirmeden önce bitmesini bekleyin</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>Multi Answer bazı istasyonlarla çalışıyor: profili değiştirmeden önce bitmesini bekleyin veya kapatın</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>Profili değiştirmeden önce Av W&amp;P+ özelliğini kapatın</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>Profili değiştirmeden önce çağrı işareti beklemeyi kapatın</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>QSO&apos;lar içe aktarılıyor: profili değiştirmeden önce bitmesini bekleyin</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>Profili değiştirmeden önce açık pencereyi kapatın</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>Profil değiştiriliyor: %1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>Telsiz ve ses bağlantısı kesiliyor…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>Profil açılıyor…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>Ayarlar okunuyor…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>Telsiz ve ses başlatılıyor…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>Profiller: telsiz, ses ve ayarlar</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>Her profilin kendi telsizi, sesi ve ayarları, ayrıca kendi çağrı işareti ve lokatörü vardır.</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>Kullanımda</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Ses girişi</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>Bu profile geç</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>Yeni…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>Yeniden adlandır…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>Kullanımdaki profil silinemez: önce başka bir profile geçin.</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Ayar dosyası yazılamıyor: hiçbir şey değiştirilmedi.</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>%1 profili telsizi, sesi ve tüm ayarlarıyla birlikte silinsin mi?
+Bu işlem geri alınamaz.</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>%1 adlı bir profil yok. Program son kullanılanı açtı: %2.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>MAP65 veya QMAP hâlâ açık, ama %1 profili ona hiç sinyal göndermiyor.</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>Çağrı işareti ve lokatör</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>Telsiz, ses ve ayarlar</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>Yeni, yeniden adlandır, sil…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>Telsiz, ses ve ayarlar: %1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>Profil: çağrı işareti ve lokatör ya da telsiz, ses ve ayarlar; çözümler kalır</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>Profil</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>Profil adı</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
         <source>Profile 1</source>
         <translation>Profil 1</translation>
@@ -20033,8 +20742,8 @@ Başlatılsın mı?</translation>
         <translation>%1 içinde ayar bulunamadı</translation>
     </message>
     <message>
-        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other configurations, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
-        <translation>NBMODES'in bir sonraki açılışında %1 değer uygulanacak (parolalar, pencere konumları, diğer yapılandırmalar, klasörler, telsiz portları, ses kartları, çağrı işareti ve lokatöre dokunulmaz). Devam edilsin mi?</translation>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>NBMODES&apos;in bir sonraki açılışında %1 değer uygulanacak (parolalar, pencere konumları, diğer profiller, klasörler, telsiz portları, ses kartları, çağrı işareti ve lokatöre dokunulmaz). Devam edilsin mi?</translation>
     </message>
     <message>
         <source>Close and restart NBMODES to apply the settings.</source>
@@ -21011,6 +21720,814 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>The server is turned on and off in Tools › Servers for other programs. The same parameters are in Settings › Reporting.</source>
         <translation>Sunucu Araçlar › Diğer programlar için sunucular menüsünden açılıp kapatılır. Aynı parametreler Ayarlar › Raporlama içinde de bulunur.</translation>
     </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC dengelemesi (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>FT8 aday azaltma (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 açık ve kapalı (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>50 MHz ve üstünde de (6 m, 4 m, 2 m ve üstü)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>AP parametreleri…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>Yalnızca bundan zayıf AP çözümlerini beklet</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>50 MHz ve üstünde de</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 m, 4 m, 2 m ve üstü</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP ve birkaç periyodun ortalaması</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (a priori)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>Birkaç periyodun ortalaması</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Menü öğeleri yan yana (yer varsa)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>Son bildirimler</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>Fox ve Hound modunda etkisi yoktur.</translation>
+    </message>
+    <message>
+        <source>The audio also comes from TCI: it will be back by itself.</source>
+        <translation>Ses TCI&apos;dan da geliyor: kendiliğinden geri gelir.</translation>
+    </message>
+    <message>
+        <source>TX in %1 s</source>
+        <translation>TX %1 sn sonra</translation>
+    </message>
+    <message>
+        <source>The radio is transmitting but NBMODES is not</source>
+        <translation>Telsiz gönderiyor ama NBMODES göndermiyor</translation>
+    </message>
+    <message>
+        <source>MOX left on, or another program? If it goes on, NBMODES stops the transmission after 20 seconds.</source>
+        <translation>MOX açık mı kaldı, yoksa başka bir program mı? Böyle devam ederse NBMODES 20 saniye sonra gönderimi durdurur.</translation>
+    </message>
+    <message>
+        <source>NBMODES has sent the stop to the radio.</source>
+        <translation>NBMODES telsize durdurma komutunu gönderdi.</translation>
+    </message>
+    <message>
+        <source>The radio does not obey the stop: put it back to receive by hand.</source>
+        <translation>Telsiz durdurma komutuna uymuyor: elle alışa geçirin.</translation>
+    </message>
+    <message>
+        <source>Transmission not started: the radio is not connected.</source>
+        <translation>Gönderim başlatılmadı: telsiz bağlı değil.</translation>
+    </message>
+    <message>
+        <source>Other active alerts: %1</source>
+        <translation>Diğer etkin uyarılar: %1</translation>
+    </message>
+    <message>
+        <source>Transmission not started</source>
+        <translation>Gönderim başlatılmadı</translation>
+    </message>
+    <message>
+        <source>the radio is not connected. Check that it is switched on and the settings in Settings › Radio.</source>
+        <translation>telsiz bağlı değil. Açık olduğunu ve Ayarlar › Telsiz&apos;deki ayarları kontrol edin.</translation>
+    </message>
+    <message>
+        <source>the radio is connected but does not give its frequency: choose the band.</source>
+        <translation>telsiz bağlı ama frekansını bildirmiyor: bandı seçin.</translation>
+    </message>
+    <message>
+        <source>the radio is not connected</source>
+        <translation>telsiz bağlı değil</translation>
+    </message>
+    <message>
+        <source>The radio is not answering: this is the last frequency used. Check it before sending.</source>
+        <translation>Telsiz yanıt vermiyor: bu en son kullanılan frekans. Göndermeden önce kontrol edin.</translation>
+    </message>
+    <message>
+        <source>The radio stays in USB and does not accept DATA: transmission stopped. If your radio has no DATA mode, choose USB in Settings, Radio, then press Enable Tx.</source>
+        <translation>Telsiz USB&apos;de kalıyor ve DATA&apos;yı kabul etmiyor: gönderim durduruldu. Telsizinizde DATA modu yoksa Ayarlar, Telsiz&apos;de USB seçin, sonra TX Etkinleştir&apos;e basın.</translation>
+    </message>
+    <message>
+        <source>radio outside every band</source>
+        <translation>telsiz tüm bantların dışında</translation>
+    </message>
+    <message>
+        <source>The radio is on %1 MHz, outside every amateur band: transmission, Multi Answer and Hunt stopped. Go back to a band and turn them on again.</source>
+        <translation>Telsiz %1 MHz&apos;de, tüm amatör bantların dışında: gönderim, Multi Answer ve Av durduruldu. Bir banda dönüp yeniden açın.</translation>
+    </message>
+    <message>
+        <source>FreqCal outside the amateur bands: transmission stopped. Multi Answer and Hunt stay as they are: choose a band, then press Enable Tx to go on.</source>
+        <translation>FreqCal amatör bantların dışında: gönderim durduruldu. Multi Answer ve Av olduğu gibi kalır: bir bant seçin, sonra sürdürmek için TX Etkinleştir&apos;e basın.</translation>
+    </message>
+    <message>
+        <source>Switch to JTTY mode: free typing from the keyboard, as in RTTY</source>
+        <translation>JTTY moduna geç: RTTY&apos;deki gibi klavyeden serbest yazma</translation>
+    </message>
+    <message>
+        <source>Status and receive options cards in a separate window</source>
+        <translation>Durum ve alış seçeneği kartları ayrı bir pencerede</translation>
+    </message>
+    <message>
+        <source>The Mac is short of memory: %1</source>
+        <translation>Mac&apos;te bellek az: %1</translation>
+    </message>
+    <message>
+        <source>The decoder did not start after %1 attempts.</source>
+        <translation>Çözücü %1 denemeden sonra başlamadı.</translation>
+    </message>
+    <message>
+        <source>Tx not started: at %1 s there is no time left in this period; the whole message goes out in the next Tx period</source>
+        <translation>TX başlatılmadı: %1 sn&apos;de bu periyotta zaman kalmadı; mesajın tamamı sonraki TX periyodunda gider</translation>
+    </message>
+    <message>
+        <source>Tx started late, %1 s into the period: this round will hardly be decoded, the whole message goes out in the next Tx period</source>
+        <translation>TX geç başladı, periyodun %1. saniyesinde: bu tur zor çözülür, mesajın tamamı sonraki TX periyodunda gider</translation>
+    </message>
+    <message>
+        <source>The station chosen transmits in this same period: Tx stops now, &quot;%1&quot; goes out in the next Tx period</source>
+        <translation>Seçilen istasyon bu aynı periyotta gönderiyor: TX şimdi duruyor, «%1» sonraki TX periyodunda gider</translation>
+    </message>
+    <message>
+        <source>Tx changed on air: now sending &quot;%1&quot;. Too late in this period to be decoded: the whole message goes out in the next Tx period</source>
+        <translation>TX havadayken değişti: şimdi «%1» gönderiliyor. Bu periyotta çözülmesi için çok geç: mesajın tamamı sonraki TX periyodunda gider</translation>
+    </message>
+    <message>
+        <source>Tx changed on air: now sending &quot;%1&quot;</source>
+        <translation>TX havadayken değişti: şimdi «%1» gönderiliyor</translation>
+    </message>
+    <message>
+        <source>Receive audio is silent</source>
+        <translation>Alış sesi sessiz</translation>
+    </message>
+    <message>
+        <source>Audio arrives from %1, but it has been silent for %2 s and nothing can be decoded. Check the radio (on, squelch open), the cable, the input (the right one, not muted), and that Vol RX and AGC are not at minimum.</source>
+        <translation>Ses %1 üzerinden geliyor ama %2 sn&apos;dir sessiz ve çözülecek bir şey yok. Telsizi (açık, squelch açık), kabloyu, girişi (doğru olan, sessize alınmamış) ve Vol RX ile AGC&apos;nin en düşükte olmadığını kontrol edin.</translation>
+    </message>
+    <message>
+        <source>Also check the system settings, Privacy › Microphone: programs must be allowed to use it.</source>
+        <translation>Sistem ayarlarını da kontrol edin, Gizlilik › Mikrofon: programların mikrofonu kullanmasına izin verilmeli.</translation>
+    </message>
+    <message>
+        <source>A QSO import is already running: wait for it to finish</source>
+        <translation>Zaten bir QSO içe aktarımı sürüyor: bitmesini bekleyin</translation>
+    </message>
+    <message>
+        <source>A QSO is in progress or TX is enabled.
+
+The import runs in the background and does not stop decoding or TX, but on a slow PC it can take a while. Import now?</source>
+        <translation>Bir QSO sürüyor veya TX etkin.
+
+İçe aktarma arka planda çalışır, kod çözmeyi ve TX&apos;i durdurmaz, ancak yavaş bir PC&apos;de biraz sürebilir. Şimdi içe aktarılsın mı?</translation>
+    </message>
+    <message>
+        <source>Importing QSOs from %1…</source>
+        <translation>QSO&apos;lar %1 dosyasından içe aktarılıyor…</translation>
+    </message>
+    <message>
+        <source>Run: macros for calling CQ and working the stations that answer (F1-F8, Shift+F1-F8).</source>
+        <translation>Run: CQ çağırmak ve yanıtlayan istasyonlarla çalışmak için makrolar (F1-F8, Shift+F1-F8).</translation>
+    </message>
+    <message>
+        <source>Run</source>
+        <translation>Run</translation>
+    </message>
+    <message>
+        <source>Search and Pounce: macros for answering a station that is calling CQ.</source>
+        <translation>Search and Pounce: CQ çağıran bir istasyona yanıt makroları.</translation>
+    </message>
+    <message>
+        <source>S&amp;&amp;P</source>
+        <translation>S&amp;&amp;P</translation>
+    </message>
+    <message>
+        <source>Chat: macros for an ordinary conversation. Optionally puts your call in front of a message that does not contain it.</source>
+        <translation>Chat: sıradan sohbet makroları. İsteğe bağlı olarak çağrı işaretinizi içermeyen mesajın başına ekler.</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <source>Chat style only: a message that does not contain your call gets &quot;YOURCALL: &quot; put in front of it, so whoever reads it knows who is sending.</source>
+        <translation>Yalnızca Chat stili: çağrı işaretinizi içermeyen mesajın başına &quot;YOURCALL: &quot; eklenir, okuyan kimin gönderdiğini bilir.</translation>
+    </message>
+    <message>
+        <source>MyCall: prefix</source>
+        <translation>MyCall: öneki</translation>
+    </message>
+    <message>
+        <source>Installed with the .deb package: updates arrive from your distribution&apos;s update manager (Update Manager, Software Updater or «sudo apt update &amp;&amp; sudo apt upgrade») once the NBMODES repository has been added, see the manual</source>
+        <translation>.deb paketiyle kurulu: NBMODES deposu eklendikten sonra güncellemeler dağıtımınızın güncelleme yöneticisinden gelir (Update Manager, Software Updater veya «sudo apt update &amp;&amp; sudo apt upgrade»), kılavuza bakın</translation>
+    </message>
+    <message>
+        <source>Installed with the Arch package: updates arrive with «sudo pacman -Syu» (or Pamac) once the NBMODES repository has been added, see the manual</source>
+        <translation>Arch paketiyle kurulu: NBMODES deposu eklendikten sonra güncellemeler «sudo pacman -Syu» (veya Pamac) ile gelir, kılavuza bakın</translation>
+    </message>
+    <message>
+        <source>AppImage: update it with AppImageUpdate or Gear Lever</source>
+        <translation>AppImage: AppImageUpdate veya Gear Lever ile güncelleyin</translation>
+    </message>
+    <message>
+        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
+        <translation>Fare ve klavye de hareketsiz olmalı: NBMODES yeniden başlamadan bir dakika önce uyarır.</translation>
+    </message>
+    <message>
+        <source>In one minute NBMODES closes and restarts by itself with version %1. Move the mouse to postpone.</source>
+        <translation>Bir dakika içinde NBMODES kapanıp %1 sürümüyle kendiliğinden yeniden başlayacak. Ertelemek için fareyi oynatın.</translation>
+    </message>
+    <message>
+        <source>Version %1 ready: waiting until MAP65 and QMAP are closed</source>
+        <translation>%1 sürümü hazır: MAP65 ve QMAP kapanana kadar bekleniyor</translation>
+    </message>
+    <message>
+        <source>The QSO import from %1 was interrupted because NBMODES closed.
+
+Nothing was written to the log: please run the import again.</source>
+        <translation>%1 dosyasından QSO içe aktarımı NBMODES kapandığı için yarıda kesildi.
+
+Loga hiçbir şey yazılmadı: içe aktarmayı tekrar çalıştırın.</translation>
+    </message>
+    <message>
+        <source>On 70 cm the default is 60 K, on 23 cm 40 K.</source>
+        <translation>70 cm&apos;de varsayılan 60 K, 23 cm&apos;de 40 K.</translation>
+    </message>
+    <message>
+        <source>
+Full duplex: reception and decoding go on while transmitting</source>
+        <translation>
+Tam çift yönlü: gönderirken alış ve kod çözme sürer</translation>
+    </message>
+    <message>
+        <source>Next pass %1-%2 UTC, up to %3°.</source>
+        <translation>Sonraki geçiş %1-%2 UTC, en çok %3°.</translation>
+    </message>
+    <message>
+        <source>No pass in the next two days.</source>
+        <translation>Önümüzdeki iki günde geçiş yok.</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon</source>
+        <translation>RS-44 ufkun altında</translation>
+    </message>
+    <message>
+        <source>Nobody would receive you: CQ, Multi Answer and Hunt are stopped. Turn them on again when the satellite rises. %1</source>
+        <translation>Kimse sizi duymaz: CQ, Multi Answer ve Av durduruldu. Uydu doğunca yeniden açın. %1</translation>
+    </message>
+    <message>
+        <source>You are transmitting, but nobody will receive you through the satellite. %1</source>
+        <translation>Gönderiyorsunuz ama uydu üzerinden kimse sizi duymaz. %1</translation>
+    </message>
+    <message>
+        <source>RS-44: transmission refused</source>
+        <translation>RS-44: gönderim reddedildi</translation>
+    </message>
+    <message>
+        <source>With the Doppler correction your signal would leave the uplink of the satellite (145.935-145.995 MHz). Use a TX audio frequency between %1 and %2 Hz, or move the RX dial.</source>
+        <translation>Doppler düzeltmesiyle sinyaliniz uydunun uplink&apos;inin (145.935-145.995 MHz) dışına çıkardı. %1 ile %2 Hz arasında bir TX ses frekansı kullanın veya RX frekansını kaydırın.</translation>
+    </message>
+    <message>
+        <source>no orbital data</source>
+        <translation>yörünge verisi yok</translation>
+    </message>
+    <message>
+        <source>orbital data of today</source>
+        <translation>bugünün yörünge verisi</translation>
+    </message>
+    <message>
+        <source>orbital data 1 day old</source>
+        <translation>yörünge verisi 1 günlük</translation>
+    </message>
+    <message>
+        <source>orbital data %1 days old</source>
+        <translation>yörünge verisi %1 günlük</translation>
+    </message>
+    <message>
+        <source>Click for the passes and the orbital data</source>
+        <translation>Geçişler ve yörünge verisi için tıklayın</translation>
+    </message>
+    <message>
+        <source>RS-44 · no Doppler</source>
+        <translation>RS-44 · Doppler yok</translation>
+    </message>
+    <message>
+        <source>write your locator in Settings › General</source>
+        <translation>lokatörünüzü Ayarlar › Genel&apos;e yazın</translation>
+    </message>
+    <message>
+        <source>asking for the orbital data…</source>
+        <translation>yörünge verisi isteniyor…</translation>
+    </message>
+    <message>
+        <source>orbital data missing, click here</source>
+        <translation>yörünge verisi eksik, buraya tıklayın</translation>
+    </message>
+    <message>
+        <source>RS-44: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>RS-44: yükseklik %1°, azimut %2°, mesafe %3 km</translation>
+    </message>
+    <message>
+        <source>Doppler applied: RX %1 Hz, TX %2 Hz</source>
+        <translation>Doppler uygulandı: RX %1 Hz, TX %2 Hz</translation>
+    </message>
+    <message>
+        <source>This pass ends at %1 UTC, up to %2° at %3</source>
+        <translation>Bu geçiş %1 UTC&apos;de bitiyor, %3&apos;te en çok %2°</translation>
+    </message>
+    <message>
+        <source>Your locator has only 4 characters: with 6 the Doppler is more accurate</source>
+        <translation>Lokatörünüz yalnızca 4 karakter: 6 karakterle Doppler daha doğru olur</translation>
+    </message>
+    <message>
+        <source>Full duplex: reception and decoding go on while transmitting</source>
+        <translation>Tam çift yönlü: gönderirken alış ve kod çözme sürer</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon, no pass in the next two days</source>
+        <translation>RS-44 ufkun altında, önümüzdeki iki günde geçiş yok</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · next pass %1-%2 UTC, up to %3°, from azimuth %4°</source>
+        <translation>RS-44 ufkun altında · sonraki geçiş %1-%2 UTC, en çok %3°, azimut %4°&apos;ten</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · next pass %1-%2 UTC, up to %3°</source>
+        <translation>RS-44 ufkun altında · sonraki geçiş %1-%2 UTC, en çok %3°</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · %1-%2 UTC, %3°</source>
+        <translation>RS-44 ufkun altında · %1-%2 UTC, %3°</translation>
+    </message>
+    <message>
+        <source>RS-44 at %1 UTC, %2°</source>
+        <translation>RS-44 %1 UTC&apos;de, %2°</translation>
+    </message>
+    <message>
+        <source>until %1 UTC</source>
+        <translation>%1 UTC&apos;ye kadar</translation>
+    </message>
+    <message>
+        <source>up to %1°</source>
+        <translation>en çok %1°</translation>
+    </message>
+    <message>
+        <source>set TX %1</source>
+        <translation>TX ayarla %1</translation>
+    </message>
+    <message>
+        <source>set RX %1</source>
+        <translation>RX ayarla %1</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite</source>
+        <translation>RS-44 uydusu</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite…</source>
+        <translation>RS-44 uydusu…</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite in FT4: receive on 435.612 MHz in USB, transmit on 145.993 MHz in LSB, with the Doppler correction</source>
+        <translation>FT4&apos;te RS-44 uydusu: 435.612 MHz USB&apos;de alış, 145.993 MHz LSB&apos;de gönderim, Doppler düzeltmeli</translation>
+    </message>
+    <message>
+        <source>Max elevation</source>
+        <translation>Maks. yükseklik</translation>
+    </message>
+    <message>
+        <source>Paste…</source>
+        <translation>Yapıştır…</translation>
+    </message>
+    <message>
+        <source>The SDR if it covers 435 MHz, otherwise the radio</source>
+        <translation>435 MHz&apos;i kapsıyorsa SDR, yoksa telsiz</translation>
+    </message>
+    <message>
+        <source>The SDR, with the 70 cm antenna straight on it (no converter)</source>
+        <translation>70 cm anteni doğrudan bağlı SDR (dönüştürücüsüz)</translation>
+    </message>
+    <message>
+        <source>The radio</source>
+        <translation>Telsiz</translation>
+    </message>
+    <message>
+        <source>RS-44 is received by</source>
+        <translation>RS-44&apos;ü alan</translation>
+    </message>
+    <message>
+        <source>Leave RS-44</source>
+        <translation>RS-44&apos;ten çık</translation>
+    </message>
+    <message>
+        <source>435.610-435.670 MHz goes back to being an ordinary 70 cm frequency. The RS-44 band button turns it on again</source>
+        <translation>435.610-435.670 MHz yeniden sıradan bir 70 cm frekansı olur. RS-44 bant düğmesi modu yeniden açar</translation>
+    </message>
+    <message>
+        <source>Without orbital data there is no Doppler correction and no pass list.</source>
+        <translation>Yörünge verisi olmadan Doppler düzeltmesi ve geçiş listesi yoktur.</translation>
+    </message>
+    <message>
+        <source>Write your locator in Settings › General: without it there is no Doppler correction.</source>
+        <translation>Lokatörünüzü Ayarlar › Genel&apos;e yazın: onsuz Doppler düzeltmesi olmaz.</translation>
+    </message>
+    <message>
+        <source>Above the horizon: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>Ufkun üstünde: yükseklik %1°, azimut %2°, mesafe %3 km</translation>
+    </message>
+    <message>
+        <source>Below the horizon: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>Ufkun altında: yükseklik %1°, azimut %2°, mesafe %3 km</translation>
+    </message>
+    <message>
+        <source>The CAT of this radio cannot set the mode of the transmit VFO: put it in LSB by hand and choose Settings › Radio › Mode “None”</source>
+        <translation>Bu telsizin CAT&apos;i gönderim VFO&apos;sunun modunu ayarlayamıyor: telsizde elle LSB yapın ve Ayarlar › Telsiz › Mod «Yok» seçin</translation>
+    </message>
+    <message>
+        <source>pasted by hand</source>
+        <translation>elle yapıştırıldı</translation>
+    </message>
+    <message>
+        <source>The last update did not succeed</source>
+        <translation>Son güncelleme başarısız oldu</translation>
+    </message>
+    <message>
+        <source>They come from CelesTrak (or AMSAT), at most once a day and only with RS-44 chosen. Without the Internet the last ones are used.</source>
+        <translation>CelesTrak&apos;tan (veya AMSAT) gelir, günde en çok bir kez ve yalnızca RS-44 seçiliyken. İnternet yoksa sonuncular kullanılır.</translation>
+    </message>
+    <message>
+        <source>Paste the orbital data</source>
+        <translation>Yörünge verisini yapıştır</translation>
+    </message>
+    <message>
+        <source>The two lines of RS-44 (satellite 44909), with or without the name above:</source>
+        <translation>RS-44&apos;ün (uydu 44909) iki satırı, üstünde adıyla veya adsız:</translation>
+    </message>
+    <message>
+        <source>Orbital data not accepted</source>
+        <translation>Yörünge verisi kabul edilmedi</translation>
+    </message>
+    <message>
+        <source>The text pasted does not hold the two lines of RS-44 (satellite 44909).</source>
+        <translation>Yapıştırılan metinde RS-44&apos;ün (uydu 44909) iki satırı yok.</translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation>Bitiş</translation>
+    </message>
+    <message>
+        <source>full duplex</source>
+        <translation>tam çift yönlü</translation>
+    </message>
+    <message>
+        <source>my echo %1 Hz</source>
+        <translation>yankım %1 Hz</translation>
+    </message>
+    <message>
+        <source>my echo</source>
+        <translation>yankım</translation>
+    </message>
+    <message>
+        <source>Receiving from the SDR</source>
+        <translation>SDR&apos;den alınıyor</translation>
+    </message>
+    <message>
+        <source>The SDR does not cover this band: receiving from the radio</source>
+        <translation>SDR bu bandı kapsamıyor: telsizden alınıyor</translation>
+    </message>
+    <message>
+        <source>
+The SDR receives: the radio stays on the uplink</source>
+        <translation>
+SDR alıyor: telsiz uplink&apos;te kalır</translation>
+    </message>
+    <message>
+        <source>Waterfall lines and time</source>
+        <translation>Şelale çizgileri ve zaman</translation>
+    </message>
+    <message>
+        <source>multiple FTOL: narrow windows on Pile-up and RX</source>
+        <translation>çoklu FTOL: Pile-up ve RX&apos;te dar pencereler</translation>
+    </message>
+    <message>
+        <source>Q65 multiple FTOL (narrow windows)</source>
+        <translation>Q65 çoklu FTOL (dar pencereler)</translation>
+    </message>
+    <message>
+        <source>Decoders</source>
+        <translation>Çözücüler</translation>
+    </message>
+    <message>
+        <source>Rx Frequency too</source>
+        <translation>RX Frekansı da</translation>
+    </message>
+    <message>
+        <source>The lines hidden in Band Activity by these filters, by CQ/73 or by the Hide choices disappear from Rx Frequency too. Lines for you and for the current DX stay.
+Off: Rx Frequency also shows stations hidden in Band Activity, so you can see who is calling on top of the DX.
+Keywords work in both windows even when this is off, except for the lines for you and for the current DX.</source>
+        <translation>Bu filtrelerle, CQ/73 ile veya Gizle seçenekleriyle Bant Aktivitesi&apos;nde gizlenen satırlar RX Frekansı&apos;ndan da kaybolur. Size ve geçerli DX&apos;e ait satırlar kalır.
+Kapalı: RX Frekansı, Bant Aktivitesi&apos;nde gizlenen istasyonları da gösterir; böylece DX&apos;in üstünden kimin çağırdığını görürsünüz.
+Anahtar sözcükler bu kapalıyken de her iki pencerede çalışır; size ve geçerli DX&apos;e ait satırlar hariç.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce, Best S+P and Hunt W&amp;P+ do not call the stations hidden by these filters (countries, grids, continents, only new).
+Off: they can also call stations you do not see in Band Activity.
+Stations calling you, the current DX, the hunt queue, the automatic call of the Wanted, the call lock and the «always pass» words do not change.</source>
+        <translation>Wait and Pounce, Best S+P ve Av W&amp;P+ bu filtrelerin gizlediği istasyonları çağırmaz (ülkeler, lokatörler, kıtalar, yalnızca yeni).
+Kapalı: Bant Aktivitesi&apos;nde görmediğiniz istasyonları da çağırabilirler.
+Sizi çağıran istasyonlar, geçerli DX, av kuyruğu, Wanted&apos;ın otomatik çağrısı, çağrı kilidi ve «her zaman geçir» sözcükleri değişmez.</translation>
+    </message>
+    <message>
+        <source>%1; yellow underlines only from PSK Reporter</source>
+        <translation>%1; sarı alt çizgiler yalnızca PSK Reporter&apos;dan</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>İlk sunucuda iki başarısız denemeden sonra yedek kullanılır. İlk sunucu 15 dakikada bir yeniden denenir, gönderim sırasında asla.</translation>
+    </message>
+    <message>
+        <source>paused below 144 MHz</source>
+        <translation>144 MHz altında duraklatıldı</translation>
+    </message>
+    <message>
+        <source>paused on QO-100</source>
+        <translation>QO-100&apos;de duraklatıldı</translation>
+    </message>
+    <message>
+        <source>Paused: on this band the aircraft calculation is not needed. It starts again by itself from 144 MHz up.</source>
+        <translation>Duraklatıldı: bu bantta uçak hesabı gerekmez. 144 MHz ve üstünde kendiliğinden yeniden başlar.</translation>
+    </message>
+    <message>
+        <source>Paused: on QO-100 the aircraft calculation is not needed. It starts again by itself on the other bands from 144 MHz up.</source>
+        <translation>Duraklatıldı: QO-100&apos;de uçak hesabı gerekmez. 144 MHz ve üstündeki diğer bantlarda kendiliğinden yeniden başlar.</translation>
+    </message>
+    <message>
+        <source>The aircraft calculation works from 144 MHz up and not on QO-100: on this band there are no windows to send.</source>
+        <translation>Uçak hesabı 144 MHz ve üstünde çalışır, QO-100&apos;de çalışmaz: bu bantta gönderilecek pencere yok.</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>SDR&apos;den MAP65 / QMAP…</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP…</source>
+        <translation>MAP65 / QMAP…</translation>
+    </message>
+    <message>
+        <source>Confirms this window and opens the one that sends the I/Q to MAP65 and QMAP</source>
+        <translation>Bu pencereyi onaylar ve I/Q&apos;yu MAP65 ile QMAP&apos;e gönderen pencereyi açar</translation>
+    </message>
+    <message>
+        <source>I/Q output</source>
+        <translation>I/Q çıkışı</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: a fault or standby had stopped it</source>
+        <translation>TX Etkinleştir&apos;e basana kadar TX kapalı kalır: bir arıza veya bekleme modu durdurmuştu</translation>
+    </message>
+    <message>
+        <source>QSO with %1 logged in the Multi Answer file (%2 %3)</source>
+        <translation>%1 ile QSO Multi Answer dosyasına kaydedildi (%2 %3)</translation>
+    </message>
+    <message>
+        <source>Multi Answer log</source>
+        <translation>Multi Answer logu</translation>
+    </message>
+    <message>
+        <source>Multi Answer session ended: %1 QSOs are in the separate ADIF file
+%2
+
+They are not in the main log: import the file into your logging program when you want.</source>
+        <translation>Multi Answer oturumu bitti: %1 QSO ayrı ADIF dosyasında
+%2
+
+Ana logda değiller: dosyayı istediğinizde log programınıza içe aktarın.</translation>
+    </message>
+    <message>
+        <source>The decoder did not start: new attempt in %1 s</source>
+        <translation>Çözücü başlamadı: %1 sn sonra yeni deneme</translation>
+    </message>
+    <message>
+        <source>ALLCALL7.TXT not found or damaged: FT8 decodes without the callsign filter. Reinstall NBMODES.</source>
+        <translation>ALLCALL7.TXT bulunamadı veya bozuk: FT8 çağrı işareti filtresi olmadan çözüyor. NBMODES&apos;i yeniden kurun.</translation>
+    </message>
+    <message>
+        <source>The decoder could not be restarted (its shared memory could not be prepared). NBMODES will close: start it again and use Report a problem.</source>
+        <translation>Çözücü yeniden başlatılamadı (paylaşılan belleği hazırlanamadı). NBMODES kapanacak: yeniden başlatın ve Sorun bildir&apos;i kullanın.</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked. Click to see which file and what to do.</source>
+        <translation>Bir çözücü dosyası eksik veya engellenmiş. Hangi dosya olduğunu ve ne yapılacağını görmek için tıklayın.</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Quit NBMODES and install it again: open the downloaded .dmg, drag NBMODES to the Applications folder and choose Replace, then start it from there. Your settings and your log stay.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES çözücüyü başlatamıyor çünkü bu dosya eksik veya engellenmiş:
+
+%1
+
+NBMODES&apos;ten çıkın ve yeniden kurun: indirilen .dmg&apos;yi açın, NBMODES&apos;i Uygulamalar klasörüne sürükleyip Değiştir&apos;i seçin, sonra oradan başlatın. Ayarlarınız ve logunuz kalır.
+
+Dosya geri gelene kadar kod çözme başlamaz.</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Install NBMODES again: download the package, or use the reinstall command of your package manager (with apt: sudo apt install --reinstall nbmodes-ic8tem). Your settings and your log stay.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES çözücüyü başlatamıyor çünkü bu dosya eksik veya engellenmiş:
+
+%1
+
+NBMODES&apos;i yeniden kurun: paketi indirin veya paket yöneticinizin yeniden kurma komutunu kullanın (apt için: sudo apt install --reinstall nbmodes-ic8tem). Ayarlarınız ve logunuz kalır.
+
+Dosya geri gelene kadar kod çözme başlamaz.</translation>
+    </message>
+    <message>
+        <source>silent: radio off, wrong or muted input?</source>
+        <translation>sessiz: telsiz kapalı mı, giriş yanlış veya sessizde mi?</translation>
+    </message>
+    <message>
+        <source>Skip Tx1: QSOs start with the report</source>
+        <translation>Tx1&apos;i atla: QSO&apos;lar raporla başlar</translation>
+    </message>
+    <message>
+        <source>skipped</source>
+        <translation>atlandı</translation>
+    </message>
+    <message>
+        <source>NBMODES manual (Alt: transmit Tx6)</source>
+        <translation>NBMODES kılavuzu (Alt: Tx6 gönder)</translation>
+    </message>
+    <message>
+        <source>These files cannot be read: their QSOs are missing from the ADIF extract.
+%1</source>
+        <translation>Bu dosyalar okunamıyor: QSO&apos;ları ADIF dökümünde eksik.
+%1</translation>
+    </message>
+    <message>
+        <source>DXCC, zones, distance and QSOs in the log of the DX call (new in bold), and QRZ.com or HamQTH data</source>
+        <translation>DX çağrısının DXCC&apos;si, bölgeleri, mesafesi ve logdaki QSO&apos;ları (yeni olanlar kalın), ayrıca QRZ.com veya HamQTH verisi</translation>
+    </message>
+    <message>
+        <source>JT65: maximum decodes per period</source>
+        <translation>JT65: periyot başına en çok çözüm</translation>
+    </message>
+    <message>
+        <source>Log QSO: the confirmed QSO with %1 is already in the log. Press again to log it anyway</source>
+        <translation>QSO Logla: %1 ile onaylanmış QSO zaten logda. Yine de loglamak için tekrar basın</translation>
+    </message>
+    <message>
+        <source>Transmission has been stopped: check that the radio is back in receive, then press Enable Tx when it answers.</source>
+        <translation>Gönderim durduruldu: telsizin alışa döndüğünü kontrol edin, yanıt verince TX Etkinleştir&apos;e basın.</translation>
+    </message>
+    <message>
+        <source>Transmission stopped: no output sound card is chosen. Choose it in Settings › Audio, then press Enable Tx.</source>
+        <translation>Gönderim durduruldu: çıkış ses kartı seçilmemiş. Ayarlar › Ses&apos;ten seçin, sonra TX Etkinleştir&apos;e basın.</translation>
+    </message>
+    <message>
+        <source>Transmission stopped: the output sound card &quot;%1&quot; is not there. Connect it again, then press Enable Tx.</source>
+        <translation>Gönderim durduruldu: &quot;%1&quot; çıkış ses kartı yok. Yeniden bağlayın, sonra TX Etkinleştir&apos;e basın.</translation>
+    </message>
+    <message>
+        <source>TX not started: the radio does not answer.</source>
+        <translation>TX başlatılmadı: telsiz yanıt vermiyor.</translation>
+    </message>
+    <message>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;. Its ADIF line is in the verbose log, to add it by hand.</source>
+        <translation>%1 ile QSO logda DEĞİL: &quot;%2&quot; dosyasına yazılamıyor. ADIF satırı ayrıntılı logda, elle eklemek için.</translation>
+    </message>
+    <message>
+        <source>The output sound card stopped during the transmission: transmission stopped. Check its cable, then press Enable Tx.</source>
+        <translation>Çıkış ses kartı gönderim sırasında durdu: gönderim durduruldu. Kablosunu kontrol edin, sonra TX Etkinleştir&apos;e basın.</translation>
+    </message>
+    <message>
+        <source>ADIF of another program…</source>
+        <translation>Başka programın ADIF&apos;i…</translation>
+    </message>
+    <message>
+        <source>ADIF of another program</source>
+        <translation>Başka programın ADIF&apos;i</translation>
+    </message>
+    <message>
+        <source>%1 is no longer there. The QSOs already read still count.</source>
+        <translation>%1 artık yerinde değil. Okunmuş QSO&apos;lar sayılmaya devam eder.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read. NBMODES goes on with its own log and tries again by itself.</source>
+        <translation>%1 okunamıyor. NBMODES kendi loguyla devam eder ve kendisi yeniden dener.</translation>
+    </message>
+    <message>
+        <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
+        <translation>%1 okunabilir bir log içermiyor. NBMODES kendi loguyla devam eder.</translation>
+    </message>
+    <message>
+        <source>Use the ADIF of another program without copying it…</source>
+        <translation>Başka programın ADIF&apos;ini kopyalamadan kullan…</translation>
+    </message>
+    <message>
+        <source>WSJT-X, JTDX, MSHV or your station log: the file is only read</source>
+        <translation>WSJT-X, JTDX, MSHV veya istasyon logunuz: dosya yalnızca okunur</translation>
+    </message>
+    <message>
+        <source>rigctld server: the new port takes effect at the next start</source>
+        <translation>rigctld sunucusu: yeni port bir sonraki başlatmada geçerli olur</translation>
+    </message>
+    <message>
+        <source>Now %1, set in Settings › Radio (off on bands with a transverter)</source>
+        <translation>Şu an %1, Ayarlar › Telsiz&apos;den ayarlanır (transverterli bantlarda kapalı)</translation>
+    </message>
+    <message>
+        <source>Decodium engine (SuperLDPC)</source>
+        <translation>Decodium motoru (SuperLDPC)</translation>
+    </message>
+    <message>
+        <source>Always</source>
+        <translation>Her zaman</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>Asla</translation>
+    </message>
+    <message>
+        <source>Always (off in this session: errors)</source>
+        <translation>Her zaman (bu oturumda kapalı: hatalar)</translation>
+    </message>
+    <message>
+        <source>Automatic (off in this session: errors)</source>
+        <translation>Otomatik (bu oturumda kapalı: hatalar)</translation>
+    </message>
+    <message>
+        <source>Automatic (off in this session: %1% more lines)</source>
+        <translation>Otomatik (bu oturumda kapalı: yüzde %1 daha fazla satır)</translation>
+    </message>
+    <message>
+        <source>Automatic (turns off below %1% more lines)</source>
+        <translation>Otomatik (yüzde %1&apos;den az fazla satır varsa kapanır)</translation>
+    </message>
+    <message>
+        <source>Decodium needs Windows 10 or later.</source>
+        <translation>Decodium için Windows 10 veya sonrası gerekir.</translation>
+    </message>
+    <message>
+        <source>This package does not contain Decodium.</source>
+        <translation>Bu pakette Decodium yok.</translation>
+    </message>
+    <message>
+        <source>For 1024x768 screens: Band Activity at full height with at least 39 lines, on the right RX frequency, DX call and locator, Tx1-Tx6 and the essential buttons. Spectrum, Multi Answer and the other commands are in the ☰ menu or in their own windows</source>
+        <translation>1024x768 ekranlar için: en az 39 satırla tam yükseklikte Bant Aktivitesi, sağda RX frekansı, DX çağrısı ve lokatörü, Tx1-Tx6 ve temel düğmeler. Spektrum, Multi Answer ve diğer komutlar ☰ menüsünde veya kendi pencerelerinde</translation>
+    </message>
+    <message>
+        <source>Tune, Decode, Erase, Hold Tx Freq and Generate standard messages</source>
+        <translation>Tune, Kod Çöz, Temizle, TX Frek. Sabit ve Std Mesaj Oluştur</translation>
+    </message>
+    <message>
+        <source>DX</source>
+        <translation>DX</translation>
+    </message>
+    <message>
+        <source>Double click a decode to turn the antenna to its azimuth. Opens Settings › Extras › Rotator.</source>
+        <translation>Bir çözüme çift tıklayınca anten onun azimutuna döner. Ayarlar › Çeşitli › Rotor bölümünü açar.</translation>
+    </message>
+    <message>
+        <source>The rotator (protocol, address, port, HOT A/B) is set in Settings › Extras › Rotator.</source>
+        <translation>Rotor (protokol, adres, port, HOT A/B) Ayarlar › Çeşitli › Rotor bölümünde ayarlanır.</translation>
+    </message>
+    <message>
+        <source>Rotator settings…</source>
+        <translation>Rotor ayarları…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -21697,6 +23214,10 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>Free split: the rig is only the PTT. Settings › Radio: Rig “None” and PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”. The program sends no TX frequency: tune the rig by hand so that it transmits on the uplink %1 MHz at the dial (rig dial = uplink minus the up-converter oscillator, e.g. 2400.040 − 1968 = 432.040 MHz). The frequency shown is the downlink: “OK and go to RX frequency” puts it on %2 MHz. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; transmission is refused only if the uplink falls outside the transponder.</source>
         <translation>Serbest split: telsiz yalnızca PTT'dir. Ayarlar › Telsiz: Telsiz “Yok” ve telsizin COM portunda PTT DTR veya RTS (ya da VOX), Split Çalışma “Yok”. Program TX frekansı göndermez: telsizi kadranda uplink %1 MHz'te yayın yapacak şekilde elle ayarlayın (telsiz kadranı = uplink eksi yukarı çevirici osilatörü, ör. 2400.040 − 1968 = 432.040 MHz). Gösterilen frekans downlink'tir: “OK ve RX frekansına git” onu %2 MHz'e koyar. QSO, downlink FREQ_RX/BAND_RX'te olmak üzere uplink'te (FREQ/BAND) loglanır; yayın yalnızca uplink transponderin dışına düşerse reddedilir.</translation>
     </message>
+    <message>
+        <source>JT65: maximum decodes per period</source>
+        <translation>JT65: periyot başına en çok çözüm</translation>
+    </message>
 </context>
 <context>
     <name>NbmIc7300Checkup</name>
@@ -22043,6 +23564,14 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>(CQRLOG must be open, or export to ADIF and import the .adi instead.)</source>
         <translation>(CQRLOG açık olmalı ya da ADIF&apos;e dışa aktarıp .adi dosyasını içe aktarın.)</translation>
     </message>
+    <message>
+        <source>Import stopped because NBMODES is closing: nothing was written.</source>
+        <translation>NBMODES kapandığı için içe aktarma durduruldu: hiçbir şey yazılmadı.</translation>
+    </message>
+    <message>
+        <source>The NBMODES log is in use by another program: nothing was written, try again.</source>
+        <translation>NBMODES logu başka bir program tarafından kullanılıyor: hiçbir şey yazılmadı, tekrar deneyin.</translation>
+    </message>
 </context>
 <context>
     <name>NbmTheme</name>
@@ -22088,6 +23617,10 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <location filename="../Network/NetworkAccessManager.cpp" line="38"/>
         <source>Network SSL/TLS Errors</source>
         <translation>Ağ SSL/TLS Hataları</translation>
+    </message>
+    <message>
+        <source>This request was not made. After &quot;Ignore&quot; the next ones go through: if you asked for it yourself, repeat it.</source>
+        <translation>Bu istek yapılmadı. &quot;Yoksay&quot;dan sonra sıradakiler geçer: kendiniz istediyseniz tekrarlayın.</translation>
     </message>
 </context>
 <context>
@@ -22278,6 +23811,8 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <location filename="../widgets/NbmGpu.cpp" line="237"/>
         <source>drawn by the CPU: less than 3 GB of RAM</source>
         <translation>CPU ile çiziliyor: 3 GB&apos;tan az RAM</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmGpu.cpp" line="229"/>
         <source>drawn by the CPU: less than 6 GB of RAM</source>
         <translation>CPU ile çiziliyor: 6 GB&apos;tan az RAM</translation>
@@ -22624,6 +24159,10 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <source>DXCC not confirmed on LoTW</source>
         <translation>DXCC LoTW'de onaylanmadı</translation>
+    </message>
+    <message>
+        <source>drawn by the CPU (Auto on macOS)</source>
+        <translation>CPU çiziyor (macOS&apos;ta Otomatik)</translation>
     </message>
 </context>
 <context>
@@ -23982,6 +25521,14 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <source>TCI failed to disable split</source>
         <translation>TCI split&apos;i devre dışı bırakamadı</translation>
     </message>
+    <message>
+        <source>The TCI server at %1 accepts the connection and closes it at once: check the TCI port in ExpertSDR/Thetis, or whether another program is using it</source>
+        <translation>%1 adresindeki TCI sunucusu bağlantıyı kabul edip hemen kapatıyor: ExpertSDR/Thetis&apos;teki TCI portunu veya başka bir programın kullanıp kullanmadığını kontrol edin</translation>
+    </message>
+    <message>
+        <source>TCI: the SDR program could not be started (press Start/Power in ExpertSDR/Thetis)</source>
+        <translation>TCI: SDR programı başlatılamadı (ExpertSDR/Thetis&apos;te Start/Power&apos;a basın)</translation>
+    </message>
 </context>
 <context>
     <name>TransceiverBase</name>
@@ -23990,6 +25537,10 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <source>Unexpected rig error</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
         <translation>Beklenmeyen cihaz hatası</translation>
+    </message>
+    <message>
+        <source>satellite mode is on but there is no transmit frequency</source>
+        <translation>uydu modu açık ama gönderim frekansı yok</translation>
     </message>
 </context>
 <context>
@@ -24469,6 +26020,46 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <source>Scale spectrum by median value.</source>
         <translation>Spektrumu ortanca değere göre ölçekle.</translation>
     </message>
+    <message>
+        <source>JTTY: a click on a callsign label also sets the Tx frequency to that signal</source>
+        <translation>JTTY: çağrı etiketine tıklamak TX frekansını da o sinyale ayarlar</translation>
+    </message>
+    <message>
+        <source>Tx on call</source>
+        <translation>TX çağrıda</translation>
+    </message>
+    <message>
+        <source>Lines and time</source>
+        <translation>Çizgiler ve zaman</translation>
+    </message>
+    <message>
+        <source>RX and TX lines on the waterfall, and where to write the time. Also with a right-click on this bar and in ☰ › View.</source>
+        <translation>Şelaledeki RX ve TX çizgileri ve zamanın yazılacağı yer. Bu çubuğa sağ tıklayarak ve ☰ › Görünüm&apos;den de.</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: full height</source>
+        <translation>RX ve TX çizgileri: tam yükseklik</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: only at the top</source>
+        <translation>RX ve TX çizgileri: yalnızca üstte</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: none, no labels either</source>
+        <translation>RX ve TX çizgileri: yok, etiket de yok</translation>
+    </message>
+    <message>
+        <source>Time: on the left</source>
+        <translation>Zaman: solda</translation>
+    </message>
+    <message>
+        <source>Time: on the right</source>
+        <translation>Zaman: sağda</translation>
+    </message>
+    <message>
+        <source>Time: none</source>
+        <translation>Zaman: yok</translation>
+    </message>
 </context>
 <context>
     <name>WorkedBefore</name>
@@ -24653,6 +26244,14 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <source>Contact made with another callsign (log filter)</source>
         <translation>Başka bir çağrı işaretiyle yapılmış QSO (log filtresi)</translation>
     </message>
+    <message>
+        <source>Not enough memory to read the log: the contacts already loaded stay in use, new attempt in %1 min.</source>
+        <translation>Logu okumak için bellek yetersiz: yüklenmiş QSO&apos;lar kullanılmaya devam eder, %1 dk sonra yeni deneme.</translation>
+    </message>
+    <message>
+        <source>Not enough memory to read the log: new attempt in %1 min.</source>
+        <translation>Logu okumak için bellek yetersiz: %1 dk sonra yeni deneme.</translation>
+    </message>
 </context>
 <context>
     <name>configuration_dialog</name>
@@ -24678,8 +26277,8 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>Değişiklikler NBMODES yeniden başlatıldıktan sonra geçerli olur. Bu kopyadaki tüm istasyon yapılandırmaları için ortaktır.</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>Değişiklikler NBMODES yeniden başlatıldıktan sonra geçerli olur. Bu kopyadaki tüm profiller için ortaktır.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="20"/>
@@ -25050,8 +26649,8 @@ diğer kullanıcıları etkilemez.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Çıkışta DX Çağrı İşareti ve DX Lokatör saklanmaz: bir sonraki açılışta boş olurlar. Yapılandırma değiştirmek programı yeniden başlatır, bu yüzden o zaman da boşaltılırlar.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Çıkışta DX Çağrı İşareti ve DX Lokatör saklanmaz: bir sonraki açılışta boş olurlar. Kendi telsizi, sesi ve ayarları olan bir profile geçmek pencereyi yeniden açar, bu yüzden o zaman da boşaltılırlar.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -27648,8 +29247,8 @@ Ekleme ve silme seçenekleri için sağ tıklayın.</translation>
         <translation>Kapanışta telsizi kapat</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching configuration or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NBMODES'i kapatıp çıkışı onayladığınızda telsizi CAT üzerinden kapat. Asla yayın sırasında veya TX etkinken, bir CAT hatası veya çökme sonrasında, CAT yeniden başlarken, yapılandırma değiştirilirken veya güncellenirken, ya da NBMODES telsizi paylaşırken (Rigctl veya TCI sunucusu). Seri veya USB porttaki Hamlib ve yerel CAT; TCI veya ağ telsizleri değil. Varsayılan olarak kapalı.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NBMODES&apos;i kapatıp çıkışı onayladığınızda telsizi CAT üzerinden kapat. Asla yayın sırasında veya TX etkinken, bir CAT hatası veya çökme sonrasında, CAT yeniden başlarken, profil değiştirilirken veya güncellenirken, ya da NBMODES telsizi paylaşırken (Rigctl veya TCI sunucusu). Seri veya USB porttaki Hamlib ve yerel CAT; TCI veya ağ telsizleri değil. Varsayılan olarak kapalı.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="2860"/>
@@ -27665,6 +29264,14 @@ Ekleme ve silme seçenekleri için sağ tıklayın.</translation>
         <location filename="../Configuration.ui" line="1"/>
         <source>Free text phrases (as today, menu of the Tx lines)</source>
         <translation>Serbest metin ifadeleri (bugünkü gibi, Tx satırlarının menüsü)</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Log the receive dial frequency (for example 144.174 MHz) instead of dial + TX audio frequency (144.176 MHz). The same value goes to the ADIF log, UDP and the online logs. Satellite and crossband QSOs keep their uplink and downlink frequencies.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ayar frekansı + TX ses frekansı (144.176 MHz) yerine alıcı ayar frekansını (örneğin 144.174 MHz) logla. Aynı değer ADIF loguna, UDP&apos;ye ve çevrimiçi loglara gider. Uydu ve çapraz bant QSO&apos;ları uplink ve downlink frekanslarını korur.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Log the dial frequency (without audio)</source>
+        <translation>Ayar frekansını logla (sessiz)</translation>
     </message>
 </context>
 <context>
@@ -27842,6 +29449,42 @@ The damaged file is kept as:
 
 Bozuk dosya şu adla saklandı:
 %1</translation>
+    </message>
+    <message>
+        <source>The decoder of the previous session is still running</source>
+        <translation>Önceki oturumun çözücüsü hâlâ çalışıyor</translation>
+    </message>
+    <message>
+        <source>NBMODES closed without stopping it. Wait a minute and start NBMODES again. If it happens again, restart the computer.</source>
+        <translation>NBMODES onu durdurmadan kapandı. Bir dakika bekleyip NBMODES&apos;i yeniden başlatın. Yine olursa bilgisayarı yeniden başlatın.</translation>
+    </message>
+    <message>
+        <source>%1 is still closing: it may be saving its files or finishing a QSO import.</source>
+        <translation>%1 hâlâ kapanıyor: dosyalarını kaydediyor veya bir QSO içe aktarımını bitiriyor olabilir.</translation>
+    </message>
+    <message>
+        <source>Wait a minute, then start it again. Closing it by force now could leave the log half written.</source>
+        <translation>Bir dakika bekleyip yeniden başlatın. Şimdi zorla kapatmak logu yarım bırakabilir.</translation>
+    </message>
+    <message>
+        <source>«Close the stuck copy and start normally» closes it and starts with your usual settings.</source>
+        <translation>«Takılan kopyayı kapat ve normal başlat» onu kapatır ve her zamanki ayarlarınızla başlatır.</translation>
+    </message>
+    <message>
+        <source>The stuck copy could not be closed. Restart the computer, then start %1 again.</source>
+        <translation>Takılan kopya kapatılamadı. Bilgisayarı yeniden başlatın, sonra %1&apos;i tekrar başlatın.</translation>
+    </message>
+    <message>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, end %1 (process %2) in Task Manager and start %3 again.</source>
+        <translation>Zaten açık kopyanın penceresini görmüyorsanız bir dakika bekleyin: hâlâ başlıyor olabilir. Bir şey görünmezse bu iletiyi kapatın, Görev Yöneticisi&apos;nde %1&apos;i (işlem %2) sonlandırın ve %3&apos;ü yeniden başlatın.</translation>
+    </message>
+    <message>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, press Option-Command-Esc, choose %1 in the list, click Force Quit and start it again.</source>
+        <translation>Zaten açık kopyanın penceresini görmüyorsanız bir dakika bekleyin: hâlâ başlıyor olabilir. Bir şey görünmezse bu iletiyi kapatın, Option-Command-Esc&apos;ye basın, listeden %1&apos;i seçin, Zorla Çık&apos;a tıklayın ve yeniden başlatın.</translation>
+    </message>
+    <message>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, close process %1 (system monitor, or kill -9 %1) and start %2 again.</source>
+        <translation>Zaten açık kopyanın penceresini görmüyorsanız bir dakika bekleyin: hâlâ başlıyor olabilir. Bir şey görünmezse bu iletiyi kapatın, %1 işlemini kapatın (sistem izleyici veya kill -9 %1) ve %2&apos;yi yeniden başlatın.</translation>
     </message>
 </context>
 <context>
@@ -28091,6 +29734,18 @@ Bozuk dosya şu adla saklandı:
         <source>Trusted for this session: %1</source>
         <translation>Bu oturumda güvenilen: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Bypass açıkken, bekletilen bir kod çözümü [BYP] işaretiyle hemen gösterilir.</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>Yalnızca şundan zayıf AP çözümlerini beklet</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Zayıf onaylanmamış AP çözümlerini beklet</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -28171,6 +29826,10 @@ Bozuk dosya şu adla saklandı:
         <location filename="../widgets/NbmCall3.cpp" line="332"/>
         <source>%1 callsigns — %2. The previous one is in CALL3.bak.</source>
         <translation>%1 çağrı işareti — %2. Önceki dosya CALL3.bak içinde.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read now, perhaps another program is using it. Nothing was changed: it will be tried again later.</source>
+        <translation>%1 şu anda okunamıyor, belki başka bir program kullanıyor. Hiçbir şey değiştirilmedi: daha sonra yeniden denenecek.</translation>
     </message>
 </context>
 <context>
@@ -28365,8 +30024,8 @@ Bozuk dosya şu adla saklandı:
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>sunucu tarafından kapatıldı: bu cluster&apos;da başka bir program %1 kullanıyor olabilir (bir SSID kullanın, ör. %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>sunucu tarafından kapatıldı: bu cluster&apos;da başka bir program %1 kullanıyor olabilir (bir SSID kullanın, ör. %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -28416,6 +30075,30 @@ Bozuk dosya şu adla saklandı:
     <message>
         <source>(not sent: not logged in)</source>
         <translation>(gönderilmedi: oturum açılmadı)</translation>
+    </message>
+    <message>
+        <source>closed by the server</source>
+        <translation>sunucu kapattı</translation>
+    </message>
+    <message>
+        <source>not answering</source>
+        <translation>yanıt vermiyor</translation>
+    </message>
+    <message>
+        <source>not answering (connected, but the server stays silent)</source>
+        <translation>yanıt vermiyor (bağlı, ama sunucu sessiz)</translation>
+    </message>
+    <message>
+        <source>the server refuses the connection: try another cluster</source>
+        <translation>sunucu bağlantıyı reddediyor: başka bir cluster deneyin</translation>
+    </message>
+    <message>
+        <source>connection lost: no data from the server</source>
+        <translation>bağlantı koptu: sunucudan veri yok</translation>
+    </message>
+    <message>
+        <source>%1 is not answering: using the backup server %2</source>
+        <translation>%1 yanıt vermiyor: yedek sunucu %2 kullanılıyor</translation>
     </message>
 </context>
 <context>
@@ -28693,8 +30376,8 @@ Bozuk dosya şu adla saklandı:
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>Logda LoTW onayı yok. Raporunuzu LoTW&apos;den indirin (lotwreport.adi, QSL ayrıntılarıyla) ve Ayarlar › Renkler › Geçmiş kaynakları… bölümüne ekleyin: onaylar QSO&apos;lar iki kez sayılmadan oradan okunur.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>Logda LoTW onayı yok. Raporunuzu LoTW&apos;den indirin (lotwreport.adi, QSL ayrıntılarıyla) ve Ayarlar › Log ve LoTW › Geçmiş kaynakları… bölümüne ekleyin: onaylar QSO&apos;lar iki kez sayılmadan oradan okunur.</translation>
     </message>
 </context>
 <context>
@@ -29016,6 +30699,10 @@ PTT, CAT üzerinden yapılır.</translation>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="143"/>
         <source>(saved in the system keychain)</source>
         <translation>(sistem anahtarlığında kayıtlı)</translation>
+    </message>
+    <message>
+        <source>On the radio set the modulation input of the DATA mode in use to LAN (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD, factory setting ACC), otherwise it transmits without audio.</source>
+        <translation>Telsizde, kullanılan DATA modunun modülasyon girişini LAN olarak ayarlayın (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD, fabrika ayarı ACC); aksi halde telsiz ses olmadan gönderir.</translation>
     </message>
 </context>
 <context>
@@ -30401,6 +32088,32 @@ Geçerli bir tarih değilse kırmızı gösterilir: bu durumda hiçbir şey filt
     <message>
         <source>Last 4 passes of each station: +3 dB or more is rising, -3 dB or less is fading. Only inside the same group: «answer now» and QSOs half done still come first. Not with «order of arrival».</source>
         <translation>Her istasyonun son 4 geçişi: +3 dB veya fazlası yükseliyor, -3 dB veya azı zayıflıyor. Yalnızca aynı grup içinde: “şimdi cevap ver” ve yarım kalan QSO'lar yine önce gelir. “Geliş sırası” ile değil.</translation>
+    </message>
+    <message>
+        <source>Multi Answer log</source>
+        <translation>Multi Answer logu</translation>
+    </message>
+    <message>
+        <source>Log Multi Answer QSOs automatically, without the Log QSO window</source>
+        <translation>Multi Answer QSO&apos;larını QSO Logla penceresi olmadan otomatik logla</translation>
+    </message>
+    <message>
+        <source>Each QSO goes into the log when it ends (RR73/73), even with «Prompt me to log QSO» on. A QSO already logged in the last 10 minutes (same call, band and mode) is not logged twice.</source>
+        <translation>Her QSO bittiğinde (RR73/73) loga girer, «QSO&apos;yu loglamamı sor» açık olsa bile. Son 10 dakikada loglanmış bir QSO (aynı çağrı, bant ve mod) iki kez loglanmaz.</translation>
+    </message>
+    <message>
+        <source>together with the main log</source>
+        <translation>ana logla birlikte</translation>
+    </message>
+    <message>
+        <source>separate ADIF file</source>
+        <translation>ayrı ADIF dosyası</translation>
+    </message>
+    <message>
+        <source>Together: Multi Answer QSOs go into the main log, UDP and the online logs as usual.
+Separate: they go only into an ADIF file of their own, one per Multi Answer session (folder MultiAnswer next to the log); not into the main log, UDP, N1MM, Club Log, QRZ, Cloudlog or eQSL. They still count as worked. When you switch Multi Answer off the program shows where the file is.</source>
+        <translation>Birlikte: Multi Answer QSO&apos;ları her zamanki gibi ana loga, UDP&apos;ye ve çevrimiçi loglara gider.
+Ayrı: yalnızca kendi ADIF dosyasına gider, her Multi Answer oturumu için bir tane (logun yanındaki MultiAnswer klasörü); ana loga, UDP&apos;ye, N1MM, Club Log, QRZ, Cloudlog veya eQSL&apos;e gitmez. Yine de çalışılmış sayılır. Multi Answer&apos;ı kapatınca program dosyanın yerini gösterir.</translation>
     </message>
 </context>
 <context>
@@ -31845,6 +33558,78 @@ Geçerli bir tarih değilse kırmızı gösterilir: bu durumda hiçbir şey filt
         <source>sdrplay_api_Init: stream not started</source>
         <translation>sdrplay_api_Init: akış başlatılmadı</translation>
     </message>
+    <message>
+        <source>Windows does not see the IC-7610 on the [USB 2] port: turn the radio on and connect its [USB 2] port directly to a USB 3 port of the PC, without a hub.</source>
+        <translation>Windows, IC-7610&apos;u [USB 2] portunda görmüyor: telsizi açın ve [USB 2] portunu, çoklayıcı kullanmadan doğrudan PC&apos;nin bir USB 3 portuna bağlayın.</translation>
+    </message>
+    <message>
+        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
+        <translation>Windows, IC-7610&apos;u [USB 2] portunda görüyor ancak sürücüsü yok. Telsizi kapatın, [USB 2] kablosunu çıkarın, Icom USB I/Q paketini kurun (NBMODES&apos;in drivers\icom-ic7610-usb-iq klasöründeki setup64.exe veya 32 bit Windows&apos;ta setup32.exe), kabloyu yeniden takın ve telsizi açın.</translation>
+    </message>
+    <message>
+        <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>FTDI D3XX kitaplığı bulunamadı: bu sistem için olanı FTDI sitesinden (D3XX Drivers sayfası) indirip %1 dosyasını /usr/local/lib içine kopyalayın veya yolunu SDR alış kaynağının Dosya veya DLL alanında belirtin.</translation>
+    </message>
+    <message>
+        <source>close HDSDR or any other program that uses the I/Q of the IC-7610.</source>
+        <translation>HDSDR&apos;yi veya IC-7610&apos;un I/Q verisini kullanan diğer programları kapatın.</translation>
+    </message>
+    <message>
+        <source>the radio answered NG.</source>
+        <translation>telsiz NG yanıtını verdi.</translation>
+    </message>
+    <message>
+        <source>no answer; the IC-7610 needs firmware 1.20 or later.</source>
+        <translation>yanıt yok; IC-7610 için 1.20 veya daha yeni bir aygıt yazılımı gerekir.</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q has stopped (radio off or USB cable unplugged?). NBMODES tries again every 5 seconds.</source>
+        <translation>IC-7610: I/Q durdu (telsiz kapalı mı, yoksa USB kablosu mu çıktı?). NBMODES her 5 saniyede bir yeniden dener.</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q is back.</source>
+        <translation>IC-7610: I/Q geri geldi.</translation>
+    </message>
+    <message>
+        <source>the ExtIO DLL is still busy: close the other source that uses it, or restart NBMODES</source>
+        <translation>ExtIO DLL hâlâ meşgul: onu kullanan diğer kaynağı kapatın veya NBMODES&apos;i yeniden başlatın</translation>
+    </message>
+    <message>
+        <source>the receiver does not answer: close the other programs that use it, or restart NBMODES</source>
+        <translation>alıcı yanıt vermiyor: onu kullanan diğer programları kapatın veya NBMODES&apos;i yeniden başlatın</translation>
+    </message>
+    <message>
+        <source>the ExtIO DLL does not answer (%1)</source>
+        <translation>ExtIO DLL yanıt vermiyor (%1)</translation>
+    </message>
+    <message>
+        <source>the 32-bit bridge for ExtIO DLLs is from another NBMODES version: install NBMODES again</source>
+        <translation>ExtIO DLL&apos;leri için 32 bit köprü başka bir NBMODES sürümünden: NBMODES&apos;i yeniden kurun</translation>
+    </message>
+    <message>
+        <source>another DLL that it needs is missing (often the Visual C++ runtime)</source>
+        <translation>ihtiyaç duyduğu başka bir DLL eksik (çoğunlukla Visual C++ çalışma zamanı)</translation>
+    </message>
+    <message>
+        <source>the ExtIO DLL stopped the I/Q stream: start it again from its window, or reopen the SDR source</source>
+        <translation>ExtIO DLL I/Q akışını durdurdu: kendi penceresinden yeniden başlatın veya SDR kaynağını yeniden açın</translation>
+    </message>
+    <message>
+        <source>the SDRplay receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>SDRplay alıcısı çıkarıldı veya durdu: USB kablosunu kontrol edin, sonra SDR kaynağını yeniden açın</translation>
+    </message>
+    <message>
+        <source>the 32-bit bridge for ExtIO DLLs is missing (%1): install NBMODES again</source>
+        <translation>ExtIO DLL&apos;leri için 32 bit köprü eksik (%1): NBMODES&apos;i yeniden kurun</translation>
+    </message>
+    <message>
+        <source>the 32-bit bridge for ExtIO DLLs did not start: %1</source>
+        <translation>ExtIO DLL&apos;leri için 32 bit köprü başlamadı: %1</translation>
+    </message>
+    <message>
+        <source>the ExtIO DLL stopped working (error 0x%1): reopen the SDR source to try again</source>
+        <translation>ExtIO DLL çalışmayı durdurdu (hata 0x%1): yeniden denemek için SDR kaynağını açın</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -32514,6 +34299,38 @@ Tamam&apos;a bastığınızda telsiz yeniden bağlanır: göndermeden önce PTT&
         <source>Message filters</source>
         <translation>Mesaj filtreleri</translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (ülke cty.dat&apos;ta bulunamadı)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat okunmadı)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, yalnızca WAE: Filtreler DXCC ülkesini kullanır)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>Filtreler kapalı ve başka filtreler ayarlanmış: Filtreler&apos;i elle açın</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>filtre JTDX&apos;te kapalı, kopyalanmayan girdiler: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>yoksayılanlar listesinde zaten çağrı işaretleri var (%1): “Gizle › yoksayılanlar listesi” seçeneğini elle açın</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES bu modu desteklemiyor)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES, MSK144&apos;ü her zaman %2 Hz ile başlatır)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -32976,6 +34793,26 @@ Costantino IC8TEM tarafından</translation>
         <source>mode</source>
         <translation>mod</translation>
     </message>
+    <message>
+        <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
+        <translation>IC-7610 ile merkez telsizin Main bandıdır ve örnekleme hızı sabittir: telsizi kanalların yakınına ayarlayın veya kanalları listeden çıkarın.</translation>
+    </message>
+    <message>
+        <source>Source: %1</source>
+        <translation>Kaynak: %1</translation>
+    </message>
+    <message>
+        <source>FT2 calling frequencies (dial, USB). No IARU band plan lists them yet: they are the defaults of Decodium (IU8LMC) and MSHV (LZ2HV). 40 m has two in use, 7.052 and 7.062</source>
+        <translation>FT2 çağrı frekansları (ayar, USB). Henüz hiçbir IARU bant planında yoklar: Decodium (IU8LMC) ve MSHV (LZ2HV) varsayılanlarıdır. 40 m&apos;de ikisi kullanılıyor: 7.052 ve 7.062</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Ekle</translation>
+    </message>
+    <message>
+        <source>Adds the chosen FT2 frequency to the list, with the FT2 mode; then press Apply</source>
+        <translation>Seçilen FT2 frekansını FT2 moduyla listeye ekler; sonra Uygula&apos;ya basın</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>
@@ -33004,6 +34841,10 @@ Costantino IC8TEM tarafından</translation>
     <message>
         <source>native CAT: split on the radio is not supported, choose Split Operation &quot;Fake It&quot;</source>
         <translation>yerel CAT: telsizde split desteklenmiyor, Split Çalışma için "Taklit" seçin</translation>
+    </message>
+    <message>
+        <source>native CAT: split is on at the radio and it refuses to switch it off</source>
+        <translation>yerel CAT: telsizde split açık ve telsiz onu kapatmayı reddediyor</translation>
     </message>
 </context>
 <context>
@@ -33681,12 +35522,30 @@ Telsizi şimdi elle alışa geçirin (veya kapatın).</translation>
         <source>Preparing the support package…</source>
         <translation>Destek paketi hazırlanıyor…</translation>
     </message>
+    <message>
+        <source>memory snapshot of a crash (what the program was doing at that moment)</source>
+        <translation>çökmenin bellek görüntüsü (programın o anda ne yaptığı)</translation>
+    </message>
+    <message>
+        <source>The memory snapshot is the exception: it cannot be filtered and may contain pieces of what was in memory, passwords included.</source>
+        <translation>Bellek görüntüsü istisnadır: filtrelenemez ve parolalar dahil bellekteki parçaları içerebilir.</translation>
+    </message>
+    <message>
+        <source>Include the memory snapshot of the crash (it may contain passwords)</source>
+        <translation>Çökmenin bellek görüntüsünü ekle (parola içerebilir)</translation>
+    </message>
+    <message>
+        <source>crash report</source>
+        <translation>çökme raporu</translation>
+    </message>
 </context>
 <context>
     <name>nbm::PotaFeed</name>
     <message>
         <source>unreadable answer</source>
         <translation>okunamayan cevap</translation>
+    </message>
+    <message>
         <location filename="../widgets/NbmCall3.cpp" line="159"/>
         <source>%1: download failed</source>
         <translation>%1: non riuscito</translation>
@@ -34002,6 +35861,8 @@ Telsizi şimdi elle alışa geçirin (veya kapatın).</translation>
         <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
         <source>HamQTH access refused: %1</source>
         <translation>HamQTH erişimi reddedildi: %1</translation>
+    </message>
+    <message>
         <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
         <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
         <translation>%1: nuovo in %2 (lavorato in %3, confermato su LoTW)</translation>
@@ -34051,13 +35912,13 @@ Telsizi şimdi elle alışa geçirin (veya kapatın).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
-        <source>Configuration in use: %1</source>
-        <translation>Kullanımdaki yapılandırma: %1</translation>
+        <source>Profile in use: %1</source>
+        <translation>Kullanımdaki profil: %1</translation>
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
-        <source>Configuration asked with --config: %1 (not applied by --view-cfg)</source>
-        <translation>--config ile istenen yapılandırma: %1 (--view-cfg tarafından uygulanmaz)</translation>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>--config ile istenen profil: %1 (--view-cfg tarafından uygulanmaz)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
@@ -34189,8 +36050,8 @@ Telsizi şimdi elle alışa geçirin (veya kapatın).</translation>
     <name>NbmStationCheck</name>
     <message>
         <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
-        <source>Configuration in use</source>
-        <translation>Kullanımdaki yapılandırma</translation>
+        <source>Profile in use</source>
+        <translation>Kullanımdaki profil</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
@@ -35017,6 +36878,14 @@ Telsizi şimdi elle alışa geçirin (veya kapatın).</translation>
         <source>none</source>
         <translation>yok</translation>
     </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Menü öğeleri yan yana (yer varsa)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>Varsayılan olarak kapalı. Dosya, Görünüm, Kod Çöz ve diğerleri, normal ve JTDX görünümlerinde mavi çubukta ☰ Menü&apos;nün yanında da yer alır. Hepsi sığmazsa yalnızca ☰ Menü kalır.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsSearch</name>
@@ -35746,6 +37615,14 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
         <translation>Her 30 s'de alışveriş. Sıra: airplanes.live, sonra OpenSky.</translation>
     </message>
+    <message>
+        <source>Aircraft scatter works from 144 MHz up: no exchange on this band.</source>
+        <translation>Uçak scatter 144 MHz ve üstünde çalışır: bu bantta veri alışverişi yok.</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter is paused on QO-100: no exchange.</source>
+        <translation>Uçak scatter QO-100&apos;de duraklatıldı: veri alışverişi yok.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::HighlightDialog</name>
@@ -35871,6 +37748,10 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <source>superldpc and SD decoder: always on</source>
         <translation>superldpc ve SD çözücü: her zaman açık</translation>
     </message>
+    <message>
+        <source>Receive options</source>
+        <translation>Alış seçenekleri</translation>
+    </message>
 </context>
 <context>
     <name>NbmListen</name>
@@ -35881,6 +37762,30 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
     <message>
         <source>No effect in %1.</source>
         <translation>%1 içinde etkisi yok.</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>FT4&apos;te AP, Hızlı derinliği dışında her zaman açıktır.</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>Burada AP her zaman açıktır ve kapatılamaz.</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>JT65&apos;te AP için şunlardan biri gerekir: VHF özellikleri, B veya C alt modu, «Sh».</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>FT4&apos;te AP, Hızlı derinliğinde ve Fox veya Hound&apos;da kapalıdır.</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>Burada AP kapalıdır ve açılamaz.</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>%1 için AP anahtarı yok.</translation>
     </message>
 </context>
 <context>
@@ -37290,6 +39195,30 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <translation>Kullanımdaki profili bir onaydan sonra siler.</translation>
     </message>
     <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>İki tür profil var: yalnızca çağrı işareti ve lokatör ya da telsiz, ses ve tüm ayarlar.</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>Bu profiller yalnızca çağrı işaretini ve lokatörü hemen değiştirir: telsiz, ses ve ayarlar olduğu gibi kalır.</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>Bu profiller her şeyi değiştirir: telsiz, ses, ayarlar, çağrı işareti ve lokatör. Pencere kapanır ve birkaç saniye içinde yeniden açılır.</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>Bu profilin çağrı işaretini ve lokatörünü kullanır. Telsiz ve ses değişmez.</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>Telsiz, ses ve ayarları içeren profillerin listesi: oluşturun, yeniden adlandırın veya silin.</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>Telsizi, sesi ve tüm ayarları bu profildekilerle değiştirir. Ekrandaki çözümler kalır.</translation>
+    </message>
+    <message>
         <source>Opens the Configurations: create, copy, rename and delete them.</source>
         <translation>Yapılandırmalar'ı açar: oluşturun, kopyalayın, yeniden adlandırın ve silin.</translation>
     </message>
@@ -37561,48 +39490,53 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <source>Port, address, audio and CAT of the TCI server. If the server is on, it restarts by itself.</source>
         <translation>TCI sunucusunun portu, adresi, sesi ve CAT&apos;i. Sunucu açıksa kendiliğinden yeniden başlar.</translation>
     </message>
-</context>
-<context>
-    <name>NbmNews</name>
     <message>
-        <source>Simpler window: a single ☰ menu, profile and Mode/Band drop-downs in the blue bar, JTDX view in columns.</source>
-        <translation>Daha basit pencere: tek bir ☰ menüsü, mavi çubukta profil ve Mod/Bant açılır listeleri, sütunlu JTDX görünümü.</translation>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>Pencere hepsine yetecek kadar genişse Dosya, Görünüm, Kod Çöz ve diğerlerini ☰ Menü&apos;nün yanına da koyar.</translation>
     </message>
     <message>
-        <source>0-3000 Hz spectrum by default on new installations, but decoding always reaches at least 4000 Hz, also with the MSHV decoders.</source>
-        <translation>Yeni kurulumlarda varsayılan olarak 0-3000 Hz spektrum, ancak çözme MSHV çözücüleriyle de her zaman en az 4000 Hz'e ulaşır.</translation>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (a priori): çözücü, çağrı işaretinizi içerenler gibi olası mesajları dener.</translation>
     </message>
     <message>
-        <source>TX on the same frequency as the DX: now allowed (box on for everybody, can be turned off in Settings). With W&amp;P+ Hunt and Multi Answer the stop stays.</source>
-        <translation>DX ile aynı frekansta TX: artık izinli (kutu herkes için açık, Ayarlar'dan kapatılabilir). W&amp;P+ Hunt ve Multi Answer ile durdurma sürer.</translation>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>Zayıf AP çözümlerini 50 MHz ve üstünde de bekletir; varsayılan olarak kapalı.</translation>
     </message>
     <message>
-        <source>No more freezes with the radio: stuck CAT detected with a warning after 45 s, TCI (ExpertSDR, SunSDR) reconnecting by itself, program closing without waits.</source>
-        <translation>Telsizle artık donma yok: takılan CAT 45 s sonra uyarıyla algılanır, TCI (ExpertSDR, SunSDR) kendiliğinden yeniden bağlanır, program beklemeden kapanır.</translation>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>AP çözümlerinin hangi dB seviyesinin altında bekletileceğini de içeren alış seçeneklerini açar.</translation>
     </message>
     <message>
-        <source>If NBMODES does not respond for 60 s a warning appears with the support zip ready. The program never closes by itself.</source>
-        <translation>NBMODES 60 s yanıt vermezse hazır destek zip'iyle birlikte bir uyarı çıkar. Program kendiliğinden asla kapanmaz.</translation>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>Saatleriyle son 20 kısa bildirim: loglanan QSO&apos;lar, retler, hatalar.</translation>
     </message>
     <message>
-        <source>A second NBMODES on the same radio starts in listen-only mode: no conflicts and no transmission.</source>
-        <translation>Aynı telsizdeki ikinci bir NBMODES yalnızca dinleme modunda başlar: çakışma yok, yayın yok.</translation>
+        <source>Green RX and red TX lines along the whole waterfall or only a mark at the top. Time on the left or on the right, from the next period.</source>
+        <translation>Tüm şelale boyunca yeşil RX ve kırmızı TX çizgileri veya yalnızca üstte işaret. Zaman solda veya sağda, sonraki periyottan itibaren.</translation>
     </message>
     <message>
-        <source>Less RAM: about 80 MB less, panel history at 2000 lines on 4 GB PCs and in the 32-bit version, GPU waterfall moved to the CPU if the driver leaks memory.</source>
-        <translation>Daha az RAM: yaklaşık 80 MB daha az, 4 GB'lık bilgisayarlarda ve 32 bit sürümde panel geçmişi 2000 satır, sürücü bellek sızdırırsa GPU şelalesi CPU'ya alınır.</translation>
+        <source>Free typing from the keyboard, as in RTTY: you transmit whenever you want, no timed periods. If locked, unlock it in Settings › General.</source>
+        <translation>RTTY&apos;deki gibi klavyeden serbest yazma: istediğiniz zaman gönderirsiniz, zamanlı periyot yok. Kilitliyse Ayarlar › Genel&apos;den açın.</translation>
     </message>
     <message>
-        <source>Fast CALL3: the callsign list loads in under half a second instead of 7 and is saved every hour. Late &quot;(L)&quot; decodes from two open NBMODES no longer mix.</source>
-        <translation>Hızlı CALL3: çağrı işareti listesi 7 yerine yarım saniyeden kısa sürede yüklenir ve her saat kaydedilir. Açık iki NBMODES'un geç “(L)” çözmeleri artık karışmaz.</translation>
+        <source>Q65 only: searches the band in many narrow windows, to hear more weak callers in the Pile-up. It stops in time for your answer.</source>
+        <translation>Yalnızca Q65: Pile-up&apos;ta daha çok zayıf istasyon duymak için bandı çok sayıda dar pencerede arar. Yanıtınıza yetişecek şekilde durur.</translation>
     </message>
     <message>
-        <source>Better JTDX import: light and dark colours, Wanted lists, sound alerts and filters.</source>
-        <translation>Daha iyi JTDX içe aktarma: açık ve koyu renkler, Wanted listeleri, sesli uyarılar ve filtreler.</translation>
+        <source>Next passes of the RS-44 satellite, orbital data for the Doppler correction, and who receives: SDR or radio.</source>
+        <translation>RS-44 uydusunun sonraki geçişleri, Doppler düzeltmesi için yörünge verisi ve kimin aldığı: SDR veya telsiz.</translation>
     </message>
     <message>
-        <source>Updated manual in Italian, English and 19 more languages.</source>
-        <translation>İtalyanca, İngilizce ve 19 dilde daha güncellenmiş kılavuz.</translation>
+        <source>Decodes the whole moonbounce segment at once: choose the SDR and the band, then MAP65 or QMAP opens already set.</source>
+        <translation>Tüm EME dilimini bir kerede çözer: SDR ve bandı seçin, MAP65 veya QMAP ayarlı olarak açılır.</translation>
+    </message>
+    <message>
+        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
+        <translation>Daha önce çalışılanlar için başka bir programın logunu kullanır: dosya yalnızca okunur, hiçbir şey kopyalanmaz.</translation>
+    </message>
+    <message>
+        <source>Third engine of the late phase. Automatic: off for this session if after 10 periods it finds less than 3% more lines.</source>
+        <translation>Geç aşamanın üçüncü motoru. Otomatik: 10 periyottan sonra yüzde 3&apos;ten az fazla satır bulursa bu oturumda kapanır.</translation>
     </message>
 </context>
 <context>
@@ -38279,8 +40213,8 @@ Değişiklik Ayarlar'da Tamam'a bastığınızda kaydedilir; İptal her şeyi ol
         <translation>Geç aşama: MSHV motoru</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Mshv)</source>
-        <translation>yalnızca ayar dosyasında (NBM/Late/Mshv)</translation>
+        <source>Settings › Advanced</source>
+        <translation>Ayarlar › Gelişmiş</translation>
     </message>
     <message>
         <source>every period, only with the late phase on</source>
@@ -38295,8 +40229,8 @@ Değişiklik Ayarlar'da Tamam'a bastığınızda kaydedilir; İptal her şeyi ol
         <translation>Geç aşama: Decodium motoru</translation>
     </message>
     <message>
-        <source>only in the settings file (NBM/Late/Decodium)</source>
-        <translation>yalnızca ayar dosyasında (NBM/Late/Decodium)</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
+        <translation>Ayarlar › Gelişmiş; ☰ › Kod Çöz › Decodium engine (SuperLDPC)</translation>
     </message>
     <message>
         <source>every period, only with the late phase on and Windows 10 or later</source>
@@ -38423,8 +40357,8 @@ Değişiklik Ayarlar'da Tamam'a bastığınızda kaydedilir; İptal her şeyi ol
         <translation>FSK441: 2. çözücü (N)</translation>
     </message>
     <message>
-        <source>Settings › General; ☰ › Decoding › Meteor scatter</source>
-        <translation>Ayarlar › Genel; ☰ › Kod Çöz › Meteor scatter</translation>
+        <source>Settings › Advanced; ☰ › Decoding › Meteor scatter</source>
+        <translation>Ayarlar › Gelişmiş; ☰ › Kod Çöz › Meteor scatter</translation>
     </message>
     <message>
         <source>FSK441 only, every period</source>
@@ -38741,6 +40675,566 @@ Değişiklik Ayarlar'da Tamam'a bastığınızda kaydedilir; İptal her şeyi ol
     <message>
         <source>Recommended on an old PC: an antivirus or a browser no longer makes the decodes late.</source>
         <translation>Eski bir PC'de önerilir: bir antivirüs veya tarayıcı artık çözümleri geciktirmez.</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 açık ve kapalı (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC dengelemesi (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>FT8 aday azaltma (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › Kod Çöz › PC gücü › FT8 aday azaltma (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>Kod çözücüyü PC&apos;nin gücüne uyarla</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › Kod Çöz › AP ve birkaç periyodun ortalaması</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>AP&apos;yi etkinleştir</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › Kod Çöz › Kayma kurtarma (144 MHz&apos;den itibaren)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>FT8/FT4 geç aşama</translation>
+    </message>
+    <message>
+        <source>Q65 multiple FTOL (narrow windows)</source>
+        <translation>Q65 çoklu FTOL (dar pencereler)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: it stops after 1-3 s when you may transmit, after 4-12 s when only listening</source>
+        <translation>Yalnızca Q65, her periyotta: gönderebiliyorsanız 1-3 sn sonra, yalnızca dinliyorsanız 4-12 sn sonra durur</translation>
+    </message>
+    <message>
+        <source>On a slow PC the last windows are skipped: they never delay your answer.</source>
+        <translation>Yavaş PC&apos;de son pencereler atlanır: yanıtınızı asla geciktirmezler.</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
+        <translation>☰ › Araçlar › SDR&apos;den MAP65 / QMAP…</translation>
+    </message>
+    <message>
+        <source>while MAP65 or QMAP is open</source>
+        <translation>MAP65 veya QMAP açıkken</translation>
+    </message>
+    <message>
+        <source>every 30 s, only from 144 MHz up and not on QO-100</source>
+        <translation>30 sn&apos;de bir, yalnızca 144 MHz ve üstünde, QO-100&apos;de değil</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>Tıklama: son bildirimler</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>Son bildirimler</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>UTC saati. En yenisi üsttedir; reddedilen veya başarısız olanlar kırmızıdır.</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>Henüz bildirim yok.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::OtherAdifDialog</name>
+    <message>
+        <source>ADIF file of the other program</source>
+        <translation>Diğer programın ADIF dosyası</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>Dosya seç…</translation>
+    </message>
+    <message>
+        <source>This is the NBMODES log: it is already used.</source>
+        <translation>Bu NBMODES logu: zaten kullanılıyor.</translation>
+    </message>
+    <message>
+        <source>ADIF of another program</source>
+        <translation>Başka programın ADIF&apos;i</translation>
+    </message>
+    <message>
+        <source>The NBMODES log is still empty. Do you already have your QSOs in WSJT-X, JTDX, MSHV or in your station log?</source>
+        <translation>NBMODES logu hâlâ boş. QSO&apos;larınız WSJT-X, JTDX, MSHV veya istasyon logunuzda zaten var mı?</translation>
+    </message>
+    <message>
+        <source>NBMODES can also use that ADIF file for &quot;worked before&quot;, for the colours, for new DXCC and grids, for the filters, for Multi Answer and for the hunt.</source>
+        <translation>NBMODES bu ADIF dosyasını &quot;daha önce çalışıldı&quot;, renkler, yeni DXCC ve lokatörler, filtreler, Multi Answer ve av için de kullanabilir.</translation>
+    </message>
+    <message>
+        <source>Use it: the file is only read, never changed. New QSOs go only into the NBMODES log, and the QSOs of this file are never sent to Club Log, eQSL, LoTW or other services.
+Import it: its QSOs are copied once into the NBMODES log, without duplicates.</source>
+        <translation>Kullan: dosya yalnızca okunur, asla değiştirilmez. Yeni QSO&apos;lar sadece NBMODES loguna gider, bu dosyadaki QSO&apos;lar Club Log, eQSL, LoTW veya başka hizmetlere asla gönderilmez.
+İçe aktar: QSO&apos;ları bir kez, yinelenmeden NBMODES loguna kopyalanır.</translation>
+    </message>
+    <message>
+        <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>
+        <translation>Bu soru yalnızca bir kez sorulur. Dosya › Log ve Ayarlar › Log ve LoTW&apos;de yeniden bulursunuz.</translation>
+    </message>
+    <message>
+        <source>Use it</source>
+        <translation>Kullan</translation>
+    </message>
+    <message>
+        <source>Import it</source>
+        <translation>İçe aktar</translation>
+    </message>
+    <message>
+        <source>No, thanks</source>
+        <translation>Hayır, teşekkürler</translation>
+    </message>
+    <message>
+        <source>Do not use it any more</source>
+        <translation>Artık kullanma</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Kapat</translation>
+    </message>
+    <message>
+        <source>ADIF (*.adi *.adif);;All files (*)</source>
+        <translation>ADIF (*.adi *.adif);;Tüm dosyalar (*)</translation>
+    </message>
+    <message>
+        <source>No log of another program found on this computer: choose the ADIF file.</source>
+        <translation>Bu bilgisayarda başka bir programın logu bulunamadı: ADIF dosyasını seçin.</translation>
+    </message>
+    <message>
+        <source>The file is not there now. NBMODES reads it as soon as it comes back.</source>
+        <translation>Dosya şu an yerinde yok. NBMODES geri gelir gelmez okur.</translation>
+    </message>
+    <message>
+        <source>%1 MB, last written %2.</source>
+        <translation>%1 MB, son yazım %2.</translation>
+    </message>
+    <message>
+        <source>In use now.</source>
+        <translation>Şu an kullanımda.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm</name>
+    <message>
+        <source>Not enough memory</source>
+        <translation>Yetersiz bellek</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Map65Window</name>
+    <message>
+        <source>SDRplay RSP</source>
+        <translation>SDRplay RSP</translation>
+    </message>
+    <message>
+        <source>ExtIO DLL</source>
+        <translation>ExtIO DLL</translation>
+    </message>
+    <message>
+        <source>IC-7610 ([USB 2] port)</source>
+        <translation>IC-7610 ([USB 2] portu)</translation>
+    </message>
+    <message>
+        <source>empty = automatic search</source>
+        <translation>boş = otomatik arama</translation>
+    </message>
+    <message>
+        <source>TCI (SunSDR, ExpertSDR)</source>
+        <translation>TCI (SunSDR, ExpertSDR)</translation>
+    </message>
+    <message>
+        <source>RTL-SDR via network (rtl_tcp)</source>
+        <translation>Ağ üzerinden RTL-SDR (rtl_tcp)</translation>
+    </message>
+    <message>
+        <source>SpyServer (Airspy, HF+)</source>
+        <translation>SpyServer (Airspy, HF+)</translation>
+    </message>
+    <message>
+        <source>Stereo sound card (FUNcube, Softrock)</source>
+        <translation>Stereo ses kartı (FUNcube, Softrock)</translation>
+    </message>
+    <message>
+        <source>I/Q WAV file</source>
+        <translation>I/Q WAV dosyası</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP from the SDR</source>
+        <translation>SDR&apos;den MAP65 ve QMAP</translation>
+    </message>
+    <message>
+        <source>Receiver</source>
+        <translation>Alıcı</translation>
+    </message>
+    <message>
+        <source>The proposed rate is enough: a higher one only uses more CPU</source>
+        <translation>Önerilen hız yeterli: daha yükseği yalnızca daha çok CPU kullanır</translation>
+    </message>
+    <message>
+        <source>Sample rate</source>
+        <translation>Örnekleme hızı</translation>
+    </message>
+    <message>
+        <source>Browse…</source>
+        <translation>Gözat…</translation>
+    </message>
+    <message>
+        <source>DLL window</source>
+        <translation>DLL penceresi</translation>
+    </message>
+    <message>
+        <source>Shows the window of the DLL, where the gain and the antenna are set</source>
+        <translation>Kazanç ve antenin ayarlandığı DLL penceresini gösterir</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Bant</translation>
+    </message>
+    <message>
+        <source>Centre</source>
+        <translation>Merkez</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP receive 43 kHz below and above</source>
+        <translation>MAP65 ve QMAP 43 kHz altını ve üstünü alır</translation>
+    </message>
+    <message>
+        <source>Frequency on the air minus frequency of the receiver: 116 for a 144 to 28 MHz transverter. 0 = no transverter</source>
+        <translation>Havadaki frekans eksi alıcının frekansı: 144&apos;ten 28 MHz&apos;e bir transverter için 116. 0 = transverter yok</translation>
+    </message>
+    <message>
+        <source>Transverter oscillator (0 = none)</source>
+        <translation>Transverter osilatörü (0 = yok)</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Programlar</translation>
+    </message>
+    <message>
+        <source>Open QMAP</source>
+        <translation>QMAP&apos;i aç</translation>
+    </message>
+    <message>
+        <source>Open MAP65</source>
+        <translation>MAP65&apos;i aç</translation>
+    </message>
+    <message>
+        <source>Send the I/Q</source>
+        <translation>I/Q&apos;yu gönder</translation>
+    </message>
+    <message>
+        <source>Sends 96 kHz of I/Q around the centre to MAP65 and QMAP while one of them is open, also with this window closed. It turns on by itself when you open them from here</source>
+        <translation>Merkez çevresindeki 96 kHz I/Q&apos;yu, biri açıkken bu pencere kapalı olsa bile MAP65 ve QMAP&apos;e gönderir. Onları buradan açınca kendiliğinden açılır</translation>
+    </message>
+    <message>
+        <source>Fixed level, to measure the noise of Sun and Moon</source>
+        <translation>Güneş ve Ay gürültüsünü ölçmek için sabit seviye</translation>
+    </message>
+    <message>
+        <source>Normally the level follows the noise, so MAP65 and QMAP always work at their best, but the noise they show never changes</source>
+        <translation>Normalde seviye gürültüyü izler, böylece MAP65 ve QMAP hep en iyi çalışır, ama gösterdikleri gürültü hiç değişmez</translation>
+    </message>
+    <message>
+        <source>This one</source>
+        <translation>Bu</translation>
+    </message>
+    <message>
+        <source>Another one, IP address:</source>
+        <translation>Başkası, IP adresi:</translation>
+    </message>
+    <message>
+        <source>Computer</source>
+        <translation>Bilgisayar</translation>
+    </message>
+    <message>
+        <source>WAV (*.wav)</source>
+        <translation>WAV (*.wav)</translation>
+    </message>
+    <message>
+        <source>DLL (*.dll *.so *.dylib)</source>
+        <translation>DLL (*.dll *.so *.dylib)</translation>
+    </message>
+    <message>
+        <source>File or DLL</source>
+        <translation>Dosya veya DLL</translation>
+    </message>
+    <message>
+        <source>Sound card</source>
+        <translation>Ses kartı</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adres</translation>
+    </message>
+    <message>
+        <source>receiver on %1</source>
+        <translation>alıcı %1&apos;de</translation>
+    </message>
+    <message>
+        <source>too high for this band</source>
+        <translation>bu bant için çok yüksek</translation>
+    </message>
+    <message>
+        <source>On that computer: input from the network, port %1, 96000 Hz</source>
+        <translation>O bilgisayarda: ağdan giriş, port %1, 96000 Hz</translation>
+    </message>
+    <message>
+        <source>It is open</source>
+        <translation>Açık</translation>
+    </message>
+    <message>
+        <source>Already open (or port %1 is used by another program)</source>
+        <translation>Zaten açık (veya %1 portunu başka bir program kullanıyor)</translation>
+    </message>
+    <message>
+        <source>Its stations arrive in «Active Stations» only with NBMODES in Q65</source>
+        <translation>İstasyonları «Aktif İstasyonlar»a yalnızca NBMODES Q65&apos;teyken gelir</translation>
+    </message>
+    <message>
+        <source>MAP65 is already open, but not from here: close it and press again</source>
+        <translation>MAP65 zaten açık ama buradan değil: kapatıp tekrar basın</translation>
+    </message>
+    <message>
+        <source>Not found in the NBMODES folder</source>
+        <translation>NBMODES klasöründe bulunamadı</translation>
+    </message>
+    <message>
+        <source>It did not start: %1</source>
+        <translation>Başlamadı: %1</translation>
+    </message>
+    <message>
+        <source>Opening…</source>
+        <translation>Açılıyor…</translation>
+    </message>
+    <message>
+        <source>Ready</source>
+        <translation>Hazır</translation>
+    </message>
+    <message>
+        <source>Off: it starts when you open MAP65 or QMAP.</source>
+        <translation>Kapalı: MAP65 veya QMAP&apos;i açınca başlar.</translation>
+    </message>
+    <message>
+        <source>Ready: the receiver opens together with MAP65 or QMAP.</source>
+        <translation>Hazır: alıcı MAP65 veya QMAP ile birlikte açılır.</translation>
+    </message>
+    <message>
+        <source>Write the IP address of the other computer, for example 192.168.1.20.</source>
+        <translation>Diğer bilgisayarın IP adresini yazın, örneğin 192.168.1.20.</translation>
+    </message>
+    <message>
+        <source>Running: %1, %2, centre %3</source>
+        <translation>Çalışıyor: %1, %2, merkez %3</translation>
+    </message>
+    <message>
+        <source>, noise %1 dB</source>
+        <translation>, gürültü %1 dB</translation>
+    </message>
+    <message>
+        <source>, %1 packets/s</source>
+        <translation>, %1 paket/sn</translation>
+    </message>
+    <message>
+        <source>File › SDR receive source</source>
+        <translation>Dosya › SDR alış kaynağı</translation>
+    </message>
+    <message>
+        <source>in the window of the DLL</source>
+        <translation>DLL penceresinde</translation>
+    </message>
+    <message>
+        <source>gain= in the address</source>
+        <translation>adreste gain=</translation>
+    </message>
+    <message>
+        <source>Noise too low: raise the gain of the receiver (%1).</source>
+        <translation>Gürültü çok düşük: alıcının kazancını artırın (%1).</translation>
+    </message>
+    <message>
+        <source>Noise too high: lower the gain of the receiver (%1).</source>
+        <translation>Gürültü çok yüksek: alıcının kazancını azaltın (%1).</translation>
+    </message>
+    <message>
+        <source>%1 gives only %2: MAP65 and QMAP need at least 96 kS/s. Choose a higher sample rate.</source>
+        <translation>%1 yalnızca %2 veriyor: MAP65 ve QMAP en az 96 kS/s ister. Daha yüksek bir örnekleme hızı seçin.</translation>
+    </message>
+    <message>
+        <source>To try again press «Open MAP65» or «Open QMAP».</source>
+        <translation>Tekrar denemek için «MAP65&apos;i aç» veya «QMAP&apos;i aç»a basın.</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting: the receiver opens as soon as it ends.</source>
+        <translation>NBMODES gönderiyor: alıcı, biter bitmez açılır.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): NBMODES does not know its frequency and sends nothing to MAP65 and QMAP.</source>
+        <translation>Telsiz yanıt vermiyor (CAT): NBMODES frekansını bilmiyor ve MAP65 ile QMAP&apos;e bir şey göndermiyor.</translation>
+    </message>
+    <message>
+        <source>The radio is not connected (CAT): this frequency may be wrong.</source>
+        <translation>Telsiz bağlı değil (CAT): bu frekans yanlış olabilir.</translation>
+    </message>
+    <message>
+        <source>Out of band: the radio is on %1. Tune it to %2, at most %3 kHz away.</source>
+        <translation>Bant dışı: telsiz %1&apos;de. %2&apos;ye, en çok %3 kHz uzağa ayarlayın.</translation>
+    </message>
+    <message>
+        <source>Out of band: the receiver is on %1 and does not reach %2. Either the main reception or the HF wide listening is using it, or the transverter oscillator is missing.</source>
+        <translation>Bant dışı: alıcı %1&apos;de ve %2&apos;ye ulaşamıyor. Onu ana alış veya HF geniş dinleme kullanıyor ya da transverter osilatörü eksik.</translation>
+    </message>
+    <message>
+        <source>The address of the other computer is not valid: write its IP address.</source>
+        <translation>Diğer bilgisayarın adresi geçersiz: IP adresini yazın.</translation>
+    </message>
+    <message>
+        <source>Waiting for the samples of the receiver…</source>
+        <translation>Alıcının örnekleri bekleniyor…</translation>
+    </message>
+    <message>
+        <source>Choose the ExtIO DLL of your receiver: its maker supplies it (ExtIO_….dll).</source>
+        <translation>Alıcınızın ExtIO DLL&apos;ini seçin: üreticisi sağlar (ExtIO_….dll).</translation>
+    </message>
+    <message>
+        <source>The file does not exist.</source>
+        <translation>Dosya yok.</translation>
+    </message>
+    <message>
+        <source>%1-bit DLL: NBMODES opens it directly.</source>
+        <translation>%1 bit DLL: NBMODES doğrudan açar.</translation>
+    </message>
+    <message>
+        <source>32-bit DLL: NBMODES opens it with its nbm-extio32.exe program.</source>
+        <translation>32 bit DLL: NBMODES nbm-extio32.exe programıyla açar.</translation>
+    </message>
+    <message>
+        <source>32-bit DLL: it needs the nbm-extio32.exe program of NBMODES, which is missing. Install NBMODES again.</source>
+        <translation>32 bit DLL: NBMODES&apos;in nbm-extio32.exe programı gerekir, o eksik. NBMODES&apos;i yeniden kurun.</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: it needs the 64-bit NBMODES.</source>
+        <translation>64 bit DLL: 64 bit NBMODES gerekir.</translation>
+    </message>
+    <message>
+        <source>This file is not a DLL for this computer.</source>
+        <translation>Bu dosya bu bilgisayar için bir DLL değil.</translation>
+    </message>
+    <message>
+        <source>SDRplay API found.</source>
+        <translation>SDRplay API bulundu.</translation>
+    </message>
+    <message>
+        <source>SDRplay API not found: install the SDRplay API 3.x from %1, then come back here.</source>
+        <translation>SDRplay API bulunamadı: %1 adresinden SDRplay API 3.x kurun, sonra buraya dönün.</translation>
+    </message>
+    <message>
+        <source>I/Q driver found (FTD3XX).</source>
+        <translation>I/Q sürücüsü bulundu (FTD3XX).</translation>
+    </message>
+    <message>
+        <source>FTD3XX.dll not found: install the Icom USB I/Q package (folder drivers\icom-ic7610-usb-iq of NBMODES).</source>
+        <translation>FTD3XX.dll bulunamadı: Icom USB I/Q paketini kurun (NBMODES&apos;in drivers\icom-ic7610-usb-iq klasörü).</translation>
+    </message>
+    <message>
+        <source>By itself the IC-7610 receives only HF and 50 MHz: for this band write the transverter oscillator below.</source>
+        <translation>IC-7610 kendi başına yalnızca HF ve 50 MHz alır: bu bant için aşağıya transverter osilatörünü yazın.</translation>
+    </message>
+    <message>
+        <source>Keep the Main of the radio within %1 kHz of %2.</source>
+        <translation>Telsizin Main&apos;ini %2&apos;nin %1 kHz içinde tutun.</translation>
+    </message>
+    <message>
+        <source>The centre is the one of the radio: tune it (DDS) within %1 kHz of %2.</source>
+        <translation>Merkez telsizinkidir: (DDS) %2&apos;nin %1 kHz içinde ayarlayın.</translation>
+    </message>
+    <message>
+        <source>Start rtl_tcp first. Without an address: this computer, port 1234.</source>
+        <translation>Önce rtl_tcp&apos;yi başlatın. Adres yoksa: bu bilgisayar, port 1234.</translation>
+    </message>
+    <message>
+        <source>Start SpyServer first. Without an address: this computer, port 5555.</source>
+        <translation>Önce SpyServer&apos;ı başlatın. Adres yoksa: bu bilgisayar, port 5555.</translation>
+    </message>
+    <message>
+        <source>Write the name of the sound card, or part of it.</source>
+        <translation>Ses kartının adını veya bir kısmını yazın.</translation>
+    </message>
+    <message>
+        <source>NBMODES does not tune this receiver: tune it to %1 with its program.</source>
+        <translation>NBMODES bu alıcıyı ayarlamaz: kendi programıyla %1&apos;e ayarlayın.</translation>
+    </message>
+    <message>
+        <source>An I/Q recording, for tests: choose a real receiver to use MAP65 and QMAP.</source>
+        <translation>Testler için bir I/Q kaydı: MAP65 ve QMAP&apos;i kullanmak için gerçek bir alıcı seçin.</translation>
+    </message>
+    <message>
+        <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
+        <translation>Bu alıcı MAP65 ve QMAP için çok dar: başkasını seçin.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNews</name>
+    <message>
+        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
+        <translation>Uydular: QO-100 artık diğerleri gibi bir bant, telsiz izin veriyorsa tam çift yönlü. FT4&apos;te otomatik Doppler&apos;li yeni RS-44 bandı (CE3SX).</translation>
+    </message>
+    <message>
+        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
+        <translation>İki tür profil: eskisi gibi hafif olanlar ve telsizi, sesi ve tüm ayarları da değiştiren tam olanlar (IZ5MMT, IU1MJS, IT9RWB).</translation>
+    </message>
+    <message>
+        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
+        <translation>FT8&apos;de anında istasyon değiştirme: tıklamanız 4,5 saniye sınırı olmadan hemen havaya çıkar. Multi Answer açıkken tıkladığınız istasyon önce gelir (IU1DOF).</translation>
+    </message>
+    <message>
+        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
+        <translation>Log: Multi Answer QSO&apos;ları QSO Logla penceresi olmadan, ayrı bir ADIF dosyasına da kaydedilebilir (DK5EW). NBMODES kimlerle zaten çalıştığınızı bilmek için başka bir programın logunu okuyabilir (IW1DQS).</translation>
+    </message>
+    <message>
+        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
+        <translation>Telsiz veya ses yanıt vermiyor: Monitör yine de açılır, ses kartı kendiliğinden yeniden başlar ve uyarılar her görünümde görülür (IK0NHT).</translation>
+    </message>
+    <message>
+        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
+        <translation>Her görünümde: DX temizleme düğmesi, atlanan Tx1 atlanmış kalır, şelaledeki RX ve TX çizgileri istediğiniz gibi (CE3SX). F1, metin aramalı NBMODES kılavuzunu açar.</translation>
+    </message>
+    <message>
+        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
+        <translation>SDRplay, ExtIO ve IC-7610 artık MAP65 ve QMAP için de. Q65: dB raporları düzeltildi ve birkaç dar pencerede birden dinleme (DK5EW).</translation>
+    </message>
+    <message>
+        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
+        <translation>Mac: NBMODES&apos;in kendiliğinden kapanmasının bulduğumuz nedenleri giderildi (DV6YDG, IK0LYL). Yine olursa macOS raporunu bize gönderin.</translation>
+    </message>
+    <message>
+        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
+        <translation>Daha hafif: MSHV çözücüleri aynı çözümlerle yaklaşık yüzde 30 daha az CPU kullanır, Decodium ise yalnızca gerektiğinde başlar.</translation>
+    </message>
+    <message>
+        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
+        <translation>Kaydedilen WAV dosyaları artık 7 gün sonra gerçekten siliniyor. Saklamak için: ☰ › Dosya › Kaydet › Kaydedilen WAV dosyalarını sakla › Süresiz.</translation>
     </message>
 </context>
 </TS>

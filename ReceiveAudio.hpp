@@ -2,6 +2,8 @@
 #define RECEIVE_AUDIO_HPP
 
 #include "NbmLazyAlloc.hpp"
+#include "NbmSatDoppler.hpp"
+#include "widgets/NbmClockFix.hpp"
 #include "commons.h"
 #include "DecDataMutex.hpp"
 #include <QMetaType>
@@ -100,6 +102,9 @@ public:
     block->periodFrames = std::min (NTMAX * RX_SAMPLE_RATE,
                                     int (period * RX_SAMPLE_RATE));
     block->samples.assign (data_->d2 + capturedEnd_, data_->d2 + end);
+    // IC8TEM-Claude (22/12, voce 660, IC8TEM: «puoi applicare anche il doppler per il passaggio»): su RS-44 l'audio segue il
+    // Doppler dentro il periodo, dove il dial resta fermo. Da qui passano scheda audio, SDR e TCI, non i file WAV
+    doppler_.follow (nbm::satdop::audioRamp (), block->samples, nbm::clockfix::nowMs ());
     block->source = source_;
     block->periodAligned = periodAligned_;
     capturedEnd_ = end;
@@ -112,6 +117,7 @@ private:
   int capturedEnd_ = 0;
   int dirtyEnd_ = 0;     // fin dove d2 puo' contenere audio vecchio
   bool periodAligned_ = false;   // voce 55: periodo nato al cambio di periodo dell'orologio
+  nbm::satdop::AudioShifter doppler_;   // voce 660
 };
 
 // GUI-owned assembly. Reject obsolete periods (their timestamps and settings

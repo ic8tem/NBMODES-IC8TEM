@@ -19,6 +19,7 @@
 #define NBM_HOUSEKEEPING_HPP
 
 #include "NbmSavedFiles.hpp"   // revisione 18/12: savedWavName usa la regola della pulizia P2
+#include "NbmVerboseRest.hpp"  // voce 549: rinomina che non passa mai alla copia
 #include <algorithm>
 #include <functional>
 #include <numeric>
@@ -168,10 +169,58 @@ namespace nbm
       return victims;
     }
 
+    // IC8TEM-Claude (22/12, voce 549): la parte vecchia di un registro enorme e' una copia sola (NbmVerboseRest.hpp), e
+    // toglierla intera di 400 MB ne lascerebbe 64: se ne tiene la fine. Si scrive in un file accanto, che prende il nome
+    // della copia quando e' completo; l'ora resta quella della copia («Segnala problema» legge quelle recenti). Torna i byte
+    // tolti, 0 se non ci riesce
+    inline QString shortened (QString const& copy) {return copy + QStringLiteral (".accorciata");}
+    inline qint64 keepEnd (QFileInfo const& fi, qint64 bytes)
+    {
+      QString const copy {fi.absoluteFilePath ()};
+#ifdef Q_OS_WIN
+      if (!fi.isWritable ()) return 0;   // di sola lettura: non si toglierebbe, e si riscriverebbe per niente a ogni avvio
+#endif
+      QFile in {copy}, out {shortened (copy)};
+      bool ok = in.open (QIODevice::ReadOnly) && in.seek (in.size () - bytes)
+        && out.open (QIODevice::WriteOnly | QIODevice::Truncate);
+      if (ok) in.readLine (1 << 20);   // da dove comincia una riga
+      while (ok && !in.atEnd ())
+        {
+          auto const block = in.read (1 << 20);
+          ok = !block.isEmpty () && out.write (block) == block.size ();
+        }
+      ok = ok && out.flush ();
+      qint64 const kept = out.size ();
+      if (ok) out.setFileTime (fi.lastModified (), QFileDevice::FileModificationTime);
+      in.close ();
+      out.close ();
+      if (ok && QFile::remove (copy) && verboserest::renameFile (out.fileName (), copy)) return fi.size () - kept;
+      if (QFile::exists (copy)) out.remove ();
+      return 0;
+    }
+
+    // un accorciamento interrotto: se la copia c'e' ancora si butta, se no era gia' completo
+    inline void finishShortened (QDir const& appData)
+    {
+      for (char const * folder : {"verbose-archive", "verbose-logs"})
+        {
+          QDir const dir {appData.absoluteFilePath (QString::fromLatin1 (folder))};
+          if (!plainDir (QFileInfo {dir.absolutePath ()})) continue;
+          for (auto const& name : dir.entryList ({shortened (QStringLiteral ("NBMODES-verbose*.log"))}, QDir::Files))
+            {
+              auto const from = dir.absoluteFilePath (name);
+              auto const copy = from.left (from.size () - shortened ({}).size ());
+              if (QFile::exists (copy)) QFile::remove (from);
+              else verboserest::renameFile (from, copy);
+            }
+        }
+    }
+
     inline Removed capVerboseCopies (QDir const& appData, qint64 capBytes, qint64 * totalBefore = nullptr,
                                      qint64 * totalAfter = nullptr)
     {
       Removed r;
+      finishShortened (appData);
       QVector<LogCopy> copies;
       QVector<QFileInfo> infos;
       forEachVerboseCopy (appData, [&] (QFileInfo const& fi, bool fromName) {
@@ -181,17 +230,21 @@ namespace nbm
         });
       QFileInfo const inUse {appData.absoluteFilePath (QStringLiteral ("NBMODES-verbose.log"))};
       qint64 const inUseBytes = plainFile (inUse) ? inUse.size () : 0;
-      if (totalBefore)
+      qint64 total = inUseBytes;
+      for (auto const& c : copies) total += c.size;
+      if (totalBefore) *totalBefore = total;
+      qint64 left = total;
+      for (int i : overCap (copies, inUseBytes, capBytes))
         {
-          *totalBefore = inUseBytes;
-          for (auto const& c : copies) *totalBefore += c.size;
+          left -= copies[i].size;
+          // una copia che da sola vale piu' di un terzo del tetto si accorcia a quello che ci sta, meno un ottavo: senza
+          // margine si riscriverebbe a ogni avvio per togliere pochi byte
+          qint64 const room = capBytes - capBytes / 8 - left;
+          qint64 const cut = copies[i].size > capBytes / 3 && room > 0 ? keepEnd (infos[i], room) : 0;
+          if (cut) {++r.files; r.bytes += cut;}
+          else removeIf (infos[i], r);
         }
-      for (int i : overCap (copies, inUseBytes, capBytes)) removeIf (infos[i], r);
-      if (totalAfter)
-        {
-          *totalAfter = inUseBytes - r.bytes;
-          for (auto const& c : copies) *totalAfter += c.size;
-        }
+      if (totalAfter) *totalAfter = total - r.bytes;
       return r;
     }
 
@@ -330,7 +383,7 @@ namespace nbm
         auto const r = capVerboseCopies (appData, kVerboseCapBytes, &total, &after);
         if (r.files || r.failed)
           lines << QStringLiteral ("Registri verbosi oltre %1 MB in tutto (erano %2 MB, file in uso compreso): %3 copie"
-                                   " piu' vecchie tolte, %4 MB%5%6")
+                                   " piu' vecchie tolte o accorciate, %4 MB%5%6")
                      .arg (kVerboseCapBytes / (1024 * 1024)).arg (megabytes (total)).arg (r.files).arg (megabytes (r.bytes))
                      .arg (r.failed ? QStringLiteral (", %1 non tolte").arg (r.failed) : QString {})
                      .arg (after > kVerboseCapBytes

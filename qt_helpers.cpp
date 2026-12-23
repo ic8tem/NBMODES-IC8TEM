@@ -57,13 +57,18 @@ QString font_as_stylesheet (QFont const& font)
     case QFont::Bold: font_weight = "bold"; break;
     case QFont::Black: font_weight = "black"; break;
     }
+  // IC8TEM-Claude (22/12, voce 554): il mezzo punto (Inter 9,5 e 7,5 al posto di MS Shell Dlg 2 fuori da Windows) resta;
+  // pointSize () lo arrotondava in su e il testo tornava largo. Le altre frazioni (9,75 di Inter) come prima, intere
+  qreal const points = font.pointSizeF ();
+  QString const size = points > 0. && qAbs (points * 2. - qRound (points * 2.)) < .01 ? QString::number (qRound (points * 2.) / 2.)
+    : QString::number (font.pointSize ());
   return QString {
       " font-family: %1;\n"
       " font-size: %2pt;\n"
       " font-style: %3;\n"
       " font-weight: %4;\n"}
   .arg (font.family ())
-     .arg (font.pointSize ())
+     .arg (size)
      .arg (font.styleName ())
      .arg (font_weight);
 }
@@ -90,7 +95,9 @@ QString main_window_style_sheet (QString const& base_style_sheet,
   else if (font.pixelSize () > 0) prominentFont.setPixelSize (qRound (font.pixelSize () * 1.6));
   auto styleSheet = application_style_sheet (
     base_style_sheet, dark_style_sheet, dark, font)
-    + "\nQLabel#labDialFreq, QLabel#labUTC {" + font_as_stylesheet (prominentFont) + '}';
+    + "\nQLabel#labDialFreq, QLabel#labUTC {" + font_as_stylesheet (prominentFont) + '}'
+    // IC8TEM-Claude (22/12, voce 658, CE3SX): Tx1 saltato, «Tx1» barrato in ogni tema (nbm::tx1::show)
+    + "\nQPushButton#txb1[nbmSkipped=\"true\"] {text-decoration: line-through;}";
 #ifdef Q_OS_MAC
   if (!dark)
     {

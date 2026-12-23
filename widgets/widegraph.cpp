@@ -8,10 +8,13 @@
 #include <QCheckBox>
 #include <QGridLayout>
 #include <QAction>
+#include <QActionGroup>
+#include <QMenu>
 #include <QResizeEvent>
 #include <QShowEvent>
 #include <QTimer>
 #include <QScopedValueRollback>
+#include <functional>
 #include <vector>
 
 #include <algorithm>
@@ -49,6 +52,24 @@ namespace
       }
     return false;
   }
+
+  // IC8TEM-Claude (22/12, voce 657): i pezzi della testata si allargano anche senza un resizeEvent (tema, uscita dai caratteri
+  // piccoli della Vista 1024). Con «Linee e ora» la riga e' quasi piena: «Finestra principale» andava a capo, fuori dalla testata
+  struct HeaderWatch final : QObject
+  {
+    HeaderWatch (QWidget * head, std::function<void ()> const& fit) : QObject {head}, fit_ {fit} {head->installEventFilter (this);}
+    bool eventFilter (QObject * o, QEvent * e) override
+    {
+      if (e->type () == QEvent::LayoutRequest)
+        {
+          auto * pieces = static_cast<QWidget *> (o)->layout ();
+          if (pieces->sizeHint () != last_) {fit_ (); last_ = pieces->sizeHint ();}
+        }
+      return QObject::eventFilter (o, e);
+    }
+    std::function<void ()> fit_;
+    QSize last_;
+  };
 }
 
 WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
@@ -152,6 +173,8 @@ WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
     m_bars=m_settings->value("Bars",true).toBool();
     ui->cbBars->setChecked(m_bars);
     ui->widePlot->setBars(m_bars);
+    m_barsOnTop = m_settings->value ("BarsOnTop", false).toBool ();   // IC8TEM-Claude (22/12, voce 657)
+    ui->widePlot->setBarsOnTop (m_barsOnTop);
     m_freq=m_settings->value("Freq",true).toBool();
     ui->cbFreq->setChecked(m_freq);
     // IC8TEM-Claude (20/12, voce 544): da WSJT-X 0d7be09 (casella «Tx on call», spenta di serie)
@@ -327,11 +350,79 @@ WideGraph::WideGraph(QSettings * settings, QWidget *parent) :
       group (tr ("Controls"), ui->cbControls);
       ui->cbControls->show ();
       ui->controls_widget->setVisible (controls);
+      nbmBuildLook (head);   // voce 657
       m_nbmPaletteHost->addWidget (m_nbmMainBtn);
       m_nbmMainBtn->show ();
       m_nbmControlsReady = true;
       nbmFitHeader (width ());
+      new HeaderWatch {head, [this] {nbmFitHeader (this->width ());}};   // voce 657
     }
+}
+
+// IC8TEM-Claude (22/12, voce 657). Felipe CE3SX: «Don't like green and red lines. Only on top please» e «Can I move hour band to
+// the right side?» (si poteva gia', ma dai comandi dello spettro, che di serie sono nascosti). IC8TEM: «for letting people to
+// choose to use or not vertical lines». Le stesse voci in tre posti: questo pulsante, il clic destro sulla testata e ☰ › Vista.
+// Sulla cascata il clic destro resta la frequenza TX, come in WSJT-X
+void WideGraph::nbmBuildLook (QWidget * head)
+{
+  m_nbmLook = new QMenu {head};
+  m_nbmLook->setObjectName (QStringLiteral ("nbmSpectrumLookMenu"));
+  auto choices = [this] (QList<QPair<QString, QString>> const& items, std::function<void (int)> const& choose) {
+      auto * group = new QActionGroup {m_nbmLook};
+      for (int i = 0; i < items.size (); ++i)
+        {
+          auto * a = m_nbmLook->addAction (items.at (i).second);
+          a->setObjectName (items.at (i).first);
+          a->setCheckable (true);
+          group->addAction (a);
+          connect (a, &QAction::triggered, this, [choose, i] {choose (i);});
+        }
+    };
+  choices ({{QStringLiteral ("nbmActWfLinesFull"), tr ("RX and TX lines: full height")},
+            {QStringLiteral ("nbmActWfLinesTop"), tr ("RX and TX lines: only at the top")},
+            {QStringLiteral ("nbmActWfLinesNone"), tr ("RX and TX lines: none, no labels either")}}, [this] (int which) {
+      if (which < 2) m_barsOnTop = which == 1;
+      ui->widePlot->setBarsOnTop (m_barsOnTop);
+      ui->cbBars->setChecked (which < 2);   // «nessuna» e' la casella «Barre» di WSJT-X spenta
+      nbmLookChanged ();
+      LOG_INFO ("Cascata: linee RX e TX " << (which == 0 ? "intere" : which == 1 ? "solo in alto" : "nessuna"));
+    });
+  m_nbmLook->addSeparator ();
+  choices ({{QStringLiteral ("nbmActWfTimeLeft"), tr ("Time: on the left")},
+            {QStringLiteral ("nbmActWfTimeRight"), tr ("Time: on the right")},
+            {QStringLiteral ("nbmActWfTimeNone"), tr ("Time: none")}}, [this] (int which) {
+      ui->timestampComboBox->setCurrentIndex (which == 2 ? 0 : which + 1);
+      LOG_INFO ("Cascata: ora " << (which == 0 ? "a sinistra" : which == 1 ? "a destra" : "nessuna"));
+    });
+  m_nbmLookBtn = new QPushButton {head};
+  m_nbmLookBtn->setObjectName (QStringLiteral ("nbmSpectrumLook"));
+  m_nbmLookBtn->setAccessibleName (tr ("Lines and time"));
+  m_nbmLookBtn->setToolTip (tr ("RX and TX lines on the waterfall, and where to write the time. Also with a right-click on this bar and in ☰ › View."));
+  m_nbmLookBtn->setAutoDefault (false);
+  m_nbmLookBtn->setMenu (m_nbmLook);
+  m_nbmPaletteHost->addWidget (m_nbmLookBtn);
+  head->setContextMenuPolicy (Qt::CustomContextMenu);
+  connect (head, &QWidget::customContextMenuRequested, m_nbmLook, [this, head] (QPoint const& at) {m_nbmLook->popup (head->mapToGlobal (at));});
+  nbmLookChanged ();
+}
+
+QList<QAction *> WideGraph::nbmLookActions () const
+{
+  return m_nbmLook ? m_nbmLook->actions () : QList<QAction *> {};
+}
+
+// i segni di spunta seguono la scelta da qualunque parte arrivi (anche da «Barre» e «Time stamp»), e si salva subito
+void WideGraph::nbmLookChanged ()
+{
+  if (!m_nbmLook) return;   // si stanno rileggendo le impostazioni
+  auto const lines = !m_bars ? "nbmActWfLinesNone" : m_barsOnTop ? "nbmActWfLinesTop" : "nbmActWfLinesFull";
+  auto const time = m_timestamp == 0 ? "nbmActWfTimeNone" : m_timestamp == 2 ? "nbmActWfTimeRight" : "nbmActWfTimeLeft";
+  for (auto const name : {lines, time})
+    if (auto * a = m_nbmLook->findChild<QAction *> (QLatin1String {name})) a->setChecked (true);
+  SettingsGroup g {m_settings, "WideGraph"};
+  m_settings->setValue ("Bars", m_bars);
+  m_settings->setValue ("BarsOnTop", m_barsOnTop);
+  m_settings->setValue ("Timestamp", m_timestamp);
 }
 
 // voce 426: cursori fra 60 e 130 px secondo la larghezza; il sottotitolo c'e' solo se tutto sta in una riga
@@ -344,12 +435,13 @@ void WideGraph::nbmFitHeader (int width)
   // il layout tiene in memoria le misure dei riquadri: dopo il cambio dei cursori si rileggono, se no conta righe in piu'
   for (int i = 0; i < m_nbmPaletteHost->count (); ++i)
     if (auto * box = m_nbmPaletteHost->itemAt (i)->widget ()) box->updateGeometry ();
-  bool fits = false;
-  if (!m_nbmHost)
-    {
-      m_nbmSub->hide ();
-      fits = m_nbmPaletteHost->sizeHint ().width () + m_nbmSub->sizeHint ().width () + 10 <= width;
-    }
+  if (!m_nbmHost) m_nbmSub->hide ();
+  // voce 657: «Linee e ora» per intero, o «⋯» se costerebbe una riga in piu' (compatta, spettro stretto)
+  m_nbmLookBtn->setText (QStringLiteral ("⋯"));
+  int const lowest = m_nbmPaletteHost->heightForWidth (width);
+  m_nbmLookBtn->setText (tr ("Lines and time") + QStringLiteral (" ▾"));
+  if (m_nbmPaletteHost->heightForWidth (width) > lowest) m_nbmLookBtn->setText (QStringLiteral ("⋯"));
+  bool const fits = !m_nbmHost && m_nbmPaletteHost->sizeHint ().width () + m_nbmSub->sizeHint ().width () + 10 <= width;
   m_nbmSub->setVisible (fits);
   // la finestra non da' da sola l'altezza delle righe andate a capo (restavano tagliate): la si dice qui
   m_nbmPaletteHost->parentWidget ()->setMinimumHeight (m_nbmPaletteHost->heightForWidth (width));
@@ -438,6 +530,7 @@ void WideGraph::saveSettings()                                           //saveS
   m_settings->setValue ("HideControls", ui->controls_widget->isHidden ());
   m_settings->setValue ("Timestamp",m_timestamp);
   m_settings->setValue ("Bars", m_bars);
+  m_settings->setValue ("BarsOnTop", m_barsOnTop);   // voce 657
   m_settings->setValue ("Freq", m_freq);
   m_settings->setValue ("CallClickSetsTx", ui->cbCallTx->isChecked ());   // IC8TEM-Claude (20/12, voce 544): da WSJT-X 0d7be09
   m_settings->setValue ("FminPerBand", m_fMinPerBand);
@@ -862,12 +955,14 @@ void WideGraph::on_timestampComboBox_currentIndexChanged(int n)
 {
   m_timestamp = n;
   ui->widePlot->setTimestamp(n);
+  nbmLookChanged ();   // voce 657
 }
 
 void WideGraph::on_cbBars_toggled(bool b)
 {
   m_bars = b;
   ui->widePlot->setBars(m_bars);
+  nbmLookChanged ();   // voce 657
 }
 
 void WideGraph::on_cbFreq_toggled(bool b)
@@ -975,6 +1070,12 @@ void WideGraph::setSuperHound(bool b)
 void WideGraph::setNbmMsWindow (int lowHz, int highHz, QString const& caption)
 {
   ui->widePlot->setNbmMsWindow (lowHz, highHz, caption);
+}
+
+// IC8TEM-Claude (22/12, voce 564): Q65, FTOL multiplo
+void WideGraph::setNbmQ65Windows (QVector<int> const& callerHz, int halfHz, QString const& caption)
+{
+  ui->widePlot->setNbmQ65Windows (callerHz, halfHz, caption);
 }
 
 void WideGraph::setTol(int n)                                         //setTol

@@ -26,6 +26,14 @@ set_tests_properties (test_jt65_decode_pipeline PROPERTIES
   COST 18
   TIMEOUT 180)
 
+# IC8TEM-Claude (23/12, voce 676): deep search JT65, i nominativi EME prima dei primi 10000 di CALL3.TXT
+add_executable (test_jt65_eme_calls test_jt65_eme_calls.f90)
+wsjt_link_common_fortran (test_jt65_eme_calls)
+file (MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/eme-calls)
+add_test (NAME test_jt65_eme_calls COMMAND test_jt65_eme_calls)
+set_tests_properties (test_jt65_eme_calls PROPERTIES
+  WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/eme-calls TIMEOUT 60)
+
 foreach (codec wsjtx map65)
   if (codec STREQUAL "wsjtx")
     set (codec_dir "${CMAKE_SOURCE_DIR}/lib/ftrsd")

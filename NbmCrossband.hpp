@@ -92,10 +92,13 @@ namespace nbm
     // frequenza di RX), fuori trasponder e senza avviso. IT9FTP vuole la radio «solo come porta COM»: si chiede
     // Radio «None» (PTT DTR/RTS o VOX) invece di confrontare la frequenza letta dalla radio con la salita (quel
     // confronto riporterebbe i rifiuti per scarti di lettura che lo split libero toglie).
+    // IC8TEM-Claude (22/12, voce 659, IC8TEM: «qo-100 deve essere trattato come una banda»): radioOnUplink = riceve l'SDR e
+    // la radio sta sulla salita anche col VFO di ricezione. Lo split non serve (prima la TX era rifiutata finche' non lo si
+    // accendeva nelle Impostazioni): a split spento txNominal e' il dial della radio, che deve essere la salita del dial RX
     inline QString txRefusal (Profile const& p, bool splitMode, qint64 rxDial, qint64 xit,
                               qint64 txNominal, int txAudio, qint64 tolerance = 0,
                               bool rigModeControlled = false, bool freeSplit = false,
-                              bool catRig = false)
+                              bool catRig = false, bool radioOnUplink = false)
     {
       if (!engaged (p, rxDial)) return {};
       if (freeSplit)
@@ -118,12 +121,13 @@ namespace nbm
               .arg (up).arg (p.txLow).arg (p.txHigh);
           return {};
         }
-      if (!splitMode) return QStringLiteral ("manca lo Split operation (Rig o Fake It) in Impostazioni > Radio");
+      if (!splitMode && !radioOnUplink)
+        return QStringLiteral ("manca lo Split operation (Rig o Fake It) in Impostazioni > Radio");
       // rigModeControlled: Impostazioni > Radio > Modo USB o Data/Pkt; Hamlib lo mette anche sul
       // VFO di TX dello split, cosi' la salita del trasponder invertente andrebbe in USB (toni capovolti)
       if (p.kind == Kind::Inverting && rigModeControlled)
         return QStringLiteral ("trasponder invertente: serve Modo \"Nessuno\" in Impostazioni > Radio e la salita in LSB");
-      auto const want = txDial (p, rxDial, xit);
+      auto const want = txDial (p, rxDial, splitMode ? xit : 0);
       if (want <= 0) return QStringLiteral ("frequenza di TX calcolata non valida");
       if (txNominal - want > tolerance || want - txNominal > tolerance)
         return QStringLiteral ("la radio non e' ancora sulla frequenza di TX %1 Hz (ora %2 Hz)")
@@ -149,7 +153,7 @@ namespace nbm
       // RS-44: salita 145,935-145,995, discesa 435,610-435,670, invertente:
       // il bordo basso della salita torna sul bordo alto della discesa -> somma 581,605 MHz
       v.append ({QStringLiteral ("rs44"), QStringLiteral ("RS-44 (TX 145.935-145.995 / RX 435.610-435.670, inverting)"),
-                 Kind::Inverting, 435640000LL, 145935000LL + 435670000LL, 435610000LL, 435670000LL,
+                 Kind::Inverting, 435612000LL, 145935000LL + 435670000LL, 435610000LL, 435670000LL,   // voce 660: FT4, salita 145,993
                  145935000LL, 145995000LL, QStringLiteral ("RS-44")});
       // 160 m Asia/Corea: RX 1908, TX 1840 kHz (stessa banda, split di -68 kHz)
       v.append ({QStringLiteral ("160asia"), QStringLiteral ("160 m Asia (TX 1840 / RX 1908 kHz)"),
@@ -210,6 +214,15 @@ namespace nbm
             }
           break;
         }
+      return r;
+    }
+
+    // IC8TEM-Claude (22/12, voce 553, DK5EW: «QSO qrg RX=TX for logging. example: RX FT8 QRG 144.174 - logging 144.176.2.
+    // Better allways log 144.174»): con l'opzione «Registra la frequenza del dial» FREQ e' la dial RX, senza l'audio TX.
+    // Solo per i QSO senza coppia crossband ne' satellite (FREQ_RX vuota): li' FREQ e' la salita che LoTW vuole
+    inline LogFrequencies dialOnly (LogFrequencies r, qint64 rxDial, bool on)
+    {
+      if (on && rxDial > 0 && !r.freqRx && r.satName.isEmpty ()) r.freq = rxDial;
       return r;
     }
 

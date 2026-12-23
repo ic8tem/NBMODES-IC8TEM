@@ -55,6 +55,8 @@ private:
 
   MODE map_mode (OmniRig::RigParamX param);
   OmniRig::RigParamX map_mode (MODE mode);
+  bool voice_only (MODE) const;   // voce 660
+  void observe_mode (MODE);       // voce 660: nasconde quella della base per tutte le letture di questa classe
 
   std::unique_ptr<TransceiverBase> wrapped_; // may be null
   bool use_for_ptt_;

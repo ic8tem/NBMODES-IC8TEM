@@ -1564,12 +1564,12 @@
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>Vistfang og gátt TCI þjónsins fyrir þetta stillingasnið.
+        <translation>Vistfang og gátt TCI þjónsins fyrir þetta snið.
 Autt = localhost:40001.
 ExpertSDR3 / SunSDR: gátt 40001; Thetis: gátt 50001.
 Bættu við #2 til að nota seinni móttakarann (t.d. localhost:40001#2).
@@ -2365,6 +2365,10 @@ Fyrra Hamlib verður notað eftir endurræsingu</translation>
         <source>QO-100</source>
         <translation>QO-100</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2. afkóðari (N)</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -2812,6 +2816,10 @@ Villa: %2 - %3</translation>
         <location filename="../widgets/displaytext.cpp" line="205"/>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>Stöðvar sem kalla í mig, haldast sýnilegar meðan listinn skrunar: smelltu til að sýna línuna, tvísmelltu til að svara</translation>
+    </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>Þessi lína er úr fyrra sniði: aðeins kallmerkið er tekið, ekkert er sent.</translation>
     </message>
 </context>
 <context>
@@ -5953,6 +5961,18 @@ Villa: %2 - %3</translation>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>Skipanir hamsins: Tx/Rx Hz, skýrsla, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>Sýnir skipanareit þéttu sýnarinnar undir hnöppunum; RX-tíðni styttist</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>Smelltu til að sýna skipanirnar hér, undir hnöppunum.</translation>
+    </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="20"/>
         <source>NBMODES-IC8TEM</source>
@@ -9362,8 +9382,8 @@ Viðskeyti af gerð 1:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>Felur kallmerki sem ekki hafa hlaðið upp í LoTW innan stillts dagafjölda (Stillingar › Litir). Stöðvar sem kalla í þig eru alltaf sýnilegar.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>Felur kallmerki sem ekki hafa hlaðið upp í LoTW innan stillts dagafjölda (Stillingar › Log og LoTW). Stöðvar sem kalla í þig eru alltaf sýnilegar.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -12625,8 +12645,8 @@ Aldrei er tekið meðaltal milli ólíkra pinga eða tímabila.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>Ein færsla í hverri línu: kallmerki (K1ABC), forskeyti með stjörnu (3Y*), DXCC eining innan gæsalappa ("Bouvet") eða 4 stafa reitur (JN70). Afkóðanir þeirra fá Eftirsótt- eða DXpedition-litinn (Stillingar › Litir).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>Ein færsla í hverri línu: kallmerki (K1ABC), forskeyti með stjörnu (3Y*), DXCC eining innan gæsalappa (&quot;Bouvet&quot;) eða 4 stafa reitur (JN70). Afkóðanir þeirra fá Eftirsótt- eða DXpedition-litinn (Stillingar › Tilkynningar).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -16997,6 +17017,21 @@ er þegar í CALL3.TXT, viltu skipta því út?</translation>
         <translation>RX: aðeins 2. (sléttatala)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: bæði</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: 1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: 2.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 og FSK441: taka aðeins á móti í einu T/R tímabili þegar ekki er sent (fjölmenn svæði, sterkar óæskilegar stöðvar). Í útilokaða tímabilinu er ekkert afkóðað og MS skjárinn sýnir það grátt; smellur á MS skjáinn afkóðar það samt. Með Leyfa Tx á ræður röðin og tímabil hinnar stöðvarinnar er alltaf móttekið. Vistað fyrir hvern ham.</translation>
@@ -17220,6 +17255,308 @@ er þegar í CALL3.TXT, viltu skipta því út?</translation>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="217"/>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>Snúandi transponder: upptenginguna verður að senda í LSB (stilltu Stillingar › Talstöð › Hamur á “Ekkert” og settu TX VFO í LSB/LSB-D á talstöðinni), annars berast FT8 tónarnir á hvolfi.</translation>
+    </message>
+    <message>
+        <source>Rename profile</source>
+        <translation>Endurnefna snið</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>Nýja sniðið er afrit af því sem er í notkun.</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>Skipta yfir í það núna og velja svo talstöð þess og hljóð í Stillingum</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>Nafnið má ekki innihalda / eða \.</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>Loftnetsstillirinn er að vinna: bíddu þar til hann er búinn áður en þú skiptir um snið</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>Multi Answer er að vinna stöðvar: bíddu þar til því er lokið, eða slökktu á því, áður en þú skiptir um snið</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>Slökktu á Hunt W&amp;P+ áður en þú skiptir um snið</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>Slökktu á kallalæsingunni áður en þú skiptir um snið</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>Verið er að flytja inn QSO: bíddu þar til því er lokið áður en þú skiptir um snið</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>Lokaðu opna glugganum áður en þú skiptir um snið</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>Skipti um snið: %1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>Aftengi talstöðina og hljóðið…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>Opna sniðið…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>Les stillingarnar…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>Ræsi talstöðina og hljóðið…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>Snið: talstöð, hljóð og stillingar</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>Hvert snið hefur eigin talstöð, hljóð og stillingar, og eigið kallmerki og staðsetningu.</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>Í notkun</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Hljóðinntak</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>Skipta yfir í þetta snið</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>Nýtt…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>Endurnefna…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>Ekki er hægt að eyða sniðinu sem er í notkun: skiptu fyrst yfir í annað.</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Ekki er hægt að skrifa í stillingaskrána: engu var breytt.</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>Eyða sniðinu %1, ásamt talstöð þess, hljóði og öllum stillingum?
+Þetta er ekki hægt að afturkalla.</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>Ekkert snið heitir %1. Forritið opnaði það sem síðast var notað: %2.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>MAP65 eða QMAP er enn opið, en sniðið %1 sendir því ekkert merki.</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>Kallmerki og staðsetning</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>Talstöð, hljóð og stillingar</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>Nýtt, endurnefna, eyða…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>Talstöð, hljóð og stillingar: %1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>Snið: kallmerki og staðsetning, eða talstöð, hljóð og stillingar; afkóðanir haldast</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>Snið</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>Nafn sniðs</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 gildi verða virk við næstu ræsingu NBMODES (lykilorð, gluggastöður, önnur snið, möppur, tengi talstöðvar, hljóðkort, kallmerki og staðsetning haldast óbreytt). Halda áfram?</translation>
+    </message>
+    <message>
+        <source>New profile</source>
+        <translation>Nýtt snið</translation>
+    </message>
+    <message>
+        <source>Edit profile</source>
+        <translation>Breyta sniði</translation>
+    </message>
+    <message>
+        <source>Grid locator</source>
+        <translation>Staðsetning</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Sláðu inn nafn.</translation>
+    </message>
+    <message>
+        <source>That name is already used.</source>
+        <translation>Nafnið er þegar í notkun.</translation>
+    </message>
+    <message>
+        <source>Enter a valid callsign.</source>
+        <translation>Sláðu inn gilt kallmerki.</translation>
+    </message>
+    <message>
+        <source>Enter a grid locator like JN35 or JN35ab.</source>
+        <translation>Sláðu inn staðsetningu eins og JN35 eða JN35ab.</translation>
+    </message>
+    <message>
+        <source>Stop transmitting before changing profile</source>
+        <translation>Hættu að senda áður en þú skiptir um snið</translation>
+    </message>
+    <message>
+        <source>Turn off Enable Tx and Tune before changing profile</source>
+        <translation>Slökktu á Leyfa TX og Stilla áður en þú skiptir um snið</translation>
+    </message>
+    <message>
+        <source>A QSO is in progress: finish it or clear the DX call before changing profile</source>
+        <translation>QSO er í gangi: ljúktu því eða hreinsaðu DX Call áður en þú skiptir um snið</translation>
+    </message>
+    <message>
+        <source>Close the Log QSO window before changing profile</source>
+        <translation>Lokaðu glugganum Skrá QSO áður en þú skiptir um snið</translation>
+    </message>
+    <message>
+        <source>Log the finished QSO before changing profile</source>
+        <translation>Skráðu QSO sem er lokið áður en þú skiptir um snið</translation>
+    </message>
+    <message>
+        <source>Profiles</source>
+        <translation>Snið</translation>
+    </message>
+    <message>
+        <source>Your changes were not saved.</source>
+        <translation>Breytingarnar þínar voru ekki vistaðar.</translation>
+    </message>
+    <message>
+        <source>Delete profile</source>
+        <translation>Eyða sniði</translation>
+    </message>
+    <message>
+        <source>Delete profile %1?</source>
+        <translation>Eyða sniðinu %1?</translation>
+    </message>
+    <message>
+        <source>Delete…</source>
+        <translation>Eyða…</translation>
+    </message>
+    <message>
+        <source>New profile…</source>
+        <translation>Nýtt snið…</translation>
+    </message>
+    <message>
+        <source>Edit this profile…</source>
+        <translation>Breyta þessu sniði…</translation>
+    </message>
+    <message>
+        <source>Delete this profile…</source>
+        <translation>Eyða þessu sniði…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Fox er enn með QSO í gangi: ljúktu þeim, eða ýttu á Endurstilla, áður en þú skiptir um snið</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Sum QSO sniðsins bíða enn eftir að vera send til Wavelog, QRZ.com eða Club Log: þau verða ekki send. Þau eru áfram í loggnum.</translation>
+    </message>
+    <message>
+        <source>Profile: %1</source>
+        <translation>Snið: %1</translation>
+    </message>
+    <message>
+        <source>Profile 1</source>
+        <translation>Snið 1</translation>
+    </message>
+    <message>
+        <source>New profile: name, callsign and grid locator</source>
+        <translation>Nýtt snið: nafn, kallmerki og staðsetning</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC-bætur (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>FT8 grisjun frambjóðenda (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 með og án (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>Líka frá 50 MHz og upp (6 m, 4 m, 2 m og ofar)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>AP-færibreytur…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>Halda aðeins AP-afkóðunum veikari en þetta</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>Líka frá 50 MHz og upp</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 m, 4 m, 2 m og ofar</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP og meðaltal nokkurra tímabila</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (a priori)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>Meðaltal nokkurra tímabila</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Valmyndir hlið við hlið (ef pláss er)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>Síðustu tilkynningar</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>Engin áhrif í Fox og Hound.</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Halda veikum óstaðfestum AP-afkóðunum</translation>
     </message>
 </context>
 <context>
@@ -19989,8 +20326,8 @@ Dæmi: talstöð á 144 MHz til að sýna 10368 MHz -&gt; frávik -10224 MHz.</t
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>Breytingar taka gildi eftir endurræsingu WSJT-X. Sameiginlegt öllum stillingasniðum stöðvar í þessu tilviki.</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>Breytingar taka gildi eftir endurræsingu NBMODES. Sameiginlegt öllum sniðum í þessu tilviki.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
@@ -20372,8 +20709,8 @@ quiet period when decoding is done.</source>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Við lokun skal ekki halda DX Call og DX Grid: þeir eru tómir við næstu ræsingu. Skipti á stillingasniði endurræsa forritið, svo þeir tæmast þá líka.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Við lokun skal ekki halda DX Call og DX Grid: þeir eru tómir við næstu ræsingu. Þegar skipt er yfir í snið með eigin talstöð, hljóði og stillingum opnast glugginn aftur, svo þeir tæmast þá líka.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -22714,6 +23051,10 @@ Hægri smelltu fyrir valkosti til að setja inn og eyða.</translation>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Discard (Cancel) or apply (OK) configuration changes including&lt;/p&gt;&lt;p&gt;resetting the radio interface and applying any soundcard changes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Henda (Hætta við) eða beita (OK) breytingum á stillingum, þar á meðal&lt;/p&gt;&lt;p&gt;endurstillingu viðmóts talstöðvar og beitingu breytinga á hljóðkorti&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Þegar þú lokar NBMODES og staðfestir lokunina er slökkt á talstöðinni með CAT. Aldrei meðan á sendingu stendur eða þegar TX er leyft, eftir CAT villu eða hrun, þegar CAT endurræsist, þegar skipt er um snið eða uppfært, eða meðan NBMODES deilir talstöðinni (Rigctl eða TCI þjónn). Hamlib og innbyggt CAT á raðtengi eða USB-tengi; ekki TCI eða nettengdar talstöðvar. Slökkt sjálfgefið.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -23077,6 +23418,18 @@ Veldu Reyna aftur eftir að hafa lokað hinu tilvikinu.</translation>
         <source>Trusted for this session: %1</source>
         <translation>Treyst fyrir þessa lotu: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Þegar «Sniðganga» er virk er haldin afkóðun sýnd strax með merkinu [BYP].</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>Halda aðeins AP-afkóðunum veikari en</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Halda veikum óstaðfestum AP-afkóðunum</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -23384,8 +23737,8 @@ Veldu Reyna aftur eftir að hafa lokað hinu tilvikinu.</translation>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>lokað af þjóninum: annað forrit gæti verið að nota %1 á þessum cluster (notaðu SSID, t.d. %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>lokað af þjóninum: annað forrit gæti verið að nota %1 á þessum cluster (notaðu SSID, t.d. %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -23605,8 +23958,8 @@ Veldu Reyna aftur eftir að hafa lokað hinu tilvikinu.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>Engin LoTW staðfesting í logginu. Sæktu skýrsluna þína frá LoTW (lotwreport.adi, með QSL upplýsingum) og bættu henni við í Stillingar › Litir › Heimildir sögu…: staðfestingar eru lesnar úr henni án þess að QSO séu talin tvisvar.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>Engin LoTW staðfesting í logginu. Sæktu skýrsluna þína frá LoTW (lotwreport.adi, með QSL upplýsingum) og bættu henni við í Stillingar › Log og LoTW › Heimildir sögu…: staðfestingar eru lesnar úr henni án þess að QSO séu talin tvisvar.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
@@ -26973,6 +27326,38 @@ Talstöðin er tengd aftur þegar þú ýtir á OK: athugaðu PTT áður en þú
         <source>Copies: %1</source>
         <translation>Afrit: %1</translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (land fannst ekki í cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat ekki lesið)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, aðeins WAE: Síurnar nota DXCC landið)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>slökkt er á Síunum og aðrar síur eru stilltar: kveiktu á þeim handvirkt</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>slökkt er á síunni í JTDX, færslur sem voru ekki afritaðar: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>hunsunarlistinn inniheldur þegar kallmerki (%1): kveiktu handvirkt á «Fela › hunsunarlisti»</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES er ekki með þennan ham)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES ræsir MSK144 alltaf frá %2 Hz)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -27254,6 +27639,193 @@ Skrá › Stillingar › Tíðnir (smelltu hér til að opna það).</translatio
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Tvísmelltu á lit til að breyta honum.&lt;/p&gt;&lt;p&gt;Hægri smelltu til að setja inn eða eyða litum.&lt;/p&gt;&lt;p&gt;Litir efst tákna veik merki&lt;/p&gt;&lt;p&gt;og litir neðst tákna sterk&lt;/p&gt;&lt;p&gt;merki. Þú getur haft allt að 256 liti.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMenuTips</name>
+    <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>Tvær gerðir sniða: aðeins kallmerki og staðsetning, eða talstöð, hljóð og allar stillingar.</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>Þessi snið breyta aðeins kallmerki og staðsetningu, strax: talstöð, hljóð og stillingar haldast óbreytt.</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>Þessi snið breyta öllu: talstöð, hljóði, stillingum, kallmerki og staðsetningu. Glugginn lokast og opnast aftur eftir nokkrar sekúndur.</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>Notar kallmerki og staðsetningu þessa sniðs. Talstöð og hljóð breytast ekki.</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>Listi yfir sniðin með talstöð, hljóði og stillingum: búa til, endurnefna eða eyða.</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>Skiptir yfir í talstöð, hljóð og allar stillingar þessa sniðs. Afkóðanir á skjánum haldast.</translation>
+    </message>
+    <message>
+        <source>Creates another profile, for example portable or a special callsign.</source>
+        <translation>Býr til annað snið, til dæmis fyrir notkun á ferð eða sérstakt kallmerki.</translation>
+    </message>
+    <message>
+        <source>Changes name and callsign of the profile in use.</source>
+        <translation>Breytir nafni og kallmerki sniðsins sem er í notkun.</translation>
+    </message>
+    <message>
+        <source>Deletes the profile in use, after a confirmation.</source>
+        <translation>Eyðir sniðinu sem er í notkun, eftir staðfestingu.</translation>
+    </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>Setur Skrá, Skoða, Afkóða og hinar valmyndirnar líka við hliðina á ☰ Valmynd þegar glugginn er nógu breiður fyrir þær allar.</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (a priori): afkóðarinn prófar líkleg skilaboð, til dæmis þau sem innihalda kallmerkið þitt.</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>Heldur veikum AP-afkóðunum líka frá 50 MHz og upp; slökkt sjálfgefið.</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>Opnar móttökuvalkostina, með styrknum í dB; AP-afkóðunum undir honum er haldið.</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>Síðustu 20 stuttu tilkynningarnar með tíma: skráð QSO, hafnanir, villur.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmViewCfg</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>Snið í notkun: %1</translation>
+    </message>
+    <message>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>Snið sem beðið var um með --config: %1 (--view-cfg beitir því ekki)</translation>
+    </message>
+</context>
+<context>
+    <name>NbmStationCheck</name>
+    <message>
+        <source>Profile in use</source>
+        <translation>Snið í notkun</translation>
+    </message>
+</context>
+<context>
+    <name>NbmListen</name>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>Í FT4 er alltaf kveikt á AP, nema með dýptinni «Hröð».</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>Hér er alltaf kveikt á AP og ekki hægt að slökkva á því.</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>Í JT65 þarf AP eitt af þessu: VHF eiginleika, undirham B eða C, «Sh».</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>Í FT4 er slökkt á AP með dýptinni «Hröð» og í Fox eða Hound.</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>Hér er slökkt á AP og ekki hægt að kveikja á því.</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>%1 er ekki með AP-rofa.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 með og án (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC-bætur (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>FT8 grisjun frambjóðenda (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › Afkóðun › Afl tölvu › FT8 grisjun frambjóðenda (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>Aðlaga afkóðarann að afli tölvunnar</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › Afkóðun › AP og meðaltal nokkurra tímabila</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>Virkja AP</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › Afkóðun › Endurheimt reks (frá 144 MHz)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>FT8/FT4 seint stig</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Halda veikum óstaðfestum AP-afkóðunum</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Valmyndir hlið við hlið (ef pláss er)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>Slökkt sjálfgefið. Skrá, Skoða, Afkóða og hinar valmyndirnar líka við hliðina á ☰ Valmynd í bláu stikunni, í venjulegri sýn og JTDX-sýn. Ef þær komast ekki allar fyrir er aðeins ☰ Valmynd eftir.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Panel</name>
+    <message>
+        <source>Receive options</source>
+        <translation>Móttökuvalkostir</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>Smelltu: síðustu tilkynningar</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>Síðustu tilkynningar</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>UTC-tími. Nýjasta tilkynningin er efst; það sem var hafnað eða mistókst er í rauðu.</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>Engar tilkynningar enn.</translation>
     </message>
 </context>
 </TS>

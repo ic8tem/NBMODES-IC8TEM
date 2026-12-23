@@ -103,7 +103,6 @@ void DecoderFt2::SetStQSOProgress(int i)
 {
     s_nQSOProgress2 = i;
 }
-static QString s_time2 = "000000";
 static int s_mousebutton2 = 0;
 static bool s_fopen2 = false;
 void DecoderFt2::SetStDecode(QString time,int mousebutton,bool ffopen)

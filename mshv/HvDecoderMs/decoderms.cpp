@@ -12,6 +12,7 @@
  */
 #include "decoderms.h"
 #include "../../lib/nbm_impulse_reject.hpp"   // IC8TEM-Claude (11/12, voce 210): scarto degli impulsi FSK441
+#include "../mshv_thread_helper.h"   // IC8TEM-Claude (20/12, voce 545): pila dei thread di decodifica (Mac di DV6YDG)
 #include <stdlib.h>//IC8TEM: explicit for clang/libc++ (OpenBSD, Windows ARM64)
 
 
@@ -263,8 +264,8 @@ DecoderMs::~DecoderMs()
     // Si liberano qui. Chi distrugge un DecoderMs deve farlo a thread fermo (MshvEngine::release aspetta
     // nbmThreadBusy () == false); per gli altri (strumenti, prove) si aspetta qui al massimo 5 s e, se il thread
     // gira ancora, i sotto-decoder restano in memoria (meglio una perdita che un crash nel thread).
-    for (int i = 0; i < 250 && thred_busy; ++i) usleep(20000);
-    bool const nbm_can_free_sub = !thred_busy;
+    for (int i = 0; i < 250 && (thred_busy || nbm_live_threads_.load() > 0); ++i) usleep(20000);   // voce 551: anche i thread vivi
+    bool const nbm_can_free_sub = !thred_busy && nbm_live_threads_.load() == 0;
     // IC8TEM-Claude (4/12, T1 misura): una riga nel verboso con cio' che si libera davvero
     if (nbm_log)
     {
@@ -800,8 +801,23 @@ void DecoderMs::nbmEnsureSubDecoders (int ident, bool extra)
         nbm_log(QString("T1 MSHV: creati sotto-decoder per modo %1%2: %3").arg(ident).arg(extra ? " (thread extra)" : "").arg(nbm_made.join(", ")));
 }
 
+// IC8TEM-Claude (22/12, voce 551, revisione avversaria): modo chiesto durante una decodifica, messo a thread fermo
+void DecoderMs::nbmApplyNextMode()
+{
+    if (nbm_next_mode_ >= 0 && !thred_busy) setMode(nbm_next_mode_);
+}
 void DecoderMs::setMode(int ident)
 {
+    // IC8TEM-Claude (22/12, voce 551, revisione avversaria): un clic su un altro modo mentre il thread decodifica
+    // cambiava s_mode e DEC_SAMPLE_RATE sotto i suoi piedi (il pezzo dopo lavorava con le misure dell'altro modo e
+    // scriveva oltre gli array sulla pila: sul Mac una chiusura inattesa) e distruggeva i piani FFT in uso. Ora la
+    // decodifica in corso finisce col suo modo; quello nuovo lo mette nbmApplyNextMode prima del periodo dopo
+    if (thred_busy)
+    {
+        nbm_next_mode_ = ident;
+        return;
+    }
+    nbm_next_mode_ = -1;
     nbmEnsureSubDecoders (ident);   // NBMODES-IC8TEM (T1)
     // IC8TEM-Claude T1 (4/12): tabelle MSK144 e array JT65 solo per i modi che li leggono, prima di cambiare s_mode
     if (ident == 0 || ident == 12) nbmEnsureMskTables();
@@ -2468,11 +2484,70 @@ c990:  //2.40
     else thred_busy = false;
     //qDebug()<<"One Thread False thred_busy";
 }
+// IC8TEM-Claude (20/12, voce 551): il thread si stacca da solo all'inizio (prima pthread_detach (pt->th) alla fine,
+// lettura dell'oggetto dopo thred_busy = false) e l'ultima cosa che fa sull'oggetto e' scendere nel contatore
+// (22/12: anche il conto di tutto il processo, per la chiusura: i decoder gia' staccati dal motore non li vede nessuno)
+static std::atomic<int> nbm_all_live_threads_ {0};
+int DecoderMs::nbmAllLiveThreads()
+{
+    return nbm_all_live_threads_.load();
+}
+int (*DecoderMs::nbm_create_thread)(pthread_t *, void *(*)(void *), void *) = mshv_pthread_create;   // voce 713
+int DecoderMs::nbmStartThread(pthread_t *thr, void *(*fn)(void *))
+{
+    nbm_live_threads_.fetch_add(1);
+    nbm_all_live_threads_.fetch_add(1);
+    int const r = nbm_create_thread(thr, fn, (void*)this);
+    if (r != 0) nbmThreadEnd();
+    return r;
+}
+// IC8TEM-Claude (23/12, voce 713, IC8TEM: «Sì, falla»; Mac di IK0LYL): il sistema non da' il thread, o non gli da' la pila che
+// serve (lib/nbm_thread_stack.h). Si perde il periodo, non NBMODES: riga nel registro, cronometro fermo (se no il periodo
+// dopo contava anche il tempo di questo) e fine segnalata come a decodifica finita, o chi aspetta il periodo resta fermo
+void DecoderMs::nbmPeriodSkipped(int err)
+{
+    nbm_period_lost_ = true;
+    if (is_thrTime)
+    {
+        delete thrTime;
+        is_thrTime = false;
+    }
+    id3decFt = 0;
+    thred_busy = false;
+    emit EmitDecodeInProgresPskRep(false);
+    emit EmitDecode(false,0);
+    // per ultima: se anche la memoria per la riga manca, il motore e' gia' libero e la fine segnalata
+    try { if (nbm_log) nbm_log(QStringLiteral("MSHV: il sistema non da' la memoria al thread di decodifica (errore %1), periodo saltato").arg(err)); } catch (...) {}
+}
+void DecoderMs::nbmThreadEnd()
+{
+    nbm_live_threads_.fetch_sub(1);     // da qui in poi l'oggetto si puo' cancellare
+    nbm_all_live_threads_.fetch_sub(1); // statico: non tocca piu' l'oggetto
+}
 void *DecoderMs::ThreadDecode(void *argom)
 {
+    pthread_detach(pthread_self()); // inportant delete thread memory
     DecoderMs* pt = (DecoderMs*)argom;
-    pt->StrtDecode();
-    pthread_detach(pt->th); // inportant delete thread memory
+    // IC8TEM-Claude (22/12, voce 551, revisione avversaria): un'eccezione che esce da un thread chiude il programma
+    // (std::terminate). Se la memoria finisce durante una decodifica si perde quel periodo, non NBMODES (salvo che
+    // finisca dentro FFTW: quella libreria chiude da sola il programma). La fine si segnala lo stesso, o chi aspetta il
+    // periodo resta fermo; pthread_exit resta fuori dal try (su Linux e' un'eccezione)
+    try
+    {
+        pt->StrtDecode();
+    }
+    catch (...)
+    {
+        try { if (nbm_log) nbm_log(QStringLiteral("MSHV: decodifica interrotta da un errore interno (memoria finita?), periodo perso")); } catch (...) {}
+        // terza revisione: anche l'elenco dei doppioni e il timer ripartono da capo, come a fine decodifica (emette anche
+        // EmitDecodeInProgresPskRep): senza, il periodo dopo scartava come doppie le righe gia' mostrate da questo
+        pt->nbm_period_lost_ = true; // voce 713
+        pt->id3decFt = 100;
+        try { pt->ResetDupThr(); } catch (...) {}
+        try { emit pt->EmitDecode(false,0); } catch (...) {}
+        pt->thred_busy = false;
+    }
+    pt->nbmThreadEnd();
     pthread_exit(NULL);
     return NULL;
 }
@@ -2750,49 +2825,55 @@ void DecoderMs::StrtDec5()
 }
 void *DecoderMs::ThrDec0(void *argom)
 {
+    pthread_detach(pthread_self()); // voce 551
     DecoderMs* pt = (DecoderMs*)argom;
     pt->StrtDec0();
-    pthread_detach(pt->th0);
+    pt->nbmThreadEnd(); // voce 551
     pthread_exit(NULL);
     return NULL;
 }
 void *DecoderMs::ThrDec1(void *argom)
 {
+    pthread_detach(pthread_self()); // voce 551
     DecoderMs* pt = (DecoderMs*)argom;
     pt->StrtDec1();
-    pthread_detach(pt->th1);
+    pt->nbmThreadEnd(); // voce 551
     pthread_exit(NULL);
     return NULL;
 }
 void *DecoderMs::ThrDec2(void *argom)
 {
+    pthread_detach(pthread_self()); // voce 551
     DecoderMs* pt = (DecoderMs*)argom;
     pt->StrtDec2();
-    pthread_detach(pt->th2);
+    pt->nbmThreadEnd(); // voce 551
     pthread_exit(NULL);
     return NULL;
 }
 void *DecoderMs::ThrDec3(void *argom)
 {
+    pthread_detach(pthread_self()); // voce 551
     DecoderMs* pt = (DecoderMs*)argom;
     pt->StrtDec3();
-    pthread_detach(pt->th3);
+    pt->nbmThreadEnd(); // voce 551
     pthread_exit(NULL);
     return NULL;
 }
 void *DecoderMs::ThrDec4(void *argom)
 {
+    pthread_detach(pthread_self()); // voce 551
     DecoderMs* pt = (DecoderMs*)argom;
     pt->StrtDec4();
-    pthread_detach(pt->th4);
+    pt->nbmThreadEnd(); // voce 551
     pthread_exit(NULL);
     return NULL;
 }
 void *DecoderMs::ThrDec5(void *argom)
 {
+    pthread_detach(pthread_self()); // voce 551
     DecoderMs* pt = (DecoderMs*)argom;
     pt->StrtDec5();
-    pthread_detach(pt->th5);
+    pt->nbmThreadEnd(); // voce 551
     pthread_exit(NULL);
     return NULL;
 }
@@ -2821,6 +2902,7 @@ void DecoderMs::SetDecode(int *raw,int count_q,QString time,int t_istart,int mou
 	//int raw[200000];
 	//for (int i = 0; i<count_q; ++i) raw[i]=0;    		
     //printf("Limit=%d Count=%d\n",(int)(6*DEC_SAMPLE_RATE),count_q);
+    if (!fromBufFt) nbmApplyNextMode(); // voce 551: modo chiesto durante la decodifica precedente
     if (count_q<1024) return; //2.76.2=1024 2.69=512 min samples 2.51 200, old=100 msk144=7000
     if (s_mode == 11)
     {
@@ -2918,6 +3000,7 @@ void DecoderMs::SetDecode(int *raw,int count_q,QString time,int t_istart,int mou
     }
     else s_static_dat_count = fmin(30*DEC_SAMPLE_RATE,count_q);//max 30sec static dufer for decode thread        
     //////////// END Minimum Count For Decode from mode in 1.46 realy this is from second display data ////////
+    nbm_period_lost_ = false; // voce 713
     thred_busy = true;//critical -> hv need to be after all return
 
     //kkk = false;
@@ -2945,9 +3028,9 @@ void DecoderMs::SetDecode(int *raw,int count_q,QString time,int t_istart,int mou
     s_in_istart = (double)t_istart;
     //s_time = time;
     s_mousebutton = mousebutton; //mousebutton Left=1, Right=3 fullfile=0 rtd=2 ft8=4,5,6
-    { if (DecFt8_0) DecFt8_0->SetStDecode(time,mousebutton,s_fopen); }//2.66 for ap7 s_fopen8
-    { if (DecFt4_0) DecFt4_0->SetStDecode(time,mousebutton,s_fopen); }
-    { if (DecFt2_0) DecFt2_0->SetStDecode(time,mousebutton,s_fopen); }
+    for (auto * d : {DecFt8_0, DecFt8_1, DecFt8_2, DecFt8_3, DecFt8_4, DecFt8_5}) if (d) d->SetStDecode(time,mousebutton,s_fopen); // voce 551: l'ora e' di ogni decoder
+    for (auto * d : {DecFt4_0, DecFt4_1, DecFt4_2, DecFt4_3, DecFt4_4, DecFt4_5}) if (d) d->SetStDecode(time,mousebutton,s_fopen); // voce 551: l'ora e' di ogni decoder
+    for (auto * d : {DecFt2_0, DecFt2_1, DecFt2_2, DecFt2_3, DecFt2_4, DecFt2_5}) if (d) d->SetStDecode(time,mousebutton,s_fopen); // voce 551: l'ora e' di ogni decoder
     { if (DecQ65) DecQ65->SetStDecode(time,mousebutton,s_fopen); }//2.72 for ap pileup
     { if (DecSFox) DecSFox->SetStDecode(time,mousebutton,s_fopen); }
 
@@ -3078,7 +3161,8 @@ void DecoderMs::SetDecode(int *raw,int count_q,QString time,int t_istart,int mou
         //2.56 stop thr_only_one_color = true;
         //s_f00=2000;
         //s_f01=2600;
-        pthread_create(&th,NULL,DecoderMs::ThreadDecode,(void*)this);
+        int const err = nbmStartThread(&th,DecoderMs::ThreadDecode); // voce 551: contato
+        if (err != 0) nbmPeriodSkipped(err); // senza, il motore restava occupato per sempre
         //pthread_attr_destroy(&thread_attr);
     }
     else
@@ -3161,11 +3245,29 @@ void DecoderMs::SetDecode(int *raw,int count_q,QString time,int t_istart,int mou
             //qDebug()<<"D6="<<_f05_<<_f06_<<_f06_-_f05_;
         }
         //2.41 important to be here for slow speed PCs
-        pthread_create(&th0,NULL,DecoderMs::ThrDec0,(void*)this);
-        pthread_create(&th1,NULL,DecoderMs::ThrDec1,(void*)this);
-        if (nthr>2) pthread_create(&th2,NULL,DecoderMs::ThrDec2,(void*)this);
-        if (nthr>3) pthread_create(&th3,NULL,DecoderMs::ThrDec3,(void*)this);
-        if (nthr>4) pthread_create(&th4,NULL,DecoderMs::ThrDec4,(void*)this);
-        if (nthr>5) pthread_create(&th5,NULL,DecoderMs::ThrDec5,(void*)this);
+        // IC8TEM-Claude (20/12, voce 545, Mac di DV6YDG: «Thread stack size exceeded» 39 s dopo l'avvio): qui e nel
+        // thread unico sopra c'era pthread_create(...,NULL,...), pila di serie, 512K su macOS: DecoderFt8 (fase tardiva
+        // a fine periodo) tiene array grandi sulla pila e la sforava. mshv_pthread_create chiede 16 MB fuori da Windows,
+        // come la pila che wsjtx ha gia' su Windows (-Wl,--stack); su Windows nulla cambia (lib/nbm_thread_stack.h).
+        // voce 713: un thread che non nasce non deve far aspettare gli altri: la sua parte di banda si da' per finita
+        int failed = 0;
+        int err = 0;
+        auto const start = [&](pthread_t *t, void *(*fn)(void *), bool &ended)
+        {
+            int const r = nbmStartThread(t,fn); // voce 551: contato
+            if (r == 0) return;
+            ended = true;
+            err = r;
+            ++failed;
+        };
+        start(&th0,DecoderMs::ThrDec0,end_dec0_);
+        start(&th1,DecoderMs::ThrDec1,end_dec1_);
+        if (nthr>2) start(&th2,DecoderMs::ThrDec2,end_dec2_);
+        if (nthr>3) start(&th3,DecoderMs::ThrDec3,end_dec3_);
+        if (nthr>4) start(&th4,DecoderMs::ThrDec4,end_dec4_);
+        if (nthr>5) start(&th5,DecoderMs::ThrDec5,end_dec5_);
+        if (failed==nthr) nbmPeriodSkipped(err);
+        else if (failed>0 && nbm_log)
+            nbm_log(QStringLiteral("MSHV: %1 thread di decodifica su %2 non partiti (errore %3), parte della banda saltata").arg(failed).arg(nthr).arg(err));
     }
 }

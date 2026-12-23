@@ -1564,12 +1564,12 @@
     </message>
     <message>
         <location filename="../Configuration.cpp" line="5249"/>
-        <source>Address and port of the TCI server for this configuration.
+        <source>Address and port of the TCI server for this profile.
 Empty = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Add #2 to use the second receiver (e.g. localhost:40001#2).
 TCI-client1 and TCI-client2 each remember their own address.</source>
-        <translation>Adresse og port til TCI-serveren for denne konfigurasjonen.
+        <translation>Adresse og port til TCI-serveren for denne profilen.
 Tomt = localhost:40001.
 ExpertSDR3 / SunSDR: port 40001; Thetis: port 50001.
 Legg til #2 for å bruke den andre mottakeren (f.eks. localhost:40001#2).
@@ -2365,6 +2365,10 @@ Den tilbakestilte Hamlib brukes etter omstart</translation>
         <source>QO-100</source>
         <translation>QO-100</translation>
     </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: 2. dekoder (N)</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -2812,6 +2816,10 @@ Feil: %2 - %3</translation>
         <location filename="../widgets/displaytext.cpp" line="205"/>
         <source>Stations calling me, kept in view while the list scrolls: click to show the line, double click to answer</source>
         <translation>Stasjoner som kaller meg, alltid synlige mens listen ruller: klikk for å vise linjen, dobbeltklikk for å svare</translation>
+    </message>
+    <message>
+        <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
+        <translation>Denne linjen er fra den forrige profilen: bare kallesignalet hentes, ingenting sendes.</translation>
     </message>
 </context>
 <context>
@@ -5953,6 +5961,18 @@ Feil: %2 - %3</translation>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>Mode commands: Tx/Rx Hz, report, F Tol, T/R, CQ</source>
+        <translation>Kommandoer for modusen: Tx/Rx Hz, rapport, F Tol, T/R, CQ</translation>
+    </message>
+    <message>
+        <source>Shows the Commands box of the compact view under the buttons; RX frequency gets shorter</source>
+        <translation>Viser kommandofeltet fra den kompakte visningen under knappene; RX-frekvens blir kortere</translation>
+    </message>
+    <message>
+        <source>Click to show the commands here, under the buttons.</source>
+        <translation>Klikk for å vise kommandoene her, under knappene.</translation>
+    </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="20"/>
         <source>NBMODES-IC8TEM</source>
@@ -9362,8 +9382,8 @@ Suffikser av type 1:    /0 /1 /2 /3 /4 /5 /6 /7 /8 /9 /A /P</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2186"/>
-        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Colors). Stations calling you always stay visible.</source>
-        <translation>Skjuler kallesignaler som ikke har lastet opp til LoTW innen det konfigurerte antallet dager (Innstillinger › Farger). Stasjoner som kaller deg forblir alltid synlige.</translation>
+        <source>Hides callsigns that have not uploaded to LoTW within the configured number of days (Settings › Log and LoTW). Stations calling you always stay visible.</source>
+        <translation>Skjuler kallesignaler som ikke har lastet opp til LoTW innen det konfigurerte antallet dager (Innstillinger › Logg og LoTW). Stasjoner som kaller deg forblir alltid synlige.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="2201"/>
@@ -12625,8 +12645,8 @@ Det tas aldri gjennomsnitt mellom ulike ping eller perioder.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4487"/>
-        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Colors).</source>
-        <translation>Én oppføring per linje: et kallesignal (K1ABC), et prefiks med stjerne (3Y*), en DXCC-enhet i anførselstegn ("Bouvet") eller en lokator på 4 tegn (JN70). Dekodingene deres får fargen for Ønsket eller DXpedisjon (Innstillinger › Farger).</translation>
+        <source>One entry per line: a callsign (K1ABC), a prefix with an asterisk (3Y*), a DXCC entity in quotes (&quot;Bouvet&quot;) or a 4-character locator (JN70). Their decodes get the Wanted or DXpedition colour (Settings › Notifications).</source>
+        <translation>Én oppføring per linje: et kallesignal (K1ABC), et prefiks med stjerne (3Y*), en DXCC-enhet i anførselstegn (&quot;Bouvet&quot;) eller en lokator på 4 tegn (JN70). Dekodingene deres får fargen for Ønsket eller DXpedisjon (Innstillinger › Varsler).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4494"/>
@@ -16997,6 +17017,21 @@ finnes allerede i CALL3.TXT, vil du erstatte den?</translation>
         <translation>RX: bare 2. (partall)</translation>
     </message>
     <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: both</source>
+        <translation>RX: begge</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 1st</source>
+        <translation>RX: 1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_rxperiod.cpp" line="138"/>
+        <source>RX: 2nd</source>
+        <translation>RX: 2.</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_rxperiod.cpp" line="81"/>
         <source>MSK144 and FSK441: receive only in one T/R period when not transmitting (crowded areas, strong unwanted stations). In the excluded period nothing is decoded and the MS display shows it greyed out; a click on the MS display decodes it anyway. With Enable Tx on the sequence decides and the other station&apos;s period is always received. Saved for each mode.</source>
         <translation>MSK144 og FSK441: motta bare i én T/R-periode når du ikke sender (travle områder, sterke uønskede stasjoner). I den utelatte perioden dekodes ingenting, og MS-visningen viser den grået ut; et klikk på MS-visningen dekoder den likevel. Med Aktiver Tx på bestemmer sekvensen, og motstasjonens periode mottas alltid. Lagres for hver modus.</translation>
@@ -17220,6 +17255,308 @@ finnes allerede i CALL3.TXT, vil du erstatte den?</translation>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="217"/>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>Inverterende transponder: opplinken må sendes i LSB (sett Innstillinger › Radio › Modus til «Ingen» og sett TX-VFO-en i LSB/LSB-D på riggen), ellers kommer FT8-tonene opp ned.</translation>
+    </message>
+    <message>
+        <source>Rename profile</source>
+        <translation>Gi profilen nytt navn</translation>
+    </message>
+    <message>
+        <source>The new profile is a copy of the one in use.</source>
+        <translation>Den nye profilen er en kopi av den som er i bruk.</translation>
+    </message>
+    <message>
+        <source>Switch to it now, then choose its radio and audio in Settings</source>
+        <translation>Bytt til den nå, og velg deretter radio og lyd i Innstillinger</translation>
+    </message>
+    <message>
+        <source>The name cannot contain / or \.</source>
+        <translation>Navnet kan ikke inneholde / eller \.</translation>
+    </message>
+    <message>
+        <source>The antenna tuner is working: wait until it finishes before changing profile</source>
+        <translation>Antennetuneren arbeider: vent til den er ferdig før du bytter profil</translation>
+    </message>
+    <message>
+        <source>Multi Answer is working some stations: wait until it finishes, or turn it off, before changing profile</source>
+        <translation>Multi Answer kontakter noen stasjoner: vent til den er ferdig, eller slå den av, før du bytter profil</translation>
+    </message>
+    <message>
+        <source>Turn off Hunt W&amp;P+ before changing profile</source>
+        <translation>Slå av Hunt W&amp;P+ før du bytter profil</translation>
+    </message>
+    <message>
+        <source>Turn off the call lock before changing profile</source>
+        <translation>Slå av anropslåsen før du bytter profil</translation>
+    </message>
+    <message>
+        <source>QSOs are being imported: wait until it finishes before changing profile</source>
+        <translation>QSO-er blir importert: vent til importen er ferdig før du bytter profil</translation>
+    </message>
+    <message>
+        <source>Close the open window before changing profile</source>
+        <translation>Lukk det åpne vinduet før du bytter profil</translation>
+    </message>
+    <message>
+        <source>Changing profile: %1</source>
+        <translation>Bytter profil: %1</translation>
+    </message>
+    <message>
+        <source>Closing the radio and the audio…</source>
+        <translation>Kobler fra radio og lyd…</translation>
+    </message>
+    <message>
+        <source>Opening the profile…</source>
+        <translation>Åpner profilen…</translation>
+    </message>
+    <message>
+        <source>Reading the settings…</source>
+        <translation>Leser innstillingene…</translation>
+    </message>
+    <message>
+        <source>Starting the radio and the audio…</source>
+        <translation>Starter radio og lyd…</translation>
+    </message>
+    <message>
+        <source>Profiles: radio, audio and settings</source>
+        <translation>Profiler: radio, lyd og innstillinger</translation>
+    </message>
+    <message>
+        <source>Each profile has its own radio, audio and settings, and its own callsign and grid locator.</source>
+        <translation>Hver profil har egen radio, egen lyd og egne innstillinger, og eget kallesignal og egen lokator.</translation>
+    </message>
+    <message>
+        <source>In use</source>
+        <translation>I bruk</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Lydinngang</translation>
+    </message>
+    <message>
+        <source>Switch to this profile</source>
+        <translation>Bytt til denne profilen</translation>
+    </message>
+    <message>
+        <source>New…</source>
+        <translation>Ny…</translation>
+    </message>
+    <message>
+        <source>Rename…</source>
+        <translation>Gi nytt navn…</translation>
+    </message>
+    <message>
+        <source>The profile in use cannot be deleted: switch to another one first.</source>
+        <translation>Profilen som er i bruk, kan ikke slettes: bytt til en annen først.</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Kan ikke skrive til innstillingsfilen: ingenting er endret.</translation>
+    </message>
+    <message>
+        <source>Delete the profile %1, with its radio, its audio and all its settings?
+This cannot be undone.</source>
+        <translation>Slette profilen %1 med radio, lyd og alle innstillingene?
+Dette kan ikke angres.</translation>
+    </message>
+    <message>
+        <source>There is no profile named %1. The program opened the last one used: %2.</source>
+        <translation>Det finnes ingen profil med navnet %1. Programmet åpnet den som ble brukt sist: %2.</translation>
+    </message>
+    <message>
+        <source>MAP65 or QMAP is still open, but the profile %1 does not send it any signal.</source>
+        <translation>MAP65 eller QMAP er fortsatt åpent, men profilen %1 sender det ikke noe signal.</translation>
+    </message>
+    <message>
+        <source>Callsign and grid locator</source>
+        <translation>Kallesignal og lokator</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings</source>
+        <translation>Radio, lyd og innstillinger</translation>
+    </message>
+    <message>
+        <source>New, rename, delete…</source>
+        <translation>Ny, gi nytt navn, slett…</translation>
+    </message>
+    <message>
+        <source>Radio, audio and settings: %1</source>
+        <translation>Radio, lyd og innstillinger: %1</translation>
+    </message>
+    <message>
+        <source>Profile: callsign and grid locator, or radio, audio and settings; the decodes stay</source>
+        <translation>Profil: kallesignal og lokator, eller radio, lyd og innstillinger; dekodingene blir værende</translation>
+    </message>
+    <message>
+        <source>Profile</source>
+        <translation>Profil</translation>
+    </message>
+    <message>
+        <source>Profile name</source>
+        <translation>Profilnavn</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other profiles, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>%1 verdier blir tatt i bruk ved neste oppstart av NBMODES (passord, vindusposisjoner, andre profiler, mapper, radioporter, lydkort, kallesignal og lokator endres ikke). Fortsette?</translation>
+    </message>
+    <message>
+        <source>New profile</source>
+        <translation>Ny profil</translation>
+    </message>
+    <message>
+        <source>Edit profile</source>
+        <translation>Rediger profil</translation>
+    </message>
+    <message>
+        <source>Grid locator</source>
+        <translation>Lokator</translation>
+    </message>
+    <message>
+        <source>Enter a name.</source>
+        <translation>Skriv inn et navn.</translation>
+    </message>
+    <message>
+        <source>That name is already used.</source>
+        <translation>Det navnet er allerede i bruk.</translation>
+    </message>
+    <message>
+        <source>Enter a valid callsign.</source>
+        <translation>Skriv inn et gyldig kallesignal.</translation>
+    </message>
+    <message>
+        <source>Enter a grid locator like JN35 or JN35ab.</source>
+        <translation>Skriv inn en lokator som JN35 eller JN35ab.</translation>
+    </message>
+    <message>
+        <source>Stop transmitting before changing profile</source>
+        <translation>Stopp sendingen før du bytter profil</translation>
+    </message>
+    <message>
+        <source>Turn off Enable Tx and Tune before changing profile</source>
+        <translation>Slå av Aktiver Tx og Tune før du bytter profil</translation>
+    </message>
+    <message>
+        <source>A QSO is in progress: finish it or clear the DX call before changing profile</source>
+        <translation>En QSO pågår: fullfør den eller tøm DX Call før du bytter profil</translation>
+    </message>
+    <message>
+        <source>Close the Log QSO window before changing profile</source>
+        <translation>Lukk vinduet Logg QSO før du bytter profil</translation>
+    </message>
+    <message>
+        <source>Log the finished QSO before changing profile</source>
+        <translation>Logg den ferdige QSO-en før du bytter profil</translation>
+    </message>
+    <message>
+        <source>Profiles</source>
+        <translation>Profiler</translation>
+    </message>
+    <message>
+        <source>Your changes were not saved.</source>
+        <translation>Endringene dine ble ikke lagret.</translation>
+    </message>
+    <message>
+        <source>Delete profile</source>
+        <translation>Slett profil</translation>
+    </message>
+    <message>
+        <source>Delete profile %1?</source>
+        <translation>Slette profilen %1?</translation>
+    </message>
+    <message>
+        <source>Delete…</source>
+        <translation>Slett…</translation>
+    </message>
+    <message>
+        <source>New profile…</source>
+        <translation>Ny profil…</translation>
+    </message>
+    <message>
+        <source>Edit this profile…</source>
+        <translation>Rediger denne profilen…</translation>
+    </message>
+    <message>
+        <source>Delete this profile…</source>
+        <translation>Slett denne profilen…</translation>
+    </message>
+    <message>
+        <source>The Fox still has QSOs in progress: finish them, or press Reset, before changing profile</source>
+        <translation>Fox har fortsatt QSO-er i gang: fullfør dem, eller trykk på Tilbakestill, før du bytter profil</translation>
+    </message>
+    <message>
+        <source>Some of its QSOs are still waiting to be sent to Wavelog, QRZ.com or Club Log: they will not be sent. They stay in the log.</source>
+        <translation>Noen av QSO-ene i profilen venter fortsatt på å bli sendt til Wavelog, QRZ.com eller Club Log: de blir ikke sendt. De blir værende i loggen.</translation>
+    </message>
+    <message>
+        <source>Profile: %1</source>
+        <translation>Profil: %1</translation>
+    </message>
+    <message>
+        <source>Profile 1</source>
+        <translation>Profil 1</translation>
+    </message>
+    <message>
+        <source>New profile: name, callsign and grid locator</source>
+        <translation>Ny profil: navn, kallesignal og lokator</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC-kompensasjon (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>Uttynning av FT8-kandidater (CL)</translation>
+    </message>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 med og uten (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
+        <translation>Også fra 50 MHz og opp (6 m, 4 m, 2 m og høyere)</translation>
+    </message>
+    <message>
+        <source>AP parameters…</source>
+        <translation>AP-parametere…</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than this</source>
+        <translation>Hold bare tilbake AP-dekodinger svakere enn dette</translation>
+    </message>
+    <message>
+        <source>Also from 50 MHz up</source>
+        <translation>Også fra 50 MHz og opp</translation>
+    </message>
+    <message>
+        <source>6 m, 4 m, 2 m and above</source>
+        <translation>6 m, 4 m, 2 m og høyere</translation>
+    </message>
+    <message>
+        <source>AP and averaging of several periods</source>
+        <translation>AP og midling av flere perioder</translation>
+    </message>
+    <message>
+        <source>AP (a priori)</source>
+        <translation>AP (a priori)</translation>
+    </message>
+    <message>
+        <source>Averaging of several periods</source>
+        <translation>Midling av flere perioder</translation>
+    </message>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Menyvalg på rad (hvis det er plass)</translation>
+    </message>
+    <message>
+        <source>Last notices</source>
+        <translation>Siste varsler</translation>
+    </message>
+    <message>
+        <source>No effect in Fox and Hound.</source>
+        <translation>Ingen virkning i Fox og Hound.</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Hold tilbake svake ubekreftede AP-dekodinger</translation>
     </message>
 </context>
 <context>
@@ -19989,8 +20326,8 @@ Eksempel: radio på 144 MHz for å vise 10368 MHz → offset −10224 MHz.</tran
     </message>
     <message>
         <location filename="../Configuration.ui" line="218"/>
-        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
-        <translation>Endringene trer i kraft etter omstart av WSJT-X. Delt mellom stasjonskonfigurasjonene i denne instansen.</translation>
+        <source>Changes take effect after restarting NBMODES. Shared by all the profiles of this instance.</source>
+        <translation>Endringene trer i kraft etter omstart av NBMODES. Delt mellom alle profilene i denne instansen.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="231"/>
@@ -20372,8 +20709,8 @@ den stille perioden når dekodingen utføres.</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="720"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching configuration restarts the program, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ved avslutning, ikke behold DX Call og DX Grid: de er tomme ved neste start. Bytte av konfigurasjon starter programmet på nytt, så da tømmes de også.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On exit, do not keep the DX Call and DX Grid: they are empty at the next start. Switching to a profile with its own radio, audio and settings opens the window again, so they are emptied then too.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ved avslutning, ikke behold DX Call og DX Grid: de er tomme ved neste start. Bytte til en profil med egen radio, egen lyd og egne innstillinger åpner vinduet på nytt, så da tømmes de også.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="723"/>
@@ -22714,6 +23051,10 @@ Høyreklikk for å sette inn og slette.</translation>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Discard (Cancel) or apply (OK) configuration changes including&lt;/p&gt;&lt;p&gt;resetting the radio interface and applying any soundcard changes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Forkast (Avbryt) eller bruk (OK) konfigurasjonsendringer, inkludert&lt;/p&gt;&lt;p&gt;tilbakestilling av radiogrensesnittet og bruk av eventuelle lydkortendringer&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Når du lukker NBMODES og bekrefter avslutningen, slås radioen av via CAT. Aldri under en sending eller med TX aktivert, etter en CAT-feil eller et krasj, når CAT starter på nytt, ved bytte av profil eller oppdatering, eller mens NBMODES deler radioen (Rigctl- eller TCI-server). Hamlib og innebygd CAT på en seriell port eller USB-port; ikke TCI eller nettverksradioer. Av som standard.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -23077,6 +23418,18 @@ Velg Prøv igjen etter å ha lukket den andre instansen.</translation>
         <source>Trusted for this session: %1</source>
         <translation>Klarert for denne økten: %1</translation>
     </message>
+    <message>
+        <source>With Bypass on, a held decode is shown at once with the mark [BYP].</source>
+        <translation>Når «Forbigå» er på, vises en holdt dekoding med en gang med merket [BYP].</translation>
+    </message>
+    <message>
+        <source>Hold only AP decodes weaker than</source>
+        <translation>Hold bare tilbake AP-dekodinger svakere enn</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Hold tilbake svake ubekreftede AP-dekodinger</translation>
+    </message>
 </context>
 <context>
     <name>nbm::BandScheduleDialog</name>
@@ -23384,8 +23737,8 @@ Velg Prøv igjen etter å ha lukket den andre instansen.</translation>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="166"/>
         <location filename="../widgets/NbmCluster.cpp" line="167"/>
-        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %1-2)</source>
-        <translation>lukket av serveren: et annet program bruker kanskje %1 på dette clusteret (bruk en SSID, f.eks. %1-2)</translation>
+        <source>closed by the server: another program may be using %1 on this cluster (use an SSID, e.g. %2)</source>
+        <translation>lukket av serveren: et annet program bruker kanskje %1 på dette clusteret (bruk en SSID, f.eks. %2)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCluster.cpp" line="215"/>
@@ -23605,8 +23958,8 @@ Velg Prøv igjen etter å ha lukket den andre instansen.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="132"/>
-        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Colors › History sources…: confirmations are read from it without counting the QSOs twice.</source>
-        <translation>Ingen LoTW-bekreftelse i loggen. Last ned rapporten din fra LoTW (lotwreport.adi, med QSL-detaljer) og legg den til i Innstillinger › Farger › Historikkilder…: bekreftelsene leses derfra uten at QSO-ene telles to ganger.</translation>
+        <source>No LoTW confirmation in the log. Download your report from LoTW (lotwreport.adi, with QSL details) and add it in Settings › Log and LoTW › History sources…: confirmations are read from it without counting the QSOs twice.</source>
+        <translation>Ingen LoTW-bekreftelse i loggen. Last ned rapporten din fra LoTW (lotwreport.adi, med QSL-detaljer) og legg den til i Innstillinger › Logg og LoTW › Historikkilder…: bekreftelsene leses derfra uten at QSO-ene telles to ganger.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmGridWindow.cpp" line="141"/>
@@ -26973,6 +27326,38 @@ Radioen kobles til på nytt når du trykker OK: sjekk PTT før du sender.</trans
         <source>Copies: %1</source>
         <translation>Kopier: %1</translation>
     </message>
+    <message>
+        <source>%1 (country not found in cty.dat)</source>
+        <translation>%1 (land ikke funnet i cty.dat)</translation>
+    </message>
+    <message>
+        <source>%1 (cty.dat not read)</source>
+        <translation>%1 (cty.dat ikke lest)</translation>
+    </message>
+    <message>
+        <source>%1 (%2, WAE only: the Filters use the DXCC country)</source>
+        <translation>%1 (%2, bare WAE: Filtrene bruker DXCC-landet)</translation>
+    </message>
+    <message>
+        <source>the Filters are off and other filters are set: switch them on yourself</source>
+        <translation>Filtrene er av, og andre filtre er satt: slå dem på selv</translation>
+    </message>
+    <message>
+        <source>filter off in JTDX, entries not copied: %1</source>
+        <translation>filter av i JTDX, oppføringer som ikke er kopiert: %1</translation>
+    </message>
+    <message>
+        <source>the ignore list already has callsigns (%1): switch on «Hide › ignore list» yourself</source>
+        <translation>ignoreringslisten har allerede kallesignaler (%1): slå på «Skjul › ignoreringsliste» selv</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES does not have this mode)</source>
+        <translation>%1 (NBMODES har ikke denne modusen)</translation>
+    </message>
+    <message>
+        <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
+        <translation>%1 (NBMODES starter alltid MSK144 med %2 Hz)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -27254,6 +27639,193 @@ Fil › Innstillinger › Frekvenser (klikk her for å åpne det).</translation>
         <location filename="../wf_palette_design_dialog.ui" line="23"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Double click a color to edit it.&lt;/p&gt;&lt;p&gt;Right click to insert or delete colors.&lt;/p&gt;&lt;p&gt;Colors at the top represent weak signals&lt;/p&gt;&lt;p&gt;and colors at the bottom represent strong&lt;/p&gt;&lt;p&gt;signals. You can have up to 256 colors.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dobbeltklikk på en farge for å redigere den.&lt;/p&gt;&lt;p&gt;Høyreklikk for å sette inn eller slette farger.&lt;/p&gt;&lt;p&gt;Farger øverst representerer svake signaler&lt;/p&gt;&lt;p&gt;og farger nederst representerer sterke&lt;/p&gt;&lt;p&gt;signaler. Du kan ha opptil 256 farger.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMenuTips</name>
+    <message>
+        <source>Two kinds of profiles: only callsign and locator, or radio, audio and all the settings.</source>
+        <translation>To typer profiler: bare kallesignal og lokator, eller radio, lyd og alle innstillingene.</translation>
+    </message>
+    <message>
+        <source>These profiles change only callsign and locator, at once: radio, audio and settings stay as they are.</source>
+        <translation>Disse profilene endrer bare kallesignal og lokator, med en gang: radio, lyd og innstillinger endres ikke.</translation>
+    </message>
+    <message>
+        <source>These profiles change everything: radio, audio, settings, callsign and locator. The window closes and opens again in a few seconds.</source>
+        <translation>Disse profilene endrer alt: radio, lyd, innstillinger, kallesignal og lokator. Vinduet lukkes og åpnes igjen i løpet av noen sekunder.</translation>
+    </message>
+    <message>
+        <source>Uses the callsign and the locator of this profile. Radio and audio do not change.</source>
+        <translation>Bruker kallesignalet og lokatoren i denne profilen. Radio og lyd endres ikke.</translation>
+    </message>
+    <message>
+        <source>The list of the profiles with radio, audio and settings: create, rename or delete one.</source>
+        <translation>Listen over profilene med radio, lyd og innstillinger: opprett, gi nytt navn eller slett.</translation>
+    </message>
+    <message>
+        <source>Changes radio, audio and all the settings to those of this profile. The decodes on the screen stay.</source>
+        <translation>Bytter radio, lyd og alle innstillinger til dem i denne profilen. Dekodingene på skjermen blir værende.</translation>
+    </message>
+    <message>
+        <source>Creates another profile, for example portable or a special callsign.</source>
+        <translation>Oppretter enda en profil, for eksempel for portabel drift eller et spesielt kallesignal.</translation>
+    </message>
+    <message>
+        <source>Changes name and callsign of the profile in use.</source>
+        <translation>Endrer navnet og kallesignalet til profilen som er i bruk.</translation>
+    </message>
+    <message>
+        <source>Deletes the profile in use, after a confirmation.</source>
+        <translation>Sletter profilen som er i bruk, etter en bekreftelse.</translation>
+    </message>
+    <message>
+        <source>Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them.</source>
+        <translation>Viser Fil, Vis, Dekod og de andre menyene også ved siden av ☰ Meny når vinduet er bredt nok til alle.</translation>
+    </message>
+    <message>
+        <source>AP (a priori): the decoder tries messages that are likely, such as those with your callsign.</source>
+        <translation>AP (a priori): dekoderen prøver sannsynlige meldinger, for eksempel dem med kallesignalet ditt.</translation>
+    </message>
+    <message>
+        <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
+        <translation>Holder svake AP-dekodinger tilbake også fra 50 MHz og opp; av som standard.</translation>
+    </message>
+    <message>
+        <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
+        <translation>Åpner mottaksvalgene, med nivået i dB som AP-dekodinger holdes tilbake under.</translation>
+    </message>
+    <message>
+        <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
+        <translation>De siste 20 korte varslene med klokkeslett: loggførte QSO-er, avslag, feil.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmViewCfg</name>
+    <message>
+        <source>Profile in use: %1</source>
+        <translation>Profil i bruk: %1</translation>
+    </message>
+    <message>
+        <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
+        <translation>Profil angitt med --config: %1 (tas ikke i bruk av --view-cfg)</translation>
+    </message>
+</context>
+<context>
+    <name>NbmStationCheck</name>
+    <message>
+        <source>Profile in use</source>
+        <translation>Profil i bruk</translation>
+    </message>
+</context>
+<context>
+    <name>NbmListen</name>
+    <message>
+        <source>In FT4 AP is always on, except with the Fast depth.</source>
+        <translation>I FT4 er AP alltid på, unntatt med dybden «Rask».</translation>
+    </message>
+    <message>
+        <source>Here AP is always on and cannot be switched off.</source>
+        <translation>Her er AP alltid på og kan ikke slås av.</translation>
+    </message>
+    <message>
+        <source>In JT65 AP needs one of these: VHF features, submode B or C, «Sh».</source>
+        <translation>I JT65 trenger AP ett av disse: VHF-funksjoner, undermodus B eller C, «Sh».</translation>
+    </message>
+    <message>
+        <source>In FT4 AP is off with the Fast depth and in Fox or Hound.</source>
+        <translation>I FT4 er AP av med dybden «Rask» og i Fox eller Hound.</translation>
+    </message>
+    <message>
+        <source>Here AP is off and cannot be switched on.</source>
+        <translation>Her er AP av og kan ikke slås på.</translation>
+    </message>
+    <message>
+        <source>%1 has no AP switch.</source>
+        <translation>%1 har ingen AP-bryter.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::CpuLoadPage</name>
+    <message>
+        <source>NB2 with and without (FT8, FT4, Q65)</source>
+        <translation>NB2 med og uten (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation (FT8)</source>
+        <translation>AGCc, AGC-kompensasjon (FT8)</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning (CL)</source>
+        <translation>Uttynning av FT8-kandidater (CL)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning (CL)</source>
+        <translation>☰ › Dekod › PC-effekt › Uttynning av FT8-kandidater (CL)</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC&apos;s power</source>
+        <translation>Tilpass dekoderen til PC-ens ytelse</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging of several periods</source>
+        <translation>☰ › Dekod › AP og midling av flere perioder</translation>
+    </message>
+    <message>
+        <source>Enable AP</source>
+        <translation>Aktiver AP</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
+        <translation>☰ › Dekod › Driftgjenoppretting (fra 144 MHz)</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>FT8/FT4 sen fase</translation>
+    </message>
+    <message>
+        <source>Hold weak unconfirmed AP decodes</source>
+        <translation>Hold tilbake svake ubekreftede AP-dekodinger</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ExtrasPage</name>
+    <message>
+        <source>Menu entries in a row (if there is room)</source>
+        <translation>Menyvalg på rad (hvis det er plass)</translation>
+    </message>
+    <message>
+        <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
+        <translation>Av som standard. Fil, Vis, Dekod og de andre menyene også ved siden av ☰ Meny i den blå linjen, i normal visning og JTDX-visning. Hvis ikke alle får plass, blir bare ☰ Meny stående.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Panel</name>
+    <message>
+        <source>Receive options</source>
+        <translation>Mottaksvalg</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Strip</name>
+    <message>
+        <source>Click: the last notices</source>
+        <translation>Klikk: de siste varslene</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::notices::Window</name>
+    <message>
+        <source>Last notices</source>
+        <translation>Siste varsler</translation>
+    </message>
+    <message>
+        <source>UTC time. The newest is at the top; in red what was refused or failed.</source>
+        <translation>UTC-tid. Det nyeste står øverst; i rødt det som ble avslått eller mislyktes.</translation>
+    </message>
+    <message>
+        <source>No notices yet.</source>
+        <translation>Ingen varsler ennå.</translation>
     </message>
 </context>
 </TS>

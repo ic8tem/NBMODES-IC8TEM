@@ -138,11 +138,9 @@ namespace nbm
           // revisione: prima una espressione per ogni voce, provate tutte a ogni decodifica (20.000 locatori = 20.000
           // espressioni per riga); ora le voci senza asterisco stanno in un insieme e bastano al piu' 6 ricerche
           if (e.contains (QLatin1Char {'*'})) gridPatterns << wildcard (e, false);
-          else
-            {
-              gridPrefixes.insert (e);
-              if (e.size () > 4) gridSquares.insert (e.left (4));
-            }
+          else gridPrefixes.insert (e);
+          // voce 644, revisione: anche con l'asterisco in fondo («KN05A*»), come nei Filtri: il messaggio porta solo 4 caratteri
+          if (e.size () > 4 && !e.left (4).contains (QLatin1Char {'*'})) gridSquares.insert (e.left (4));
         }
       countrySet.clear ();
       for (auto const& e : countries) countrySet.insert (e.toUpper ());

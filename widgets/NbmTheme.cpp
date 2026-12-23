@@ -9,6 +9,7 @@
 #include <QStyle>
 #include <QGuiApplication>
 #include <QScreen>
+#include <QStandardPaths>   // voce 554: isTestModeEnabled
 
 namespace
 {
@@ -44,6 +45,8 @@ namespace
 
   // Il blocco agisce solo sulle superfici e sui controlli comuni; i pulsanti con colori di stato
   // (Abilita TX, Halt, Tune...) hanno un loro foglio di stile per widget e restano come in WSJT-X.
+  // IC8TEM-Claude (23/12, voce 719): «QMainWindow > QWidget» vince su «QStatusBar», e nella vista JTDX i messaggi della barra (anche
+  // «TX non partita») uscivano neri su blu scuro: la barra della finestra principale ha una regola sua
   char const * const kTemplate = R"QSS(
 QMainWindow, QDialog, QWidget[nbmWindow="true"] { background-color: @back@; }
 QWidget[nbmWindow="true"] { color: @fore@; }
@@ -51,6 +54,7 @@ QMainWindow#MainWindow { background-color: @barborder@; }
 QMainWindow#MainWindow > QWidget#centralWidget { background-color: @back@; }
 QMainWindow > QWidget, QDialog > QWidget { color: @fore@; }
 QLabel, QCheckBox, QRadioButton, QGroupBox { color: @fore@; }
+SignalMeter QWidget { color: @fore@; }
 QGroupBox { border: 1px solid @border@; border-radius: 6px; margin-top: 8px; padding-top: 6px; }
 QGroupBox::title { subcontrol-origin: margin; left: 8px; padding: 0 4px; color: @fore2@; }
 QLineEdit, QSpinBox, QDoubleSpinBox, QComboBox, QDateTimeEdit, QTextEdit, QPlainTextEdit, QTextBrowser, QListView, QTreeView, QTableView {
@@ -70,6 +74,7 @@ QMenuBar::item:selected { background: @barbtn@; }
 QMenu { background-color: @panel@; color: @fore@; border: 1px solid @border@; }
 QMenu::item:selected { background-color: @accent@; color: @accentfore@; }
 QStatusBar { background-color: @bar@; color: @barmuted@; }
+QMainWindow > QStatusBar { color: @barfore@; }
 QStatusBar QLabel { color: @barfore@; }
 QToolTip { background-color: @panel@; color: @fore@; border: 1px solid @border@; }
 QSplitter::handle { background-color: @border@; }
@@ -87,6 +92,8 @@ QWidget#nbmHeader QPushButton:hover { background: @barbtn@; }
 /* voce 478: pillola del profilo, tendine Modo e Banda e «Stato» nella barra blu */
 QWidget#nbmHeader QPushButton:checked { background: @barbtn@; }
 QWidget#nbmHeader QPushButton::menu-indicator { image: none; width: 0px; }
+/* IC8TEM-Claude (22/12, voce 657): "Linee e ora" basso come la tavolozza, se no cresce la riga dello Spettro dentro la vista MSHV */
+QWidget#nbmHeader QPushButton#nbmSpectrumLook { padding: 1px 8px; min-height: 0px; max-height: 19px; }
 QWidget#nbmHeader QComboBox { background: transparent; color: @barfore@; border: 1px solid @barbtn@; border-radius: 6px; padding: 1px 6px 1px 8px; min-height: 0px; max-height: 19px; }
 QWidget#nbmHeader QComboBox:hover { background: @barbtn@; }
 QWidget#nbmHeader QComboBox::drop-down { border: 0; width: 16px; }
@@ -106,6 +113,11 @@ QLabel#nbmCycleSlot { background: @pill@; border: 1px solid @pillborder@; border
 QLabel#nbmCycleSlot[nbmTx="true"] { background: #f0e800; color: #202000; border-color: #c8c000; }
 QLabel#nbmCycleSlot[nbmNow="true"] { border: 2px solid @accent@; }
 QLineEdit[nbmNext="true"] { border: 1px solid @accent@; background: @accentsoft@; }
+/* voce 658 (CE3SX): Tx1 saltato si riconosce in ogni vista (nbm::tx1::show); fore2 perche' «saltato» (testo segnaposto) esce a
+   meta' forza; se e' lo stesso il prossimo messaggio («Chiama con il locatore») resta il riquadro blu */
+QPushButton#txb1[nbmSkipped="true"] { color: @muted@; }
+QLineEdit#tx1[nbmSkipped="true"] { color: @fore2@; background: transparent; border: 1px dashed @muted@; }
+QLineEdit#tx1[nbmSkipped="true"][nbmNext="true"] { border: 1px solid @accent@; background: @accentsoft@; }
 QLabel#nbmBoxed { border: 1px solid @border@; border-radius: 4px; padding: 3px 8px; background: @card@; }
 QPushButton#nbmHopCell { background: @card@; border: 1px solid @border@; border-radius: 0; padding: 0; color: white; min-width: 34px; }
 QPushButton#nbmHopCell:checked { background: #1e6fd0; border-color: #1e6fd0; }
@@ -134,6 +146,10 @@ QLabel#nbmTrvBadge { background-color: @warnbg@; color: @orange@; border-radius:
 QLabel#nbmSoonNote { color: @muted@; font-style: italic; }
 QWidget#nbmLegend { background-color: @bar@; border-top: 1px solid @barborder@; }
 QWidget#nbmLegend QLabel { color: @barmuted@; }
+/* voce 581: l'avviso breve copre la scritta che c'e' sotto; sulla barra del periodo e' trasparente */
+QWidget#nbmLegend QLabel#nbmNotice { background-color: @bar@; color: @barfore@; }
+QWidget#nbmCompactFoot QLabel#nbmNotice { background-color: @back@; color: @fore@; }
+QProgressBar QLabel#nbmNotice { background: transparent; color: @fore@; }
 /* IC8TEM-Claude (8/12, IC8TEM: «rimpicciolire i bottoni ... il bordo dei bottoni potrebbe essere piu' aderente al testo»; carattere Inter) */
 /* IC8TEM-Claude (19/12, voce 530, IT9SVJ: «restringere ulteriormente i bottoni, quando si usa il carattere ms shell dig. ma in
    generale dovresti restringere i bottoni in tutte le gui»): nella finestra principale pulsanti e campi alti quanto il testo
@@ -156,6 +172,8 @@ QWidget#nbmMoreBar { border-top: 1px solid @border@; }
 QWidget#nbmMoreBar QLabel { color: @muted@; }
 QFrame#nbmCmdLine { color: @border@; background: @border@; max-height: 1px; border: 0; }
 QLabel#nbmErrorBanner { background-color: #FDE2E2; color: #8A0000; border: 1px solid #E05050; border-radius: 6px; padding: 6px 10px; font-weight: 600; }
+QLabel#nbmSatStrip { background-color: @card@; color: @fore@; border: 1px solid @accent@; border-radius: 6px; padding: 3px 10px; font-weight: 600; }
+QLabel#nbmSatStrip[nbmWarn="true"] { background-color: @warnbg@; color: @orange@; border-color: @orange@; }
 QPushButton[nbmBig="true"]:checked { background-color: @accent@; color: @accentfore@; border: 0; font-weight: 600; }
 /* Stile YA-NEC (tema Fluent di Avalonia): campi alti e arrotondati, bordo blu quando aperti o attivi,
    caselle e tendine con i segni disegnati, schede piatte con la sottolineatura blu. Solo finestre di dialogo. */
@@ -199,10 +217,17 @@ QDialog QToolButton::menu-indicator, QMainWindow QToolButton::menu-indicator { i
 QDialog QToolButton::menu-button, QMainWindow QToolButton::menu-button { border: 0; width: 18px; }
 QDialog QPushButton::menu-indicator, QMainWindow QPushButton::menu-indicator { image: url(:/nbm/style/@chev@.png); subcontrol-origin: padding; subcontrol-position: center right; right: 6px; width: 10px; height: 10px; }
 QDialog QPushButton:default { background-color: @accent@; color: @accentfore@; border: 1px solid @accent@; }
+/* IC8TEM-Claude (22/12, voce 656, IC8TEM: «se io clicco su una pillola delle bande, essa non si spegne del tutto, e rimane
+   visibile»): la pillola appena spenta ha il fuoco e il mouse sopra, e le due regole qui sopra la lasciavano blu. Spenta e'
+   spenta: del fuoco e del mouse resta solo il bordo */
+QDialog QPushButton[nbmPill="true"]:!checked { background-color: @pill@; color: @pillfore@; }
+QDialog QPushButton[nbmPill="true"]:focus { border: 1px solid @accent@; }
 /* IC8TEM-Claude (19/12, voce 530, IT9SVJ): finestra principale piu' compatta (vedi sopra, pulsanti nbmBig); i campi hanno gia'
    1 px interno sopra e sotto: minimo 18 px e niente margine verticale. Ai QToolButton Qt aggiunge 3 px DOPO il minimo:
    minimo 15 px (15 + 3 + bordo = 20). Tutti 20 px con un carattere da 13-14 px (prova test_nbm_button_height) */
 QMainWindow QPushButton { min-height: 16px; padding: 1px 6px; }
+/* voce 655: «Pulisci DX» accanto a «Locatore», stretto (stessi conti in NbmFitButton.hpp) */
+QMainWindow QPushButton#nbmClearDx { padding-left: 5px; padding-right: 5px; }
 QMainWindow QPushButton[nbmPill="true"] { min-height: 16px; padding: 1px 8px; }
 QMainWindow QToolButton { min-height: 15px; padding: 0px 6px; }
 QMainWindow QToolButton[popupMode="2"] { padding-right: 18px; }
@@ -322,6 +347,9 @@ QMainWindow QPushButton[nbmBig="true"][nbmTight="true"], QMainWindow QPushButton
 QMainWindow QLineEdit, QDialog QLineEdit, QMainWindow QComboBox, QDialog QComboBox, QMainWindow QAbstractSpinBox, QDialog QAbstractSpinBox { min-height: 0px; max-height: 18px; padding-top: 0px; padding-bottom: 0px; font-size: 8pt; }
 /* voce 407: nella scheda stretta la risposta al CQ sta sotto Auto Seq: senza un minimo la riga la riduceva a un filo */
 QMainWindow QComboBox#respondComboBox { min-height: 16px; }
+/* IC8TEM-Claude (22/12, voce 554): lo stesso per Nominativo DX, Locatore, Tx1-Tx6 e le caselle dei numeri: con poca altezza la
+   scheda li schiacciava a circa 10 px e il testo era tagliato a meta' */
+QWidget#nbmQsoInfoRow QLineEdit, QWidget#modeParameterForm QAbstractSpinBox { min-height: 15px; }
 QMainWindow QCheckBox, QDialog QCheckBox, QMainWindow QRadioButton, QDialog QRadioButton { min-height: 0px; font-size: 8pt; }
 QWidget#nbmHeader QPushButton { padding: 1px 8px; max-height: 19px; }
 QMainWindow QWidget#nbmJtdxTop QPushButton, QMainWindow QWidget#nbmJtdxFilters QPushButton { min-height: 0px; max-height: 17px; padding: 0px 7px; }
@@ -393,6 +421,33 @@ QMainWindow QToolButton[popupMode="2"] { padding-right: 16px; }
       return n;
     } ();
     return loaded > 0;
+  }
+
+  QFont portableUiFont (QFont const& font, bool windows, bool mac)
+  {
+    if (windows || !font.family ().startsWith (QLatin1String {"MS Shell Dlg"}, Qt::CaseInsensitive)) return font;
+    QFont f = font;
+    f.setFamily (QStringLiteral ("Inter"));
+    // Inter e' piu' largo di Tahoma a parita' di punti: 9,5 invece di 10 e 7,5 invece di 8 occupano lo stesso posto.
+    // Sul Mac un punto e' un pixel (72 dpi, non 96): il testo e' gia' piccolo, la misura resta quella scelta
+    if (!mac && f.pointSizeF () > 7.) f.setPointSizeF (f.pointSizeF () - .5);
+    return f;
+  }
+
+  QFont portableUiFont (QFont const& font)
+  {
+#if defined (Q_OS_WIN)
+    // sul PC di sviluppo, solo nelle prove, si guarda la disposizione con le misure degli altri sistemi (NbmUiMetrics.hpp)
+    auto const like = QStandardPaths::isTestModeEnabled () ? qgetenv ("NBM_UI_LIKE") : QByteArray {};
+    bool const windows = like != "linux" && like != "mac";
+    bool const mac = like == "mac";
+#elif defined (Q_OS_MAC)
+    bool const windows = false, mac = true;
+#else
+    bool const windows = false, mac = false;
+#endif
+    auto const f = portableUiFont (font, windows, mac);
+    return f == font || loadInterFont () ? f : font;
   }
 
   QFont defaultUiFont (QFont const& systemFont)

@@ -38,6 +38,96 @@ namespace nbm
       return radioTx && !requestedOn && !busy && sinceOnMs >= 0 && sinceOnMs <= kResendWindowMs
         && resends < kMaxResends;
     }
+
+    // IC8TEM-Claude (22/12, voce 509, IC8TEM: «opzione A con sblocco a 20sec»): la radio e' in TX ma NBMODES non sta
+    // trasmettendo (MOX rimasto premuto, un altro programma, un OFF perso). Un MOX breve a mano resta libero: dopo 10 s
+    // l'avviso, dopo 20 s NBMODES manda lo stop, al massimo kForeignStops volte ogni kForeignRepeatMs. Una TX di NBMODES
+    // (own) chiude l'episodio: qui non si ferma mai.
+    constexpr qint64 kForeignWarnMs = 10000;
+    constexpr qint64 kForeignStopMs = 20000;
+    constexpr qint64 kForeignRepeatMs = 2000;
+    constexpr int kForeignStops = 3;
+
+    struct ForeignLimits
+    {
+      qint64 warnMs {kForeignWarnMs};
+      qint64 stopMs {kForeignStopMs};
+      qint64 repeatMs {kForeignRepeatMs};
+    };
+
+    // tutto quello che NBMODES puo' avere chiesto: PTT voluto o in corso, modulatore attivo (messaggi, Multi Answer, CW,
+    // JTTY), Tune. Il PTT non via CAT (VOX, DTR, RTS) arriva dalla radio come TX senza richiesta: e' nostro lo stesso
+    struct TxOwner
+    {
+      bool pttViaCat {true};
+      bool pttRequested {false};
+      bool pttBusy {false};
+      bool modulating {false};
+      bool tuning {false};
+    };
+
+    inline bool ownTx (TxOwner const& o)
+    {
+      return !o.pttViaCat || o.pttRequested || o.pttBusy || o.modulating || o.tuning;
+    }
+
+    class ForeignTx
+    {
+    public:
+      enum class Action {None, Warn, Stop, GiveUp};
+
+      explicit ForeignTx (ForeignLimits const& limits = {}) : limits_ {limits} {}
+
+      // stato della radio visto adesso; va chiamata a ogni cambio e quando scade nextMs ()
+      Action update (qint64 now, bool radioTx, bool own)
+      {
+        if (!radioTx || own)
+          {
+            active_ = false;
+            return Action::None;
+          }
+        if (!active_)
+          {
+            active_ = true;
+            since_ = now;
+            next_ = now + limits_.warnMs;
+            warned_ = false;
+            stops_ = 0;
+            return Action::None;
+          }
+        if (next_ < 0 || now < next_) return Action::None;
+        if (!warned_)
+          {
+            warned_ = true;
+            // dopo uno standby del PC l'avviso puo' arrivare tardi: fra avviso e stop c'e' sempre il suo tempo
+            next_ = qMax (since_ + limits_.stopMs, now + limits_.stopMs - limits_.warnMs);
+            return Action::Warn;
+          }
+        if (stops_ < kForeignStops)
+          {
+            ++stops_;
+            next_ = now + limits_.repeatMs;
+            return Action::Stop;
+          }
+        next_ = -1;
+        return Action::GiveUp;
+      }
+
+      bool active () const {return active_;}
+      bool warned () const {return active_ && warned_;}
+      int stops () const {return stops_;}
+      qint64 elapsedMs (qint64 now) const {return active_ ? now - since_ : 0;}
+      // fra quanto richiamare update; -1: niente da fare
+      qint64 waitMs (qint64 now) const {return active_ && next_ >= 0 ? qMax<qint64> (0, next_ - now) : -1;}
+
+    private:
+      ForeignLimits limits_;
+      bool active_ {false};
+      bool warned_ {false};
+      int stops_ {0};
+      qint64 since_ {0};
+      qint64 next_ {-1};
+    };
   }
 }
 

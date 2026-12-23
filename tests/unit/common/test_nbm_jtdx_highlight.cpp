@@ -96,6 +96,12 @@ private slots:
     QVERIFY (six.matchesGrid ("KN05AB"));
     QVERIFY (!six.matchesGrid ("KN05AC"));
     QVERIFY (!six.matchesGrid ("KN06"));
+    auto const star = make ({}, "KN05A*, *05CD", {});    // voce 644, revisione: anche con l'asterisco, come nei Filtri
+    QVERIFY (star.matchesGrid ("KN05"));
+    QVERIFY (star.matchesGrid ("KN05AB"));
+    QVERIFY (!star.matchesGrid ("KN05CX"));
+    QVERIFY (star.matchesGrid ("JN05CD"));
+    QVERIFY (!star.matchesGrid ("JN05"));                 // l'asterisco nel quadrato: non si sa quale sia
     auto const field = make ({}, "JN, KN0", {});        // voci corte: valgono come prefisso
     QVERIFY (field.matchesGrid ("JN70AB"));
     QVERIFY (field.matchesGrid ("KN05"));

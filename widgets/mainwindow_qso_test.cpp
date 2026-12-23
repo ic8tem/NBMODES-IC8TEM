@@ -512,6 +512,17 @@ QString MainWindow::checkQsoCompletionTest (QString const& requestedProfile)
     stopWRTimer.stop ();
     stopWCTimer.stop ();
 
+    // voce 674: QSO nuovo senza rapporti numerici (JT65 con OOO, Q65 Pile-up): nel log non quelli della stazione di prima
+    for (auto const& quiet : {QString {"JT65"}, QString {"Q65"}}) {
+      if (!prepare (quiet, "W1AW")) return quiet + ": reports setup failed.";
+      if (captureLogQso ().rptSent != "-10" || captureLogQso ().rptRcvd != "-12")
+        return quiet + ": the reports of the current QSO were lost.";
+      ui->dxCallEntry->setText ("W2XYZ");
+      auto const fresh = captureLogQso ();
+      if (fresh.call != "W2XYZ" || !fresh.rptSent.isEmpty () || !fresh.rptRcvd.isEmpty ())
+        return quiet + ": the new QSO inherited the reports of the previous station.";
+    }
+
     if (!prepare ("MSK144", "W1AW")) return "Queued-log setup failed.";
     m_rptSent = "-07";
     auto const originalStart = m_dateTimeQSOOn;

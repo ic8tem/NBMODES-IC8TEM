@@ -128,7 +128,10 @@ namespace OperatingBand
         plan.mskBase = Frequency {0};
       }
     plan.restorePower = plan.frequencyEffects && context.rememberTxPower && !context.tuning;
-    plan.eraseActivity = plan.bandChanged && context.eraseActivity && !context.preserveActivity;
+    // IC8TEM-Claude (22/12, voce 650): la prima frequenza dopo l'apertura della finestra non e' un cambio di banda: dopo un cambio di
+    // profilo cancellava le decodifiche appena rimesse
+    plan.eraseActivity = plan.bandChanged && context.eraseActivity && !context.preserveActivity
+      && state_ && state_->frequency.rx;
     plan.setSkedFrequency = plan.bandChanged && !context.starting;
 
     if (modeChanged || periodChanged || plan.rxBandChanged || configured || selected)
