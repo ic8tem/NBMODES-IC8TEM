@@ -77,13 +77,13 @@
   - **680** (bassa, sessione generale): prove di guardia mancanti.
   - **681** (bassa, alla 549): «Segnala problema» lento con un registro grande; «Remove Lock File» su Mac e Linux toglie il blocco anche a un NBMODES aperto.
 - **682-689**, trovate dalla revisione della 561 (22/12, elenco completo nella nota di consegna), DA FARE per la 1.13, le basse se c'è tempo:
-  - **682** (media): il rinvio di tutte le decodifiche a JTAlert e GridTracker non parte se l'ultima riga decodificata era nascosta (`replayDecodes`).
-  - **683** (media): Hound, l'RR73 della Fox letto solo dalla fase tardiva si vede ma non ferma la TX e non registra il QSO.
-  - **684** (media): con Bypass una parola chiave azzera lo stesso i punteggi del W&P. Decisione di IC8TEM: «bypass supera tutte le filtrazioni a prescindere».
-  - **685** (media): Filtri, «Territori» vuole il nome breve con le maiuscole esatte; «DXCC» si divide anche agli spazi, quindi «EU Russia» prende la Bielorussia.
-  - **686** (bassa): Q65, le medie non passano dai filtri prima della risposta automatica; «CQ: nessuno» guarda la parola sbagliata.
-  - **687** (bassa): aiuto F3, lettere sbagliate in quasi tutte le lingue tradotte.
-  - **688** (bassa): percorsi sbagliati in due testi, caselle «anche bip» che non suonano mai (da togliere), fumetti dell'importazione troppo lunghi.
+  - **682** FATTA il 23/12 (media): il rinvio di tutte le decodifiche a JTAlert e GridTracker non parte se l'ultima riga decodificata era nascosta (`replayDecodes`).
+  - **683** FATTA il 23/12 (media): Hound, l'RR73 della Fox letto solo dalla fase tardiva si vede ma non ferma la TX e non registra il QSO.
+  - **684** FATTA il 23/12 (media): con Bypass una parola chiave azzera lo stesso i punteggi del W&P. Decisione di IC8TEM: «bypass supera tutte le filtrazioni a prescindere».
+  - **685** FATTA il 23/12 (media): Filtri, «Territori» vuole il nome breve con le maiuscole esatte; «DXCC» si divide anche agli spazi, quindi «EU Russia» prende la Bielorussia.
+  - **686** FATTA il 23/12 (bassa): Q65, le medie non passano dai filtri prima della risposta automatica; «CQ: nessuno» guarda la parola sbagliata.
+  - **687** FATTA il 23/12 (bassa): aiuto F3, lettere sbagliate in quasi tutte le lingue tradotte.
+  - **688**, alla 1.14 (bassa): percorsi sbagliati in due testi, caselle «anche bip» che non suonano mai (da togliere), fumetti dell'importazione troppo lunghi.
   - **689** (bassa, sessione generale): nei PDF dei manuali i collegamenti al manuale W&P sono rotti. FATTO lo script `manual/build-manual.sh` (resta il testo, senza collegamento); i PDF si rigenerano alla fine.
 - **690** (media, dalla revisione della 566, alla 550): FT8 a più thread, ogni thread toglie dal segnale quello che ha trovato senza aspettare gli altri (`ft8_decodevar.f90`, `mtd_publish_worker`): un segnale al limite può cambiare di 1 dB o mancare da un giro all'altro (2 giri su 42; a un thread mai). Causa letta nel codice, da provare. DA FARE per la 1.13 solo se le righe restano le stesse e la CPU non sale, altrimenti 1.14. Dopo si può riprendere il punto 9 della 566 (41 MB in meno).
 - **691** (bassa, dalla revisione della 566, sessione generale): MSHV, per un segnale in ritardo (DT oltre +1,85 s) il ritocco del tempo prima di toglierlo leggeva memoria mai scritta (`BestIdtft8` in `decoderft8.cpp` e `decodersfox.cpp`). FATTA il 22/12: quelle celle valgono zero. Per gli altri segnali non cambia niente.
