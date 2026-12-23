@@ -8209,8 +8209,8 @@ band in the last 5 minutes;</li>
 period.</li>
 </ul></li>
 <li>Messages <strong>for you</strong> from the station you are in QSO
-with (and, with Multi Answer, from the stations in the slots) are
-<strong>always shown at once</strong>.</li>
+with (and, with Multi Answer or in <strong>Fox</strong>, from the
+stations in the slots) are <strong>always shown at once</strong>.</li>
 <li>With <strong>Bypass</strong> on it is shown <strong>at
 once</strong>, in grey with the mark <strong>[BYP]</strong> (from the
 version after 1.12.0); if it calls you it stays red, but with
@@ -8220,10 +8220,12 @@ the held line goes away and only the confirmed one stays, with
 <strong>[PSK]</strong> or <strong>[BIS]</strong>. Exception: the
 a-priori lines of the second SDR channel, the SDR wide band and the
 QO-100 comparison: if they are not confirmed they are not shown even
-with Bypass. In <strong>Fox</strong> there is no [BYP] mark: whoever
-calls you is in the list on the left anyway, while replies with a report
-(R-12) weaker than the threshold stay in ALL.TXT until they are
-confirmed.</li>
+with Bypass, and they do not go to ALL.TXT either, only to the detailed
+log. In <strong>Fox</strong> there is no [BYP] mark: whoever calls you
+is in the list on the left anyway, and the report (R-12) of a station
+already in QSO with you always passes at once (from the version after
+1.13.0). Lines confirmed later and late lines no longer enter the list
+on the left.</li>
 <li>A line shown later, with any mark, is added: it does not remove from
 the list the line that the same station already has in that period.</li>
 </ol>
@@ -8592,8 +8594,7 @@ Notifications tab</h3>
 <li><strong>‘New one’ and ‘worked B4’ status notifications</strong>: one
 row for each category (<strong>Check and highlight new DXCC</strong>, CQ
 zone, ITU zone, state, grids, prefixes, callsigns), with <strong>per
-band</strong>, <strong>per mode</strong> and <strong>Beep as
-well</strong>;</li>
+band</strong> and <strong>per mode</strong>;</li>
 <li><strong>Highlight worked ones</strong>: <strong>strike it</strong>,
 <strong>underline it</strong> or <strong>don’t show it</strong>;</li>
 <li><strong>Show DX</strong>: writes the country or prefix of the DX in
@@ -8614,9 +8615,8 @@ them.</strong></p>
 <ul>
 <li>The boxes <strong>Beep as well</strong>, <strong>Beep on my
 call</strong> and <strong>Beep on 1st decoded message</strong> of this
-tab never sound, by design: they stay for compatibility with the JTDX
-settings, and instead the log writes a line «BIP (senza suono…)» (beep,
-without sound).</li>
+tab <strong>are gone</strong> (from the version after 1.13.0): they
+never sounded. The import from JTDX no longer brings them either.</li>
 <li>The <strong>Alert sounds</strong> tab of the Settings <strong>is
 gone</strong> (from the version after 1.12.0): it promised sounds that
 NBMODES never makes. The choices saved in the past stay in the settings

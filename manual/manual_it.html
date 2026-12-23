@@ -8287,8 +8287,8 @@ sulla banda negli ultimi 5 minuti;</li>
 successivo.</li>
 </ul></li>
 <li>I messaggi <strong>per te</strong> della stazione con cui sei in QSO
-(e, con la Multi Answer, delle stazioni negli slot) si mostrano
-<strong>sempre subito</strong>.</li>
+(e, con la Multi Answer o in <strong>Fox</strong>, delle stazioni negli
+slot) si mostrano <strong>sempre subito</strong>.</li>
 <li>Con <strong>Bypass</strong> acceso si vede <strong>subito</strong>,
 in grigio con la marca <strong>[BYP]</strong> (dalla versione dopo la
 1.12.0); se chiama te resta rossa, ma con <strong>[BYP]</strong>. È solo
@@ -8297,10 +8297,12 @@ Answer e spot. Quando arriva la conferma, la riga trattenuta sparisce e
 resta solo quella confermata, con <strong>[PSK]</strong> o
 <strong>[BIS]</strong>. Fanno eccezione le righe a priori del secondo
 canale SDR, della banda larga SDR e del confronto QO-100: se non sono
-confermate non si vedono neanche con Bypass. In <strong>Fox</strong> la
-marca [BYP] non c’è: chi ti chiama è comunque nell’elenco a sinistra,
-mentre le risposte col rapporto (R-12) più deboli della soglia restano
-in ALL.TXT finché non sono confermate.</li>
+confermate non si vedono neanche con Bypass e non vanno nemmeno in
+ALL.TXT, solo nel registro dettagliato. In <strong>Fox</strong> la marca
+[BYP] non c’è: chi ti chiama è comunque nell’elenco a sinistra, e il
+rapporto (R-12) di chi è già in QSO con te passa sempre subito (dalla
+versione dopo la 1.13.0). Nell’elenco a sinistra non entrano più le
+righe confermate dopo né quelle tardive.</li>
 <li>Una riga mostrata dopo, con qualunque marca, si aggiunge: non toglie
 dalla lista la riga che la stessa stazione ha già in quel periodo.</li>
 </ol>
@@ -8669,8 +8671,7 @@ Notifiche</h3>
 <li><strong>Notifiche «nuovo» e «già lavorato»</strong>: una riga per
 ogni categoria (<strong>Controlla ed evidenzia nuovo DXCC</strong>, zona
 CQ, zona ITU, stato, quadrati, prefissi, nominativi), con <strong>per
-banda</strong>, <strong>per modo</strong> e <strong>anche
-bip</strong>;</li>
+banda</strong> e <strong>per modo</strong>;</li>
 <li><strong>Evidenzia i già lavorati</strong>: <strong>barrato</strong>,
 <strong>sottolineato</strong> oppure <strong>non
 mostrarli</strong>;</li>
@@ -8691,9 +8692,9 @@ riga invece del colore di sfondo). Di serie è acceso solo <strong>rosso
 <ul>
 <li>Le caselle <strong>anche bip</strong>, <strong>Bip col mio
 nominativo</strong> e <strong>Bip alla prima decodifica</strong> di
-questa scheda non suonano mai, per scelta: restano per compatibilità con
-le impostazioni di JTDX, e al loro posto il registro scrive una riga
-«BIP (senza suono…)».</li>
+questa scheda <strong>non ci sono più</strong> (dalla versione dopo la
+1.13.0): non suonavano mai. L’importazione da JTDX non porta più nemmeno
+quelle.</li>
 <li>La scheda <strong>Avvisi sonori</strong> delle Impostazioni
 <strong>non c’è più</strong> (dalla versione dopo la 1.12.0): prometteva
 suoni che NBMODES non fa. Le scelte salvate in passato restano nel file
