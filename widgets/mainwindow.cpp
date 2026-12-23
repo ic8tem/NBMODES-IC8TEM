@@ -18078,7 +18078,8 @@ void MainWindow::replayDecodes ()
 void MainWindow::postDecode (bool is_new, QString const& message)
 {
   if (no_decodes_to_UDP) return;  // Don't send decoded messages to messageClient after a band change
-  if (filtered) return;           // Don't send filtered messages to messageClient
+  // voce 682: nel rinvio (is_new falso) «filtered» e' quello dell'ultima riga arrivata: se era nascosta non partiva niente
+  if (is_new && filtered) return; // Don't send filtered messages to messageClient
   if (message.contains("$VERIFY$")) return;   // Don't send SuperFox OTP messages to messageClient
   // IC8TEM-Claude (4/12, da JTDX): filtri sulle decodifiche mandate agli altri programmi
   if (m_config.udp_no_low_confidence () || m_config.udp_cq_and_me_only ())
@@ -19369,6 +19370,7 @@ void MainWindow::showQ65QsoCount()
     : m_logBook.calls_worked_on_band (band, m_ActiveStationsWidget->wantedDays ()));
 }
 
+
 // -------------------------- Code for FT8 DXpedition Mode ---------------------------
 // IC8TEM-Claude (23/12, voce 683): la riga della Fox in modo Hound, dal decoder principale e dalla fase tardiva (regole in
 // NbmHoundLine.hpp). Falso = la riga finisce qui, come il «return» che c'era prima
@@ -19432,7 +19434,6 @@ bool MainWindow::nbmHoundLine (DecodedText const& line, DecodedText const& shown
     }
   return true;
 }
-
 
 void MainWindow::hound_reply (int foxFrequency)
 {
