@@ -38,7 +38,8 @@
 !                       has "sync":"" and an empty message.
 !                       Q65: "q" (the qN code), "avg" (periods averaged) and
 !                       "copied" (jt9's #: the spare 78th bit, the sender
-!                       copied our last message).
+!                       copied our last message); "bessel":true only when
+!                       the Bessel metric read it (jt9's "(B)").
 !                       JT4, JT9 (fast JT9 too), JT65 and Q65, and
 !                       JT65+JT9's JT65 lines: "submode", the letter the
 !                       decode pass decoded with (configure's submode as it
@@ -675,7 +676,7 @@ contains
   !   the rest  : what jt9's line shows beyond the decode (the schema above)
   subroutine streaming_emit_decode(mode_str, nutc, snr, dt, freq, msg, utc_is_hhmmss, &
        training, ap, sync, flags, q, avg, copied, period, spread, superfox, text_width, &
-       form, wspr)
+       form, wspr, bessel)
     character(len=*), intent(in) :: mode_str
     integer,          intent(in) :: nutc
     integer,          intent(in) :: snr
@@ -686,7 +687,7 @@ contains
     logical, optional, intent(in) :: training
     integer, optional, intent(in) :: ap, q, avg, period, text_width
     character(len=*), optional, intent(in) :: sync, flags
-    logical, optional, intent(in) :: copied, superfox
+    logical, optional, intent(in) :: copied, superfox, bessel
     real, optional, intent(in) :: spread
     type(time_form), optional, intent(in) :: form
     type(wspr_marks), optional, intent(in) :: wspr
@@ -719,6 +720,9 @@ contains
     if (present(q)) marks = marks // ',"q":' // int_text_(q)
     if (present(avg)) marks = marks // ',"avg":' // int_text_(avg)
     if (present(copied)) marks = marks // ',"copied":' // trim(merge('true ', 'false', copied))
+    if (present(bessel)) then
+       if (bessel) marks = marks // ',"bessel":true'
+    end if
     if (.not. present(training) .and. submode_ .ge. 0 .and. submode_ .le. 25 .and. &
          (submode_jt9_ .or. trim(mode_str) .ne. 'JT9'))                          &
          marks = marks // ',"submode":"' // achar(iachar('A') + submode_) // '"'

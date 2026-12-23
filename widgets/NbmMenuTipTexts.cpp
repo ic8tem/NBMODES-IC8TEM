@@ -236,6 +236,7 @@ namespace nbm
         {"nbmActQ65Pileup", QT_TRANSLATE_NOOP ("NbmMenuTips", "For an EME DXpedition: queues the Q65 stations that call."), nullptr, false, false},
         // IC8TEM-Claude (22/12, voce 564)
         {"nbmActQ65MultiFtol", QT_TRANSLATE_NOOP ("NbmMenuTips", "Q65 only: searches the band in many narrow windows, to hear more weak callers in the Pile-up. It stops in time for your answer."), nullptr, false, false},
+        {"nbmActQ65Bessel", QT_TRANSLATE_NOOP ("NbmMenuTips", "Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU."), nullptr, false, false},   // voce 716
         {"nbmQ65PresetsMenu", QT_TRANSLATE_NOOP ("NbmMenuTips", "Sets Q65 with one click for each use: EME, ionoscatter, tropo, aircraft. The radio frequency does not change."), nullptr, true, false},
         {"nbmMenuJt65Max", QT_TRANSLATE_NOOP ("NbmMenuTips", "Largest number of JT65 stations per period: on slow PCs the decoder finishes in time."), nullptr, true, false},
         {"nbmMenuFt8", QT_TRANSLATE_NOOP ("NbmMenuTips", "Activity, several answers, wanted stations and band schedule for FT8 and FT4."), nullptr, false, false},

@@ -90,6 +90,8 @@ private slots:
     QTest::newRow ("q65 q0") << "120000 -21  0.2  640 :  CQ VK9ZZZ QH70                        q0" << "";
     QTest::newRow ("q65 q3") << "120000 -21  0.2  640 :  IC8TEM VK9ZZZ -15                     q3" << "q3";
     QTest::newRow ("q65 q32#") << "1200 -21  0.2  640 :  IC8TEM VK9ZZZ -15                     q32#" << "q32#";
+    QTest::newRow ("q65 q1 Bessel") << "1200 -27  2.5  640 :  CQ VK9ZZZ QH70                        q1 (B)" << "q1";   // voce 716
+    QTest::newRow ("q65 q0 Bessel") << "1200 -27  2.5  640 :  CQ VK9ZZZ QH70                        q0 (B)" << "";
     QTest::newRow ("jt65 a13") << "1200 -21  0.2  640 #  IC8TEM VK9ZZZ -15      a13" << "a13";
     QTest::newRow ("jt65 f") << "1200 -21  0.2  640 #  IC8TEM VK9ZZZ -15      f" << "";
     QTest::newRow ("fst4 a1 e spread") << "1200 -21  0.2  640 `  CQ VK9ZZZ QH70                        a1  0.123  0.456" << "a1";
@@ -289,6 +291,7 @@ private slots:
     QCOMPARE (apBaseCall ("<II2ZME/9>"), QString {"II2ZME"});
     QCOMPARE (apBaseCall ("K1ABC"), QString {"K1ABC"});
     QCOMPARE (apMessageKey ("CQ  K1ABC   FN42 a1"), QString {"CQ K1ABC FN42"});
+    QCOMPARE (apMessageKey ("CQ K1ABC FN42 q1 (B)"), QString {"CQ K1ABC FN42"});   // voce 716
     QCOMPARE (apMessageKey ("<K1ABC> W9XYZ -10"), QString {"K1ABC W9XYZ -10"});
     QCOMPARE (apMessageKey ("IC8TEM JA1XYZ R-15 ? a3"), QString {"IC8TEM JA1XYZ R-15"});
     QCOMPARE (apMessageKey ("CQ K1ABC FN42 q32#"), QString {"CQ K1ABC FN42"});

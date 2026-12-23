@@ -35,6 +35,7 @@ Decode decodeOf (QJsonObject const& event)
   decode.q = event.value ("q").toInt (-1);
   decode.avg = event.value ("avg").toInt ();
   decode.copied = event.value ("copied").toBool ();
+  decode.bessel = event.value ("bessel").toBool ();
   decode.period = event.value ("period").toInt ();
   decode.hasSpread = event.contains ("spread");
   decode.spread = static_cast<float> (event.value ("spread").toDouble ());
@@ -334,6 +335,14 @@ private slots:
     row ("q65 q3#", q65, "0151 -26  0.2 1002 :  VK7MO VK7PD QE38                      q3#");
     q65.avg = 4;
     row ("q65 q34#", q65, "0151 -26  0.2 1002 :  VK7MO VK7PD QE38                      q34#");
+    // voce 716: riga letta con la metrica di Bessel
+    q65.bessel = true;
+    row ("q65 q34# (B)", q65, "0151 -26  0.2 1002 :  VK7MO VK7PD QE38                      q34# (B)");
+    q65.q = 0;
+    q65.avg = 1;
+    q65.copied = false;
+    row ("q65 q0 (B)", q65, "0151 -26  0.2 1002 :  VK7MO VK7PD QE38                      q0 (B)");
+    q65.bessel = false;
     q65.q = 12;
     q65.avg = 12;
     q65.copied = false;

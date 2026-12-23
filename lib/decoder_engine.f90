@@ -142,6 +142,7 @@ module decoder_engine
      integer(c_int) :: qso_progress=0,contest=0,averaging=0,auto_clear=0,single_decode=0
      integer(c_int) :: extended_eme_search=0,pileup=0,ap_cq_only=0,now_seconds=0
      integer(c_int) :: windows=0,window_budget_ms=0   ! voce 564: finestre strette multiple e loro tempo massimo
+     integer(c_int) :: bessel=0                       ! voce 716: metrica di Bessel prima dei modelli con evanescenza
      character(c_char) :: mycall(12)=' ',hiscall(12)=' ',hisgrid(6)=' '
   end type
   type, bind(C) :: engine_q65_caller
@@ -1325,9 +1326,9 @@ contains
     else if(options%contest<0.or.options%contest>7) then
        problem=option_problem('contest','from 0 to 7')
     else if(any([options%averaging,options%auto_clear,options%single_decode,options%extended_eme_search, &
-         options%pileup,options%ap_cq_only,options%windows]<0).or. &
+         options%pileup,options%ap_cq_only,options%windows,options%bessel]<0).or. &
          any([options%averaging,options%auto_clear,options%single_decode,options%extended_eme_search, &
-         options%pileup,options%ap_cq_only,options%windows]>1)) then
+         options%pileup,options%ap_cq_only,options%windows,options%bessel]>1)) then
        problem=option_problem('flags','0 or 1')
     else if(options%window_budget_ms<0) then
        problem=option_problem('window_budget_ms','0 or more')
@@ -1380,6 +1381,7 @@ contains
     ! IC8TEM-Claude (22/12, voce 564): finestre strette multiple; il tempo massimo si conta da qui, NB2 compreso
     kernel_options%windows=options%windows/=0
     kernel_options%window_budget_ms=options%window_budget_ms
+    kernel_options%bessel=options%bessel/=0          ! voce 716
     call system_clock(kernel_options%window_start)
     ! se dopo c'e' il passaggio NB2, il secondo giro delle finestre gli lascia il suo tempo
     if(phase/=3.and..not.kernel_options%average.and.nbm_blank_enabled()) kernel_options%searches_after=1
@@ -1831,6 +1833,7 @@ contains
 ! Nei bit 8-15 lo streaming puo' lasciare il livello del noise blanker (streaming_control.f90): li' non si guarda.
        request%q65%windows=merge(1,0,btest(params%nexp_decode,16))
        request%q65%window_budget_ms=100*ibits(params%nexp_decode,17,7)
+       request%q65%bessel=merge(1,0,btest(params%nexp_decode,24))     ! voce 716: metrica di Bessel (nel FT8 il bit e' altro)
        request%q65%ap_cq_only=merge(1,0,params%lapcqonly)
        if(present(now_seconds)) then
           request%q65%now_seconds=now_seconds

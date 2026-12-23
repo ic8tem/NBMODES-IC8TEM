@@ -21,6 +21,7 @@ module q65_decode
     logical :: eme=.false.,pileup=.false.,ap_cq_only=.false.
 ! IC8TEM-Claude (22/12, voce 564): finestre strette multiple, prima e dopo la decodifica normale (decode_windows)
     logical :: windows=.false.
+    logical :: bessel=.false.                   ! voce 716: metrica di Bessel prima dei modelli con evanescenza
     integer :: window_budget_ms=0               ! tempo massimo dall'inizio, decodifica normale compresa; 0 = senza limite
     integer :: window_half_hz=0,window_step_hz=0    ! 0 = dalla tabella q65_window_plan.h
     integer(c_int64_t) :: window_start=0        ! system_clock all'inizio della decodifica; 0 = adesso
@@ -286,6 +287,7 @@ contains
     fresh=.not.this%consumed.and..not.options%repeat
     this%now=options%now
     call use_windows(this,options)
+    this%state%bessel_on=options%bessel                                     ! voce 716
     if(options%contest==1) call q65_expire_callers(this%callers,this%caller_count,this%now)
     this%engine_active=.true.
     call select_q65_codec(this%codec)
@@ -1193,6 +1195,7 @@ contains
     class(q65_decoder), target, intent(inout) :: this
     type(q65_held), intent(in) :: one
     associate(x=>one%what,o=>this%window_options)
+      this%state%bessel=.false.                 !voce 716: le finestre strette non usano la metrica di Bessel
       call this%callback(o%utc,one%snr1,one%snr,x%dt,x%f0,x%message,3,one%nused,o%period,iand(x%dat4(13),1))
       call note_decode(this,x%message,x%dat4,x%f0,x%dt,real(one%snr),.true.)
       this%seen(this%seen_count)%width=x%width
@@ -2171,6 +2174,7 @@ contains
                this%held(this%held_count)=q65_held(q65_seen(decoded,dat,f0,xdt),snr1,nint(snr2),nused)
             endif
          else
+            this%state%bessel=.false.                 !voce 716
             call this%callback(options%utc,snr1,nint(snr2),xdt,f0,decoded,idec,nused,options%period,iflagdec)
             call note_decode(this,decoded,dat,f0,xdt,snr2,iphase.eq.1)
             nb=this%seen_count

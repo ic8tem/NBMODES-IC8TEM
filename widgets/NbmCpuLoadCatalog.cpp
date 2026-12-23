@@ -117,6 +117,11 @@ namespace nbm
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Q65 only, every period: it stops after 1-3 s when you may transmit, after 4-12 s when only listening"),
          5, 0, false, false, false, {}, 0,
          QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "On a slow PC the last windows are skipped: they never delay your answer."), false},
+        // IC8TEM-Claude (23/12, voce 716): dal banco, 60A: 0,7-0,9 s di CPU in piu' quando non si decodifica niente (+30 %), meno
+        // quando legge subito; x3 sul core lento. RAM uguale
+        {"q65_bessel", 1, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Q65 Bessel metric (narrow signals)"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Decoding"),
+         QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)"),
+         4, 0, false, false, false, {}, 0, nullptr, false},
 
         // --- decoder in piu' e fase tardiva ---
         {"late", 2, QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "FT8/FT4 late phase"), QT_TRANSLATE_NOOP ("nbm::CpuLoadPage", "☰ › Decoding › FT8/FT4 late phase"),

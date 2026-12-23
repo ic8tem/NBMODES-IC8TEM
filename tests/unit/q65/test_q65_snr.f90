@@ -4,6 +4,7 @@ module q65_snr_callback
   implicit none
 
   integer :: ndecodes,dec_nsnr
+  logical :: dec_bessel
   character(len=37) :: dec_message
 
 contains
@@ -16,6 +17,7 @@ contains
     ndecodes=ndecodes+1
     dec_nsnr=nsnr
     dec_message=decoded
+    dec_bessel=this%state%bessel
   end subroutine capture
 
 end module q65_snr_callback
@@ -29,7 +31,8 @@ program test_q65_snr
 
   use iso_fortran_env, only: int16
   use q65_snr_callback
-  use q65_decode, only: q65_decoder
+  use q65, only: q65_bessel_mode
+  use q65_decode, only: q65_decoder,q65_options
   use prog_args, only: data_dir,temp_dir
   implicit none
 
@@ -70,6 +73,17 @@ program test_q65_snr
   call check('DX HG80BAY, F Tol 1000',1000,'HG80BAY     ',-20)
   call make_period(-12.0)
   call check('senza DX, F Tol 1000',1000,'            ',-12)
+
+! Voce 716: con la metrica di Bessel il rapporto resta giusto e la riga porta il segno «(B)»; quella della lista (q3) no
+  q65_bessel_mode=1
+  call make_period(-20.0)
+  call check('Bessel senza DX, F Tol 50',50,'            ',-20,.true.)
+  call check('Bessel senza DX, F Tol 1000',1000,'            ',-20,.true.)
+  call check('Bessel, DX HG80BAY',50,'HG80BAY     ',-20)
+! la scelta del menu passa per le opzioni del motore e vale per quella decodifica
+  q65_bessel_mode=0
+  call check_option('opzione accesa',.true.)
+  call check_option('opzione spenta',.false.)
 
   call decoder%destroy()
   if(nfail.ne.0) error stop 'Q65: rapporto sbagliato'
@@ -120,7 +134,31 @@ contains
     enddo
   end subroutine make_period
 
-  subroutine check(label,ntol,dxcall,nexpect)
+  subroutine check_option(label,on)
+    use iso_c_binding, only: c_int64_t
+    character(len=*), intent(in) :: label
+    logical, intent(in) :: on
+    type(q65_options) :: options
+    integer(c_int64_t), save :: id=0
+    integer :: status
+    options%utc=100
+    options%receive_frequency=1555
+    options%tolerance=50
+    options%high_frequency=3000
+    options%effort=3
+    options%eme=.true.
+    options%bessel=on
+    ndecodes=0
+    dec_bessel=.not.on
+    id=id+1
+    call decoder%decode_pcm(capture,iwave,NTR*12000,options,id,status)
+    print '(a,a,a,i0,a,l1)', 'Q65-60A Bessel, ',label,': decodifiche ',ndecodes,' segno (B) ',dec_bessel
+    if(status.ne.0 .or. ndecodes.lt.1 .or. (dec_bessel.neqv.on)) nfail=nfail+1
+  end subroutine check_option
+
+  subroutine check(label,ntol,dxcall,nexpect,bessel)
+    logical, intent(in), optional :: bessel
+    logical :: want
     character(len=*), intent(in) :: label
     integer, intent(in) :: ntol,nexpect
     character(len=12), intent(in) :: dxcall
@@ -130,11 +168,15 @@ contains
     ndecodes=0
     dec_message=' '
     dec_nsnr=-99
+    dec_bessel=.false.
+    want=.false.
+    if(present(bessel)) want=bessel
     call decoder%decode(capture,iwave,1,100,NTR,0,1555,ntol,3,200,3000,lclearave, &
          single_decode,lagain,0,lnewdat,2.5,mycall,hiscall,hisgrid,0,0,.false.,   &
          lapcqonly,navg0,nqf)
     print '(a,a,a,i0,a,i0,a,i0,a,a)', 'Q65-60A ',label,': decodifiche ',ndecodes,' snr ',dec_nsnr, &
-         ' (vero ',nexpect,') ',trim(dec_message)
+         ' (vero ',nexpect,') ',trim(dec_message)//merge(' (B)','    ',dec_bessel)
+    if(dec_bessel.neqv.want) nfail=nfail+1
     if(ndecodes.lt.1 .or. trim(dec_message).ne.trim(msg)) nfail=nfail+1
     if(abs(dec_nsnr-nexpect).gt.2) nfail=nfail+1
   end subroutine check

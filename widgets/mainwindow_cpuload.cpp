@@ -148,6 +148,7 @@ void MainWindow::nbmCpuLoadSetup ()
   action ("superfox", QStringLiteral ("nbmActSuperFoxProbe"));
   action ("q65_avg", QStringLiteral ("actionInclude_averaging"));
   action ("q65_multi", QStringLiteral ("nbmActQ65MultiFtol"));   // voce 564
+  action ("q65_bessel", QStringLiteral ("nbmActQ65Bessel"));   // voce 716
 
   // decoder in piu' e fase tardiva
   action ("late", QStringLiteral ("nbmActLatePhase"));

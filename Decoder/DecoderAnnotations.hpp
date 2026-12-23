@@ -12,7 +12,8 @@ namespace DecoderAnnotations
     // IC8TEM-Claude (6/12, IC8TEM: «per i nominativi decodificati tardi per cui metti la L in realta' servirebbe
     // mettere (L) dove wsjtx mette a1 a3 a9»): "(L)" = trovata dalla fase tardiva, nella colonna delle sigle a priori
     // IC8TEM-Claude (11/12, voce 210): "(N)" = riga FSK441 trovata solo dal secondo motore (NbmFsk441N), stessa colonna
-    return QStringLiteral (R"((?:\?\s)?(?:a[0-9]|q[0-9][0-9]?|(?<=\s)d(?=\s*$)|\([LN]\)))");
+    // IC8TEM-Claude (23/12, voce 716): "(B)" dopo q0, q1, q2 = riga Q65 letta con la metrica di Bessel
+    return QStringLiteral (R"((?:\?\s)?(?:a[0-9]|q[0-9][0-9]?|(?<=\s)d(?=\s*$)|\([BLN]\)))");
   }
 
   // IC8TEM-Claude (6/12): riga della fase tardiva con "(L)" nella colonna dove WSJT-X scrive a1, a3, a9...
@@ -22,7 +23,7 @@ namespace DecoderAnnotations
   // IC8TEM-Claude (11/12, voce 210): la stessa colonna per un altro segno fra parentesi ("(N)" del secondo motore FSK441)
   inline QString column_marked (QString const& line, QString const& mark)
   {
-    static QRegularExpression const tagged {R"(\s(?:a[0-9]+|q[0-9][0-9]?|\?|d)\s*$)"};
+    static QRegularExpression const tagged {R"(\s(?:a[0-9]+|q[0-9][0-9]?(?:#?\s\(B\))?|\?|d)\s*$)"};
     auto const l = line.trimmed ();
     if (tagged.match (l).hasMatch ()) return l + QLatin1Char {' '} + mark;
     int const col = 22 + (l.indexOf (' ') > 4 ? 2 : 0) + 38;

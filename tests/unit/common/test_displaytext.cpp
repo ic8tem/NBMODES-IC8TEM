@@ -1462,6 +1462,18 @@ private slots:
       QVERIFY (t.mid (t.indexOf (QChar::Nbsp)).contains (QStringLiteral ("a3 d")));   // nelle aggiunte, non nel messaggio
       QVERIFY (!t.left (t.indexOf (QChar::Nbsp)).contains ("a3"));
     }
+    // voce 716: «q0 (B)» del Q65 nelle aggiunte; con le sigle nascoste resta «(B)», che dice quale metrica ha letto la riga
+    for (bool hide : {false, true})
+      {
+        style.hideHint = hide;
+        QVERIFY (display.displayDecodedText (DecodedText {"0606 -27  2.5  815 :  K1ABC VK2XYZ -12                      q0 (B)"},
+                                             "W1AAA", "Q65", true, logbook, "2m"));
+        auto const t = lastBlockOf (display).block ().text ();
+        QVERIFY (t.indexOf (QChar::Nbsp) > 0);
+        QVERIFY (!t.left (t.indexOf (QChar::Nbsp)).contains ("(B)"));
+        QVERIFY (t.mid (t.indexOf (QChar::Nbsp)).contains ("(B)"));
+        QCOMPARE (t.contains ("q0"), !hide);
+      }
     style = nbm::WorkedStyle {};
   }
 
