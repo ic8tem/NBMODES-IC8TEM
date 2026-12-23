@@ -173,6 +173,7 @@ typedef struct {
   int32_t qso_progress, contest, averaging, auto_clear, single_decode;
   int32_t extended_eme_search, pileup, ap_cq_only, now_seconds;
   int32_t windows, window_budget_ms;
+  int32_t bessel;               /* voce 716: 1 = Bessel metric (tone in one bin) before the fading models */
   char mycall[12], hiscall[12], hisgrid[6];
 } decoder_q65_options;
 

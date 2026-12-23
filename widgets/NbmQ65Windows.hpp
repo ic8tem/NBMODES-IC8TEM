@@ -30,6 +30,12 @@ namespace nbm
     constexpr int kTenthsShift = 17;
     constexpr int kTenthsMax = 127;
 
+    // IC8TEM-Claude (23/12, voce 716, IC8TEM: «aggiungi la voce nel menu del Q65 per accendere la Bessel»): bit 24, nel Q65
+    // la metrica di Bessel prima dei modelli con evanescenza (nel FT8 lo stesso bit e' la compensazione AGC). Spenta di serie
+    inline char const * besselKey () {return "NBM/Q65Bessel";}
+    constexpr int kBesselFlag = 1 << 24;
+    inline int besselBit (bool q65, bool on) {return q65 && on ? kBesselFlag : 0;}
+
     // Fino a quando le finestre possono lavorare, in decimi di secondo dall'inizio della decodifica, compresa quella
     // normale. La decodifica parte a 13,8 s nei 15 s, 27,6 nei 30 (28,8 con «Decode after EME delay»), 56,4 nei 60,
     // 117,5 nei 120, 296,6 nei 300 (MainWindow::fixStop): se dopo tocca a me trasmettere, la risposta deve essere pronta

@@ -601,6 +601,7 @@ DecodeEventLine::Decode decodeOf (QJsonObject const& event)
   decode.q = event.value ("q").toInt (-1);
   decode.avg = event.value ("avg").toInt ();
   decode.copied = event.value ("copied").toBool ();
+  decode.bessel = event.value ("bessel").toBool ();
   decode.period = event.value ("period").toInt ();
   decode.hasSpread = event.contains ("spread");
   decode.spread = static_cast<float> (event.value ("spread").toDouble ());

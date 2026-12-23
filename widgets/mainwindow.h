@@ -2130,6 +2130,7 @@ private:
   bool nbmQ65MultiFtol () const;             // scelta accesa e in uso: solo in Q65 e senza «Single decode»
   void nbmQ65WindowsView ();                 // scritta della scheda e finestre tratteggiate sulla cascata
   bool nbmQ65WindowsSummary (QByteArray const& line);   // riga di riepilogo del decoder: vero se era quella
+  QAction * m_nbmQ65BesselAct {nullptr};     // voce 716: metrica di Bessel
   QAction * m_nbmQ65MultiAct {nullptr};
   qint64 m_nbmQ65WindowsMs {0};              // tempo speso nelle finestre dalla decodifica in corso
   QTimer * m_nbmRamWatch {nullptr};          // NBMODES-IC8TEM: controllo della RAM libera

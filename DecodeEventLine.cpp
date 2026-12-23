@@ -71,6 +71,7 @@ namespace
         if (decode.copied) flags = column (flags.substr (0, flags.find_last_not_of (' ') + 1) + '#', 4);
       }
     auto const used = flags.find_last_not_of (' ');
+    if (decode.bessel && decode.q >= 0) return flags.substr (0, used + 1) + " (B)";
     return flags.substr (0, used != std::string::npos && used >= 3 ? 4 : 3);
   }
 }

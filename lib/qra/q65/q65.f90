@@ -5,7 +5,7 @@ module q65
   use, intrinsic :: iso_c_binding
   use fftw3
   use packjt77, only: pack77_state,unpack77_for_state
-  use q65_codec, only: q65_enc,q65_intrinsics_ff,q65_dec,q65_dec_fullaplist
+  use q65_codec, only: q65_enc,q65_intrinsics_ff,q65_intrinsics_narrow,q65_dec,q65_dec_fullaplist
 
   integer, parameter :: NSTEP=8
   real, parameter :: PLOG_MIN=-242.0
@@ -18,6 +18,11 @@ module q65
 ! q65_mfac: current merge factor (1 = normal WSJT-X path).
   integer, save :: q65_merge_opt=-1
   integer, save :: q65_mfac=1
+! IC8TEM-Claude (23/12, voce 716): prove spente di base, solo da ambiente (-1 = non ancora letto).
+! NBM_Q65_BESSEL: 1 = prima dei modelli con evanescenza si prova la metrica di Bessel (tono in un bin solo), 2 = anche con la lista.
+! NBM_Q65_RAW: 1 = sincronismo sugli spettri lisciati, energie dei simboli da quelli non lisciati; 2 = niente lisciatura
+  integer, save :: q65_bessel_mode=-1
+  integer, save :: q65_raw_mode=-1
   integer, parameter :: isync(22) = [1,9,12,13,15,22,23,26,27,33,35, &
        38,46,50,55,60,62,66,69,74,76,85]
   type :: q65_state
@@ -88,6 +93,9 @@ module q65
     integer, allocatable :: bin_weight(:,:),bin_count(:,:)
     character(len=37) :: history(100)
     complex, allocatable :: symbol_fft(:),analytic(:)
+    logical :: bessel_on=.false.                   !voce 716: scelta del menu (NBM_Q65_BESSEL vale per le prove)
+    logical :: bessel=.false.                      !voce 716: l'ultima decodifica riuscita viene dalla metrica di Bessel
+    real, allocatable :: raw(:,:)                  !voce 716: spettri non lisciati (solo NBM_Q65_RAW=1)
     real, allocatable :: prepared(:,:),symbol_energies(:,:),correlation(:),list_correlation(:,:),best_list(:)
     real, allocatable :: timing(:),spectrum_average(:),snr_spectrum(:)
     integer, allocatable :: ordering(:),birdie_histogram(:)
@@ -538,7 +546,11 @@ subroutine q65_dec0(iavg,iwave,ntrperiod,nfqso,ntol,lclearave,  &
 
      if(better.ge.1.10 .or. mode_q65.ge.8) then
         call timer('list_dec',0)
+        if(q65_raw_mode.eq.1 .and. iavg.eq.0) then                  !voce 716
+           call q65_dec_q3(q65_work%raw,iz,jz,s3,LL,ipk,jpk,snr2,dat4,idec,decoded)
+        else
         call q65_dec_q3(s1,iz,jz,s3,LL,ipk,jpk,snr2,dat4,idec,decoded)
+        endif
         call timer('list_dec',1)
      endif
 ! If idec=3 we have a q3 decode.  Continue to compute sync curve for plotting.
@@ -576,7 +588,11 @@ subroutine q65_dec0(iavg,iwave,ntrperiod,nfqso,ntol,lclearave,  &
   if(idec.le.0) then
 ! The q3 decode attempt failed. Copy synchronized symbol energies from s1
 ! into s3 and prepare to try a more general decode.
+     if(q65_raw_mode.eq.1 .and. iavg.eq.0) then                     !voce 716
+        call q65_s1_to_s3(q65_work%raw,iz,jz,ipk,jpk,LL,mode_q65,sync,s3)
+     else
      call q65_s1_to_s3(s1,iz,jz,ipk,jpk,LL,mode_q65,sync,s3)
+     endif
   endif
 
   smax=maxval(ccf1)
@@ -731,6 +747,13 @@ subroutine q65_symspec(iwave,nmax,iz,jz,s1)
      !$omp end critical(fftw)
      q65_work%symbol_length=nfft
   endif
+  call q65_trials_init()                      !voce 716
+  if(q65_raw_mode.eq.1) then
+     if(allocated(q65_work%raw)) then
+        if(any(shape(q65_work%raw)/=shape(s1))) deallocate(q65_work%raw)
+     endif
+     if(.not.allocated(q65_work%raw)) allocate(q65_work%raw(iz,jz))
+  endif
   fac=1/32767.0
   do j=1,jz,2                     !Compute symbol spectra at 2*step size
      i1=(j-1)*istep
@@ -751,6 +774,11 @@ subroutine q65_symspec(iwave,nmax,iz,jz,s1)
      enddo
 ! For large Doppler spreads, should we smooth the spectra here?
      if(nsmo.le.1) nsmo=0
+     if(q65_raw_mode.eq.1) then                                      !voce 716
+        q65_work%raw(:,j)=s1(:,j)
+        if(j.ge.3) q65_work%raw(:,j-1)=0.5*(q65_work%raw(:,j-2)+q65_work%raw(:,j))
+     endif
+     if(q65_raw_mode.eq.2) nsmo=0
      do i=1,nsmo
         call smo121(s1(1:iz,j),iz)
      enddo
@@ -916,6 +944,16 @@ subroutine q65_dec_q3(s1,iz,jz,s3,LL,ipk,jpk,snr2,dat4,idec,decoded)
   if(mode_q65.eq.32) nsubmode=5
   baud=12000.0/nsps
 
+  if(q65_bessel_mode.ge.2 .and. q65_mfac.eq.1) then                 !voce 716
+     call q65_dec1(s3,nsubmode,-1.0,esnodb,irc,dat4,decoded)
+     nrc=irc
+     if(irc.ge.0) then
+        snr2=esnodb - db(2500.0/baud) + 3.0
+        idec=3
+        return
+     endif
+  endif
+
   do ibw=ibwa,ibwb
      b90=1.72**ibw
      b90ts=b90/(baud*q65_mfac)
@@ -966,6 +1004,16 @@ subroutine q65_dec_q012(s3,LL,snr2,dat4,idec,decoded)
 1060    format(13b6.6)
         write(c78,1050) apsymbols1
         read(c78,1060) apsymbols
+     endif
+
+     if((q65_work%bessel_on .or. q65_bessel_mode.ge.1) .and. q65_mfac.eq.1) then              !voce 716
+        call q65_dec2_narrow(s3,nsubmode,esnodb,irc,dat4,decoded)
+        nrc=irc
+        if(irc.ge.0) then
+           snr2=esnodb - db(2500.0/baud) + 3.0
+           idec=iaptype
+           go to 100
+        endif
      endif
 
      do ibw=ibwa,ibwb
@@ -1216,6 +1264,50 @@ subroutine q65_fade_init()
   endif
 end subroutine q65_fade_init
 
+subroutine q65_trials_init()
+! IC8TEM-Claude (23/12, voce 716): interruttori delle prove, spenti di base
+  character*8 cenv
+  integer ist
+  if(q65_bessel_mode.lt.0) then
+     q65_bessel_mode=0
+     call get_environment_variable('NBM_Q65_BESSEL',cenv,status=ist)
+     if(ist.eq.0 .and. (cenv(1:1).eq.'1' .or. cenv(1:1).eq.'2')) q65_bessel_mode=ichar(cenv(1:1))-ichar('0')
+  endif
+  if(q65_raw_mode.lt.0) then
+     q65_raw_mode=0
+     call get_environment_variable('NBM_Q65_RAW',cenv,status=ist)
+     if(ist.eq.0 .and. (cenv(1:1).eq.'1' .or. cenv(1:1).eq.'2')) q65_raw_mode=ichar(cenv(1:1))-ichar('0')
+  endif
+end subroutine q65_trials_init
+
+subroutine q65_dec2_narrow(s3,nsubmode,esnodb,irc,dat4,decoded)
+
+! IC8TEM-Claude (23/12, voce 716): come q65_dec2, con la metrica di Bessel sul bin centrale di ogni tono (nessun allargamento)
+
+  use packjt77
+  real s3(64*(2+2**nsubmode),63)
+  real s3prob(0:63,63)
+  integer dat4(13)
+  character c77*77,decoded*37
+  logical unpk77_success
+
+  decoded='                                     '
+  dat4=0
+  esnodb=0.
+  irc=-1
+  if(maxval(s3)<=0.) return
+  call q65_intrinsics_narrow(s3,nsubmode,s3prob)
+  call q65_dec(s3,s3prob,APmask,APsymbols,maxiters,esnodb,dat4,irc)
+  if(sum(dat4).le.0) irc=-2
+  if(irc.lt.0) return
+  q65_work%bessel=.true.
+  write(c77,1000) dat4(1:12),dat4(13)/2
+1000 format(12b6.6,b5.5)
+  call q65_unpack(c77,0,decoded,unpk77_success)
+
+  return
+end subroutine q65_dec2_narrow
+
 subroutine q65_dec1(s3,nsubmode,b90ts,esnodb,irc,dat4,decoded)
 
 ! Attmpt a full-AP list decode.
@@ -1238,7 +1330,11 @@ subroutine q65_dec1(s3,nsubmode,b90ts,esnodb,irc,dat4,decoded)
      irc=-1
      return
   endif
+  if(b90ts.lt.0.) then                                              !voce 716
+     call q65_intrinsics_narrow(s3,nsubmode,s3prob)
+  else
   call q65_intrinsics_ff(s3,nsubmode,b90ts,nFadingModel,s3prob)
+  endif
   call q65_dec_fullaplist(s3,s3prob,codewords,ncw,esnodb,dat4,plog,irc)
   if(sum(dat4).le.0) irc=-2
 ! NBMODES (fix 5): con la modalita' "entrambe" il secondo modello di fading deve superare
@@ -1249,6 +1345,7 @@ subroutine q65_dec1(s3,nsubmode,b90ts,esnodb,irc,dat4,decoded)
      write(c77,1000) dat4(1:12),dat4(13)/2
 1000 format(12b6.6,b5.5)
      call q65_unpack(c77,0,decoded,unpk77_success) !Unpack to get msgsent
+     q65_work%bessel=b90ts.lt.0.
   else
      irc=-1
   endif
@@ -1286,6 +1383,7 @@ subroutine q65_dec2(s3,nsubmode,b90ts,esnodb,irc,dat4,decoded)
   if(irc.ge.0) exit
   enddo
   if(irc.ge.0) then
+     q65_work%bessel=.false.
      write(c77,1000) dat4(1:12),dat4(13)/2
 1000 format(12b6.6,b5.5)
      call q65_unpack(c77,0,decoded,unpk77_success) !Unpack to get msgsent

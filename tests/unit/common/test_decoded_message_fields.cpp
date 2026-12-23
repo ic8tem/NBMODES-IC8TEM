@@ -150,6 +150,15 @@ void TestDecodedMessageFields::lateMarkerInAnnotationColumn ()
   QCOMPARE (dd.message (), QString {"IC8TEM K1ABC -15"});
   QCOMPARE (DecoderAnnotations::normalized_message ("IC8TEM K1ABC -15 a3 d"), QString {"IC8TEM K1ABC -15"});
   QCOMPARE (DecoderAnnotations::late_marked (driftAp), driftAp + " (L)");
+  // voce 716: riga Q65 letta con la metrica di Bessel: il messaggio resta standard e pulito
+  for (auto const * tag : {"q0 (B)", "q1 (B)", "q02 (B)", "q0# (B)"})
+    {
+      DecodedText const b {QString {"0605 -27  2.5 1500 :  IC8TEM K1ABC -15                      "} + tag};
+      QVERIFY2 (b.isStandardMessage (), tag);
+      QCOMPARE (b.message (), QString {"IC8TEM K1ABC -15"});
+      QCOMPARE (DecoderAnnotations::late_marked (b.string ()), b.string () + " (L)");
+    }
+  QCOMPARE (DecoderAnnotations::normalized_message ("IC8TEM K1ABC -15 q0 (B)"), QString {"IC8TEM K1ABC -15"});
 }
 
 // IC8TEM-Claude (11/12, voce 210): riga FSK441 del secondo motore con «(N)» nella stessa colonna di «(L)»; il testo resta

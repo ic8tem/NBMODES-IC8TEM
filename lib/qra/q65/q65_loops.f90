@@ -68,6 +68,18 @@ subroutine q65_loops(workspace,c00,npts2,nsps2,nsubmode,ndepth,jpk0,    &
         workspace%s3(1:LL*NN)=workspace%s3(1:LL*NN)/base
         where(workspace%s3(1:LL*NN)>s3lim) workspace%s3(1:LL*NN)=s3lim
         call q65_bzap(workspace%s3(1:LL*NN),LL) !Zap birdies
+        if((q65_work%bessel_on .or. q65_bessel_mode.ge.1) .and. ndf**2+ndt**2.le.maxdist) then   !voce 716
+           call timer('dec2    ',0)
+           call q65_dec2_narrow(workspace%s3(1:LL*NN),nsubmode,esnodb,irc,dat4,decoded)
+           call timer('dec2    ',1)
+           if(irc.ge.0) then
+              idfbest=idf
+              idtbest=idt
+              ndistbest=ndf**2+ndt**2
+              nrc=irc
+              go to 100
+           endif
+        endif
         do ibw=ibwa,ibwb
            ndist=ndf**2 + ndt**2 + (ibw-ibw0)**2
            if(ndist.gt.maxdist) cycle

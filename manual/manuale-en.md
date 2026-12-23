@@ -4234,6 +4234,27 @@ They are the smallest that hold the signal: at least 5 Hz, three times the symbo
 - If the average is cleared automatically after a decode, only the one of the decoded signal is cleared: the other callers keep theirs.
 - Like all of Q65 in NBMODES, it has to be tried on the air: write to ic8tem@gmail.com how it went.
 
+## Q65 Bessel metric (narrow signals)
+
+It is a second way of reading the Q65 tones (item 716), off by default. The decoder normally assumes that the signal is somewhat widened by the Doppler effect. The Bessel metric assumes a narrow, steady tone instead: it is tried first, and if it is not enough decoding goes on as always.
+
+**How to turn it on.** **Decode › Q65 Bessel metric (narrow signals)**, at the bottom of the menu. It applies from the next decode, only in Q65.
+
+**What you see.** The lines read this way carry **(B)** after the mark, for example `q0 (B)`. It means «read with the Bessel metric»: the normal method would have read a strong signal too.
+
+**When it helps.** Weak, narrow signals from stations you have not entered as DX. Tests with simulated signals, 200 periods per row, without calls:
+
+| Signal | Read normally | With the Bessel metric |
+|---|---|---|
+| 60A, −27 dB | 126 | 188 |
+| 60A, −28 dB | 20 | 87 |
+| 30A, −25 dB | 46 | 85 |
+| 60B with 5 Hz Doppler spread, −25 dB | 167 | 169 |
+
+With the DX already set almost nothing changes: there the search with the calls (q3) does the work, and it is the same as before. The narrow windows of «Q65 multiple FTOL» do not use this metric.
+
+**What it costs.** About one more second of computing per period when nothing is decoded, more on a slow PC.
+
 ## EME window
 
 **Accessories › EME › EME window…** (from 50 MHz up; on HF it says «EME is for 50 MHz and up.»). The title is «EME – common Moon window».

@@ -3,7 +3,7 @@ module q65_codec
   implicit none
   private
   public :: q65_codec_create, q65_codec_destroy, select_q65_codec, q65_codec_status
-  public :: q65_enc, q65_intrinsics_ff, q65_dec, q65_dec_fullaplist
+  public :: q65_enc, q65_intrinsics_ff, q65_intrinsics_narrow, q65_dec, q65_dec_fullaplist
 
   ! Codec selection is scoped to one serialized decoder operation on its thread.
   type(c_ptr), save :: selected_codec=c_null_ptr
@@ -32,6 +32,13 @@ module q65_codec
       real(c_float), intent(in) :: s3(*)
       integer(c_int), value :: submode,fading
       real(c_float), value :: b90ts
+      real(c_float), intent(out) :: prob(*)
+    end function
+    integer(c_int) function codec_narrow(handle,s3,submode,prob) bind(C,name="q65_codec_intrinsics_narrow")
+      import c_ptr,c_int,c_float
+      type(c_ptr), value :: handle
+      real(c_float), intent(in) :: s3(*)
+      integer(c_int), value :: submode
       real(c_float), intent(out) :: prob(*)
     end function
     integer(c_int) function codec_decode(handle,s3,prob,mask,symbols,maxiters,esnodb,xdec,rc) &
@@ -63,6 +70,12 @@ module q65_codec
       import c_int,c_float
       real(c_float), intent(in) :: s3(*),b90ts
       integer(c_int), intent(in) :: submode,fading
+      real(c_float), intent(out) :: prob(*)
+    end subroutine
+    subroutine legacy_narrow(s3,submode,prob) bind(C,name="q65_intrinsics_narrow_")
+      import c_int,c_float
+      real(c_float), intent(in) :: s3(*)
+      integer(c_int), intent(in) :: submode
       real(c_float), intent(out) :: prob(*)
     end subroutine
     subroutine legacy_decode(s3,prob,mask,symbols,maxiters,esnodb,xdec,rc) bind(C,name="q65_dec_")
@@ -126,6 +139,20 @@ contains
       codec_status=codec_intrinsics(selected_codec,s3,submode,b90ts,fading,prob)
     else
       call legacy_intrinsics(s3,submode,b90ts,fading,prob)
+    endif
+  end subroutine
+
+  ! IC8TEM-Claude (voce 716): metrica di Bessel sul bin centrale di ogni tono
+  subroutine q65_intrinsics_narrow(s3,submode,prob)
+    real, intent(in) :: s3(*)
+    integer, intent(in) :: submode
+    real, intent(out) :: prob(64,63)
+    prob=0
+    if(codec_status/=0) return
+    if(c_associated(selected_codec)) then
+      codec_status=codec_narrow(selected_codec,s3,submode,prob)
+    else
+      call legacy_narrow(s3,submode,prob)
     endif
   end subroutine
 

@@ -69,6 +69,11 @@ private slots:
   void bits ()
   {
     using nbm::q65win::decodeBits;
+    // voce 716: metrica di Bessel, bit 24: solo in Q65 e senza toccare quelli delle finestre
+    QCOMPARE (nbm::q65win::besselBit (true, true), 0x1000000);
+    QCOMPARE (nbm::q65win::besselBit (true, false), 0);
+    QCOMPARE (nbm::q65win::besselBit (false, true), 0);
+    QCOMPARE (nbm::q65win::besselBit (true, true) & decodeBits (127), 0);
     QCOMPARE (decodeBits (0), 0x010000);
     QCOMPARE (decodeBits (32), 0x410000);
     QCOMPARE (decodeBits (127), 0xff0000);

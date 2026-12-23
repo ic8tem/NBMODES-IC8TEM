@@ -62,7 +62,7 @@ namespace nbm
     inline Styled style (QString const& line, bool lotw, int column = 44, int markerCol = -1)
     {
       static QRegularExpression const hintRe {
-        QStringLiteral (R"(\s+((?:a[0-9]|q[0-9][0-9]?|d|\(L\))(?:\s+(?:a[0-9]|q[0-9][0-9]?|d|\(L\)))*)\s*$)")};
+        QStringLiteral (R"(\s+((?:a[0-9]|q[0-9][0-9]?#?|d|\([BL]\))(?:\s+(?:a[0-9]|q[0-9][0-9]?#?|d|\([BL]\)))*)\s*$)")};
       Styled out;
       int const sep = line.indexOf (QChar::Nbsp);
       QString head = (sep < 0 ? line : line.left (sep));
@@ -92,7 +92,7 @@ namespace nbm
       if (hint.isEmpty () && !tail.isEmpty ())
         {
           static QRegularExpression const hintFirstRe {
-            QStringLiteral (R"(^((?:a[0-9]|q[0-9][0-9]?|d|\(L\))(?:\s+(?:a[0-9]|q[0-9][0-9]?|d|\(L\)))*)(?:\s+|$))")};
+            QStringLiteral (R"(^((?:a[0-9]|q[0-9][0-9]?#?|d|\([BL]\))(?:\s+(?:a[0-9]|q[0-9][0-9]?#?|d|\([BL]\)))*)(?:\s+|$))")};
           auto const mf = hintFirstRe.match (tail);
           if (mf.hasMatch ())
             {

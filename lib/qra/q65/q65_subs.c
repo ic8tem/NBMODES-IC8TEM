@@ -40,6 +40,32 @@ int q65_codec_intrinsics(void *handle, const float *s3, int submode,
                                     fading_model) < 0 ? -1 : 0;
 }
 
+/* IC8TEM-Claude (voce 716): Bessel metric for a tone that stays in one bin. s3 is the wide table of the
+   fast-fading metric, 64*(2+2^submode) bins per symbol with tone 0 at bin 64. */
+int q65_codec_intrinsics_narrow(void *handle, const float *s3, int submode, float *prob)
+{
+  q65_codec_ds *codec = handle;
+  float narrow[63 * 64];
+  float sum = 0;
+  int tone, symbol, i;
+  int const spacing = 1 << submode;
+  int const bins = 64 * (2 + spacing);
+
+  memset(prob, 0, 64 * 63 * sizeof(*prob));
+  if (!codec || submode < 0 || submode > 5) return -1;
+  for (symbol = 0; symbol < 63; ++symbol)
+    for (tone = 0; tone < 64; ++tone)
+      narrow[64 * symbol + tone] = s3[bins * symbol + 64 + tone * spacing];
+  /* What q65_esnodb_fastfading needs, with a single weight */
+  for (i = 0; i < 63 * bins; ++i) sum += s3[i];
+  codec->ffEsNoMetric = codec->decoderEsNoMetric;
+  codec->nBinsPerTone = spacing;
+  codec->nBinsPerSymbol = bins;
+  codec->nWeights = 1;
+  codec->ffNoiseVar = sum / (63 * bins) / (1.0f + codec->ffEsNoMetric / bins);
+  return q65_intrinsics(codec, prob, narrow) < 0 ? -1 : 0;
+}
+
 int q65_codec_decode(void *handle, const float *s3, const float *prob,
                      const int *mask, const int *symbols, int maxiters,
                      float *esnodb, int *xdec, int *decode_rc)
@@ -113,6 +139,11 @@ void q65_intrinsics_ff_(float s3[], int *submode, float *b90ts,
 {
   check_legacy_status(q65_codec_intrinsics(legacy_codec(), s3, *submode,
                                            *b90ts, *fading_model, prob));
+}
+
+void q65_intrinsics_narrow_(float s3[], int *submode, float prob[])
+{
+  check_legacy_status(q65_codec_intrinsics_narrow(legacy_codec(), s3, *submode, prob));
 }
 
 void q65_dec_(float s3[], float prob[], int mask[], int symbols[],

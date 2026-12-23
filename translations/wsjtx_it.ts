@@ -18230,6 +18230,10 @@ Controlla l&apos;antenna</translation>
         <translation>Q65, FTOL multiplo (finestre strette)</translation>
     </message>
     <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, metrica di Bessel (segnali stretti)</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4301"/>
         <source>Q65 Pile-up (EME DXpedition)</source>
         <translation>Q65 Pile-up (DXpedition EME)</translation>
@@ -41444,6 +41448,10 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
         <translation>Solo in Q65: cerca nella banda a finestre strette, per sentire più chiamanti deboli nel Pile-up. Si ferma in tempo per la tua risposta.</translation>
     </message>
     <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
+        <translation>Solo in Q65: legge più segnali deboli con poco allargamento Doppler quando i nominativi non sono noti prima. Le righe lette così portano (B). Usa un po' più di CPU.</translation>
+    </message>
+    <message>
         <source>Sets Q65 with one click for each use: EME, ionoscatter, tropo, aircraft. The radio frequency does not change.</source>
         <translation>Imposta Q65 con un clic per ogni uso: EME, ionoscatter, tropo, aerei. La frequenza della radio non cambia.</translation>
     </message>
@@ -42922,8 +42930,16 @@ Il cambio si salva quando premi OK nelle Impostazioni; Annulla lascia tutto com'
         <translation>Q65, FTOL multiplo (finestre strette)</translation>
     </message>
     <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, metrica di Bessel (segnali stretti)</translation>
+    </message>
+    <message>
         <source>Q65 only, every period: it stops after 1-3 s when you may transmit, after 4-12 s when only listening</source>
         <translation>solo Q65, a ogni periodo: si ferma dopo 1-3 s quando puoi trasmettere, dopo 4-12 s in solo ascolto</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>solo Q65, a ogni periodo: circa 1 s in più quando non si decodifica niente (3 s su un PC lento)</translation>
     </message>
     <message>
         <source>On a slow PC the last windows are skipped: they never delay your answer.</source>

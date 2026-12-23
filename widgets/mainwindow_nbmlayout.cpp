@@ -5938,6 +5938,16 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         nbmRefreshMockup ();   // nota dei comandi nascosti (F Tol)
       });
     ui->menuDecode->addAction (m_nbmQ65MultiAct);
+    // IC8TEM-Claude (23/12, voce 716, IC8TEM: «aggiungi la voce nel menu del Q65 per accendere la Bessel»)
+    m_nbmQ65BesselAct = new QAction {tr ("Q65 Bessel metric (narrow signals)"), this};
+    m_nbmQ65BesselAct->setObjectName (QStringLiteral ("nbmActQ65Bessel"));
+    m_nbmQ65BesselAct->setCheckable (true);
+    m_nbmQ65BesselAct->setChecked (m_settings->value (nbm::q65win::besselKey (), false).toBool ());
+    connect (m_nbmQ65BesselAct, &QAction::toggled, this, [this] (bool on) {
+        m_settings->setValue (nbm::q65win::besselKey (), on);
+        LOG_INFO ("Q65 metrica di Bessel " << (on ? "accesa" : "spenta") << " dal menu Decodifica");
+      });
+    ui->menuDecode->addAction (m_nbmQ65BesselAct);
     // Multi Answer (M1, M2, M4) e le sue opzioni
     m_nbmMa.load (m_settings);
     m_nbmMaAct = new QAction {tr ("Multi Answer"), this};

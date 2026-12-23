@@ -8234,6 +8234,7 @@ void MainWindow::decode (Ft8MtdDecodeCoordinator::Stage ft8Stage,
     dec_data.params.nexp_decode |= nbm::q65win::decodeBits (
       nbm::q65win::maxTenths (int (m_TRperiod), m_config.decode_at_52s (), mayAnswer, m_diskData));
   }
+  dec_data.params.nexp_decode |= nbm::q65win::besselBit (m_mode == "Q65", m_nbmQ65BesselAct && m_nbmQ65BesselAct->isChecked ());   // voce 716
   if(m_mode == "Q65") nbmQ65WindowsView ();   // senza la scheda (vista classica) si aggiorna qui, una volta a periodo
   dec_data.params.max_drift=ui->sbMaxDrift->value();
   QString hisGrid;

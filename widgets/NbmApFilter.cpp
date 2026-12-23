@@ -9,7 +9,7 @@ namespace
 {
   // marca AP: parola minuscola dopo il messaggio (i messaggi sono sempre maiuscoli, quindi niente equivoci)
   QRegularExpression const apTagRe {R"((?:^|\s)(a[1-9][0-9*]?|q[1-9][0-9*]?#?)(?=\s|$))"};
-  QRegularExpression const lowerTokenRe {R"((?:^|\s)(?:a[0-9][0-9*]?|q[0-9][0-9*]?#?|d|\?)(?=\s|$))"};
+  QRegularExpression const lowerTokenRe {R"((?:^|\s)(?:a[0-9][0-9*]?|q[0-9][0-9*]?#?(?:\s\(B\))?|d|\?)(?=\s|$))"};
   QRegularExpression const callRe {R"(^[A-Z0-9/]{3,13}$)"};
   QRegularExpression const digitRe {R"(\d)"};
   QRegularExpression const letterRe {R"([A-Z])"};

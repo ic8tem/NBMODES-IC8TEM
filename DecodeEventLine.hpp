@@ -23,6 +23,7 @@ namespace DecodeEventLine
     int q {-1};                 // Q65
     int avg {0};                // Q65
     bool copied {false};        // Q65
+    bool bessel {false};        // Q65: "(B)", read with the Bessel metric
     int period {0};             // FST4, FST4W, Q65
     bool hasSpread {false};     // FST4, FST4W
     float spread {0.f};

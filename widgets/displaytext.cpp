@@ -83,7 +83,8 @@ namespace
   // IC8TEM-Claude (6/12): "(L)" della fase tardiva, da sola o dopo la sigla ("a7 (L)"), nella stessa colonna
   // IC8TEM-Claude (11/12, voce 210): anche "(N)" del secondo motore FSK441 (NbmFsk441N)
   // IC8TEM-Claude (19/12, voce 541): anche «a3 d» (drift trovato con un aiuto a priori): la sigla va nelle aggiunte
-  QRegularExpression const ap_regexp {R"((?:\?\s)?(?:(?:a[0-9]|q[0-9][0-9*]?#?)(?:\sd)?(?:\s\([LN]\))?|\([LN]\))$)"};
+  // IC8TEM-Claude (23/12, voce 716): "(B)" = riga Q65 letta con la metrica di Bessel ("q0 (B)")
+  QRegularExpression const ap_regexp {R"((?:\?\s)?(?:(?:a[0-9]|q[0-9][0-9*]?#?)(?:\sd)?(?:\s\([BLN]\))?|\([BLN]\))$)"};
   // IC8TEM-Claude (4/12, C13): colore del segno «altri messaggi standard» (bit 32 di userState);
   // il blocco di testo ne diventa proprietario
   struct NbmMarkData final : QTextBlockUserData
@@ -1871,7 +1872,8 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
   if (!nbmApMark.isEmpty ()) message = message.left (nbmApMarkAt.capturedStart ());
   auto ap_pos = message.lastIndexOf (ap_regexp);
   // IC8TEM-Claude (6/12): «a7 (L)»: la ricerca dal fondo trova solo «(L)»; se prima c'e' la sigla AP la si prende insieme
-  if (ap_pos > 0 && (message.mid (ap_pos).trimmed () == QLatin1String ("(L)") || message.mid (ap_pos).trimmed () == QLatin1String ("(N)")))
+  if (ap_pos > 0 && (message.mid (ap_pos).trimmed () == QLatin1String ("(L)") || message.mid (ap_pos).trimmed () == QLatin1String ("(N)")
+                     || message.mid (ap_pos).trimmed () == QLatin1String ("(B)")))
     {
       static QRegularExpression const apBeforeLate {R"((?:\?\s)?(?:a[0-9]|q[0-9][0-9*]?#?)(?:\sd)?\s$)"};   // voce 541: «a1 d (L)»
       auto const apStart = message.left (ap_pos).lastIndexOf (apBeforeLate);
@@ -1889,6 +1891,7 @@ bool DisplayText::displayDecodedText(DecodedText const& decodedText, QString con
           static QRegularExpression const driftMark {R"(\sd(?:\s|$))"};
           if (tag.contains (driftMark)) extra += QStringLiteral ("d ");
           if (tag.endsWith (QLatin1String ("(L)"))) extra += QStringLiteral ("(L) ");   // 6/12: la tardiva resta segnata
+          if (tag.endsWith (QLatin1String ("(B)"))) extra += QStringLiteral ("(B) ");   // voce 716: metrica di Bessel
           if (tag.endsWith (QLatin1String ("(N)"))) extra += QStringLiteral ("(N) ");   // voce 210: secondo motore FSK441
         }
       message = message.left (ap_pos).trimmed ();

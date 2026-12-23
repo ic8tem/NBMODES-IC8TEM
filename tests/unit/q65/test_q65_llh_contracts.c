@@ -82,6 +82,66 @@ static void check_full_ap_list (void)
   free (codewords);
 }
 
+/* NBMODES-IC8TEM voce 716: metrica di Bessel sul solo bin centrale di ogni tono */
+void * q65_codec_create (void);
+void q65_codec_destroy (void *);
+int q65_codec_encode (void *, int const *, int *);
+int q65_codec_intrinsics_narrow (void *, float const *, int, float *);
+int q65_codec_decode (void *, float const *, float const *, int const *, int const *, int,
+                      float *, int *, int *);
+
+static void check_narrow_metric (void)
+{
+  static float s3[63 * 64 * (2 + 32)];
+  float prob[63 * 64];
+  float esnodb = 0;
+  int message[13] = {3, 14, 15, 9, 26, 53, 58, 0, 7, 33, 41, 60, 12};
+  int const mask[13] = {0}, known[13] = {0};
+  int codeword[63], decoded[13], rc;
+  void * codec = q65_codec_create ();
+
+  require (codec != NULL, "Q65 codec creation failed");
+  require (q65_codec_encode (codec, message, codeword) == 0, "Q65 encoding failed");
+  for (int submode = 0; submode <= 5; ++submode)
+    {
+      int const spacing = 1 << submode, bins = 64 * (2 + spacing);
+      for (int i = 0; i < 63 * bins; ++i) s3[i] = 1.0f;
+      for (int symbol = 0; symbol < 63; ++symbol)
+        s3[bins * symbol + 64 + codeword[symbol] * spacing] = 12.0f;
+      require (q65_codec_intrinsics_narrow (codec, s3, submode, prob) == 0,
+               "narrow metric rejected a valid submode");
+      for (int symbol = 0; symbol < 63; ++symbol)
+        {
+          float sum = 0;
+          for (int tone = 0; tone < 64; ++tone)
+            {
+              sum += prob[64 * symbol + tone];
+              require (prob[64 * symbol + tone] <= prob[64 * symbol + codeword[symbol]],
+                       "narrow metric does not peak on the transmitted tone");
+            }
+          require (fabsf (sum - 1.0f) < 1e-3f, "narrow metric is not normalized");
+        }
+      require (q65_codec_decode (codec, s3, prob, mask, known, 100, &esnodb, decoded, &rc) == 0 && rc >= 0,
+               "narrow metric did not decode a clean signal");
+      require (memcmp (decoded, message, sizeof message) == 0, "narrow metric decoded another message");
+      require (isfinite (esnodb), "narrow metric left the SNR undefined");
+
+      if (submode > 0)
+        {
+          /* Energy half way between two tones belongs to neither of them */
+          for (int i = 0; i < 63 * bins; ++i) s3[i] = 1.0f;
+          for (int symbol = 0; symbol < 63; ++symbol)
+            s3[bins * symbol + 64 + 5 * spacing + spacing / 2] = 12.0f;
+          require (q65_codec_intrinsics_narrow (codec, s3, submode, prob) == 0,
+                   "narrow metric failed on energy between tones");
+          require (fabsf (prob[5] - prob[40]) < 1e-6f, "narrow metric counted energy between tones");
+        }
+    }
+  require (q65_codec_intrinsics_narrow (codec, s3, 6, prob) < 0, "narrow metric accepted submode 6");
+  require (q65_codec_intrinsics_narrow (NULL, s3, 0, prob) < 0, "narrow metric accepted no codec");
+  q65_codec_destroy (codec);
+}
+
 int main (void)
 {
   float intrinsics[64] = {0};
@@ -108,5 +168,6 @@ int main (void)
            "out-of-range codeword symbol left LLH undefined");
 
   check_full_ap_list ();
+  check_narrow_metric ();
   return 0;
 }
