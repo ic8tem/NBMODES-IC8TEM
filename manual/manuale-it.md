@@ -204,6 +204,9 @@ stanno nelle linguette di WSJT-X, accanto a quelle dello stesso argomento (voce 
 - **Registro e LoTW**: TQSL.
 - **Audio**: livello di ricezione.
 - **Varie › Rotore**.
+- **Rotore in un posto solo** (voce 679, IC8TEM): le voci del rotore nei menu e nella finestra Stazione aprono **Impostazioni ›
+  Varie › Rotore**, dove ci sono anche HOT A e HOT B. In **Radio › Controllo CAT** c'è la casella **AGC spento via CAT nei
+  modi MS**, spenta di serie: prima si accendeva solo dal promemoria e non si poteva più spegnere.
 
 La linguetta **Avvisi sonori** non c'è più (voce 597): prometteva suoni che NBMODES non fa. Le scelte salvate restano nel
 file delle impostazioni, senza effetto.
@@ -354,6 +357,12 @@ Vedi «Registro e LoTW» nel capitolo **Impostazioni**.
   gli errori finivano in una barra nascosta in tutte le viste tranne la JTDX. Ora coprono per qualche secondo una scritta
   che c'è già, senza spostare niente; rifiuti ed errori in rosso, nessun suono. **☰ › Aiuto › Ultimi avvisi** mostra gli
   ultimi 20.
+- **Manuale con F1** (voce 708, IC8TEM): il manuale si apre in una finestra di NBMODES, con la riga per cercare nel testo. È
+  completo come il PDF.
+- **Vista 1024 all'avvio** (voce 714): la 1.12.0 poteva chiudersi da sola partendo in questa vista. Corretto.
+- **Larghezza di Attività di banda** (voce 678): resta quella scelta da te anche partendo dalla vista MSHV, JTDX o compatta.
+- **Temi scuri** (voce 715): si leggono i collegamenti e la scala del misuratore.
+- **Finestra Log QSO** (voce 718): il pulsante **Aggiungi** dei commenti non è più tagliato.
 
 Vedi «Disposizione della vista normale e schermi piccoli» e «Pillole dei modi e delle bande» nel capitolo **La finestra
 principale** e il capitolo **Scorciatoie utili**.
@@ -391,6 +400,12 @@ principale** e il capitolo **Scorciatoie utili**.
   anche in Q65, JT65 e FST4, e la soglia va da −30 a +30 dB. Vedi «Decodifiche a priori».
 - **Quadrati di 6 caratteri nei Filtri** (voce 644): «KN05AB» in **mostra solo** toglieva tutte le righe con un locatore,
   anche quelle di KN05. Ora vale per tutto KN05.
+- **Territori e DXCC** (voce 685): nei **Territori** vale anche il nome intero del paese, con maiuscole o minuscole («united
+  states»). Negli elenchi **DXCC** si possono scrivere nomi di più parole: «EU Russia» prima prendeva la Bielorussia.
+- **Le parole chiave non cambiano più la scelta del W&P** (voce 684): prima, con Bypass, azzeravano i punteggi delle stazioni
+  già trovate.
+- **JTAlert e GridTracker** (voce 682): se chiedono di rimandare tutte le decodifiche, le ricevono anche quando l'ultima riga
+  era nascosta.
 
 Vedi «Filtri» nel capitolo **Colori, notifiche e filtri**.
 
@@ -427,6 +442,8 @@ Vedi «Filtri» nel capitolo **Colori, notifiche e filtri**.
 - **Frequenze FT2 nell'ascolto a banda larga** (voce 547, IC8TEM): nella tendina **FT2** ci sono le frequenze di
   chiamata da 1,843 a 1296,177 MHz; si sceglie la banda, **Aggiungi**, poi **Applica**. Vedi «Ascolto a banda larga
   HF».
+- **Hound** (voce 683): se l'RR73 della Fox lo legge solo la fase tardiva, la TX si ferma e il QSO va nel log. Un rapporto
+  letto tardi fa partire Tx3. Con **Abilita TX** spento la riga si vede soltanto.
 
 Descrizione completa nel capitolo **Decodifica**.
 
@@ -471,6 +488,9 @@ Descrizione completa nel capitolo **Decodifica**.
 - **Test CAT** (voce 556, IZ1KGY): se dura più di un secondo, sotto il pulsante si legge a che punto è e alla fine
   quanto è durato; il registro dice il tempo di ogni passaggio. Nessuna attesa è stata accorciata: NBMODES manda alla
   radio gli stessi comandi di WSJT-X.
+- **All'avvio la radio resta sull'ultima frequenza** (voce 710), se l'hai chiesto con la casella apposita delle Impostazioni e
+  il modo è quello dell'ultima volta. Prima tornava su quella standard, per esempio da 14,0755 a 14,074 MHz.
+- **SDR e audio della radio** (voce 707): aprire o chiudere un ricevitore SDR non ferma più l'audio della radio.
 
 Vedi «Audio assente: nessuna decodifica» nel capitolo **Problemi frequenti** e «Scegliere la radio, passo per passo» nel
 capitolo **Impostazioni**.
@@ -547,6 +567,14 @@ Q65 e JT65 restano sperimentali e spenti di serie (voce 558, DK5EW).
   (finestre strette)**. La banda si divide in tante finestre strette e il decoder cerca in ognuna: si leggono più
   chiamanti deboli insieme, anche accanto a uno forte. Nelle prove simulate a −30 dB, 8 chiamanti in 60A: 67 messaggi
   letti su 128, di solito 38. Le finestre hanno un tempo massimo e non fanno tardare la risposta.
+- **Rapporti del QSO di prima** (voce 674): cambiando il DX i rapporti si azzerano, e in JT65 e nel Q65 Pile-up non finiscono
+  più nel log del QSO nuovo.
+- **Deep search JT65** (voce 676): carica prima i nominativi EME. Prima leggeva solo i primi 10.000 di CALL3.TXT in ordine
+  alfabetico. Vale dal primo aggiornamento di CALL3.TXT.
+- **Multi Answer nel Q65 Pile-up** (voce 677): dopo il 73 del DX va avanti subito, un periodo senza decodifiche conta come
+  prova e l'RRR non si ripete più senza limite.
+- **Medie del Q65 e filtri** (voce 686): una stazione esclusa dai filtri non riceve la risposta automatica nemmeno se la trova
+  la media.
 
 Vedi «Q65, FTOL multiplo (finestre strette)» e il resto del capitolo **EME**.
 
@@ -577,6 +605,7 @@ Vedi «MAP65 e QMAP dall'SDR» nel capitolo **SDR e ascolto a banda larga**.
   il .dmg e nel capitolo **Installazione e primo avvio**.
 - **Decoder che non parte** (voce 604), su ogni sistema: ora il messaggio si legge. Prima NBMODES si chiudeva senza
   dire perché.
+- **Memoria del decoder MSHV** (voce 713, IK0LYL): se il Mac non la concede, NBMODES salta quel periodo invece di chiudersi.
 
 Sul Mac la causa di alcune chiusure improvvise non è ancora certa: chi le vede mandi a IC8TEM il rapporto di macOS. Vedi
 «Registro dettagliato» nel capitolo **Strumenti di controllo**.
@@ -632,6 +661,7 @@ Sul Mac la causa di alcune chiusure improvvise non è ancora certa: chi le vede 
 - **Cluster DX che tace** (voce 506, IW2DNI): se il server accetta il collegamento ma non manda niente, NBMODES
   riprova dopo 1, 2, 4, 8 e poi ogni 15 minuti; dopo due tentativi passa al server di riserva, **dxmaps.com:7300** di
   serie. Quando il principale risponde si torna lì da soli.
+- **Aiuto F3** (voce 687): dice le lettere Alt+ giuste in ogni lingua.
 
 Vedi «Aggiornamenti automatici» nel capitolo **Strumenti di controllo**.
 
@@ -666,12 +696,10 @@ del menu dice quando è in pausa e perché. In **6 e 4 metri** fino alla 1.12.0 
 
 Vedi «Aircraft scatter» nel capitolo **VHF: tropo, aerei, chat e rotore**.
 
-<!-- voci 584-604: le aggiunge la sessione generale qui sopra -->
-
 ## Ringraziamenti
 
-Grazie ai tester, in modo speciale a IK0NHT, IK7FPV, IW2DNI e IZ7NLJ, e a DK5EW, DV6YDG, I5MZY, IK0LYL, IK5AEQ, IU1DOF,
-IW1ACL, IW1DQS e IZ1KGY per le segnalazioni e le prove di questa versione. Fra i ringraziamenti nuovi ci sono DV6YDG
+Grazie ai tester, in modo speciale a IK0NHT, IK7FPV, IW2DNI e IZ7NLJ, e a CE3SX, DK5EW, DV6YDG, I5MZY, IK0LYL, IK5AEQ, IT9RWB, IU1DOF,
+IU1MJS, IV3DXW, IW1ACL, IW1DQS, IZ1KGY e IZ5MMT per le segnalazioni e le prove di questa versione. Fra i ringraziamenti nuovi ci sono DV6YDG
 (voce 545), IZ1KGY e I5MZY (voce 556). Elenco completo nel capitolo **Crediti**.
 
 # Novità della 1.12.0

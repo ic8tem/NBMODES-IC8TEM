@@ -190,6 +190,7 @@ The NBMODES settings that lived in menus, in small windows, in the Extras tab or
 - **Log and LoTW**: TQSL.
 - **Audio**: receive level.
 - **Extras › Rotator**.
+- **Rotator in one place** (item 679, IC8TEM): the rotator entries in the menus and in the Station window open **Settings › Extras › Rotator**, where HOT A and HOT B are too. In **Radio › CAT Control** there is the box **AGC off via CAT in MS modes**, off by default: before, it could be turned on only from the reminder and could not be turned off again.
 
 The **Alert sounds** tab is gone (item 597): it promised sounds that NBMODES never makes. The saved choices stay in the settings file, with no effect.
 
@@ -287,6 +288,11 @@ See «Log and LoTW» in the **Settings** chapter.
 - **Short notices can now be seen** (item 581, from IK0NHT's logs). «QSO with … logged», the refusals of Enable Tx and the
   errors went to a bar that is hidden in every view but the JTDX one. Now they cover for a few seconds a text that is
   already there, without moving anything; refusals and errors in red, no sound. **☰ › Help › Last notices** shows the last 20.
+- **Manual with F1** (item 708, IC8TEM): the manual opens in a window of NBMODES, with a line to search the text. It is as complete as the PDF.
+- **1024 view at start-up** (item 714): 1.12.0 could close by itself when starting in this view. Fixed.
+- **Width of Band Activity** (item 678): the one you chose stays, also when starting in the MSHV, JTDX or compact view.
+- **Dark themes** (item 715): links and the meter scale can be read.
+- **Log QSO window** (item 718): the **Add** button of the comments is no longer cut off in the other languages.
 
 See «Normal view arrangement and small screens» and «Mode and band pills» in the **The main window** chapter and the **Useful shortcuts** chapter.
 
@@ -314,6 +320,14 @@ See «Normal view arrangement and small screens» and «Mode and band pills» in
 - **PC clock ahead** (item 590): when NBMODES corrects by itself a PC clock that is ahead, the late-phase lines now carry the right time. Before, TX could stop halfway and Multi Answer lost some answers.
 - **Multi Answer, one round earlier** (item 611): a station that calls you and is found by the late phase before the end of its period, almost always in FT4, gets its answer at once.
 - **FT2 in HF wideband listening** (item 547, IC8TEM): the **FT2** drop-down list has the calling frequencies from 1.843 to 1296.177 MHz: choose the band, **Add**, then **Apply**.
+- **Territories and DXCC** (item 685): **Territories** also accept the full country name, in any letter case («united states»). The **DXCC** lists accept names of several words: before, «EU Russia» picked Belarus.
+- **Keywords no longer change the W&P choice** (item 684): before, with Bypass, they cleared the scores of the stations already found.
+- **JTAlert and GridTracker** (item 682): when they ask for all the decodes again, they get them even if the last line was hidden.
+- **Hound** (item 683): if the Fox's RR73 is read only by the late phase, TX stops and the QSO is logged. A report read late starts Tx3. With **Enable Tx** off the line is only shown.
+- **Reports of the previous QSO** (item 674): when the DX changes the reports are cleared, and in JT65 and Q65 Pile-up they no longer end up in the log of the new QSO.
+- **JT65 deep search** (item 676): it loads the EME callsigns first. Before, it read only the first 10,000 of CALL3.TXT in alphabetical order. It works from the first CALL3.TXT update.
+- **Multi Answer in Q65 Pile-up** (item 677): after the 73 of the DX it goes on at once, a period without decodes counts as a try and the RRR no longer repeats without limit.
+- **Q65 averages and filters** (item 686): a station excluded by the filters gets no automatic answer even when the average finds it.
 
 See «FT8 and FT4 in three steps» and «Sensitive engine (experimental)» in the **Decoding** chapter, «Filters» in the **Colors, notifications and filters** chapter, the **EME** chapter and «HF wideband listening» in the **SDR and wideband listening** chapter.
 
@@ -334,6 +348,8 @@ See «FT8 and FT4 in three steps» and «Sensitive engine (experimental)» in th
 - **One warning at a time** (item 594): if several things go wrong together, the red box shows the most important one; once that is solved the next one comes back, if it is still true. A warning you closed by hand does not come back for one minute.
 - **IC-7610** (item 557, IK0NHT), so far tried only with a simulated radio. With direct I/Q the second channel and wideband listening no longer move the centre, so they no longer decode a wrong frequency. With the radio off or the cable unplugged there is a warning and a new attempt every 5 seconds, even if NBMODES starts before the radio. There are different messages for radio not seen, missing driver, port held by HDSDR and old firmware.
 - **IC-7610 with native CAT and Icom LAN** (item 557): the DATA mode and the filter chosen on the radio stay, and a split turned on by hand is turned off before TX. Icom radios with Main and Sub via Hamlib: the Main is always read. On Linux the rule to use the port without being root is installed with the deb and Arch packages.
+- **At start-up the radio stays on the last frequency** (item 710), if you asked for it with the box **Monitor returns to last used frequency** and the mode is the one of the last time. Before, it went back to the standard one, for example from 14.0755 to 14.074 MHz.
+- **SDR and radio audio** (item 707): opening or closing an SDR receiver no longer stops the audio of the radio.
 
 See «Choosing the radio, step by step», «When CAT drops» and «Icom LAN» in the **Settings** chapter, «SDR sources» in the **SDR and wideband listening** chapter and «No audio: no decodes» in the **Common problems** chapter.
 
@@ -381,6 +397,7 @@ So far tried only with simulated radios. Examples for each kind of station in «
 - **First start on the Mac** (item 604, IK0LYL): NBMODES has no Apple certificate and macOS blocks the first start of every version you download. The steps to allow it change from macOS 15 on: they are in the READ ME inside the .dmg and in the **Installation and first start** chapter.
 - **Decoder that does not start** (item 604), on every system: now you can read the message. Before, NBMODES closed without saying why.
 - These changes have not yet been tried on a real Mac or Linux PC. On the Mac the cause of some sudden closures is not certain yet: if it happens to you, please send the macOS report.
+- **MSHV decoder memory** (item 713, IK0LYL): if the Mac refuses it, NBMODES skips that period instead of closing.
 
 ## Stability and updates
 
@@ -401,6 +418,7 @@ So far tried only with simulated radios. Examples for each kind of station in «
 - **Shorter detailed log** (item 522, IW2DNI): the radio status is written only when something changes (from 7482 to 2073 lines in four real logs) and PSK Reporter spots in one line per upload. Without a network the spots wait and leave when it comes back.
 - **Support package** (item 518, IW2DNI): it also contains the crash reports of the last 7 days.
 - **Silent DX cluster** (item 506, IW2DNI): if the server accepts the connection but sends nothing, NBMODES tries again after 1, 2, 4, 8 and then every 15 minutes; after two attempts it moves to the backup server, **dxmaps.com:7300** by default. When the main one answers, it goes back there by itself.
+- **F3 help** (item 687): it shows the right Alt+ letters in every language.
 
 See «Automatic updates» in the **Checking tools** chapter.
 
@@ -432,11 +450,9 @@ menu entry says when it is paused and why. On **6 and 4 metres** it calculated u
 
 See «Aircraft scatter» in the **VHF: tropo, aircraft, chat and rotator** chapter.
 
-<!-- items 584-604: added here by the general session -->
-
 ## Thanks
 
-Thanks to the testers, especially IK0NHT, IK7FPV, IW2DNI and IZ7NLJ, and to DK5EW, DV6YDG, I5MZY, IK0LYL, IK5AEQ, IU1DOF, IW1ACL, IW1DQS and IZ1KGY for the reports and tests in this version. New in the credits: DV6YDG (item 545), IZ1KGY and I5MZY (item 556). Full list in the **Credits** chapter.
+Thanks to the testers, especially IK0NHT, IK7FPV, IW2DNI and IZ7NLJ, and to CE3SX, DK5EW, DV6YDG, I5MZY, IK0LYL, IK5AEQ, IT9RWB, IU1DOF, IU1MJS, IV3DXW, IW1ACL, IW1DQS, IZ1KGY and IZ5MMT for the reports and tests in this version. New in the credits: DV6YDG (item 545), IZ1KGY and I5MZY (item 556). Full list in the **Credits** chapter.
 
 # What is new in 1.12.0
 
