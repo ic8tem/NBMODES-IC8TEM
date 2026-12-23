@@ -1,5 +1,23 @@
 # NBMODES-IC8TEM – commit mancanti
 
+## Per la 1.14 (domande e risposte del 23/12, IC8TEM: «fammi serie di domande per migliorie: prima sulla GUI, poi su FT8, poi su FT4»)
+
+Priorità di IC8TEM. GUI: schermi piccoli e viste JTDX, MSHV e compatta. FT8 e FT4: più decodifiche deboli, decodifica più veloce, caccia al DX (W&P). Si comincia dopo l'uscita della 1.13.0.
+
+- **[DA FARE] 737**, etichette coi nominativi sopra i segnali nello Spettro, anche in FT8 e FT4. Risposta: «Sì, spenta di serie». Da menu; spenta non deve costare CPU (riga 17 dello studio sulle beta).
+- **[DA FARE] 738**, riquadro delle decodifiche a 1000 righe sui PC da 4 GB, 2000 sugli altri. Risposta: «1000 sui PC da 4 GB». ALL.TXT resta intero (punto G8 dello studio 542).
+- **[DA FARE] 739**, copia giornaliera delle impostazioni e finestra per tornare a un giorno precedente. Risposta: «Sì, ultimi 7 giorni» (riga 114 dello studio sulle beta).
+- **[DA FARE] 740**, schermi piccoli: più righe di decodifica e meno spazio ai comandi a 1024x768 e 1366x768. Qui dentro anche 721, la vista normale a 1024x768 con Segoe UI 9 e la vista MSHV a 1366x728. Bozzetti da far vedere a IC8TEM; foto solo fra le 24:00 e le 8:00.
+- **[DA FARE] 741**, viste JTDX, MSHV e compatta: portarci i comandi che oggi si trovano solo nella vista normale. Prima l'elenco di ciò che manca, vista per vista, da mostrare a IC8TEM.
+- **[DA FARE] 742**, PC con 2 core e 4 GB: al primo avvio il programma riconosce il PC lento e chiede se partire col decoder FT8 leggero o con quello pieno. Risposta: «Chiedi al primo avvio», quindi NON leggero da solo. Banco 542, punto D1: 5,4 → 1,3 s di CPU a periodo, righe 1059 contro 1110. L'avviso non deve essere modale (lezione della 736).
+- **[DA FARE] 743**, FT8: suggerimenti (AP) per nominativi /P e non standard. Risposta: «Sì, dopo le misure»: entra solo se sulle registrazioni aggiunge righe vere e nessuna falsa (riga 14 dello studio sulle beta).
+- **[DA FARE] 744**, FT8 e FT4: decodifica più veloce e più segnali deboli. Ordine: riga 3 della 732 (superldpc a 8 corsie, 6-7% di CPU in meno, stesse righe, già pronta), poi BP e OSD (righe 6, 7 e 8 dello studio sulle beta), poi il punteggio OSD col pivot mancante (19), fase tardiva con un processo che resta acceso (D7), Decodium nuovo (734). Confronto riga per riga a ogni passo.
+- **[DA FARE] 745**, «Attendi e chiama» resta armato sullo stesso DX dopo uno stop per QRM. Risposta: «Sì, finché non lo spengo». Tocca la TX: restano validi il watchdog, lo stop dell'operatore, cambio di banda, modo o DX e DX lavorato; stato armato sempre visibile. Studio dei casi e revisione avversaria prima di unire (riga 106 dello studio sulle beta).
+- **[DA FARE] 746**, FT4: motore sensibile che si accende da solo sui PC veloci e si spegne se la decodifica arriva tardi. Risposta: «Acceso sui PC veloci». Voce 391: +4/5 righe su circa 1000, nessuna falsa nuova, CPU FT4 circa +45%. Definire «PC veloce» col tempo misurato, non col nome della CPU; vale la scelta a mano dell'operatore.
+- **[DA FARE] 747**, FT4: decodifica arrivata a turno di TX già iniziato, rispondere subito o al turno dopo. Risposta: «Decide l'operatore», con una casella. Prima misurare entro quale ritardo un DX decodifica ancora; di serie resta il comportamento di oggi.
+- **[DA FARE] 748**, DX che interessa in FT4 mentre si è in FT8: avviso, e con un clic cambiano insieme frequenza e modo. Risposta: «Avvisa, cambio con un clic». Mai TX da solo. Partire dalle «Segnalazioni DX», dove il doppio clic cambia già modo: vedere che cosa manca.
+- **[DA FARE] 749**, caccia al DX (W&P) in FT8 e in FT4, con le scelte adattate ai periodi corti. Prima uno studio corto col registro, e le proposte a IC8TEM.
+
 ## Per la 1.13 (deciso da IC8TEM il 22/12)
 
 - **[DA FARE nella 1.14] voce 721**: a 1024x768, in greco, russo e ucraino, le schede Avanzate (e Macro Tx in russo) scorrono di lato di 10-31 pixel: accorciare le scritte e rimettere le tre lingue in `test_nbm_cfg_more_layout`.
