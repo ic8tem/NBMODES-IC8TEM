@@ -392,10 +392,10 @@ namespace nbm
         auto const s = apBaseCall (parties.sender);
         if (!dx.isEmpty () && s == dx)
           return shown (ApOutcome::QsoExempt, QStringLiteral ("QSO in corso con %1").arg (ctx.dxCall));
-        // IC8TEM-Claude (5/12, filtro a priori, revisione): anche gli slot di Multi Answer e il suo bersaglio
+        // IC8TEM-Claude (5/12, filtro a priori, revisione): anche gli slot di Multi Answer e il suo bersaglio; voce 701: della Fox
         for (auto const& q : ctx.qsoCalls)
           if (!q.isEmpty () && apBaseCall (q) == s)
-            return shown (ApOutcome::QsoExempt, QStringLiteral ("QSO in corso con %1 (Multi Answer)").arg (q));
+            return shown (ApOutcome::QsoExempt, QStringLiteral ("QSO in corso con %1 (Multi Answer o Fox)").arg (q));
       }
     if (parties.verifiable () && trusted (parties.sender))
       return shown (ApOutcome::Trusted, QStringLiteral ("%1 fidato per questa sessione").arg (parties.sender));

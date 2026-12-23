@@ -707,6 +707,26 @@ private slots:
     QCOMPARE (c.totals ().qsoExempt, 1);
   }
 
+  // voce 701: in Fox sono esenti i QSO dei suoi slot, e la riga confermata dopo non entra nella coda di chi chiama
+  void foxSlotsExempt ()
+  {
+    ApFilterCore c;
+    auto x = ctx ("");
+    x.qsoCalls << "DL1ABC" << "EA8/K1ABC";
+    QCOMPARE (c.onDecode (ft8 ("120015", 900, "IC8TEM DL1ABC R-12", "a2"), x, 1000).outcome, ApOutcome::QsoExempt);
+    QCOMPARE (c.onDecode (ft8 ("120015", 960, "IC8TEM K1ABC R-12", "a2"), x, 1000).outcome, ApOutcome::QsoExempt);
+    QCOMPARE (c.onDecode (ft8 ("120015", 1300, "IC8TEM VK2ABC R-12", "a2"), x, 1000).action, ApResult::Action::Hold);
+
+    auto const source = [] (char const * name) {
+        QFile f {QStringLiteral (NBM_SOURCE_DIR "/widgets/") + name};
+        return f.open (QIODevice::ReadOnly) ? f.readAll () : QByteArray {};
+      };
+    auto const ap = source ("mainwindow_apfilter.cpp");
+    QVERIFY (ap.contains ("if (SpecOp::FOX == m_specOp) c.qsoCalls << m_foxQSO.keys () << m_foxQSOinProgress;"));
+    QVERIFY (ap.contains ("if (view == nbm::LineView::Everywhere && !nbmFoxQueueLeft ())"));
+    QVERIFY (source ("mainwindow.cpp").contains ("      && !nbmFoxQueueLeft ()) {"));
+  }
+
   // voce 646 (IC8TEM: «bypass supera tutte le filtrazioni a prescindere»): con Bypass la riga trattenuta si vede, ma resta
   // trattenuta per il resto; la conferma non la scrive una seconda volta
   void bypassShowsWithoutConfirming ()

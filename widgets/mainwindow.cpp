@@ -4952,7 +4952,8 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
   // le righe tardive: se un filtro la toglie da Attivita' di banda resta li'. Cambia solo la vista
   bool const hiddenLeft = filtered && (m_nbmLateLine || !nbmMineOnlyLeft (decodedtext, true));
   // show distance and bearing for MSK144
-  if ((!hiddenLeft or m_config.filters_for_Wait_and_Pounce_only()) && !nbmFiltriHide) {   // voce 145: Filtri, solo la vista
+  if ((!hiddenLeft or m_config.filters_for_Wait_and_Pounce_only()) && !nbmFiltriHide   // voce 145: Filtri, solo la vista
+      && !nbmFoxQueueLeft ()) {   // voce 701: riga tardiva o del secondo canale SDR, non nella coda di chi chiama la Fox
       QString distance;
       QString deCall;
       QString deGrid;
