@@ -487,12 +487,14 @@ void EmeCabrilloDialog::refresh ()
         .arg (selection_.off_weekend.size ())
         .arg (off.mid (0, 6).join (", ") + (off.size () > 6 ? QString {" ..."} : QString {}));
     }
-  if (selection_.no_grid.size ())
+  // IC8TEM-Claude (23/12, voce 730): in rosso solo quelli senza locatore ne' rapporto, ARRL rifiuta tutto il log.
+  // Gli altri vanno col rapporto e restano nell'elenco dei locatori da scrivere
+  if (selection_.no_grid_or_report.size ())
     {
       QStringList calls;
-      for (auto const& qso : selection_.no_grid) calls << qso.call;
+      for (auto const& qso : selection_.no_grid_or_report) calls << qso.call;
       warnings << tr ("%1 QSO(s) need a grid: %2")
-        .arg (selection_.no_grid.size ()).arg (calls.join (", "));
+        .arg (selection_.no_grid_or_report.size ()).arg (calls.join (", "));
     }
   if (selection_.no_time.size ())
     warnings << tr ("%1 QSO(s) without a time left out: %2")
@@ -527,6 +529,8 @@ void EmeCabrilloDialog::refresh ()
   if (selection_.qsos.size ())
     {
       auto const s = EmeCabrillo::score (selection_.qsos);
+      int scored_qsos = 0;             // the band columns already leave dupes out
+      for (auto const& b : s.bands) scored_qsos += b.qsos;
       // the bands across, so that many bands do not push the file out of view
       QString bands_row, qsos_row, grids_row;
       for (auto const& b : s.bands)
@@ -537,7 +541,7 @@ void EmeCabrilloDialog::refresh ()
         }
       html += "<table cellspacing='0' cellpadding='1'><tr><th align='left'>" + tr ("Band") + "</th>" + bands_row
         + "<th align='right'>&nbsp;&nbsp;" + tr ("Total") + "</th></tr><tr><td>" + tr ("QSOs") + "</td>" + qsos_row
-        + QString {"<td align='right'><b>%1</b></td></tr>"}.arg (selection_.qsos.size ())
+        + QString {"<td align='right'><b>%1</b></td></tr>"}.arg (scored_qsos)
         + "<tr><td>" + tr ("Grids") + "</td>" + grids_row
         + QString {"<td align='right'><b>%1</b></td></tr></table>"}.arg (s.multipliers)
         + "<p><b>" + escaped (tr ("Claimed score %1 x %2 = %3").arg (s.points).arg (s.multipliers).arg (s.claimed))
@@ -564,7 +568,6 @@ void EmeCabrilloDialog::refresh ()
   int copies = 0;
   for (auto const& record : copies_) copies += days_.contains (EmeCabrillo::record_date (record));
   QStringList left_out;
-  if (selection_.dupes.size ()) left_out << tr ("%1 dupes").arg (selection_.dupes.size ());
   if (copies) left_out << tr ("%1 in two logs").arg (copies);
   if (selection_.satellite) left_out << tr ("%1 satellite").arg (selection_.satellite);
   if (selection_.not_eme) left_out << tr ("%1 not EME (PROP_MODE)").arg (selection_.not_eme);
@@ -574,7 +577,10 @@ void EmeCabrilloDialog::refresh ()
     {
       QStringList dupes;
       for (auto const& qso : selection_.dupes) dupes << qso_text (qso);
-      details << tr ("Dupes (worked before on the band from the same grid): %1").arg (dupes.join (", "));
+      auto const text = tr ("Dupes (worked before on the band from the same grid): %1");
+      details << text.arg (dupes.join (", "));
+      // voce 730: nel log ci sono, a zero punti: non piu' fra i «lasciati fuori»
+      html += "<p>" + escaped (text.arg (dupes.mid (0, 6).join (", ") + (dupes.size () > 6 ? QString {" ..."} : QString {}))) + "</p>";
     }
   // the operators the logs name, if the Operators box does not have them all
   if (multi_op_->isChecked ())

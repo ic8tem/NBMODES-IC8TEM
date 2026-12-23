@@ -448,7 +448,6 @@ contains
     real xdtdecodes(1000)
     real f0decodes(1000)
     integer dat4(13)                      !Decoded message as 12 6-bit integers
-    integer dgen(13)
     integer nqf(20)
     integer nahead                    !voce 564: righe gia' lette dalle finestre
     logical later,looped              !voce 564: le finestre faranno in tempo il secondo giro; candidati gia' provati
@@ -594,8 +593,8 @@ contains
           call q65_set_list(mycall,hiscall,hisgrid,codewords,ncw)
        endif
     endif
-    dgen=0
-    call q65_enc(dgen,codewords)         !Initialize the Q65 codec
+    ! IC8TEM-Claude (23/12, voce 730, da WSJT-X 25422ef70): qui si codificava un messaggio vuoto dentro codewords(:,1), e il
+    ! primo candidato della lista full-AP andava perso. Il codec si prepara da solo alla prima decodifica
     nused=1
     iavg=0
 

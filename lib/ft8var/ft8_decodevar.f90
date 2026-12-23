@@ -76,7 +76,7 @@ contains
 
     use ft8_mod1, only : ndecodes,allmessages,allsnrs,allfreq,odd,even,nmsg, &
          ft8_store_decoded_message_locked,    &
-         calldteven,calldtodd, &
+         ft8_store_call_dt_locked, &
          avexdt,mycall,hiscall,nft8cycles,ncandallthr,nincallthr,evencq,        &
          oddcq,numcqsig,numdeccq,evenmyc,oddmyc,nummycsig,numdecmyc,lapmyc,     &
          evenqso,oddqso,ft8_qso_hints_suppressed,hisgrid4
@@ -108,10 +108,9 @@ contains
     logical(1) lft8sdec,lft8s,lft8sd,lrepliedother,lhashmsg,lqsothread,         &
          lhidemsg,lhighsens,lcqcand,levenint,loddint,lnohiscall,                &
          lnomycall,lnohisgrid
-    character msg37*37,msg37_2*37,msg26*37,call2*12 !ft8md msg26 was *26
+    character msg37*37,msg37_2*37,msg26*37 !ft8md msg26 was *26
     character*37 msgsrcvd(130)
     integer nsnr,nmsgcopy
-    integer icall2   ! IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): fine di '<...>' in call2
     type(pack77_state), pointer :: codec
     type(ft8_signal_evidence) :: evidence
 
@@ -294,29 +293,9 @@ contains
                 
                 if(.not.ldupe) then
                    if(.not.ft8_store_decoded_message_locked(msg37,nsnr,f1)) cycle
-                   if(.not.lFreeText .and. k.eq.1) call extract_callvar(msg37,call2)
-! IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): extract_callvar da 'K1ABC <TM2024> -10' rende '<TM2024>' e
-! ft8_lookup_call_dt (confronto esatto) non lo trovava mai, quindi il CQ debole di TM2024 in chkfalse8var restava
-! scartato anche dopo un rapporto con l'hash risolto. Salviamo il nominativo senza parentesi; '<...>' (hash non
-! risolto) resta com'era.
-                   if(call2(1:1).eq.'<') then
-                      icall2=index(call2,'>')
-                      if(icall2.gt.2 .and. call2(2:2).ne.'.') call2=call2(2:icall2-1)
-                   endif
                    if(.not.lhidemsg) then
- ! simulated wav tests affected, structure contains data for at least previous and current even|odd intervals
-                      if(levenint) then
-                         calldteven(150:2:-1)=calldteven(150-1:1:-1)
-                         calldteven(1)%call2=call2
-                         calldteven(1)%dt=xdt
-                      else if(loddint) then
-                         calldtodd(150:2:-1)=calldtodd(150-1:1:-1)
-                         calldtodd(1)%call2=call2
-                         calldtodd(1)%dt=xdt
-                      endif
-                   endif
-
-                   if(.not.lhidemsg) then
+                      if(k.eq.1) call ft8_store_call_dt_locked(msg37,logical(lFreeText), &
+                           logical(levenint),logical(loddint),xdt)   ! voce 730
                       msg26=msg37(1:37) !ft8md was 1:26
                       if(associated(this%callback)) then
                          if(lft8sd .or. lft8s) nbm_last_sens=.false.   ! voce 391: «?» solo per righe LDPC

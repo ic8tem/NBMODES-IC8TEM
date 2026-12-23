@@ -1,3 +1,5 @@
+#include <algorithm>
+
 #include <QtTest>
 #include <QApplication>
 #include <QCheckBox>
@@ -68,6 +70,7 @@ private slots:
   void selects_the_entry ();
   void typed_grids ();
   void score_and_text ();
+  void report_stands_in_for_a_grid ();
   void several_logs_and_weekends ();
   void review_points ();
   void copies_dates_and_propagation ();
@@ -266,10 +269,12 @@ void TestEmeCabrillo::review_points ()
   QVERIFY (in["G4CCH0900"].filled);
 
   QCOMPARE (t.modes, (QMap<QString, int> {{"MFSK", 6}, {"FT8", 1}, {"Q65", 1}}));
-  QVERIFY (!in.contains ("OK1KIR1100"));                // a dupe of the FT8 QSO
+  QVERIFY (in.contains ("OK1KIR1100"));                 // in the entry
+  QVERIFY (in["OK1KIR1100"].dupe);                      // a repeat of the FT8 QSO, scored 0
   auto const no_ft8 = EmeCabrillo::select (records, weekend, "DL3WDG", "JN68", {}, fixes, false, {"MFSK", "Q65"});
   QCOMPARE (no_ft8.mode_out, 1);
-  QCOMPARE (no_ft8.qsos.size (), t.qsos.size ());       // the Q65 QSO counts instead
+  QCOMPARE (no_ft8.qsos.size (), t.qsos.size () - 1);   // the FT8 QSO goes entirely
+  for (auto const& qso : no_ft8.qsos) if (qso.call == "OK1KIR" && qso.time == "1100") QVERIFY (!qso.dupe);   // the Q65 QSO counts instead
   QCOMPARE (EmeCabrillo::mode_name ({{"MODE", "ssb"}}), QString {"SSB"});
 
   EmeCabrillo::Header header;
@@ -495,13 +500,13 @@ void TestEmeCabrillo::dialog_keeps_typed_grids ()
   };
   {
     EmeCabrilloDialog dialog {&settings, adif, "DL3WDG", "JN68LM", weekend, directory.path ()};
-    QCOMPARE (dialog.selection ().qsos.size (), 2);                 // W5LUA EM13, K1JT
+    QCOMPARE (dialog.selection ().qsos.size (), 4);                 // the dupe and the grid-less one too
     QVERIFY (dialog.findChild<QLineEdit *> ("grid_W5LUA"));         // the dupe has a row
     auto msk = dialog.findChild<QCheckBox *> ("mode_MSK144");
     QVERIFY (msk);
     QCOMPARE (msk->text (), QString {"MSK144 (1)"});
     msk->setChecked (false);                                        // meteor scatter, not EME
-    QCOMPARE (dialog.selection ().qsos.size (), 1);
+    QCOMPARE (dialog.selection ().qsos.size (), 3);
     QCOMPARE (dialog.selection ().mode_out, 1);
     type (dialog, "W5LUA", "EM12");
     type (dialog, "G4CCH", "IO91");
@@ -520,7 +525,8 @@ void TestEmeCabrillo::dialog_keeps_typed_grids ()
     QVERIFY (dialog.cabrillo_text ().contains ("W5LUA         EM12\n"));
     QVERIFY (dialog.cabrillo_text ().contains ("G4CCH         IO91\n"));
     type (dialog, "G4CCH", "");                                     // taken out again
-    QVERIFY (!dialog.cabrillo_text ().contains ("G4CCH"));
+    QVERIFY (dialog.cabrillo_text ().contains ("G4CCH"));           // still in the entry
+    QVERIFY (!dialog.cabrillo_text ().contains ("G4CCH         IO91"));
   }
   QCOMPARE (settings.value ("EmeCabrillo/TypedGrids").toStringList ().size (), 1);
 }
@@ -609,14 +615,13 @@ void TestEmeCabrillo::dummy_logs ()
   for (auto const& r : copies) copies_on_days += days.contains (QDate::fromString (r.value ("QSO_DATE"), "yyyyMMdd"));
   qInfo () << "QSOs" << s.qsos.size () << "grids" << score.multipliers << "claimed" << score.claimed
            << "copies" << copies_on_days << "dupes" << s.dupes.size () << "off weekend" << s.off_weekend.size ();
-  QCOMPARE (s.qsos.size (), 124);
+  QCOMPARE (s.qsos.size (), 151);       // 23 dupes and 4 without a grid are in the entry
   QCOMPARE (score.multipliers, 108);
-  QCOMPARE (score.claimed, qint64 {1339200});
+  QCOMPARE (score.claimed, qint64 {1382400});
   QCOMPARE (copies_on_days, 5);
   QCOMPARE (s.dupes.size (), 23);
   QCOMPARE (s.off_weekend.size (), 4);
   QCOMPARE (s.operators, (QStringList {"DL3WDG", "DL4KGC"}));
-  QCOMPARE (EmeCabrillo::select (records, days, "DL3WDG", "JN68LM").qsos.size (), 126);   // kept by default
 }
 
 // Optional, for checking against a log already accepted by ARRL:
@@ -682,15 +687,17 @@ void TestEmeCabrillo::band_and_mode_codes ()
 void TestEmeCabrillo::selects_the_entry ()
 {
   auto const s = EmeCabrillo::select (EmeCabrillo::read_adif (contest_log ()), contest_days (), "dl3wdg", "JN68LM");
-  QCOMPARE (calls (s.qsos), (QStringList {"K1JT", "K1JT", "W5LUA", "OK1KIR", "PA3DZL", "W5LUA"}));
+  QCOMPARE (calls (s.qsos), (QStringList {"K1JT", "K1JT", "W5LUA", "OK1KIR", "G4CCH", "PA3DZL", "K1JT", "W5LUA"}));
   QStringList bands, modes;
   for (auto const& qso : s.qsos) {bands << qso.band; modes << qso.mode;}
-  QCOMPARE (bands, (QStringList {"1.2G", "144", "1.2G", "1.2G", "50", "1.2G"}));
-  QCOMPARE (modes, (QStringList {"DG", "CW", "DG", "DG", "PH", "DG"}));
+  QCOMPARE (bands, (QStringList {"1.2G", "144", "1.2G", "1.2G", "1.2G", "50", "1.2G", "1.2G"}));
+  QCOMPARE (modes, (QStringList {"DG", "CW", "DG", "DG", "DG", "PH", "DG", "DG"}));
   QCOMPARE (s.qsos[3].grid, QString {"JO70"});          // from the QSO between the weekends
   QVERIFY (s.qsos[3].filled);
   QCOMPARE (s.dupes.size (), 1);
   QCOMPARE (s.dupes[0].time, QString {"0200"});
+  QVERIFY (s.qsos[4].grid.isEmpty ());                  // no grid, but in the entry
+  QVERIFY (s.qsos[6].dupe);
   QCOMPARE (calls (s.no_grid), QStringList {"G4CCH"});
   QCOMPARE (calls (s.need_grid), (QStringList {"OK1KIR", "G4CCH"}));
   QCOMPARE (s.satellite, 1);
@@ -700,7 +707,7 @@ void TestEmeCabrillo::selects_the_entry ()
 
   auto const one = EmeCabrillo::select (EmeCabrillo::read_adif (contest_log ()), contest_days (),
                                         "DL3WDG", "JN68", {"1.2G"});
-  QCOMPARE (one.qsos.size (), 4);
+  QCOMPARE (one.qsos.size (), 6);      // four scored, the grid-less one and the dupe
   QCOMPARE (one.other, 2);
   QCOMPARE (one.bands, (QSet<QString> {"1.2G", "144", "50"}));   // still offered
   QVERIFY (EmeCabrillo::select (EmeCabrillo::read_adif (contest_log ()), {}, "DL3WDG", "JN68").qsos.isEmpty ());
@@ -713,7 +720,7 @@ void TestEmeCabrillo::typed_grids ()
   fixes[EmeCabrillo::record_key (records[7])] = "io91";      // G4CCH
   fixes[EmeCabrillo::record_key (records[5])] = "JO60";      // OK1KIR: wins over the grid found
   auto const s = EmeCabrillo::select (records, contest_days (), "DL3WDG", "JN68", {}, fixes);
-  QCOMPARE (s.qsos.size (), 7);
+  QCOMPARE (s.qsos.size (), 8);        // seven scored, plus the dupe
   QVERIFY (s.no_grid.isEmpty ());
   QHash<QString, EmeCabrillo::Qso> by_call;
   for (auto const& qso : s.qsos) by_call[qso.call] = qso;
@@ -724,17 +731,46 @@ void TestEmeCabrillo::typed_grids ()
   QCOMPARE (calls (s.need_grid), (QStringList {"OK1KIR", "G4CCH"}));
 }
 
+// ARRL refuse a log whose grid column is empty: the received report goes there
+void TestEmeCabrillo::report_stands_in_for_a_grid ()
+{
+  auto const records = EmeCabrillo::read_adif (
+    QByteArray {"<EOH>\n"}
+    + record ("W5LUA", "20261031", "0400", "23cm", "EM13")
+    + record ("ON4MU", "20261031", "0500", "23cm", {}, "MFSK", field ("RST_RCVD", "-13"))
+    + record ("DL5CN", "20261031", "0600", "23cm"));          // neither grid nor report
+  auto const s = EmeCabrillo::select (records, {QDate {2026, 10, 31}}, "DL3WDG", "JN68");
+  QCOMPARE (s.qsos.size (), 3);
+  QCOMPARE (s.no_grid.size (), 2);
+  QCOMPARE (s.no_grid_or_report.size (), 1);
+  QCOMPARE (s.no_grid_or_report[0].call, QString {"DL5CN"});
+  EmeCabrillo::Header header;
+  header.callsign = "DL3WDG";
+  header.grid = "JN68";
+  auto const lines = EmeCabrillo::cabrillo_text (header, s.qsos).split (QChar {'\n'});
+  auto line_for = [&lines] (QString const& call) {
+    for (auto const& line : lines) if (line.startsWith ("QSO:") && line.contains (call)) return line;
+    return QString {};
+  };
+  QVERIFY (line_for ("W5LUA").endsWith ("EM13"));
+  QVERIFY (line_for ("ON4MU").endsWith ("-13"));
+  QVERIFY (line_for ("DL5CN").trimmed ().endsWith ("DL5CN"));
+  auto const score = EmeCabrillo::score (s.qsos);
+  QCOMPARE (score.points, 300);
+  QCOMPARE (score.multipliers, 1);
+}
+
 void TestEmeCabrillo::score_and_text ()
 {
   auto const s = EmeCabrillo::select (EmeCabrillo::read_adif (contest_log ()), contest_days (), "DL3WDG", "JN68LM");
   auto const score = EmeCabrillo::score (s.qsos);
-  QCOMPARE (score.points, 600);
+  QCOMPARE (score.points, 700);
   QCOMPARE (score.multipliers, 6);
-  QCOMPARE (score.claimed, qint64 {3600});
+  QCOMPARE (score.claimed, qint64 {4200});
   QCOMPARE (score.bands.size (), 3);
   QCOMPARE (score.bands[0].band, QString {"50"});
   QCOMPARE (score.bands[2].band, QString {"1.2G"});
-  QCOMPARE (score.bands[2].qsos, 4);
+  QCOMPARE (score.bands[2].qsos, 5);
   QCOMPARE (score.bands[2].grids, 4);
 
   EmeCabrillo::Header header;
@@ -750,9 +786,14 @@ void TestEmeCabrillo::score_and_text ()
   QVERIFY (lines.contains ("CATEGORY-BAND: ALL"));
   QVERIFY (lines.contains ("CATEGORY-MODE: MIXED"));
   QVERIFY (lines.contains ("GRID-LOCATOR: JN68"));
-  QVERIFY (lines.contains ("CLAIMED-SCORE: 3600"));
+  QVERIFY (lines.contains ("CLAIMED-SCORE: 4200"));
   QVERIFY (lines.contains ("LOCATION: DX"));
   QVERIFY (lines.contains ("QSO:  1.2G DG 2026-10-31 0100 DL3WDG        JN68 K1JT          FN20"));
+  int qso_lines = 0;
+  for (auto const& line : lines) if (line.startsWith ("QSO:")) ++qso_lines;
+  QCOMPARE (qso_lines, int (s.qsos.size ()));
+  QVERIFY (std::any_of (lines.cbegin (), lines.cend (), [] (QString const& line) {
+        return line.startsWith ("QSO:") && line.contains (" 0200 ");}));   // the dupe
   for (auto const& line : lines) QVERIFY2 (!line.startsWith ("NAME"), qPrintable (line));
 
   auto const one = EmeCabrillo::select (EmeCabrillo::read_adif (contest_log ()), contest_days (),
@@ -776,7 +817,7 @@ void TestEmeCabrillo::dialog ()
   }
   QSettings settings {directory.filePath ("settings.ini"), QSettings::IniFormat};
   EmeCabrilloDialog dialog {&settings, adif, "DL3WDG", "JN68LM", contest_days (), directory.path ()};
-  QVERIFY (dialog.cabrillo_text ().contains ("CLAIMED-SCORE: 3600\n"));
+  QVERIFY (dialog.cabrillo_text ().contains ("CLAIMED-SCORE: 4200\n"));
   QCOMPARE (dialog.selection ().no_grid.size (), 1);
 
   QSet<QDate> changed;
@@ -793,14 +834,14 @@ void TestEmeCabrillo::dialog ()
   QVERIFY (dialog.findChild<QLineEdit *> ("grid_G4CCH")->styleSheet ().contains ("#ffd0d0"));
   type ("G4CCH", "io91ab");
   QVERIFY (dialog.selection ().no_grid.isEmpty ());
-  QCOMPARE (dialog.selection ().qsos.size (), 7);
+  QCOMPARE (dialog.selection ().qsos.size (), 8);
   QVERIFY (dialog.cabrillo_text ().contains ("G4CCH         IO91\n"));
 
   QCheckBox * box {nullptr};
   for (auto b : dialog.findChildren<QCheckBox *> ()) if (b->text () == "144") box = b;
   QVERIFY (box);
   box->setChecked (false);
-  QCOMPARE (dialog.selection ().qsos.size (), 6);
+  QCOMPARE (dialog.selection ().qsos.size (), 7);
   QVERIFY (!dialog.cabrillo_text ().contains ("QSO:   144"));
 
   auto const out = directory.filePath ("DL3WDG_ARRL-EME_2026.log");

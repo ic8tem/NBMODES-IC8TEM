@@ -558,6 +558,39 @@ contains
 !$omp end critical(find_dupes)
   end function ft8_message_seen
 
+  ! IC8TEM-Claude (23/12, voce 730, da WSJT-X fd7d1b6cc): il DT di chi trasmette, per nominativo. Il testo libero non ha
+  ! nominativo: prima ripeteva quello del messaggio di prima col DT suo. Si chiama dentro find_dupes.
+  subroutine ft8_store_call_dt_locked(message,free_text,even_interval,odd_interval,dt)
+    implicit none
+    character(len=37), intent(in) :: message
+    logical, intent(in) :: free_text,even_interval,odd_interval
+    real, intent(in) :: dt
+    character(len=12) :: call2
+    integer :: icall2
+
+    if(free_text) return
+    call extract_callvar(message,call2)
+    ! IC8TEM-Claude (12/12, revisione delle unioni 1.10.0): extract_callvar da 'K1ABC <TM2024> -10' rende '<TM2024>' e
+    ! ft8_lookup_call_dt (confronto esatto) non lo trovava mai, quindi il CQ debole di TM2024 in chkfalse8var restava
+    ! scartato anche dopo un rapporto con l'hash risolto. Salviamo il nominativo senza parentesi; '<...>' (hash non
+    ! risolto) resta com'era.
+    if(call2(1:1).eq.'<') then
+       icall2=index(call2,'>')
+       if(icall2.gt.2 .and. call2(2:2).ne.'.') call2=call2(2:icall2-1)
+    endif
+    if(len_trim(call2).eq.0) return
+
+    if(even_interval) then
+       calldteven(150:2:-1)=calldteven(149:1:-1)
+       calldteven(1)%call2=call2
+       calldteven(1)%dt=dt
+    else if(odd_interval) then
+       calldtodd(150:2:-1)=calldtodd(149:1:-1)
+       calldtodd(1)%call2=call2
+       calldtodd(1)%dt=dt
+    endif
+  end subroutine ft8_store_call_dt_locked
+
   subroutine ft8_lookup_call_dt(call,even_interval,odd_interval,found,dt)
     implicit none
     character(len=*), intent(in) :: call

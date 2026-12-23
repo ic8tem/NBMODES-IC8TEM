@@ -47,6 +47,9 @@ subroutine sfox_unpack_for_state(knowledge,callback,user_context,nutc,x,nsnr,f0,
   write(msgbits,1000) x(0:46)
 1000 format(47b7.7)
   read(msgbits(327:329),'(b3)') i3            !Message type
+! IC8TEM-Claude (23/12, voce 730, da WSJT-X c2e8212df): esistono solo i tipi 0, 2 e 3. Il tipo 1 (Fox composto) non e' fatto,
+! i tipi 4..7 non sono definiti: prima passavano per il tipo 0 e davano righe false
+  if(i3.eq.1 .or. i3.gt.3) go to 900
   read(msgbits(1:28),'(b28)') n28           !Standard Fox call
   if(present(knowledge)) then
      call unpack28_for_state(knowledge,n28,foxcall,success)
@@ -54,13 +57,7 @@ subroutine sfox_unpack_for_state(knowledge,callback,user_context,nutc,x,nsnr,f0,
      call unpack28(n28,foxcall,success)
   endif
 
-  if(i3.eq.1) then
-!     Type i3=1 is documented for a compound-Fox c58 layout, but the
-!     current transmitter does not emit it and this decoder does not
-!     implement the c58 field offsets.  Do not render hound messages with
-!     a mis-decoded c28 Fox call.
-     go to 900
-  else if(i3.eq.2) then                       !Up to 4 Hound calls and free text
+  if(i3.eq.2) then                                  !Up to 4 Hound calls and free text
      call unpacktext77(msgbits(161:231),freeTextMsg(1:13))
      call unpacktext77(msgbits(232:302),freeTextMsg(14:26))
      do i=26,1,-1
