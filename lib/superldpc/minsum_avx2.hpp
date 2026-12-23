@@ -1,5 +1,6 @@
 // Provenienza: superldpc di Decodium 4.0 Core Shannon (Martino Merola IU8LMC), GPL-3.0,
-// commit 94c6f44; file copiato senza modifiche, aggiunte solo queste due righe. Vedi ORIGINE.txt e docs/PROVENIENZA.md.
+// commit 94c6f44; unica modifica di NBMODES (voce 744): con SUPERLDPC_SSE2_KERNEL il nucleo a 8 corsie vale anche
+// dove c'e' AVX2. Vedi ORIGINE.txt e docs/PROVENIENZA.md.
 // minsum_avx2.hpp — stadio 1 con intrinsics AVX2 espliciti.
 //
 // Perche' non basta l'auto-vettorizzazione (che minsum.hpp e decoder.hpp si
@@ -19,7 +20,7 @@
 
 #include "minsum_neon.hpp"
 
-#elif defined(__AVX2__)
+#elif defined(__AVX2__) && !defined(SUPERLDPC_SSE2_KERNEL)
 #include <immintrin.h>
 
 class MinSumV3 {

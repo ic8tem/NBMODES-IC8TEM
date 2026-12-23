@@ -526,6 +526,10 @@ if (CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64)$" AND CMAKE_SIZEOF_VOI
   endif ()
   set_source_files_properties (lib/superldpc/decodium_bridge.cpp lib/superldpc/decodium_bridge_sse2.cpp
     PROPERTIES COMPILE_DEFINITIONS "SUPERLDPC_HAVE_GATE_WEIGHTS=1")
+  # IC8TEM-Claude (23/12, voce 744): anche con AVX2 il min-sum usa il nucleo a 8 corsie. Quello AVX2 lavora su 16
+  # parole insieme, ma nbm_sldpc.cpp ne passa una per volta: 8 corsie costano meno e i risultati sono identici.
+  # L'OSD resta in AVX2. decodium_bridge_sse2.cpp la definisce gia' da se'.
+  set_property (SOURCE lib/superldpc/decodium_bridge.cpp APPEND PROPERTY COMPILE_DEFINITIONS "SUPERLDPC_SSE2_KERNEL=1")
 endif ()
 
 # build a library of package functionality (without and optionally with OpenMP support)

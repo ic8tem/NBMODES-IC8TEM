@@ -1,5 +1,6 @@
 // Provenienza: superldpc di Decodium 4.0 Core Shannon (Martino Merola IU8LMC), GPL-3.0,
-// commit 94c6f44; file copiato senza modifiche, aggiunte solo queste due righe. Vedi ORIGINE.txt e docs/PROVENIENZA.md.
+// commit 94c6f44, con i conti piu' leggeri del commit 7067223 (Decodium 1.0.1041, 19/12/2026, IU8LMC): eliminazione
+// in un ciclo solo e chiavi delle coppie dirette (voce 744 di NBMODES). Vedi ORIGINE.txt e docs/PROVENIENZA.md.
 // osd_fast.hpp — OsdFast: lo stesso OSD di decoder.hpp, riscritto, piu' l'ordine 3.
 // Il risultato e' identico parola per parola (cpp/verify.cpp lo confronta con
 // l'implementazione di riferimento), ma il costo non dipende quasi piu' dal
@@ -235,9 +236,7 @@ public:
             // toccare le sole righe con 1 (meta' degli XOR): costa di piu', 83
             // letture a stride 32 byte con catena seriale di OR battono il
             // risparmio. Idem per lo srotolamento esplicito.
-            const Row pv = rows_[nused];
-            eliminate(0, nused, pv, wd, sh);
-            eliminate(nused + 1, M, pv, wd, sh);
+            eliminate(nused, M, wd, sh);
             pivcol_[nused] = col; ++nused;
         }
         if (nused < M) return false;                    // H singolare: non accade per questo codice
@@ -397,22 +396,21 @@ public:
             const int tau = std::min (ntau, std::min (M, 20));
             pick_tau (M, tau);
             const int Kp = (pair_span > 0 && pair_span < K) ? pair_span : K;
-            build_pairs (Kp, tau);
+            const int nstart = std::min (K, span2_ > 0 ? span2_ : K);
+            build_pairs (Kp, tau, nstart);
+            const uint32_t baseKey = key_of (d0, tau);
 
             // 1) dal candidato base, 2) da ciascun singolo flip: sono i punti
             //    di partenza da cui la coppia deve completare la correzione.
-            const int nstart = std::min (K, span2_ > 0 ? span2_ : K);
             for (int st = -1; st < nstart; ++st) {
-                Mask dbase = d0;
                 long lb0 = 0;
                 uint16_t syn_base = syn0;
                 if (st >= 0) {
                     lb0 = absL_[info_[st]];
                     if (lb0 >= best_score_) break;      // info_ ordinato per |LLR| crescente
-                    xorm (dbase, colmask (st));
                     syn_base = (uint16_t) (syn_base ^ dcrc_[st]);
                 }
-                const uint32_t want = key_of (dbase, tau);
+                const uint32_t want = st < 0 ? baseKey : baseKey ^ pkey_[(size_t) st];
                 if (box_gen_[want] != box_generation_) continue;   // nessuna coppia con quel pattern
                 for (int idx = box_head_[want]; idx >= 0; idx = box_next_[(size_t) idx]) {
                     const int i1 = box_i1_[(size_t) idx], i2 = box_i2_[(size_t) idx];
@@ -421,7 +419,8 @@ public:
                     if (lb >= best_score_) continue;
                     OSD_C(1);
                     if ((uint16_t) (syn_base ^ dcrc_[i1] ^ dcrc_[i2]) != 0) continue;   // CRC: uno XOR
-                    Mask d = dbase;
+                    Mask d = d0;
+                    if (st >= 0) xorm (d, colmask (st));
                     xorm (d, colmask (i1));
                     xorm (d, colmask (i2));
                     if (st >= 0) eval3 (d, info_[st], info_[i1], info_[i2], lb);
@@ -495,11 +494,25 @@ private:
 
     // XOR della riga pivot su tutte le righe di [lo,hi) che hanno 1 nella
     // colonna in esame, senza salto condizionato: la maschera vale 0 oppure ~0.
-    inline void eliminate(int lo, int hi, const Row& pv, int wd, int sh) {
-        for (int m = lo; m < hi; ++m) {
+    inline void eliminate(int pivot, int count, int wd, int sh) {
+        const Row pv = rows_[pivot];
+#if defined(__AVX2__)
+        const auto v = _mm256_load_si256(reinterpret_cast<const __m256i*>(pv.w));
+        const auto bit = _mm256_set1_epi64x(static_cast<long long>(1ull << sh));
+        for (int m = 0; m < count; ++m) {
+            auto* row = reinterpret_cast<__m256i*>(rows_[m].w);
+            const auto word = _mm256_set1_epi64x(static_cast<long long>(rows_[m].w[wd]));
+            const auto mask = _mm256_cmpeq_epi64(_mm256_and_si256(word, bit), bit);
+            _mm256_store_si256(row, _mm256_xor_si256(_mm256_load_si256(row),
+                                                     _mm256_and_si256(v, mask)));
+        }
+#else
+        for (int m = 0; m < count; ++m) {
             const uint64_t sel = (uint64_t)0 - ((rows_[m].w[wd] >> sh) & 1ull);
             for (int w = 0; w < RW; ++w) rows_[m].w[w] ^= pv.w[w] & sel;
         }
+#endif
+        rows_[pivot] = pv;
     }
 
     static void setb(Row& r, int i) { r.w[i >> 6] |= 1ull << (i & 63); }
@@ -574,13 +587,21 @@ private:
     // letture fuori dalla cache di primo livello costano piu' delle scritture
     // sequenziali. Misurato: 71.8 us contro 67.3 a K pieno, 46.2 contro 40.9 a
     // K=48.
-    void build_pairs (int K, int tau) {
+    void build_pairs (int K, int tau, int nstart) {
         const size_t nbox = (size_t) 1 << tau;
         if (box_head_.size () != nbox) { box_head_.assign (nbox, -1); box_gen_.assign (nbox, 0); }
         ++box_generation_;
         const size_t npair = (size_t) K * (K - 1) / 2;
         box_next_.resize (npair); box_i1_.resize (npair); box_i2_.resize (npair);
-        for (int t = 0; t < K; ++t) pkey_[(size_t) t] = key_of (colmask (t), tau);
+        // Only the selected parity rows contribute to a pair key. Defer
+        // materializing the full column until a candidate needs scoring.
+        for (int t = 0; t < std::max(K, nstart); ++t) {
+            const int v = info_[t], wd = v >> 6, sh = v & 63;
+            uint32_t key = 0;
+            for (int j = 0; j < tau; ++j)
+                key |= uint32_t((rows_[tau_idx_[j]].w[wd] >> sh) & 1ull) << j;
+            pkey_[t] = key;
+        }
         int cnt = 0;
         for (int i1 = 0; i1 < K; ++i1)
             for (int i2 = i1 + 1; i2 < K; ++i2) {
@@ -695,9 +716,7 @@ private:
             for (int m = nused; m < M; ++m) if (rows_[m].w[wd] & bit) { pr = m; break; }
             if (pr < 0) continue;
             if (pr != nused) std::swap(rows_[pr], rows_[nused]);
-            const Row pv = rows_[nused];
-            eliminate(0, nused, pv, wd, sh);
-            eliminate(nused + 1, M, pv, wd, sh);
+            eliminate(nused, M, wd, sh);
             pivcol_[nused] = col; ++nused;
         }
         if (nused < M) return false;                    // non accade: il rango e' 97
@@ -777,18 +796,17 @@ private:
             const int tau = std::min (ntau, std::min (M, 20));
             pick_tau (M, tau);
             const int Kp = (pair_span > 0 && pair_span < K) ? pair_span : K;
-            build_pairs (Kp, tau);
             const int nstart = std::min (K, span2_ > 0 ? span2_ : K);
+            build_pairs (Kp, tau, nstart);
+            const uint32_t baseKey = key_of (d0, tau);
             for (int st = -1; st < nstart; ++st) {
-                Mask dbase = d0;
                 long lb0 = 0;
                 if (st >= 0) {
                     lb0 = absL_[info_[st]];
                     if (lb0 >= bound_) break;
                     if (apinfo_[st]) continue;
-                    xorm (dbase, colmask (st));
                 }
-                const uint32_t want = key_of (dbase, tau);
+                const uint32_t want = st < 0 ? baseKey : baseKey ^ pkey_[(size_t) st];
                 if (box_gen_[want] != box_generation_) continue;
                 for (int idx = box_head_[want]; idx >= 0; idx = box_next_[(size_t) idx]) {
                     const int i1 = box_i1_[(size_t) idx], i2 = box_i2_[(size_t) idx];
@@ -796,7 +814,8 @@ private:
                     const long lb = lb0 + absL_[info_[i1]] + absL_[info_[i2]];
                     if (lb >= bound_) continue;
                     if (apinfo_[i1] || apinfo_[i2]) continue;
-                    Mask d = dbase;
+                    Mask d = d0;
+                    if (st >= 0) xorm (d, colmask (st));
                     xorm (d, colmask (i1));
                     xorm (d, colmask (i2));
                     eval77 (d, st, i1, i2, lb);

@@ -41,6 +41,12 @@ wsjt_link_common_fortran (test_ft8_mtd_order)
 
 add_test (NAME test_ft8_mtd_order COMMAND test_ft8_mtd_order)
 
+# IC8TEM-Claude (23/12, voce 744): superldpc AVX2 e SSE2 danno gli stessi bit
+add_executable (test_superldpc_backends
+  test_superldpc_backends.cpp)
+wsjt_link_common_fortran (test_superldpc_backends)
+add_test (NAME test_superldpc_backends COMMAND test_superldpc_backends)
+
 add_executable (test_ft8_symbol_spectrum
   test_ft8_symbol_spectrum.f90)
 wsjt_link_common_fortran (test_ft8_symbol_spectrum)
