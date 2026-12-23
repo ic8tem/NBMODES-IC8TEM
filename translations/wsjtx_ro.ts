@@ -17552,6 +17552,14 @@ Acțiunea nu poate fi anulată.</translation>
         <source>FT8/FT4 late phase</source>
         <translation>Faza târzie FT8/FT4</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, metrica Bessel (semnale înguste)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>Setările din zilele trecute…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -19995,6 +20003,10 @@ Exemplu: radio pe 144 MHz pentru a afișa 10368 MHz -&gt; decalaj -10224 MHz.</t
         <location filename="../widgets/widegraph.cpp" line="653"/>
         <source>Read Palette</source>
         <translation>Citește paleta</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>Indicative deasupra semnalelor (FT8 și FT4)</translation>
     </message>
 </context>
 <context>
@@ -27680,6 +27692,14 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
         <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
         <translation>Ultimele 20 de notificări scurte, cu ora lor: QSO-uri înregistrate, refuzuri, erori.</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
+        <translation>Doar Q65: citește mai multe semnale slabe cu lărgire Doppler mică atunci când indicativele nu sunt cunoscute dinainte. Liniile citite astfel sunt marcate cu (B). Folosește puțin mai mult CPU.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>Revine la setările din una dintre ultimele 7 zile.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27768,6 +27788,14 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Reține decodările AP slabe neconfirmate</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, metrica Bessel (semnale înguste)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>doar Q65, în fiecare perioadă: cu circa 1 s mai mult când nu se decodează nimic (3 s pe un PC lent)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
@@ -27807,6 +27835,73 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
     <message>
         <source>No notices yet.</source>
         <translation>Nicio notificare încă.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>Setările din zilele trecute</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES păstrează o copie a setărilor pentru fiecare dintre ultimele 7 zile în care a fost folosit. Revenirea schimbă stația radio, sunetul, profilurile și toate opțiunile; logul și ALL.TXT nu sunt modificate.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Zi</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Indicativ</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Radio</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Intrare audio</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>Setările alese vor reveni la următoarea pornire a NBMODES.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>Revino la această zi…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>Păstrează setările actuale</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Închide</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>Înainte de ultima revenire</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>Astăzi, prima pornire (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>Reveniți la aceste setări: %1?
+
+NBMODES se închide acum: deschideți-l din nou și le veți găsi. Setările actuale sunt păstrate și rămân în această listă.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>Închide NBMODES și revino</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Fișierul de setări nu poate fi scris: nu s-a schimbat nimic.</translation>
     </message>
 </context>
 </TS>

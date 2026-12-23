@@ -22351,6 +22351,14 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
         <source>Rotator settings…</source>
         <translation>Rotatora iestatījumi…</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Besela metrika (šauri signāli)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>Iepriekšējo dienu iestatījumi…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -25798,6 +25806,10 @@ Piemērs: radio uz 144 MHz, lai parādītu 10368 MHz -&gt; nobīde -10224 MHz.</
     <message>
         <source>Time: none</source>
         <translation>Laiks: nav</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>Izsaukuma signāli virs signāliem (FT8 un FT4)</translation>
     </message>
 </context>
 <context>
@@ -39184,6 +39196,14 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>Izmanto citas programmas žurnālu «jau nostrādāts» noteikšanai: fails tiek tikai lasīts, nekas netiek kopēts.</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
+        <translation>Tikai Q65: nolasa vairāk vāju signālu ar mazu Doplera izkliedi, ja izsaukuma signāli nav iepriekš zināmi. Šādi nolasītās rindas ir atzīmētas ar (B). Patērē nedaudz vairāk CPU.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>Atgriež vienas no pēdējo 7 dienu iestatījumus.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -40366,6 +40386,14 @@ Izmaiņas tiek saglabātas, kad Iestatījumos nospiežat OK; Atcelt atstāj visu
         <source>every 30 s, only from 144 MHz up and not on QO-100</source>
         <translation>ik pēc 30 s, tikai no 144 MHz un augstāk, ne uz QO-100</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Besela metrika (šauri signāli)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>tikai Q65, katrā periodā: apmēram par 1 s vairāk, ja nekas netiek dekodēts (3 s lēnā datorā)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::notices::Strip</name>
@@ -40865,6 +40893,73 @@ Importēt: tā QSO vienu reizi tiek iekopēti NBMODES žurnālā, bez dublikāti
     <message>
         <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
         <translation>Saglabātie WAV faili tagad tiešām tiek dzēsti pēc 7 dienām. Lai tos paturētu: ☰ › Fails › Saglabāt › Paturēt saglabātos WAV failus › Mūžīgi.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>Iepriekšējo dienu iestatījumi</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES glabā iestatījumu kopiju par katru no pēdējām 7 dienām, kad tas lietots. Atgriežoties mainās radio, audio, profili un visas opcijas; žurnāls un ALL.TXT netiek aiztikti.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Diena</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Izsaukuma signāls</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Radio</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Audio ieeja</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>Izvēlētie iestatījumi atgriezīsies nākamajā NBMODES palaišanas reizē.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>Atgriezties šajā dienā…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>Paturēt pašreizējos iestatījumus</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Aizvērt</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>Pirms pēdējās atgriešanās</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>Šodien, pirmā palaišana (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>Vai atgriezties pie šiem iestatījumiem: %1?
+
+NBMODES tagad tiks aizvērts: atveriet to vēlreiz, un tie būs atpakaļ. Pašreizējie iestatījumi tiek saglabāti un paliek šajā sarakstā.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>Aizvērt NBMODES un atgriezties</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Iestatījumu failā nevar ierakstīt: nekas netika mainīts.</translation>
     </message>
 </context>
 </TS>

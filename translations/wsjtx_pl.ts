@@ -23007,6 +23007,14 @@ Dopóki plik nie wróci, dekodowanie się nie uruchomi.</translation>
         <source>Rotator settings…</source>
         <translation>Ustawienia rotora…</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, metryka Bessela (wąskie sygnały)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>Ustawienia z poprzednich dni…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -26435,6 +26443,10 @@ Przykład: radio na 144 MHz, aby wyświetlić 10368 MHz -&gt; przesunięcie -102
     <message>
         <source>Time: none</source>
         <translation>Czas: brak</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>Znaki nad sygnałami (FT8 i FT4)</translation>
     </message>
 </context>
 <context>
@@ -40032,6 +40044,14 @@ Mój sufiks = %O   Jego sufiks = %H   Cyfra rozdzielająca + mój sufiks = %SO  
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>Używa logu innego programu do śledzenia zrobionych: plik jest tylko odczytywany, nic nie jest kopiowane.</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
+        <translation>Tylko Q65: odczytuje więcej słabych sygnałów o małym rozproszeniu Dopplera, gdy znaki nie są znane z góry. Tak odczytane linie są oznaczone (B). Zużywa trochę więcej CPU.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>Przywraca ustawienia z jednego z ostatnich 7 dni.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -41214,6 +41234,14 @@ Zmiana zostanie zapisana po naciśnięciu OK w Ustawieniach; Anuluj zostawia wsz
         <source>every 30 s, only from 144 MHz up and not on QO-100</source>
         <translation>co 30 s, tylko od 144 MHz wzwyż i nie na QO-100</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, metryka Bessela (wąskie sygnały)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>tylko Q65, w każdym okresie: około 1 s więcej, gdy nic nie zostanie zdekodowane (3 s na wolnym PC)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::notices::Strip</name>
@@ -41713,6 +41741,73 @@ Zaimportuj go: jego QSO są raz kopiowane do logu NBMODES, bez duplikatów.</tra
     <message>
         <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
         <translation>Zapisane pliki WAV są teraz naprawdę usuwane po 7 dniach. Aby je zachować: ☰ › Plik › Zapis › Zachowuj zapisane pliki WAV › Na zawsze.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>Ustawienia z poprzednich dni</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES przechowuje kopię ustawień z każdego z ostatnich 7 dni, w których był używany. Powrót zmienia radio, audio, profile i wszystkie opcje; log i ALL.TXT pozostają nietknięte.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Dzień</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Znak wywoławczy</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Radio</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Wejście audio</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>Wybrane ustawienia wrócą przy następnym uruchomieniu NBMODES.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>Wróć do tego dnia…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>Zachowaj obecne ustawienia</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Zamknij</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>Przed ostatnim powrotem</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>Dzisiaj, pierwsze uruchomienie (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>Wrócić do tych ustawień: %1?
+
+NBMODES zostanie teraz zamknięty: otwórz go ponownie, a je znajdziesz. Obecne ustawienia zostaną zachowane i pozostaną na tej liście.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>Zamknij NBMODES i wróć</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Nie można zapisać pliku ustawień: niczego nie zmieniono.</translation>
     </message>
 </context>
 </TS>

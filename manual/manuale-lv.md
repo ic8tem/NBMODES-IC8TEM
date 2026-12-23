@@ -130,7 +130,7 @@ Tx1–Tx7 makro kā MSHV, arī MSK144, FT8, FT4, Q65 un JT65, ir iestatījumu ci
 ## Atmiņa datoros ar mazu RAM
 
 - **Ūdenskritums un grafiskā karte**: ar dažām grafiskajām kartēm GPU zīmētais ūdenskritums aizņēma arvien vairāk atmiņas. Tagad NBMODES to pamana, pārceļ zīmēšanu uz procesoru un paziņo par to statusa joslā. Ar **☰ › Skats › Izskats › Ūdenskrituma un spektra zīmēšana › Automātiski (GPU, ja piemērots)** tas pēc 7 dienām atkal mēģina GPU; ar **Vienmēr ar GPU** tas paliek uz GPU.
-- **Paneļu vēsture**: datoros ar 4 GB RAM vai mazāk dekodēšanas paneļi glabā pēdējās 2000 rindas (32 bitu versijā vienmēr), tāpēc garās sesijās atmiņa neaug.
+- **Paneļu vēsture**: datoros ar 4 GB RAM vai mazāk dekodēšanas paneļi glabā pēdējās 1000 rindas (līdz 1.13 bija 2000; 32 bitu versijā ar vairāk nekā 4 GB ir 2000), tāpēc garās sesijās atmiņa neaug.
 - **Ātrāks CALL3.TXT**: tas tiek nolasīts sekundes daļā, vēlā fāze netur atmiņā tā otru kopiju, un fails tiek saglabāts ne biežāk kā reizi stundā un aizverot.
 
 ## Aizvēršana, sastingšana un žurnāli

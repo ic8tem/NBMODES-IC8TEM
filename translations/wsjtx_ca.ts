@@ -22853,6 +22853,14 @@ Fins que no torni el fitxer, la descodificació no arrenca.</translation>
         <source>Rotator settings…</source>
         <translation>Configuració del rotor…</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, mètrica de Bessel (senyals estrets)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>Configuració dels dies passats…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -26338,6 +26346,10 @@ Exemple: ràdio a 144 MHz per mostrar 10368 MHz -&gt; desplaçament -10224 MHz.<
     <message>
         <source>Time: none</source>
         <translation>Hora: cap</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>Indicatius sobre els senyals (FT8 i FT4)</translation>
     </message>
 </context>
 <context>
@@ -39908,6 +39920,14 @@ El meu sufix = %O   El seu sufix = %H   Numeral separador + el meu sufix = %SO  
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>Fa servir el log d&apos;un altre programa per al ja treballat: el fitxer només es llegeix, no es copia res.</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
+        <translation>Només Q65: llegeix més senyals febles amb poc eixamplament Doppler quan els indicatius no es coneixen per endavant. Les línies llegides així porten la marca (B). Fa servir una mica més de CPU.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>Torna a la configuració d&apos;un dels darrers 7 dies.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -41090,6 +41110,14 @@ El canvi es guarda quan prems D'acord a la Configuració; Cancel·la ho deixa to
         <source>every 30 s, only from 144 MHz up and not on QO-100</source>
         <translation>cada 30 s, només a partir de 144 MHz i no a QO-100</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, mètrica de Bessel (senyals estrets)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>només Q65, a cada període: aproximadament 1 s més quan no es descodifica res (3 s en un PC lent)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::notices::Strip</name>
@@ -41589,6 +41617,73 @@ Importa&apos;l: els seus QSO es copien un sol cop al log de NBMODES, sense dupli
     <message>
         <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
         <translation>Ara els WAV desats s&apos;esborren de debò al cap de 7 dies. Per conservar-los: ☰ › Fitxer › Guardar › Conserva els fitxers WAV desats › Per sempre.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>Configuració dels dies passats</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES guarda una còpia de la configuració de cadascun dels darrers 7 dies en què s&apos;ha fet servir. En tornar enrere canvien la ràdio, l&apos;àudio, els perfils i totes les opcions; el log i ALL.TXT no es toquen.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Dia</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Indicatiu</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Ràdio</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Entrada d&apos;àudio</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>La configuració triada tornarà en el pròxim inici de NBMODES.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>Torna a aquest dia…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>Mantén la configuració actual</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Tanca</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>Abans de l&apos;última tornada enrere</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>Avui, primer inici (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>Voleu tornar a aquesta configuració: %1?
+
+NBMODES es tanca ara: torneu-lo a obrir i la trobareu. La configuració actual es conserva i continua en aquesta llista.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>Tanca NBMODES i torna enrere</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>No es pot escriure el fitxer de configuració: no s&apos;ha canviat res.</translation>
     </message>
 </context>
 </TS>

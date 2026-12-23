@@ -22478,6 +22478,14 @@ Até o arquivo voltar, a decodificação não começa.</translation>
         <source>Rotator settings…</source>
         <translation>Configurações do rotor…</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, métrica de Bessel (sinais estreitos)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>Configurações dos dias passados…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -26023,6 +26031,10 @@ Exemplo: rádio em 144 MHz para exibir 10368 MHz -&gt; desvio -10224 MHz.</trans
     <message>
         <source>Time: none</source>
         <translation>Hora: nenhuma</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>Indicativos acima dos sinais (FT8 e FT4)</translation>
     </message>
 </context>
 <context>
@@ -39510,6 +39522,14 @@ Meu sufixo = %O   Sufixo dele = %H   Numeral separador + meu sufixo = %SO   Nume
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>Usa o log de outro programa para o já trabalhado: o arquivo é apenas lido, nada é copiado.</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
+        <translation>Só Q65: lê mais sinais fracos com pouco alargamento Doppler quando os indicativos não são conhecidos de antemão. As linhas lidas assim têm a marca (B). Usa um pouco mais de CPU.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>Volta às configurações de um dos últimos 7 dias.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -40692,6 +40712,14 @@ A mudança é salva quando você aperta OK nas Configurações; Cancelar deixa t
         <source>every 30 s, only from 144 MHz up and not on QO-100</source>
         <translation>a cada 30 s, só de 144 MHz para cima e não no QO-100</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, métrica de Bessel (sinais estreitos)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>só Q65, a cada período: cerca de 1 s a mais quando nada é decodificado (3 s em um PC lento)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::notices::Strip</name>
@@ -41191,6 +41219,73 @@ Importar: os QSOs são copiados uma vez para o log do NBMODES, sem duplicatas.</
     <message>
         <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
         <translation>Agora os WAV salvos são realmente apagados depois de 7 dias. Para mantê-los: ☰ › Arquivo › Salvar › Manter os WAV salvos › Para sempre.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>Configurações dos dias passados</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>O NBMODES guarda uma cópia das configurações de cada um dos últimos 7 dias em que foi usado. Voltar atrás muda o rádio, o áudio, os perfis e todas as opções; o log e o ALL.TXT não são alterados.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Dia</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Indicativo</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Rádio</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Entrada de áudio</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>As configurações escolhidas voltam na próxima inicialização do NBMODES.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>Voltar a este dia…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>Manter as configurações atuais</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>Antes da última vez que você voltou atrás</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>Hoje, primeira inicialização (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>Voltar a estas configurações: %1?
+
+O NBMODES fecha agora: abra-o de novo e você as encontrará. As configurações atuais são guardadas e ficam nesta lista.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>Fechar o NBMODES e voltar atrás</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Não foi possível gravar o arquivo de configurações: nada foi alterado.</translation>
     </message>
 </context>
 </TS>

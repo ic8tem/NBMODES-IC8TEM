@@ -17550,6 +17550,14 @@ This cannot be undone.</source>
         <source>FT8/FT4 late phase</source>
         <translation>FT8/FT4 seint stig</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Bessel-mælikvarði (mjó merki)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>Stillingar síðustu daga…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -19993,6 +20001,10 @@ Dæmi: talstöð á 144 MHz til að sýna 10368 MHz -&gt; frávik -10224 MHz.</t
         <location filename="../widgets/widegraph.cpp" line="653"/>
         <source>Read Palette</source>
         <translation>Lesa litaspjald</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>Kallmerki fyrir ofan merkin (FT8 og FT4)</translation>
     </message>
 </context>
 <context>
@@ -27676,6 +27688,14 @@ Skrá › Stillingar › Tíðnir (smelltu hér til að opna það).</translatio
         <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
         <translation>Síðustu 20 stuttu tilkynningarnar með tíma: skráð QSO, hafnanir, villur.</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
+        <translation>Aðeins Q65: les fleiri veik merki með litla Doppler-dreifingu þegar kallmerkin eru ekki þekkt fyrir fram. Línur sem lesnar eru svona eru merktar (B). Notar aðeins meiri örgjörva.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>Fer aftur í stillingar eins af síðustu 7 dögum.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27764,6 +27784,14 @@ Skrá › Stillingar › Tíðnir (smelltu hér til að opna það).</translatio
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Halda veikum óstaðfestum AP-afkóðunum</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Bessel-mælikvarði (mjó merki)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>aðeins Q65, í hverri lotu: um 1 s lengur þegar ekkert er afkóðað (3 s á hægri tölvu)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
@@ -27803,6 +27831,73 @@ Skrá › Stillingar › Tíðnir (smelltu hér til að opna það).</translatio
     <message>
         <source>No notices yet.</source>
         <translation>Engar tilkynningar enn.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>Stillingar síðustu daga</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES geymir afrit af stillingunum fyrir hvern af síðustu 7 dögum sem það var notað. Þegar farið er til baka breytast talstöð, hljóð, snið og allir valkostir; loggurinn og ALL.TXT eru ekki snert.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Dagur</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Kallmerki</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Talstöð</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Hljóðinntak</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>Valdar stillingar taka aftur gildi við næstu ræsingu NBMODES.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>Fara aftur til þessa dags…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>Halda núverandi stillingum</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Loka</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>Áður en síðast var farið til baka</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>Í dag, fyrsta ræsing (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>Fara aftur í þessar stillingar: %1?
+
+NBMODES lokast núna: opnaðu það aftur og þá eru þær komnar. Núverandi stillingar eru geymdar og verða áfram á þessum lista.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>Loka NBMODES og fara til baka</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Ekki er hægt að skrifa í stillingaskrána: engu var breytt.</translation>
     </message>
 </context>
 </TS>

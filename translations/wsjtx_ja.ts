@@ -23512,6 +23512,14 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <source>Rotator settings…</source>
         <translation>ローテーターの設定…</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65、ベッセル・メトリック(狭い信号)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>過去の日の設定…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -26971,6 +26979,10 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <source>Time: none</source>
         <translation>時刻: なし</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>信号の上にコールサインを表示 (FT8 と FT4)</translation>
     </message>
 </context>
 <context>
@@ -40623,6 +40635,14 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>交信済みの判定に他のプログラムのログを使います: ファイルは読むだけで、何もコピーしません。</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
+        <translation>Q65 のみ: コールサインが事前に分からないとき、ドップラー広がりの小さい弱い信号をより多く読み取ります。この方法で読み取った行には (B) が付きます。CPU を少し多く使います。</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>過去 7 日間のいずれかの日の設定に戻します。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -41805,6 +41825,14 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <source>every 30 s, only from 144 MHz up and not on QO-100</source>
         <translation>30秒ごと、144 MHz以上のみ、QO-100は除く</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65、ベッセル・メトリック(狭い信号)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>Q65 のみ、毎周期: 何もデコードされないとき約 1 秒増(遅い PC では 3 秒)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::notices::Strip</name>
@@ -42304,6 +42332,73 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
         <translation>保存したWAVファイルは7日後に本当に削除されるようになりました。残すには: ☰ › ファイル › 保存 › 保存したWAVファイルの保持 › 無期限。</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>過去の日の設定</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES は、使用した直近 7 日間の各日について設定のコピーを保存します。戻すと無線機、音声、プロファイル、すべてのオプションが変わります。ログと ALL.TXT は変わりません。</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>日付</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>コールサイン</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>無線機</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>オーディオ入力</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>選んだ設定は、次回 NBMODES を起動したときに戻ります。</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>この日に戻す…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>現在の設定を維持</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>閉じる</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>前回戻す直前</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>今日、最初の起動 (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>この設定に戻しますか: %1?
+
+NBMODES は今すぐ終了します。もう一度開くと、この設定になっています。現在の設定は保存され、この一覧に残ります。</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>NBMODES を終了して戻す</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>設定ファイルに書き込めません: 何も変更されていません。</translation>
     </message>
 </context>
 </TS>

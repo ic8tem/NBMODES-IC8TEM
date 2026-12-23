@@ -22691,6 +22691,14 @@ Until the file is back, decoding does not start.</source>
         <source>Rotator settings…</source>
         <translation>Настройки поворотного устройства…</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, метрика Бесселя (узкие сигналы)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>Настройки прошлых дней…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -26154,6 +26162,10 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <source>Time: none</source>
         <translation>Время: нет</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>Позывные над сигналами (FT8 и FT4)</translation>
     </message>
 </context>
 <context>
@@ -39671,6 +39683,14 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>Использует лог другой программы для учёта сработанных: файл только читается, ничего не копируется.</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
+        <translation>Только Q65: читает больше слабых сигналов с малым доплеровским уширением, когда позывные заранее не известны. Прочитанные так строки отмечены (B). Немного больше нагружает процессор.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>Возвращает настройки одного из последних 7 дней.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -40853,6 +40873,14 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <source>every 30 s, only from 144 MHz up and not on QO-100</source>
         <translation>каждые 30 с, только от 144 МГц и выше и не на QO-100</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, метрика Бесселя (узкие сигналы)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>только Q65, в каждом периоде: примерно на 1 с больше, когда ничего не декодировано (3 с на медленном ПК)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::notices::Strip</name>
@@ -41352,6 +41380,73 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
         <translation>Сохранённые WAV теперь действительно удаляются через 7 дней. Чтобы их хранить: ☰ › Файл › Сохранить › Хранить сохранённые WAV › Всегда.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>Настройки прошлых дней</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES хранит копию настроек за каждый из последних 7 дней, когда программа использовалась. При возврате меняются радио, звук, профили и все параметры; журнал и ALL.TXT не затрагиваются.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>День</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Позывной</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Трансивер</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Аудиовход</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>Выбранные настройки вернутся при следующем запуске NBMODES.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>Вернуться к этому дню…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>Оставить текущие настройки</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Закрыть</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>Перед последним возвратом</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>Сегодня, первый запуск (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>Вернуться к этим настройкам: %1?
+
+NBMODES сейчас закроется: откройте программу снова, и они будут на месте. Текущие настройки сохраняются и остаются в этом списке.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>Закрыть NBMODES и вернуться</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Не удаётся записать файл настроек: ничего не изменено.</translation>
     </message>
 </context>
 </TS>

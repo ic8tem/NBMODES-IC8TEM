@@ -130,7 +130,7 @@ Makroi Tx1–Tx7 kao u MSHV-u, i za MSK144, FT8, FT4, Q65 i JT65, nalaze se na k
 ## Memorija na računalima s malo RAM-a
 
 - **Vodopad i grafička kartica**: s nekim grafičkim karticama vodopad koji crta GPU neprestano je zauzimao memoriju. Sada NBMODES to primijeti, prebaci crtanje na procesor i javi to u traci stanja. S **☰ › Pogled › Izgled › Iscrtavanje vodopada i spektra › Automatski (GPU ako je prikladan)** nakon 7 dana ponovno pokušava s GPU-om; s **Uvijek s GPU-om** ostaje na GPU-u.
-- **Povijest okna**: na računalima s 4 GB RAM-a ili manje okna dekodiranja čuvaju zadnjih 2000 redova (u 32-bitnoj inačici uvijek), da memorija ne raste u dugim sesijama.
+- **Povijest okna**: na računalima s 4 GB RAM-a ili manje okna dekodiranja čuvaju zadnjih 1000 redova (2000 do 1.13; u 32-bitnoj inačici s više od 4 GB ima ih 2000), da memorija ne raste u dugim sesijama.
 - **Brži CALL3.TXT**: čita se u djeliću sekunde, kasna faza ne drži njegovu drugu kopiju u memoriji, a datoteka se sprema najviše jednom na sat i pri zatvaranju.
 
 ## Zatvaranje, zamrzavanja i dnevnici

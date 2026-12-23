@@ -22670,6 +22670,14 @@ Amíg a fájl nincs meg, a dekódolás nem indul el.</translation>
         <source>Rotator settings…</source>
         <translation>Forgató beállításai…</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Bessel-metrika (keskeny jelek)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>Az elmúlt napok beállításai…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -26102,6 +26110,10 @@ Példa: a rádió 144 MHz-en, hogy 10368 MHz látsszon -&gt; eltolás -10224 MHz
     <message>
         <source>Time: none</source>
         <translation>Idő: nincs</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>Hívójelek a jelek fölött (FT8 és FT4)</translation>
     </message>
 </context>
 <context>
@@ -39624,6 +39636,14 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>Egy másik program naplóját használja a «korábban forgalmazott» jelzéshez: a fájlt csak olvassa, semmit sem másol.</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
+        <translation>Csak Q65: több gyenge, kis Doppler-szórású jelet olvas ki, ha a hívójelek előre nem ismertek. Az így kiolvasott sorok jele (B). Kicsit több CPU-t használ.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>Visszaállítja az utolsó 7 nap egyikének beállításait.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -40806,6 +40826,14 @@ A változás akkor mentődik, amikor megnyomja az OK gombot a Beállításokban;
         <source>every 30 s, only from 144 MHz up and not on QO-100</source>
         <translation>30 s-onként, csak 144 MHz-től felfelé, a QO-100-on nem</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Bessel-metrika (keskeny jelek)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>csak Q65, minden periódusban: kb. 1 másodperccel több, ha semmi sem dekódolódik (lassú PC-n 3 s)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::notices::Strip</name>
@@ -41305,6 +41333,73 @@ Importálás: a QSO-it egyszer átmásolja az NBMODES naplóba, ismétlődések 
     <message>
         <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
         <translation>A mentett WAV fájlok mostantól valóban törlődnek 7 nap után. A megtartásukhoz: ☰ › Fájl › Mentés › Mentett WAV fájlok megtartása › Örökre.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>Az elmúlt napok beállításai</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>Az NBMODES minden olyan napról megőrzi a beállítások másolatát, amikor használták, az utolsó 7 napig. A visszatérés megváltoztatja a rádiót, a hangot, a profilokat és az összes beállítást; a naplót és az ALL.TXT fájlt nem érinti.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Nap</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Hívójel</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Rádió</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Hangbemenet</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>A kiválasztott beállítások az NBMODES következő indításakor térnek vissza.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>Visszatérés ehhez a naphoz…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>A jelenlegi beállítások megtartása</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Bezárás</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>A legutóbbi visszatérés előtt</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>Ma, első indítás (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>Visszatér ezekhez a beállításokhoz: %1?
+
+Az NBMODES most bezárul: nyissa meg újra, és ott lesznek. A jelenlegi beállítások megmaradnak ebben a listában.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>Az NBMODES bezárása és visszatérés</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>A beállításfájl nem írható: semmi sem változott.</translation>
     </message>
 </context>
 </TS>

@@ -23418,6 +23418,14 @@ Until the file is back, decoding does not start.</source>
         <source>Rotator settings…</source>
         <translation>天线旋转器设置…</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65 贝塞尔度量（窄信号）</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>过去几天的设置…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -26850,6 +26858,10 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <source>Time: none</source>
         <translation>时间：无</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>在信号上方显示呼号（FT8 和 FT4）</translation>
     </message>
 </context>
 <context>
@@ -40482,6 +40494,14 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>用另一程序的日志判断是否通联过：文件只读，不复制任何内容。</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
+        <translation>仅 Q65：当事先不知道呼号时，可读出更多多普勒展宽较小的弱信号。以此方式读出的行标有 (B)。会稍多占用 CPU。</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>恢复到最近 7 天中某一天的设置。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -41664,6 +41684,14 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <source>every 30 s, only from 144 MHz up and not on QO-100</source>
         <translation>每 30 秒，仅 144 MHz 及以上且非 QO-100</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65 贝塞尔度量（窄信号）</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>仅 Q65，每个周期：没有解码到任何内容时约多 1 秒（慢速电脑上为 3 秒）</translation>
+    </message>
 </context>
 <context>
     <name>nbm::notices::Strip</name>
@@ -42163,6 +42191,73 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
         <translation>保存的 WAV 文件现在会在 7 天后真正删除。要保留请选：☰ › 文件 › 保存 › 保留已保存的 WAV 文件 › 永久。</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>过去几天的设置</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES 会为最近使用过的 7 天各保留一份设置副本。恢复后，电台、音频、配置文件和所有选项都会改变；日志和 ALL.TXT 不受影响。</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>呼号</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>电台</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>音频输入</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>所选设置将在下次启动 NBMODES 时恢复。</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>恢复到这一天…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>保留当前设置</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>上次恢复之前</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>今天，首次启动（%1）</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>要恢复到这些设置吗：%1？
+
+NBMODES 现在将关闭：重新打开后即可看到这些设置。当前设置会被保留，并仍在此列表中。</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>关闭 NBMODES 并恢复</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>无法写入设置文件：未做任何更改。</translation>
     </message>
 </context>
 </TS>

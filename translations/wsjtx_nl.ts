@@ -17550,6 +17550,14 @@ Dit kan niet ongedaan worden gemaakt.</translation>
         <source>FT8/FT4 late phase</source>
         <translation>FT8/FT4 late phase</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Bessel-metriek (smalle signalen)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>Instellingen van de afgelopen dagen…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -19993,6 +20001,10 @@ Voorbeeld: radio op 144 MHz om 10368 MHz weer te geven -&gt; offset -10224 MHz.<
         <location filename="../widgets/widegraph.cpp" line="653"/>
         <source>Read Palette</source>
         <translation>Palet lezen</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>Roepnamen boven de signalen (FT8 en FT4)</translation>
     </message>
 </context>
 <context>
@@ -27676,6 +27688,14 @@ Bestand › Instellingen › Frequenties (klik hier om het te openen).</translat
         <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
         <translation>De laatste 20 korte meldingen met hun tijd: gelogde QSO&apos;s, weigeringen, fouten.</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
+        <translation>Alleen Q65: leest meer zwakke signalen met weinig Dopplerspreiding als de roepnamen niet vooraf bekend zijn. Zo gelezen regels zijn gemarkeerd met (B). Gebruikt iets meer CPU.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>Gaat terug naar de instellingen van een van de laatste 7 dagen.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27764,6 +27784,14 @@ Bestand › Instellingen › Frequenties (klik hier om het te openen).</translat
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Zwakke onbevestigde AP-decodes vasthouden</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Bessel-metriek (smalle signalen)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>alleen Q65, elke periode: ongeveer 1 s extra als er niets wordt gedecodeerd (3 s op een trage pc)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
@@ -27803,6 +27831,73 @@ Bestand › Instellingen › Frequenties (klik hier om het te openen).</translat
     <message>
         <source>No notices yet.</source>
         <translation>Nog geen meldingen.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>Instellingen van de afgelopen dagen</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES bewaart een kopie van de instellingen voor elk van de laatste 7 dagen waarop het is gebruikt. Teruggaan verandert radio, audio, profielen en alle opties; het log en ALL.TXT blijven ongemoeid.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Dag</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Roepnaam</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Radio</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Audio-ingang</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>De gekozen instellingen zijn terug bij de volgende start van NBMODES.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>Terug naar deze dag…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>Huidige instellingen behouden</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Sluiten</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>Voor de laatste keer dat u terugging</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>Vandaag, eerste start (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>Teruggaan naar deze instellingen: %1?
+
+NBMODES wordt nu gesloten: open het opnieuw en u vindt ze terug. De huidige instellingen worden bewaard en blijven in deze lijst.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>NBMODES sluiten en teruggaan</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Het instellingenbestand kan niet worden geschreven: er is niets gewijzigd.</translation>
     </message>
 </context>
 </TS>

@@ -22469,6 +22469,14 @@ Tant que le fichier n&apos;est pas revenu, le décodage ne démarre pas.</transl
         <source>Rotator settings…</source>
         <translation>Paramètres du rotor…</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, métrique de Bessel (signaux étroits)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>Paramètres des jours passés…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -25995,6 +26003,10 @@ Exemple : radio sur 144 MHz pour afficher 10368 MHz -&gt; décalage -10224 MHz.<
     <message>
         <source>Time: none</source>
         <translation>Heure : aucune</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>Indicatifs au-dessus des signaux (FT8 et FT4)</translation>
     </message>
 </context>
 <context>
@@ -39478,6 +39490,14 @@ Mon suffixe = %O   Son suffixe = %H   Chiffre séparateur + mon suffixe = %SO   
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>Utilise le journal d&apos;un autre programme pour le déjà contacté : le fichier est seulement lu, rien n&apos;est copié.</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
+        <translation>Q65 seulement : lit davantage de signaux faibles à faible étalement Doppler quand les indicatifs ne sont pas connus à l&apos;avance. Les lignes lues ainsi portent la marque (B). Utilise un peu plus de CPU.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>Revient aux paramètres de l&apos;un des 7 derniers jours.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -40660,6 +40680,14 @@ Le changement est enregistré quand vous appuyez sur OK dans les Paramètres ; A
         <source>every 30 s, only from 144 MHz up and not on QO-100</source>
         <translation>toutes les 30 s, seulement à partir de 144 MHz et pas sur QO-100</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, métrique de Bessel (signaux étroits)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>Q65 seulement, à chaque période : environ 1 s de plus quand rien n&apos;est décodé (3 s sur un PC lent)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::notices::Strip</name>
@@ -41159,6 +41187,73 @@ L&apos;importer : ses QSO sont copiés une fois dans le journal de NBMODES, sans
     <message>
         <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
         <translation>Les WAV enregistrés sont maintenant vraiment supprimés après 7 jours. Pour les garder : ☰ › Fichier › Enregistrer › Conserver les fichiers WAV enregistrés › Toujours.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>Paramètres des jours passés</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES garde une copie des paramètres pour chacun des 7 derniers jours où il a été utilisé. Revenir en arrière change la radio, l&apos;audio, les profils et toutes les options ; le log et ALL.TXT ne sont pas touchés.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Jour</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Indicatif</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Radio</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Entrée audio</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>Les paramètres choisis seront de retour au prochain démarrage de NBMODES.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>Revenir à ce jour…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>Garder les paramètres actuels</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fermer</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>Avant le dernier retour en arrière</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>Aujourd&apos;hui, premier démarrage (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>Revenir à ces paramètres : %1 ?
+
+NBMODES se ferme maintenant : rouvrez-le et vous les retrouverez. Les paramètres actuels sont conservés et restent dans cette liste.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>Fermer NBMODES et revenir en arrière</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Impossible d&apos;écrire le fichier des paramètres : rien n&apos;a été modifié.</translation>
     </message>
 </context>
 </TS>

@@ -130,7 +130,7 @@ Makroerne Tx1–Tx7 som i MSHV, også til MSK144, FT8, FT4, Q65 og JT65, findes 
 ## Hukommelse på pc'er med lidt RAM
 
 - **Vandfald og grafikkort**: med nogle grafikkort blev vandfaldet, som GPU'en tegner, ved med at tage hukommelse. Nu opdager NBMODES det, flytter tegningen over på processoren og siger det i statuslinjen. Med **☰ › Vis › Udseende › Tegning af vandfald og spektrum › Automatisk (GPU hvis egnet)** prøver den GPU'en igen efter 7 dage; med **Altid med GPU'en** bliver den på GPU'en.
-- **Panelernes historik**: på pc'er med 4 GB RAM eller mindre beholder dekodningspanelerne de sidste 2000 linjer (i 32-bit-versionen altid), så hukommelsen ikke vokser i lange sessioner.
+- **Panelernes historik**: på pc'er med 4 GB RAM eller mindre beholder dekodningspanelerne de sidste 1000 linjer (2000 til og med 1.13; i 32-bit-versionen med mere end 4 GB er det 2000), så hukommelsen ikke vokser i lange sessioner.
 - **Hurtigere CALL3.TXT**: den læses på en brøkdel af et sekund, den sene fase holder ikke en ekstra kopi af den i hukommelsen, og filen gemmes højst én gang i timen og ved lukning.
 
 ## Lukning, hæng og logge

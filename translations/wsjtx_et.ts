@@ -22476,6 +22476,14 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
         <source>Rotator settings…</source>
         <translation>Rootori seaded…</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Besseli mõõdik (kitsad signaalid)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>Möödunud päevade seaded…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -26027,6 +26035,10 @@ Näide: raadio 144 MHz peal, et näidata 10368 MHz -&gt; nihe -10224 MHz.</trans
     <message>
         <source>Time: none</source>
         <translation>Kellaaeg: puudub</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>Kutsungid signaalide kohal (FT8 ja FT4)</translation>
     </message>
 </context>
 <context>
@@ -39492,6 +39504,14 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>Kasutab teise programmi logi «varem töötatud» jaoks: faili ainult loetakse, midagi ei kopeerita.</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
+        <translation>Ainult Q65: loeb rohkem väikese Doppleri hajumisega nõrku signaale, kui kutsungid pole ette teada. Nii loetud read on märgitud (B). Kasutab veidi rohkem protsessorit.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>Läheb tagasi ühe viimase 7 päeva seadete juurde.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -40674,6 +40694,14 @@ Muudatus salvestatakse, kui vajutad Seadetes OK; Loobu jätab kõik nii, nagu ol
         <source>every 30 s, only from 144 MHz up and not on QO-100</source>
         <translation>iga 30 s järel, ainult alates 144 MHz ja mitte QO-100 peal</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Besseli mõõdik (kitsad signaalid)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>ainult Q65, igal perioodil: umbes 1 s rohkem, kui midagi ei dekodeerita (aeglasel arvutil 3 s)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::notices::Strip</name>
@@ -41173,6 +41201,73 @@ Impordi see: selle QSO-d kopeeritakse ühe korra NBMODES-i logisse, ilma duplika
     <message>
         <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
         <translation>Salvestatud WAV-failid kustutatakse nüüd tõesti 7 päeva pärast. Nende säilitamiseks: ☰ › Fail › Salvesta › Säilita salvestatud WAV-failid › Igavesti.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>Möödunud päevade seaded</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES hoiab seadete koopiat iga viimase 7 päeva kohta, mil seda kasutati. Tagasi minnes muutuvad raadio, heli, profiilid ja kõik valikud; logi ja ALL.TXT jäävad puutumata.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Päev</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Kutsung</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Raadio</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Helisisend</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>Valitud seaded on tagasi NBMODES-i järgmisel käivitamisel.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>Mine tagasi sellele päevale…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>Jäta praegused seaded</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Sulge</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>Enne viimast tagasiminekut</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>Täna, esimene käivitus (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>Kas minna tagasi nende seadete juurde: %1?
+
+NBMODES sulgub nüüd: avage see uuesti ja leiate need eest. Praegused seaded säilitatakse ja jäävad sellesse loendisse.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>Sulge NBMODES ja mine tagasi</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Seadete faili ei saa kirjutada: midagi ei muudetud.</translation>
     </message>
 </context>
 </TS>

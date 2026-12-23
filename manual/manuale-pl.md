@@ -130,7 +130,7 @@ Makra Tx1–Tx7 jak w MSHV, także dla MSK144, FT8, FT4, Q65 i JT65, są w zakł
 ## Pamięć na komputerach z małą ilością RAM
 
 - **Wodospad i karta graficzna**: przy niektórych kartach graficznych wodospad rysowany przez GPU zajmował coraz więcej pamięci. Teraz NBMODES to zauważa, przenosi rysowanie na procesor i informuje o tym w linii stanu. Przy **☰ › Widok › Wygląd › Rysowanie wodospadu i widma › Automatycznie (GPU, jeśli odpowiedni)** po 7 dniach znowu próbuje GPU; przy **Zawsze przez GPU** zostaje na GPU.
-- **Historia paneli**: na komputerach z 4 GB RAM lub mniej panele dekodowań zachowują ostatnie 2000 linii (w wersji 32-bitowej zawsze), więc pamięć nie rośnie w długich sesjach.
+- **Historia paneli**: na komputerach z 4 GB RAM lub mniej panele dekodowań zachowują ostatnie 1000 linii (do 1.13 było 2000; w wersji 32-bitowej z ponad 4 GB jest 2000), więc pamięć nie rośnie w długich sesjach.
 - **Szybszy CALL3.TXT**: jest wczytywany w ułamku sekundy, późna faza nie trzyma w pamięci jego drugiej kopii, a plik jest zapisywany najwyżej raz na godzinę i przy zamknięciu.
 
 ## Zamykanie, zawieszenia i logi

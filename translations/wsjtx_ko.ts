@@ -17548,6 +17548,14 @@ This cannot be undone.</source>
         <source>FT8/FT4 late phase</source>
         <translation>FT8/FT4 후반 단계</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, 베셀 메트릭(좁은 신호)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>지난 날의 설정…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -19991,6 +19999,10 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <location filename="../widgets/widegraph.cpp" line="653"/>
         <source>Read Palette</source>
         <translation>팔레트 읽기</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>신호 위에 콜사인 표시(FT8 및 FT4)</translation>
     </message>
 </context>
 <context>
@@ -27672,6 +27684,14 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
         <translation>최근의 짧은 알림 20개를 시각과 함께 표시합니다: 기록된 QSO, 거부, 오류.</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
+        <translation>Q65 전용: 콜사인을 미리 알 수 없을 때 도플러 확산이 작은 약한 신호를 더 많이 읽습니다. 이렇게 읽은 줄에는 (B)가 표시됩니다. CPU를 조금 더 사용합니다.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>최근 7일 중 하루의 설정으로 돌아갑니다.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27760,6 +27780,14 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>확인되지 않은 약한 AP 디코딩 보류</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, 베셀 메트릭(좁은 신호)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>Q65 전용, 매 주기: 아무것도 디코딩되지 않으면 약 1초 추가(느린 PC에서는 3초)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
@@ -27799,6 +27827,73 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>No notices yet.</source>
         <translation>아직 알림이 없습니다.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>지난 날의 설정</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES는 사용한 최근 7일 각각에 대해 설정 사본을 보관합니다. 되돌리면 무전기, 오디오, 프로필 및 모든 옵션이 바뀌며, 로그와 ALL.TXT는 그대로입니다.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>날짜</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>콜사인</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>무전기</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>오디오 입력</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>선택한 설정은 다음에 NBMODES를 시작할 때 적용됩니다.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>이 날로 돌아가기…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>현재 설정 유지</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>닫기</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>마지막으로 되돌리기 전</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>오늘, 첫 시작(%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>이 설정으로 돌아갈까요: %1?
+
+NBMODES가 지금 종료됩니다. 다시 열면 이 설정이 적용되어 있습니다. 현재 설정은 보관되며 이 목록에 남습니다.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>NBMODES를 종료하고 되돌리기</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>설정 파일에 쓸 수 없습니다: 아무것도 변경되지 않았습니다.</translation>
     </message>
 </context>
 </TS>

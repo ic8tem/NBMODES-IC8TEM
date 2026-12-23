@@ -130,7 +130,7 @@ Makrona Tx1–Tx7 som i MSHV, även för MSK144, FT8, FT4, Q65 och JT65, finns p
 ## Minne på datorer med lite RAM
 
 - **Vattenfall och grafikkort**: med vissa grafikkort fortsatte vattenfallet som ritas av GPU:n att ta minne. Nu märker NBMODES det, flyttar ritningen till processorn och säger det i statusraden. Med **☰ › Visa › Utseende › Ritning av vattenfall och spektrum › Automatiskt (GPU om lämplig)** provar den GPU:n igen efter 7 dagar; med **Alltid med GPU:n** stannar den på GPU:n.
-- **Panelernas historik**: på datorer med 4 GB RAM eller mindre behåller avkodningspanelerna de senaste 2000 raderna (i 32-bitarsversionen alltid), så att minnet inte växer under långa sessioner.
+- **Panelernas historik**: på datorer med 4 GB RAM eller mindre behåller avkodningspanelerna de senaste 1000 raderna (2000 till och med 1.13; i 32-bitarsversionen med mer än 4 GB är det 2000), så att minnet inte växer under långa sessioner.
 - **Snabbare CALL3.TXT**: den läses på en bråkdel av en sekund, den sena fasen håller ingen extra kopia av den i minnet, och filen sparas högst en gång i timmen och vid stängning.
 
 ## Stängning, häng och loggar

@@ -17548,6 +17548,14 @@ This cannot be undone.</source>
         <source>FT8/FT4 late phase</source>
         <translation>เฟสท้ายของ FT8/FT4</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65 เมตริกเบสเซล (สัญญาณแคบ)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>การตั้งค่าของวันที่ผ่านมา…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -19991,6 +19999,10 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <location filename="../widgets/widegraph.cpp" line="653"/>
         <source>Read Palette</source>
         <translation>อ่านจานสี</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>คอลล์ไซน์เหนือสัญญาณ (FT8 และ FT4)</translation>
     </message>
 </context>
 <context>
@@ -27672,6 +27684,14 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
         <translation>การแจ้งเตือนสั้นๆ 20 รายการล่าสุดพร้อมเวลา: QSO ที่บันทึก การปฏิเสธ ข้อผิดพลาด</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
+        <translation>เฉพาะ Q65: อ่านสัญญาณอ่อนที่มีการแผ่กว้างดอปเปลอร์น้อยได้มากขึ้น เมื่อไม่ทราบคอลล์ไซน์ล่วงหน้า บรรทัดที่อ่านด้วยวิธีนี้มีเครื่องหมาย (B) ใช้ CPU เพิ่มขึ้นเล็กน้อย</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>กลับไปใช้การตั้งค่าของวันใดวันหนึ่งใน 7 วันล่าสุด</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27760,6 +27780,14 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>กักการถอดรหัส AP ที่อ่อนและยังไม่ยืนยัน</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65 เมตริกเบสเซล (สัญญาณแคบ)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>เฉพาะ Q65 ทุกคาบ: เพิ่มขึ้นประมาณ 1 วินาทีเมื่อถอดรหัสไม่ได้เลย (3 วินาทีบนพีซีที่ช้า)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
@@ -27799,6 +27827,73 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>No notices yet.</source>
         <translation>ยังไม่มีการแจ้งเตือน</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>การตั้งค่าของวันที่ผ่านมา</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES เก็บสำเนาการตั้งค่าของแต่ละวันใน 7 วันล่าสุดที่ใช้งาน การย้อนกลับจะเปลี่ยนวิทยุ เสียง โปรไฟล์ และตัวเลือกทั้งหมด ส่วนล็อกและ ALL.TXT จะไม่ถูกแตะต้อง</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>วัน</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>คอลล์ไซน์</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>วิทยุ</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>อินพุตเสียง</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>การตั้งค่าที่เลือกจะกลับมาเมื่อเริ่ม NBMODES ครั้งถัดไป</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>กลับไปยังวันที่เลือก…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>คงการตั้งค่าปัจจุบัน</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>ปิด</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>ก่อนการย้อนกลับครั้งล่าสุด</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>วันนี้ เริ่มครั้งแรก (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>กลับไปใช้การตั้งค่าเหล่านี้: %1 หรือไม่?
+
+NBMODES จะปิดตอนนี้: เปิดใหม่แล้วจะพบการตั้งค่าเหล่านั้น การตั้งค่าปัจจุบันจะถูกเก็บไว้และยังอยู่ในรายการนี้</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>ปิด NBMODES และย้อนกลับ</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>เขียนไฟล์การตั้งค่าไม่ได้: ไม่มีการเปลี่ยนแปลง</translation>
     </message>
 </context>
 </TS>

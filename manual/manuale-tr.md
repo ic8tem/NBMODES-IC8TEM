@@ -130,7 +130,7 @@ MSHV'deki gibi Tx1–Tx7 makroları, MSK144, FT8, FT4, Q65 ve JT65 için de, Aya
 ## Az RAM'li PC'lerde bellek
 
 - **Şelale ve ekran kartı**: bazı ekran kartlarında GPU'nun çizdiği şelale sürekli bellek alıyordu. Artık NBMODES bunu fark eder, çizimi işlemciye taşır ve durum çubuğunda bildirir. **☰ › Görünüm › Görünüm › Şelale ve spektrum çizimi › Otomatik (uygunsa GPU)** ile 7 gün sonra GPU'yu yeniden dener; **Her zaman GPU ile** seçeneğiyle GPU'da kalır.
-- **Panel geçmişi**: 4 GB veya daha az RAM'li PC'lerde çözüm panelleri son 2000 satırı tutar (32 bit sürümde her zaman), böylece uzun oturumlarda bellek büyümez.
+- **Panel geçmişi**: 4 GB veya daha az RAM'li PC'lerde çözüm panelleri son 1000 satırı tutar (1.13'e kadar 2000; 4 GB'den fazla RAM'li 32 bit sürümde 2000), böylece uzun oturumlarda bellek büyümez.
 - **Daha hızlı CALL3.TXT**: saniyenin bir kesrinde okunur, geç aşama bellekte ikinci bir kopyasını tutmaz ve dosya en fazla saatte bir ve kapanışta kaydedilir.
 
 ## Kapanış, donmalar ve loglar

@@ -22470,6 +22470,14 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <source>Rotator settings…</source>
         <translation>Rotor ayarları…</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Bessel ölçütü (dar sinyaller)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>Geçmiş günlerin ayarları…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -25991,6 +25999,10 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <source>Time: none</source>
         <translation>Zaman: yok</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>Sinyallerin üstünde çağrı işaretleri (FT8 ve FT4)</translation>
     </message>
 </context>
 <context>
@@ -39457,6 +39469,14 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>Daha önce çalışılanlar için başka bir programın logunu kullanır: dosya yalnızca okunur, hiçbir şey kopyalanmaz.</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
+        <translation>Yalnızca Q65: çağrı işaretleri önceden bilinmediğinde, Doppler yayılması az olan daha çok zayıf sinyali okur. Böyle okunan satırlar (B) ile işaretlenir. Biraz daha fazla CPU kullanır.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>Son 7 günden birinin ayarlarına geri döner.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -40639,6 +40659,14 @@ Değişiklik Ayarlar'da Tamam'a bastığınızda kaydedilir; İptal her şeyi ol
         <source>every 30 s, only from 144 MHz up and not on QO-100</source>
         <translation>30 sn&apos;de bir, yalnızca 144 MHz ve üstünde, QO-100&apos;de değil</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Bessel ölçütü (dar sinyaller)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>yalnızca Q65, her periyotta: hiçbir şey çözülmediğinde yaklaşık 1 sn daha fazla (yavaş bir PC&apos;de 3 sn)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::notices::Strip</name>
@@ -41138,6 +41166,73 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
         <translation>Kaydedilen WAV dosyaları artık 7 gün sonra gerçekten siliniyor. Saklamak için: ☰ › Dosya › Kaydet › Kaydedilen WAV dosyalarını sakla › Süresiz.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>Geçmiş günlerin ayarları</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES, kullanıldığı son 7 günün her biri için ayarların bir kopyasını saklar. Geri dönmek telsizi, sesi, profilleri ve tüm seçenekleri değiştirir; log ve ALL.TXT değişmez.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Gün</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Çağrı işareti</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Telsiz</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Ses girişi</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>Seçilen ayarlar NBMODES&apos;in bir sonraki başlatılışında geri gelir.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>Bu güne geri dön…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>Şimdiki ayarları koru</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Kapat</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>Son geri dönüşten önce</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>Bugün, ilk başlatma (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>Bu ayarlara geri dönülsün mü: %1?
+
+NBMODES şimdi kapanıyor: yeniden açtığınızda bunları bulacaksınız. Şimdiki ayarlar saklanır ve bu listede kalır.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>NBMODES&apos;i kapat ve geri dön</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Ayar dosyası yazılamıyor: hiçbir şey değiştirilmedi.</translation>
     </message>
 </context>
 </TS>

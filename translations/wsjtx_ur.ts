@@ -17550,6 +17550,14 @@ This cannot be undone.</source>
         <source>FT8/FT4 late phase</source>
         <translation>FT8/FT4 دیر کا مرحلہ</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65، بیسل میٹرک (تنگ سگنل)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>پچھلے دنوں کی ترتیبات…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -19993,6 +20001,10 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <location filename="../widgets/widegraph.cpp" line="653"/>
         <source>Read Palette</source>
         <translation>پیلیٹ پڑھیں</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>سگنلز کے اوپر کال سائن (FT8 اور FT4)</translation>
     </message>
 </context>
 <context>
@@ -27676,6 +27688,14 @@ File › Settings › Frequencies سے آتی ہے (اسے کھولنے کے ل�
         <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
         <translation>آخری 20 مختصر اطلاعات، وقت کے ساتھ: لاگ کیے گئے QSO، انکار، خرابیاں۔</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
+        <translation>صرف Q65: جب کال سائن پہلے سے معلوم نہ ہوں تو کم ڈوپلر پھیلاؤ والے زیادہ کمزور سگنل پڑھتا ہے۔ اس طرح پڑھی گئی سطروں پر (B) کا نشان ہوتا ہے۔ CPU کا استعمال تھوڑا زیادہ ہوتا ہے۔</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>پچھلے 7 دنوں میں سے کسی ایک دن کی ترتیبات پر واپس جاتا ہے۔</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27764,6 +27784,14 @@ File › Settings › Frequencies سے آتی ہے (اسے کھولنے کے ل�
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>کمزور غیر مصدقہ AP ڈی کوڈز روکیں</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65، بیسل میٹرک (تنگ سگنل)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>صرف Q65، ہر دورانیے میں: کچھ ڈیکوڈ نہ ہونے پر تقریباً 1 سیکنڈ زیادہ (سست PC پر 3 سیکنڈ)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
@@ -27803,6 +27831,73 @@ File › Settings › Frequencies سے آتی ہے (اسے کھولنے کے ل�
     <message>
         <source>No notices yet.</source>
         <translation>ابھی کوئی اطلاع نہیں۔</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>پچھلے دنوں کی ترتیبات</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES استعمال کے پچھلے 7 دنوں میں سے ہر دن کی ترتیبات کی ایک نقل رکھتا ہے۔ واپس جانے سے ریڈیو، آڈیو، پروفائلز اور تمام اختیارات بدل جاتے ہیں؛ لاگ اور ALL.TXT نہیں بدلتے۔</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>دن</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>کال سائن</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>ریڈیو</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>آڈیو ان پٹ</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>منتخب ترتیبات NBMODES کے اگلے آغاز پر واپس آ جائیں گی۔</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>اس دن پر واپس جائیں…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>موجودہ ترتیبات رکھیں</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>بند کریں</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>پچھلی واپسی سے پہلے</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>آج، پہلا آغاز (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>ان ترتیبات پر واپس جائیں: %1؟
+
+NBMODES ابھی بند ہو رہا ہے: اسے دوبارہ کھولیں تو وہ مل جائیں گی۔ موجودہ ترتیبات محفوظ رہتی ہیں اور اس فہرست میں رہتی ہیں۔</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>NBMODES بند کریں اور واپس جائیں</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>ترتیبات کی فائل لکھی نہیں جا سکتی: کچھ نہیں بدلا۔</translation>
     </message>
 </context>
 </TS>

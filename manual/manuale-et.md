@@ -130,7 +130,7 @@ Tx1–Tx7 makrod nagu MSHV-s, ka MSK144, FT8, FT4, Q65 ja JT65 jaoks, on seadete
 ## Mälu vähese RAM-iga arvutitel
 
 - **Juga ja graafikakaart**: mõne graafikakaardiga võttis GPU joonistatud juga järjest rohkem mälu. Nüüd NBMODES märkab seda, viib joonistamise protsessorile ja ütleb seda olekureal. Valikuga **☰ › Vaade › Välimus › Joa ja spektri joonistamine › Automaatne (GPU, kui sobib)** proovib see 7 päeva pärast uuesti GPU-d; valikuga **Alati GPU-ga** jääb see GPU-le.
-- **Paneelide ajalugu**: 4 GB või väiksema RAM-iga arvutitel hoiavad dekodeeringupaneelid viimast 2000 rida (32-bitises versioonis alati), nii et pikkadel seanssidel mälu ei kasva.
+- **Paneelide ajalugu**: 4 GB või väiksema RAM-iga arvutitel hoiavad dekodeeringupaneelid viimast 1000 rida (kuni 1.13 oli 2000; 32-bitises versioonis rohkem kui 4 GB mäluga on 2000), nii et pikkadel seanssidel mälu ei kasva.
 - **Kiirem CALL3.TXT**: see loetakse sisse sekundi murdosaga, hiline faas ei hoia sellest mälus teist koopiat ja fail salvestatakse kõige rohkem kord tunnis ning sulgemisel.
 
 ## Sulgemine, hangumised ja logid

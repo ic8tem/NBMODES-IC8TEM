@@ -17550,6 +17550,14 @@ This cannot be undone.</source>
         <source>FT8/FT4 late phase</source>
         <translation>Όψιμη φάση FT8/FT4</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, μετρική Bessel (στενά σήματα)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>Ρυθμίσεις των προηγούμενων ημερών…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -19993,6 +20001,10 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <location filename="../widgets/widegraph.cpp" line="653"/>
         <source>Read Palette</source>
         <translation>Ανάγνωση παλέτας</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>Σήματα κλήσης πάνω από τα σήματα (FT8 και FT4)</translation>
     </message>
 </context>
 <context>
@@ -27676,6 +27688,14 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
         <translation>Οι τελευταίες 20 σύντομες ειδοποιήσεις με την ώρα τους: καταγεγραμμένα QSO, απορρίψεις, σφάλματα.</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
+        <translation>Μόνο Q65: διαβάζει περισσότερα ασθενή σήματα με μικρή διεύρυνση Doppler όταν τα σήματα κλήσης δεν είναι γνωστά εκ των προτέρων. Οι γραμμές που διαβάζονται έτσι σημειώνονται με (B). Χρησιμοποιεί λίγο περισσότερη CPU.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>Επιστρέφει στις ρυθμίσεις μιας από τις τελευταίες 7 ημέρες.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27764,6 +27784,14 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Κράτημα των ασθενών μη επιβεβαιωμένων αποκωδικοποιήσεων AP</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, μετρική Bessel (στενά σήματα)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>μόνο Q65, σε κάθε περίοδο: περίπου 1 s παραπάνω όταν δεν αποκωδικοποιείται τίποτα (3 s σε αργό PC)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
@@ -27803,6 +27831,73 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>No notices yet.</source>
         <translation>Καμία ειδοποίηση ακόμη.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>Ρυθμίσεις των προηγούμενων ημερών</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>Το NBMODES κρατά ένα αντίγραφο των ρυθμίσεων για καθεμία από τις τελευταίες 7 ημέρες που χρησιμοποιήθηκε. Η επιστροφή αλλάζει ραδιόφωνο, ήχο, προφίλ και όλες τις επιλογές· το log και το ALL.TXT δεν αλλάζουν.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Ημέρα</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Σήμα κλήσης</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Ραδιόφωνο</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Είσοδος ήχου</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>Οι επιλεγμένες ρυθμίσεις θα επανέλθουν στην επόμενη εκκίνηση του NBMODES.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>Επιστροφή σε αυτή την ημέρα…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>Διατήρηση των τρεχουσών ρυθμίσεων</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Κλείσιμο</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>Πριν από την τελευταία επιστροφή</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>Σήμερα, πρώτη εκκίνηση (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>Επιστροφή σε αυτές τις ρυθμίσεις: %1;
+
+Το NBMODES κλείνει τώρα: ανοίξτε το ξανά και θα τις βρείτε. Οι τρέχουσες ρυθμίσεις διατηρούνται και μένουν σε αυτή τη λίστα.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>Κλείσιμο του NBMODES και επιστροφή</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Δεν είναι δυνατή η εγγραφή του αρχείου ρυθμίσεων: δεν άλλαξε τίποτα.</translation>
     </message>
 </context>
 </TS>

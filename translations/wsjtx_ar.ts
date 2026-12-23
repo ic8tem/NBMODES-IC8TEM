@@ -17558,6 +17558,14 @@ This cannot be undone.</source>
         <source>FT8/FT4 late phase</source>
         <translation>مرحلة FT8/FT4 المتأخرة</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65، مقياس بيسل (إشارات ضيقة)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>إعدادات الأيام الماضية…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -20001,6 +20009,10 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <location filename="../widgets/widegraph.cpp" line="653"/>
         <source>Read Palette</source>
         <translation>قراءة لوحة الألوان</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>النداءات فوق الإشارات (FT8 وFT4)</translation>
     </message>
 </context>
 <context>
@@ -27692,6 +27704,14 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
         <translation>آخر 20 تنبيهاً قصيراً مع وقتها: اتصالات QSO المسجلة، حالات الرفض، الأخطاء.</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
+        <translation>Q65 فقط: يقرأ المزيد من الإشارات الضعيفة ذات انتشار دوبلر الصغير عندما لا تكون النداءات معروفة مسبقًا. الأسطر المقروءة بهذه الطريقة تحمل العلامة (B). يستهلك قدرًا أكبر قليلًا من المعالج.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>يعود إلى إعدادات أحد الأيام السبعة الأخيرة.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27780,6 +27800,14 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>حجز فكوك ترميز AP الضعيفة غير المؤكدة</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65، مقياس بيسل (إشارات ضيقة)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>Q65 فقط، في كل فترة: نحو ثانية واحدة إضافية عندما لا يُفك أي شيء (3 ثوانٍ على حاسوب بطيء)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
@@ -27819,6 +27847,73 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>No notices yet.</source>
         <translation>لا توجد تنبيهات بعد.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>إعدادات الأيام الماضية</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>يحتفظ NBMODES بنسخة من الإعدادات لكل يوم من آخر 7 أيام استُخدم فيها. الرجوع يغيّر الراديو والصوت والملفات الشخصية وجميع الخيارات؛ أما السجل وALL.TXT فلا يتغيران.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>اليوم</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>النداء</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>الراديو</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>دخل الصوت</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>ستعود الإعدادات المختارة عند التشغيل التالي لـ NBMODES.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>العودة إلى هذا اليوم…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>الاحتفاظ بالإعدادات الحالية</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>إغلاق</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>قبل آخر رجوع</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>اليوم، أول تشغيل (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>هل تريد العودة إلى هذه الإعدادات: %1؟
+
+سيُغلق NBMODES الآن: افتحه من جديد وستجدها. تُحفظ الإعدادات الحالية وتبقى في هذه القائمة.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>إغلاق NBMODES والرجوع</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>لا يمكن الكتابة في ملف الإعدادات: لم يتغير شيء.</translation>
     </message>
 </context>
 </TS>

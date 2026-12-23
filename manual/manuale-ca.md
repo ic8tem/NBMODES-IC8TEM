@@ -130,7 +130,7 @@ Les macros Tx1–Tx7 com a MSHV, també per a MSK144, FT8, FT4, Q65 i JT65, són
 ## Memòria en PC amb poca RAM
 
 - **Cascada i targeta gràfica**: amb algunes targetes gràfiques, la cascada dibuixada per la GPU anava ocupant cada cop més memòria. Ara NBMODES se n'adona, passa el dibuix al processador i ho indica a la barra d'estat. Amb **☰ › Visualitza › Aparença › Dibuix de la cascada i l'espectre › Automàtic (GPU si és adequada)** torna a provar la GPU al cap de 7 dies; amb **Sempre amb la GPU** es queda a la GPU.
-- **Historial dels panells**: als PC amb 4 GB de RAM o menys els panells de descodificacions guarden les darreres 2000 línies (a la versió de 32 bits sempre), perquè la memòria no creixi en les sessions llargues.
+- **Historial dels panells**: als PC amb 4 GB de RAM o menys els panells de descodificacions guarden les darreres 1000 línies (2000 fins a la 1.13; a la versió de 32 bits amb més de 4 GB en són 2000), perquè la memòria no creixi en les sessions llargues.
 - **CALL3.TXT més ràpid**: es llegeix en una fracció de segon, la fase tardana no en guarda una segona còpia a la memòria, i el fitxer es desa com a màxim un cop per hora i en tancar.
 
 ## Tancament, bloquejos i registres
