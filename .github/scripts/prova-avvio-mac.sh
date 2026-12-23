@@ -250,8 +250,12 @@ giro () {
     if vivo "$pid"; then
       errore "prova $n: non si chiude entro $ATTESA_CHIUSURA s (pile dei thread in $n-pile-chiusura.txt)"
       pile "$pid" "$n-pile-chiusura.txt"
-      diagnosi "prova $n" "$n-pile-chiusura.txt" "$pid"
       foto "$n-non-si-chiude"
+      diagnosi "prova $n" "$n-pile-chiusura.txt" "$pid"
+      # che cosa c'e' scritto a video: la finestrella che ferma l'uscita si riconosce dal suo testo
+      in_nota "prova $n finestre prima della chiusura" < "$RISULTATI/$n-finestre.txt"
+      "$AIUTO" testo "$RISULTATI/$n-finestra.png" 2>&1 | head -n 90 | in_nota "prova $n testo a video prima"
+      "$AIUTO" testo "$RISULTATI/$n-non-si-chiude.png" 2>&1 | head -n 90 | in_nota "prova $n testo a video dopo"
       uccidi "$pid"
       return
     fi

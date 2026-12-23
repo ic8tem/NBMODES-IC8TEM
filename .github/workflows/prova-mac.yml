@@ -1,0 +1,44 @@
+# IC8TEM-Claude (23/12, voce 733 seguito): prova di avvio corta sul Mac, senza compilare. Prende i .dmg gia' fatti da una run di
+# «NBMODES-IC8TEM macOS» e lancia prova-avvio-mac.sh: pochi minuti invece di un'ora. Parte solo col push sul ramo prova-mac.
+name: Prova avvio Mac
+
+on:
+  push:
+    branches: [prova-mac]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  avvio:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            runner: macos-15
+          - arch: x86_64
+            runner: macos-15-intel
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: nbmodes-ic8tem-macos-${{ matrix.arch }}
+          path: out
+          # run dei pacchetti da provare: quella della 1.13.0
+          run-id: 51281707020
+          github-token: ${{ github.token }}
+      - name: Prova di avvio
+        timeout-minutes: 15
+        run: |
+          dmg="$(find out -name '*.dmg' | head -n 1)"
+          bash .github/scripts/prova-avvio-mac.sh "$dmg" "${RUNNER_TEMP}/avvio"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: avvio-corto-${{ matrix.arch }}
+          path: ${{ runner.temp }}/avvio
+          if-no-files-found: ignore

@@ -1,9 +1,11 @@
 // IC8TEM-Claude (22/12, voce 604): aiuto di prova-avvio-mac.sh, compilato li' con swiftc.
 //   aiuto finestre <pid>   una riga per ogni finestra a video di quel processo: livello larghezza altezza titolo
+//   aiuto testo <png>      il testo che si legge in una foto, una riga per volta (per le note pubbliche della run)
 //   aiuto chiudi <pid>     chiede al programma di uscire, come Cmd+Q o «Esci» dal Dock
 // Nessun permesso di macOS da concedere: livello e misure delle finestre si leggono sempre (solo il titolo vuole la
 // registrazione dello schermo) e l'uscita passa da NSRunningApplication, non da un comando AppleScript.
 import AppKit
+import Vision
 
 func fail (_ text: String, _ code: Int32) -> Never {
   FileHandle.standardError.write ((text + "\n").data (using: .utf8)!)
@@ -11,6 +13,18 @@ func fail (_ text: String, _ code: Int32) -> Never {
 }
 
 let arguments = CommandLine.arguments
+if arguments.count == 3, arguments[1] == "testo" {
+  guard let image = NSImage (contentsOfFile: arguments[2]),
+        let picture = image.cgImage (forProposedRect: nil, context: nil, hints: nil) else { fail ("foto non leggibile", 3) }
+  let request = VNRecognizeTextRequest ()
+  request.recognitionLevel = .accurate
+  do { try VNImageRequestHandler (cgImage: picture, options: [:]).perform ([request]) } catch { fail ("testo non letto: \(error)", 3) }
+  for line in request.results ?? [] {
+    if let best = line.topCandidates (1).first { print (best.string) }
+  }
+  exit (0)
+}
+
 guard arguments.count == 3, let pid = Int32 (arguments[2]) else {
   fail ("uso: aiuto finestre|chiudi <pid>", 2)
 }
