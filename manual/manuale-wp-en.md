@@ -52,7 +52,7 @@ The button exists only in the modes with automatic answer to CQ: **FT8, FT4, FST
 
 ![Normal view, right after the choice: W&P (green) next to Hunt W&P+ and its ⚙; W&P took the CQ of F5RXL from the WSJT-X sample file, Tx1 is ready and Enable Tx is red. Taken in test mode, without transmitting (Italian interface).](wp-img/wp-scelto-normale.png){width=640}
 
-![The ☰ menu up to 1.10.0: at the top Multi Answer, Hunt W&P+, Wait and Pounce, Answer to CQ (CQ:), «answer everyone» and Locators and DXCC… (Italian interface). Since 1.11.0 these items are in the Automation submenu.](wp-img/wp-menu.png){width=420}
+![The ☰ › Automation submenu: Multi Answer, Hunt W&P+, Wait and Pounce, Answer to CQ (CQ:), «answer everyone» and Locators and DXCC… (Italian interface).](wp-img/wp-menu.png){width=420}
 
 ![JTDX view: W&P and DXCC… to the right of SkipTx1; higher up the Wanted box (Hunt W&P+) and AutoTX; on the left 1 QSO and Ans. B4 (Italian interface).](wp-img/wp-vista-jtdx.png){width=640}
 
@@ -66,7 +66,7 @@ The button exists only in the modes with automatic answer to CQ: **FT8, FT4, FST
 6. If the DX **answers you**, the QSO goes on with the normal auto-sequence, up to the log.
 7. If the DX **does not answer**, after about **6.2 periods** (in FT8 about 93 seconds, i.e. 3 or 4 calls: the wait starts when the CQ has been decoded, and a transmission already started still ends normally) Enable Tx turns itself off. The watchdog, or **Repeats without answer** if shorter, can stop it earlier.
 
-![Compact view with W&P armed: W&P button green at the top right, Enable Tx orange (Italian interface).](wp-img/wp-armato-compatta.png){width=520}
+![Compact view: W&P button green at the top right; W&P took the CQ of F5RXL and Enable Tx is red (Italian interface).](wp-img/wp-armato-compatta.png){width=520}
 
 W&P is **single-shot**: it answers one CQ and then turns off. To wait for the next one, press **W&P** again (with Enable Tx off).
 

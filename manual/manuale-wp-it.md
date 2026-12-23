@@ -52,7 +52,7 @@ Il pulsante c'è solo nei modi con la risposta automatica al CQ: **FT8, FT4, FST
 
 ![Vista normale, subito dopo la scelta: W&P (verde) accanto a Caccia W&P+ e al suo ⚙; il W&P ha preso il CQ di F5RXL dal file di esempio di WSJT-X, Tx1 è pronto e Abilita TX è rossa. Prova in modalità di prova, senza trasmettere.](wp-img/wp-scelto-normale.png){width=640}
 
-![Il menu ☰ fino alla 1.10.0: in alto Multi Answer, Caccia W&P+, Wait and Pounce, Risposta ai CQ (CQ:), «rispondi a tutti» e Locatori e DXCC…. Dalla 1.11.0 queste voci stanno nel sottomenu Automatismi.](wp-img/wp-menu.png){width=420}
+![Il sottomenu ☰ › Automatismi: Multi Answer, Caccia W&P+, Wait and Pounce, Risposta ai CQ (CQ:), «rispondi a tutti» e Locatori e DXCC….](wp-img/wp-menu.png){width=420}
 
 ![Vista JTDX: W&P e DXCC… a destra di SkipTx1; più su la casella Ricercati (Caccia W&P+) e AutoTX; a sinistra 1 QSO e Risp. B4.](wp-img/wp-vista-jtdx.png){width=640}
 
@@ -66,7 +66,7 @@ Il pulsante c'è solo nei modi con la risposta automatica al CQ: **FT8, FT4, FST
 6. Se il DX **ti risponde**, il QSO va avanti con l'auto-sequenza normale, fino al log.
 7. Se il DX **non ti risponde**, dopo circa **6,2 periodi** (in FT8 circa 93 secondi, cioè 3 o 4 chiamate: l'attesa parte a fine decodifica del CQ e una TX già partita finisce comunque) Abilita TX si spegne da sola. Prima può fermarla il watchdog, o le **Ripetizioni senza risposta** se sono più brevi.
 
-![Vista compatta con il W&P armato: pulsante W&P verde in alto a destra, Abilita TX arancione.](wp-img/wp-armato-compatta.png){width=520}
+![Vista compatta: pulsante W&P verde in alto a destra; il W&P ha preso il CQ di F5RXL e Abilita TX è rossa.](wp-img/wp-armato-compatta.png){width=520}
 
 Il W&P è **a colpo singolo**: risponde a un CQ e poi si spegne. Per aspettare il prossimo, premi di nuovo **W&P** (con Abilita TX spenta).
 
