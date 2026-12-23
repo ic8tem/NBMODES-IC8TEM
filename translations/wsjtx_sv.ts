@@ -2876,6 +2876,502 @@ Aldrig under en sändning, efter ett CAT-fel eller en krasch, eller medan NBMODE
         <source>FSK441: 2nd decoder (N)</source>
         <translation>FSK441: 2:a avkodare (N)</translation>
     </message>
+    <message>
+        <source>closing the previous connection</source>
+        <translation>stänger den tidigare anslutningen</translation>
+    </message>
+    <message>
+        <source>opening the port</source>
+        <translation>öppnar porten</translation>
+    </message>
+    <message>
+        <source>connecting to the program or network</source>
+        <translation>ansluter till programmet eller nätverket</translation>
+    </message>
+    <message>
+        <source>waiting for the answer</source>
+        <translation>väntar på svar</translation>
+    </message>
+    <message>
+        <source>reading the VFOs</source>
+        <translation>läser VFO:erna</translation>
+    </message>
+    <message>
+        <source>checking the frequency step</source>
+        <translation>kontrollerar frekvenssteget</translation>
+    </message>
+    <message>
+        <source>starting the audio</source>
+        <translation>startar ljudet</translation>
+    </message>
+    <message>
+        <source>reading the radio</source>
+        <translation>läser radion</translation>
+    </message>
+    <message>
+        <source>Connecting to the radio: %1 (%2 s)</source>
+        <translation>Ansluter till radion: %1 (%2 s)</translation>
+    </message>
+    <message>
+        <source>Radio connected in %1 s (longest step: %2, %3 s)</source>
+        <translation>Radion ansluten på %1 s (längsta steg: %2, %3 s)</translation>
+    </message>
+    <message>
+        <source>Enable JTTY (experimental)</source>
+        <translation>Aktivera JTTY (experimentellt)</translation>
+    </message>
+    <message>
+        <source>The radio has not given its frequency yet: wait for Test CAT to turn green, or choose a band in the main window, then press Test PTT again.</source>
+        <translation>Radion har inte lämnat sin frekvens ännu: vänta tills Testa CAT blir grön, eller välj ett band i huvudfönstret, och tryck sedan på Testa PTT igen.</translation>
+    </message>
+    <message>
+        <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on here or in Tools.</source>
+        <translation>Program som talar TCI (loggprogram, paneler, skimmers) ansluter hit: de får RX-ljudet och CAT-status (frekvens, trafiksätt, split, TX) och kan, om det tillåts, ställa in frekvensen. Sändning och trafiksätt stannar hos NBMODES. Servern slås på här eller under Verktyg.</translation>
+    </message>
+    <message>
+        <source>Lower Vol TX when the radio&apos;s ALC works</source>
+        <translation>Sänk Vol TX när radions ALC arbetar</translation>
+    </message>
+    <message>
+        <source>If the radio reports the ALC (CAT or TCI) and it works during TX, NBMODES lowers Vol TX by itself: cleaner signal. Same choice as Tools › TX power and SWR.</source>
+        <translation>Om radion rapporterar ALC (CAT eller TCI) och den arbetar under TX sänker NBMODES själv Vol TX: renare signal. Samma val som Verktyg › TX-effekt och SVF.</translation>
+    </message>
+    <message>
+        <source>Warn if ALC stays over half scale</source>
+        <translation>Varna om ALC ligger över halva skalan</translation>
+    </message>
+    <message>
+        <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
+        <translation>Om radions ALC under TX ligger över 50% i 3 sekunder varnar statusraden en gång per sändning: sänk Vol TX (digitala trafiksätt ska inte använda ALC). Kräver effekt och SVF från CAT</translation>
+    </message>
+    <message>
+        <source>Warn if power drops under half</source>
+        <translation>Varna om effekten sjunker under hälften</translation>
+    </message>
+    <message>
+        <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
+        <translation>Om effekten som läses från radion under TX ligger under hälften av förra sändningen på det här bandet i 3 sekunder varnar statusraden en gång: kontrollera antenn, slutsteg och kablar</translation>
+    </message>
+    <message>
+        <source>TX limits per band</source>
+        <translation>TX-gränser per band</translation>
+    </message>
+    <message>
+        <source>NBMODES warns before transmitting outside these limits. Default: the whole band (ADIF). Narrow them to your licence; «Band default» goes back to the whole band.</source>
+        <translation>NBMODES varnar innan det sänder utanför dessa gränser. Standard: hela bandet (ADIF). Begränsa dem till ditt certifikat; «Bandets standard» återgår till hela bandet.</translation>
+    </message>
+    <message>
+        <source>Band default</source>
+        <translation>Bandets standard</translation>
+    </message>
+    <message>
+        <source>Band:</source>
+        <translation>Band:</translation>
+    </message>
+    <message>
+        <source>from</source>
+        <translation>från</translation>
+    </message>
+    <message>
+        <source>to</source>
+        <translation>till</translation>
+    </message>
+    <message>
+        <source>FSK441 and JT6M: CW ID with the 73, even with «CW ID after 73» off</source>
+        <translation>FSK441 och JT6M: CW ID med 73, även med «CW ID after 73» avstängt</translation>
+    </message>
+    <message>
+        <source>In FSK441 and JT6M the 73 message carries your call in CW in the last seconds of the period. On by default; off = only if «CW ID after 73» is ticked</source>
+        <translation>I FSK441 och JT6M bär 73-meddelandet din anropssignal i CW under periodens sista sekunder. På som standard; av = endast om «CW ID after 73» är ikryssat</translation>
+    </message>
+    <message>
+        <source>RX frequency follows the DX if it moves (FT8, FT4, Q65)</source>
+        <translation>RX-frekvensen följer DX-stationen om den flyttar sig (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>If the station in DX Call transmits far from the RX frequency, the RX frequency moves to it and its line goes to the right window. The TX frequency does not change</source>
+        <translation>Om stationen i DX-anrop sänder långt från RX-frekvensen flyttar RX-frekvensen till den och dess rad hamnar i högra fönstret. TX-frekvensen ändras inte</translation>
+    </message>
+    <message>
+        <source>FSK441 random: QSY between 144.360 and 144.370</source>
+        <translation>FSK441 random: QSY mellan 144,360 och 144,370</translation>
+    </message>
+    <message>
+        <source>Entering FSK441 from MSK144 on 144.360 the radio goes to 144.370, and back to 144.360 when you return to MSK144. A different frequency (a sked) is never touched</source>
+        <translation>När du går till FSK441 från MSK144 på 144,360 går radion till 144,370, och tillbaka till 144,360 när du återgår till MSK144. En annan frekvens (en sked) rörs aldrig</translation>
+    </message>
+    <message>
+        <source>Block TX if another instance is transmitting</source>
+        <translation>Blockera TX om en annan instans sänder</translation>
+    </message>
+    <message>
+        <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Same choice as Tools › Lock TX between instances</source>
+        <translation>För två eller flera NBMODES-instanser (startade med --rig-name) som delar antenn, slutsteg eller band: en instans börjar aldrig sända medan en annan instans i samma låsgrupp sänder. Samma val som Verktyg › Lås TX mellan instanser</translation>
+    </message>
+    <message>
+        <source>Only the instances with the same group block each other (capitals and spaces at the ends do not count)</source>
+        <translation>Endast instanser med samma grupp blockerar varandra (versaler och mellanslag i ändarna räknas inte)</translation>
+    </message>
+    <message>
+        <source>Lock group:</source>
+        <translation>Låsgrupp:</translation>
+    </message>
+    <message>
+        <source>Send 73 after RR73</source>
+        <translation>Sänd 73 efter RR73</translation>
+    </message>
+    <message>
+        <source>FT8/FT4/FT2 auto-sequence: after your RR73 send also a 73 (as WSJT-X). Off: the QSO ends with RR73. Same choice as Accessories › FT8/FT4 in the menu</source>
+        <translation>FT8/FT4/FT2-autosekvens: sänd även 73 efter ditt RR73 (som WSJT-X). Av: QSO:t slutar med RR73. Samma val som Tillbehör › FT8/FT4 i menyn</translation>
+    </message>
+    <message>
+        <source>End of the QSO (FT8, FT4, FT2)</source>
+        <translation>Avslutning av QSO (FT8, FT4, FT2)</translation>
+    </message>
+    <message>
+        <source>TCI server on</source>
+        <translation>TCI-server på</translation>
+    </message>
+    <message>
+        <source>The same switch as Tools › Servers for other programs. If the port is busy the server stays off and the main window says so</source>
+        <translation>Samma omkopplare som Verktyg › Servrar för andra program. Om porten är upptagen förblir servern avstängd och huvudfönstret säger det</translation>
+    </message>
+    <message>
+        <source>Other servers for other programs</source>
+        <translation>Andra servrar för andra program</translation>
+    </message>
+    <message>
+        <source>rigctld server (Hamlib NET rigctl), port</source>
+        <translation>rigctld-server (Hamlib NET rigctl), port</translation>
+    </message>
+    <message>
+        <source>Loggers and other programs use Hamlib model 2 (NET rigctl) on 127.0.0.1: they read and set NBMODES&apos; frequency without opening the radio&apos;s CAT port. PTT stays with NBMODES.</source>
+        <translation>Loggprogram och andra program använder Hamlib-modell 2 (NET rigctl) på 127.0.0.1: de läser och ändrar NBMODES frekvens utan att öppna radions CAT-port. PTT stannar hos NBMODES.</translation>
+    </message>
+    <message>
+        <source>A new port takes effect at the next start of NBMODES</source>
+        <translation>En ny port gäller från nästa start av NBMODES</translation>
+    </message>
+    <message>
+        <source>(new port: at the next start)</source>
+        <translation>(ny port: vid nästa start)</translation>
+    </message>
+    <message>
+        <source>DX cluster server (telnet), port</source>
+        <translation>DX cluster-server (telnet), port</translation>
+    </message>
+    <message>
+        <source>Telnet DX cluster server: «DX de» spots of the stations decoded here and by the radio, for N1MM+, DXLog, Log4OM… (connect the logger to 127.0.0.1 and this port). The same station on the same band is spotted at most every 5 minutes</source>
+        <translation>Telnetserver för DX cluster: «DX de»-spottar av stationer som avkodats här och av radion, för N1MM+, DXLog, Log4OM… (anslut loggprogrammet till 127.0.0.1 och den här porten). Samma station på samma band spottas högst var 5:e minut</translation>
+    </message>
+    <message>
+        <source>also from the network</source>
+        <translation>även från nätverket</translation>
+    </message>
+    <message>
+        <source>Also other computers of the local network can connect (Windows may ask to allow it in the firewall)</source>
+        <translation>Även andra datorer i det lokala nätverket kan ansluta (Windows kan be att få tillåta det i brandväggen)</translation>
+    </message>
+    <message>
+        <source>Warn when calling a station already worked (band and mode)</source>
+        <translation>Varna vid anrop av en redan körd station (band och trafiksätt)</translation>
+    </message>
+    <message>
+        <source>After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual</source>
+        <translation>Efter dubbelklick på en avkodning visar statusraden om anropssignalen redan finns i loggen på det här bandet och trafiksättet. Endast en varning: anropet fortsätter som vanligt</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>Daglig kopia av loggen (senaste 14 dagarna)</translation>
+    </message>
+    <message>
+        <source>Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)</source>
+        <translation>Varje dag, och sedan varje timme, kopieras ADIF-loggen och wsjtx.log till mappen log-copies (en mapp per dag, de senaste 14 sparas)</translation>
+    </message>
+    <message>
+        <source>Log upload (QRZ, Club Log)</source>
+        <translation>Uppladdning av logg (QRZ, Club Log)</translation>
+    </message>
+    <message>
+        <source>Upload each QSO to QRZ Logbook</source>
+        <translation>Ladda upp varje QSO till QRZ Logbook</translation>
+    </message>
+    <message>
+        <source>As soon as you save a QSO it is sent to QRZ.com. Needs the key of your Logbook: the first time NBMODES asks for it and keeps it in the system keychain</source>
+        <translation>Så fort du sparar ett QSO skickas det till QRZ.com. Kräver nyckeln till din Logbook: första gången frågar NBMODES efter den och sparar den i systemets nyckelring</translation>
+    </message>
+    <message>
+        <source>Upload each QSO to Club Log</source>
+        <translation>Ladda upp varje QSO till Club Log</translation>
+    </message>
+    <message>
+        <source>As soon as you save a QSO it is sent to Club Log. Needs your Club Log login: the first time NBMODES asks for it and keeps it in the system keychain</source>
+        <translation>Så fort du sparar ett QSO skickas det till Club Log. Kräver din inloggning till Club Log: första gången frågar NBMODES efter den och sparar den i systemets nyckelring</translation>
+    </message>
+    <message>
+        <source>TQSL and daily downloads</source>
+        <translation>TQSL och dagliga hämtningar</translation>
+    </message>
+    <message>
+        <source>found by itself</source>
+        <translation>hittas automatiskt</translation>
+    </message>
+    <message>
+        <source>tqsl.exe used to send the log to LoTW. Empty: NBMODES looks for it by itself</source>
+        <translation>tqsl.exe som används för att skicka loggen till LoTW. Tomt: NBMODES letar själv upp den</translation>
+    </message>
+    <message>
+        <source>Where is TQSL (TrustedQSL)?</source>
+        <translation>Var finns TQSL (TrustedQSL)?</translation>
+    </message>
+    <message>
+        <source>TQSL program:</source>
+        <translation>TQSL-program:</translation>
+    </message>
+    <message>
+        <source>TQSL station location:</source>
+        <translation>Stationsplats i TQSL:</translation>
+    </message>
+    <message>
+        <source>asked at the first upload</source>
+        <translation>frågas vid första uppladdningen</translation>
+    </message>
+    <message>
+        <source>Name of the Station Location in TQSL used to sign the QSOs sent to LoTW</source>
+        <translation>Namnet på den Station Location i TQSL som används för att signera QSO:n som skickas till LoTW</translation>
+    </message>
+    <message>
+        <source>Update CALL3.TXT and LoTW every day</source>
+        <translation>Uppdatera CALL3.TXT och LoTW varje dag</translation>
+    </message>
+    <message>
+        <source>Once a day downloads the locators and the list of LoTW users by itself.</source>
+        <translation>Hämtar själv lokatorer och listan över LoTW-användare en gång om dagen.</translation>
+    </message>
+    <message>
+        <source>Fill in missing locators from G7VRD</source>
+        <translation>Fyll i saknade lokatorer från G7VRD</translation>
+    </message>
+    <message>
+        <source>For decoded callsigns that are missing from CALL3.TXT or have only a 4-character locator, asks the public G7VRD API for the 6-character locator (at most 40 per minute, once a day per callsign) and writes it to CALL3.TXT.</source>
+        <translation>För avkodade anropssignaler som saknas i CALL3.TXT eller bara har en lokator på 4 tecken frågas G7VRD:s offentliga API efter lokatorn på 6 tecken (högst 40 per minut, en gång per dag och anropssignal) och den skrivs till CALL3.TXT.</translation>
+    </message>
+    <message>
+        <source>Rotator</source>
+        <translation>Rotor</translation>
+    </message>
+    <message>
+        <source>Turn the antenna on a double click on a decode</source>
+        <translation>Vrid antennen vid dubbelklick på en avkodning</translation>
+    </message>
+    <message>
+        <source>Double click on a decode: the rotator turns the antenna to the azimuth of the station</source>
+        <translation>Dubbelklick på en avkodning: rotorn vrider antennen mot stationens azimut</translation>
+    </message>
+    <message>
+        <source>PstRotator (UDP)</source>
+        <translation>PstRotator (UDP)</translation>
+    </message>
+    <message>
+        <source>Hamlib rotctld (TCP)</source>
+        <translation>Hamlib rotctld (TCP)</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>Protokoll:</translation>
+    </message>
+    <message>
+        <source>Host:</source>
+        <translation>Värd:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Port:</translation>
+    </message>
+    <message>
+        <source>Antenna lobe (half width):</source>
+        <translation>Antennlob (halva bredden):</translation>
+    </message>
+    <message>
+        <source>After turning, the status bar warns if the station is outside the antenna lobe</source>
+        <translation>Efter vridningen varnar statusraden om stationen ligger utanför antennloben</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>Meteorscatter: skicka rotorn till HOT A eller HOT B i stället för direkt bäring</translation>
+    </message>
+    <message>
+        <source>In MSK144, FSK441, JT6M, JTMS and ISCAT send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>I MSK144, FSK441, JT6M, JTMS och ISCAT skickas rotorn till HOT A eller HOT B i stället för direkt bäring</translation>
+    </message>
+    <message>
+        <source>Hot spot:</source>
+        <translation>Hot spot:</translation>
+    </message>
+    <message>
+        <source>Automatic (best side for sporadic meteors now)</source>
+        <translation>Automatiskt (bästa sidan för sporadiska meteorer just nu)</translation>
+    </message>
+    <message>
+        <source>HOT A (left of the path)</source>
+        <translation>HOT A (till vänster om sträckan)</translation>
+    </message>
+    <message>
+        <source>HOT B (right of the path)</source>
+        <translation>HOT B (till höger om sträckan)</translation>
+    </message>
+    <message>
+        <source>AMS Bulletin 203 table (as WSJT-X)</source>
+        <translation>Tabellen AMS Bulletin 203 (som WSJT-X)</translation>
+    </message>
+    <message>
+        <source>Geometric: distance from the path line</source>
+        <translation>Geometriskt: avstånd från sträckans linje</translation>
+    </message>
+    <message>
+        <source>Method:</source>
+        <translation>Metod:</translation>
+    </message>
+    <message>
+        <source> km</source>
+        <translation> km</translation>
+    </message>
+    <message>
+        <source>Distance of the hot spots from the middle of the path, at right angles (W8WN: 50–150 km)</source>
+        <translation>Hot spots avstånd från sträckans mitt, i rät vinkel (W8WN: 50–150 km)</translation>
+    </message>
+    <message>
+        <source>Distance from the path:</source>
+        <translation>Avstånd från sträckan:</translation>
+    </message>
+    <message>
+        <source>Trail height:</source>
+        <translation>Spårens höjd:</translation>
+    </message>
+    <message>
+        <source>Mean height of the meteor trails (E layer): it changes only the elevation shown, not the azimuth</source>
+        <translation>Meteorspårens medelhöjd (E-skiktet): ändrar bara den visade elevationen, inte azimut</translation>
+    </message>
+    <message>
+        <source>Theme:</source>
+        <translation>Tema:</translation>
+    </message>
+    <message>
+        <source>Colours of the whole program. Changes at once, without restart. Same choice as View › Appearance › Theme</source>
+        <translation>Färger för hela programmet. Ändras direkt, utan omstart. Samma val som Visa › Utseende › Tema</translation>
+    </message>
+    <message>
+        <source>Country prefix beside the name</source>
+        <translation>Landsprefix bredvid namnet</translation>
+    </message>
+    <message>
+        <source>Writes the country prefix before the country name on the decoded lines (IT9 Sicily).</source>
+        <translation>Skriver landsprefixet före landsnamnet på de avkodade raderna (IT9 Sicilien).</translation>
+    </message>
+    <message>
+        <source>Menu tooltips</source>
+        <translation>Verktygstips i menyer</translation>
+    </message>
+    <message>
+        <source>Shows these explanations when the pointer rests on a menu entry.</source>
+        <translation>Visar dessa förklaringar när pekaren vilar på ett menyval.</translation>
+    </message>
+    <message>
+        <source>Automatic Hound when a Fox is heard</source>
+        <translation>Automatisk Hound när en Fox hörs</translation>
+    </message>
+    <message>
+        <source>In normal FT8, when a DXpedition Fox is decoded switch to Hound without changing the radio frequency, and go back to normal FT8 when the QSO with the Fox is over. TX is never enabled automatically.</source>
+        <translation>I normal FT8: när en DXpeditions Fox avkodas, byt till Hound utan att ändra radions frekvens, och återgå till normal FT8 när QSO:t med Fox är klart. TX aktiveras aldrig automatiskt.</translation>
+    </message>
+    <message>
+        <source>Recognize SuperFox in normal FT8</source>
+        <translation>Känn igen SuperFox i normal FT8</translation>
+    </message>
+    <message>
+        <source>In normal FT8 also try the SuperFox decoder in the first (even) periods. Uses some more CPU every 30 seconds.</source>
+        <translation>I normal FT8 prövas även SuperFox-avkodaren i de första (jämna) perioderna. Använder lite mer CPU var 30:e sekund.</translation>
+    </message>
+    <message>
+        <source>NTP server:</source>
+        <translation>NTP-server:</translation>
+    </message>
+    <message>
+        <source>Server to compare the PC clock with (right click on the clock offers the same choice)</source>
+        <translation>Server att jämföra datorns klocka med (högerklick på klockan ger samma val)</translation>
+    </message>
+    <message>
+        <source>Correct the clock used by NBMODES automatically</source>
+        <translation>Korrigera automatiskt klockan som NBMODES använder</translation>
+    </message>
+    <message>
+        <source>Corrects the time used by NBMODES by itself: from NTP, or from the DT of the decodes when no NTP server answers. The Windows clock does not change.</source>
+        <translation>Korrigerar själv tiden som NBMODES använder: från NTP, eller från avkodningarnas DT när ingen NTP-server svarar. Windows klocka ändras inte.</translation>
+    </message>
+    <message>
+        <source>Waterfall drawing:</source>
+        <translation>Ritning av vattenfallet:</translation>
+    </message>
+    <message>
+        <source>Automatic (GPU if suitable)</source>
+        <translation>Automatiskt (GPU om lämplig)</translation>
+    </message>
+    <message>
+        <source>Always with the GPU</source>
+        <translation>Alltid med GPU</translation>
+    </message>
+    <message>
+        <source>Always with the CPU</source>
+        <translation>Alltid med CPU</translation>
+    </message>
+    <message>
+        <source>Who draws the waterfall: graphics card or processor. Change it only if the waterfall stutters.</source>
+        <translation>Vem som ritar vattenfallet: grafikkortet eller processorn. Ändra bara om vattenfallet hackar.</translation>
+    </message>
+    <message>
+        <source>Late phase: MSHV engine</source>
+        <translation>Sen fas: MSHV-motorn</translation>
+    </message>
+    <message>
+        <source>Used only with the late phase on (Decode menu). Off saves CPU on old PCs</source>
+        <translation>Används bara med sena fasen på (menyn Avkoda). Av sparar CPU på gamla datorer</translation>
+    </message>
+    <message>
+        <source>Late phase: Decodium engine</source>
+        <translation>Sen fas: Decodium-motorn</translation>
+    </message>
+    <message>
+        <source>Used only with the late phase on (Decode menu), on Windows 10 and later. Off saves CPU on old PCs</source>
+        <translation>Används bara med sena fasen på (menyn Avkoda), från Windows 10. Av sparar CPU på gamla datorer</translation>
+    </message>
+    <message>
+        <source>JT65: maximum decodes per period:</source>
+        <translation>JT65: högsta antal avkodningar per period:</translation>
+    </message>
+    <message>
+        <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
+        <translation>JT65 slutar efter så många avkodningar i en period (som «Max decoded signals» i MSHV): på långsamma datorer hinner avkodaren klart. Alla = ingen gräns</translation>
+    </message>
+    <message>
+        <source>Also use the ADIF of another program (read only)</source>
+        <translation>Använd även ett annat programs ADIF (endast läsning)</translation>
+    </message>
+    <message>
+        <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
+        <translation>QSO:n från WSJT-X, JTDX, MSHV eller din stationslogg räknas också som tidigare körda, på alla band och trafiksätt, enligt de regler du valt. Filen läses bara: nya QSO:n skrivs bara i NBMODES logg, och QSO:na i den här filen skickas aldrig till nättjänster.</translation>
+    </message>
+    <message>
+        <source>ADIF file of the other program</source>
+        <translation>Det andra programmets ADIF-fil</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>Välj fil…</translation>
+    </message>
+    <message>
+        <source>This is the NBMODES log: it is already used.</source>
+        <translation>Det här är NBMODES logg: den används redan.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -5167,6 +5663,10 @@ Fel: %2 - %3</translation>
         <source>. The radio&apos;s port is held by another program, or by a copy of NBMODES that did not close: unplug the radio&apos;s USB cable for a few seconds (or restart Windows).</source>
         <translation>. Radions port hålls av ett annat program, eller av en kopia av NBMODES som inte stängdes: koppla ur radions USB-kabel några sekunder (eller starta om Windows).</translation>
     </message>
+    <message>
+        <source>setting satellite mode</source>
+        <translation>ställer in satellitläge</translation>
+    </message>
 </context>
 <context>
     <name>IARURegions</name>
@@ -5361,6 +5861,10 @@ Fel: %2 - %3</translation>
     <message>
         <source>Icom LAN: split is on at the radio and it refuses to switch it off</source>
         <translation>Icom LAN: split är på i radion och radion vägrar slå av den</translation>
+    </message>
+    <message>
+        <source>Icom LAN: the radio refused the satellite mode</source>
+        <translation>Icom LAN: radion nekade satellitläget</translation>
     </message>
 </context>
 <context>
@@ -6257,6 +6761,10 @@ Fel: %2 - %3</translation>
         <location filename="../LiveAudioTestController.cpp" line="1505"/>
         <source>Unexpected modal window: %1</source>
         <translation>Oväntat modalt fönster: %1</translation>
+    </message>
+    <message>
+        <source>The window did not notice that JTTY receive audio was arriving.</source>
+        <translation>Fönstret märkte inte att JTTY-mottagningsljudet kom in.</translation>
     </message>
 </context>
 <context>
@@ -21252,6 +21760,746 @@ Anropssignal, SNR i dB, avstånd eller land, minuter sedan. ⧉ öppnar hela lis
         <source>No effect in Fox and Hound.</source>
         <translation>Ingen effekt i Fox och Hound.</translation>
     </message>
+    <message>
+        <source>The audio also comes from TCI: it will be back by itself.</source>
+        <translation>Ljudet kommer också från TCI: det återkommer av sig självt.</translation>
+    </message>
+    <message>
+        <source>TX in %1 s</source>
+        <translation>TX om %1 s</translation>
+    </message>
+    <message>
+        <source>The radio is transmitting but NBMODES is not</source>
+        <translation>Radion sänder men inte NBMODES</translation>
+    </message>
+    <message>
+        <source>MOX left on, or another program? If it goes on, NBMODES stops the transmission after 20 seconds.</source>
+        <translation>MOX kvar på, eller ett annat program? Om det fortsätter stoppar NBMODES sändningen efter 20 sekunder.</translation>
+    </message>
+    <message>
+        <source>NBMODES has sent the stop to the radio.</source>
+        <translation>NBMODES har skickat stopp till radion.</translation>
+    </message>
+    <message>
+        <source>The radio does not obey the stop: put it back to receive by hand.</source>
+        <translation>Radion lyder inte stoppet: sätt den i mottagning för hand.</translation>
+    </message>
+    <message>
+        <source>Transmission not started: the radio is not connected.</source>
+        <translation>Sändningen startade inte: radion är inte ansluten.</translation>
+    </message>
+    <message>
+        <source>Other active alerts: %1</source>
+        <translation>Andra aktiva varningar: %1</translation>
+    </message>
+    <message>
+        <source>Transmission not started</source>
+        <translation>Sändningen startade inte</translation>
+    </message>
+    <message>
+        <source>the radio is not connected. Check that it is switched on and the settings in Settings › Radio.</source>
+        <translation>radion är inte ansluten. Kontrollera att den är påslagen och uppgifterna i Inställningar › Radio.</translation>
+    </message>
+    <message>
+        <source>the radio is connected but does not give its frequency: choose the band.</source>
+        <translation>radion är ansluten men lämnar inte sin frekvens: välj band.</translation>
+    </message>
+    <message>
+        <source>the radio is not connected</source>
+        <translation>radion är inte ansluten</translation>
+    </message>
+    <message>
+        <source>The radio is not answering: this is the last frequency used. Check it before sending.</source>
+        <translation>Radion svarar inte: det här är senast använda frekvensen. Kontrollera den innan du skickar spotten.</translation>
+    </message>
+    <message>
+        <source>The radio stays in USB and does not accept DATA: transmission stopped. If your radio has no DATA mode, choose USB in Settings, Radio, then press Enable Tx.</source>
+        <translation>Radion stannar i USB och accepterar inte DATA: sändningen stoppad. Om din radio saknar DATA-läge, välj USB i Inställningar, Radio, och tryck sedan på Aktivera Tx.</translation>
+    </message>
+    <message>
+        <source>radio outside every band</source>
+        <translation>radion utanför alla band</translation>
+    </message>
+    <message>
+        <source>The radio is on %1 MHz, outside every amateur band: transmission, Multi Answer and Hunt stopped. Go back to a band and turn them on again.</source>
+        <translation>Radion står på %1 MHz, utanför alla amatörband: sändning, Multi Answer och Jakt stoppade. Gå tillbaka till ett band och slå på dem igen.</translation>
+    </message>
+    <message>
+        <source>FreqCal outside the amateur bands: transmission stopped. Multi Answer and Hunt stay as they are: choose a band, then press Enable Tx to go on.</source>
+        <translation>FreqCal utanför amatörbanden: sändningen stoppad. Multi Answer och Jakt förblir som de är: välj ett band och tryck sedan på Aktivera Tx för att fortsätta.</translation>
+    </message>
+    <message>
+        <source>Switch to JTTY mode: free typing from the keyboard, as in RTTY</source>
+        <translation>Byt till trafiksättet JTTY: fri skrivning från tangentbordet, som i RTTY</translation>
+    </message>
+    <message>
+        <source>Status and receive options cards in a separate window</source>
+        <translation>Korten Status och Mottagningsval i ett separat fönster</translation>
+    </message>
+    <message>
+        <source>The Mac is short of memory: %1</source>
+        <translation>Mac-datorn har ont om minne: %1</translation>
+    </message>
+    <message>
+        <source>The decoder did not start after %1 attempts.</source>
+        <translation>Avkodaren startade inte efter %1 försök.</translation>
+    </message>
+    <message>
+        <source>Tx not started: at %1 s there is no time left in this period; the whole message goes out in the next Tx period</source>
+        <translation>TX startade inte: vid %1 s finns ingen tid kvar i den här perioden; hela meddelandet går ut i nästa TX-period</translation>
+    </message>
+    <message>
+        <source>Tx started late, %1 s into the period: this round will hardly be decoded, the whole message goes out in the next Tx period</source>
+        <translation>TX startade sent, %1 s in i perioden: den här omgången avkodas knappast, hela meddelandet går ut i nästa TX-period</translation>
+    </message>
+    <message>
+        <source>The station chosen transmits in this same period: Tx stops now, &quot;%1&quot; goes out in the next Tx period</source>
+        <translation>Den valda stationen sänder i samma period: TX stoppar nu, «%1» går ut i nästa TX-period</translation>
+    </message>
+    <message>
+        <source>Tx changed on air: now sending &quot;%1&quot;. Too late in this period to be decoded: the whole message goes out in the next Tx period</source>
+        <translation>TX ändrad under sändning: nu sänds «%1». För sent i den här perioden för att avkodas: hela meddelandet går ut i nästa TX-period</translation>
+    </message>
+    <message>
+        <source>Tx changed on air: now sending &quot;%1&quot;</source>
+        <translation>TX ändrad under sändning: nu sänds «%1»</translation>
+    </message>
+    <message>
+        <source>Receive audio is silent</source>
+        <translation>Mottagningsljudet är tyst</translation>
+    </message>
+    <message>
+        <source>Audio arrives from %1, but it has been silent for %2 s and nothing can be decoded. Check the radio (on, squelch open), the cable, the input (the right one, not muted), and that Vol RX and AGC are not at minimum.</source>
+        <translation>Ljud kommer in (källa: %1), men det har varit tyst i %2 s och inget kan avkodas. Kontrollera radion (påslagen, squelch öppen), kabeln, ingången (rätt ingång, inte avstängd) och att Vol RX och AGC inte står på minimum.</translation>
+    </message>
+    <message>
+        <source>Also check the system settings, Privacy › Microphone: programs must be allowed to use it.</source>
+        <translation>Kontrollera även systeminställningarna, Integritet › Mikrofon: program måste få använda den.</translation>
+    </message>
+    <message>
+        <source>A QSO import is already running: wait for it to finish</source>
+        <translation>En import av QSO:n pågår redan: vänta tills den är klar</translation>
+    </message>
+    <message>
+        <source>A QSO is in progress or TX is enabled.
+
+The import runs in the background and does not stop decoding or TX, but on a slow PC it can take a while. Import now?</source>
+        <translation>Ett QSO pågår eller TX är aktiverad.
+
+Importen körs i bakgrunden och stoppar varken avkodning eller TX, men på en långsam dator kan den ta en stund. Importera nu?</translation>
+    </message>
+    <message>
+        <source>Importing QSOs from %1…</source>
+        <translation>Importerar QSO:n från %1…</translation>
+    </message>
+    <message>
+        <source>Run: macros for calling CQ and working the stations that answer (F1-F8, Shift+F1-F8).</source>
+        <translation>Run: makron för att ropa CQ och köra stationerna som svarar (F1-F8, Skift+F1-F8).</translation>
+    </message>
+    <message>
+        <source>Run</source>
+        <translation>Run</translation>
+    </message>
+    <message>
+        <source>Search and Pounce: macros for answering a station that is calling CQ.</source>
+        <translation>Search and Pounce: makron för att svara en station som ropar CQ.</translation>
+    </message>
+    <message>
+        <source>S&amp;&amp;P</source>
+        <translation>S&amp;&amp;P</translation>
+    </message>
+    <message>
+        <source>Chat: macros for an ordinary conversation. Optionally puts your call in front of a message that does not contain it.</source>
+        <translation>Chat: makron för ett vanligt samtal. Kan sätta din anropssignal framför ett meddelande som inte innehåller den.</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <source>Chat style only: a message that does not contain your call gets &quot;YOURCALL: &quot; put in front of it, so whoever reads it knows who is sending.</source>
+        <translation>Endast Chat-stil: ett meddelande som inte innehåller din anropssignal får «YOURCALL: » framför sig, så att den som läser vet vem som sänder.</translation>
+    </message>
+    <message>
+        <source>MyCall: prefix</source>
+        <translation>Prefix MyCall</translation>
+    </message>
+    <message>
+        <source>Installed with the .deb package: updates arrive from your distribution&apos;s update manager (Update Manager, Software Updater or «sudo apt update &amp;&amp; sudo apt upgrade») once the NBMODES repository has been added, see the manual</source>
+        <translation>Installerat med .deb-paketet: uppdateringar kommer via distributionens uppdateringsverktyg (Update Manager, Software Updater eller «sudo apt update &amp;&amp; sudo apt upgrade») när NBMODES förråd har lagts till, se manualen</translation>
+    </message>
+    <message>
+        <source>Installed with the Arch package: updates arrive with «sudo pacman -Syu» (or Pamac) once the NBMODES repository has been added, see the manual</source>
+        <translation>Installerat med Arch-paketet: uppdateringar kommer med «sudo pacman -Syu» (eller Pamac) när NBMODES förråd har lagts till, se manualen</translation>
+    </message>
+    <message>
+        <source>AppImage: update it with AppImageUpdate or Gear Lever</source>
+        <translation>AppImage: uppdatera med AppImageUpdate eller Gear Lever</translation>
+    </message>
+    <message>
+        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
+        <translation>Även mus och tangentbord måste vara stilla: NBMODES varnar en minut före omstarten.</translation>
+    </message>
+    <message>
+        <source>In one minute NBMODES closes and restarts by itself with version %1. Move the mouse to postpone.</source>
+        <translation>Om en minut stängs NBMODES och startar själv om med version %1. Rör musen för att skjuta upp.</translation>
+    </message>
+    <message>
+        <source>Version %1 ready: waiting until MAP65 and QMAP are closed</source>
+        <translation>Version %1 klar: väntar tills MAP65 och QMAP är stängda</translation>
+    </message>
+    <message>
+        <source>The QSO import from %1 was interrupted because NBMODES closed.
+
+Nothing was written to the log: please run the import again.</source>
+        <translation>Importen av QSO:n från %1 avbröts eftersom NBMODES stängdes.
+
+Inget skrevs i loggen: kör importen igen.</translation>
+    </message>
+    <message>
+        <source>On 70 cm the default is 60 K, on 23 cm 40 K.</source>
+        <translation>På 70 cm är standardvärdet 60 K, på 23 cm 40 K.</translation>
+    </message>
+    <message>
+        <source>
+Full duplex: reception and decoding go on while transmitting</source>
+        <translation>
+Full duplex: mottagning och avkodning fortsätter under sändning</translation>
+    </message>
+    <message>
+        <source>Next pass %1-%2 UTC, up to %3°.</source>
+        <translation>Nästa passage %1-%2 UTC, upp till %3°.</translation>
+    </message>
+    <message>
+        <source>No pass in the next two days.</source>
+        <translation>Ingen passage de närmaste två dagarna.</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon</source>
+        <translation>RS-44 under horisonten</translation>
+    </message>
+    <message>
+        <source>Nobody would receive you: CQ, Multi Answer and Hunt are stopped. Turn them on again when the satellite rises. %1</source>
+        <translation>Ingen skulle ta emot dig: CQ, Multi Answer och Jakt är stoppade. Slå på dem igen när satelliten går upp. %1</translation>
+    </message>
+    <message>
+        <source>You are transmitting, but nobody will receive you through the satellite. %1</source>
+        <translation>Du sänder, men ingen kommer att ta emot dig via satelliten. %1</translation>
+    </message>
+    <message>
+        <source>RS-44: transmission refused</source>
+        <translation>RS-44: sändning nekad</translation>
+    </message>
+    <message>
+        <source>With the Doppler correction your signal would leave the uplink of the satellite (145.935-145.995 MHz). Use a TX audio frequency between %1 and %2 Hz, or move the RX dial.</source>
+        <translation>Med dopplerkorrektionen skulle din signal hamna utanför satellitens upplänk (145,935-145,995 MHz). Använd en TX-ljudfrekvens mellan %1 och %2 Hz, eller flytta RX-ratten.</translation>
+    </message>
+    <message>
+        <source>no orbital data</source>
+        <translation>inga bandata</translation>
+    </message>
+    <message>
+        <source>orbital data of today</source>
+        <translation>bandata från i dag</translation>
+    </message>
+    <message>
+        <source>orbital data 1 day old</source>
+        <translation>bandata 1 dag gamla</translation>
+    </message>
+    <message>
+        <source>orbital data %1 days old</source>
+        <translation>bandata %1 dagar gamla</translation>
+    </message>
+    <message>
+        <source>Click for the passes and the orbital data</source>
+        <translation>Klicka för passager och bandata</translation>
+    </message>
+    <message>
+        <source>RS-44 · no Doppler</source>
+        <translation>RS-44 · ingen doppler</translation>
+    </message>
+    <message>
+        <source>write your locator in Settings › General</source>
+        <translation>skriv din lokator i Inställningar › Allmänt</translation>
+    </message>
+    <message>
+        <source>asking for the orbital data…</source>
+        <translation>hämtar bandata…</translation>
+    </message>
+    <message>
+        <source>orbital data missing, click here</source>
+        <translation>bandata saknas, klicka här</translation>
+    </message>
+    <message>
+        <source>RS-44: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>RS-44: elevation %1°, azimut %2°, avstånd %3 km</translation>
+    </message>
+    <message>
+        <source>Doppler applied: RX %1 Hz, TX %2 Hz</source>
+        <translation>Doppler tillämpad: RX %1 Hz, TX %2 Hz</translation>
+    </message>
+    <message>
+        <source>This pass ends at %1 UTC, up to %2° at %3</source>
+        <translation>Den här passagen slutar %1 UTC, upp till %2° kl. %3</translation>
+    </message>
+    <message>
+        <source>Your locator has only 4 characters: with 6 the Doppler is more accurate</source>
+        <translation>Din lokator har bara 4 tecken: med 6 blir doppler noggrannare</translation>
+    </message>
+    <message>
+        <source>Full duplex: reception and decoding go on while transmitting</source>
+        <translation>Full duplex: mottagning och avkodning fortsätter under sändning</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon, no pass in the next two days</source>
+        <translation>RS-44 under horisonten, ingen passage de närmaste två dagarna</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · next pass %1-%2 UTC, up to %3°, from azimuth %4°</source>
+        <translation>RS-44 under horisonten · nästa passage %1-%2 UTC, upp till %3°, från azimut %4°</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · next pass %1-%2 UTC, up to %3°</source>
+        <translation>RS-44 under horisonten · nästa passage %1-%2 UTC, upp till %3°</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · %1-%2 UTC, %3°</source>
+        <translation>RS-44 under horisonten · %1-%2 UTC, %3°</translation>
+    </message>
+    <message>
+        <source>RS-44 at %1 UTC, %2°</source>
+        <translation>RS-44 kl. %1 UTC, %2°</translation>
+    </message>
+    <message>
+        <source>until %1 UTC</source>
+        <translation>till %1 UTC</translation>
+    </message>
+    <message>
+        <source>up to %1°</source>
+        <translation>upp till %1°</translation>
+    </message>
+    <message>
+        <source>set TX %1</source>
+        <translation>ställ TX %1</translation>
+    </message>
+    <message>
+        <source>set RX %1</source>
+        <translation>ställ RX %1</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite</source>
+        <translation>RS-44-satellit</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite…</source>
+        <translation>RS-44-satellit…</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite in FT4: receive on 435.612 MHz in USB, transmit on 145.993 MHz in LSB, with the Doppler correction</source>
+        <translation>Satelliten RS-44 i FT4: tar emot på 435,612 MHz i USB, sänder på 145,993 MHz i LSB, med dopplerkorrektion</translation>
+    </message>
+    <message>
+        <source>Max elevation</source>
+        <translation>Högsta elevation</translation>
+    </message>
+    <message>
+        <source>Paste…</source>
+        <translation>Klistra in…</translation>
+    </message>
+    <message>
+        <source>The SDR if it covers 435 MHz, otherwise the radio</source>
+        <translation>SDR:en om den täcker 435 MHz, annars radion</translation>
+    </message>
+    <message>
+        <source>The SDR, with the 70 cm antenna straight on it (no converter)</source>
+        <translation>SDR:en, med 70 cm-antennen direkt på (utan konverter)</translation>
+    </message>
+    <message>
+        <source>The radio</source>
+        <translation>Radion</translation>
+    </message>
+    <message>
+        <source>RS-44 is received by</source>
+        <translation>RS-44 tas emot av</translation>
+    </message>
+    <message>
+        <source>Leave RS-44</source>
+        <translation>Lämna RS-44</translation>
+    </message>
+    <message>
+        <source>435.610-435.670 MHz goes back to being an ordinary 70 cm frequency. The RS-44 band button turns it on again</source>
+        <translation>435,610-435,670 MHz blir åter en vanlig 70 cm-frekvens. Bandknappen RS-44 slår på den igen</translation>
+    </message>
+    <message>
+        <source>Without orbital data there is no Doppler correction and no pass list.</source>
+        <translation>Utan bandata finns varken dopplerkorrektion eller lista över passager.</translation>
+    </message>
+    <message>
+        <source>Write your locator in Settings › General: without it there is no Doppler correction.</source>
+        <translation>Skriv din lokator i Inställningar › Allmänt: utan den blir det ingen dopplerkorrektion.</translation>
+    </message>
+    <message>
+        <source>Above the horizon: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>Över horisonten: elevation %1°, azimut %2°, avstånd %3 km</translation>
+    </message>
+    <message>
+        <source>Below the horizon: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>Under horisonten: elevation %1°, azimut %2°, avstånd %3 km</translation>
+    </message>
+    <message>
+        <source>The CAT of this radio cannot set the mode of the transmit VFO: put it in LSB by hand and choose Settings › Radio › Mode “None”</source>
+        <translation>CAT på den här radion kan inte ställa trafiksättet på sändnings-VFO:n: ställ den på LSB för hand och välj Inställningar › Radio › Läge «Ingen»</translation>
+    </message>
+    <message>
+        <source>pasted by hand</source>
+        <translation>inklistrade för hand</translation>
+    </message>
+    <message>
+        <source>The last update did not succeed</source>
+        <translation>Den senaste uppdateringen misslyckades</translation>
+    </message>
+    <message>
+        <source>They come from CelesTrak (or AMSAT), at most once a day and only with RS-44 chosen. Without the Internet the last ones are used.</source>
+        <translation>De kommer från CelesTrak (eller AMSAT), högst en gång om dagen och bara med RS-44 vald. Utan internet används de senaste.</translation>
+    </message>
+    <message>
+        <source>Paste the orbital data</source>
+        <translation>Klistra in bandata</translation>
+    </message>
+    <message>
+        <source>The two lines of RS-44 (satellite 44909), with or without the name above:</source>
+        <translation>De två raderna för RS-44 (satellit 44909), med eller utan namnet ovanför:</translation>
+    </message>
+    <message>
+        <source>Orbital data not accepted</source>
+        <translation>Bandata godtogs inte</translation>
+    </message>
+    <message>
+        <source>The text pasted does not hold the two lines of RS-44 (satellite 44909).</source>
+        <translation>Den inklistrade texten innehåller inte de två raderna för RS-44 (satellit 44909).</translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation>Slut</translation>
+    </message>
+    <message>
+        <source>full duplex</source>
+        <translation>full duplex</translation>
+    </message>
+    <message>
+        <source>my echo %1 Hz</source>
+        <translation>mitt eko %1 Hz</translation>
+    </message>
+    <message>
+        <source>my echo</source>
+        <translation>mitt eko</translation>
+    </message>
+    <message>
+        <source>Receiving from the SDR</source>
+        <translation>Tar emot från SDR:en</translation>
+    </message>
+    <message>
+        <source>The SDR does not cover this band: receiving from the radio</source>
+        <translation>SDR:en täcker inte det här bandet: tar emot från radion</translation>
+    </message>
+    <message>
+        <source>
+The SDR receives: the radio stays on the uplink</source>
+        <translation>
+SDR:en tar emot: radion stannar på upplänken</translation>
+    </message>
+    <message>
+        <source>Waterfall lines and time</source>
+        <translation>Vattenfallets linjer och tid</translation>
+    </message>
+    <message>
+        <source>multiple FTOL: narrow windows on Pile-up and RX</source>
+        <translation>flera FTOL: smala fönster på Pile-up och RX</translation>
+    </message>
+    <message>
+        <source>Q65 multiple FTOL (narrow windows)</source>
+        <translation>Q65 flera FTOL (smala fönster)</translation>
+    </message>
+    <message>
+        <source>Decoders</source>
+        <translation>Avkodare</translation>
+    </message>
+    <message>
+        <source>Rx Frequency too</source>
+        <translation>även Rx-frekvens</translation>
+    </message>
+    <message>
+        <source>The lines hidden in Band Activity by these filters, by CQ/73 or by the Hide choices disappear from Rx Frequency too. Lines for you and for the current DX stay.
+Off: Rx Frequency also shows stations hidden in Band Activity, so you can see who is calling on top of the DX.
+Keywords work in both windows even when this is off, except for the lines for you and for the current DX.</source>
+        <translation>Rader som döljs i Bandaktivitet av dessa filter, av CQ/73 eller av dölj-valen försvinner även från Rx-frekvens. Rader till dig och för aktuell DX finns kvar.
+Av: Rx-frekvens visar även stationer som döljs i Bandaktivitet, så att du ser vem som ropar ovanpå DX-stationen.
+Nyckelord gäller i båda fönstren även när detta är av, utom för raderna till dig och för aktuell DX.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce, Best S+P and Hunt W&amp;P+ do not call the stations hidden by these filters (countries, grids, continents, only new).
+Off: they can also call stations you do not see in Band Activity.
+Stations calling you, the current DX, the hunt queue, the automatic call of the Wanted, the call lock and the «always pass» words do not change.</source>
+        <translation>Wait and Pounce, Best S+P och Jakt W&amp;P+ anropar inte stationer som döljs av dessa filter (länder, lokatorer, kontinenter, endast nya).
+Av: de kan även anropa stationer som du inte ser i Bandaktivitet.
+Stationer som anropar dig, aktuell DX, jaktkön, det automatiska anropet av önskade, anropslåset och orden «släpp alltid igenom» ändras inte.</translation>
+    </message>
+    <message>
+        <source>%1; yellow underlines only from PSK Reporter</source>
+        <translation>%1; gula understrykningar endast från PSK Reporter</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>Efter två misslyckade försök mot den första servern används reservservern. Den första provas igen var 15:e minut, aldrig under sändning.</translation>
+    </message>
+    <message>
+        <source>paused below 144 MHz</source>
+        <translation>pausad under 144 MHz</translation>
+    </message>
+    <message>
+        <source>paused on QO-100</source>
+        <translation>pausad på QO-100</translation>
+    </message>
+    <message>
+        <source>Paused: on this band the aircraft calculation is not needed. It starts again by itself from 144 MHz up.</source>
+        <translation>Pausad: på det här bandet behövs ingen flygplansberäkning. Den startar av sig själv igen från 144 MHz och uppåt.</translation>
+    </message>
+    <message>
+        <source>Paused: on QO-100 the aircraft calculation is not needed. It starts again by itself on the other bands from 144 MHz up.</source>
+        <translation>Pausad: på QO-100 behövs ingen flygplansberäkning. Den startar av sig själv igen på övriga band från 144 MHz och uppåt.</translation>
+    </message>
+    <message>
+        <source>The aircraft calculation works from 144 MHz up and not on QO-100: on this band there are no windows to send.</source>
+        <translation>Flygplansberäkningen fungerar från 144 MHz och uppåt och inte på QO-100: på det här bandet finns inga fönster att skicka.</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>MAP65 / QMAP från SDR:en…</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP…</source>
+        <translation>MAP65 / QMAP…</translation>
+    </message>
+    <message>
+        <source>Confirms this window and opens the one that sends the I/Q to MAP65 and QMAP</source>
+        <translation>Bekräftar det här fönstret och öppnar det som skickar I/Q till MAP65 och QMAP</translation>
+    </message>
+    <message>
+        <source>I/Q output</source>
+        <translation>I/Q-utgång</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: a fault or standby had stopped it</source>
+        <translation>TX förblir av tills du trycker på Aktivera Tx: ett fel eller viloläge hade stoppat den</translation>
+    </message>
+    <message>
+        <source>QSO with %1 logged in the Multi Answer file (%2 %3)</source>
+        <translation>QSO med %1 loggat i Multi Answer-filen (%2 %3)</translation>
+    </message>
+    <message>
+        <source>Multi Answer log</source>
+        <translation>Multi Answer-logg</translation>
+    </message>
+    <message>
+        <source>Multi Answer session ended: %1 QSOs are in the separate ADIF file
+%2
+
+They are not in the main log: import the file into your logging program when you want.</source>
+        <translation>Multi Answer-sessionen är slut: %1 QSO:n finns i den separata ADIF-filen
+%2
+
+De finns inte i huvudloggen: importera filen i ditt loggprogram när du vill.</translation>
+    </message>
+    <message>
+        <source>The decoder did not start: new attempt in %1 s</source>
+        <translation>Avkodaren startade inte: nytt försök om %1 s</translation>
+    </message>
+    <message>
+        <source>ALLCALL7.TXT not found or damaged: FT8 decodes without the callsign filter. Reinstall NBMODES.</source>
+        <translation>ALLCALL7.TXT saknas eller är skadad: FT8 avkodar utan anropsfiltret. Installera om NBMODES.</translation>
+    </message>
+    <message>
+        <source>The decoder could not be restarted (its shared memory could not be prepared). NBMODES will close: start it again and use Report a problem.</source>
+        <translation>Avkodaren kunde inte startas om (dess delade minne kunde inte förberedas). NBMODES stängs: starta det igen och använd «Rapportera ett problem».</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked. Click to see which file and what to do.</source>
+        <translation>En avkodarfil saknas eller är blockerad. Klicka för att se vilken fil och vad du ska göra.</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Quit NBMODES and install it again: open the downloaded .dmg, drag NBMODES to the Applications folder and choose Replace, then start it from there. Your settings and your log stay.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES kan inte starta avkodaren eftersom den här filen saknas eller är blockerad:
+
+%1
+
+Avsluta NBMODES och installera det igen: öppna den hämtade .dmg-filen, dra NBMODES till mappen Program och välj Ersätt, starta det sedan därifrån. Inställningar och logg finns kvar.
+
+Tills filen är tillbaka startar inte avkodningen.</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Install NBMODES again: download the package, or use the reinstall command of your package manager (with apt: sudo apt install --reinstall nbmodes-ic8tem). Your settings and your log stay.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES kan inte starta avkodaren eftersom den här filen saknas eller är blockerad:
+
+%1
+
+Installera NBMODES igen: hämta paketet eller använd pakethanterarens kommando för ominstallation (med apt: sudo apt install --reinstall nbmodes-ic8tem). Inställningar och logg finns kvar.
+
+Tills filen är tillbaka startar inte avkodningen.</translation>
+    </message>
+    <message>
+        <source>silent: radio off, wrong or muted input?</source>
+        <translation>tyst: radion av, fel eller avstängd ingång?</translation>
+    </message>
+    <message>
+        <source>Skip Tx1: QSOs start with the report</source>
+        <translation>Hoppa över Tx1: QSO:n börjar med rapporten</translation>
+    </message>
+    <message>
+        <source>skipped</source>
+        <translation>överhoppad</translation>
+    </message>
+    <message>
+        <source>NBMODES manual (Alt: transmit Tx6)</source>
+        <translation>NBMODES manual (Alt: sänd Tx6)</translation>
+    </message>
+    <message>
+        <source>These files cannot be read: their QSOs are missing from the ADIF extract.
+%1</source>
+        <translation>Dessa filer kan inte läsas: deras QSO:n saknas i ADIF-utdraget.
+%1</translation>
+    </message>
+    <message>
+        <source>DXCC, zones, distance and QSOs in the log of the DX call (new in bold), and QRZ.com or HamQTH data</source>
+        <translation>DXCC, zoner, avstånd och QSO:n i loggen för DX-anropet (nytt i fetstil) samt data från QRZ.com eller HamQTH</translation>
+    </message>
+    <message>
+        <source>JT65: maximum decodes per period</source>
+        <translation>JT65: högsta antal avkodningar per period</translation>
+    </message>
+    <message>
+        <source>Log QSO: the confirmed QSO with %1 is already in the log. Press again to log it anyway</source>
+        <translation>Logga QSO: det bekräftade QSO:t med %1 finns redan i loggen. Tryck igen för att logga det ändå</translation>
+    </message>
+    <message>
+        <source>Transmission has been stopped: check that the radio is back in receive, then press Enable Tx when it answers.</source>
+        <translation>Sändningen har stoppats: kontrollera att radion är tillbaka i mottagning och tryck sedan på Aktivera Tx när den svarar.</translation>
+    </message>
+    <message>
+        <source>Transmission stopped: no output sound card is chosen. Choose it in Settings › Audio, then press Enable Tx.</source>
+        <translation>Sändningen stoppad: inget ljudkort för utsignalen är valt. Välj det i Inställningar › Ljud och tryck sedan på Aktivera Tx.</translation>
+    </message>
+    <message>
+        <source>Transmission stopped: the output sound card &quot;%1&quot; is not there. Connect it again, then press Enable Tx.</source>
+        <translation>Sändningen stoppad: utgångsljudkortet &quot;%1&quot; finns inte. Anslut det igen och tryck sedan på Aktivera Tx.</translation>
+    </message>
+    <message>
+        <source>TX not started: the radio does not answer.</source>
+        <translation>TX startade inte: radion svarar inte.</translation>
+    </message>
+    <message>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;. Its ADIF line is in the verbose log, to add it by hand.</source>
+        <translation>QSO:t med %1 finns INTE i loggen: kan inte skriva till &quot;%2&quot;. Dess ADIF-rad finns i den utförliga loggen, för att läggas till för hand.</translation>
+    </message>
+    <message>
+        <source>The output sound card stopped during the transmission: transmission stopped. Check its cable, then press Enable Tx.</source>
+        <translation>Utgångsljudkortet stannade under sändningen: sändningen stoppad. Kontrollera dess kabel och tryck sedan på Aktivera Tx.</translation>
+    </message>
+    <message>
+        <source>ADIF of another program…</source>
+        <translation>Ett annat programs ADIF…</translation>
+    </message>
+    <message>
+        <source>ADIF of another program</source>
+        <translation>Ett annat programs ADIF</translation>
+    </message>
+    <message>
+        <source>%1 is no longer there. The QSOs already read still count.</source>
+        <translation>%1 finns inte längre. De redan inlästa QSO:na räknas fortfarande.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read. NBMODES goes on with its own log and tries again by itself.</source>
+        <translation>%1 kan inte läsas. NBMODES fortsätter med sin egen logg och försöker igen av sig självt.</translation>
+    </message>
+    <message>
+        <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
+        <translation>%1 innehåller ingen läsbar logg. NBMODES fortsätter med sin egen.</translation>
+    </message>
+    <message>
+        <source>Use the ADIF of another program without copying it…</source>
+        <translation>Använd ett annat programs ADIF utan att kopiera den…</translation>
+    </message>
+    <message>
+        <source>WSJT-X, JTDX, MSHV or your station log: the file is only read</source>
+        <translation>WSJT-X, JTDX, MSHV eller din stationslogg: filen läses bara</translation>
+    </message>
+    <message>
+        <source>rigctld server: the new port takes effect at the next start</source>
+        <translation>rigctld-server: den nya porten gäller från nästa start</translation>
+    </message>
+    <message>
+        <source>Now %1, set in Settings › Radio (off on bands with a transverter)</source>
+        <translation>Nu %1, valt i Inställningar › Radio (av på band med transverter)</translation>
+    </message>
+    <message>
+        <source>Decodium engine (SuperLDPC)</source>
+        <translation>Decodium-motorn (SuperLDPC)</translation>
+    </message>
+    <message>
+        <source>Always</source>
+        <translation>Alltid</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>Aldrig</translation>
+    </message>
+    <message>
+        <source>Always (off in this session: errors)</source>
+        <translation>Alltid (avstängd i den här sessionen: fel)</translation>
+    </message>
+    <message>
+        <source>Automatic (off in this session: errors)</source>
+        <translation>Automatiskt (avstängd i den här sessionen: fel)</translation>
+    </message>
+    <message>
+        <source>Automatic (off in this session: %1% more lines)</source>
+        <translation>Automatiskt (avstängd i den här sessionen: %1% fler rader)</translation>
+    </message>
+    <message>
+        <source>Automatic (turns off below %1% more lines)</source>
+        <translation>Automatiskt (stängs av under %1% fler rader)</translation>
+    </message>
+    <message>
+        <source>Decodium needs Windows 10 or later.</source>
+        <translation>Decodium kräver Windows 10 eller senare.</translation>
+    </message>
+    <message>
+        <source>This package does not contain Decodium.</source>
+        <translation>Det här paketet innehåller inte Decodium.</translation>
+    </message>
+    <message>
+        <source>For 1024x768 screens: Band Activity at full height with at least 39 lines, on the right RX frequency, DX call and locator, Tx1-Tx6 and the essential buttons. Spectrum, Multi Answer and the other commands are in the ☰ menu or in their own windows</source>
+        <translation>För 1024x768-skärmar: Bandaktivitet i full höjd med minst 39 rader, till höger Rx-frekvens, DX-anrop och lokator, Tx1-Tx6 och de viktigaste knapparna. Spektrum, Multi Answer och övriga kommandon finns i menyn ☰ eller i egna fönster</translation>
+    </message>
+    <message>
+        <source>Tune, Decode, Erase, Hold Tx Freq and Generate standard messages</source>
+        <translation>Justera, Avkoda, Radera, Lås Tx-frekv och Generera std-medd</translation>
+    </message>
+    <message>
+        <source>DX</source>
+        <translation>DX</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -21938,6 +23186,10 @@ Anropssignal, SNR i dB, avstånd eller land, minuter sedan. ⧉ öppnar hela lis
         <source>Free split: the rig is only the PTT. Settings › Radio: Rig “None” and PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”. The program sends no TX frequency: tune the rig by hand so that it transmits on the uplink %1 MHz at the dial (rig dial = uplink minus the up-converter oscillator, e.g. 2400.040 − 1968 = 432.040 MHz). The frequency shown is the downlink: “OK and go to RX frequency” puts it on %2 MHz. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; transmission is refused only if the uplink falls outside the transponder.</source>
         <translation>Fri split: riggen är bara PTT. Inställningar › Radio: Rigg ”Ingen” och PTT DTR eller RTS på riggens COM-port (eller VOX), Split-drift ”Ingen”. Programmet skickar ingen Tx-frekvens: ställ in riggen för hand så att den sänder på upplänken %1 MHz på displayen (riggens display = upplänk minus upkonverterns oscillator, t.ex. 2400,040 − 1968 = 432,040 MHz). Frekvensen som visas är nedlänken: ”OK och gå till RX-frekvensen” sätter den på %2 MHz. QSO:t loggas på upplänken (FREQ/BAND) med nedlänken i FREQ_RX/BAND_RX; sändning nekas bara om upplänken hamnar utanför transpondern.</translation>
     </message>
+    <message>
+        <source>JT65: maximum decodes per period</source>
+        <translation>JT65: högsta antal avkodningar per period</translation>
+    </message>
 </context>
 <context>
     <name>NbmIc7300Checkup</name>
@@ -22284,6 +23536,14 @@ Anropssignal, SNR i dB, avstånd eller land, minuter sedan. ⧉ öppnar hela lis
         <source>(CQRLOG must be open, or export to ADIF and import the .adi instead.)</source>
         <translation>(CQRLOG måste vara öppet, eller exportera till ADIF och importera .adi-filen i stället.)</translation>
     </message>
+    <message>
+        <source>Import stopped because NBMODES is closing: nothing was written.</source>
+        <translation>Importen stoppad eftersom NBMODES stängs: inget skrevs.</translation>
+    </message>
+    <message>
+        <source>The NBMODES log is in use by another program: nothing was written, try again.</source>
+        <translation>NBMODES logg används av ett annat program: inget skrevs, försök igen.</translation>
+    </message>
 </context>
 <context>
     <name>NbmTheme</name>
@@ -22329,6 +23589,10 @@ Anropssignal, SNR i dB, avstånd eller land, minuter sedan. ⧉ öppnar hela lis
         <location filename="../Network/NetworkAccessManager.cpp" line="38"/>
         <source>Network SSL/TLS Errors</source>
         <translation>SSL/TLS-nätverksfel</translation>
+    </message>
+    <message>
+        <source>This request was not made. After &quot;Ignore&quot; the next ones go through: if you asked for it yourself, repeat it.</source>
+        <translation>Den här begäran utfördes inte. Efter &quot;Ignorera&quot; släpps nästa igenom: om du själv bad om den, upprepa den.</translation>
     </message>
 </context>
 <context>
@@ -22867,6 +24131,10 @@ Anropssignal, SNR i dB, avstånd eller land, minuter sedan. ⧉ öppnar hela lis
     <message>
         <source>DXCC not confirmed on LoTW</source>
         <translation>DXCC inte bekräftat på LoTW</translation>
+    </message>
+    <message>
+        <source>drawn by the CPU (Auto on macOS)</source>
+        <translation>ritas av CPU (Auto på macOS)</translation>
     </message>
 </context>
 <context>
@@ -24221,6 +25489,14 @@ Exempel: riggen på 144 MHz för att visa 10368 MHz -&gt; offset -10224 MHz.</tr
         <source>TCI failed to disable split</source>
         <translation>TCI kunde inte avaktivera split</translation>
     </message>
+    <message>
+        <source>The TCI server at %1 accepts the connection and closes it at once: check the TCI port in ExpertSDR/Thetis, or whether another program is using it</source>
+        <translation>TCI-servern på %1 godtar anslutningen och stänger den direkt: kontrollera TCI-porten i ExpertSDR/Thetis, eller om ett annat program använder den</translation>
+    </message>
+    <message>
+        <source>TCI: the SDR program could not be started (press Start/Power in ExpertSDR/Thetis)</source>
+        <translation>TCI: SDR-programmet kunde inte startas (tryck på Start/Power i ExpertSDR/Thetis)</translation>
+    </message>
 </context>
 <context>
     <name>TransceiverBase</name>
@@ -24229,6 +25505,10 @@ Exempel: riggen på 144 MHz för att visa 10368 MHz -&gt; offset -10224 MHz.</tr
         <source>Unexpected rig error</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
         <translation>Oväntat riggfel</translation>
+    </message>
+    <message>
+        <source>satellite mode is on but there is no transmit frequency</source>
+        <translation>satellitläget är på men det finns ingen sändningsfrekvens</translation>
     </message>
 </context>
 <context>
@@ -24706,6 +25986,46 @@ Exempel: riggen på 144 MHz för att visa 10368 MHz -&gt; offset -10224 MHz.</tr
         <source>Scale spectrum by median value.</source>
         <translation>Skala spektrum efter medianvärdet.</translation>
     </message>
+    <message>
+        <source>JTTY: a click on a callsign label also sets the Tx frequency to that signal</source>
+        <translation>JTTY: ett klick på en anropssignals etikett ställer även Tx-frekvensen på den signalen</translation>
+    </message>
+    <message>
+        <source>Tx on call</source>
+        <translation>Tx på anropssignal</translation>
+    </message>
+    <message>
+        <source>Lines and time</source>
+        <translation>Linjer och tid</translation>
+    </message>
+    <message>
+        <source>RX and TX lines on the waterfall, and where to write the time. Also with a right-click on this bar and in ☰ › View.</source>
+        <translation>RX- och TX-linjer på vattenfallet, och var tiden skrivs. Även med högerklick på den här listen och i ☰ › Visa.</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: full height</source>
+        <translation>RX- och TX-linjer: full höjd</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: only at the top</source>
+        <translation>RX- och TX-linjer: bara överst</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: none, no labels either</source>
+        <translation>RX- och TX-linjer: inga, inte heller etiketter</translation>
+    </message>
+    <message>
+        <source>Time: on the left</source>
+        <translation>Tid: till vänster</translation>
+    </message>
+    <message>
+        <source>Time: on the right</source>
+        <translation>Tid: till höger</translation>
+    </message>
+    <message>
+        <source>Time: none</source>
+        <translation>Tid: ingen</translation>
+    </message>
 </context>
 <context>
     <name>WorkedBefore</name>
@@ -24889,6 +26209,14 @@ Exempel: riggen på 144 MHz för att visa 10368 MHz -&gt; offset -10224 MHz.</tr
         <location filename="../logbook/WorkedBefore.cpp" line="930"/>
         <source>Contact made with another callsign (log filter)</source>
         <translation>Kontakt gjord med en annan anropssignal (loggfilter)</translation>
+    </message>
+    <message>
+        <source>Not enough memory to read the log: the contacts already loaded stay in use, new attempt in %1 min.</source>
+        <translation>Inte tillräckligt med minne för att läsa loggen: de redan inlästa kontakterna används fortfarande, nytt försök om %1 min.</translation>
+    </message>
+    <message>
+        <source>Not enough memory to read the log: new attempt in %1 min.</source>
+        <translation>Inte tillräckligt med minne för att läsa loggen: nytt försök om %1 min.</translation>
     </message>
 </context>
 <context>
@@ -27898,6 +29226,14 @@ Högerklicka för att infoga och ta bort.</translation>
         <source>Free text phrases (as today, menu of the Tx lines)</source>
         <translation>Fritextfraser (som idag, menyn för Tx-raderna)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Log the receive dial frequency (for example 144.174 MHz) instead of dial + TX audio frequency (144.176 MHz). The same value goes to the ADIF log, UDP and the online logs. Satellite and crossband QSOs keep their uplink and downlink frequencies.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Logga mottagningens rattfrekvens (till exempel 144,174 MHz) i stället för ratt + TX-ljudfrekvens (144,176 MHz). Samma värde går till ADIF-loggen, UDP och nätloggarna. Satellit- och crossband-QSO:n behåller sina upplänks- och nedlänksfrekvenser.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Log the dial frequency (without audio)</source>
+        <translation>Logga rattfrekvensen (utan ljud)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -28074,6 +29410,42 @@ The damaged file is kept as:
 
 Den skadade filen har sparats som:
 %1</translation>
+    </message>
+    <message>
+        <source>The decoder of the previous session is still running</source>
+        <translation>Avkodaren från förra sessionen körs fortfarande</translation>
+    </message>
+    <message>
+        <source>NBMODES closed without stopping it. Wait a minute and start NBMODES again. If it happens again, restart the computer.</source>
+        <translation>NBMODES stängdes utan att stoppa den. Vänta en minut och starta NBMODES igen. Händer det igen, starta om datorn.</translation>
+    </message>
+    <message>
+        <source>%1 is still closing: it may be saving its files or finishing a QSO import.</source>
+        <translation>%1 håller fortfarande på att stängas: det sparar kanske sina filer eller slutför en import av QSO:n.</translation>
+    </message>
+    <message>
+        <source>Wait a minute, then start it again. Closing it by force now could leave the log half written.</source>
+        <translation>Vänta en minut och starta det sedan igen. Att tvångsstänga det nu kan lämna loggen halvskriven.</translation>
+    </message>
+    <message>
+        <source>«Close the stuck copy and start normally» closes it and starts with your usual settings.</source>
+        <translation>«Stäng den hängda kopian och starta normalt» stänger den och startar med dina vanliga inställningar.</translation>
+    </message>
+    <message>
+        <source>The stuck copy could not be closed. Restart the computer, then start %1 again.</source>
+        <translation>Den hängda kopian kunde inte stängas. Starta om datorn och starta sedan %1 igen.</translation>
+    </message>
+    <message>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, end %1 (process %2) in Task Manager and start %3 again.</source>
+        <translation>Om du inte ser fönstret för den redan öppna kopian, vänta en minut: den kanske fortfarande startar. Visas inget, stäng det här meddelandet, avsluta %1 (process %2) i Aktivitetshanteraren och starta %3 igen.</translation>
+    </message>
+    <message>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, press Option-Command-Esc, choose %1 in the list, click Force Quit and start it again.</source>
+        <translation>Om du inte ser fönstret för den redan öppna kopian, vänta en minut: den kanske fortfarande startar. Visas inget, stäng det här meddelandet, tryck Alternativ-Kommando-Esc, välj %1 i listan, klicka på Tvångsavsluta och starta det igen.</translation>
+    </message>
+    <message>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, close process %1 (system monitor, or kill -9 %1) and start %2 again.</source>
+        <translation>Om du inte ser fönstret för den redan öppna kopian, vänta en minut: den kanske fortfarande startar. Visas inget, stäng det här meddelandet, stäng process %1 (systemövervakaren eller kill -9 %1) och starta %2 igen.</translation>
     </message>
 </context>
 <context>
@@ -28416,6 +29788,10 @@ Den skadade filen har sparats som:
         <source>%1 callsigns — %2. The previous one is in CALL3.bak.</source>
         <translation>%1 anropssignaler — %2. Den föregående finns i CALL3.bak.</translation>
     </message>
+    <message>
+        <source>%1 cannot be read now, perhaps another program is using it. Nothing was changed: it will be tried again later.</source>
+        <translation>%1 kan inte läsas nu, kanske använder ett annat program den. Inget ändrades: ett nytt försök görs senare.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::CallInfo</name>
@@ -28660,6 +30036,30 @@ Den skadade filen har sparats som:
     <message>
         <source>(not sent: not logged in)</source>
         <translation>(inte skickat: inte inloggad)</translation>
+    </message>
+    <message>
+        <source>closed by the server</source>
+        <translation>stängd av servern</translation>
+    </message>
+    <message>
+        <source>not answering</source>
+        <translation>svarar inte</translation>
+    </message>
+    <message>
+        <source>not answering (connected, but the server stays silent)</source>
+        <translation>svarar inte (ansluten, men servern är tyst)</translation>
+    </message>
+    <message>
+        <source>the server refuses the connection: try another cluster</source>
+        <translation>servern nekar anslutningen: prova ett annat cluster</translation>
+    </message>
+    <message>
+        <source>connection lost: no data from the server</source>
+        <translation>anslutningen bröts: inga data från servern</translation>
+    </message>
+    <message>
+        <source>%1 is not answering: using the backup server %2</source>
+        <translation>%1 svarar inte: använder reservservern %2</translation>
     </message>
 </context>
 <context>
@@ -30651,6 +32051,32 @@ Visas i rött när det inte är ett giltigt datum: då filtreras ingenting</tran
         <source>Last 4 passes of each station: +3 dB or more is rising, -3 dB or less is fading. Only inside the same group: «answer now» and QSOs half done still come first. Not with «order of arrival».</source>
         <translation>De senaste 4 passagerna för varje station: +3 dB eller mer är stigande, -3 dB eller mindre är avtagande. Bara inom samma grupp: ”svara nu” och halvfärdiga QSO kommer fortfarande först. Inte med ”i ankomstordning”.</translation>
     </message>
+    <message>
+        <source>Multi Answer log</source>
+        <translation>Multi Answer-logg</translation>
+    </message>
+    <message>
+        <source>Log Multi Answer QSOs automatically, without the Log QSO window</source>
+        <translation>Logga Multi Answer-QSO:n automatiskt, utan fönstret Logga QSO</translation>
+    </message>
+    <message>
+        <source>Each QSO goes into the log when it ends (RR73/73), even with «Prompt me to log QSO» on. A QSO already logged in the last 10 minutes (same call, band and mode) is not logged twice.</source>
+        <translation>Varje QSO skrivs i loggen när det slutar (RR73/73), även med «Fråga mig om att logga QSO» på. Ett QSO som redan loggats de senaste 10 minuterna (samma anropssignal, band och trafiksätt) loggas inte två gånger.</translation>
+    </message>
+    <message>
+        <source>together with the main log</source>
+        <translation>tillsammans med huvudloggen</translation>
+    </message>
+    <message>
+        <source>separate ADIF file</source>
+        <translation>i en separat ADIF-fil</translation>
+    </message>
+    <message>
+        <source>Together: Multi Answer QSOs go into the main log, UDP and the online logs as usual.
+Separate: they go only into an ADIF file of their own, one per Multi Answer session (folder MultiAnswer next to the log); not into the main log, UDP, N1MM, Club Log, QRZ, Cloudlog or eQSL. They still count as worked. When you switch Multi Answer off the program shows where the file is.</source>
+        <translation>Tillsammans: Multi Answer-QSO:n går till huvudloggen, UDP och nätloggarna som vanligt.
+Separat: de går bara till en egen ADIF-fil, en per Multi Answer-session (mappen MultiAnswer bredvid loggen); inte till huvudloggen, UDP, N1MM, Club Log, QRZ, Cloudlog eller eQSL. De räknas ändå som körda. När du stänger av Multi Answer visar programmet var filen finns.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::NotifyPage</name>
@@ -32126,6 +33552,46 @@ Visas i rött när det inte är ett giltigt datum: då filtreras ingenting</tran
         <source>IC-7610: the I/Q is back.</source>
         <translation>IC-7610: I/Q är tillbaka.</translation>
     </message>
+    <message>
+        <source>the ExtIO DLL is still busy: close the other source that uses it, or restart NBMODES</source>
+        <translation>ExtIO-DLL:en är fortfarande upptagen: stäng den andra källan som använder den, eller starta om NBMODES</translation>
+    </message>
+    <message>
+        <source>the receiver does not answer: close the other programs that use it, or restart NBMODES</source>
+        <translation>mottagaren svarar inte: stäng de andra program som använder den, eller starta om NBMODES</translation>
+    </message>
+    <message>
+        <source>the ExtIO DLL does not answer (%1)</source>
+        <translation>ExtIO-DLL:en svarar inte (%1)</translation>
+    </message>
+    <message>
+        <source>the 32-bit bridge for ExtIO DLLs is from another NBMODES version: install NBMODES again</source>
+        <translation>32-bitarsbryggan för ExtIO-DLL:er är från en annan NBMODES-version: installera NBMODES igen</translation>
+    </message>
+    <message>
+        <source>another DLL that it needs is missing (often the Visual C++ runtime)</source>
+        <translation>en annan DLL som den behöver saknas (ofta Visual C++-runtime)</translation>
+    </message>
+    <message>
+        <source>the ExtIO DLL stopped the I/Q stream: start it again from its window, or reopen the SDR source</source>
+        <translation>ExtIO-DLL:en stoppade I/Q-strömmen: starta den igen från dess fönster, eller öppna SDR-källan på nytt</translation>
+    </message>
+    <message>
+        <source>the SDRplay receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>SDRplay-mottagaren drogs ur eller har stannat: kontrollera USB-kabeln och öppna sedan SDR-källan igen för att försöka på nytt</translation>
+    </message>
+    <message>
+        <source>the 32-bit bridge for ExtIO DLLs is missing (%1): install NBMODES again</source>
+        <translation>32-bitarsbryggan för ExtIO-DLL:er saknas (%1): installera NBMODES igen</translation>
+    </message>
+    <message>
+        <source>the 32-bit bridge for ExtIO DLLs did not start: %1</source>
+        <translation>32-bitarsbryggan för ExtIO-DLL:er startade inte: %1</translation>
+    </message>
+    <message>
+        <source>the ExtIO DLL stopped working (error 0x%1): reopen the SDR source to try again</source>
+        <translation>ExtIO-DLL:en slutade fungera (fel 0x%1): öppna SDR-källan igen för att försöka på nytt</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -33295,6 +34761,22 @@ av Costantino IC8TEM</translation>
         <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
         <translation>Med IC-7610 är mitten radions Main-band och samplingstakten är fast: ställ in radion nära kanalerna, eller ta bort dem från listan.</translation>
     </message>
+    <message>
+        <source>Source: %1</source>
+        <translation>Källa: %1</translation>
+    </message>
+    <message>
+        <source>FT2 calling frequencies (dial, USB). No IARU band plan lists them yet: they are the defaults of Decodium (IU8LMC) and MSHV (LZ2HV). 40 m has two in use, 7.052 and 7.062</source>
+        <translation>FT2-anropsfrekvenser (ratt, USB). Ingen IARU-bandplan tar upp dem ännu: de är standardvärdena i Decodium (IU8LMC) och MSHV (LZ2HV). På 40 m används två, 7,052 och 7,062</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Lägg till</translation>
+    </message>
+    <message>
+        <source>Adds the chosen FT2 frequency to the list, with the FT2 mode; then press Apply</source>
+        <translation>Lägger till den valda FT2-frekvensen i listan, med trafiksättet FT2; tryck sedan på Verkställ</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>
@@ -34003,6 +35485,22 @@ Koppla om radion till mottagning för hand (eller stäng av den) nu.</translatio
     <message>
         <source>Preparing the support package…</source>
         <translation>Förbereder supportpaketet…</translation>
+    </message>
+    <message>
+        <source>memory snapshot of a crash (what the program was doing at that moment)</source>
+        <translation>minnesbild av en krasch (vad programmet gjorde i det ögonblicket)</translation>
+    </message>
+    <message>
+        <source>The memory snapshot is the exception: it cannot be filtered and may contain pieces of what was in memory, passwords included.</source>
+        <translation>Minnesbilden är undantaget: den kan inte filtreras och kan innehålla delar av det som fanns i minnet, även lösenord.</translation>
+    </message>
+    <message>
+        <source>Include the memory snapshot of the crash (it may contain passwords)</source>
+        <translation>Ta med kraschens minnesbild (den kan innehålla lösenord)</translation>
+    </message>
+    <message>
+        <source>crash report</source>
+        <translation>kraschrapport</translation>
     </message>
 </context>
 <context>
@@ -36082,6 +37580,14 @@ Mitt suffix = %O   Hans suffix = %H   Skiljesiffra + mitt suffix = %SO   Skiljes
         <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
         <translation>Utbyte var 30:e s. Ordning: airplanes.live, sedan OpenSky.</translation>
     </message>
+    <message>
+        <source>Aircraft scatter works from 144 MHz up: no exchange on this band.</source>
+        <translation>Flygplansscatter fungerar från 144 MHz och uppåt: inget utbyte på det här bandet.</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter is paused on QO-100: no exchange.</source>
+        <translation>Flygplansscatter är pausad på QO-100: inget utbyte.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::HighlightDialog</name>
@@ -37969,6 +39475,34 @@ Mitt suffix = %O   Hans suffix = %H   Skiljesiffra + mitt suffix = %SO   Skiljes
         <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
         <translation>De senaste 20 korta notiserna med tid: loggade QSO:n, avvisanden, fel.</translation>
     </message>
+    <message>
+        <source>Green RX and red TX lines along the whole waterfall or only a mark at the top. Time on the left or on the right, from the next period.</source>
+        <translation>Gröna RX- och röda TX-linjer längs hela vattenfallet eller bara ett märke överst. Tid till vänster eller höger, från nästa period.</translation>
+    </message>
+    <message>
+        <source>Free typing from the keyboard, as in RTTY: you transmit whenever you want, no timed periods. If locked, unlock it in Settings › General.</source>
+        <translation>Fri skrivning från tangentbordet, som i RTTY: du sänder när du vill, utan fasta perioder. Om det är låst, lås upp det i Inställningar › Allmänt.</translation>
+    </message>
+    <message>
+        <source>Q65 only: searches the band in many narrow windows, to hear more weak callers in the Pile-up. It stops in time for your answer.</source>
+        <translation>Endast Q65: söker igenom bandet i många smala fönster, för att höra fler svaga anropare i Pile-up. Slutar i tid för ditt svar.</translation>
+    </message>
+    <message>
+        <source>Next passes of the RS-44 satellite, orbital data for the Doppler correction, and who receives: SDR or radio.</source>
+        <translation>Satelliten RS-44:s nästa passager, bandata för dopplerkorrektionen och vem som tar emot: SDR eller radio.</translation>
+    </message>
+    <message>
+        <source>Decodes the whole moonbounce segment at once: choose the SDR and the band, then MAP65 or QMAP opens already set.</source>
+        <translation>Avkodar hela EME-segmentet på en gång: välj SDR och band, så öppnas MAP65 eller QMAP färdigt inställt.</translation>
+    </message>
+    <message>
+        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
+        <translation>Använder ett annat programs logg för «tidigare körd»: filen läses bara, inget kopieras.</translation>
+    </message>
+    <message>
+        <source>Third engine of the late phase. Automatic: off for this session if after 10 periods it finds less than 3% more lines.</source>
+        <translation>Den sena fasens tredje motor. Automatiskt: av i den här sessionen om den efter 10 perioder hittar mindre än 3% fler rader.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -39143,6 +40677,30 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <source>FT8/FT4 late phase</source>
         <translation>FT8/FT4 sen fas</translation>
     </message>
+    <message>
+        <source>Q65 multiple FTOL (narrow windows)</source>
+        <translation>Q65 flera FTOL (smala fönster)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: it stops after 1-3 s when you may transmit, after 4-12 s when only listening</source>
+        <translation>endast Q65, varje period: den slutar efter 1-3 s när du får sända, efter 4-12 s vid enbart lyssning</translation>
+    </message>
+    <message>
+        <source>On a slow PC the last windows are skipped: they never delay your answer.</source>
+        <translation>På en långsam dator hoppas de sista fönstren över: de fördröjer aldrig ditt svar.</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
+        <translation>☰ › Verktyg › MAP65 / QMAP från SDR:en…</translation>
+    </message>
+    <message>
+        <source>while MAP65 or QMAP is open</source>
+        <translation>medan MAP65 eller QMAP är öppet</translation>
+    </message>
+    <message>
+        <source>every 30 s, only from 144 MHz up and not on QO-100</source>
+        <translation>var 30:e s, endast från 144 MHz och uppåt och inte på QO-100</translation>
+    </message>
 </context>
 <context>
     <name>nbm::notices::Strip</name>
@@ -39164,6 +40722,484 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
     <message>
         <source>No notices yet.</source>
         <translation>Inga notiser än.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::OtherAdifDialog</name>
+    <message>
+        <source>ADIF file of the other program</source>
+        <translation>Det andra programmets ADIF-fil</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>Välj fil…</translation>
+    </message>
+    <message>
+        <source>This is the NBMODES log: it is already used.</source>
+        <translation>Det här är NBMODES logg: den används redan.</translation>
+    </message>
+    <message>
+        <source>ADIF of another program</source>
+        <translation>Ett annat programs ADIF</translation>
+    </message>
+    <message>
+        <source>The NBMODES log is still empty. Do you already have your QSOs in WSJT-X, JTDX, MSHV or in your station log?</source>
+        <translation>NBMODES logg är fortfarande tom. Har du redan dina QSO:n i WSJT-X, JTDX, MSHV eller i din stationslogg?</translation>
+    </message>
+    <message>
+        <source>NBMODES can also use that ADIF file for &quot;worked before&quot;, for the colours, for new DXCC and grids, for the filters, for Multi Answer and for the hunt.</source>
+        <translation>NBMODES kan även använda den ADIF-filen för «tidigare körd», för färgerna, för nya DXCC och lokatorer, för filtren, för Multi Answer och för Jakt.</translation>
+    </message>
+    <message>
+        <source>Use it: the file is only read, never changed. New QSOs go only into the NBMODES log, and the QSOs of this file are never sent to Club Log, eQSL, LoTW or other services.
+Import it: its QSOs are copied once into the NBMODES log, without duplicates.</source>
+        <translation>Använd den: filen läses bara, ändras aldrig. Nya QSO:n skrivs bara i NBMODES logg, och QSO:na i den här filen skickas aldrig till Club Log, eQSL, LoTW eller andra tjänster.
+Importera den: dess QSO:n kopieras en gång till NBMODES logg, utan dubbletter.</translation>
+    </message>
+    <message>
+        <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>
+        <translation>Den här frågan ställs bara en gång. Du hittar den igen i Arkiv › Logg och i Inställningar › Logg och LoTW.</translation>
+    </message>
+    <message>
+        <source>Use it</source>
+        <translation>Använd den</translation>
+    </message>
+    <message>
+        <source>Import it</source>
+        <translation>Importera den</translation>
+    </message>
+    <message>
+        <source>No, thanks</source>
+        <translation>Nej tack</translation>
+    </message>
+    <message>
+        <source>Do not use it any more</source>
+        <translation>Använd den inte längre</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Stäng</translation>
+    </message>
+    <message>
+        <source>ADIF (*.adi *.adif);;All files (*)</source>
+        <translation>ADIF (*.adi *.adif);;Alla filer (*)</translation>
+    </message>
+    <message>
+        <source>No log of another program found on this computer: choose the ADIF file.</source>
+        <translation>Ingen logg från något annat program hittades på den här datorn: välj ADIF-filen.</translation>
+    </message>
+    <message>
+        <source>The file is not there now. NBMODES reads it as soon as it comes back.</source>
+        <translation>Filen finns inte just nu. NBMODES läser den så snart den är tillbaka.</translation>
+    </message>
+    <message>
+        <source>%1 MB, last written %2.</source>
+        <translation>%1 MB, senast skriven %2.</translation>
+    </message>
+    <message>
+        <source>In use now.</source>
+        <translation>Används nu.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm</name>
+    <message>
+        <source>Not enough memory</source>
+        <translation>Inte tillräckligt med minne</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Map65Window</name>
+    <message>
+        <source>SDRplay RSP</source>
+        <translation>SDRplay RSP</translation>
+    </message>
+    <message>
+        <source>ExtIO DLL</source>
+        <translation>ExtIO-DLL</translation>
+    </message>
+    <message>
+        <source>IC-7610 ([USB 2] port)</source>
+        <translation>IC-7610 ([USB 2]-port)</translation>
+    </message>
+    <message>
+        <source>empty = automatic search</source>
+        <translation>tomt = automatisk sökning</translation>
+    </message>
+    <message>
+        <source>TCI (SunSDR, ExpertSDR)</source>
+        <translation>TCI (SunSDR, ExpertSDR)</translation>
+    </message>
+    <message>
+        <source>RTL-SDR via network (rtl_tcp)</source>
+        <translation>RTL-SDR via nätverk (rtl_tcp)</translation>
+    </message>
+    <message>
+        <source>SpyServer (Airspy, HF+)</source>
+        <translation>SpyServer (Airspy, HF+)</translation>
+    </message>
+    <message>
+        <source>Stereo sound card (FUNcube, Softrock)</source>
+        <translation>Stereoljudkort (FUNcube, Softrock)</translation>
+    </message>
+    <message>
+        <source>I/Q WAV file</source>
+        <translation>I/Q WAV-fil</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP from the SDR</source>
+        <translation>MAP65 och QMAP från SDR:en</translation>
+    </message>
+    <message>
+        <source>Receiver</source>
+        <translation>Mottagare</translation>
+    </message>
+    <message>
+        <source>The proposed rate is enough: a higher one only uses more CPU</source>
+        <translation>Den föreslagna räcker: en högre använder bara mer CPU</translation>
+    </message>
+    <message>
+        <source>Sample rate</source>
+        <translation>Samplingsfrekvens</translation>
+    </message>
+    <message>
+        <source>Browse…</source>
+        <translation>Bläddra…</translation>
+    </message>
+    <message>
+        <source>DLL window</source>
+        <translation>DLL-fönster</translation>
+    </message>
+    <message>
+        <source>Shows the window of the DLL, where the gain and the antenna are set</source>
+        <translation>Visar DLL:ens fönster, där förstärkning och antenn ställs in</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Band</translation>
+    </message>
+    <message>
+        <source>Centre</source>
+        <translation>Centrum</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP receive 43 kHz below and above</source>
+        <translation>MAP65 och QMAP tar emot 43 kHz under och över</translation>
+    </message>
+    <message>
+        <source>Frequency on the air minus frequency of the receiver: 116 for a 144 to 28 MHz transverter. 0 = no transverter</source>
+        <translation>Frekvensen i luften minus mottagarens frekvens: 116 för en transverter från 144 till 28 MHz. 0 = ingen transverter</translation>
+    </message>
+    <message>
+        <source>Transverter oscillator (0 = none)</source>
+        <translation>Transverterns oscillator (0 = ingen)</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>Open QMAP</source>
+        <translation>Öppna QMAP</translation>
+    </message>
+    <message>
+        <source>Open MAP65</source>
+        <translation>Öppna MAP65</translation>
+    </message>
+    <message>
+        <source>Send the I/Q</source>
+        <translation>Skicka I/Q</translation>
+    </message>
+    <message>
+        <source>Sends 96 kHz of I/Q around the centre to MAP65 and QMAP while one of them is open, also with this window closed. It turns on by itself when you open them from here</source>
+        <translation>Skickar 96 kHz I/Q kring centrum till MAP65 och QMAP medan något av dem är öppet, även med det här fönstret stängt. Slås på av sig själv när du öppnar dem härifrån</translation>
+    </message>
+    <message>
+        <source>Fixed level, to measure the noise of Sun and Moon</source>
+        <translation>Fast nivå, för att mäta bruset från solen och månen</translation>
+    </message>
+    <message>
+        <source>Normally the level follows the noise, so MAP65 and QMAP always work at their best, but the noise they show never changes</source>
+        <translation>Normalt följer nivån bruset, så att MAP65 och QMAP alltid arbetar som bäst, men bruset de visar ändras aldrig</translation>
+    </message>
+    <message>
+        <source>This one</source>
+        <translation>Den här</translation>
+    </message>
+    <message>
+        <source>Another one, IP address:</source>
+        <translation>En annan, IP-adress:</translation>
+    </message>
+    <message>
+        <source>Computer</source>
+        <translation>Dator</translation>
+    </message>
+    <message>
+        <source>WAV (*.wav)</source>
+        <translation>WAV (*.wav)</translation>
+    </message>
+    <message>
+        <source>DLL (*.dll *.so *.dylib)</source>
+        <translation>DLL (*.dll *.so *.dylib)</translation>
+    </message>
+    <message>
+        <source>File or DLL</source>
+        <translation>Fil eller DLL</translation>
+    </message>
+    <message>
+        <source>Sound card</source>
+        <translation>Ljudkort</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adress</translation>
+    </message>
+    <message>
+        <source>receiver on %1</source>
+        <translation>mottagare på %1</translation>
+    </message>
+    <message>
+        <source>too high for this band</source>
+        <translation>för hög för det här bandet</translation>
+    </message>
+    <message>
+        <source>On that computer: input from the network, port %1, 96000 Hz</source>
+        <translation>På den datorn: ingång från nätverket, port %1, 96000 Hz</translation>
+    </message>
+    <message>
+        <source>It is open</source>
+        <translation>Det är öppet</translation>
+    </message>
+    <message>
+        <source>Already open (or port %1 is used by another program)</source>
+        <translation>Redan öppet (eller porten %1 används av ett annat program)</translation>
+    </message>
+    <message>
+        <source>Its stations arrive in «Active Stations» only with NBMODES in Q65</source>
+        <translation>Dess stationer hamnar i «Aktiva stationer» bara när NBMODES är i Q65</translation>
+    </message>
+    <message>
+        <source>MAP65 is already open, but not from here: close it and press again</source>
+        <translation>MAP65 är redan öppet, men inte härifrån: stäng det och tryck igen</translation>
+    </message>
+    <message>
+        <source>Not found in the NBMODES folder</source>
+        <translation>Hittades inte i NBMODES mapp</translation>
+    </message>
+    <message>
+        <source>It did not start: %1</source>
+        <translation>Det startade inte: %1</translation>
+    </message>
+    <message>
+        <source>Opening…</source>
+        <translation>Öppnar…</translation>
+    </message>
+    <message>
+        <source>Ready</source>
+        <translation>Klar</translation>
+    </message>
+    <message>
+        <source>Off: it starts when you open MAP65 or QMAP.</source>
+        <translation>Av: startar när du öppnar MAP65 eller QMAP.</translation>
+    </message>
+    <message>
+        <source>Ready: the receiver opens together with MAP65 or QMAP.</source>
+        <translation>Klar: mottagaren öppnas tillsammans med MAP65 eller QMAP.</translation>
+    </message>
+    <message>
+        <source>Write the IP address of the other computer, for example 192.168.1.20.</source>
+        <translation>Skriv den andra datorns IP-adress, till exempel 192.168.1.20.</translation>
+    </message>
+    <message>
+        <source>Running: %1, %2, centre %3</source>
+        <translation>Körs: %1, %2, centrum %3</translation>
+    </message>
+    <message>
+        <source>, noise %1 dB</source>
+        <translation>, brus %1 dB</translation>
+    </message>
+    <message>
+        <source>, %1 packets/s</source>
+        <translation>, %1 paket/s</translation>
+    </message>
+    <message>
+        <source>File › SDR receive source</source>
+        <translation>Arkiv › SDR-mottagningskälla</translation>
+    </message>
+    <message>
+        <source>in the window of the DLL</source>
+        <translation>i DLL:ens fönster</translation>
+    </message>
+    <message>
+        <source>gain= in the address</source>
+        <translation>gain= i adressen</translation>
+    </message>
+    <message>
+        <source>Noise too low: raise the gain of the receiver (%1).</source>
+        <translation>Bruset är för lågt: höj mottagarens förstärkning (%1).</translation>
+    </message>
+    <message>
+        <source>Noise too high: lower the gain of the receiver (%1).</source>
+        <translation>Bruset är för högt: sänk mottagarens förstärkning (%1).</translation>
+    </message>
+    <message>
+        <source>%1 gives only %2: MAP65 and QMAP need at least 96 kS/s. Choose a higher sample rate.</source>
+        <translation>%1 ger bara %2: MAP65 och QMAP behöver minst 96 kS/s. Välj en högre samplingsfrekvens.</translation>
+    </message>
+    <message>
+        <source>To try again press «Open MAP65» or «Open QMAP».</source>
+        <translation>Tryck på «Öppna MAP65» eller «Öppna QMAP» för att försöka igen.</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting: the receiver opens as soon as it ends.</source>
+        <translation>NBMODES sänder: mottagaren öppnas så snart det är klart.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): NBMODES does not know its frequency and sends nothing to MAP65 and QMAP.</source>
+        <translation>Radion svarar inte (CAT): NBMODES vet inte dess frekvens och skickar inget till MAP65 och QMAP.</translation>
+    </message>
+    <message>
+        <source>The radio is not connected (CAT): this frequency may be wrong.</source>
+        <translation>Radion är inte ansluten (CAT): den här frekvensen kan vara fel.</translation>
+    </message>
+    <message>
+        <source>Out of band: the radio is on %1. Tune it to %2, at most %3 kHz away.</source>
+        <translation>Utanför bandet: radion är på %1. Ställ in den på %2, högst %3 kHz därifrån.</translation>
+    </message>
+    <message>
+        <source>Out of band: the receiver is on %1 and does not reach %2. Either the main reception or the HF wide listening is using it, or the transverter oscillator is missing.</source>
+        <translation>Utanför bandet: mottagaren är på %1 och når inte %2. Antingen använder huvudmottagningen eller den breda HF-lyssningen den, eller så saknas transverterns oscillator.</translation>
+    </message>
+    <message>
+        <source>The address of the other computer is not valid: write its IP address.</source>
+        <translation>Den andra datorns adress är ogiltig: skriv dess IP-adress.</translation>
+    </message>
+    <message>
+        <source>Waiting for the samples of the receiver…</source>
+        <translation>Väntar på mottagarens samplingar…</translation>
+    </message>
+    <message>
+        <source>Choose the ExtIO DLL of your receiver: its maker supplies it (ExtIO_….dll).</source>
+        <translation>Välj din mottagares ExtIO-DLL: tillverkaren tillhandahåller den (ExtIO_….dll).</translation>
+    </message>
+    <message>
+        <source>The file does not exist.</source>
+        <translation>Filen finns inte.</translation>
+    </message>
+    <message>
+        <source>%1-bit DLL: NBMODES opens it directly.</source>
+        <translation>%1-bitars DLL: NBMODES öppnar den direkt.</translation>
+    </message>
+    <message>
+        <source>32-bit DLL: NBMODES opens it with its nbm-extio32.exe program.</source>
+        <translation>32-bitars DLL: NBMODES öppnar den med sitt program nbm-extio32.exe.</translation>
+    </message>
+    <message>
+        <source>32-bit DLL: it needs the nbm-extio32.exe program of NBMODES, which is missing. Install NBMODES again.</source>
+        <translation>32-bitars DLL: den behöver NBMODES program nbm-extio32.exe, som saknas. Installera NBMODES igen.</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: it needs the 64-bit NBMODES.</source>
+        <translation>64-bitars DLL: den behöver 64-bitarsversionen av NBMODES.</translation>
+    </message>
+    <message>
+        <source>This file is not a DLL for this computer.</source>
+        <translation>Den här filen är ingen DLL för den här datorn.</translation>
+    </message>
+    <message>
+        <source>SDRplay API found.</source>
+        <translation>SDRplay API hittades.</translation>
+    </message>
+    <message>
+        <source>SDRplay API not found: install the SDRplay API 3.x from %1, then come back here.</source>
+        <translation>SDRplay API hittades inte: installera SDRplay API 3.x från %1 och kom sedan tillbaka hit.</translation>
+    </message>
+    <message>
+        <source>I/Q driver found (FTD3XX).</source>
+        <translation>I/Q-drivrutin hittades (FTD3XX).</translation>
+    </message>
+    <message>
+        <source>FTD3XX.dll not found: install the Icom USB I/Q package (folder drivers\icom-ic7610-usb-iq of NBMODES).</source>
+        <translation>FTD3XX.dll hittades inte: installera Icoms USB I/Q-paket (mappen drivers\icom-ic7610-usb-iq i NBMODES).</translation>
+    </message>
+    <message>
+        <source>By itself the IC-7610 receives only HF and 50 MHz: for this band write the transverter oscillator below.</source>
+        <translation>IC-7610 tar själv bara emot HF och 50 MHz: för det här bandet, skriv transverterns oscillator nedan.</translation>
+    </message>
+    <message>
+        <source>Keep the Main of the radio within %1 kHz of %2.</source>
+        <translation>Håll radions Main inom %1 kHz från %2.</translation>
+    </message>
+    <message>
+        <source>The centre is the one of the radio: tune it (DDS) within %1 kHz of %2.</source>
+        <translation>Centrum är radions: ställ in den (DDS) inom %1 kHz från %2.</translation>
+    </message>
+    <message>
+        <source>Start rtl_tcp first. Without an address: this computer, port 1234.</source>
+        <translation>Starta rtl_tcp först. Utan adress: den här datorn, port 1234.</translation>
+    </message>
+    <message>
+        <source>Start SpyServer first. Without an address: this computer, port 5555.</source>
+        <translation>Starta SpyServer först. Utan adress: den här datorn, port 5555.</translation>
+    </message>
+    <message>
+        <source>Write the name of the sound card, or part of it.</source>
+        <translation>Skriv ljudkortets namn, eller en del av det.</translation>
+    </message>
+    <message>
+        <source>NBMODES does not tune this receiver: tune it to %1 with its program.</source>
+        <translation>NBMODES ställer inte in den här mottagaren: ställ den på %1 med dess program.</translation>
+    </message>
+    <message>
+        <source>An I/Q recording, for tests: choose a real receiver to use MAP65 and QMAP.</source>
+        <translation>En I/Q-inspelning, för test: välj en riktig mottagare för att använda MAP65 och QMAP.</translation>
+    </message>
+    <message>
+        <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
+        <translation>Den här mottagaren är för smal för MAP65 och QMAP: välj en annan.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNews</name>
+    <message>
+        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
+        <translation>Satelliter: QO-100 är nu ett band som de andra, i full duplex om radion klarar det. Nytt band RS-44 i FT4 med automatisk doppler (CE3SX).</translation>
+    </message>
+    <message>
+        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
+        <translation>Två sorters profiler: de lätta, som förut, och de fullständiga, som även byter radio, ljud och alla inställningar (IZ5MMT, IU1MJS, IT9RWB).</translation>
+    </message>
+    <message>
+        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
+        <translation>Byt station i farten i FT8: ditt klick går ut i luften direkt, utan gränsen på 4,5 sekunder. Med Multi Answer på kommer stationen du klickar på först (IU1DOF).</translation>
+    </message>
+    <message>
+        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
+        <translation>Logg: Multi Answer-QSO:n kan sparas utan fönstret Logga QSO, även i en separat ADIF-fil (DK5EW). NBMODES kan läsa ett annat programs logg för att veta vem du redan har kört (IW1DQS).</translation>
+    </message>
+    <message>
+        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
+        <translation>Radio eller ljud svarar inte: Övervaka slås på ändå, ljudkortet startar om av sig självt och varningarna syns i alla vyer (IK0NHT).</translation>
+    </message>
+    <message>
+        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
+        <translation>I alla vyer: knappen Rensa DX, överhoppad Tx1 förblir överhoppad, vattenfallets RX- och TX-linjer som du vill ha dem (CE3SX). F1 öppnar NBMODES manual, med textsökning.</translation>
+    </message>
+    <message>
+        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
+        <translation>SDRplay, ExtIO och IC-7610 även för MAP65 och QMAP. Q65: rapporter i dB rättade och lyssning i flera smala fönster samtidigt (DK5EW).</translation>
+    </message>
+    <message>
+        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
+        <translation>Mac: vi har rättat de orsaker vi hittat till att NBMODES stängs av sig självt (DV6YDG, IK0LYL). Händer det fortfarande, skicka oss macOS-rapporten.</translation>
+    </message>
+    <message>
+        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
+        <translation>Lättare: MSHV-avkodarna använder cirka 30% mindre CPU med samma avkodningar, och Decodium startar bara när det behövs.</translation>
+    </message>
+    <message>
+        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
+        <translation>Sparade WAV-filer raderas nu verkligen efter 7 dagar. För att behålla dem: ☰ › Arkiv › Spara › Behåll sparade WAV-filer › För alltid.</translation>
     </message>
 </context>
 </TS>

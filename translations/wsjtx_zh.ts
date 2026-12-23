@@ -2899,6 +2899,502 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>FSK441: 2nd decoder (N)</source>
         <translation>FSK441：第 2 解码器（N）</translation>
     </message>
+    <message>
+        <source>closing the previous connection</source>
+        <translation>正在关闭之前的连接</translation>
+    </message>
+    <message>
+        <source>opening the port</source>
+        <translation>正在打开端口</translation>
+    </message>
+    <message>
+        <source>connecting to the program or network</source>
+        <translation>正在连接程序或网络</translation>
+    </message>
+    <message>
+        <source>waiting for the answer</source>
+        <translation>正在等待应答</translation>
+    </message>
+    <message>
+        <source>reading the VFOs</source>
+        <translation>正在读取 VFO</translation>
+    </message>
+    <message>
+        <source>checking the frequency step</source>
+        <translation>正在检查频率步进</translation>
+    </message>
+    <message>
+        <source>starting the audio</source>
+        <translation>正在启动音频</translation>
+    </message>
+    <message>
+        <source>reading the radio</source>
+        <translation>正在读取电台</translation>
+    </message>
+    <message>
+        <source>Connecting to the radio: %1 (%2 s)</source>
+        <translation>正在连接电台：%1（%2 秒）</translation>
+    </message>
+    <message>
+        <source>Radio connected in %1 s (longest step: %2, %3 s)</source>
+        <translation>电台已在 %1 秒内连接（最耗时步骤：%2，%3 秒）</translation>
+    </message>
+    <message>
+        <source>Enable JTTY (experimental)</source>
+        <translation>启用 JTTY（实验性）</translation>
+    </message>
+    <message>
+        <source>The radio has not given its frequency yet: wait for Test CAT to turn green, or choose a band in the main window, then press Test PTT again.</source>
+        <translation>电台尚未给出频率：请等“测试 CAT”变绿，或在主窗口选择波段，然后再按一次“测试 PTT”。</translation>
+    </message>
+    <message>
+        <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on here or in Tools.</source>
+        <translation>支持 TCI 的程序（日志、面板、skimmer）连接到这里：它们接收 RX 音频和 CAT 状态（频率、模式、异频、TX），如允许还可设置频率。发射和模式仍由 NBMODES 控制。可在此处或在“工具”中开启服务器。</translation>
+    </message>
+    <message>
+        <source>Lower Vol TX when the radio&apos;s ALC works</source>
+        <translation>电台 ALC 动作时降低 Vol TX</translation>
+    </message>
+    <message>
+        <source>If the radio reports the ALC (CAT or TCI) and it works during TX, NBMODES lowers Vol TX by itself: cleaner signal. Same choice as Tools › TX power and SWR.</source>
+        <translation>如果电台上报 ALC（CAT 或 TCI）且发射时 ALC 动作，NBMODES 会自动降低 Vol TX：信号更干净。与 工具 › 发射功率和驻波 为同一设置。</translation>
+    </message>
+    <message>
+        <source>Warn if ALC stays over half scale</source>
+        <translation>ALC 持续超过半刻度时警告</translation>
+    </message>
+    <message>
+        <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
+        <translation>发射时，如果电台 ALC 连续 3 秒超过 50%，状态栏每次发射警告一次：请降低 Vol TX（数字模式不应使用 ALC）。需要通过 CAT 读取功率和驻波</translation>
+    </message>
+    <message>
+        <source>Warn if power drops under half</source>
+        <translation>功率降到一半以下时警告</translation>
+    </message>
+    <message>
+        <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
+        <translation>发射时，如果从电台读到的功率连续 3 秒低于本波段上一次发射的一半，状态栏警告一次：请检查天线、功放和电缆</translation>
+    </message>
+    <message>
+        <source>TX limits per band</source>
+        <translation>各波段发射限值</translation>
+    </message>
+    <message>
+        <source>NBMODES warns before transmitting outside these limits. Default: the whole band (ADIF). Narrow them to your licence; «Band default» goes back to the whole band.</source>
+        <translation>超出这些限值发射前，NBMODES 会发出警告。默认：整个波段（ADIF）。请按您的执照收窄；“波段默认”恢复整个波段。</translation>
+    </message>
+    <message>
+        <source>Band default</source>
+        <translation>波段默认</translation>
+    </message>
+    <message>
+        <source>Band:</source>
+        <translation>波段：</translation>
+    </message>
+    <message>
+        <source>from</source>
+        <translation>从</translation>
+    </message>
+    <message>
+        <source>to</source>
+        <translation>到</translation>
+    </message>
+    <message>
+        <source>FSK441 and JT6M: CW ID with the 73, even with «CW ID after 73» off</source>
+        <translation>FSK441 和 JT6M：即使“73 后发 CW ID”关闭，也随 73 发 CW ID</translation>
+    </message>
+    <message>
+        <source>In FSK441 and JT6M the 73 message carries your call in CW in the last seconds of the period. On by default; off = only if «CW ID after 73» is ticked</source>
+        <translation>在 FSK441 和 JT6M 中，73 消息在周期最后几秒以 CW 发送您的呼号。默认开启；关闭 = 仅当勾选“73 后发 CW ID”时</translation>
+    </message>
+    <message>
+        <source>RX frequency follows the DX if it moves (FT8, FT4, Q65)</source>
+        <translation>DX 移动时接收频率跟随（FT8、FT4、Q65）</translation>
+    </message>
+    <message>
+        <source>If the station in DX Call transmits far from the RX frequency, the RX frequency moves to it and its line goes to the right window. The TX frequency does not change</source>
+        <translation>如果“DX 呼号”中的电台在远离接收频率处发射，接收频率会移到它那里，其行显示在右侧窗口。发射频率不变</translation>
+    </message>
+    <message>
+        <source>FSK441 random: QSY between 144.360 and 144.370</source>
+        <translation>FSK441 random：在 144.360 与 144.370 之间 QSY</translation>
+    </message>
+    <message>
+        <source>Entering FSK441 from MSK144 on 144.360 the radio goes to 144.370, and back to 144.360 when you return to MSK144. A different frequency (a sked) is never touched</source>
+        <translation>在 144.360 从 MSK144 进入 FSK441 时电台会转到 144.370，返回 MSK144 时回到 144.360。其他频率（约定通联）绝不改动</translation>
+    </message>
+    <message>
+        <source>Block TX if another instance is transmitting</source>
+        <translation>另一个实例发射时阻止发射</translation>
+    </message>
+    <message>
+        <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Same choice as Tools › Lock TX between instances</source>
+        <translation>适用于共用天线、功放或波段的两个及以上 NBMODES 实例（用 --rig-name 启动）：同一锁组中另一个实例发射时，本实例绝不开始发射。与 工具 › 实例间发射锁定 为同一设置</translation>
+    </message>
+    <message>
+        <source>Only the instances with the same group block each other (capitals and spaces at the ends do not count)</source>
+        <translation>只有同组实例才会互相阻止（不区分大小写，忽略首尾空格）</translation>
+    </message>
+    <message>
+        <source>Lock group:</source>
+        <translation>锁组：</translation>
+    </message>
+    <message>
+        <source>Send 73 after RR73</source>
+        <translation>RR73 后发送 73</translation>
+    </message>
+    <message>
+        <source>FT8/FT4/FT2 auto-sequence: after your RR73 send also a 73 (as WSJT-X). Off: the QSO ends with RR73. Same choice as Accessories › FT8/FT4 in the menu</source>
+        <translation>FT8/FT4/FT2 自动序列：在您的 RR73 之后再发送一个 73（同 WSJT-X）。关闭：QSO 以 RR73 结束。与菜单中的 附件 › FT8/FT4 为同一设置</translation>
+    </message>
+    <message>
+        <source>End of the QSO (FT8, FT4, FT2)</source>
+        <translation>QSO 结束方式（FT8、FT4、FT2）</translation>
+    </message>
+    <message>
+        <source>TCI server on</source>
+        <translation>TCI 服务器开启</translation>
+    </message>
+    <message>
+        <source>The same switch as Tools › Servers for other programs. If the port is busy the server stays off and the main window says so</source>
+        <translation>与 工具 › 供其他程序使用的服务器 为同一开关。如果端口被占用，服务器保持关闭，主窗口会提示</translation>
+    </message>
+    <message>
+        <source>Other servers for other programs</source>
+        <translation>供其他程序使用的其他服务器</translation>
+    </message>
+    <message>
+        <source>rigctld server (Hamlib NET rigctl), port</source>
+        <translation>rigctld 服务器（Hamlib NET rigctl），端口</translation>
+    </message>
+    <message>
+        <source>Loggers and other programs use Hamlib model 2 (NET rigctl) on 127.0.0.1: they read and set NBMODES&apos; frequency without opening the radio&apos;s CAT port. PTT stays with NBMODES.</source>
+        <translation>日志和其他程序在 127.0.0.1 上使用 Hamlib 型号 2（NET rigctl）：无需打开电台 CAT 端口即可读取和设置 NBMODES 的频率。PTT 仍由 NBMODES 控制。</translation>
+    </message>
+    <message>
+        <source>A new port takes effect at the next start of NBMODES</source>
+        <translation>新端口在下次启动 NBMODES 时生效</translation>
+    </message>
+    <message>
+        <source>(new port: at the next start)</source>
+        <translation>（新端口：下次启动时）</translation>
+    </message>
+    <message>
+        <source>DX cluster server (telnet), port</source>
+        <translation>DX 集群服务器（telnet），端口</translation>
+    </message>
+    <message>
+        <source>Telnet DX cluster server: «DX de» spots of the stations decoded here and by the radio, for N1MM+, DXLog, Log4OM… (connect the logger to 127.0.0.1 and this port). The same station on the same band is spotted at most every 5 minutes</source>
+        <translation>Telnet DX 集群服务器：把本机和电台解码到的电台的“DX de” spot 发给 N1MM+、DXLog、Log4OM…（将日志软件连接到 127.0.0.1 和此端口）。同一波段的同一电台最多每 5 分钟上报一次</translation>
+    </message>
+    <message>
+        <source>also from the network</source>
+        <translation>也允许来自网络</translation>
+    </message>
+    <message>
+        <source>Also other computers of the local network can connect (Windows may ask to allow it in the firewall)</source>
+        <translation>局域网内其他计算机也可以连接（Windows 可能会询问是否在防火墙中放行）</translation>
+    </message>
+    <message>
+        <source>Warn when calling a station already worked (band and mode)</source>
+        <translation>呼叫已通联过的电台时警告（波段和模式）</translation>
+    </message>
+    <message>
+        <source>After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual</source>
+        <translation>双击解码行后，状态栏会提示该呼号在本波段和模式下是否已在日志中。仅为提醒：呼叫照常进行</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>日志每日副本（最近 14 天）</translation>
+    </message>
+    <message>
+        <source>Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)</source>
+        <translation>每天以及之后每小时，将 ADIF 日志和 wsjtx.log 复制到 log-copies 文件夹（每天一个文件夹，保留最近 14 个）</translation>
+    </message>
+    <message>
+        <source>Log upload (QRZ, Club Log)</source>
+        <translation>上传日志（QRZ、Club Log）</translation>
+    </message>
+    <message>
+        <source>Upload each QSO to QRZ Logbook</source>
+        <translation>将每个 QSO 上传到 QRZ Logbook</translation>
+    </message>
+    <message>
+        <source>As soon as you save a QSO it is sent to QRZ.com. Needs the key of your Logbook: the first time NBMODES asks for it and keeps it in the system keychain</source>
+        <translation>QSO 一保存即发送到 QRZ.com。需要您的 Logbook 密钥：首次使用时 NBMODES 会询问，并保存在系统钥匙串中</translation>
+    </message>
+    <message>
+        <source>Upload each QSO to Club Log</source>
+        <translation>将每个 QSO 上传到 Club Log</translation>
+    </message>
+    <message>
+        <source>As soon as you save a QSO it is sent to Club Log. Needs your Club Log login: the first time NBMODES asks for it and keeps it in the system keychain</source>
+        <translation>QSO 一保存即发送到 Club Log。需要您的 Club Log 登录信息：首次使用时 NBMODES 会询问，并保存在系统钥匙串中</translation>
+    </message>
+    <message>
+        <source>TQSL and daily downloads</source>
+        <translation>TQSL 和每日下载</translation>
+    </message>
+    <message>
+        <source>found by itself</source>
+        <translation>自动找到</translation>
+    </message>
+    <message>
+        <source>tqsl.exe used to send the log to LoTW. Empty: NBMODES looks for it by itself</source>
+        <translation>用于将日志发送到 LoTW 的 tqsl.exe。留空：NBMODES 自行查找</translation>
+    </message>
+    <message>
+        <source>Where is TQSL (TrustedQSL)?</source>
+        <translation>TQSL（TrustedQSL）在哪里？</translation>
+    </message>
+    <message>
+        <source>TQSL program:</source>
+        <translation>TQSL 程序：</translation>
+    </message>
+    <message>
+        <source>TQSL station location:</source>
+        <translation>TQSL 台站位置：</translation>
+    </message>
+    <message>
+        <source>asked at the first upload</source>
+        <translation>首次上传时询问</translation>
+    </message>
+    <message>
+        <source>Name of the Station Location in TQSL used to sign the QSOs sent to LoTW</source>
+        <translation>TQSL 中用于签署发送到 LoTW 的 QSO 的 Station Location 名称</translation>
+    </message>
+    <message>
+        <source>Update CALL3.TXT and LoTW every day</source>
+        <translation>每天更新 CALL3.TXT 和 LoTW</translation>
+    </message>
+    <message>
+        <source>Once a day downloads the locators and the list of LoTW users by itself.</source>
+        <translation>每天自动下载一次网格定位和 LoTW 用户列表。</translation>
+    </message>
+    <message>
+        <source>Fill in missing locators from G7VRD</source>
+        <translation>从 G7VRD 补全缺失的网格</translation>
+    </message>
+    <message>
+        <source>For decoded callsigns that are missing from CALL3.TXT or have only a 4-character locator, asks the public G7VRD API for the 6-character locator (at most 40 per minute, once a day per callsign) and writes it to CALL3.TXT.</source>
+        <translation>对于 CALL3.TXT 中没有或只有 4 位网格的解码呼号，向公开的 G7VRD API 查询 6 位网格（每分钟最多 40 个，每个呼号每天一次）并写入 CALL3.TXT。</translation>
+    </message>
+    <message>
+        <source>Rotator</source>
+        <translation>天线旋转器</translation>
+    </message>
+    <message>
+        <source>Turn the antenna on a double click on a decode</source>
+        <translation>双击解码行时转动天线</translation>
+    </message>
+    <message>
+        <source>Double click on a decode: the rotator turns the antenna to the azimuth of the station</source>
+        <translation>双击解码行：旋转器将天线转到该电台的方位角</translation>
+    </message>
+    <message>
+        <source>PstRotator (UDP)</source>
+        <translation>PstRotator (UDP)</translation>
+    </message>
+    <message>
+        <source>Hamlib rotctld (TCP)</source>
+        <translation>Hamlib rotctld (TCP)</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>协议：</translation>
+    </message>
+    <message>
+        <source>Host:</source>
+        <translation>主机：</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>端口：</translation>
+    </message>
+    <message>
+        <source>Antenna lobe (half width):</source>
+        <translation>天线波瓣（半宽）：</translation>
+    </message>
+    <message>
+        <source>After turning, the status bar warns if the station is outside the antenna lobe</source>
+        <translation>转动后，如果电台在天线波瓣之外，状态栏会警告</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>流星散射：将旋转器指向 HOT A 或 HOT B 而不是直达方位</translation>
+    </message>
+    <message>
+        <source>In MSK144, FSK441, JT6M, JTMS and ISCAT send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>在 MSK144、FSK441、JT6M、JTMS 和 ISCAT 中，将旋转器指向 HOT A 或 HOT B 而不是直达方位</translation>
+    </message>
+    <message>
+        <source>Hot spot:</source>
+        <translation>热点：</translation>
+    </message>
+    <message>
+        <source>Automatic (best side for sporadic meteors now)</source>
+        <translation>自动（当前偶现流星的最佳一侧）</translation>
+    </message>
+    <message>
+        <source>HOT A (left of the path)</source>
+        <translation>HOT A（路径左侧）</translation>
+    </message>
+    <message>
+        <source>HOT B (right of the path)</source>
+        <translation>HOT B（路径右侧）</translation>
+    </message>
+    <message>
+        <source>AMS Bulletin 203 table (as WSJT-X)</source>
+        <translation>AMS Bulletin 203 表（同 WSJT-X）</translation>
+    </message>
+    <message>
+        <source>Geometric: distance from the path line</source>
+        <translation>几何法：到路径连线的距离</translation>
+    </message>
+    <message>
+        <source>Method:</source>
+        <translation>方法：</translation>
+    </message>
+    <message>
+        <source> km</source>
+        <translation> km</translation>
+    </message>
+    <message>
+        <source>Distance of the hot spots from the middle of the path, at right angles (W8WN: 50–150 km)</source>
+        <translation>热点距路径中点的垂直距离（W8WN：50–150 km）</translation>
+    </message>
+    <message>
+        <source>Distance from the path:</source>
+        <translation>距路径距离：</translation>
+    </message>
+    <message>
+        <source>Trail height:</source>
+        <translation>余迹高度：</translation>
+    </message>
+    <message>
+        <source>Mean height of the meteor trails (E layer): it changes only the elevation shown, not the azimuth</source>
+        <translation>流星余迹平均高度（E 层）：只改变显示的仰角，不改变方位角</translation>
+    </message>
+    <message>
+        <source>Theme:</source>
+        <translation>主题：</translation>
+    </message>
+    <message>
+        <source>Colours of the whole program. Changes at once, without restart. Same choice as View › Appearance › Theme</source>
+        <translation>整个程序的颜色。立即生效，无需重启。与 视图 › 外观 › 主题 为同一设置</translation>
+    </message>
+    <message>
+        <source>Country prefix beside the name</source>
+        <translation>名称旁显示国家前缀</translation>
+    </message>
+    <message>
+        <source>Writes the country prefix before the country name on the decoded lines (IT9 Sicily).</source>
+        <translation>在解码行中国家名称前写出国家前缀（IT9 西西里）。</translation>
+    </message>
+    <message>
+        <source>Menu tooltips</source>
+        <translation>菜单工具提示</translation>
+    </message>
+    <message>
+        <source>Shows these explanations when the pointer rests on a menu entry.</source>
+        <translation>指针停在菜单项上时显示这些说明。</translation>
+    </message>
+    <message>
+        <source>Automatic Hound when a Fox is heard</source>
+        <translation>听到 Fox 时自动切换 Hound</translation>
+    </message>
+    <message>
+        <source>In normal FT8, when a DXpedition Fox is decoded switch to Hound without changing the radio frequency, and go back to normal FT8 when the QSO with the Fox is over. TX is never enabled automatically.</source>
+        <translation>在普通 FT8 中解码到 DXpedition 的 Fox 时，不改变电台频率即切换到 Hound，与 Fox 的 QSO 结束后返回普通 FT8。绝不会自动启用发射。</translation>
+    </message>
+    <message>
+        <source>Recognize SuperFox in normal FT8</source>
+        <translation>在普通 FT8 中识别 SuperFox</translation>
+    </message>
+    <message>
+        <source>In normal FT8 also try the SuperFox decoder in the first (even) periods. Uses some more CPU every 30 seconds.</source>
+        <translation>在普通 FT8 中，第一（偶数）周期也尝试 SuperFox 解码器。每 30 秒多用一点 CPU。</translation>
+    </message>
+    <message>
+        <source>NTP server:</source>
+        <translation>NTP 服务器：</translation>
+    </message>
+    <message>
+        <source>Server to compare the PC clock with (right click on the clock offers the same choice)</source>
+        <translation>用于比对电脑时钟的服务器（右键单击时钟提供同样的选择）</translation>
+    </message>
+    <message>
+        <source>Correct the clock used by NBMODES automatically</source>
+        <translation>自动校正 NBMODES 使用的时钟</translation>
+    </message>
+    <message>
+        <source>Corrects the time used by NBMODES by itself: from NTP, or from the DT of the decodes when no NTP server answers. The Windows clock does not change.</source>
+        <translation>自动校正 NBMODES 使用的时间：来自 NTP，或在没有 NTP 服务器应答时根据解码的 DT。Windows 时钟不会改变。</translation>
+    </message>
+    <message>
+        <source>Waterfall drawing:</source>
+        <translation>瀑布图绘制：</translation>
+    </message>
+    <message>
+        <source>Automatic (GPU if suitable)</source>
+        <translation>自动（合适时使用 GPU）</translation>
+    </message>
+    <message>
+        <source>Always with the GPU</source>
+        <translation>始终使用 GPU</translation>
+    </message>
+    <message>
+        <source>Always with the CPU</source>
+        <translation>始终使用 CPU</translation>
+    </message>
+    <message>
+        <source>Who draws the waterfall: graphics card or processor. Change it only if the waterfall stutters.</source>
+        <translation>由显卡还是处理器绘制瀑布图。仅当瀑布图卡顿时才需更改。</translation>
+    </message>
+    <message>
+        <source>Late phase: MSHV engine</source>
+        <translation>迟到阶段：MSHV 引擎</translation>
+    </message>
+    <message>
+        <source>Used only with the late phase on (Decode menu). Off saves CPU on old PCs</source>
+        <translation>仅在开启迟到阶段时使用（解码菜单）。关闭可在旧电脑上节省 CPU</translation>
+    </message>
+    <message>
+        <source>Late phase: Decodium engine</source>
+        <translation>迟到阶段：Decodium 引擎</translation>
+    </message>
+    <message>
+        <source>Used only with the late phase on (Decode menu), on Windows 10 and later. Off saves CPU on old PCs</source>
+        <translation>仅在开启迟到阶段时使用（解码菜单），适用于 Windows 10 及以上。关闭可在旧电脑上节省 CPU</translation>
+    </message>
+    <message>
+        <source>JT65: maximum decodes per period:</source>
+        <translation>JT65：每周期最大解码数：</translation>
+    </message>
+    <message>
+        <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
+        <translation>JT65 在一个周期内解码到此数量后停止（同 MSHV 的“Max decoded signals”）：在慢电脑上解码器能按时完成。全部 = 不限</translation>
+    </message>
+    <message>
+        <source>Also use the ADIF of another program (read only)</source>
+        <translation>同时使用其他程序的 ADIF（只读）</translation>
+    </message>
+    <message>
+        <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
+        <translation>WSJT-X、JTDX、MSHV 或您台站日志中的 QSO 也按您选择的规则在所有波段和模式上计为已通联。该文件只读：新的 QSO 只写入 NBMODES 日志，此文件中的 QSO 绝不会发送到在线服务。</translation>
+    </message>
+    <message>
+        <source>ADIF file of the other program</source>
+        <translation>另一程序的 ADIF 文件</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>选择文件…</translation>
+    </message>
+    <message>
+        <source>This is the NBMODES log: it is already used.</source>
+        <translation>这是 NBMODES 日志：已在使用中。</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -5132,6 +5628,10 @@ Error: %2 - %3</source>
         <source>. The radio&apos;s port is held by another program, or by a copy of NBMODES that did not close: unplug the radio&apos;s USB cable for a few seconds (or restart Windows).</source>
         <translation>。电台的端口被其他程序占用，或被一个未关闭的 NBMODES 副本占用：请拔下电台的 USB 线几秒钟（或重新启动 Windows）。</translation>
     </message>
+    <message>
+        <source>setting satellite mode</source>
+        <translation>正在设置卫星模式</translation>
+    </message>
 </context>
 <context>
     <name>IARURegions</name>
@@ -5326,6 +5826,10 @@ Error: %2 - %3</source>
     <message>
         <source>Icom LAN: split is on at the radio and it refuses to switch it off</source>
         <translation>Icom LAN：电台已开启异频，且电台拒绝将其关闭</translation>
+    </message>
+    <message>
+        <source>Icom LAN: the radio refused the satellite mode</source>
+        <translation>Icom LAN：电台拒绝了卫星模式</translation>
     </message>
 </context>
 <context>
@@ -6222,6 +6726,10 @@ Error: %2 - %3</source>
         <location filename="../LiveAudioTestController.cpp" line="1505"/>
         <source>Unexpected modal window: %1</source>
         <translation>意外的模态窗口：%1</translation>
+    </message>
+    <message>
+        <source>The window did not notice that JTTY receive audio was arriving.</source>
+        <translation>窗口未察觉到 JTTY 接收音频已到达。</translation>
     </message>
 </context>
 <context>
@@ -22208,6 +22716,746 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>No effect in Fox and Hound.</source>
         <translation>在 Fox 和 Hound 中无效。</translation>
     </message>
+    <message>
+        <source>The audio also comes from TCI: it will be back by itself.</source>
+        <translation>音频也来自 TCI：它会自行恢复。</translation>
+    </message>
+    <message>
+        <source>TX in %1 s</source>
+        <translation>%1 秒后发射</translation>
+    </message>
+    <message>
+        <source>The radio is transmitting but NBMODES is not</source>
+        <translation>电台在发射，但 NBMODES 没有</translation>
+    </message>
+    <message>
+        <source>MOX left on, or another program? If it goes on, NBMODES stops the transmission after 20 seconds.</source>
+        <translation>MOX 未关闭，还是其他程序？若继续如此，NBMODES 将在 20 秒后停止发射。</translation>
+    </message>
+    <message>
+        <source>NBMODES has sent the stop to the radio.</source>
+        <translation>NBMODES 已向电台发送停止指令。</translation>
+    </message>
+    <message>
+        <source>The radio does not obey the stop: put it back to receive by hand.</source>
+        <translation>电台未执行停止指令：请手动切回接收。</translation>
+    </message>
+    <message>
+        <source>Transmission not started: the radio is not connected.</source>
+        <translation>未开始发射：电台未连接。</translation>
+    </message>
+    <message>
+        <source>Other active alerts: %1</source>
+        <translation>其他活动警告：%1</translation>
+    </message>
+    <message>
+        <source>Transmission not started</source>
+        <translation>未开始发射</translation>
+    </message>
+    <message>
+        <source>the radio is not connected. Check that it is switched on and the settings in Settings › Radio.</source>
+        <translation>电台未连接。请检查电台是否开机，以及 设置 › 电台 中的设置。</translation>
+    </message>
+    <message>
+        <source>the radio is connected but does not give its frequency: choose the band.</source>
+        <translation>电台已连接但未给出频率：请选择波段。</translation>
+    </message>
+    <message>
+        <source>the radio is not connected</source>
+        <translation>电台未连接</translation>
+    </message>
+    <message>
+        <source>The radio is not answering: this is the last frequency used. Check it before sending.</source>
+        <translation>电台无应答：这是最后使用的频率。发射前请核对。</translation>
+    </message>
+    <message>
+        <source>The radio stays in USB and does not accept DATA: transmission stopped. If your radio has no DATA mode, choose USB in Settings, Radio, then press Enable Tx.</source>
+        <translation>电台停留在 USB 且不接受 DATA：发射已停止。如果您的电台没有 DATA 模式，请在 设置、电台 中选择 USB，然后按“启用发射”。</translation>
+    </message>
+    <message>
+        <source>radio outside every band</source>
+        <translation>电台处于所有波段之外</translation>
+    </message>
+    <message>
+        <source>The radio is on %1 MHz, outside every amateur band: transmission, Multi Answer and Hunt stopped. Go back to a band and turn them on again.</source>
+        <translation>电台在 %1 MHz，超出所有业余波段：发射、Multi Answer 和猎取已停止。回到某个波段后请重新开启。</translation>
+    </message>
+    <message>
+        <source>FreqCal outside the amateur bands: transmission stopped. Multi Answer and Hunt stay as they are: choose a band, then press Enable Tx to go on.</source>
+        <translation>FreqCal 在业余波段之外：发射已停止。Multi Answer 和猎取保持不变：请选择波段，然后按“启用发射”继续。</translation>
+    </message>
+    <message>
+        <source>Switch to JTTY mode: free typing from the keyboard, as in RTTY</source>
+        <translation>切换到 JTTY 模式：像 RTTY 一样用键盘自由输入</translation>
+    </message>
+    <message>
+        <source>Status and receive options cards in a separate window</source>
+        <translation>状态与接收选项卡片显示在单独窗口</translation>
+    </message>
+    <message>
+        <source>The Mac is short of memory: %1</source>
+        <translation>Mac 内存不足：%1</translation>
+    </message>
+    <message>
+        <source>The decoder did not start after %1 attempts.</source>
+        <translation>解码器尝试 %1 次后仍未启动。</translation>
+    </message>
+    <message>
+        <source>Tx not started: at %1 s there is no time left in this period; the whole message goes out in the next Tx period</source>
+        <translation>未开始发射：第 %1 秒时本周期已没有时间；整条消息将在下一个发射周期发出</translation>
+    </message>
+    <message>
+        <source>Tx started late, %1 s into the period: this round will hardly be decoded, the whole message goes out in the next Tx period</source>
+        <translation>发射开始较晚，已进入周期 %1 秒：本轮很难被解码，整条消息将在下一个发射周期发出</translation>
+    </message>
+    <message>
+        <source>The station chosen transmits in this same period: Tx stops now, &quot;%1&quot; goes out in the next Tx period</source>
+        <translation>所选电台与本台在同一周期发射：现在停止发射，“%1”将在下一个发射周期发出</translation>
+    </message>
+    <message>
+        <source>Tx changed on air: now sending &quot;%1&quot;. Too late in this period to be decoded: the whole message goes out in the next Tx period</source>
+        <translation>发射中途更改：现在发送“%1”。本周期内已来不及被解码：整条消息将在下一个发射周期发出</translation>
+    </message>
+    <message>
+        <source>Tx changed on air: now sending &quot;%1&quot;</source>
+        <translation>发射中途更改：现在发送“%1”</translation>
+    </message>
+    <message>
+        <source>Receive audio is silent</source>
+        <translation>接收音频无声</translation>
+    </message>
+    <message>
+        <source>Audio arrives from %1, but it has been silent for %2 s and nothing can be decoded. Check the radio (on, squelch open), the cable, the input (the right one, not muted), and that Vol RX and AGC are not at minimum.</source>
+        <translation>音频来自 %1，但已静音 %2 秒，无法解码任何内容。请检查电台（开机、静噪打开）、电缆、输入端（是否正确、未静音），并确认 Vol RX 和 AGC 不在最小值。</translation>
+    </message>
+    <message>
+        <source>Also check the system settings, Privacy › Microphone: programs must be allowed to use it.</source>
+        <translation>另请检查系统设置 隐私 › 麦克风：必须允许程序使用麦克风。</translation>
+    </message>
+    <message>
+        <source>A QSO import is already running: wait for it to finish</source>
+        <translation>QSO 导入正在进行：请等待完成</translation>
+    </message>
+    <message>
+        <source>A QSO is in progress or TX is enabled.
+
+The import runs in the background and does not stop decoding or TX, but on a slow PC it can take a while. Import now?</source>
+        <translation>正在进行 QSO 或已启用发射。
+
+导入在后台运行，不会停止解码和发射，但在慢电脑上可能需要一些时间。现在导入吗？</translation>
+    </message>
+    <message>
+        <source>Importing QSOs from %1…</source>
+        <translation>正在从 %1 导入 QSO…</translation>
+    </message>
+    <message>
+        <source>Run: macros for calling CQ and working the stations that answer (F1-F8, Shift+F1-F8).</source>
+        <translation>Run：用于呼叫 CQ 并与应答电台通联的宏（F1-F8、Shift+F1-F8）。</translation>
+    </message>
+    <message>
+        <source>Run</source>
+        <translation>Run</translation>
+    </message>
+    <message>
+        <source>Search and Pounce: macros for answering a station that is calling CQ.</source>
+        <translation>Search and Pounce：用于应答正在呼叫 CQ 的电台的宏。</translation>
+    </message>
+    <message>
+        <source>S&amp;&amp;P</source>
+        <translation>S&amp;&amp;P</translation>
+    </message>
+    <message>
+        <source>Chat: macros for an ordinary conversation. Optionally puts your call in front of a message that does not contain it.</source>
+        <translation>Chat：普通对话用的宏。可选在不含您呼号的消息前加上您的呼号。</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <source>Chat style only: a message that does not contain your call gets &quot;YOURCALL: &quot; put in front of it, so whoever reads it knows who is sending.</source>
+        <translation>仅限 Chat 样式：不含您呼号的消息前会加上 &quot;YOURCALL: &quot;，让读者知道是谁在发。</translation>
+    </message>
+    <message>
+        <source>MyCall: prefix</source>
+        <translation>MyCall: 前缀</translation>
+    </message>
+    <message>
+        <source>Installed with the .deb package: updates arrive from your distribution&apos;s update manager (Update Manager, Software Updater or «sudo apt update &amp;&amp; sudo apt upgrade») once the NBMODES repository has been added, see the manual</source>
+        <translation>通过 .deb 软件包安装：添加 NBMODES 软件源后，更新由发行版的更新管理器提供（Update Manager、Software Updater 或 «sudo apt update &amp;&amp; sudo apt upgrade»），见手册</translation>
+    </message>
+    <message>
+        <source>Installed with the Arch package: updates arrive with «sudo pacman -Syu» (or Pamac) once the NBMODES repository has been added, see the manual</source>
+        <translation>通过 Arch 软件包安装：添加 NBMODES 软件源后，更新通过 «sudo pacman -Syu»（或 Pamac）提供，见手册</translation>
+    </message>
+    <message>
+        <source>AppImage: update it with AppImageUpdate or Gear Lever</source>
+        <translation>AppImage：请用 AppImageUpdate 或 Gear Lever 更新</translation>
+    </message>
+    <message>
+        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
+        <translation>鼠标和键盘也须保持不动：NBMODES 会在重启前一分钟提醒您。</translation>
+    </message>
+    <message>
+        <source>In one minute NBMODES closes and restarts by itself with version %1. Move the mouse to postpone.</source>
+        <translation>一分钟后 NBMODES 将关闭并自动以版本 %1 重启。移动鼠标可推迟。</translation>
+    </message>
+    <message>
+        <source>Version %1 ready: waiting until MAP65 and QMAP are closed</source>
+        <translation>版本 %1 已就绪：等待 MAP65 和 QMAP 关闭</translation>
+    </message>
+    <message>
+        <source>The QSO import from %1 was interrupted because NBMODES closed.
+
+Nothing was written to the log: please run the import again.</source>
+        <translation>因 NBMODES 关闭，从 %1 导入 QSO 被中断。
+
+日志中未写入任何内容：请重新导入。</translation>
+    </message>
+    <message>
+        <source>On 70 cm the default is 60 K, on 23 cm 40 K.</source>
+        <translation>70 cm 默认 60 K，23 cm 默认 40 K。</translation>
+    </message>
+    <message>
+        <source>
+Full duplex: reception and decoding go on while transmitting</source>
+        <translation>
+全双工：发射时接收和解码继续进行</translation>
+    </message>
+    <message>
+        <source>Next pass %1-%2 UTC, up to %3°.</source>
+        <translation>下次过境 %1-%2 UTC，最高 %3°。</translation>
+    </message>
+    <message>
+        <source>No pass in the next two days.</source>
+        <translation>未来两天没有过境。</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon</source>
+        <translation>RS-44 在地平线以下</translation>
+    </message>
+    <message>
+        <source>Nobody would receive you: CQ, Multi Answer and Hunt are stopped. Turn them on again when the satellite rises. %1</source>
+        <translation>没有人能收到您：CQ、Multi Answer 和猎取已停止。卫星升起后请重新开启。%1</translation>
+    </message>
+    <message>
+        <source>You are transmitting, but nobody will receive you through the satellite. %1</source>
+        <translation>您正在发射，但没有人能经卫星收到您。%1</translation>
+    </message>
+    <message>
+        <source>RS-44: transmission refused</source>
+        <translation>RS-44：拒绝发射</translation>
+    </message>
+    <message>
+        <source>With the Doppler correction your signal would leave the uplink of the satellite (145.935-145.995 MHz). Use a TX audio frequency between %1 and %2 Hz, or move the RX dial.</source>
+        <translation>加上多普勒修正后，您的信号会超出卫星上行频段（145.935-145.995 MHz）。请使用 %1 到 %2 Hz 之间的发射音频频率，或移动接收频率。</translation>
+    </message>
+    <message>
+        <source>no orbital data</source>
+        <translation>无轨道数据</translation>
+    </message>
+    <message>
+        <source>orbital data of today</source>
+        <translation>今天的轨道数据</translation>
+    </message>
+    <message>
+        <source>orbital data 1 day old</source>
+        <translation>轨道数据为 1 天前</translation>
+    </message>
+    <message>
+        <source>orbital data %1 days old</source>
+        <translation>轨道数据为 %1 天前</translation>
+    </message>
+    <message>
+        <source>Click for the passes and the orbital data</source>
+        <translation>单击查看过境和轨道数据</translation>
+    </message>
+    <message>
+        <source>RS-44 · no Doppler</source>
+        <translation>RS-44 · 无多普勒</translation>
+    </message>
+    <message>
+        <source>write your locator in Settings › General</source>
+        <translation>请在 设置 › 常规 中填写您的网格</translation>
+    </message>
+    <message>
+        <source>asking for the orbital data…</source>
+        <translation>正在请求轨道数据…</translation>
+    </message>
+    <message>
+        <source>orbital data missing, click here</source>
+        <translation>缺少轨道数据，请单击此处</translation>
+    </message>
+    <message>
+        <source>RS-44: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>RS-44：仰角 %1°，方位角 %2°，距离 %3 km</translation>
+    </message>
+    <message>
+        <source>Doppler applied: RX %1 Hz, TX %2 Hz</source>
+        <translation>已应用多普勒：RX %1 Hz，TX %2 Hz</translation>
+    </message>
+    <message>
+        <source>This pass ends at %1 UTC, up to %2° at %3</source>
+        <translation>本次过境于 %1 UTC 结束，%3 时最高 %2°</translation>
+    </message>
+    <message>
+        <source>Your locator has only 4 characters: with 6 the Doppler is more accurate</source>
+        <translation>您的网格只有 4 位：用 6 位时多普勒更精确</translation>
+    </message>
+    <message>
+        <source>Full duplex: reception and decoding go on while transmitting</source>
+        <translation>全双工：发射时接收和解码继续进行</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon, no pass in the next two days</source>
+        <translation>RS-44 在地平线以下，未来两天没有过境</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · next pass %1-%2 UTC, up to %3°, from azimuth %4°</source>
+        <translation>RS-44 在地平线以下 · 下次过境 %1-%2 UTC，最高 %3°，自方位角 %4°</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · next pass %1-%2 UTC, up to %3°</source>
+        <translation>RS-44 在地平线以下 · 下次过境 %1-%2 UTC，最高 %3°</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · %1-%2 UTC, %3°</source>
+        <translation>RS-44 在地平线以下 · %1-%2 UTC，%3°</translation>
+    </message>
+    <message>
+        <source>RS-44 at %1 UTC, %2°</source>
+        <translation>RS-44 %1 UTC，%2°</translation>
+    </message>
+    <message>
+        <source>until %1 UTC</source>
+        <translation>到 %1 UTC</translation>
+    </message>
+    <message>
+        <source>up to %1°</source>
+        <translation>最高 %1°</translation>
+    </message>
+    <message>
+        <source>set TX %1</source>
+        <translation>设置 TX %1</translation>
+    </message>
+    <message>
+        <source>set RX %1</source>
+        <translation>设置 RX %1</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite</source>
+        <translation>RS-44 卫星</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite…</source>
+        <translation>RS-44 卫星…</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite in FT4: receive on 435.612 MHz in USB, transmit on 145.993 MHz in LSB, with the Doppler correction</source>
+        <translation>FT4 的 RS-44 卫星：435.612 MHz USB 接收，145.993 MHz LSB 发射，带多普勒修正</translation>
+    </message>
+    <message>
+        <source>Max elevation</source>
+        <translation>最大仰角</translation>
+    </message>
+    <message>
+        <source>Paste…</source>
+        <translation>粘贴…</translation>
+    </message>
+    <message>
+        <source>The SDR if it covers 435 MHz, otherwise the radio</source>
+        <translation>SDR 覆盖 435 MHz 时用 SDR，否则用电台</translation>
+    </message>
+    <message>
+        <source>The SDR, with the 70 cm antenna straight on it (no converter)</source>
+        <translation>SDR，70 cm 天线直接接入（无变频器）</translation>
+    </message>
+    <message>
+        <source>The radio</source>
+        <translation>电台</translation>
+    </message>
+    <message>
+        <source>RS-44 is received by</source>
+        <translation>RS-44 的接收设备</translation>
+    </message>
+    <message>
+        <source>Leave RS-44</source>
+        <translation>退出 RS-44</translation>
+    </message>
+    <message>
+        <source>435.610-435.670 MHz goes back to being an ordinary 70 cm frequency. The RS-44 band button turns it on again</source>
+        <translation>435.610-435.670 MHz 恢复为普通的 70 cm 频率。RS-44 波段按钮可重新开启</translation>
+    </message>
+    <message>
+        <source>Without orbital data there is no Doppler correction and no pass list.</source>
+        <translation>没有轨道数据就没有多普勒修正和过境列表。</translation>
+    </message>
+    <message>
+        <source>Write your locator in Settings › General: without it there is no Doppler correction.</source>
+        <translation>请在 设置 › 常规 中填写您的网格：否则没有多普勒修正。</translation>
+    </message>
+    <message>
+        <source>Above the horizon: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>地平线以上：仰角 %1°，方位角 %2°，距离 %3 km</translation>
+    </message>
+    <message>
+        <source>Below the horizon: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>地平线以下：仰角 %1°，方位角 %2°，距离 %3 km</translation>
+    </message>
+    <message>
+        <source>The CAT of this radio cannot set the mode of the transmit VFO: put it in LSB by hand and choose Settings › Radio › Mode “None”</source>
+        <translation>此电台的 CAT 无法设置发射 VFO 的模式：请手动将其设为 LSB，并选择 设置 › 电台 › 模式“无”</translation>
+    </message>
+    <message>
+        <source>pasted by hand</source>
+        <translation>手动粘贴</translation>
+    </message>
+    <message>
+        <source>The last update did not succeed</source>
+        <translation>上次更新失败</translation>
+    </message>
+    <message>
+        <source>They come from CelesTrak (or AMSAT), at most once a day and only with RS-44 chosen. Without the Internet the last ones are used.</source>
+        <translation>数据来自 CelesTrak（或 AMSAT），仅在选择 RS-44 时获取，每天最多一次。无互联网时使用上次的数据。</translation>
+    </message>
+    <message>
+        <source>Paste the orbital data</source>
+        <translation>粘贴轨道数据</translation>
+    </message>
+    <message>
+        <source>The two lines of RS-44 (satellite 44909), with or without the name above:</source>
+        <translation>RS-44（卫星 44909）的两行数据，上方带或不带名称：</translation>
+    </message>
+    <message>
+        <source>Orbital data not accepted</source>
+        <translation>轨道数据未被接受</translation>
+    </message>
+    <message>
+        <source>The text pasted does not hold the two lines of RS-44 (satellite 44909).</source>
+        <translation>粘贴的文本中不包含 RS-44（卫星 44909）的两行数据。</translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation>结束</translation>
+    </message>
+    <message>
+        <source>full duplex</source>
+        <translation>全双工</translation>
+    </message>
+    <message>
+        <source>my echo %1 Hz</source>
+        <translation>我的回波 %1 Hz</translation>
+    </message>
+    <message>
+        <source>my echo</source>
+        <translation>我的回波</translation>
+    </message>
+    <message>
+        <source>Receiving from the SDR</source>
+        <translation>从 SDR 接收</translation>
+    </message>
+    <message>
+        <source>The SDR does not cover this band: receiving from the radio</source>
+        <translation>SDR 不覆盖此波段：改用电台接收</translation>
+    </message>
+    <message>
+        <source>
+The SDR receives: the radio stays on the uplink</source>
+        <translation>
+由 SDR 接收：电台停留在上行频率</translation>
+    </message>
+    <message>
+        <source>Waterfall lines and time</source>
+        <translation>瀑布图线条与时间</translation>
+    </message>
+    <message>
+        <source>multiple FTOL: narrow windows on Pile-up and RX</source>
+        <translation>多个 FTOL：在 Pile-up 和 RX 上的窄窗口</translation>
+    </message>
+    <message>
+        <source>Q65 multiple FTOL (narrow windows)</source>
+        <translation>Q65 多个 FTOL（窄窗口）</translation>
+    </message>
+    <message>
+        <source>Decoders</source>
+        <translation>解码器</translation>
+    </message>
+    <message>
+        <source>Rx Frequency too</source>
+        <translation>接收频率也隐藏</translation>
+    </message>
+    <message>
+        <source>The lines hidden in Band Activity by these filters, by CQ/73 or by the Hide choices disappear from Rx Frequency too. Lines for you and for the current DX stay.
+Off: Rx Frequency also shows stations hidden in Band Activity, so you can see who is calling on top of the DX.
+Keywords work in both windows even when this is off, except for the lines for you and for the current DX.</source>
+        <translation>被这些过滤器、CQ/73 或隐藏选项在“波段活动”中隐藏的行，也会从“接收频率”中消失。给您的行和当前 DX 的行保留。
+关闭：“接收频率”也显示“波段活动”中隐藏的电台，便于看清谁在 DX 频率上呼叫。
+即使此项关闭，关键字仍在两个窗口生效，但给您和当前 DX 的行除外。</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce, Best S+P and Hunt W&amp;P+ do not call the stations hidden by these filters (countries, grids, continents, only new).
+Off: they can also call stations you do not see in Band Activity.
+Stations calling you, the current DX, the hunt queue, the automatic call of the Wanted, the call lock and the «always pass» words do not change.</source>
+        <translation>Wait and Pounce、Best S+P 和 猎取 W&amp;P+ 不呼叫被这些过滤器（国家、网格、大洲、仅新）隐藏的电台。
+关闭：它们也可呼叫您在“波段活动”中看不到的电台。
+呼叫您的电台、当前 DX、猎取队列、Wanted 自动呼叫、呼号锁定和“始终放行”关键字不受影响。</translation>
+    </message>
+    <message>
+        <source>%1; yellow underlines only from PSK Reporter</source>
+        <translation>%1；黄色下划线仅来自 PSK Reporter</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>第一个服务器两次尝试失败后使用备用服务器。每 15 分钟重试第一个服务器，发射时绝不重试。</translation>
+    </message>
+    <message>
+        <source>paused below 144 MHz</source>
+        <translation>144 MHz 以下已暂停</translation>
+    </message>
+    <message>
+        <source>paused on QO-100</source>
+        <translation>QO-100 上已暂停</translation>
+    </message>
+    <message>
+        <source>Paused: on this band the aircraft calculation is not needed. It starts again by itself from 144 MHz up.</source>
+        <translation>已暂停：此波段无需飞机计算。144 MHz 及以上会自动重新开始。</translation>
+    </message>
+    <message>
+        <source>Paused: on QO-100 the aircraft calculation is not needed. It starts again by itself on the other bands from 144 MHz up.</source>
+        <translation>已暂停：QO-100 上无需飞机计算。在 144 MHz 及以上的其他波段会自动重新开始。</translation>
+    </message>
+    <message>
+        <source>The aircraft calculation works from 144 MHz up and not on QO-100: on this band there are no windows to send.</source>
+        <translation>飞机计算适用于 144 MHz 及以上且非 QO-100：此波段没有可发送的窗口。</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>从 SDR 打开 MAP65 / QMAP…</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP…</source>
+        <translation>MAP65 / QMAP…</translation>
+    </message>
+    <message>
+        <source>Confirms this window and opens the one that sends the I/Q to MAP65 and QMAP</source>
+        <translation>确认此窗口并打开向 MAP65 和 QMAP 发送 I/Q 的窗口</translation>
+    </message>
+    <message>
+        <source>I/Q output</source>
+        <translation>I/Q 输出</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: a fault or standby had stopped it</source>
+        <translation>在您按“启用发射”之前发射保持关闭：此前因故障或待机而停止</translation>
+    </message>
+    <message>
+        <source>QSO with %1 logged in the Multi Answer file (%2 %3)</source>
+        <translation>与 %1 的 QSO 已记入 Multi Answer 文件（%2 %3）</translation>
+    </message>
+    <message>
+        <source>Multi Answer log</source>
+        <translation>Multi Answer 日志</translation>
+    </message>
+    <message>
+        <source>Multi Answer session ended: %1 QSOs are in the separate ADIF file
+%2
+
+They are not in the main log: import the file into your logging program when you want.</source>
+        <translation>Multi Answer 会话结束：%1 个 QSO 在单独的 ADIF 文件中
+%2
+
+它们不在主日志中：需要时请将该文件导入您的日志软件。</translation>
+    </message>
+    <message>
+        <source>The decoder did not start: new attempt in %1 s</source>
+        <translation>解码器未启动：%1 秒后重试</translation>
+    </message>
+    <message>
+        <source>ALLCALL7.TXT not found or damaged: FT8 decodes without the callsign filter. Reinstall NBMODES.</source>
+        <translation>ALLCALL7.TXT 缺失或损坏：FT8 解码不使用呼号过滤器。请重新安装 NBMODES。</translation>
+    </message>
+    <message>
+        <source>The decoder could not be restarted (its shared memory could not be prepared). NBMODES will close: start it again and use Report a problem.</source>
+        <translation>无法重启解码器（其共享内存无法准备）。NBMODES 将关闭：请重新启动并使用“报告问题”。</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked. Click to see which file and what to do.</source>
+        <translation>某个解码器文件缺失或被阻止。单击查看是哪个文件以及如何处理。</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Quit NBMODES and install it again: open the downloaded .dmg, drag NBMODES to the Applications folder and choose Replace, then start it from there. Your settings and your log stay.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES 无法启动解码器，因为此文件缺失或被阻止：
+
+%1
+
+请退出 NBMODES 并重新安装：打开下载的 .dmg，将 NBMODES 拖到“应用程序”文件夹并选择“替换”，然后从那里启动。设置和日志会保留。
+
+文件恢复之前无法开始解码。</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Install NBMODES again: download the package, or use the reinstall command of your package manager (with apt: sudo apt install --reinstall nbmodes-ic8tem). Your settings and your log stay.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES 无法启动解码器，因为此文件缺失或被阻止：
+
+%1
+
+请重新安装 NBMODES：下载软件包，或使用包管理器的重新安装命令（apt：sudo apt install --reinstall nbmodes-ic8tem）。设置和日志会保留。
+
+文件恢复之前无法开始解码。</translation>
+    </message>
+    <message>
+        <source>silent: radio off, wrong or muted input?</source>
+        <translation>无声：电台关闭、输入错误或静音？</translation>
+    </message>
+    <message>
+        <source>Skip Tx1: QSOs start with the report</source>
+        <translation>跳过 Tx1：QSO 从信号报告开始</translation>
+    </message>
+    <message>
+        <source>skipped</source>
+        <translation>已跳过</translation>
+    </message>
+    <message>
+        <source>NBMODES manual (Alt: transmit Tx6)</source>
+        <translation>NBMODES 手册（Alt：发射 Tx6）</translation>
+    </message>
+    <message>
+        <source>These files cannot be read: their QSOs are missing from the ADIF extract.
+%1</source>
+        <translation>无法读取这些文件：ADIF 提取中缺少它们的 QSO。
+%1</translation>
+    </message>
+    <message>
+        <source>DXCC, zones, distance and QSOs in the log of the DX call (new in bold), and QRZ.com or HamQTH data</source>
+        <translation>DX 呼号的 DXCC、分区、距离和日志中的 QSO（新的加粗），以及 QRZ.com 或 HamQTH 数据</translation>
+    </message>
+    <message>
+        <source>JT65: maximum decodes per period</source>
+        <translation>JT65：每周期最大解码数</translation>
+    </message>
+    <message>
+        <source>Log QSO: the confirmed QSO with %1 is already in the log. Press again to log it anyway</source>
+        <translation>记录通联：与 %1 的已确认 QSO 已在日志中。再按一次仍可记录</translation>
+    </message>
+    <message>
+        <source>Transmission has been stopped: check that the radio is back in receive, then press Enable Tx when it answers.</source>
+        <translation>发射已停止：请确认电台已回到接收，待其应答后按“启用发射”。</translation>
+    </message>
+    <message>
+        <source>Transmission stopped: no output sound card is chosen. Choose it in Settings › Audio, then press Enable Tx.</source>
+        <translation>发射已停止：未选择输出声卡。请在 设置 › 音频 中选择，然后按“启用发射”。</translation>
+    </message>
+    <message>
+        <source>Transmission stopped: the output sound card &quot;%1&quot; is not there. Connect it again, then press Enable Tx.</source>
+        <translation>发射已停止：找不到输出声卡“%1”。请重新连接，然后按“启用发射”。</translation>
+    </message>
+    <message>
+        <source>TX not started: the radio does not answer.</source>
+        <translation>未开始发射：电台无应答。</translation>
+    </message>
+    <message>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;. Its ADIF line is in the verbose log, to add it by hand.</source>
+        <translation>与 %1 的 QSO 不在日志中：无法写入“%2”。其 ADIF 行在详细日志中，可手动添加。</translation>
+    </message>
+    <message>
+        <source>The output sound card stopped during the transmission: transmission stopped. Check its cable, then press Enable Tx.</source>
+        <translation>输出声卡在发射中停止：发射已停止。请检查其电缆，然后按“启用发射”。</translation>
+    </message>
+    <message>
+        <source>ADIF of another program…</source>
+        <translation>另一程序的 ADIF…</translation>
+    </message>
+    <message>
+        <source>ADIF of another program</source>
+        <translation>另一程序的 ADIF</translation>
+    </message>
+    <message>
+        <source>%1 is no longer there. The QSOs already read still count.</source>
+        <translation>%1 已不存在。已读取的 QSO 仍然有效。</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read. NBMODES goes on with its own log and tries again by itself.</source>
+        <translation>无法读取 %1。NBMODES 继续使用自己的日志，并会自动重试。</translation>
+    </message>
+    <message>
+        <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
+        <translation>%1 不含可读的日志。NBMODES 继续使用自己的日志。</translation>
+    </message>
+    <message>
+        <source>Use the ADIF of another program without copying it…</source>
+        <translation>不复制直接使用另一程序的 ADIF…</translation>
+    </message>
+    <message>
+        <source>WSJT-X, JTDX, MSHV or your station log: the file is only read</source>
+        <translation>WSJT-X、JTDX、MSHV 或您的台站日志：文件只读</translation>
+    </message>
+    <message>
+        <source>rigctld server: the new port takes effect at the next start</source>
+        <translation>rigctld 服务器：新端口下次启动时生效</translation>
+    </message>
+    <message>
+        <source>Now %1, set in Settings › Radio (off on bands with a transverter)</source>
+        <translation>现为 %1，在 设置 › 电台 中设置（使用变频器的波段上关闭）</translation>
+    </message>
+    <message>
+        <source>Decodium engine (SuperLDPC)</source>
+        <translation>Decodium 引擎（SuperLDPC）</translation>
+    </message>
+    <message>
+        <source>Always</source>
+        <translation>始终</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>从不</translation>
+    </message>
+    <message>
+        <source>Always (off in this session: errors)</source>
+        <translation>始终（本次会话已关闭：出错）</translation>
+    </message>
+    <message>
+        <source>Automatic (off in this session: errors)</source>
+        <translation>自动（本次会话已关闭：出错）</translation>
+    </message>
+    <message>
+        <source>Automatic (off in this session: %1% more lines)</source>
+        <translation>自动（本次会话已关闭：行数多 %1%）</translation>
+    </message>
+    <message>
+        <source>Automatic (turns off below %1% more lines)</source>
+        <translation>自动（多出行数低于 %1% 时关闭）</translation>
+    </message>
+    <message>
+        <source>Decodium needs Windows 10 or later.</source>
+        <translation>Decodium 需要 Windows 10 或更高版本。</translation>
+    </message>
+    <message>
+        <source>This package does not contain Decodium.</source>
+        <translation>此软件包不含 Decodium。</translation>
+    </message>
+    <message>
+        <source>For 1024x768 screens: Band Activity at full height with at least 39 lines, on the right RX frequency, DX call and locator, Tx1-Tx6 and the essential buttons. Spectrum, Multi Answer and the other commands are in the ☰ menu or in their own windows</source>
+        <translation>适用于 1024x768 屏幕：全高“波段活动”，至少 39 行，右侧为接收频率、DX 呼号与网格、Tx1-Tx6 和必要按钮。频谱、Multi Answer 和其他命令在 ☰ 菜单或各自窗口中</translation>
+    </message>
+    <message>
+        <source>Tune, Decode, Erase, Hold Tx Freq and Generate standard messages</source>
+        <translation>调谐、解码、擦除、保持发射频率和生成标准消息</translation>
+    </message>
+    <message>
+        <source>DX</source>
+        <translation>DX</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -22893,6 +24141,10 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>Free split: the rig is only the PTT. Settings › Radio: Rig “None” and PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”. The program sends no TX frequency: tune the rig by hand so that it transmits on the uplink %1 MHz at the dial (rig dial = uplink minus the up-converter oscillator, e.g. 2400.040 − 1968 = 432.040 MHz). The frequency shown is the downlink: “OK and go to RX frequency” puts it on %2 MHz. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; transmission is refused only if the uplink falls outside the transponder.</source>
         <translation>自由异频：电台仅用于 PTT。设置 › 电台：无线电设备“无”，并在电台的 COM 端口上使用 PTT DTR 或 RTS（或 VOX），异频操作设为“无”。程序不发送发射频率：请手动调谐电台，使其在刻度上行 %1 MHz 上发射（电台刻度 = 上行减去上变频器本振，例如 2400.040 − 1968 = 432.040 MHz）。显示的频率是下行：“确定并转到接收频率”会将其设为 %2 MHz。QSO 按上行（FREQ/BAND）记录，下行记入 FREQ_RX/BAND_RX；只有上行落在转发器之外时才会拒绝发射。</translation>
     </message>
+    <message>
+        <source>JT65: maximum decodes per period</source>
+        <translation>JT65：每周期最大解码数</translation>
+    </message>
 </context>
 <context>
     <name>NbmIc7300Checkup</name>
@@ -23239,6 +24491,14 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>(CQRLOG must be open, or export to ADIF and import the .adi instead.)</source>
         <translation>（CQRLOG 必须处于打开状态，或者导出为 ADIF 后导入 .adi 文件。）</translation>
     </message>
+    <message>
+        <source>Import stopped because NBMODES is closing: nothing was written.</source>
+        <translation>因 NBMODES 正在关闭，导入已停止：未写入任何内容。</translation>
+    </message>
+    <message>
+        <source>The NBMODES log is in use by another program: nothing was written, try again.</source>
+        <translation>NBMODES 日志正被另一程序使用：未写入任何内容，请重试。</translation>
+    </message>
 </context>
 <context>
     <name>NbmTheme</name>
@@ -23284,6 +24544,10 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <location filename="../Network/NetworkAccessManager.cpp" line="38"/>
         <source>Network SSL/TLS Errors</source>
         <translation>SSL/TLS 网络错误</translation>
+    </message>
+    <message>
+        <source>This request was not made. After &quot;Ignore&quot; the next ones go through: if you asked for it yourself, repeat it.</source>
+        <translation>此请求未执行。点“忽略”后下一个请求可通过：如果是您自己发起的，请重试。</translation>
     </message>
 </context>
 <context>
@@ -23820,6 +25084,10 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <source>DXCC not confirmed on LoTW</source>
         <translation>DXCC 未在 LoTW 上确认</translation>
+    </message>
+    <message>
+        <source>drawn by the CPU (Auto on macOS)</source>
+        <translation>由 CPU 绘制（macOS 上为自动）</translation>
     </message>
 </context>
 <context>
@@ -25110,6 +26378,14 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <source>TCI WebSocket send progress; no radio DAC or RF playback confirmation</source>
         <translation>TCI WebSocket 发送进度；无电台 DAC 或射频播放确认</translation>
     </message>
+    <message>
+        <source>The TCI server at %1 accepts the connection and closes it at once: check the TCI port in ExpertSDR/Thetis, or whether another program is using it</source>
+        <translation>%1 处的 TCI 服务器接受连接后立即关闭：请检查 ExpertSDR/Thetis 中的 TCI 端口，或是否被其他程序占用</translation>
+    </message>
+    <message>
+        <source>TCI: the SDR program could not be started (press Start/Power in ExpertSDR/Thetis)</source>
+        <translation>TCI：无法启动 SDR 程序（请在 ExpertSDR/Thetis 中按 Start/Power）</translation>
+    </message>
 </context>
 <context>
     <name>TransceiverBase</name>
@@ -25117,6 +26393,10 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <location filename="../Transceiver/TransceiverBase.cpp" line="14"/>
         <source>Unexpected rig error</source>
         <translation>无线电设备意外错误</translation>
+    </message>
+    <message>
+        <source>satellite mode is on but there is no transmit frequency</source>
+        <translation>卫星模式已开启，但没有发射频率</translation>
     </message>
 </context>
 <context>
@@ -25579,6 +26859,46 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <source>Scale spectrum by median value.</source>
         <translation>按中位值缩放频谱。</translation>
     </message>
+    <message>
+        <source>JTTY: a click on a callsign label also sets the Tx frequency to that signal</source>
+        <translation>JTTY：单击呼号标签也会把发射频率设到该信号</translation>
+    </message>
+    <message>
+        <source>Tx on call</source>
+        <translation>呼号上发射</translation>
+    </message>
+    <message>
+        <source>Lines and time</source>
+        <translation>线条与时间</translation>
+    </message>
+    <message>
+        <source>RX and TX lines on the waterfall, and where to write the time. Also with a right-click on this bar and in ☰ › View.</source>
+        <translation>瀑布图上的 RX 和 TX 线，以及时间的显示位置。也可在此栏右键单击或在 ☰ › 视图 中设置。</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: full height</source>
+        <translation>RX 和 TX 线：全高</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: only at the top</source>
+        <translation>RX 和 TX 线：仅顶部</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: none, no labels either</source>
+        <translation>RX 和 TX 线：无，标签也不显示</translation>
+    </message>
+    <message>
+        <source>Time: on the left</source>
+        <translation>时间：左侧</translation>
+    </message>
+    <message>
+        <source>Time: on the right</source>
+        <translation>时间：右侧</translation>
+    </message>
+    <message>
+        <source>Time: none</source>
+        <translation>时间：无</translation>
+    </message>
 </context>
 <context>
     <name>WorkedBefore</name>
@@ -25778,6 +27098,14 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <location filename="../logbook/WorkedBefore.cpp" line="1583"/>
         <source>Loading history… Previous results remain in use until loading completes.</source>
         <translation>正在加载历史记录… 加载完成前继续使用之前的结果。</translation>
+    </message>
+    <message>
+        <source>Not enough memory to read the log: the contacts already loaded stay in use, new attempt in %1 min.</source>
+        <translation>内存不足，无法读取日志：已加载的通联继续使用，%1 分钟后重试。</translation>
+    </message>
+    <message>
+        <source>Not enough memory to read the log: new attempt in %1 min.</source>
+        <translation>内存不足，无法读取日志：%1 分钟后重试。</translation>
     </message>
 </context>
 <context>
@@ -28931,6 +30259,14 @@ Right click for insert and delete options.</source>
         <source>Free text phrases (as today, menu of the Tx lines)</source>
         <translation>自由文本短语（与现在相同，Tx 行的菜单）</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Log the receive dial frequency (for example 144.174 MHz) instead of dial + TX audio frequency (144.176 MHz). The same value goes to the ADIF log, UDP and the online logs. Satellite and crossband QSOs keep their uplink and downlink frequencies.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;记录接收刻度频率（例如 144.174 MHz），而不是刻度频率 + 发射音频频率（144.176 MHz）。同一数值写入 ADIF 日志、UDP 和在线日志。卫星和跨波段 QSO 保留各自的上行和下行频率。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Log the dial frequency (without audio)</source>
+        <translation>记录刻度频率（不含音频）</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -29119,6 +30455,42 @@ The damaged file is kept as:
 
 损坏的文件保存为：
 %1</translation>
+    </message>
+    <message>
+        <source>The decoder of the previous session is still running</source>
+        <translation>上次会话的解码器仍在运行</translation>
+    </message>
+    <message>
+        <source>NBMODES closed without stopping it. Wait a minute and start NBMODES again. If it happens again, restart the computer.</source>
+        <translation>NBMODES 关闭时未停止它。请等一分钟后重新启动 NBMODES。如果再次发生，请重启计算机。</translation>
+    </message>
+    <message>
+        <source>%1 is still closing: it may be saving its files or finishing a QSO import.</source>
+        <translation>%1 仍在关闭：可能正在保存文件或完成 QSO 导入。</translation>
+    </message>
+    <message>
+        <source>Wait a minute, then start it again. Closing it by force now could leave the log half written.</source>
+        <translation>请等一分钟后再启动。现在强制关闭可能导致日志只写了一半。</translation>
+    </message>
+    <message>
+        <source>«Close the stuck copy and start normally» closes it and starts with your usual settings.</source>
+        <translation>«关闭卡住的实例并正常启动»会关闭它，并以您的常用设置启动。</translation>
+    </message>
+    <message>
+        <source>The stuck copy could not be closed. Restart the computer, then start %1 again.</source>
+        <translation>无法关闭卡住的实例。请重启计算机，然后再启动 %1。</translation>
+    </message>
+    <message>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, end %1 (process %2) in Task Manager and start %3 again.</source>
+        <translation>如果看不到已打开实例的窗口，请等一分钟：它可能仍在启动。若仍无任何显示，请关闭此消息，在任务管理器中结束 %1（进程 %2），然后重新启动 %3。</translation>
+    </message>
+    <message>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, press Option-Command-Esc, choose %1 in the list, click Force Quit and start it again.</source>
+        <translation>如果看不到已打开实例的窗口，请等一分钟：它可能仍在启动。若仍无任何显示，请关闭此消息，按 Option-Command-Esc，在列表中选择 %1，单击“强制退出”后重新启动。</translation>
+    </message>
+    <message>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, close process %1 (system monitor, or kill -9 %1) and start %2 again.</source>
+        <translation>如果看不到已打开实例的窗口，请等一分钟：它可能仍在启动。若仍无任何显示，请关闭此消息，结束进程 %1（系统监视器，或 kill -9 %1），然后重新启动 %2。</translation>
     </message>
 </context>
 <context>
@@ -29461,6 +30833,10 @@ The damaged file is kept as:
         <source>%1 callsigns — %2. The previous one is in CALL3.bak.</source>
         <translation>%1 个呼号 — %2。之前的文件在 CALL3.bak 中。</translation>
     </message>
+    <message>
+        <source>%1 cannot be read now, perhaps another program is using it. Nothing was changed: it will be tried again later.</source>
+        <translation>现在无法读取 %1，可能被其他程序占用。未做任何更改：稍后会重试。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::CallInfo</name>
@@ -29705,6 +31081,30 @@ The damaged file is kept as:
     <message>
         <source>(not sent: not logged in)</source>
         <translation>（未发送：未登录）</translation>
+    </message>
+    <message>
+        <source>closed by the server</source>
+        <translation>被服务器关闭</translation>
+    </message>
+    <message>
+        <source>not answering</source>
+        <translation>无应答</translation>
+    </message>
+    <message>
+        <source>not answering (connected, but the server stays silent)</source>
+        <translation>无应答（已连接，但服务器无任何信息）</translation>
+    </message>
+    <message>
+        <source>the server refuses the connection: try another cluster</source>
+        <translation>服务器拒绝连接：请尝试其他集群</translation>
+    </message>
+    <message>
+        <source>connection lost: no data from the server</source>
+        <translation>连接丢失：服务器无数据</translation>
+    </message>
+    <message>
+        <source>%1 is not answering: using the backup server %2</source>
+        <translation>%1 无应答：改用备用服务器 %2</translation>
     </message>
 </context>
 <context>
@@ -31695,6 +33095,32 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>Last 4 passes of each station: +3 dB or more is rising, -3 dB or less is fading. Only inside the same group: «answer now» and QSOs half done still come first. Not with «order of arrival».</source>
         <translation>每个电台的最近 4 次：+3 dB 或以上为增强，-3 dB 或以下为衰落。仅在同一组内：“立即回复”和进行到一半的 QSO 仍然优先。不适用于“到达顺序”。</translation>
     </message>
+    <message>
+        <source>Multi Answer log</source>
+        <translation>Multi Answer 日志</translation>
+    </message>
+    <message>
+        <source>Log Multi Answer QSOs automatically, without the Log QSO window</source>
+        <translation>自动记录 Multi Answer 的 QSO，不弹出“记录通联”窗口</translation>
+    </message>
+    <message>
+        <source>Each QSO goes into the log when it ends (RR73/73), even with «Prompt me to log QSO» on. A QSO already logged in the last 10 minutes (same call, band and mode) is not logged twice.</source>
+        <translation>每个 QSO 结束（RR73/73）时写入日志，即使开启了“提示我记录 QSO”。最近 10 分钟内已记录的 QSO（同一呼号、波段和模式）不会重复记录。</translation>
+    </message>
+    <message>
+        <source>together with the main log</source>
+        <translation>与主日志一起</translation>
+    </message>
+    <message>
+        <source>separate ADIF file</source>
+        <translation>单独的 ADIF 文件</translation>
+    </message>
+    <message>
+        <source>Together: Multi Answer QSOs go into the main log, UDP and the online logs as usual.
+Separate: they go only into an ADIF file of their own, one per Multi Answer session (folder MultiAnswer next to the log); not into the main log, UDP, N1MM, Club Log, QRZ, Cloudlog or eQSL. They still count as worked. When you switch Multi Answer off the program shows where the file is.</source>
+        <translation>一起：Multi Answer 的 QSO 照常写入主日志、UDP 和在线日志。
+单独：只写入它们自己的 ADIF 文件，每个 Multi Answer 会话一个（日志旁的 MultiAnswer 文件夹）；不写入主日志、UDP、N1MM、Club Log、QRZ、Cloudlog 或 eQSL。仍计为已通联。关闭 Multi Answer 时程序会显示文件位置。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::NotifyPage</name>
@@ -33170,6 +34596,46 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>IC-7610: the I/Q is back.</source>
         <translation>IC-7610：I/Q 已恢复。</translation>
     </message>
+    <message>
+        <source>the ExtIO DLL is still busy: close the other source that uses it, or restart NBMODES</source>
+        <translation>ExtIO DLL 仍在使用中：请关闭使用它的其他来源，或重启 NBMODES</translation>
+    </message>
+    <message>
+        <source>the receiver does not answer: close the other programs that use it, or restart NBMODES</source>
+        <translation>接收机无应答：请关闭使用它的其他程序，或重启 NBMODES</translation>
+    </message>
+    <message>
+        <source>the ExtIO DLL does not answer (%1)</source>
+        <translation>ExtIO DLL 无应答（%1）</translation>
+    </message>
+    <message>
+        <source>the 32-bit bridge for ExtIO DLLs is from another NBMODES version: install NBMODES again</source>
+        <translation>ExtIO DLL 的 32 位桥接程序来自另一版本的 NBMODES：请重新安装 NBMODES</translation>
+    </message>
+    <message>
+        <source>another DLL that it needs is missing (often the Visual C++ runtime)</source>
+        <translation>缺少它需要的另一个 DLL（常见为 Visual C++ 运行库）</translation>
+    </message>
+    <message>
+        <source>the ExtIO DLL stopped the I/Q stream: start it again from its window, or reopen the SDR source</source>
+        <translation>ExtIO DLL 停止了 I/Q 数据流：请从其窗口重新启动，或重新打开 SDR 源</translation>
+    </message>
+    <message>
+        <source>the SDRplay receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>SDRplay 接收机已拔出或停止工作：请检查 USB 线，然后重新打开 SDR 源重试</translation>
+    </message>
+    <message>
+        <source>the 32-bit bridge for ExtIO DLLs is missing (%1): install NBMODES again</source>
+        <translation>缺少 ExtIO DLL 的 32 位桥接程序（%1）：请重新安装 NBMODES</translation>
+    </message>
+    <message>
+        <source>the 32-bit bridge for ExtIO DLLs did not start: %1</source>
+        <translation>ExtIO DLL 的 32 位桥接程序未能启动：%1</translation>
+    </message>
+    <message>
+        <source>the ExtIO DLL stopped working (error 0x%1): reopen the SDR source to try again</source>
+        <translation>ExtIO DLL 停止工作（错误 0x%1）：请重新打开 SDR 源重试</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -34337,6 +35803,22 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
         <translation>使用 IC-7610 时中心是电台的 Main 波段，采样率固定：请将电台调谐到这些通道附近，或将它们从列表中移除。</translation>
     </message>
+    <message>
+        <source>Source: %1</source>
+        <translation>来源：%1</translation>
+    </message>
+    <message>
+        <source>FT2 calling frequencies (dial, USB). No IARU band plan lists them yet: they are the defaults of Decodium (IU8LMC) and MSHV (LZ2HV). 40 m has two in use, 7.052 and 7.062</source>
+        <translation>FT2 呼叫频率（刻度，USB）。IARU 波段规划尚未列出：它们是 Decodium（IU8LMC）和 MSHV（LZ2HV）的默认值。40 m 有两个在用：7.052 和 7.062</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>添加</translation>
+    </message>
+    <message>
+        <source>Adds the chosen FT2 frequency to the list, with the FT2 mode; then press Apply</source>
+        <translation>将选中的 FT2 频率以 FT2 模式加入列表；然后按“应用”</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>
@@ -35044,6 +36526,22 @@ Switch the radio to receive by hand (or turn it off) now.</source>
     <message>
         <source>Preparing the support package…</source>
         <translation>正在准备支持包…</translation>
+    </message>
+    <message>
+        <source>memory snapshot of a crash (what the program was doing at that moment)</source>
+        <translation>崩溃时的内存快照（程序当时在做什么）</translation>
+    </message>
+    <message>
+        <source>The memory snapshot is the exception: it cannot be filtered and may contain pieces of what was in memory, passwords included.</source>
+        <translation>内存快照是例外：它无法过滤，可能包含内存中的内容片段，包括密码。</translation>
+    </message>
+    <message>
+        <source>Include the memory snapshot of the crash (it may contain passwords)</source>
+        <translation>包含崩溃的内存快照（可能含有密码）</translation>
+    </message>
+    <message>
+        <source>crash report</source>
+        <translation>崩溃报告</translation>
     </message>
 </context>
 <context>
@@ -37122,6 +38620,14 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
         <translation>每 30 秒交换一次。顺序：airplanes.live，然后 OpenSky。</translation>
     </message>
+    <message>
+        <source>Aircraft scatter works from 144 MHz up: no exchange on this band.</source>
+        <translation>飞机散射适用于 144 MHz 及以上：此波段不交换数据。</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter is paused on QO-100: no exchange.</source>
+        <translation>飞机散射在 QO-100 上暂停：不交换数据。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::HighlightDialog</name>
@@ -39009,6 +40515,34 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
         <translation>最近 20 条简短通知及其时间：已记录的 QSO、拒绝、错误。</translation>
     </message>
+    <message>
+        <source>Green RX and red TX lines along the whole waterfall or only a mark at the top. Time on the left or on the right, from the next period.</source>
+        <translation>整个瀑布图上的绿色接收线和红色发射线，或仅顶部标记。时间在左侧或右侧，从下一周期起生效。</translation>
+    </message>
+    <message>
+        <source>Free typing from the keyboard, as in RTTY: you transmit whenever you want, no timed periods. If locked, unlock it in Settings › General.</source>
+        <translation>像 RTTY 一样用键盘自由输入：随时发射，没有定时周期。若已锁定，请在 设置 › 常规 中解锁。</translation>
+    </message>
+    <message>
+        <source>Q65 only: searches the band in many narrow windows, to hear more weak callers in the Pile-up. It stops in time for your answer.</source>
+        <translation>仅 Q65：在多个窄窗口中搜索波段，以便在 Pile-up 中听到更多弱呼叫者。会及时结束以便您应答。</translation>
+    </message>
+    <message>
+        <source>Next passes of the RS-44 satellite, orbital data for the Doppler correction, and who receives: SDR or radio.</source>
+        <translation>RS-44 卫星的下几次过境、用于多普勒修正的轨道数据，以及由谁接收：SDR 或电台。</translation>
+    </message>
+    <message>
+        <source>Decodes the whole moonbounce segment at once: choose the SDR and the band, then MAP65 or QMAP opens already set.</source>
+        <translation>一次解码整个 EME 频段：选择 SDR 和波段，MAP65 或 QMAP 即按设置打开。</translation>
+    </message>
+    <message>
+        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
+        <translation>用另一程序的日志判断是否通联过：文件只读，不复制任何内容。</translation>
+    </message>
+    <message>
+        <source>Third engine of the late phase. Automatic: off for this session if after 10 periods it finds less than 3% more lines.</source>
+        <translation>迟到阶段的第三个引擎。自动：若 10 个周期后多找到的行数不足 3%，本次会话内关闭。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -40183,6 +41717,30 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <source>FT8/FT4 late phase</source>
         <translation>FT8/FT4 后期阶段</translation>
     </message>
+    <message>
+        <source>Q65 multiple FTOL (narrow windows)</source>
+        <translation>Q65 多个 FTOL（窄窗口）</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: it stops after 1-3 s when you may transmit, after 4-12 s when only listening</source>
+        <translation>仅 Q65，每个周期：可发射时 1-3 秒后停止，仅接收时 4-12 秒后停止</translation>
+    </message>
+    <message>
+        <source>On a slow PC the last windows are skipped: they never delay your answer.</source>
+        <translation>在慢电脑上会跳过最后几个窗口：绝不耽误您的应答。</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
+        <translation>☰ › 工具 › 从 SDR 打开 MAP65 / QMAP…</translation>
+    </message>
+    <message>
+        <source>while MAP65 or QMAP is open</source>
+        <translation>当 MAP65 或 QMAP 打开时</translation>
+    </message>
+    <message>
+        <source>every 30 s, only from 144 MHz up and not on QO-100</source>
+        <translation>每 30 秒，仅 144 MHz 及以上且非 QO-100</translation>
+    </message>
 </context>
 <context>
     <name>nbm::notices::Strip</name>
@@ -40204,6 +41762,484 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
     <message>
         <source>No notices yet.</source>
         <translation>暂无通知。</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::OtherAdifDialog</name>
+    <message>
+        <source>ADIF file of the other program</source>
+        <translation>另一程序的 ADIF 文件</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>选择文件…</translation>
+    </message>
+    <message>
+        <source>This is the NBMODES log: it is already used.</source>
+        <translation>这是 NBMODES 日志：已在使用中。</translation>
+    </message>
+    <message>
+        <source>ADIF of another program</source>
+        <translation>另一程序的 ADIF</translation>
+    </message>
+    <message>
+        <source>The NBMODES log is still empty. Do you already have your QSOs in WSJT-X, JTDX, MSHV or in your station log?</source>
+        <translation>NBMODES 日志仍为空。您是否已在 WSJT-X、JTDX、MSHV 或台站日志中有 QSO？</translation>
+    </message>
+    <message>
+        <source>NBMODES can also use that ADIF file for &quot;worked before&quot;, for the colours, for new DXCC and grids, for the filters, for Multi Answer and for the hunt.</source>
+        <translation>NBMODES 还可以用该 ADIF 文件判断是否通联过、着色、新 DXCC 和网格、过滤器、Multi Answer 以及猎取。</translation>
+    </message>
+    <message>
+        <source>Use it: the file is only read, never changed. New QSOs go only into the NBMODES log, and the QSOs of this file are never sent to Club Log, eQSL, LoTW or other services.
+Import it: its QSOs are copied once into the NBMODES log, without duplicates.</source>
+        <translation>使用：文件只读，从不更改。新 QSO 只写入 NBMODES 日志，此文件中的 QSO 绝不发送到 Club Log、eQSL、LoTW 或其他服务。
+导入：其 QSO 一次性复制到 NBMODES 日志，不产生重复。</translation>
+    </message>
+    <message>
+        <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>
+        <translation>此问题只询问一次。可在 文件 › 日志 以及 设置 › 日志和 LoTW 中再次找到。</translation>
+    </message>
+    <message>
+        <source>Use it</source>
+        <translation>使用</translation>
+    </message>
+    <message>
+        <source>Import it</source>
+        <translation>导入</translation>
+    </message>
+    <message>
+        <source>No, thanks</source>
+        <translation>不用了</translation>
+    </message>
+    <message>
+        <source>Do not use it any more</source>
+        <translation>不再使用</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>ADIF (*.adi *.adif);;All files (*)</source>
+        <translation>ADIF (*.adi *.adif);;所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>No log of another program found on this computer: choose the ADIF file.</source>
+        <translation>本计算机上未找到其他程序的日志：请选择 ADIF 文件。</translation>
+    </message>
+    <message>
+        <source>The file is not there now. NBMODES reads it as soon as it comes back.</source>
+        <translation>文件现在不在原处。一旦恢复，NBMODES 即会读取。</translation>
+    </message>
+    <message>
+        <source>%1 MB, last written %2.</source>
+        <translation>%1 MB，最后写入 %2。</translation>
+    </message>
+    <message>
+        <source>In use now.</source>
+        <translation>正在使用。</translation>
+    </message>
+</context>
+<context>
+    <name>nbm</name>
+    <message>
+        <source>Not enough memory</source>
+        <translation>内存不足</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Map65Window</name>
+    <message>
+        <source>SDRplay RSP</source>
+        <translation>SDRplay RSP</translation>
+    </message>
+    <message>
+        <source>ExtIO DLL</source>
+        <translation>ExtIO DLL</translation>
+    </message>
+    <message>
+        <source>IC-7610 ([USB 2] port)</source>
+        <translation>IC-7610（[USB 2] 端口）</translation>
+    </message>
+    <message>
+        <source>empty = automatic search</source>
+        <translation>空 = 自动搜索</translation>
+    </message>
+    <message>
+        <source>TCI (SunSDR, ExpertSDR)</source>
+        <translation>TCI（SunSDR、ExpertSDR）</translation>
+    </message>
+    <message>
+        <source>RTL-SDR via network (rtl_tcp)</source>
+        <translation>经网络的 RTL-SDR（rtl_tcp）</translation>
+    </message>
+    <message>
+        <source>SpyServer (Airspy, HF+)</source>
+        <translation>SpyServer（Airspy、HF+）</translation>
+    </message>
+    <message>
+        <source>Stereo sound card (FUNcube, Softrock)</source>
+        <translation>立体声声卡（FUNcube、Softrock）</translation>
+    </message>
+    <message>
+        <source>I/Q WAV file</source>
+        <translation>I/Q WAV 文件</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP from the SDR</source>
+        <translation>从 SDR 使用 MAP65 和 QMAP</translation>
+    </message>
+    <message>
+        <source>Receiver</source>
+        <translation>接收机</translation>
+    </message>
+    <message>
+        <source>The proposed rate is enough: a higher one only uses more CPU</source>
+        <translation>建议的采样率已足够：更高只会多占 CPU</translation>
+    </message>
+    <message>
+        <source>Sample rate</source>
+        <translation>采样率</translation>
+    </message>
+    <message>
+        <source>Browse…</source>
+        <translation>浏览…</translation>
+    </message>
+    <message>
+        <source>DLL window</source>
+        <translation>DLL 窗口</translation>
+    </message>
+    <message>
+        <source>Shows the window of the DLL, where the gain and the antenna are set</source>
+        <translation>显示 DLL 的窗口，在其中设置增益和天线</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>波段</translation>
+    </message>
+    <message>
+        <source>Centre</source>
+        <translation>中心</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP receive 43 kHz below and above</source>
+        <translation>MAP65 和 QMAP 接收上下各 43 kHz</translation>
+    </message>
+    <message>
+        <source>Frequency on the air minus frequency of the receiver: 116 for a 144 to 28 MHz transverter. 0 = no transverter</source>
+        <translation>空中频率减接收机频率：144 到 28 MHz 变频器为 116。0 = 无变频器</translation>
+    </message>
+    <message>
+        <source>Transverter oscillator (0 = none)</source>
+        <translation>变频器本振（0 = 无）</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>程序</translation>
+    </message>
+    <message>
+        <source>Open QMAP</source>
+        <translation>打开 QMAP</translation>
+    </message>
+    <message>
+        <source>Open MAP65</source>
+        <translation>打开 MAP65</translation>
+    </message>
+    <message>
+        <source>Send the I/Q</source>
+        <translation>发送 I/Q</translation>
+    </message>
+    <message>
+        <source>Sends 96 kHz of I/Q around the centre to MAP65 and QMAP while one of them is open, also with this window closed. It turns on by itself when you open them from here</source>
+        <translation>当 MAP65 或 QMAP 打开时，向它们发送中心附近 96 kHz 的 I/Q，即使本窗口已关闭。从这里打开它们时自动开启</translation>
+    </message>
+    <message>
+        <source>Fixed level, to measure the noise of Sun and Moon</source>
+        <translation>固定电平，用于测量太阳和月亮噪声</translation>
+    </message>
+    <message>
+        <source>Normally the level follows the noise, so MAP65 and QMAP always work at their best, but the noise they show never changes</source>
+        <translation>通常电平跟随噪声，使 MAP65 和 QMAP 始终处于最佳状态，但它们显示的噪声从不变化</translation>
+    </message>
+    <message>
+        <source>This one</source>
+        <translation>本机</translation>
+    </message>
+    <message>
+        <source>Another one, IP address:</source>
+        <translation>另一台，IP 地址：</translation>
+    </message>
+    <message>
+        <source>Computer</source>
+        <translation>计算机</translation>
+    </message>
+    <message>
+        <source>WAV (*.wav)</source>
+        <translation>WAV (*.wav)</translation>
+    </message>
+    <message>
+        <source>DLL (*.dll *.so *.dylib)</source>
+        <translation>DLL (*.dll *.so *.dylib)</translation>
+    </message>
+    <message>
+        <source>File or DLL</source>
+        <translation>文件或 DLL</translation>
+    </message>
+    <message>
+        <source>Sound card</source>
+        <translation>声卡</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>地址</translation>
+    </message>
+    <message>
+        <source>receiver on %1</source>
+        <translation>接收机在 %1</translation>
+    </message>
+    <message>
+        <source>too high for this band</source>
+        <translation>对本波段过高</translation>
+    </message>
+    <message>
+        <source>On that computer: input from the network, port %1, 96000 Hz</source>
+        <translation>在那台计算机上：从网络输入，端口 %1，96000 Hz</translation>
+    </message>
+    <message>
+        <source>It is open</source>
+        <translation>已打开</translation>
+    </message>
+    <message>
+        <source>Already open (or port %1 is used by another program)</source>
+        <translation>已经打开（或端口 %1 被其他程序占用）</translation>
+    </message>
+    <message>
+        <source>Its stations arrive in «Active Stations» only with NBMODES in Q65</source>
+        <translation>只有 NBMODES 处于 Q65 时，其电台才显示在“活动电台”中</translation>
+    </message>
+    <message>
+        <source>MAP65 is already open, but not from here: close it and press again</source>
+        <translation>MAP65 已打开，但不是从这里打开的：请关闭后再按一次</translation>
+    </message>
+    <message>
+        <source>Not found in the NBMODES folder</source>
+        <translation>在 NBMODES 文件夹中未找到</translation>
+    </message>
+    <message>
+        <source>It did not start: %1</source>
+        <translation>未能启动：%1</translation>
+    </message>
+    <message>
+        <source>Opening…</source>
+        <translation>正在打开…</translation>
+    </message>
+    <message>
+        <source>Ready</source>
+        <translation>就绪</translation>
+    </message>
+    <message>
+        <source>Off: it starts when you open MAP65 or QMAP.</source>
+        <translation>关闭：打开 MAP65 或 QMAP 时启动。</translation>
+    </message>
+    <message>
+        <source>Ready: the receiver opens together with MAP65 or QMAP.</source>
+        <translation>就绪：接收机随 MAP65 或 QMAP 一起打开。</translation>
+    </message>
+    <message>
+        <source>Write the IP address of the other computer, for example 192.168.1.20.</source>
+        <translation>请填写另一台计算机的 IP 地址，例如 192.168.1.20。</translation>
+    </message>
+    <message>
+        <source>Running: %1, %2, centre %3</source>
+        <translation>运行中：%1，%2，中心 %3</translation>
+    </message>
+    <message>
+        <source>, noise %1 dB</source>
+        <translation>，噪声 %1 dB</translation>
+    </message>
+    <message>
+        <source>, %1 packets/s</source>
+        <translation>，%1 包/秒</translation>
+    </message>
+    <message>
+        <source>File › SDR receive source</source>
+        <translation>文件 › SDR 接收源</translation>
+    </message>
+    <message>
+        <source>in the window of the DLL</source>
+        <translation>在 DLL 窗口中</translation>
+    </message>
+    <message>
+        <source>gain= in the address</source>
+        <translation>地址中的 gain=</translation>
+    </message>
+    <message>
+        <source>Noise too low: raise the gain of the receiver (%1).</source>
+        <translation>噪声过低：请提高接收机增益（%1）。</translation>
+    </message>
+    <message>
+        <source>Noise too high: lower the gain of the receiver (%1).</source>
+        <translation>噪声过高：请降低接收机增益（%1）。</translation>
+    </message>
+    <message>
+        <source>%1 gives only %2: MAP65 and QMAP need at least 96 kS/s. Choose a higher sample rate.</source>
+        <translation>%1 只提供 %2：MAP65 和 QMAP 至少需要 96 kS/s。请选择更高的采样率。</translation>
+    </message>
+    <message>
+        <source>To try again press «Open MAP65» or «Open QMAP».</source>
+        <translation>要重试请按“打开 MAP65”或“打开 QMAP”。</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting: the receiver opens as soon as it ends.</source>
+        <translation>NBMODES 正在发射：发射一结束接收机即打开。</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): NBMODES does not know its frequency and sends nothing to MAP65 and QMAP.</source>
+        <translation>电台无应答（CAT）：NBMODES 不知道其频率，不向 MAP65 和 QMAP 发送任何数据。</translation>
+    </message>
+    <message>
+        <source>The radio is not connected (CAT): this frequency may be wrong.</source>
+        <translation>电台未连接（CAT）：此频率可能有误。</translation>
+    </message>
+    <message>
+        <source>Out of band: the radio is on %1. Tune it to %2, at most %3 kHz away.</source>
+        <translation>超出波段：电台在 %1。请调到 %2，偏差不超过 %3 kHz。</translation>
+    </message>
+    <message>
+        <source>Out of band: the receiver is on %1 and does not reach %2. Either the main reception or the HF wide listening is using it, or the transverter oscillator is missing.</source>
+        <translation>超出波段：接收机在 %1，达不到 %2。可能被主接收或 HF 宽带监听占用，或缺少变频器本振。</translation>
+    </message>
+    <message>
+        <source>The address of the other computer is not valid: write its IP address.</source>
+        <translation>另一台计算机的地址无效：请填写其 IP 地址。</translation>
+    </message>
+    <message>
+        <source>Waiting for the samples of the receiver…</source>
+        <translation>正在等待接收机的采样数据…</translation>
+    </message>
+    <message>
+        <source>Choose the ExtIO DLL of your receiver: its maker supplies it (ExtIO_….dll).</source>
+        <translation>请选择您接收机的 ExtIO DLL：由厂商提供（ExtIO_….dll）。</translation>
+    </message>
+    <message>
+        <source>The file does not exist.</source>
+        <translation>文件不存在。</translation>
+    </message>
+    <message>
+        <source>%1-bit DLL: NBMODES opens it directly.</source>
+        <translation>%1 位 DLL：NBMODES 直接打开。</translation>
+    </message>
+    <message>
+        <source>32-bit DLL: NBMODES opens it with its nbm-extio32.exe program.</source>
+        <translation>32 位 DLL：NBMODES 用其 nbm-extio32.exe 程序打开。</translation>
+    </message>
+    <message>
+        <source>32-bit DLL: it needs the nbm-extio32.exe program of NBMODES, which is missing. Install NBMODES again.</source>
+        <translation>32 位 DLL：需要 NBMODES 的 nbm-extio32.exe 程序，但缺失。请重新安装 NBMODES。</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: it needs the 64-bit NBMODES.</source>
+        <translation>64 位 DLL：需要 64 位 NBMODES。</translation>
+    </message>
+    <message>
+        <source>This file is not a DLL for this computer.</source>
+        <translation>此文件不是适用于本计算机的 DLL。</translation>
+    </message>
+    <message>
+        <source>SDRplay API found.</source>
+        <translation>已找到 SDRplay API。</translation>
+    </message>
+    <message>
+        <source>SDRplay API not found: install the SDRplay API 3.x from %1, then come back here.</source>
+        <translation>未找到 SDRplay API：请从 %1 安装 SDRplay API 3.x，然后返回此处。</translation>
+    </message>
+    <message>
+        <source>I/Q driver found (FTD3XX).</source>
+        <translation>已找到 I/Q 驱动（FTD3XX）。</translation>
+    </message>
+    <message>
+        <source>FTD3XX.dll not found: install the Icom USB I/Q package (folder drivers\icom-ic7610-usb-iq of NBMODES).</source>
+        <translation>未找到 FTD3XX.dll：请安装 Icom USB I/Q 软件包（NBMODES 的 drivers\icom-ic7610-usb-iq 文件夹）。</translation>
+    </message>
+    <message>
+        <source>By itself the IC-7610 receives only HF and 50 MHz: for this band write the transverter oscillator below.</source>
+        <translation>IC-7610 本身只能接收 HF 和 50 MHz：此波段请在下方填写变频器本振。</translation>
+    </message>
+    <message>
+        <source>Keep the Main of the radio within %1 kHz of %2.</source>
+        <translation>请使电台的 Main 保持在 %2 的 %1 kHz 范围内。</translation>
+    </message>
+    <message>
+        <source>The centre is the one of the radio: tune it (DDS) within %1 kHz of %2.</source>
+        <translation>中心即电台的中心：请将其 (DDS) 调到 %2 的 %1 kHz 范围内。</translation>
+    </message>
+    <message>
+        <source>Start rtl_tcp first. Without an address: this computer, port 1234.</source>
+        <translation>请先启动 rtl_tcp。不填地址：本机，端口 1234。</translation>
+    </message>
+    <message>
+        <source>Start SpyServer first. Without an address: this computer, port 5555.</source>
+        <translation>请先启动 SpyServer。不填地址：本机，端口 5555。</translation>
+    </message>
+    <message>
+        <source>Write the name of the sound card, or part of it.</source>
+        <translation>请填写声卡名称或其中一部分。</translation>
+    </message>
+    <message>
+        <source>NBMODES does not tune this receiver: tune it to %1 with its program.</source>
+        <translation>NBMODES 不调谐此接收机：请用它自己的程序调到 %1。</translation>
+    </message>
+    <message>
+        <source>An I/Q recording, for tests: choose a real receiver to use MAP65 and QMAP.</source>
+        <translation>用于测试的 I/Q 录音：要使用 MAP65 和 QMAP，请选择真实接收机。</translation>
+    </message>
+    <message>
+        <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
+        <translation>此接收机带宽对 MAP65 和 QMAP 太窄：请换一台。</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNews</name>
+    <message>
+        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
+        <translation>卫星：QO-100 现在和其他波段一样，电台支持时可全双工。新增带自动多普勒的 FT4 RS-44 波段（CE3SX）。</translation>
+    </message>
+    <message>
+        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
+        <translation>两种配置文件：和以前一样的轻量型，以及同时切换电台、音频和全部设置的完整型（IZ5MMT、IU1MJS、IT9RWB）。</translation>
+    </message>
+    <message>
+        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
+        <translation>FT8 中随时换台：您的点击立即上空中，不受 4.5 秒限制。开启 Multi Answer 时，您点击的电台优先（IU1DOF）。</translation>
+    </message>
+    <message>
+        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
+        <translation>日志：Multi Answer 的 QSO 可以不弹出“记录通联”窗口直接保存，也可存到单独的 ADIF 文件（DK5EW）。NBMODES 可读取其他程序的日志，以了解您已通联过谁（IW1DQS）。</translation>
+    </message>
+    <message>
+        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
+        <translation>电台或音频无应答：监听照样开启，声卡自行重启，提示在所有视图中都能看到（IK0NHT）。</translation>
+    </message>
+    <message>
+        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
+        <translation>所有视图中：清除 DX 按钮、跳过的 Tx1 保持跳过、瀑布图的接收和发射线随您设置（CE3SX）。F1 打开可全文搜索的 NBMODES 手册。</translation>
+    </message>
+    <message>
+        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
+        <translation>MAP65 和 QMAP 也支持 SDRplay、ExtIO 和 IC-7610。Q65：修正了 dB 信号报告，并可同时在多个窄窗口中接收（DK5EW）。</translation>
+    </message>
+    <message>
+        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
+        <translation>Mac：已修复我们发现的导致 NBMODES 自行关闭的原因（DV6YDG、IK0LYL）。如仍发生，请把 macOS 报告发给我们。</translation>
+    </message>
+    <message>
+        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
+        <translation>更轻快：MSHV 解码器在解码结果相同的情况下少用约 30% 的 CPU，Decodium 仅在需要时启动。</translation>
+    </message>
+    <message>
+        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
+        <translation>保存的 WAV 文件现在会在 7 天后真正删除。要保留请选：☰ › 文件 › 保存 › 保留已保存的 WAV 文件 › 永久。</translation>
     </message>
 </context>
 </TS>

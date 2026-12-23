@@ -2882,6 +2882,502 @@ Mitte kunagi saatmise ajal, pärast CAT-viga või krahhi ega siis, kui NBMODES j
         <source>FSK441: 2nd decoder (N)</source>
         <translation>FSK441: 2. dekooder (N)</translation>
     </message>
+    <message>
+        <source>closing the previous connection</source>
+        <translation>eelmise ühenduse sulgemine</translation>
+    </message>
+    <message>
+        <source>opening the port</source>
+        <translation>pordi avamine</translation>
+    </message>
+    <message>
+        <source>connecting to the program or network</source>
+        <translation>ühendumine programmi või võrguga</translation>
+    </message>
+    <message>
+        <source>waiting for the answer</source>
+        <translation>vastuse ootamine</translation>
+    </message>
+    <message>
+        <source>reading the VFOs</source>
+        <translation>VFO-de lugemine</translation>
+    </message>
+    <message>
+        <source>checking the frequency step</source>
+        <translation>sagedussammu kontroll</translation>
+    </message>
+    <message>
+        <source>starting the audio</source>
+        <translation>heli käivitamine</translation>
+    </message>
+    <message>
+        <source>reading the radio</source>
+        <translation>raadio lugemine</translation>
+    </message>
+    <message>
+        <source>Connecting to the radio: %1 (%2 s)</source>
+        <translation>Raadioga ühendumine: %1 (%2 s)</translation>
+    </message>
+    <message>
+        <source>Radio connected in %1 s (longest step: %2, %3 s)</source>
+        <translation>Raadio ühendatud %1 s jooksul (pikim samm: %2, %3 s)</translation>
+    </message>
+    <message>
+        <source>Enable JTTY (experimental)</source>
+        <translation>Luba JTTY (katseline)</translation>
+    </message>
+    <message>
+        <source>The radio has not given its frequency yet: wait for Test CAT to turn green, or choose a band in the main window, then press Test PTT again.</source>
+        <translation>Raadio pole veel oma sagedust teatanud: oota, kuni Testi CAT-i läheb roheliseks, või vali peaaknas sagedusala ja vajuta siis uuesti Testi PTT-d.</translation>
+    </message>
+    <message>
+        <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on here or in Tools.</source>
+        <translation>TCI-d toetavad programmid (logiprogrammid, paneelid, skimmerid) ühenduvad siia: nad saavad RX-heli ja CAT-oleku (sagedus, režiim, split, TX) ning saavad lubamise korral sagedust määrata. Saatmine ja režiim jäävad NBMODES-ile. Serveri saab sisse lülitada siit või menüüst Tööriistad.</translation>
+    </message>
+    <message>
+        <source>Lower Vol TX when the radio&apos;s ALC works</source>
+        <translation>Vähenda Vol TX-i, kui raadio ALC töötab</translation>
+    </message>
+    <message>
+        <source>If the radio reports the ALC (CAT or TCI) and it works during TX, NBMODES lowers Vol TX by itself: cleaner signal. Same choice as Tools › TX power and SWR.</source>
+        <translation>Kui raadio teatab ALC-d (CAT või TCI) ja see saatmisel töötab, vähendab NBMODES ise Vol TX-i: puhtam signaal. Sama valik mis Tööriistad › TX võimsus ja SWR.</translation>
+    </message>
+    <message>
+        <source>Warn if ALC stays over half scale</source>
+        <translation>Hoiata, kui ALC püsib üle poole skaala</translation>
+    </message>
+    <message>
+        <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
+        <translation>Kui saatmisel püsib raadio ALC 3 sekundit üle 50%, hoiatab olekuriba kord saate kohta: vähenda Vol TX-i (digirežiimid ei tohiks ALC-d kasutada). Vajab CAT-ist võimsust ja SWR-i</translation>
+    </message>
+    <message>
+        <source>Warn if power drops under half</source>
+        <translation>Hoiata, kui võimsus langeb alla poole</translation>
+    </message>
+    <message>
+        <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
+        <translation>Kui saatmisel püsib raadiost loetud võimsus 3 sekundit alla poole selle sagedusala eelmise saate võimsusest, hoiatab olekuriba korra: kontrolli antenni, võimendit ja kaableid</translation>
+    </message>
+    <message>
+        <source>TX limits per band</source>
+        <translation>TX piirid sagedusalati</translation>
+    </message>
+    <message>
+        <source>NBMODES warns before transmitting outside these limits. Default: the whole band (ADIF). Narrow them to your licence; «Band default» goes back to the whole band.</source>
+        <translation>NBMODES hoiatab enne nende piiride välist saatmist. Vaikimisi: kogu sagedusala (ADIF). Kitsenda need vastavalt oma loale; «Vaikeala» taastab kogu sagedusala.</translation>
+    </message>
+    <message>
+        <source>Band default</source>
+        <translation>Vaikeala</translation>
+    </message>
+    <message>
+        <source>Band:</source>
+        <translation>Sagedusala:</translation>
+    </message>
+    <message>
+        <source>from</source>
+        <translation>alates</translation>
+    </message>
+    <message>
+        <source>to</source>
+        <translation>kuni</translation>
+    </message>
+    <message>
+        <source>FSK441 and JT6M: CW ID with the 73, even with «CW ID after 73» off</source>
+        <translation>FSK441 ja JT6M: CW ID koos 73-ga, ka siis, kui «CW ID after 73» on väljas</translation>
+    </message>
+    <message>
+        <source>In FSK441 and JT6M the 73 message carries your call in CW in the last seconds of the period. On by default; off = only if «CW ID after 73» is ticked</source>
+        <translation>FSK441 ja JT6M režiimis kannab 73 teade perioodi viimastel sekunditel sinu kutsungit CW-s. Vaikimisi sees; väljas = ainult siis, kui «CW ID after 73» on märgitud</translation>
+    </message>
+    <message>
+        <source>RX frequency follows the DX if it moves (FT8, FT4, Q65)</source>
+        <translation>RX sagedus järgib DX-i, kui see nihkub (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>If the station in DX Call transmits far from the RX frequency, the RX frequency moves to it and its line goes to the right window. The TX frequency does not change</source>
+        <translation>Kui DX Kutsungi jaam saadab RX sagedusest kaugel, liigub RX sagedus tema peale ja tema rida läheb parempoolsesse aknasse. TX sagedus ei muutu</translation>
+    </message>
+    <message>
+        <source>FSK441 random: QSY between 144.360 and 144.370</source>
+        <translation>FSK441 random: QSY vahemikus 144,360 kuni 144,370</translation>
+    </message>
+    <message>
+        <source>Entering FSK441 from MSK144 on 144.360 the radio goes to 144.370, and back to 144.360 when you return to MSK144. A different frequency (a sked) is never touched</source>
+        <translation>Kui minna MSK144-lt sagedusel 144,360 üle FSK441-le, läheb raadio sagedusele 144,370 ja MSK144-le naastes tagasi 144,360-le. Muud sagedust (skedi) ei puudutata kunagi</translation>
+    </message>
+    <message>
+        <source>Block TX if another instance is transmitting</source>
+        <translation>Blokeeri TX, kui teine eksemplar saadab</translation>
+    </message>
+    <message>
+        <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Same choice as Tools › Lock TX between instances</source>
+        <translation>Kahele või enamale NBMODES-i eksemplarile (käivitatud võtmega --rig-name), mis jagavad antenni, võimendit või sagedusala: eksemplar ei alusta kunagi saatmist, kui teine sama lukustusrühma eksemplar saadab. Sama valik mis Tööriistad › Lukusta TX eksemplaride vahel</translation>
+    </message>
+    <message>
+        <source>Only the instances with the same group block each other (capitals and spaces at the ends do not count)</source>
+        <translation>Üksteist blokeerivad ainult sama rühmaga eksemplarid (suurtähed ja tühikud otstes ei loe)</translation>
+    </message>
+    <message>
+        <source>Lock group:</source>
+        <translation>Lukustusrühm:</translation>
+    </message>
+    <message>
+        <source>Send 73 after RR73</source>
+        <translation>Saada 73 pärast RR73-t</translation>
+    </message>
+    <message>
+        <source>FT8/FT4/FT2 auto-sequence: after your RR73 send also a 73 (as WSJT-X). Off: the QSO ends with RR73. Same choice as Accessories › FT8/FT4 in the menu</source>
+        <translation>FT8/FT4/FT2 automaatjada: pärast sinu RR73-t saada ka 73 (nagu WSJT-X). Väljas: QSO lõpeb RR73-ga. Sama valik mis menüüs Lisad › FT8/FT4</translation>
+    </message>
+    <message>
+        <source>End of the QSO (FT8, FT4, FT2)</source>
+        <translation>QSO lõpp (FT8, FT4, FT2)</translation>
+    </message>
+    <message>
+        <source>TCI server on</source>
+        <translation>TCI server sees</translation>
+    </message>
+    <message>
+        <source>The same switch as Tools › Servers for other programs. If the port is busy the server stays off and the main window says so</source>
+        <translation>Sama lüliti mis Tööriistad › Serverid teistele programmidele. Kui port on hõivatud, jääb server välja ja peaaken teatab sellest</translation>
+    </message>
+    <message>
+        <source>Other servers for other programs</source>
+        <translation>Muud serverid teistele programmidele</translation>
+    </message>
+    <message>
+        <source>rigctld server (Hamlib NET rigctl), port</source>
+        <translation>rigctld server (Hamlib NET rigctl), port</translation>
+    </message>
+    <message>
+        <source>Loggers and other programs use Hamlib model 2 (NET rigctl) on 127.0.0.1: they read and set NBMODES&apos; frequency without opening the radio&apos;s CAT port. PTT stays with NBMODES.</source>
+        <translation>Logiprogrammid ja muud programmid kasutavad Hamlibi mudelit 2 (NET rigctl) aadressil 127.0.0.1: nad loevad ja muudavad NBMODES-i sagedust ilma raadio CAT-porti avamata. PTT jääb NBMODES-ile.</translation>
+    </message>
+    <message>
+        <source>A new port takes effect at the next start of NBMODES</source>
+        <translation>Uus port hakkab kehtima NBMODES-i järgmisel käivitusel</translation>
+    </message>
+    <message>
+        <source>(new port: at the next start)</source>
+        <translation>(uus port: järgmisel käivitusel)</translation>
+    </message>
+    <message>
+        <source>DX cluster server (telnet), port</source>
+        <translation>DX cluster server (telnet), port</translation>
+    </message>
+    <message>
+        <source>Telnet DX cluster server: «DX de» spots of the stations decoded here and by the radio, for N1MM+, DXLog, Log4OM… (connect the logger to 127.0.0.1 and this port). The same station on the same band is spotted at most every 5 minutes</source>
+        <translation>Telneti DX cluster server: «DX de» spotid siin ja raadio poolt dekodeeritud jaamade kohta N1MM+, DXLogi, Log4OM-i… jaoks (ühenda logiprogramm aadressile 127.0.0.1 ja sellele pordile). Sama jaama samal sagedusalal spotitakse kõige rohkem iga 5 minuti järel</translation>
+    </message>
+    <message>
+        <source>also from the network</source>
+        <translation>ka võrgust</translation>
+    </message>
+    <message>
+        <source>Also other computers of the local network can connect (Windows may ask to allow it in the firewall)</source>
+        <translation>Ühenduda saavad ka teised kohtvõrgu arvutid (Windows võib küsida luba tulemüüris)</translation>
+    </message>
+    <message>
+        <source>Warn when calling a station already worked (band and mode)</source>
+        <translation>Hoiata juba töötatud jaama kutsumisel (sagedusala ja režiim)</translation>
+    </message>
+    <message>
+        <source>After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual</source>
+        <translation>Pärast topeltklõpsu dekodeeringul näitab olekuriba, kas kutsung on selle sagedusala ja režiimiga juba logis. Ainult hoiatus: kutse jätkub nagu tavaliselt</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>Logi igapäevane koopia (viimased 14 päeva)</translation>
+    </message>
+    <message>
+        <source>Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)</source>
+        <translation>Iga päev ja seejärel iga tund kopeeritakse ADIF-logi ja wsjtx.log kausta log-copies (üks kaust päevas, alles hoitakse viimased 14)</translation>
+    </message>
+    <message>
+        <source>Log upload (QRZ, Club Log)</source>
+        <translation>Logi üleslaadimine (QRZ, Club Log)</translation>
+    </message>
+    <message>
+        <source>Upload each QSO to QRZ Logbook</source>
+        <translation>Laadi iga QSO QRZ Logbooki</translation>
+    </message>
+    <message>
+        <source>As soon as you save a QSO it is sent to QRZ.com. Needs the key of your Logbook: the first time NBMODES asks for it and keeps it in the system keychain</source>
+        <translation>Kohe kui salvestad QSO, saadetakse see QRZ.com-i. Vajab sinu Logbooki võtit: esimesel korral küsib NBMODES seda ja hoiab süsteemi võtmehoidjas</translation>
+    </message>
+    <message>
+        <source>Upload each QSO to Club Log</source>
+        <translation>Laadi iga QSO Club Logi</translation>
+    </message>
+    <message>
+        <source>As soon as you save a QSO it is sent to Club Log. Needs your Club Log login: the first time NBMODES asks for it and keeps it in the system keychain</source>
+        <translation>Kohe kui salvestad QSO, saadetakse see Club Logi. Vajab sinu Club Logi sisselogimisandmeid: esimesel korral küsib NBMODES neid ja hoiab süsteemi võtmehoidjas</translation>
+    </message>
+    <message>
+        <source>TQSL and daily downloads</source>
+        <translation>TQSL ja igapäevased allalaadimised</translation>
+    </message>
+    <message>
+        <source>found by itself</source>
+        <translation>leitud automaatselt</translation>
+    </message>
+    <message>
+        <source>tqsl.exe used to send the log to LoTW. Empty: NBMODES looks for it by itself</source>
+        <translation>tqsl.exe, millega logi saadetakse LoTW-sse. Tühi: NBMODES otsib selle ise</translation>
+    </message>
+    <message>
+        <source>Where is TQSL (TrustedQSL)?</source>
+        <translation>Kus on TQSL (TrustedQSL)?</translation>
+    </message>
+    <message>
+        <source>TQSL program:</source>
+        <translation>TQSL programm:</translation>
+    </message>
+    <message>
+        <source>TQSL station location:</source>
+        <translation>Jaama asukoht TQSL-is:</translation>
+    </message>
+    <message>
+        <source>asked at the first upload</source>
+        <translation>küsitakse esimesel üleslaadimisel</translation>
+    </message>
+    <message>
+        <source>Name of the Station Location in TQSL used to sign the QSOs sent to LoTW</source>
+        <translation>TQSL-i Station Locationi nimi, millega allkirjastatakse LoTW-sse saadetavad QSO-d</translation>
+    </message>
+    <message>
+        <source>Update CALL3.TXT and LoTW every day</source>
+        <translation>Uuenda CALL3.TXT ja LoTW iga päev</translation>
+    </message>
+    <message>
+        <source>Once a day downloads the locators and the list of LoTW users by itself.</source>
+        <translation>Laadib kord päevas ise alla lokaatorid ja LoTW kasutajate nimekirja.</translation>
+    </message>
+    <message>
+        <source>Fill in missing locators from G7VRD</source>
+        <translation>Täida puuduvad lokaatorid G7VRD-st</translation>
+    </message>
+    <message>
+        <source>For decoded callsigns that are missing from CALL3.TXT or have only a 4-character locator, asks the public G7VRD API for the 6-character locator (at most 40 per minute, once a day per callsign) and writes it to CALL3.TXT.</source>
+        <translation>Dekodeeritud kutsungite puhul, mis puuduvad failist CALL3.TXT või millel on ainult 4-märgiline lokaator, küsitakse G7VRD avalikust API-st 6-märgiline lokaator (kõige rohkem 40 minutis, kord päevas kutsungi kohta) ja kirjutatakse faili CALL3.TXT.</translation>
+    </message>
+    <message>
+        <source>Rotator</source>
+        <translation>Rootor</translation>
+    </message>
+    <message>
+        <source>Turn the antenna on a double click on a decode</source>
+        <translation>Pööra antenni topeltklõpsuga dekodeeringul</translation>
+    </message>
+    <message>
+        <source>Double click on a decode: the rotator turns the antenna to the azimuth of the station</source>
+        <translation>Topeltklõps dekodeeringul: rootor pöörab antenni jaama asimuudile</translation>
+    </message>
+    <message>
+        <source>PstRotator (UDP)</source>
+        <translation>PstRotator (UDP)</translation>
+    </message>
+    <message>
+        <source>Hamlib rotctld (TCP)</source>
+        <translation>Hamlib rotctld (TCP)</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>Protokoll:</translation>
+    </message>
+    <message>
+        <source>Host:</source>
+        <translation>Host:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Port:</translation>
+    </message>
+    <message>
+        <source>Antenna lobe (half width):</source>
+        <translation>Antenni leht (poollaius):</translation>
+    </message>
+    <message>
+        <source>After turning, the status bar warns if the station is outside the antenna lobe</source>
+        <translation>Pärast pööramist hoiatab olekuriba, kui jaam jääb antenni lehest välja</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>Meteoorhajumine: saada rootor otsesuuna asemel HOT A või HOT B peale</translation>
+    </message>
+    <message>
+        <source>In MSK144, FSK441, JT6M, JTMS and ISCAT send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>MSK144, FSK441, JT6M, JTMS ja ISCAT režiimis saada rootor otsesuuna asemel HOT A või HOT B peale</translation>
+    </message>
+    <message>
+        <source>Hot spot:</source>
+        <translation>Hot spot:</translation>
+    </message>
+    <message>
+        <source>Automatic (best side for sporadic meteors now)</source>
+        <translation>Automaatne (praegu juhuslikele meteooridele parim külg)</translation>
+    </message>
+    <message>
+        <source>HOT A (left of the path)</source>
+        <translation>HOT A (trassist vasakul)</translation>
+    </message>
+    <message>
+        <source>HOT B (right of the path)</source>
+        <translation>HOT B (trassist paremal)</translation>
+    </message>
+    <message>
+        <source>AMS Bulletin 203 table (as WSJT-X)</source>
+        <translation>AMS Bulletin 203 tabel (nagu WSJT-X)</translation>
+    </message>
+    <message>
+        <source>Geometric: distance from the path line</source>
+        <translation>Geomeetriline: kaugus trassi joonest</translation>
+    </message>
+    <message>
+        <source>Method:</source>
+        <translation>Meetod:</translation>
+    </message>
+    <message>
+        <source> km</source>
+        <translation> km</translation>
+    </message>
+    <message>
+        <source>Distance of the hot spots from the middle of the path, at right angles (W8WN: 50–150 km)</source>
+        <translation>Hot spotide kaugus trassi keskkohast, täisnurga all (W8WN: 50–150 km)</translation>
+    </message>
+    <message>
+        <source>Distance from the path:</source>
+        <translation>Kaugus trassist:</translation>
+    </message>
+    <message>
+        <source>Trail height:</source>
+        <translation>Jälgede kõrgus:</translation>
+    </message>
+    <message>
+        <source>Mean height of the meteor trails (E layer): it changes only the elevation shown, not the azimuth</source>
+        <translation>Meteoorijälgede keskmine kõrgus (E-kiht): muudab ainult näidatavat tõusunurka, mitte asimuuti</translation>
+    </message>
+    <message>
+        <source>Theme:</source>
+        <translation>Teema:</translation>
+    </message>
+    <message>
+        <source>Colours of the whole program. Changes at once, without restart. Same choice as View › Appearance › Theme</source>
+        <translation>Kogu programmi värvid. Muutub kohe, ilma taaskäivituseta. Sama valik mis Vaade › Välimus › Teema</translation>
+    </message>
+    <message>
+        <source>Country prefix beside the name</source>
+        <translation>Riigi prefiks nime kõrval</translation>
+    </message>
+    <message>
+        <source>Writes the country prefix before the country name on the decoded lines (IT9 Sicily).</source>
+        <translation>Kirjutab dekodeeritud ridadel riigi nime ette riigi prefiksi (IT9 Sitsiilia).</translation>
+    </message>
+    <message>
+        <source>Menu tooltips</source>
+        <translation>Menüüde kohtspikrid</translation>
+    </message>
+    <message>
+        <source>Shows these explanations when the pointer rests on a menu entry.</source>
+        <translation>Näitab neid selgitusi, kui kursor peatub menüükirjel.</translation>
+    </message>
+    <message>
+        <source>Automatic Hound when a Fox is heard</source>
+        <translation>Automaatne Hound, kui kuuldakse Foxi</translation>
+    </message>
+    <message>
+        <source>In normal FT8, when a DXpedition Fox is decoded switch to Hound without changing the radio frequency, and go back to normal FT8 when the QSO with the Fox is over. TX is never enabled automatically.</source>
+        <translation>Tavalises FT8-s lülitu DXpeditsiooni Foxi dekodeerimisel Hound-režiimi raadio sagedust muutmata ja naase tavalisse FT8-sse, kui QSO Foxiga on läbi. TX-i ei lubata kunagi automaatselt.</translation>
+    </message>
+    <message>
+        <source>Recognize SuperFox in normal FT8</source>
+        <translation>Tuvasta SuperFox tavalises FT8-s</translation>
+    </message>
+    <message>
+        <source>In normal FT8 also try the SuperFox decoder in the first (even) periods. Uses some more CPU every 30 seconds.</source>
+        <translation>Tavalises FT8-s proovi esimestes (paaris) perioodides ka SuperFox dekoodrit. Kasutab iga 30 sekundi järel veidi rohkem CPU-d.</translation>
+    </message>
+    <message>
+        <source>NTP server:</source>
+        <translation>NTP server:</translation>
+    </message>
+    <message>
+        <source>Server to compare the PC clock with (right click on the clock offers the same choice)</source>
+        <translation>Server, millega arvuti kella võrrelda (paremklõps kellal pakub sama valikut)</translation>
+    </message>
+    <message>
+        <source>Correct the clock used by NBMODES automatically</source>
+        <translation>Korrigeeri NBMODES-i kasutatavat kella automaatselt</translation>
+    </message>
+    <message>
+        <source>Corrects the time used by NBMODES by itself: from NTP, or from the DT of the decodes when no NTP server answers. The Windows clock does not change.</source>
+        <translation>Korrigeerib ise NBMODES-i kasutatavat aega: NTP-st või dekodeeringute DT järgi, kui ükski NTP server ei vasta. Windowsi kell ei muutu.</translation>
+    </message>
+    <message>
+        <source>Waterfall drawing:</source>
+        <translation>Joa joonistamine:</translation>
+    </message>
+    <message>
+        <source>Automatic (GPU if suitable)</source>
+        <translation>Automaatne (GPU, kui sobib)</translation>
+    </message>
+    <message>
+        <source>Always with the GPU</source>
+        <translation>Alati GPU-ga</translation>
+    </message>
+    <message>
+        <source>Always with the CPU</source>
+        <translation>Alati CPU-ga</translation>
+    </message>
+    <message>
+        <source>Who draws the waterfall: graphics card or processor. Change it only if the waterfall stutters.</source>
+        <translation>Kes joonistab juga: graafikakaart või protsessor. Muuda ainult siis, kui juga hakib.</translation>
+    </message>
+    <message>
+        <source>Late phase: MSHV engine</source>
+        <translation>Hiline faas: MSHV mootor</translation>
+    </message>
+    <message>
+        <source>Used only with the late phase on (Decode menu). Off saves CPU on old PCs</source>
+        <translation>Kasutatakse ainult sisselülitatud hilise faasiga (menüü Dekodeerimine). Väljas säästab vanadel arvutitel CPU-d</translation>
+    </message>
+    <message>
+        <source>Late phase: Decodium engine</source>
+        <translation>Hiline faas: Decodiumi mootor</translation>
+    </message>
+    <message>
+        <source>Used only with the late phase on (Decode menu), on Windows 10 and later. Off saves CPU on old PCs</source>
+        <translation>Kasutatakse ainult sisselülitatud hilise faasiga (menüü Dekodeerimine), alates Windows 10-st. Väljas säästab vanadel arvutitel CPU-d</translation>
+    </message>
+    <message>
+        <source>JT65: maximum decodes per period:</source>
+        <translation>JT65: maksimaalne dekodeeringute arv perioodis:</translation>
+    </message>
+    <message>
+        <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
+        <translation>JT65 lõpetab pärast nii mitut dekodeeringut ühes perioodis (nagu MSHV «Max decoded signals»): aeglastel arvutitel jõuab dekooder õigeks ajaks valmis. Kõik = piiranguta</translation>
+    </message>
+    <message>
+        <source>Also use the ADIF of another program (read only)</source>
+        <translation>Kasuta ka teise programmi ADIF-i (ainult lugemiseks)</translation>
+    </message>
+    <message>
+        <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
+        <translation>WSJT-X-i, JTDX-i, MSHV või sinu jaamalogi QSO-d loevad samuti varem töötatuks, kõigil sagedusaladel ja režiimidel, sinu valitud reeglite järgi. Faili ainult loetakse: uued QSO-d lähevad ainult NBMODES-i logisse ja selle faili QSO-sid ei saadeta kunagi võrguteenustesse.</translation>
+    </message>
+    <message>
+        <source>ADIF file of the other program</source>
+        <translation>Teise programmi ADIF-fail</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>Vali fail…</translation>
+    </message>
+    <message>
+        <source>This is the NBMODES log: it is already used.</source>
+        <translation>See on NBMODES-i logi: see on juba kasutusel.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -5177,6 +5673,10 @@ Viga: %2 - %3</translation>
         <source>. The radio&apos;s port is held by another program, or by a copy of NBMODES that did not close: unplug the radio&apos;s USB cable for a few seconds (or restart Windows).</source>
         <translation>. Raadio porti hoiab kinni teine programm või NBMODES-i koopia, mis ei sulgunud: ühenda raadio USB-kaabel mõneks sekundiks lahti (või taaskäivita Windows).</translation>
     </message>
+    <message>
+        <source>setting satellite mode</source>
+        <translation>satelliidirežiimi seadmine</translation>
+    </message>
 </context>
 <context>
     <name>IARURegions</name>
@@ -5372,6 +5872,10 @@ Viga: %2 - %3</translation>
     <message>
         <source>Icom LAN: split is on at the radio and it refuses to switch it off</source>
         <translation>Icom LAN: split on raadios sisse lülitatud ja raadio keeldub seda välja lülitamast</translation>
+    </message>
+    <message>
+        <source>Icom LAN: the radio refused the satellite mode</source>
+        <translation>Icom LAN: raadio keeldus satelliidirežiimist</translation>
     </message>
 </context>
 <context>
@@ -6268,6 +6772,10 @@ Viga: %2 - %3</translation>
         <location filename="../LiveAudioTestController.cpp" line="1505"/>
         <source>Unexpected modal window: %1</source>
         <translation>Ootamatu modaalaken: %1</translation>
+    </message>
+    <message>
+        <source>The window did not notice that JTTY receive audio was arriving.</source>
+        <translation>Aken ei märganud, et JTTY vastuvõtuheli saabus.</translation>
     </message>
 </context>
 <context>
@@ -21266,6 +21774,746 @@ kutsung, SNR dB-des, kaugus või riik, mitu minutit tagasi. ⧉ avab täieliku l
         <source>No effect in Fox and Hound.</source>
         <translation>Fox ja Hound režiimis mõju puudub.</translation>
     </message>
+    <message>
+        <source>The audio also comes from TCI: it will be back by itself.</source>
+        <translation>Heli tuleb samuti TCI-st: see taastub ise.</translation>
+    </message>
+    <message>
+        <source>TX in %1 s</source>
+        <translation>TX %1 s pärast</translation>
+    </message>
+    <message>
+        <source>The radio is transmitting but NBMODES is not</source>
+        <translation>Raadio saadab, kuid NBMODES mitte</translation>
+    </message>
+    <message>
+        <source>MOX left on, or another program? If it goes on, NBMODES stops the transmission after 20 seconds.</source>
+        <translation>MOX jäi sisse või on see teine programm? Kui see jätkub, peatab NBMODES saatmise 20 sekundi pärast.</translation>
+    </message>
+    <message>
+        <source>NBMODES has sent the stop to the radio.</source>
+        <translation>NBMODES saatis raadiole peatamiskäsu.</translation>
+    </message>
+    <message>
+        <source>The radio does not obey the stop: put it back to receive by hand.</source>
+        <translation>Raadio ei allu peatamiskäsule: pane see käsitsi vastuvõtule.</translation>
+    </message>
+    <message>
+        <source>Transmission not started: the radio is not connected.</source>
+        <translation>Saatmine ei alanud: raadio pole ühendatud.</translation>
+    </message>
+    <message>
+        <source>Other active alerts: %1</source>
+        <translation>Muud aktiivsed hoiatused: %1</translation>
+    </message>
+    <message>
+        <source>Transmission not started</source>
+        <translation>Saatmine ei alanud</translation>
+    </message>
+    <message>
+        <source>the radio is not connected. Check that it is switched on and the settings in Settings › Radio.</source>
+        <translation>raadio pole ühendatud. Kontrolli, et see on sisse lülitatud, ja andmeid jaotises Seaded › Raadio.</translation>
+    </message>
+    <message>
+        <source>the radio is connected but does not give its frequency: choose the band.</source>
+        <translation>raadio on ühendatud, kuid ei anna oma sagedust: vali sagedusala.</translation>
+    </message>
+    <message>
+        <source>the radio is not connected</source>
+        <translation>raadio pole ühendatud</translation>
+    </message>
+    <message>
+        <source>The radio is not answering: this is the last frequency used. Check it before sending.</source>
+        <translation>Raadio ei vasta: see on viimati kasutatud sagedus. Kontrolli seda enne spoti saatmist.</translation>
+    </message>
+    <message>
+        <source>The radio stays in USB and does not accept DATA: transmission stopped. If your radio has no DATA mode, choose USB in Settings, Radio, then press Enable Tx.</source>
+        <translation>Raadio jääb USB-sse ega võta DATA-t vastu: saatmine peatatud. Kui sinu raadiol pole DATA-režiimi, vali jaotises Seaded, Raadio USB ja vajuta siis Luba Tx.</translation>
+    </message>
+    <message>
+        <source>radio outside every band</source>
+        <translation>raadio on väljaspool kõiki sagedusalasid</translation>
+    </message>
+    <message>
+        <source>The radio is on %1 MHz, outside every amateur band: transmission, Multi Answer and Hunt stopped. Go back to a band and turn them on again.</source>
+        <translation>Raadio on sagedusel %1 MHz, väljaspool kõiki amatöörsagedusi: saatmine, Multi Answer ja Jaht peatatud. Mine tagasi sagedusalale ja lülita need uuesti sisse.</translation>
+    </message>
+    <message>
+        <source>FreqCal outside the amateur bands: transmission stopped. Multi Answer and Hunt stay as they are: choose a band, then press Enable Tx to go on.</source>
+        <translation>FreqCal väljaspool amatöörsagedusi: saatmine peatatud. Multi Answer ja Jaht jäävad nii, nagu on: vali sagedusala ja vajuta jätkamiseks Luba Tx.</translation>
+    </message>
+    <message>
+        <source>Switch to JTTY mode: free typing from the keyboard, as in RTTY</source>
+        <translation>Lülitu JTTY režiimi: vaba kirjutamine klaviatuurilt, nagu RTTY-s</translation>
+    </message>
+    <message>
+        <source>Status and receive options cards in a separate window</source>
+        <translation>Kaardid Olek ja Vastuvõtuvalikud eraldi aknas</translation>
+    </message>
+    <message>
+        <source>The Mac is short of memory: %1</source>
+        <translation>Macil napib mälu: %1</translation>
+    </message>
+    <message>
+        <source>The decoder did not start after %1 attempts.</source>
+        <translation>Dekooder ei käivitunud pärast %1 katset.</translation>
+    </message>
+    <message>
+        <source>Tx not started: at %1 s there is no time left in this period; the whole message goes out in the next Tx period</source>
+        <translation>TX ei alanud: %1 s peal pole selles perioodis enam aega; kogu teade läheb välja järgmises TX perioodis</translation>
+    </message>
+    <message>
+        <source>Tx started late, %1 s into the period: this round will hardly be decoded, the whole message goes out in the next Tx period</source>
+        <translation>TX algas hilja, %1 s pärast perioodi algust: seda korda vaevalt dekodeeritakse, kogu teade läheb välja järgmises TX perioodis</translation>
+    </message>
+    <message>
+        <source>The station chosen transmits in this same period: Tx stops now, &quot;%1&quot; goes out in the next Tx period</source>
+        <translation>Valitud jaam saadab samas perioodis: TX peatub nüüd, «%1» läheb välja järgmises TX perioodis</translation>
+    </message>
+    <message>
+        <source>Tx changed on air: now sending &quot;%1&quot;. Too late in this period to be decoded: the whole message goes out in the next Tx period</source>
+        <translation>TX muudetud saatmise ajal: nüüd saadetakse «%1». Selles perioodis on dekodeerimiseks liiga hilja: kogu teade läheb välja järgmises TX perioodis</translation>
+    </message>
+    <message>
+        <source>Tx changed on air: now sending &quot;%1&quot;</source>
+        <translation>TX muudetud saatmise ajal: nüüd saadetakse «%1»</translation>
+    </message>
+    <message>
+        <source>Receive audio is silent</source>
+        <translation>Vastuvõtuheli on vaikne</translation>
+    </message>
+    <message>
+        <source>Audio arrives from %1, but it has been silent for %2 s and nothing can be decoded. Check the radio (on, squelch open), the cable, the input (the right one, not muted), and that Vol RX and AGC are not at minimum.</source>
+        <translation>Heli saabub (allikas: %1), kuid on olnud %2 s vaikne ja midagi ei saa dekodeerida. Kontrolli raadiot (sisse lülitatud, squelch avatud), kaablit, sisendit (õige, mitte vaigistatud) ning et Vol RX ja AGC pole miinimumis.</translation>
+    </message>
+    <message>
+        <source>Also check the system settings, Privacy › Microphone: programs must be allowed to use it.</source>
+        <translation>Kontrolli ka süsteemiseadeid, Privaatsus › Mikrofon: programmidel peab olema lubatud seda kasutada.</translation>
+    </message>
+    <message>
+        <source>A QSO import is already running: wait for it to finish</source>
+        <translation>QSO-de import juba käib: oota, kuni see lõpeb</translation>
+    </message>
+    <message>
+        <source>A QSO is in progress or TX is enabled.
+
+The import runs in the background and does not stop decoding or TX, but on a slow PC it can take a while. Import now?</source>
+        <translation>QSO on pooleli või TX on lubatud.
+
+Import käib taustal ega peata dekodeerimist ega TX-i, kuid aeglasel arvutil võib see aega võtta. Kas importida kohe?</translation>
+    </message>
+    <message>
+        <source>Importing QSOs from %1…</source>
+        <translation>QSO-de importimine failist %1…</translation>
+    </message>
+    <message>
+        <source>Run: macros for calling CQ and working the stations that answer (F1-F8, Shift+F1-F8).</source>
+        <translation>Run: makrod CQ kutsumiseks ja vastavate jaamade töötamiseks (F1-F8, Shift+F1-F8).</translation>
+    </message>
+    <message>
+        <source>Run</source>
+        <translation>Run</translation>
+    </message>
+    <message>
+        <source>Search and Pounce: macros for answering a station that is calling CQ.</source>
+        <translation>Search and Pounce: makrod CQ-d kutsuvale jaamale vastamiseks.</translation>
+    </message>
+    <message>
+        <source>S&amp;&amp;P</source>
+        <translation>S&amp;&amp;P</translation>
+    </message>
+    <message>
+        <source>Chat: macros for an ordinary conversation. Optionally puts your call in front of a message that does not contain it.</source>
+        <translation>Chat: makrod tavaliseks vestluseks. Soovi korral lisab sinu kutsungi teate ette, kui teade seda ei sisalda.</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <source>Chat style only: a message that does not contain your call gets &quot;YOURCALL: &quot; put in front of it, so whoever reads it knows who is sending.</source>
+        <translation>Ainult Chat-stiilis: teate ette, milles sinu kutsungit pole, lisatakse «YOURCALL: », et lugeja teaks, kes saadab.</translation>
+    </message>
+    <message>
+        <source>MyCall: prefix</source>
+        <translation>MyCall-i eesliide</translation>
+    </message>
+    <message>
+        <source>Installed with the .deb package: updates arrive from your distribution&apos;s update manager (Update Manager, Software Updater or «sudo apt update &amp;&amp; sudo apt upgrade») once the NBMODES repository has been added, see the manual</source>
+        <translation>Paigaldatud .deb-paketiga: uuendused tulevad sinu distributsiooni uuenduste halduri kaudu (Update Manager, Software Updater või «sudo apt update &amp;&amp; sudo apt upgrade»), kui NBMODES-i hoidla on lisatud, vaata käsiraamatut</translation>
+    </message>
+    <message>
+        <source>Installed with the Arch package: updates arrive with «sudo pacman -Syu» (or Pamac) once the NBMODES repository has been added, see the manual</source>
+        <translation>Paigaldatud Archi paketiga: uuendused tulevad käsuga «sudo pacman -Syu» (või Pamaciga), kui NBMODES-i hoidla on lisatud, vaata käsiraamatut</translation>
+    </message>
+    <message>
+        <source>AppImage: update it with AppImageUpdate or Gear Lever</source>
+        <translation>AppImage: uuenda AppImageUpdate&apos;i või Gear Leveriga</translation>
+    </message>
+    <message>
+        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
+        <translation>Ka hiir ja klaviatuur peavad seisma: NBMODES hoiatab sind üks minut enne taaskäivitust.</translation>
+    </message>
+    <message>
+        <source>In one minute NBMODES closes and restarts by itself with version %1. Move the mouse to postpone.</source>
+        <translation>Ühe minuti pärast NBMODES sulgub ja käivitub ise uuesti versiooniga %1. Edasilükkamiseks liiguta hiirt.</translation>
+    </message>
+    <message>
+        <source>Version %1 ready: waiting until MAP65 and QMAP are closed</source>
+        <translation>Versioon %1 valmis: oodatakse, kuni MAP65 ja QMAP on suletud</translation>
+    </message>
+    <message>
+        <source>The QSO import from %1 was interrupted because NBMODES closed.
+
+Nothing was written to the log: please run the import again.</source>
+        <translation>QSO-de import failist %1 katkes, sest NBMODES suleti.
+
+Logisse ei kirjutatud midagi: käivita import uuesti.</translation>
+    </message>
+    <message>
+        <source>On 70 cm the default is 60 K, on 23 cm 40 K.</source>
+        <translation>70 cm alal on vaikeväärtus 60 K, 23 cm alal 40 K.</translation>
+    </message>
+    <message>
+        <source>
+Full duplex: reception and decoding go on while transmitting</source>
+        <translation>
+Täisdupleks: vastuvõtt ja dekodeerimine jätkuvad saatmise ajal</translation>
+    </message>
+    <message>
+        <source>Next pass %1-%2 UTC, up to %3°.</source>
+        <translation>Järgmine ülelend %1-%2 UTC, kuni %3°.</translation>
+    </message>
+    <message>
+        <source>No pass in the next two days.</source>
+        <translation>Järgmise kahe päeva jooksul ülelende pole.</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon</source>
+        <translation>RS-44 on silmapiiri all</translation>
+    </message>
+    <message>
+        <source>Nobody would receive you: CQ, Multi Answer and Hunt are stopped. Turn them on again when the satellite rises. %1</source>
+        <translation>Keegi ei võtaks sind vastu: CQ, Multi Answer ja Jaht on peatatud. Lülita need uuesti sisse, kui satelliit tõuseb. %1</translation>
+    </message>
+    <message>
+        <source>You are transmitting, but nobody will receive you through the satellite. %1</source>
+        <translation>Sa saadad, kuid keegi ei võta sind satelliidi kaudu vastu. %1</translation>
+    </message>
+    <message>
+        <source>RS-44: transmission refused</source>
+        <translation>RS-44: saatmisest keelduti</translation>
+    </message>
+    <message>
+        <source>With the Doppler correction your signal would leave the uplink of the satellite (145.935-145.995 MHz). Use a TX audio frequency between %1 and %2 Hz, or move the RX dial.</source>
+        <translation>Doppleri korrektsiooniga väljuks sinu signaal satelliidi üleslingist (145,935-145,995 MHz). Kasuta TX helisagedust vahemikus %1 kuni %2 Hz või nihuta RX häälestust.</translation>
+    </message>
+    <message>
+        <source>no orbital data</source>
+        <translation>orbiidiandmed puuduvad</translation>
+    </message>
+    <message>
+        <source>orbital data of today</source>
+        <translation>tänased orbiidiandmed</translation>
+    </message>
+    <message>
+        <source>orbital data 1 day old</source>
+        <translation>orbiidiandmed 1 päeva vanad</translation>
+    </message>
+    <message>
+        <source>orbital data %1 days old</source>
+        <translation>orbiidiandmed %1 päeva vanad</translation>
+    </message>
+    <message>
+        <source>Click for the passes and the orbital data</source>
+        <translation>Klõpsa ülelendude ja orbiidiandmete nägemiseks</translation>
+    </message>
+    <message>
+        <source>RS-44 · no Doppler</source>
+        <translation>RS-44 · Doppler puudub</translation>
+    </message>
+    <message>
+        <source>write your locator in Settings › General</source>
+        <translation>kirjuta oma lokaator jaotisse Seaded › Üldine</translation>
+    </message>
+    <message>
+        <source>asking for the orbital data…</source>
+        <translation>orbiidiandmete küsimine…</translation>
+    </message>
+    <message>
+        <source>orbital data missing, click here</source>
+        <translation>orbiidiandmed puuduvad, klõpsa siia</translation>
+    </message>
+    <message>
+        <source>RS-44: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>RS-44: tõusunurk %1°, asimuut %2°, kaugus %3 km</translation>
+    </message>
+    <message>
+        <source>Doppler applied: RX %1 Hz, TX %2 Hz</source>
+        <translation>Doppler rakendatud: RX %1 Hz, TX %2 Hz</translation>
+    </message>
+    <message>
+        <source>This pass ends at %1 UTC, up to %2° at %3</source>
+        <translation>See ülelend lõpeb %1 UTC, kuni %2° kell %3</translation>
+    </message>
+    <message>
+        <source>Your locator has only 4 characters: with 6 the Doppler is more accurate</source>
+        <translation>Sinu lokaatoris on ainult 4 märki: 6 märgiga on Doppler täpsem</translation>
+    </message>
+    <message>
+        <source>Full duplex: reception and decoding go on while transmitting</source>
+        <translation>Täisdupleks: vastuvõtt ja dekodeerimine jätkuvad saatmise ajal</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon, no pass in the next two days</source>
+        <translation>RS-44 silmapiiri all, järgmise kahe päeva jooksul ülelende pole</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · next pass %1-%2 UTC, up to %3°, from azimuth %4°</source>
+        <translation>RS-44 silmapiiri all · järgmine ülelend %1-%2 UTC, kuni %3°, asimuudilt %4°</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · next pass %1-%2 UTC, up to %3°</source>
+        <translation>RS-44 silmapiiri all · järgmine ülelend %1-%2 UTC, kuni %3°</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · %1-%2 UTC, %3°</source>
+        <translation>RS-44 silmapiiri all · %1-%2 UTC, %3°</translation>
+    </message>
+    <message>
+        <source>RS-44 at %1 UTC, %2°</source>
+        <translation>RS-44 kell %1 UTC, %2°</translation>
+    </message>
+    <message>
+        <source>until %1 UTC</source>
+        <translation>kuni %1 UTC</translation>
+    </message>
+    <message>
+        <source>up to %1°</source>
+        <translation>kuni %1°</translation>
+    </message>
+    <message>
+        <source>set TX %1</source>
+        <translation>sea TX %1</translation>
+    </message>
+    <message>
+        <source>set RX %1</source>
+        <translation>sea RX %1</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite</source>
+        <translation>Satelliit RS-44</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite…</source>
+        <translation>Satelliit RS-44…</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite in FT4: receive on 435.612 MHz in USB, transmit on 145.993 MHz in LSB, with the Doppler correction</source>
+        <translation>Satelliit RS-44 FT4-s: vastuvõtt 435,612 MHz USB-s, saatmine 145,993 MHz LSB-s, Doppleri korrektsiooniga</translation>
+    </message>
+    <message>
+        <source>Max elevation</source>
+        <translation>Suurim tõusunurk</translation>
+    </message>
+    <message>
+        <source>Paste…</source>
+        <translation>Kleebi…</translation>
+    </message>
+    <message>
+        <source>The SDR if it covers 435 MHz, otherwise the radio</source>
+        <translation>SDR, kui see katab 435 MHz, muidu raadio</translation>
+    </message>
+    <message>
+        <source>The SDR, with the 70 cm antenna straight on it (no converter)</source>
+        <translation>SDR, 70 cm antenniga otse selle küljes (ilma konverterita)</translation>
+    </message>
+    <message>
+        <source>The radio</source>
+        <translation>Raadio</translation>
+    </message>
+    <message>
+        <source>RS-44 is received by</source>
+        <translation>RS-44 võtab vastu</translation>
+    </message>
+    <message>
+        <source>Leave RS-44</source>
+        <translation>Lahku RS-44-st</translation>
+    </message>
+    <message>
+        <source>435.610-435.670 MHz goes back to being an ordinary 70 cm frequency. The RS-44 band button turns it on again</source>
+        <translation>435,610-435,670 MHz on jälle tavaline 70 cm sagedus. Sagedusala nupp RS-44 lülitab selle uuesti sisse</translation>
+    </message>
+    <message>
+        <source>Without orbital data there is no Doppler correction and no pass list.</source>
+        <translation>Ilma orbiidiandmeteta pole Doppleri korrektsiooni ega ülelendude nimekirja.</translation>
+    </message>
+    <message>
+        <source>Write your locator in Settings › General: without it there is no Doppler correction.</source>
+        <translation>Kirjuta oma lokaator jaotisse Seaded › Üldine: ilma selleta pole Doppleri korrektsiooni.</translation>
+    </message>
+    <message>
+        <source>Above the horizon: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>Silmapiiri kohal: tõusunurk %1°, asimuut %2°, kaugus %3 km</translation>
+    </message>
+    <message>
+        <source>Below the horizon: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>Silmapiiri all: tõusunurk %1°, asimuut %2°, kaugus %3 km</translation>
+    </message>
+    <message>
+        <source>The CAT of this radio cannot set the mode of the transmit VFO: put it in LSB by hand and choose Settings › Radio › Mode “None”</source>
+        <translation>Selle raadio CAT ei saa saate-VFO režiimi määrata: pane see käsitsi LSB-sse ja vali Seaded › Raadio › Režiim «Puudub»</translation>
+    </message>
+    <message>
+        <source>pasted by hand</source>
+        <translation>käsitsi kleebitud</translation>
+    </message>
+    <message>
+        <source>The last update did not succeed</source>
+        <translation>Viimane uuendamine ei õnnestunud</translation>
+    </message>
+    <message>
+        <source>They come from CelesTrak (or AMSAT), at most once a day and only with RS-44 chosen. Without the Internet the last ones are used.</source>
+        <translation>Need tulevad CelesTrakist (või AMSAT-ist), kõige rohkem kord päevas ja ainult siis, kui RS-44 on valitud. Ilma internetita kasutatakse viimaseid.</translation>
+    </message>
+    <message>
+        <source>Paste the orbital data</source>
+        <translation>Kleebi orbiidiandmed</translation>
+    </message>
+    <message>
+        <source>The two lines of RS-44 (satellite 44909), with or without the name above:</source>
+        <translation>RS-44 (satelliit 44909) kaks rida, koos nimega nende kohal või ilma:</translation>
+    </message>
+    <message>
+        <source>Orbital data not accepted</source>
+        <translation>Orbiidiandmeid ei võetud vastu</translation>
+    </message>
+    <message>
+        <source>The text pasted does not hold the two lines of RS-44 (satellite 44909).</source>
+        <translation>Kleebitud tekst ei sisalda RS-44 (satelliit 44909) kahte rida.</translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation>Lõpp</translation>
+    </message>
+    <message>
+        <source>full duplex</source>
+        <translation>täisdupleks</translation>
+    </message>
+    <message>
+        <source>my echo %1 Hz</source>
+        <translation>minu kaja %1 Hz</translation>
+    </message>
+    <message>
+        <source>my echo</source>
+        <translation>minu kaja</translation>
+    </message>
+    <message>
+        <source>Receiving from the SDR</source>
+        <translation>Vastuvõtt SDR-ist</translation>
+    </message>
+    <message>
+        <source>The SDR does not cover this band: receiving from the radio</source>
+        <translation>SDR ei kata seda sagedusala: vastuvõtt raadiost</translation>
+    </message>
+    <message>
+        <source>
+The SDR receives: the radio stays on the uplink</source>
+        <translation>
+SDR võtab vastu: raadio jääb üleslingi sagedusele</translation>
+    </message>
+    <message>
+        <source>Waterfall lines and time</source>
+        <translation>Joa jooned ja kellaaeg</translation>
+    </message>
+    <message>
+        <source>multiple FTOL: narrow windows on Pile-up and RX</source>
+        <translation>mitu FTOL-i: kitsad aknad Pile-upil ja RX-il</translation>
+    </message>
+    <message>
+        <source>Q65 multiple FTOL (narrow windows)</source>
+        <translation>Q65 mitu FTOL-i (kitsad aknad)</translation>
+    </message>
+    <message>
+        <source>Decoders</source>
+        <translation>Dekoodrid</translation>
+    </message>
+    <message>
+        <source>Rx Frequency too</source>
+        <translation>ka Rx sagedus</translation>
+    </message>
+    <message>
+        <source>The lines hidden in Band Activity by these filters, by CQ/73 or by the Hide choices disappear from Rx Frequency too. Lines for you and for the current DX stay.
+Off: Rx Frequency also shows stations hidden in Band Activity, so you can see who is calling on top of the DX.
+Keywords work in both windows even when this is off, except for the lines for you and for the current DX.</source>
+        <translation>Read, mille need filtrid, CQ/73 või peitmisvalikud peidavad aknas Sagedusala tegevus, kaovad ka aknast Rx sagedus. Sulle ja praegusele DX-ile mõeldud read jäävad.
+Väljas: Rx sagedus näitab ka aknas Sagedusala tegevus peidetud jaamu, nii näed, kes kutsub DX-i peal.
+Märksõnad toimivad mõlemas aknas ka siis, kui see on väljas, välja arvatud sulle ja praegusele DX-ile mõeldud ridade puhul.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce, Best S+P and Hunt W&amp;P+ do not call the stations hidden by these filters (countries, grids, continents, only new).
+Off: they can also call stations you do not see in Band Activity.
+Stations calling you, the current DX, the hunt queue, the automatic call of the Wanted, the call lock and the «always pass» words do not change.</source>
+        <translation>Wait and Pounce, Best S+P ja Jaht W&amp;P+ ei kutsu nende filtritega peidetud jaamu (riigid, lokaatorid, mandrid, ainult uued).
+Väljas: need võivad kutsuda ka jaamu, mida sa aknas Sagedusala tegevus ei näe.
+Sind kutsuvad jaamad, praegune DX, jahi järjekord, soovitute automaatne kutsumine, kutse lukustus ja sõnad «lase alati läbi» ei muutu.</translation>
+    </message>
+    <message>
+        <source>%1; yellow underlines only from PSK Reporter</source>
+        <translation>%1; kollased allajoonimised ainult PSK Reporterist</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>Pärast kaht ebaõnnestunud katset esimese serveriga kasutatakse varuserverit. Esimest proovitakse uuesti iga 15 minuti järel, mitte kunagi saatmise ajal.</translation>
+    </message>
+    <message>
+        <source>paused below 144 MHz</source>
+        <translation>peatatud alla 144 MHz</translation>
+    </message>
+    <message>
+        <source>paused on QO-100</source>
+        <translation>peatatud QO-100 peal</translation>
+    </message>
+    <message>
+        <source>Paused: on this band the aircraft calculation is not needed. It starts again by itself from 144 MHz up.</source>
+        <translation>Peatatud: sellel sagedusalal pole lennukite arvutust vaja. See käivitub ise uuesti alates 144 MHz.</translation>
+    </message>
+    <message>
+        <source>Paused: on QO-100 the aircraft calculation is not needed. It starts again by itself on the other bands from 144 MHz up.</source>
+        <translation>Peatatud: QO-100 peal pole lennukite arvutust vaja. Teistel sagedusaladel alates 144 MHz käivitub see ise uuesti.</translation>
+    </message>
+    <message>
+        <source>The aircraft calculation works from 144 MHz up and not on QO-100: on this band there are no windows to send.</source>
+        <translation>Lennukite arvutus töötab alates 144 MHz ja mitte QO-100 peal: sellel sagedusalal pole aknaid, mida saata.</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>MAP65 / QMAP SDR-ist…</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP…</source>
+        <translation>MAP65 / QMAP…</translation>
+    </message>
+    <message>
+        <source>Confirms this window and opens the one that sends the I/Q to MAP65 and QMAP</source>
+        <translation>Kinnitab selle akna ja avab akna, mis saadab I/Q MAP65-le ja QMAP-ile</translation>
+    </message>
+    <message>
+        <source>I/Q output</source>
+        <translation>I/Q väljund</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: a fault or standby had stopped it</source>
+        <translation>TX jääb välja, kuni vajutad Luba Tx: selle oli peatanud rike või ooterežiim</translation>
+    </message>
+    <message>
+        <source>QSO with %1 logged in the Multi Answer file (%2 %3)</source>
+        <translation>QSO jaamaga %1 logitud Multi Answeri faili (%2 %3)</translation>
+    </message>
+    <message>
+        <source>Multi Answer log</source>
+        <translation>Multi Answeri logi</translation>
+    </message>
+    <message>
+        <source>Multi Answer session ended: %1 QSOs are in the separate ADIF file
+%2
+
+They are not in the main log: import the file into your logging program when you want.</source>
+        <translation>Multi Answeri seanss lõppes: %1 QSO-d on eraldi ADIF-failis
+%2
+
+Neid pole põhilogis: impordi fail oma logiprogrammi, kui soovid.</translation>
+    </message>
+    <message>
+        <source>The decoder did not start: new attempt in %1 s</source>
+        <translation>Dekooder ei käivitunud: uus katse %1 s pärast</translation>
+    </message>
+    <message>
+        <source>ALLCALL7.TXT not found or damaged: FT8 decodes without the callsign filter. Reinstall NBMODES.</source>
+        <translation>ALLCALL7.TXT puudub või on rikutud: FT8 dekodeerib ilma kutsungifiltrita. Paigalda NBMODES uuesti.</translation>
+    </message>
+    <message>
+        <source>The decoder could not be restarted (its shared memory could not be prepared). NBMODES will close: start it again and use Report a problem.</source>
+        <translation>Dekoodrit ei saanud taaskäivitada (selle jagatud mälu ei õnnestunud ette valmistada). NBMODES sulgub: käivita see uuesti ja kasuta valikut «Teata probleemist».</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked. Click to see which file and what to do.</source>
+        <translation>Dekoodri fail puudub või on blokeeritud. Klõpsa, et näha, milline fail ja mida teha.</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Quit NBMODES and install it again: open the downloaded .dmg, drag NBMODES to the Applications folder and choose Replace, then start it from there. Your settings and your log stay.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES ei saa dekoodrit käivitada, sest see fail puudub või on blokeeritud:
+
+%1
+
+Sulge NBMODES ja paigalda see uuesti: ava allalaaditud .dmg, lohista NBMODES kausta Rakendused, vali Asenda ja käivita see sealt. Seaded ja logi jäävad alles.
+
+Kuni faili pole, dekodeerimine ei käivitu.</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Install NBMODES again: download the package, or use the reinstall command of your package manager (with apt: sudo apt install --reinstall nbmodes-ic8tem). Your settings and your log stay.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES ei saa dekoodrit käivitada, sest see fail puudub või on blokeeritud:
+
+%1
+
+Paigalda NBMODES uuesti: laadi pakett alla või kasuta oma paketihalduri uuestipaigaldamise käsku (apt-iga: sudo apt install --reinstall nbmodes-ic8tem). Seaded ja logi jäävad alles.
+
+Kuni faili pole, dekodeerimine ei käivitu.</translation>
+    </message>
+    <message>
+        <source>silent: radio off, wrong or muted input?</source>
+        <translation>vaikne: raadio väljas, vale või vaigistatud sisend?</translation>
+    </message>
+    <message>
+        <source>Skip Tx1: QSOs start with the report</source>
+        <translation>Jäta Tx1 vahele: QSO-d algavad raportiga</translation>
+    </message>
+    <message>
+        <source>skipped</source>
+        <translation>vahele jäetud</translation>
+    </message>
+    <message>
+        <source>NBMODES manual (Alt: transmit Tx6)</source>
+        <translation>NBMODES-i käsiraamat (Alt: saada Tx6)</translation>
+    </message>
+    <message>
+        <source>These files cannot be read: their QSOs are missing from the ADIF extract.
+%1</source>
+        <translation>Neid faile ei saa lugeda: nende QSO-d puuduvad ADIF-väljavõttest.
+%1</translation>
+    </message>
+    <message>
+        <source>DXCC, zones, distance and QSOs in the log of the DX call (new in bold), and QRZ.com or HamQTH data</source>
+        <translation>DX kutsungi DXCC, tsoonid, kaugus ja logis olevad QSO-d (uus paksult) ning QRZ.com-i või HamQTH andmed</translation>
+    </message>
+    <message>
+        <source>JT65: maximum decodes per period</source>
+        <translation>JT65: maksimaalne dekodeeringute arv perioodis</translation>
+    </message>
+    <message>
+        <source>Log QSO: the confirmed QSO with %1 is already in the log. Press again to log it anyway</source>
+        <translation>Logi QSO: kinnitatud QSO jaamaga %1 on juba logis. Vajuta uuesti, et see siiski logida</translation>
+    </message>
+    <message>
+        <source>Transmission has been stopped: check that the radio is back in receive, then press Enable Tx when it answers.</source>
+        <translation>Saatmine on peatatud: kontrolli, et raadio on tagasi vastuvõtul, ja vajuta Luba Tx, kui see vastab.</translation>
+    </message>
+    <message>
+        <source>Transmission stopped: no output sound card is chosen. Choose it in Settings › Audio, then press Enable Tx.</source>
+        <translation>Saatmine peatatud: väljundhelikaarti pole valitud. Vali see jaotises Seaded › Heli ja vajuta siis Luba Tx.</translation>
+    </message>
+    <message>
+        <source>Transmission stopped: the output sound card &quot;%1&quot; is not there. Connect it again, then press Enable Tx.</source>
+        <translation>Saatmine peatatud: väljundhelikaart &quot;%1&quot; puudub. Ühenda see uuesti ja vajuta siis Luba Tx.</translation>
+    </message>
+    <message>
+        <source>TX not started: the radio does not answer.</source>
+        <translation>TX ei alanud: raadio ei vasta.</translation>
+    </message>
+    <message>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;. Its ADIF line is in the verbose log, to add it by hand.</source>
+        <translation>QSO jaamaga %1 EI OLE logis: faili &quot;%2&quot; ei saa kirjutada. Selle ADIF-rida on detailses logis, et saaksid selle käsitsi lisada.</translation>
+    </message>
+    <message>
+        <source>The output sound card stopped during the transmission: transmission stopped. Check its cable, then press Enable Tx.</source>
+        <translation>Väljundhelikaart peatus saatmise ajal: saatmine peatatud. Kontrolli selle kaablit ja vajuta siis Luba Tx.</translation>
+    </message>
+    <message>
+        <source>ADIF of another program…</source>
+        <translation>Teise programmi ADIF…</translation>
+    </message>
+    <message>
+        <source>ADIF of another program</source>
+        <translation>Teise programmi ADIF</translation>
+    </message>
+    <message>
+        <source>%1 is no longer there. The QSOs already read still count.</source>
+        <translation>%1 pole enam olemas. Juba loetud QSO-d loevad endiselt.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read. NBMODES goes on with its own log and tries again by itself.</source>
+        <translation>%1 ei saa lugeda. NBMODES jätkab oma logiga ja proovib ise uuesti.</translation>
+    </message>
+    <message>
+        <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
+        <translation>%1 ei sisalda loetavat logi. NBMODES jätkab oma logiga.</translation>
+    </message>
+    <message>
+        <source>Use the ADIF of another program without copying it…</source>
+        <translation>Kasuta teise programmi ADIF-i seda kopeerimata…</translation>
+    </message>
+    <message>
+        <source>WSJT-X, JTDX, MSHV or your station log: the file is only read</source>
+        <translation>WSJT-X, JTDX, MSHV või sinu jaamalogi: faili ainult loetakse</translation>
+    </message>
+    <message>
+        <source>rigctld server: the new port takes effect at the next start</source>
+        <translation>rigctld server: uus port kehtib järgmisest käivitusest</translation>
+    </message>
+    <message>
+        <source>Now %1, set in Settings › Radio (off on bands with a transverter)</source>
+        <translation>Praegu %1, määratud jaotises Seaded › Raadio (väljas transverteriga sagedusaladel)</translation>
+    </message>
+    <message>
+        <source>Decodium engine (SuperLDPC)</source>
+        <translation>Decodiumi mootor (SuperLDPC)</translation>
+    </message>
+    <message>
+        <source>Always</source>
+        <translation>Alati</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>Mitte kunagi</translation>
+    </message>
+    <message>
+        <source>Always (off in this session: errors)</source>
+        <translation>Alati (selles seansis väljas: vead)</translation>
+    </message>
+    <message>
+        <source>Automatic (off in this session: errors)</source>
+        <translation>Automaatne (selles seansis väljas: vead)</translation>
+    </message>
+    <message>
+        <source>Automatic (off in this session: %1% more lines)</source>
+        <translation>Automaatne (selles seansis väljas: %1% rohkem ridu)</translation>
+    </message>
+    <message>
+        <source>Automatic (turns off below %1% more lines)</source>
+        <translation>Automaatne (lülitub välja alla %1% lisaridade)</translation>
+    </message>
+    <message>
+        <source>Decodium needs Windows 10 or later.</source>
+        <translation>Decodium vajab Windows 10 või uuemat.</translation>
+    </message>
+    <message>
+        <source>This package does not contain Decodium.</source>
+        <translation>See pakett ei sisalda Decodiumi.</translation>
+    </message>
+    <message>
+        <source>For 1024x768 screens: Band Activity at full height with at least 39 lines, on the right RX frequency, DX call and locator, Tx1-Tx6 and the essential buttons. Spectrum, Multi Answer and the other commands are in the ☰ menu or in their own windows</source>
+        <translation>1024x768 ekraanidele: Sagedusala tegevus täiskõrguses vähemalt 39 reaga, paremal Rx sagedus, DX kutsung ja lokaator, Tx1-Tx6 ja olulisemad nupud. Spekter, Multi Answer ja muud käsud on menüüs ☰ või oma akendes</translation>
+    </message>
+    <message>
+        <source>Tune, Decode, Erase, Hold Tx Freq and Generate standard messages</source>
+        <translation>Häälesta, Dekodeeri, Kustuta, Hoia Tx sag. ja Loo standardteated</translation>
+    </message>
+    <message>
+        <source>DX</source>
+        <translation>DX</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -21952,6 +23200,10 @@ kutsung, SNR dB-des, kaugus või riik, mitu minutit tagasi. ⧉ avab täieliku l
         <source>Free split: the rig is only the PTT. Settings › Radio: Rig “None” and PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”. The program sends no TX frequency: tune the rig by hand so that it transmits on the uplink %1 MHz at the dial (rig dial = uplink minus the up-converter oscillator, e.g. 2400.040 − 1968 = 432.040 MHz). The frequency shown is the downlink: “OK and go to RX frequency” puts it on %2 MHz. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; transmission is refused only if the uplink falls outside the transponder.</source>
         <translation>Vaba split: raadio teeb ainult PTT-d. Seaded › Raadio: Rig „Puudub“ ja PTT DTR või RTS raadio COM-pordil (või VOX), Splitis töötamine „Puudub“. Programm ei saada Tx sagedust: häälesta raadio käsitsi nii, et see saadaks üleslülil %1 MHz skaalal (raadio skaala = üleslüli miinus üleskonverteri ostsillaator, nt 2400,040 − 1968 = 432,040 MHz). Näidatav sagedus on allalüli: „OK ja mine Rx sagedusele“ viib selle %2 MHz peale. QSO logitakse üleslülil (FREQ/BAND), allalüli väljadel FREQ_RX/BAND_RX; saatmisest keeldutakse ainult siis, kui üleslüli jääb transpondrist välja.</translation>
     </message>
+    <message>
+        <source>JT65: maximum decodes per period</source>
+        <translation>JT65: maksimaalne dekodeeringute arv perioodis</translation>
+    </message>
 </context>
 <context>
     <name>NbmIc7300Checkup</name>
@@ -22298,6 +23550,14 @@ kutsung, SNR dB-des, kaugus või riik, mitu minutit tagasi. ⧉ avab täieliku l
         <source>(CQRLOG must be open, or export to ADIF and import the .adi instead.)</source>
         <translation>(CQRLOG peab olema avatud või ekspordi ADIF-iks ja impordi selle asemel .adi fail.)</translation>
     </message>
+    <message>
+        <source>Import stopped because NBMODES is closing: nothing was written.</source>
+        <translation>Import peatatud, sest NBMODES sulgub: midagi ei kirjutatud.</translation>
+    </message>
+    <message>
+        <source>The NBMODES log is in use by another program: nothing was written, try again.</source>
+        <translation>NBMODES-i logi kasutab teine programm: midagi ei kirjutatud, proovi uuesti.</translation>
+    </message>
 </context>
 <context>
     <name>NbmTheme</name>
@@ -22344,6 +23604,10 @@ kutsung, SNR dB-des, kaugus või riik, mitu minutit tagasi. ⧉ avab täieliku l
         <source>Network SSL/TLS Errors</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
         <translation>Võrgu SSL/TLS vead</translation>
+    </message>
+    <message>
+        <source>This request was not made. After &quot;Ignore&quot; the next ones go through: if you asked for it yourself, repeat it.</source>
+        <translation>Seda päringut ei tehtud. Pärast &quot;Ignoreeri&quot; lähevad järgmised läbi: kui küsisid seda ise, korda seda.</translation>
     </message>
 </context>
 <context>
@@ -22882,6 +24146,10 @@ kutsung, SNR dB-des, kaugus või riik, mitu minutit tagasi. ⧉ avab täieliku l
     <message>
         <source>DXCC not confirmed on LoTW</source>
         <translation>DXCC pole LoTW-s kinnitatud</translation>
+    </message>
+    <message>
+        <source>drawn by the CPU (Auto on macOS)</source>
+        <translation>joonistab CPU (Auto macOS-il)</translation>
     </message>
 </context>
 <context>
@@ -24270,6 +25538,14 @@ Näide: raadio 144 MHz peal, et näidata 10368 MHz -&gt; nihe -10224 MHz.</trans
         <source>TCI failed to disable split</source>
         <translation>TCI ei suutnud spliti välja lülitada</translation>
     </message>
+    <message>
+        <source>The TCI server at %1 accepts the connection and closes it at once: check the TCI port in ExpertSDR/Thetis, or whether another program is using it</source>
+        <translation>TCI server aadressil %1 võtab ühenduse vastu ja sulgeb selle kohe: kontrolli TCI porti ExpertSDR/Thetise programmis või seda, kas teine programm kasutab seda</translation>
+    </message>
+    <message>
+        <source>TCI: the SDR program could not be started (press Start/Power in ExpertSDR/Thetis)</source>
+        <translation>TCI: SDR-programmi ei õnnestunud käivitada (vajuta ExpertSDR/Thetise programmis Start/Power)</translation>
+    </message>
 </context>
 <context>
     <name>TransceiverBase</name>
@@ -24278,6 +25554,10 @@ Näide: raadio 144 MHz peal, et näidata 10368 MHz -&gt; nihe -10224 MHz.</trans
         <source>Unexpected rig error</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
         <translation>Ootamatu rigi viga</translation>
+    </message>
+    <message>
+        <source>satellite mode is on but there is no transmit frequency</source>
+        <translation>satelliidirežiim on sees, kuid saatesagedust pole</translation>
     </message>
 </context>
 <context>
@@ -24756,6 +26036,46 @@ Näide: raadio 144 MHz peal, et näidata 10368 MHz -&gt; nihe -10224 MHz.</trans
         <source>Scale spectrum by median value.</source>
         <translation>Skaleeri spekter mediaanväärtuse järgi.</translation>
     </message>
+    <message>
+        <source>JTTY: a click on a callsign label also sets the Tx frequency to that signal</source>
+        <translation>JTTY: klõps kutsungi sildil seab ka Tx sageduse sellele signaalile</translation>
+    </message>
+    <message>
+        <source>Tx on call</source>
+        <translation>Tx kutsungile</translation>
+    </message>
+    <message>
+        <source>Lines and time</source>
+        <translation>Jooned ja kellaaeg</translation>
+    </message>
+    <message>
+        <source>RX and TX lines on the waterfall, and where to write the time. Also with a right-click on this bar and in ☰ › View.</source>
+        <translation>RX ja TX jooned joal ning kellaaja asukoht. Ka paremklõpsuga sellel ribal ja menüüs ☰ › Vaade.</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: full height</source>
+        <translation>RX ja TX jooned: täiskõrgus</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: only at the top</source>
+        <translation>RX ja TX jooned: ainult üleval</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: none, no labels either</source>
+        <translation>RX ja TX jooned: puuduvad, ka sildid</translation>
+    </message>
+    <message>
+        <source>Time: on the left</source>
+        <translation>Kellaaeg: vasakul</translation>
+    </message>
+    <message>
+        <source>Time: on the right</source>
+        <translation>Kellaaeg: paremal</translation>
+    </message>
+    <message>
+        <source>Time: none</source>
+        <translation>Kellaaeg: puudub</translation>
+    </message>
 </context>
 <context>
     <name>WorkedBefore</name>
@@ -24939,6 +26259,14 @@ Näide: raadio 144 MHz peal, et näidata 10368 MHz -&gt; nihe -10224 MHz.</trans
         <location filename="../logbook/WorkedBefore.cpp" line="930"/>
         <source>Contact made with another callsign (log filter)</source>
         <translation>Side tehtud teise kutsungiga (logi filter)</translation>
+    </message>
+    <message>
+        <source>Not enough memory to read the log: the contacts already loaded stay in use, new attempt in %1 min.</source>
+        <translation>Logi lugemiseks pole piisavalt mälu: juba laaditud sidemed jäävad kasutusse, uus katse %1 min pärast.</translation>
+    </message>
+    <message>
+        <source>Not enough memory to read the log: new attempt in %1 min.</source>
+        <translation>Logi lugemiseks pole piisavalt mälu: uus katse %1 min pärast.</translation>
     </message>
 </context>
 <context>
@@ -27948,6 +29276,14 @@ Lisamise ja kustutamise valikute jaoks tee paremklõps.</translation>
         <source>Free text phrases (as today, menu of the Tx lines)</source>
         <translation>Vabateksti fraasid (nagu praegu, Tx ridade menüü)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Log the receive dial frequency (for example 144.174 MHz) instead of dial + TX audio frequency (144.176 MHz). The same value goes to the ADIF log, UDP and the online logs. Satellite and crossband QSOs keep their uplink and downlink frequencies.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Logi vastuvõtu häälestussagedus (näiteks 144,174 MHz), mitte häälestus + TX helisagedus (144,176 MHz). Sama väärtus läheb ADIF-logisse, UDP-sse ja võrgulogidesse. Satelliidi- ja crossband-QSO-d säilitavad oma ülesliini ja allaliini sagedused.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Log the dial frequency (without audio)</source>
+        <translation>Logi häälestussagedus (ilma helita)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -28124,6 +29460,42 @@ The damaged file is kept as:
 
 Kahjustatud fail on säilitatud nimega:
 %1</translation>
+    </message>
+    <message>
+        <source>The decoder of the previous session is still running</source>
+        <translation>Eelmise seansi dekooder töötab veel</translation>
+    </message>
+    <message>
+        <source>NBMODES closed without stopping it. Wait a minute and start NBMODES again. If it happens again, restart the computer.</source>
+        <translation>NBMODES suleti seda peatamata. Oota minut ja käivita NBMODES uuesti. Kui see kordub, taaskäivita arvuti.</translation>
+    </message>
+    <message>
+        <source>%1 is still closing: it may be saving its files or finishing a QSO import.</source>
+        <translation>%1 on veel sulgumas: see võib salvestada faile või lõpetada QSO-de importi.</translation>
+    </message>
+    <message>
+        <source>Wait a minute, then start it again. Closing it by force now could leave the log half written.</source>
+        <translation>Oota minut ja käivita see siis uuesti. Sunniviisiline sulgemine võib praegu jätta logi pooleldi kirjutatuks.</translation>
+    </message>
+    <message>
+        <source>«Close the stuck copy and start normally» closes it and starts with your usual settings.</source>
+        <translation>«Sulge hangunud koopia ja käivita tavaliselt» sulgeb selle ja käivitab sinu tavaliste seadetega.</translation>
+    </message>
+    <message>
+        <source>The stuck copy could not be closed. Restart the computer, then start %1 again.</source>
+        <translation>Hangunud koopiat ei õnnestunud sulgeda. Taaskäivita arvuti ja käivita siis %1 uuesti.</translation>
+    </message>
+    <message>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, end %1 (process %2) in Task Manager and start %3 again.</source>
+        <translation>Kui sa ei näe juba avatud koopia akent, oota minut: see võib alles käivituda. Kui midagi ei ilmu, sulge see teade, lõpeta %1 (protsess %2) tegumihalduris ja käivita %3 uuesti.</translation>
+    </message>
+    <message>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, press Option-Command-Esc, choose %1 in the list, click Force Quit and start it again.</source>
+        <translation>Kui sa ei näe juba avatud koopia akent, oota minut: see võib alles käivituda. Kui midagi ei ilmu, sulge see teade, vajuta Option-Command-Esc, vali nimekirjast %1, klõpsa Sunni sulguma ja käivita see uuesti.</translation>
+    </message>
+    <message>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, close process %1 (system monitor, or kill -9 %1) and start %2 again.</source>
+        <translation>Kui sa ei näe juba avatud koopia akent, oota minut: see võib alles käivituda. Kui midagi ei ilmu, sulge see teade, sulge protsess %1 (süsteemimonitor või kill -9 %1) ja käivita %2 uuesti.</translation>
     </message>
 </context>
 <context>
@@ -28466,6 +29838,10 @@ Kahjustatud fail on säilitatud nimega:
         <source>%1 callsigns — %2. The previous one is in CALL3.bak.</source>
         <translation>%1 kutsungit — %2. Eelmine on failis CALL3.bak.</translation>
     </message>
+    <message>
+        <source>%1 cannot be read now, perhaps another program is using it. Nothing was changed: it will be tried again later.</source>
+        <translation>%1 ei saa praegu lugeda, võib-olla kasutab seda teine programm. Midagi ei muudetud: proovitakse hiljem uuesti.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::CallInfo</name>
@@ -28710,6 +30086,30 @@ Kahjustatud fail on säilitatud nimega:
     <message>
         <source>(not sent: not logged in)</source>
         <translation>(saatmata: pole sisse logitud)</translation>
+    </message>
+    <message>
+        <source>closed by the server</source>
+        <translation>server sulges</translation>
+    </message>
+    <message>
+        <source>not answering</source>
+        <translation>ei vasta</translation>
+    </message>
+    <message>
+        <source>not answering (connected, but the server stays silent)</source>
+        <translation>ei vasta (ühendatud, kuid server vaikib)</translation>
+    </message>
+    <message>
+        <source>the server refuses the connection: try another cluster</source>
+        <translation>server keeldub ühendusest: proovi teist clusterit</translation>
+    </message>
+    <message>
+        <source>connection lost: no data from the server</source>
+        <translation>ühendus katkes: serverist andmeid ei tule</translation>
+    </message>
+    <message>
+        <source>%1 is not answering: using the backup server %2</source>
+        <translation>%1 ei vasta: kasutatakse varuserverit %2</translation>
     </message>
 </context>
 <context>
@@ -30701,6 +32101,32 @@ Punane, kui see pole kehtiv kuupäev: siis ei filtreerita midagi</translation>
         <source>Last 4 passes of each station: +3 dB or more is rising, -3 dB or less is fading. Only inside the same group: «answer now» and QSOs half done still come first. Not with «order of arrival».</source>
         <translation>Iga jaama viimased 4 möödumist: +3 dB või rohkem on tõusev, -3 dB või vähem on nõrgenev. Ainult sama rühma sees: „vasta kohe“ ja pooleli QSO-d on ikka eespool. Mitte valikuga „saabumise järjekorras“.</translation>
     </message>
+    <message>
+        <source>Multi Answer log</source>
+        <translation>Multi Answeri logi</translation>
+    </message>
+    <message>
+        <source>Log Multi Answer QSOs automatically, without the Log QSO window</source>
+        <translation>Logi Multi Answeri QSO-d automaatselt, ilma Logi QSO aknata</translation>
+    </message>
+    <message>
+        <source>Each QSO goes into the log when it ends (RR73/73), even with «Prompt me to log QSO» on. A QSO already logged in the last 10 minutes (same call, band and mode) is not logged twice.</source>
+        <translation>Iga QSO läheb logisse, kui see lõpeb (RR73/73), ka siis, kui «Küsi QSO logimist» on sees. Viimase 10 minuti jooksul juba logitud QSO-d (sama kutsung, sagedusala ja režiim) kaks korda ei logita.</translation>
+    </message>
+    <message>
+        <source>together with the main log</source>
+        <translation>koos põhilogiga</translation>
+    </message>
+    <message>
+        <source>separate ADIF file</source>
+        <translation>eraldi ADIF-faili</translation>
+    </message>
+    <message>
+        <source>Together: Multi Answer QSOs go into the main log, UDP and the online logs as usual.
+Separate: they go only into an ADIF file of their own, one per Multi Answer session (folder MultiAnswer next to the log); not into the main log, UDP, N1MM, Club Log, QRZ, Cloudlog or eQSL. They still count as worked. When you switch Multi Answer off the program shows where the file is.</source>
+        <translation>Koos: Multi Answeri QSO-d lähevad põhilogisse, UDP-sse ja võrgulogidesse nagu tavaliselt.
+Eraldi: need lähevad ainult oma ADIF-faili, üks iga Multi Answeri seansi kohta (kaust MultiAnswer logi kõrval); mitte põhilogisse, UDP-sse, N1MM-i, Club Logi, QRZ-sse, Cloudlogi ega eQSL-i. Need loevad siiski töötatuks. Kui lülitad Multi Answeri välja, näitab programm, kus fail asub.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::NotifyPage</name>
@@ -32176,6 +33602,46 @@ Punane, kui see pole kehtiv kuupäev: siis ei filtreerita midagi</translation>
         <source>IC-7610: the I/Q is back.</source>
         <translation>IC-7610: I/Q on tagasi.</translation>
     </message>
+    <message>
+        <source>the ExtIO DLL is still busy: close the other source that uses it, or restart NBMODES</source>
+        <translation>ExtIO DLL on veel hõivatud: sulge teine seda kasutav allikas või taaskäivita NBMODES</translation>
+    </message>
+    <message>
+        <source>the receiver does not answer: close the other programs that use it, or restart NBMODES</source>
+        <translation>vastuvõtja ei vasta: sulge teised seda kasutavad programmid või taaskäivita NBMODES</translation>
+    </message>
+    <message>
+        <source>the ExtIO DLL does not answer (%1)</source>
+        <translation>ExtIO DLL ei vasta (%1)</translation>
+    </message>
+    <message>
+        <source>the 32-bit bridge for ExtIO DLLs is from another NBMODES version: install NBMODES again</source>
+        <translation>ExtIO DLL-ide 32-bitine sild on pärit teisest NBMODES-i versioonist: paigalda NBMODES uuesti</translation>
+    </message>
+    <message>
+        <source>another DLL that it needs is missing (often the Visual C++ runtime)</source>
+        <translation>puudub teine vajalik DLL (sageli Visual C++ runtime)</translation>
+    </message>
+    <message>
+        <source>the ExtIO DLL stopped the I/Q stream: start it again from its window, or reopen the SDR source</source>
+        <translation>ExtIO DLL peatas I/Q-voo: käivita see uuesti selle aknast või ava SDR-allikas uuesti</translation>
+    </message>
+    <message>
+        <source>the SDRplay receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>SDRplay vastuvõtja eemaldati või see on peatunud: kontrolli USB-kaablit ja ava siis SDR-allikas uuesti</translation>
+    </message>
+    <message>
+        <source>the 32-bit bridge for ExtIO DLLs is missing (%1): install NBMODES again</source>
+        <translation>ExtIO DLL-ide 32-bitine sild puudub (%1): paigalda NBMODES uuesti</translation>
+    </message>
+    <message>
+        <source>the 32-bit bridge for ExtIO DLLs did not start: %1</source>
+        <translation>ExtIO DLL-ide 32-bitine sild ei käivitunud: %1</translation>
+    </message>
+    <message>
+        <source>the ExtIO DLL stopped working (error 0x%1): reopen the SDR source to try again</source>
+        <translation>ExtIO DLL lakkas töötamast (viga 0x%1): uuesti proovimiseks ava SDR-allikas uuesti</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -33345,6 +34811,22 @@ autor Costantino IC8TEM</translation>
         <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
         <translation>IC-7610 puhul on keskpunkt raadio Main-sagedusala ja diskreetimissagedus on fikseeritud: häälesta raadio kanalite lähedale või eemalda need loendist.</translation>
     </message>
+    <message>
+        <source>Source: %1</source>
+        <translation>Allikas: %1</translation>
+    </message>
+    <message>
+        <source>FT2 calling frequencies (dial, USB). No IARU band plan lists them yet: they are the defaults of Decodium (IU8LMC) and MSHV (LZ2HV). 40 m has two in use, 7.052 and 7.062</source>
+        <translation>FT2 kutsesagedused (häälestus, USB). Ükski IARU sagedusplaan neid veel ei loetle: need on Decodiumi (IU8LMC) ja MSHV (LZ2HV) vaikesagedused. 40 m alal on kasutusel kaks, 7,052 ja 7,062</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Lisa</translation>
+    </message>
+    <message>
+        <source>Adds the chosen FT2 frequency to the list, with the FT2 mode; then press Apply</source>
+        <translation>Lisab valitud FT2 sageduse režiimiga FT2 nimekirja; seejärel vajuta Rakenda</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>
@@ -34053,6 +35535,22 @@ Lülita raadio kohe käsitsi vastuvõtule (või lülita see välja).</translatio
     <message>
         <source>Preparing the support package…</source>
         <translation>Tugipaketi ettevalmistamine…</translation>
+    </message>
+    <message>
+        <source>memory snapshot of a crash (what the program was doing at that moment)</source>
+        <translation>krahhi mälutõmmis (mida programm sel hetkel tegi)</translation>
+    </message>
+    <message>
+        <source>The memory snapshot is the exception: it cannot be filtered and may contain pieces of what was in memory, passwords included.</source>
+        <translation>Mälutõmmis on erand: seda ei saa filtreerida ja see võib sisaldada osi mälus olnust, ka paroole.</translation>
+    </message>
+    <message>
+        <source>Include the memory snapshot of the crash (it may contain passwords)</source>
+        <translation>Lisa krahhi mälutõmmis (see võib sisaldada paroole)</translation>
+    </message>
+    <message>
+        <source>crash report</source>
+        <translation>krahhiaruanne</translation>
     </message>
 </context>
 <context>
@@ -36132,6 +37630,14 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
         <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
         <translation>Vahetus iga 30 s järel. Järjekord: airplanes.live, siis OpenSky.</translation>
     </message>
+    <message>
+        <source>Aircraft scatter works from 144 MHz up: no exchange on this band.</source>
+        <translation>Lennukipeegeldus töötab alates 144 MHz: sellel sagedusalal vahetust pole.</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter is paused on QO-100: no exchange.</source>
+        <translation>Lennukipeegeldus on QO-100 peal peatatud: vahetust pole.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::HighlightDialog</name>
@@ -38019,6 +39525,34 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
         <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
         <translation>Viimased 20 lühiteadet koos kellaajaga: logitud QSO-d, keeldumised, vead.</translation>
     </message>
+    <message>
+        <source>Green RX and red TX lines along the whole waterfall or only a mark at the top. Time on the left or on the right, from the next period.</source>
+        <translation>Rohelised RX ja punased TX jooned üle kogu joa või ainult märk üleval. Kellaaeg vasakul või paremal, alates järgmisest perioodist.</translation>
+    </message>
+    <message>
+        <source>Free typing from the keyboard, as in RTTY: you transmit whenever you want, no timed periods. If locked, unlock it in Settings › General.</source>
+        <translation>Vaba kirjutamine klaviatuurilt, nagu RTTY-s: saadad, millal tahad, ilma ajastatud perioodideta. Kui see on lukus, ava see jaotises Seaded › Üldine.</translation>
+    </message>
+    <message>
+        <source>Q65 only: searches the band in many narrow windows, to hear more weak callers in the Pile-up. It stops in time for your answer.</source>
+        <translation>Ainult Q65: otsib sagedusala läbi paljudes kitsastes akendes, et Pile-upis kuulda rohkem nõrku kutsujaid. Peatub õigel ajal sinu vastuse jaoks.</translation>
+    </message>
+    <message>
+        <source>Next passes of the RS-44 satellite, orbital data for the Doppler correction, and who receives: SDR or radio.</source>
+        <translation>Satelliidi RS-44 järgmised ülelennud, orbiidiandmed Doppleri korrektsiooniks ja kes vastu võtab: SDR või raadio.</translation>
+    </message>
+    <message>
+        <source>Decodes the whole moonbounce segment at once: choose the SDR and the band, then MAP65 or QMAP opens already set.</source>
+        <translation>Dekodeerib kogu EME lõigu korraga: vali SDR ja sagedusala, siis avaneb MAP65 või QMAP juba seadistatult.</translation>
+    </message>
+    <message>
+        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
+        <translation>Kasutab teise programmi logi «varem töötatud» jaoks: faili ainult loetakse, midagi ei kopeerita.</translation>
+    </message>
+    <message>
+        <source>Third engine of the late phase. Automatic: off for this session if after 10 periods it finds less than 3% more lines.</source>
+        <translation>Hilise faasi kolmas mootor. Automaatne: selles seansis välja, kui see leiab 10 perioodi järel alla 3% rohkem ridu.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -39193,6 +40727,30 @@ Muudatus salvestatakse, kui vajutad Seadetes OK; Loobu jätab kõik nii, nagu ol
         <source>FT8/FT4 late phase</source>
         <translation>FT8/FT4 hiline faas</translation>
     </message>
+    <message>
+        <source>Q65 multiple FTOL (narrow windows)</source>
+        <translation>Q65 mitu FTOL-i (kitsad aknad)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: it stops after 1-3 s when you may transmit, after 4-12 s when only listening</source>
+        <translation>ainult Q65, igas perioodis: peatub 1-3 s järel, kui tohid saata, 4-12 s järel ainult kuulates</translation>
+    </message>
+    <message>
+        <source>On a slow PC the last windows are skipped: they never delay your answer.</source>
+        <translation>Aeglasel arvutil jäetakse viimased aknad vahele: need ei viivita kunagi sinu vastust.</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
+        <translation>☰ › Tööriistad › MAP65 / QMAP SDR-ist…</translation>
+    </message>
+    <message>
+        <source>while MAP65 or QMAP is open</source>
+        <translation>kuni MAP65 või QMAP on avatud</translation>
+    </message>
+    <message>
+        <source>every 30 s, only from 144 MHz up and not on QO-100</source>
+        <translation>iga 30 s järel, ainult alates 144 MHz ja mitte QO-100 peal</translation>
+    </message>
 </context>
 <context>
     <name>nbm::notices::Strip</name>
@@ -39214,6 +40772,484 @@ Muudatus salvestatakse, kui vajutad Seadetes OK; Loobu jätab kõik nii, nagu ol
     <message>
         <source>No notices yet.</source>
         <translation>Teateid veel pole.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::OtherAdifDialog</name>
+    <message>
+        <source>ADIF file of the other program</source>
+        <translation>Teise programmi ADIF-fail</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>Vali fail…</translation>
+    </message>
+    <message>
+        <source>This is the NBMODES log: it is already used.</source>
+        <translation>See on NBMODES-i logi: see on juba kasutusel.</translation>
+    </message>
+    <message>
+        <source>ADIF of another program</source>
+        <translation>Teise programmi ADIF</translation>
+    </message>
+    <message>
+        <source>The NBMODES log is still empty. Do you already have your QSOs in WSJT-X, JTDX, MSHV or in your station log?</source>
+        <translation>NBMODES-i logi on veel tühi. Kas sul on juba QSO-d WSJT-X-is, JTDX-is, MSHV-s või jaamalogis?</translation>
+    </message>
+    <message>
+        <source>NBMODES can also use that ADIF file for &quot;worked before&quot;, for the colours, for new DXCC and grids, for the filters, for Multi Answer and for the hunt.</source>
+        <translation>NBMODES saab seda ADIF-faili kasutada ka «varem töötatud» jaoks, värvide, uute DXCC-de ja lokaatorite, filtrite, Multi Answeri ja Jahi jaoks.</translation>
+    </message>
+    <message>
+        <source>Use it: the file is only read, never changed. New QSOs go only into the NBMODES log, and the QSOs of this file are never sent to Club Log, eQSL, LoTW or other services.
+Import it: its QSOs are copied once into the NBMODES log, without duplicates.</source>
+        <translation>Kasuta seda: faili ainult loetakse, seda ei muudeta kunagi. Uued QSO-d lähevad ainult NBMODES-i logisse ja selle faili QSO-sid ei saadeta kunagi Club Logi, eQSL-i, LoTW-sse ega muudesse teenustesse.
+Impordi see: selle QSO-d kopeeritakse ühe korra NBMODES-i logisse, ilma duplikaatideta.</translation>
+    </message>
+    <message>
+        <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>
+        <translation>Seda küsitakse ainult üks kord. Leiad selle uuesti menüüst Fail › Logi ja jaotisest Seaded › Logi ja LoTW.</translation>
+    </message>
+    <message>
+        <source>Use it</source>
+        <translation>Kasuta seda</translation>
+    </message>
+    <message>
+        <source>Import it</source>
+        <translation>Impordi see</translation>
+    </message>
+    <message>
+        <source>No, thanks</source>
+        <translation>Ei, tänan</translation>
+    </message>
+    <message>
+        <source>Do not use it any more</source>
+        <translation>Ära enam kasuta</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Sulge</translation>
+    </message>
+    <message>
+        <source>ADIF (*.adi *.adif);;All files (*)</source>
+        <translation>ADIF (*.adi *.adif);;Kõik failid (*)</translation>
+    </message>
+    <message>
+        <source>No log of another program found on this computer: choose the ADIF file.</source>
+        <translation>Sellest arvutist ei leitud ühegi teise programmi logi: vali ADIF-fail.</translation>
+    </message>
+    <message>
+        <source>The file is not there now. NBMODES reads it as soon as it comes back.</source>
+        <translation>Faili praegu pole. NBMODES loeb selle kohe, kui see on tagasi.</translation>
+    </message>
+    <message>
+        <source>%1 MB, last written %2.</source>
+        <translation>%1 MB, viimati kirjutatud %2.</translation>
+    </message>
+    <message>
+        <source>In use now.</source>
+        <translation>Praegu kasutusel.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm</name>
+    <message>
+        <source>Not enough memory</source>
+        <translation>Pole piisavalt mälu</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Map65Window</name>
+    <message>
+        <source>SDRplay RSP</source>
+        <translation>SDRplay RSP</translation>
+    </message>
+    <message>
+        <source>ExtIO DLL</source>
+        <translation>ExtIO DLL</translation>
+    </message>
+    <message>
+        <source>IC-7610 ([USB 2] port)</source>
+        <translation>IC-7610 ([USB 2] port)</translation>
+    </message>
+    <message>
+        <source>empty = automatic search</source>
+        <translation>tühi = automaatne otsing</translation>
+    </message>
+    <message>
+        <source>TCI (SunSDR, ExpertSDR)</source>
+        <translation>TCI (SunSDR, ExpertSDR)</translation>
+    </message>
+    <message>
+        <source>RTL-SDR via network (rtl_tcp)</source>
+        <translation>RTL-SDR võrgu kaudu (rtl_tcp)</translation>
+    </message>
+    <message>
+        <source>SpyServer (Airspy, HF+)</source>
+        <translation>SpyServer (Airspy, HF+)</translation>
+    </message>
+    <message>
+        <source>Stereo sound card (FUNcube, Softrock)</source>
+        <translation>Stereohelikaart (FUNcube, Softrock)</translation>
+    </message>
+    <message>
+        <source>I/Q WAV file</source>
+        <translation>I/Q WAV-fail</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP from the SDR</source>
+        <translation>MAP65 ja QMAP SDR-ist</translation>
+    </message>
+    <message>
+        <source>Receiver</source>
+        <translation>Vastuvõtja</translation>
+    </message>
+    <message>
+        <source>The proposed rate is enough: a higher one only uses more CPU</source>
+        <translation>Pakutust piisab: kõrgem kasutab ainult rohkem CPU-d</translation>
+    </message>
+    <message>
+        <source>Sample rate</source>
+        <translation>Diskreetimissagedus</translation>
+    </message>
+    <message>
+        <source>Browse…</source>
+        <translation>Sirvi…</translation>
+    </message>
+    <message>
+        <source>DLL window</source>
+        <translation>DLL-i aken</translation>
+    </message>
+    <message>
+        <source>Shows the window of the DLL, where the gain and the antenna are set</source>
+        <translation>Näitab DLL-i akent, kus määratakse võimendus ja antenn</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Sagedusala</translation>
+    </message>
+    <message>
+        <source>Centre</source>
+        <translation>Keskpunkt</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP receive 43 kHz below and above</source>
+        <translation>MAP65 ja QMAP võtavad vastu 43 kHz allpool ja ülalpool</translation>
+    </message>
+    <message>
+        <source>Frequency on the air minus frequency of the receiver: 116 for a 144 to 28 MHz transverter. 0 = no transverter</source>
+        <translation>Sagedus eetris miinus vastuvõtja sagedus: 116 transverteril 144-lt 28 MHz-le. 0 = transverterit pole</translation>
+    </message>
+    <message>
+        <source>Transverter oscillator (0 = none)</source>
+        <translation>Transverteri ostsillaator (0 = puudub)</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Programmid</translation>
+    </message>
+    <message>
+        <source>Open QMAP</source>
+        <translation>Ava QMAP</translation>
+    </message>
+    <message>
+        <source>Open MAP65</source>
+        <translation>Ava MAP65</translation>
+    </message>
+    <message>
+        <source>Send the I/Q</source>
+        <translation>Saada I/Q</translation>
+    </message>
+    <message>
+        <source>Sends 96 kHz of I/Q around the centre to MAP65 and QMAP while one of them is open, also with this window closed. It turns on by itself when you open them from here</source>
+        <translation>Saadab 96 kHz I/Q keskpunkti ümber MAP65-le ja QMAP-ile, kuni üks neist on avatud, ka siis, kui see aken on suletud. Lülitub ise sisse, kui avad need siit</translation>
+    </message>
+    <message>
+        <source>Fixed level, to measure the noise of Sun and Moon</source>
+        <translation>Fikseeritud tase Päikese ja Kuu müra mõõtmiseks</translation>
+    </message>
+    <message>
+        <source>Normally the level follows the noise, so MAP65 and QMAP always work at their best, but the noise they show never changes</source>
+        <translation>Tavaliselt järgib tase müra, nii töötavad MAP65 ja QMAP alati parimal viisil, kuid näidatav müra ei muutu kunagi</translation>
+    </message>
+    <message>
+        <source>This one</source>
+        <translation>See</translation>
+    </message>
+    <message>
+        <source>Another one, IP address:</source>
+        <translation>Teine, IP-aadress:</translation>
+    </message>
+    <message>
+        <source>Computer</source>
+        <translation>Arvuti</translation>
+    </message>
+    <message>
+        <source>WAV (*.wav)</source>
+        <translation>WAV (*.wav)</translation>
+    </message>
+    <message>
+        <source>DLL (*.dll *.so *.dylib)</source>
+        <translation>DLL (*.dll *.so *.dylib)</translation>
+    </message>
+    <message>
+        <source>File or DLL</source>
+        <translation>Fail või DLL</translation>
+    </message>
+    <message>
+        <source>Sound card</source>
+        <translation>Helikaart</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Aadress</translation>
+    </message>
+    <message>
+        <source>receiver on %1</source>
+        <translation>vastuvõtja sagedusel %1</translation>
+    </message>
+    <message>
+        <source>too high for this band</source>
+        <translation>selle sagedusala jaoks liiga kõrge</translation>
+    </message>
+    <message>
+        <source>On that computer: input from the network, port %1, 96000 Hz</source>
+        <translation>Teises arvutis: sisend võrgust, port %1, 96000 Hz</translation>
+    </message>
+    <message>
+        <source>It is open</source>
+        <translation>See on avatud</translation>
+    </message>
+    <message>
+        <source>Already open (or port %1 is used by another program)</source>
+        <translation>Juba avatud (või porti %1 kasutab teine programm)</translation>
+    </message>
+    <message>
+        <source>Its stations arrive in «Active Stations» only with NBMODES in Q65</source>
+        <translation>Selle jaamad jõuavad aknasse «Aktiivsed jaamad» ainult siis, kui NBMODES on Q65-s</translation>
+    </message>
+    <message>
+        <source>MAP65 is already open, but not from here: close it and press again</source>
+        <translation>MAP65 on juba avatud, kuid mitte siit: sulge see ja vajuta uuesti</translation>
+    </message>
+    <message>
+        <source>Not found in the NBMODES folder</source>
+        <translation>NBMODES-i kaustast ei leitud</translation>
+    </message>
+    <message>
+        <source>It did not start: %1</source>
+        <translation>See ei käivitunud: %1</translation>
+    </message>
+    <message>
+        <source>Opening…</source>
+        <translation>Avamine…</translation>
+    </message>
+    <message>
+        <source>Ready</source>
+        <translation>Valmis</translation>
+    </message>
+    <message>
+        <source>Off: it starts when you open MAP65 or QMAP.</source>
+        <translation>Väljas: käivitub, kui avad MAP65 või QMAP-i.</translation>
+    </message>
+    <message>
+        <source>Ready: the receiver opens together with MAP65 or QMAP.</source>
+        <translation>Valmis: vastuvõtja avaneb koos MAP65 või QMAP-iga.</translation>
+    </message>
+    <message>
+        <source>Write the IP address of the other computer, for example 192.168.1.20.</source>
+        <translation>Kirjuta teise arvuti IP-aadress, näiteks 192.168.1.20.</translation>
+    </message>
+    <message>
+        <source>Running: %1, %2, centre %3</source>
+        <translation>Töötab: %1, %2, keskpunkt %3</translation>
+    </message>
+    <message>
+        <source>, noise %1 dB</source>
+        <translation>, müra %1 dB</translation>
+    </message>
+    <message>
+        <source>, %1 packets/s</source>
+        <translation>, %1 paketti/s</translation>
+    </message>
+    <message>
+        <source>File › SDR receive source</source>
+        <translation>Fail › SDR vastuvõtuallikas</translation>
+    </message>
+    <message>
+        <source>in the window of the DLL</source>
+        <translation>DLL-i aknas</translation>
+    </message>
+    <message>
+        <source>gain= in the address</source>
+        <translation>gain= aadressis</translation>
+    </message>
+    <message>
+        <source>Noise too low: raise the gain of the receiver (%1).</source>
+        <translation>Müra liiga väike: suurenda vastuvõtja võimendust (%1).</translation>
+    </message>
+    <message>
+        <source>Noise too high: lower the gain of the receiver (%1).</source>
+        <translation>Müra liiga suur: vähenda vastuvõtja võimendust (%1).</translation>
+    </message>
+    <message>
+        <source>%1 gives only %2: MAP65 and QMAP need at least 96 kS/s. Choose a higher sample rate.</source>
+        <translation>%1 annab ainult %2: MAP65 ja QMAP vajavad vähemalt 96 kS/s. Vali kõrgem diskreetimissagedus.</translation>
+    </message>
+    <message>
+        <source>To try again press «Open MAP65» or «Open QMAP».</source>
+        <translation>Uuesti proovimiseks vajuta «Ava MAP65» või «Ava QMAP».</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting: the receiver opens as soon as it ends.</source>
+        <translation>NBMODES saadab: vastuvõtja avaneb kohe, kui saatmine lõpeb.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): NBMODES does not know its frequency and sends nothing to MAP65 and QMAP.</source>
+        <translation>Raadio ei vasta (CAT): NBMODES ei tea selle sagedust ega saada MAP65-le ja QMAP-ile midagi.</translation>
+    </message>
+    <message>
+        <source>The radio is not connected (CAT): this frequency may be wrong.</source>
+        <translation>Raadio pole ühendatud (CAT): see sagedus võib olla vale.</translation>
+    </message>
+    <message>
+        <source>Out of band: the radio is on %1. Tune it to %2, at most %3 kHz away.</source>
+        <translation>Sagedusalast väljas: raadio on sagedusel %1. Häälesta see sagedusele %2, kõige rohkem %3 kHz kaugusele.</translation>
+    </message>
+    <message>
+        <source>Out of band: the receiver is on %1 and does not reach %2. Either the main reception or the HF wide listening is using it, or the transverter oscillator is missing.</source>
+        <translation>Sagedusalast väljas: vastuvõtja on sagedusel %1 ega ulatu sageduseni %2. Kas kasutab seda põhivastuvõtt või lai HF-kuulamine, või puudub transverteri ostsillaator.</translation>
+    </message>
+    <message>
+        <source>The address of the other computer is not valid: write its IP address.</source>
+        <translation>Teise arvuti aadress pole õige: kirjuta selle IP-aadress.</translation>
+    </message>
+    <message>
+        <source>Waiting for the samples of the receiver…</source>
+        <translation>Vastuvõtja diskreetide ootamine…</translation>
+    </message>
+    <message>
+        <source>Choose the ExtIO DLL of your receiver: its maker supplies it (ExtIO_….dll).</source>
+        <translation>Vali oma vastuvõtja ExtIO DLL: selle annab tootja (ExtIO_….dll).</translation>
+    </message>
+    <message>
+        <source>The file does not exist.</source>
+        <translation>Faili pole olemas.</translation>
+    </message>
+    <message>
+        <source>%1-bit DLL: NBMODES opens it directly.</source>
+        <translation>%1-bitine DLL: NBMODES avab selle otse.</translation>
+    </message>
+    <message>
+        <source>32-bit DLL: NBMODES opens it with its nbm-extio32.exe program.</source>
+        <translation>32-bitine DLL: NBMODES avab selle oma programmiga nbm-extio32.exe.</translation>
+    </message>
+    <message>
+        <source>32-bit DLL: it needs the nbm-extio32.exe program of NBMODES, which is missing. Install NBMODES again.</source>
+        <translation>32-bitine DLL: vajab NBMODES-i programmi nbm-extio32.exe, mis puudub. Paigalda NBMODES uuesti.</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: it needs the 64-bit NBMODES.</source>
+        <translation>64-bitine DLL: vajab 64-bitist NBMODES-i.</translation>
+    </message>
+    <message>
+        <source>This file is not a DLL for this computer.</source>
+        <translation>See fail pole selle arvuti DLL.</translation>
+    </message>
+    <message>
+        <source>SDRplay API found.</source>
+        <translation>SDRplay API leitud.</translation>
+    </message>
+    <message>
+        <source>SDRplay API not found: install the SDRplay API 3.x from %1, then come back here.</source>
+        <translation>SDRplay API-t ei leitud: paigalda SDRplay API 3.x aadressilt %1 ja tule siis siia tagasi.</translation>
+    </message>
+    <message>
+        <source>I/Q driver found (FTD3XX).</source>
+        <translation>I/Q draiver leitud (FTD3XX).</translation>
+    </message>
+    <message>
+        <source>FTD3XX.dll not found: install the Icom USB I/Q package (folder drivers\icom-ic7610-usb-iq of NBMODES).</source>
+        <translation>FTD3XX.dll puudub: paigalda Icomi USB I/Q pakett (NBMODES-i kaust drivers\icom-ic7610-usb-iq).</translation>
+    </message>
+    <message>
+        <source>By itself the IC-7610 receives only HF and 50 MHz: for this band write the transverter oscillator below.</source>
+        <translation>IC-7610 võtab ise vastu ainult HF-i ja 50 MHz: selle sagedusala jaoks kirjuta allpool transverteri ostsillaator.</translation>
+    </message>
+    <message>
+        <source>Keep the Main of the radio within %1 kHz of %2.</source>
+        <translation>Hoia raadio Main %1 kHz piires sagedusest %2.</translation>
+    </message>
+    <message>
+        <source>The centre is the one of the radio: tune it (DDS) within %1 kHz of %2.</source>
+        <translation>Keskpunkt on raadio oma: häälesta see (DDS) %1 kHz piires sagedusest %2.</translation>
+    </message>
+    <message>
+        <source>Start rtl_tcp first. Without an address: this computer, port 1234.</source>
+        <translation>Käivita kõigepealt rtl_tcp. Ilma aadressita: see arvuti, port 1234.</translation>
+    </message>
+    <message>
+        <source>Start SpyServer first. Without an address: this computer, port 5555.</source>
+        <translation>Käivita kõigepealt SpyServer. Ilma aadressita: see arvuti, port 5555.</translation>
+    </message>
+    <message>
+        <source>Write the name of the sound card, or part of it.</source>
+        <translation>Kirjuta helikaardi nimi või osa sellest.</translation>
+    </message>
+    <message>
+        <source>NBMODES does not tune this receiver: tune it to %1 with its program.</source>
+        <translation>NBMODES seda vastuvõtjat ei häälesta: häälesta see selle programmiga sagedusele %1.</translation>
+    </message>
+    <message>
+        <source>An I/Q recording, for tests: choose a real receiver to use MAP65 and QMAP.</source>
+        <translation>I/Q salvestis katsetamiseks: MAP65 ja QMAP-i kasutamiseks vali päris vastuvõtja.</translation>
+    </message>
+    <message>
+        <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
+        <translation>See vastuvõtja on MAP65 ja QMAP-i jaoks liiga kitsas: vali teine.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNews</name>
+    <message>
+        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
+        <translation>Satelliidid: QO-100 on nüüd sagedusala nagu teised, täisdupleksis, kui raadio seda suudab. Uus sagedusala RS-44 FT4-s automaatse Doppleriga (CE3SX).</translation>
+    </message>
+    <message>
+        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
+        <translation>Kaht liiki profiilid: kerged, nagu varem, ja täielikud, mis vahetavad ka raadio, heli ja kõik seaded (IZ5MMT, IU1MJS, IT9RWB).</translation>
+    </message>
+    <message>
+        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
+        <translation>Jaama vahetamine käigult FT8-s: sinu klõps läheb kohe eetrisse, ilma 4,5 sekundi piiranguta. Sisselülitatud Multi Answeriga on klõpsatud jaam esimene (IU1DOF).</translation>
+    </message>
+    <message>
+        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
+        <translation>Logi: Multi Answeri QSO-sid saab salvestada ilma Logi QSO aknata, ka eraldi ADIF-faili (DK5EW). NBMODES saab lugeda teise programmi logi, et teada, keda oled juba töötanud (IW1DQS).</translation>
+    </message>
+    <message>
+        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
+        <translation>Raadio või heli ei vasta: Monitor lülitub ikkagi sisse, helikaart taaskäivitub ise ja teated on näha igas vaates (IK0NHT).</translation>
+    </message>
+    <message>
+        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
+        <translation>Igas vaates: nupp Tühjenda DX, vahele jäetud Tx1 jääb vahele, joa RX ja TX jooned nii, nagu soovid (CE3SX). F1 avab NBMODES-i käsiraamatu tekstiotsinguga.</translation>
+    </message>
+    <message>
+        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
+        <translation>SDRplay, ExtIO ja IC-7610 ka MAP65 ja QMAP-i jaoks. Q65: dB-raportid parandatud ja kuulamine mitmes kitsas aknas korraga (DK5EW).</translation>
+    </message>
+    <message>
+        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
+        <translation>Mac: parandasime leitud põhjused, miks NBMODES ise sulgus (DV6YDG, IK0LYL). Kui seda ikka juhtub, saada meile macOS-i aruanne.</translation>
+    </message>
+    <message>
+        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
+        <translation>Kergem: MSHV dekoodrid kasutavad samade dekodeeringute juures umbes 30% vähem CPU-d ja Decodium käivitub ainult vajadusel.</translation>
+    </message>
+    <message>
+        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
+        <translation>Salvestatud WAV-failid kustutatakse nüüd tõesti 7 päeva pärast. Nende säilitamiseks: ☰ › Fail › Salvesta › Säilita salvestatud WAV-failid › Igavesti.</translation>
     </message>
 </context>
 </TS>

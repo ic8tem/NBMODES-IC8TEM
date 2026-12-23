@@ -2896,6 +2896,502 @@ Nie während einer Aussendung, nach einem CAT-Fehler oder Absturz, oder wenn NBM
         <source>FSK441: 2nd decoder (N)</source>
         <translation>FSK441: 2. Decoder (N)</translation>
     </message>
+    <message>
+        <source>closing the previous connection</source>
+        <translation>vorherige Verbindung wird geschlossen</translation>
+    </message>
+    <message>
+        <source>opening the port</source>
+        <translation>Port wird geöffnet</translation>
+    </message>
+    <message>
+        <source>connecting to the program or network</source>
+        <translation>Verbindung zum Programm oder Netzwerk</translation>
+    </message>
+    <message>
+        <source>waiting for the answer</source>
+        <translation>warte auf Antwort</translation>
+    </message>
+    <message>
+        <source>reading the VFOs</source>
+        <translation>VFOs werden gelesen</translation>
+    </message>
+    <message>
+        <source>checking the frequency step</source>
+        <translation>Frequenzschritt wird geprüft</translation>
+    </message>
+    <message>
+        <source>starting the audio</source>
+        <translation>Audio wird gestartet</translation>
+    </message>
+    <message>
+        <source>reading the radio</source>
+        <translation>Funkgerät wird gelesen</translation>
+    </message>
+    <message>
+        <source>Connecting to the radio: %1 (%2 s)</source>
+        <translation>Verbinde mit dem Funkgerät: %1 (%2 s)</translation>
+    </message>
+    <message>
+        <source>Radio connected in %1 s (longest step: %2, %3 s)</source>
+        <translation>Funkgerät verbunden in %1 s (längster Schritt: %2, %3 s)</translation>
+    </message>
+    <message>
+        <source>Enable JTTY (experimental)</source>
+        <translation>JTTY aktivieren (experimentell)</translation>
+    </message>
+    <message>
+        <source>The radio has not given its frequency yet: wait for Test CAT to turn green, or choose a band in the main window, then press Test PTT again.</source>
+        <translation>Das Funkgerät hat seine Frequenz noch nicht gemeldet: Warten Sie, bis CAT testen grün wird, oder wählen Sie im Hauptfenster ein Band, dann drücken Sie erneut PTT testen.</translation>
+    </message>
+    <message>
+        <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on here or in Tools.</source>
+        <translation>Programme mit TCI (Logbücher, Panels, Skimmer) verbinden sich hier: Sie erhalten das RX-Audio und den CAT-Status (Frequenz, Modus, Split, TX) und können, falls erlaubt, die Frequenz einstellen. Senden und Modus bleiben bei NBMODES. Der Server wird hier oder unter Extras eingeschaltet.</translation>
+    </message>
+    <message>
+        <source>Lower Vol TX when the radio&apos;s ALC works</source>
+        <translation>Vol TX senken, wenn die ALC des Funkgeräts arbeitet</translation>
+    </message>
+    <message>
+        <source>If the radio reports the ALC (CAT or TCI) and it works during TX, NBMODES lowers Vol TX by itself: cleaner signal. Same choice as Tools › TX power and SWR.</source>
+        <translation>Meldet das Funkgerät die ALC (CAT oder TCI) und arbeitet sie beim Senden, senkt NBMODES Vol TX selbst: saubereres Signal. Dieselbe Wahl wie Extras › Sendeleistung und SWR.</translation>
+    </message>
+    <message>
+        <source>Warn if ALC stays over half scale</source>
+        <translation>Warnen, wenn die ALC über halber Skala bleibt</translation>
+    </message>
+    <message>
+        <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
+        <translation>Bleibt beim Senden die ALC des Funkgeräts 3 Sekunden lang über 50%, warnt die Statusleiste einmal pro Sendung: Vol TX senken (digitale Betriebsarten sollten keine ALC verwenden). Benötigt Leistung und SWR über CAT</translation>
+    </message>
+    <message>
+        <source>Warn if power drops under half</source>
+        <translation>Warnen, wenn die Leistung unter die Hälfte fällt</translation>
+    </message>
+    <message>
+        <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
+        <translation>Bleibt beim Senden die vom Funkgerät gelesene Leistung 3 Sekunden lang unter der Hälfte der vorigen Sendung auf diesem Band, warnt die Statusleiste einmal: Antenne, Endstufe und Kabel prüfen</translation>
+    </message>
+    <message>
+        <source>TX limits per band</source>
+        <translation>TX-Grenzen pro Band</translation>
+    </message>
+    <message>
+        <source>NBMODES warns before transmitting outside these limits. Default: the whole band (ADIF). Narrow them to your licence; «Band default» goes back to the whole band.</source>
+        <translation>NBMODES warnt, bevor außerhalb dieser Grenzen gesendet wird. Standard: das ganze Band (ADIF). Schränken Sie sie auf Ihre Lizenz ein; «Bandstandard» stellt wieder das ganze Band ein.</translation>
+    </message>
+    <message>
+        <source>Band default</source>
+        <translation>Bandstandard</translation>
+    </message>
+    <message>
+        <source>Band:</source>
+        <translation>Band:</translation>
+    </message>
+    <message>
+        <source>from</source>
+        <translation>von</translation>
+    </message>
+    <message>
+        <source>to</source>
+        <translation>bis</translation>
+    </message>
+    <message>
+        <source>FSK441 and JT6M: CW ID with the 73, even with «CW ID after 73» off</source>
+        <translation>FSK441 und JT6M: CW ID mit der 73, auch wenn «CW ID after 73» aus ist</translation>
+    </message>
+    <message>
+        <source>In FSK441 and JT6M the 73 message carries your call in CW in the last seconds of the period. On by default; off = only if «CW ID after 73» is ticked</source>
+        <translation>In FSK441 und JT6M trägt die 73-Nachricht in den letzten Sekunden der Periode Ihr Rufzeichen in CW. Standardmäßig ein; aus = nur wenn «CW ID after 73» angehakt ist</translation>
+    </message>
+    <message>
+        <source>RX frequency follows the DX if it moves (FT8, FT4, Q65)</source>
+        <translation>RX-Frequenz folgt dem DX, wenn er sich verschiebt (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>If the station in DX Call transmits far from the RX frequency, the RX frequency moves to it and its line goes to the right window. The TX frequency does not change</source>
+        <translation>Sendet die Station in DX-Rufzeichen weit von der RX-Frequenz entfernt, springt die RX-Frequenz zu ihr und ihre Zeile erscheint im rechten Fenster. Die TX-Frequenz ändert sich nicht</translation>
+    </message>
+    <message>
+        <source>FSK441 random: QSY between 144.360 and 144.370</source>
+        <translation>FSK441 random: QSY zwischen 144,360 und 144,370</translation>
+    </message>
+    <message>
+        <source>Entering FSK441 from MSK144 on 144.360 the radio goes to 144.370, and back to 144.360 when you return to MSK144. A different frequency (a sked) is never touched</source>
+        <translation>Beim Wechsel von MSK144 auf 144,360 zu FSK441 geht das Funkgerät auf 144,370 und bei der Rückkehr zu MSK144 wieder auf 144,360. Eine andere Frequenz (ein Sked) wird nie angetastet</translation>
+    </message>
+    <message>
+        <source>Block TX if another instance is transmitting</source>
+        <translation>TX sperren, wenn eine andere Instanz sendet</translation>
+    </message>
+    <message>
+        <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Same choice as Tools › Lock TX between instances</source>
+        <translation>Für zwei oder mehr NBMODES-Instanzen (mit --rig-name gestartet), die sich eine Antenne, eine Endstufe oder ein Band teilen: Eine Instanz beginnt nie zu senden, solange eine andere Instanz derselben Sperrgruppe sendet. Dieselbe Wahl wie Extras › TX-Sperre zwischen Instanzen</translation>
+    </message>
+    <message>
+        <source>Only the instances with the same group block each other (capitals and spaces at the ends do not count)</source>
+        <translation>Nur Instanzen mit derselben Gruppe sperren sich gegenseitig (Großschreibung und Leerzeichen am Rand zählen nicht)</translation>
+    </message>
+    <message>
+        <source>Lock group:</source>
+        <translation>Sperrgruppe:</translation>
+    </message>
+    <message>
+        <source>Send 73 after RR73</source>
+        <translation>73 nach RR73 senden</translation>
+    </message>
+    <message>
+        <source>FT8/FT4/FT2 auto-sequence: after your RR73 send also a 73 (as WSJT-X). Off: the QSO ends with RR73. Same choice as Accessories › FT8/FT4 in the menu</source>
+        <translation>FT8/FT4/FT2-Auto-Sequenz: nach Ihrem RR73 auch eine 73 senden (wie WSJT-X). Aus: Das QSO endet mit RR73. Dieselbe Wahl wie Zubehör › FT8/FT4 im Menü</translation>
+    </message>
+    <message>
+        <source>End of the QSO (FT8, FT4, FT2)</source>
+        <translation>Ende des QSO (FT8, FT4, FT2)</translation>
+    </message>
+    <message>
+        <source>TCI server on</source>
+        <translation>TCI-Server ein</translation>
+    </message>
+    <message>
+        <source>The same switch as Tools › Servers for other programs. If the port is busy the server stays off and the main window says so</source>
+        <translation>Derselbe Schalter wie Extras › Server für andere Programme. Ist der Port belegt, bleibt der Server aus und das Hauptfenster meldet es</translation>
+    </message>
+    <message>
+        <source>Other servers for other programs</source>
+        <translation>Weitere Server für andere Programme</translation>
+    </message>
+    <message>
+        <source>rigctld server (Hamlib NET rigctl), port</source>
+        <translation>rigctld-Server (Hamlib NET rigctl), Port</translation>
+    </message>
+    <message>
+        <source>Loggers and other programs use Hamlib model 2 (NET rigctl) on 127.0.0.1: they read and set NBMODES&apos; frequency without opening the radio&apos;s CAT port. PTT stays with NBMODES.</source>
+        <translation>Logbücher und andere Programme nutzen Hamlib-Modell 2 (NET rigctl) auf 127.0.0.1: Sie lesen und ändern die Frequenz von NBMODES, ohne den CAT-Port des Funkgeräts zu öffnen. PTT bleibt bei NBMODES.</translation>
+    </message>
+    <message>
+        <source>A new port takes effect at the next start of NBMODES</source>
+        <translation>Ein neuer Port gilt ab dem nächsten Start von NBMODES</translation>
+    </message>
+    <message>
+        <source>(new port: at the next start)</source>
+        <translation>(neuer Port: beim nächsten Start)</translation>
+    </message>
+    <message>
+        <source>DX cluster server (telnet), port</source>
+        <translation>DX-Cluster-Server (Telnet), Port</translation>
+    </message>
+    <message>
+        <source>Telnet DX cluster server: «DX de» spots of the stations decoded here and by the radio, for N1MM+, DXLog, Log4OM… (connect the logger to 127.0.0.1 and this port). The same station on the same band is spotted at most every 5 minutes</source>
+        <translation>Telnet-DX-Cluster-Server: «DX de»-Spots der hier und vom Funkgerät dekodierten Stationen für N1MM+, DXLog, Log4OM… (Logger mit 127.0.0.1 und diesem Port verbinden). Dieselbe Station auf demselben Band wird höchstens alle 5 Minuten gemeldet</translation>
+    </message>
+    <message>
+        <source>also from the network</source>
+        <translation>auch aus dem Netzwerk</translation>
+    </message>
+    <message>
+        <source>Also other computers of the local network can connect (Windows may ask to allow it in the firewall)</source>
+        <translation>Auch andere Computer im lokalen Netz können sich verbinden (Windows fragt eventuell nach der Freigabe in der Firewall)</translation>
+    </message>
+    <message>
+        <source>Warn when calling a station already worked (band and mode)</source>
+        <translation>Warnen beim Anrufen einer bereits gearbeiteten Station (Band und Modus)</translation>
+    </message>
+    <message>
+        <source>After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual</source>
+        <translation>Nach einem Doppelklick auf eine Dekodierung zeigt die Statusleiste, ob das Rufzeichen auf diesem Band und Modus schon im Log steht. Nur eine Warnung: Der Anruf läuft wie gewohnt weiter</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>Tägliche Kopie des Logs (letzte 14 Tage)</translation>
+    </message>
+    <message>
+        <source>Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)</source>
+        <translation>Jeden Tag und dann jede Stunde werden das ADIF-Log und wsjtx.log in den Ordner log-copies kopiert (ein Ordner pro Tag, die letzten 14 bleiben erhalten)</translation>
+    </message>
+    <message>
+        <source>Log upload (QRZ, Club Log)</source>
+        <translation>Log-Upload (QRZ, Club Log)</translation>
+    </message>
+    <message>
+        <source>Upload each QSO to QRZ Logbook</source>
+        <translation>Jedes QSO ins QRZ-Logbook hochladen</translation>
+    </message>
+    <message>
+        <source>As soon as you save a QSO it is sent to QRZ.com. Needs the key of your Logbook: the first time NBMODES asks for it and keeps it in the system keychain</source>
+        <translation>Sobald Sie ein QSO speichern, wird es an QRZ.com gesendet. Benötigt den Schlüssel Ihres Logbooks: Beim ersten Mal fragt NBMODES danach und speichert ihn im Schlüsselbund des Systems</translation>
+    </message>
+    <message>
+        <source>Upload each QSO to Club Log</source>
+        <translation>Jedes QSO zu Club Log hochladen</translation>
+    </message>
+    <message>
+        <source>As soon as you save a QSO it is sent to Club Log. Needs your Club Log login: the first time NBMODES asks for it and keeps it in the system keychain</source>
+        <translation>Sobald Sie ein QSO speichern, wird es an Club Log gesendet. Benötigt Ihre Club-Log-Anmeldung: Beim ersten Mal fragt NBMODES danach und speichert sie im Schlüsselbund des Systems</translation>
+    </message>
+    <message>
+        <source>TQSL and daily downloads</source>
+        <translation>TQSL und tägliche Downloads</translation>
+    </message>
+    <message>
+        <source>found by itself</source>
+        <translation>selbst gefunden</translation>
+    </message>
+    <message>
+        <source>tqsl.exe used to send the log to LoTW. Empty: NBMODES looks for it by itself</source>
+        <translation>tqsl.exe zum Senden des Logs an LoTW. Leer: NBMODES sucht es selbst</translation>
+    </message>
+    <message>
+        <source>Where is TQSL (TrustedQSL)?</source>
+        <translation>Wo ist TQSL (TrustedQSL)?</translation>
+    </message>
+    <message>
+        <source>TQSL program:</source>
+        <translation>TQSL-Programm:</translation>
+    </message>
+    <message>
+        <source>TQSL station location:</source>
+        <translation>TQSL-Stationsstandort:</translation>
+    </message>
+    <message>
+        <source>asked at the first upload</source>
+        <translation>wird beim ersten Upload erfragt</translation>
+    </message>
+    <message>
+        <source>Name of the Station Location in TQSL used to sign the QSOs sent to LoTW</source>
+        <translation>Name der Station Location in TQSL, mit der die an LoTW gesendeten QSOs signiert werden</translation>
+    </message>
+    <message>
+        <source>Update CALL3.TXT and LoTW every day</source>
+        <translation>CALL3.TXT und LoTW täglich aktualisieren</translation>
+    </message>
+    <message>
+        <source>Once a day downloads the locators and the list of LoTW users by itself.</source>
+        <translation>Lädt einmal am Tag selbst die Locator und die Liste der LoTW-Nutzer herunter.</translation>
+    </message>
+    <message>
+        <source>Fill in missing locators from G7VRD</source>
+        <translation>Fehlende Locator von G7VRD ergänzen</translation>
+    </message>
+    <message>
+        <source>For decoded callsigns that are missing from CALL3.TXT or have only a 4-character locator, asks the public G7VRD API for the 6-character locator (at most 40 per minute, once a day per callsign) and writes it to CALL3.TXT.</source>
+        <translation>Für dekodierte Rufzeichen, die in CALL3.TXT fehlen oder nur einen 4-stelligen Locator haben, wird der 6-stellige Locator bei der öffentlichen API von G7VRD abgefragt (höchstens 40 pro Minute, einmal pro Tag je Rufzeichen) und in CALL3.TXT geschrieben.</translation>
+    </message>
+    <message>
+        <source>Rotator</source>
+        <translation>Rotor</translation>
+    </message>
+    <message>
+        <source>Turn the antenna on a double click on a decode</source>
+        <translation>Antenne per Doppelklick auf eine Dekodierung drehen</translation>
+    </message>
+    <message>
+        <source>Double click on a decode: the rotator turns the antenna to the azimuth of the station</source>
+        <translation>Doppelklick auf eine Dekodierung: Der Rotor dreht die Antenne auf den Azimut der Station</translation>
+    </message>
+    <message>
+        <source>PstRotator (UDP)</source>
+        <translation>PstRotator (UDP)</translation>
+    </message>
+    <message>
+        <source>Hamlib rotctld (TCP)</source>
+        <translation>Hamlib rotctld (TCP)</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>Protokoll:</translation>
+    </message>
+    <message>
+        <source>Host:</source>
+        <translation>Host:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Port:</translation>
+    </message>
+    <message>
+        <source>Antenna lobe (half width):</source>
+        <translation>Antennenkeule (halbe Breite):</translation>
+    </message>
+    <message>
+        <source>After turning, the status bar warns if the station is outside the antenna lobe</source>
+        <translation>Nach dem Drehen warnt die Statusleiste, wenn die Station außerhalb der Antennenkeule liegt</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>Meteorscatter: Rotor auf HOT A oder HOT B statt auf die direkte Richtung schicken</translation>
+    </message>
+    <message>
+        <source>In MSK144, FSK441, JT6M, JTMS and ISCAT send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>In MSK144, FSK441, JT6M, JTMS und ISCAT den Rotor auf HOT A oder HOT B statt auf die direkte Richtung schicken</translation>
+    </message>
+    <message>
+        <source>Hot spot:</source>
+        <translation>Hot Spot:</translation>
+    </message>
+    <message>
+        <source>Automatic (best side for sporadic meteors now)</source>
+        <translation>Automatisch (die jetzt für sporadische Meteore beste Seite)</translation>
+    </message>
+    <message>
+        <source>HOT A (left of the path)</source>
+        <translation>HOT A (links der Strecke)</translation>
+    </message>
+    <message>
+        <source>HOT B (right of the path)</source>
+        <translation>HOT B (rechts der Strecke)</translation>
+    </message>
+    <message>
+        <source>AMS Bulletin 203 table (as WSJT-X)</source>
+        <translation>Tabelle AMS Bulletin 203 (wie WSJT-X)</translation>
+    </message>
+    <message>
+        <source>Geometric: distance from the path line</source>
+        <translation>Geometrisch: Abstand von der Streckenlinie</translation>
+    </message>
+    <message>
+        <source>Method:</source>
+        <translation>Methode:</translation>
+    </message>
+    <message>
+        <source> km</source>
+        <translation> km</translation>
+    </message>
+    <message>
+        <source>Distance of the hot spots from the middle of the path, at right angles (W8WN: 50–150 km)</source>
+        <translation>Abstand der Hot Spots von der Streckenmitte, im rechten Winkel (W8WN: 50–150 km)</translation>
+    </message>
+    <message>
+        <source>Distance from the path:</source>
+        <translation>Abstand von der Strecke:</translation>
+    </message>
+    <message>
+        <source>Trail height:</source>
+        <translation>Höhe der Bahnen:</translation>
+    </message>
+    <message>
+        <source>Mean height of the meteor trails (E layer): it changes only the elevation shown, not the azimuth</source>
+        <translation>Mittlere Höhe der Meteorbahnen (E-Schicht): ändert nur die angezeigte Elevation, nicht den Azimut</translation>
+    </message>
+    <message>
+        <source>Theme:</source>
+        <translation>Design:</translation>
+    </message>
+    <message>
+        <source>Colours of the whole program. Changes at once, without restart. Same choice as View › Appearance › Theme</source>
+        <translation>Farben des gesamten Programms. Ändert sofort, ohne Neustart. Dieselbe Wahl wie Ansicht › Darstellung › Design</translation>
+    </message>
+    <message>
+        <source>Country prefix beside the name</source>
+        <translation>Länderpräfix neben dem Namen</translation>
+    </message>
+    <message>
+        <source>Writes the country prefix before the country name on the decoded lines (IT9 Sicily).</source>
+        <translation>Schreibt in den dekodierten Zeilen das Länderpräfix vor den Ländernamen (IT9 Sizilien).</translation>
+    </message>
+    <message>
+        <source>Menu tooltips</source>
+        <translation>Menü-Tooltips</translation>
+    </message>
+    <message>
+        <source>Shows these explanations when the pointer rests on a menu entry.</source>
+        <translation>Zeigt diese Erklärungen, wenn der Zeiger auf einem Menüeintrag ruht.</translation>
+    </message>
+    <message>
+        <source>Automatic Hound when a Fox is heard</source>
+        <translation>Automatisch Hound, wenn eine Fox zu hören ist</translation>
+    </message>
+    <message>
+        <source>In normal FT8, when a DXpedition Fox is decoded switch to Hound without changing the radio frequency, and go back to normal FT8 when the QSO with the Fox is over. TX is never enabled automatically.</source>
+        <translation>Wird in normalem FT8 die Fox einer DXpedition dekodiert, auf Hound wechseln, ohne die Frequenz des Funkgeräts zu ändern, und nach Ende des QSO mit der Fox zu normalem FT8 zurückkehren. TX wird nie automatisch aktiviert.</translation>
+    </message>
+    <message>
+        <source>Recognize SuperFox in normal FT8</source>
+        <translation>SuperFox in normalem FT8 erkennen</translation>
+    </message>
+    <message>
+        <source>In normal FT8 also try the SuperFox decoder in the first (even) periods. Uses some more CPU every 30 seconds.</source>
+        <translation>In normalem FT8 in den ersten (geraden) Perioden auch den SuperFox-Decoder versuchen. Braucht alle 30 Sekunden etwas mehr CPU.</translation>
+    </message>
+    <message>
+        <source>NTP server:</source>
+        <translation>NTP-Server:</translation>
+    </message>
+    <message>
+        <source>Server to compare the PC clock with (right click on the clock offers the same choice)</source>
+        <translation>Server zum Vergleich der PC-Uhr (Rechtsklick auf die Uhr bietet dieselbe Wahl)</translation>
+    </message>
+    <message>
+        <source>Correct the clock used by NBMODES automatically</source>
+        <translation>Von NBMODES verwendete Uhr automatisch korrigieren</translation>
+    </message>
+    <message>
+        <source>Corrects the time used by NBMODES by itself: from NTP, or from the DT of the decodes when no NTP server answers. The Windows clock does not change.</source>
+        <translation>Korrigiert die von NBMODES verwendete Zeit selbst: per NTP oder aus dem DT der Dekodierungen, wenn kein NTP-Server antwortet. Die Windows-Uhr ändert sich nicht.</translation>
+    </message>
+    <message>
+        <source>Waterfall drawing:</source>
+        <translation>Wasserfall-Darstellung:</translation>
+    </message>
+    <message>
+        <source>Automatic (GPU if suitable)</source>
+        <translation>Automatisch (GPU, wenn geeignet)</translation>
+    </message>
+    <message>
+        <source>Always with the GPU</source>
+        <translation>Immer mit der GPU</translation>
+    </message>
+    <message>
+        <source>Always with the CPU</source>
+        <translation>Immer mit der CPU</translation>
+    </message>
+    <message>
+        <source>Who draws the waterfall: graphics card or processor. Change it only if the waterfall stutters.</source>
+        <translation>Wer den Wasserfall zeichnet: Grafikkarte oder Prozessor. Nur ändern, wenn der Wasserfall ruckelt.</translation>
+    </message>
+    <message>
+        <source>Late phase: MSHV engine</source>
+        <translation>Späte Phase: MSHV-Engine</translation>
+    </message>
+    <message>
+        <source>Used only with the late phase on (Decode menu). Off saves CPU on old PCs</source>
+        <translation>Nur bei eingeschalteter später Phase (Menü Dekodierung). Aus spart CPU auf alten PCs</translation>
+    </message>
+    <message>
+        <source>Late phase: Decodium engine</source>
+        <translation>Späte Phase: Decodium-Engine</translation>
+    </message>
+    <message>
+        <source>Used only with the late phase on (Decode menu), on Windows 10 and later. Off saves CPU on old PCs</source>
+        <translation>Nur bei eingeschalteter später Phase (Menü Dekodierung), ab Windows 10. Aus spart CPU auf alten PCs</translation>
+    </message>
+    <message>
+        <source>JT65: maximum decodes per period:</source>
+        <translation>JT65: maximale Dekodierungen pro Periode:</translation>
+    </message>
+    <message>
+        <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
+        <translation>JT65 hört nach dieser Anzahl von Dekodierungen in einer Periode auf (wie «Max decoded signals» in MSHV): Auf langsamen Computern wird der Decoder rechtzeitig fertig. Alle = keine Grenze</translation>
+    </message>
+    <message>
+        <source>Also use the ADIF of another program (read only)</source>
+        <translation>Auch das ADIF eines anderen Programms verwenden (nur lesen)</translation>
+    </message>
+    <message>
+        <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
+        <translation>Die QSOs von WSJT-X, JTDX, MSHV oder Ihres Stationslogs zählen ebenfalls als bereits gearbeitet, auf allen Bändern und Modi, nach den von Ihnen gewählten Regeln. Die Datei wird nur gelesen: Neue QSOs kommen nur ins NBMODES-Log, und die QSOs dieser Datei werden nie an Online-Dienste gesendet.</translation>
+    </message>
+    <message>
+        <source>ADIF file of the other program</source>
+        <translation>ADIF-Datei des anderen Programms</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>Datei wählen…</translation>
+    </message>
+    <message>
+        <source>This is the NBMODES log: it is already used.</source>
+        <translation>Das ist das NBMODES-Log: Es wird bereits verwendet.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -5125,6 +5621,10 @@ Fehler: %2 - %3</translation>
         <source>. The radio&apos;s port is held by another program, or by a copy of NBMODES that did not close: unplug the radio&apos;s USB cable for a few seconds (or restart Windows).</source>
         <translation>. Der Port des Funkgeräts wird von einem anderen Programm belegt oder von einer nicht beendeten NBMODES-Kopie: das USB-Kabel des Funkgeräts einige Sekunden abziehen (oder Windows neu starten).</translation>
     </message>
+    <message>
+        <source>setting satellite mode</source>
+        <translation>Satellitenmodus wird eingestellt</translation>
+    </message>
 </context>
 <context>
     <name>IARURegions</name>
@@ -5319,6 +5819,10 @@ Fehler: %2 - %3</translation>
     <message>
         <source>Icom LAN: split is on at the radio and it refuses to switch it off</source>
         <translation>Icom LAN: Split ist am Funkgerät eingeschaltet und das Funkgerät verweigert das Ausschalten</translation>
+    </message>
+    <message>
+        <source>Icom LAN: the radio refused the satellite mode</source>
+        <translation>Icom LAN: Das Funkgerät hat den Satellitenmodus abgelehnt</translation>
     </message>
 </context>
 <context>
@@ -6215,6 +6719,10 @@ Fehler: %2 - %3</translation>
         <location filename="../LiveAudioTestController.cpp" line="1505"/>
         <source>Unexpected modal window: %1</source>
         <translation>Unerwartetes modales Fenster: %1</translation>
+    </message>
+    <message>
+        <source>The window did not notice that JTTY receive audio was arriving.</source>
+        <translation>Das Fenster hat nicht bemerkt, dass das JTTY-Empfangsaudio ankam.</translation>
     </message>
 </context>
 <context>
@@ -21701,6 +22209,746 @@ Rufzeichen, SNR in dB, Entfernung oder Land, vor wie vielen Minuten. ⧉ öffnet
         <source>No effect in Fox and Hound.</source>
         <translation>Keine Wirkung in Fox und Hound.</translation>
     </message>
+    <message>
+        <source>The audio also comes from TCI: it will be back by itself.</source>
+        <translation>Auch das Audio kommt über TCI: Es kehrt von selbst zurück.</translation>
+    </message>
+    <message>
+        <source>TX in %1 s</source>
+        <translation>TX in %1 s</translation>
+    </message>
+    <message>
+        <source>The radio is transmitting but NBMODES is not</source>
+        <translation>Das Funkgerät sendet, aber NBMODES nicht</translation>
+    </message>
+    <message>
+        <source>MOX left on, or another program? If it goes on, NBMODES stops the transmission after 20 seconds.</source>
+        <translation>MOX eingeschaltet geblieben, oder ein anderes Programm? Wenn es anhält, beendet NBMODES die Sendung nach 20 Sekunden.</translation>
+    </message>
+    <message>
+        <source>NBMODES has sent the stop to the radio.</source>
+        <translation>NBMODES hat dem Funkgerät den Stopp gesendet.</translation>
+    </message>
+    <message>
+        <source>The radio does not obey the stop: put it back to receive by hand.</source>
+        <translation>Das Funkgerät gehorcht dem Stopp nicht: Schalten Sie es von Hand auf Empfang.</translation>
+    </message>
+    <message>
+        <source>Transmission not started: the radio is not connected.</source>
+        <translation>Sendung nicht gestartet: Funkgerät nicht verbunden.</translation>
+    </message>
+    <message>
+        <source>Other active alerts: %1</source>
+        <translation>Weitere aktive Warnungen: %1</translation>
+    </message>
+    <message>
+        <source>Transmission not started</source>
+        <translation>Sendung nicht gestartet</translation>
+    </message>
+    <message>
+        <source>the radio is not connected. Check that it is switched on and the settings in Settings › Radio.</source>
+        <translation>Funkgerät nicht verbunden. Prüfen Sie, ob es eingeschaltet ist, und die Angaben unter Einstellungen › Funkgerät.</translation>
+    </message>
+    <message>
+        <source>the radio is connected but does not give its frequency: choose the band.</source>
+        <translation>Das Funkgerät ist verbunden, meldet aber seine Frequenz nicht: Wählen Sie das Band.</translation>
+    </message>
+    <message>
+        <source>the radio is not connected</source>
+        <translation>Funkgerät nicht verbunden</translation>
+    </message>
+    <message>
+        <source>The radio is not answering: this is the last frequency used. Check it before sending.</source>
+        <translation>Das Funkgerät antwortet nicht: Dies ist die zuletzt verwendete Frequenz. Prüfen Sie sie, bevor Sie den Spot senden.</translation>
+    </message>
+    <message>
+        <source>The radio stays in USB and does not accept DATA: transmission stopped. If your radio has no DATA mode, choose USB in Settings, Radio, then press Enable Tx.</source>
+        <translation>Das Funkgerät bleibt in USB und akzeptiert DATA nicht: Sendung gestoppt. Hat Ihr Funkgerät keinen DATA-Modus, wählen Sie USB unter Einstellungen, Funkgerät, und drücken Sie dann Tx aktivieren.</translation>
+    </message>
+    <message>
+        <source>radio outside every band</source>
+        <translation>Funkgerät außerhalb aller Bänder</translation>
+    </message>
+    <message>
+        <source>The radio is on %1 MHz, outside every amateur band: transmission, Multi Answer and Hunt stopped. Go back to a band and turn them on again.</source>
+        <translation>Das Funkgerät steht auf %1 MHz, außerhalb aller Amateurfunkbänder: Sendung, Multi Answer und Jagd gestoppt. Gehen Sie auf ein Band zurück und schalten Sie sie wieder ein.</translation>
+    </message>
+    <message>
+        <source>FreqCal outside the amateur bands: transmission stopped. Multi Answer and Hunt stay as they are: choose a band, then press Enable Tx to go on.</source>
+        <translation>FreqCal außerhalb der Amateurfunkbänder: Sendung gestoppt. Multi Answer und Jagd bleiben, wie sie sind: Wählen Sie ein Band und drücken Sie dann Tx aktivieren, um fortzufahren.</translation>
+    </message>
+    <message>
+        <source>Switch to JTTY mode: free typing from the keyboard, as in RTTY</source>
+        <translation>In den JTTY-Modus wechseln: freies Schreiben über die Tastatur, wie in RTTY</translation>
+    </message>
+    <message>
+        <source>Status and receive options cards in a separate window</source>
+        <translation>Karten Status und Empfangsoptionen in einem eigenen Fenster</translation>
+    </message>
+    <message>
+        <source>The Mac is short of memory: %1</source>
+        <translation>Der Mac hat wenig Speicher: %1</translation>
+    </message>
+    <message>
+        <source>The decoder did not start after %1 attempts.</source>
+        <translation>Der Decoder ist nach %1 Versuchen nicht gestartet.</translation>
+    </message>
+    <message>
+        <source>Tx not started: at %1 s there is no time left in this period; the whole message goes out in the next Tx period</source>
+        <translation>TX nicht gestartet: Bei %1 s bleibt in dieser Periode keine Zeit mehr; die ganze Nachricht geht in der nächsten TX-Periode raus</translation>
+    </message>
+    <message>
+        <source>Tx started late, %1 s into the period: this round will hardly be decoded, the whole message goes out in the next Tx period</source>
+        <translation>TX spät gestartet, %1 s nach Periodenbeginn: Dieser Durchgang wird kaum dekodiert, die ganze Nachricht geht in der nächsten TX-Periode raus</translation>
+    </message>
+    <message>
+        <source>The station chosen transmits in this same period: Tx stops now, &quot;%1&quot; goes out in the next Tx period</source>
+        <translation>Die gewählte Station sendet in derselben Periode: TX stoppt jetzt, «%1» geht in der nächsten TX-Periode raus</translation>
+    </message>
+    <message>
+        <source>Tx changed on air: now sending &quot;%1&quot;. Too late in this period to be decoded: the whole message goes out in the next Tx period</source>
+        <translation>TX während des Sendens geändert: Jetzt wird «%1» gesendet. In dieser Periode zu spät zum Dekodieren: Die ganze Nachricht geht in der nächsten TX-Periode raus</translation>
+    </message>
+    <message>
+        <source>Tx changed on air: now sending &quot;%1&quot;</source>
+        <translation>TX während des Sendens geändert: Jetzt wird «%1» gesendet</translation>
+    </message>
+    <message>
+        <source>Receive audio is silent</source>
+        <translation>Empfangsaudio ist stumm</translation>
+    </message>
+    <message>
+        <source>Audio arrives from %1, but it has been silent for %2 s and nothing can be decoded. Check the radio (on, squelch open), the cable, the input (the right one, not muted), and that Vol RX and AGC are not at minimum.</source>
+        <translation>Audio kommt an (Quelle: %1), ist aber seit %2 s stumm: Es kann nichts dekodiert werden. Prüfen Sie das Funkgerät (eingeschaltet, Squelch offen), das Kabel, den Eingang (den richtigen, nicht stummgeschaltet) und dass Vol RX und AGC nicht auf Minimum stehen.</translation>
+    </message>
+    <message>
+        <source>Also check the system settings, Privacy › Microphone: programs must be allowed to use it.</source>
+        <translation>Prüfen Sie auch die Systemeinstellungen, Datenschutz › Mikrofon: Programme müssen es verwenden dürfen.</translation>
+    </message>
+    <message>
+        <source>A QSO import is already running: wait for it to finish</source>
+        <translation>Ein QSO-Import läuft bereits: Warten Sie, bis er fertig ist</translation>
+    </message>
+    <message>
+        <source>A QSO is in progress or TX is enabled.
+
+The import runs in the background and does not stop decoding or TX, but on a slow PC it can take a while. Import now?</source>
+        <translation>Ein QSO läuft oder TX ist aktiviert.
+
+Der Import läuft im Hintergrund und stoppt weder Dekodierung noch TX, kann aber auf einem langsamen PC eine Weile dauern. Jetzt importieren?</translation>
+    </message>
+    <message>
+        <source>Importing QSOs from %1…</source>
+        <translation>QSOs werden aus %1 importiert…</translation>
+    </message>
+    <message>
+        <source>Run: macros for calling CQ and working the stations that answer (F1-F8, Shift+F1-F8).</source>
+        <translation>Run: Makros zum CQ-Rufen und Arbeiten der antwortenden Stationen (F1-F8, Umschalt+F1-F8).</translation>
+    </message>
+    <message>
+        <source>Run</source>
+        <translation>Run</translation>
+    </message>
+    <message>
+        <source>Search and Pounce: macros for answering a station that is calling CQ.</source>
+        <translation>Search and Pounce: Makros zum Antworten auf eine CQ rufende Station.</translation>
+    </message>
+    <message>
+        <source>S&amp;&amp;P</source>
+        <translation>S&amp;&amp;P</translation>
+    </message>
+    <message>
+        <source>Chat: macros for an ordinary conversation. Optionally puts your call in front of a message that does not contain it.</source>
+        <translation>Chat: Makros für eine normale Unterhaltung. Auf Wunsch wird Ihr Rufzeichen vor eine Nachricht gesetzt, die es nicht enthält.</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <source>Chat style only: a message that does not contain your call gets &quot;YOURCALL: &quot; put in front of it, so whoever reads it knows who is sending.</source>
+        <translation>Nur im Chat-Stil: Vor eine Nachricht ohne Ihr Rufzeichen wird «YOURCALL: » gesetzt, damit der Leser weiß, wer sendet.</translation>
+    </message>
+    <message>
+        <source>MyCall: prefix</source>
+        <translation>MyCall-Präfix</translation>
+    </message>
+    <message>
+        <source>Installed with the .deb package: updates arrive from your distribution&apos;s update manager (Update Manager, Software Updater or «sudo apt update &amp;&amp; sudo apt upgrade») once the NBMODES repository has been added, see the manual</source>
+        <translation>Mit dem .deb-Paket installiert: Updates kommen über die Aktualisierungsverwaltung Ihrer Distribution (Update Manager, Software Updater oder «sudo apt update &amp;&amp; sudo apt upgrade»), sobald das NBMODES-Repository hinzugefügt wurde, siehe Handbuch</translation>
+    </message>
+    <message>
+        <source>Installed with the Arch package: updates arrive with «sudo pacman -Syu» (or Pamac) once the NBMODES repository has been added, see the manual</source>
+        <translation>Mit dem Arch-Paket installiert: Updates kommen mit «sudo pacman -Syu» (oder Pamac), sobald das NBMODES-Repository hinzugefügt wurde, siehe Handbuch</translation>
+    </message>
+    <message>
+        <source>AppImage: update it with AppImageUpdate or Gear Lever</source>
+        <translation>AppImage: mit AppImageUpdate oder Gear Lever aktualisieren</translation>
+    </message>
+    <message>
+        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
+        <translation>Auch Maus und Tastatur müssen ruhen: NBMODES warnt Sie eine Minute vor dem Neustart.</translation>
+    </message>
+    <message>
+        <source>In one minute NBMODES closes and restarts by itself with version %1. Move the mouse to postpone.</source>
+        <translation>In einer Minute schließt sich NBMODES und startet selbst mit Version %1 neu. Bewegen Sie die Maus zum Verschieben.</translation>
+    </message>
+    <message>
+        <source>Version %1 ready: waiting until MAP65 and QMAP are closed</source>
+        <translation>Version %1 bereit: Es wird gewartet, bis MAP65 und QMAP geschlossen sind</translation>
+    </message>
+    <message>
+        <source>The QSO import from %1 was interrupted because NBMODES closed.
+
+Nothing was written to the log: please run the import again.</source>
+        <translation>Der QSO-Import aus %1 wurde unterbrochen, weil NBMODES geschlossen wurde.
+
+Ins Log wurde nichts geschrieben: Bitte den Import erneut ausführen.</translation>
+    </message>
+    <message>
+        <source>On 70 cm the default is 60 K, on 23 cm 40 K.</source>
+        <translation>Auf 70 cm ist der Standardwert 60 K, auf 23 cm 40 K.</translation>
+    </message>
+    <message>
+        <source>
+Full duplex: reception and decoding go on while transmitting</source>
+        <translation>
+Vollduplex: Empfang und Dekodierung laufen beim Senden weiter</translation>
+    </message>
+    <message>
+        <source>Next pass %1-%2 UTC, up to %3°.</source>
+        <translation>Nächster Überflug %1-%2 UTC, bis %3°.</translation>
+    </message>
+    <message>
+        <source>No pass in the next two days.</source>
+        <translation>Kein Überflug in den nächsten zwei Tagen.</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon</source>
+        <translation>RS-44 unter dem Horizont</translation>
+    </message>
+    <message>
+        <source>Nobody would receive you: CQ, Multi Answer and Hunt are stopped. Turn them on again when the satellite rises. %1</source>
+        <translation>Niemand würde Sie empfangen: CQ, Multi Answer und Jagd sind gestoppt. Schalten Sie sie wieder ein, wenn der Satellit aufgeht. %1</translation>
+    </message>
+    <message>
+        <source>You are transmitting, but nobody will receive you through the satellite. %1</source>
+        <translation>Sie senden, aber über den Satelliten wird Sie niemand empfangen. %1</translation>
+    </message>
+    <message>
+        <source>RS-44: transmission refused</source>
+        <translation>RS-44: Sendung abgelehnt</translation>
+    </message>
+    <message>
+        <source>With the Doppler correction your signal would leave the uplink of the satellite (145.935-145.995 MHz). Use a TX audio frequency between %1 and %2 Hz, or move the RX dial.</source>
+        <translation>Mit der Doppler-Korrektur würde Ihr Signal den Uplink des Satelliten (145,935-145,995 MHz) verlassen. Verwenden Sie eine TX-Audiofrequenz zwischen %1 und %2 Hz oder verstellen Sie den RX-Dial.</translation>
+    </message>
+    <message>
+        <source>no orbital data</source>
+        <translation>keine Bahndaten</translation>
+    </message>
+    <message>
+        <source>orbital data of today</source>
+        <translation>Bahndaten von heute</translation>
+    </message>
+    <message>
+        <source>orbital data 1 day old</source>
+        <translation>Bahndaten 1 Tag alt</translation>
+    </message>
+    <message>
+        <source>orbital data %1 days old</source>
+        <translation>Bahndaten %1 Tage alt</translation>
+    </message>
+    <message>
+        <source>Click for the passes and the orbital data</source>
+        <translation>Klick für Überflüge und Bahndaten</translation>
+    </message>
+    <message>
+        <source>RS-44 · no Doppler</source>
+        <translation>RS-44 · kein Doppler</translation>
+    </message>
+    <message>
+        <source>write your locator in Settings › General</source>
+        <translation>Locator unter Einstellungen › Allgemein eintragen</translation>
+    </message>
+    <message>
+        <source>asking for the orbital data…</source>
+        <translation>Bahndaten werden abgefragt…</translation>
+    </message>
+    <message>
+        <source>orbital data missing, click here</source>
+        <translation>Bahndaten fehlen, hier klicken</translation>
+    </message>
+    <message>
+        <source>RS-44: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>RS-44: Elevation %1°, Azimut %2°, Entfernung %3 km</translation>
+    </message>
+    <message>
+        <source>Doppler applied: RX %1 Hz, TX %2 Hz</source>
+        <translation>Doppler angewendet: RX %1 Hz, TX %2 Hz</translation>
+    </message>
+    <message>
+        <source>This pass ends at %1 UTC, up to %2° at %3</source>
+        <translation>Dieser Überflug endet um %1 UTC, bis %2° um %3</translation>
+    </message>
+    <message>
+        <source>Your locator has only 4 characters: with 6 the Doppler is more accurate</source>
+        <translation>Ihr Locator hat nur 4 Zeichen: Mit 6 ist der Doppler genauer</translation>
+    </message>
+    <message>
+        <source>Full duplex: reception and decoding go on while transmitting</source>
+        <translation>Vollduplex: Empfang und Dekodierung laufen beim Senden weiter</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon, no pass in the next two days</source>
+        <translation>RS-44 unter dem Horizont, kein Überflug in den nächsten zwei Tagen</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · next pass %1-%2 UTC, up to %3°, from azimuth %4°</source>
+        <translation>RS-44 unter dem Horizont · nächster Überflug %1-%2 UTC, bis %3°, ab Azimut %4°</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · next pass %1-%2 UTC, up to %3°</source>
+        <translation>RS-44 unter dem Horizont · nächster Überflug %1-%2 UTC, bis %3°</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · %1-%2 UTC, %3°</source>
+        <translation>RS-44 unter dem Horizont · %1-%2 UTC, %3°</translation>
+    </message>
+    <message>
+        <source>RS-44 at %1 UTC, %2°</source>
+        <translation>RS-44 um %1 UTC, %2°</translation>
+    </message>
+    <message>
+        <source>until %1 UTC</source>
+        <translation>bis %1 UTC</translation>
+    </message>
+    <message>
+        <source>up to %1°</source>
+        <translation>max. %1°</translation>
+    </message>
+    <message>
+        <source>set TX %1</source>
+        <translation>TX %1 einstellen</translation>
+    </message>
+    <message>
+        <source>set RX %1</source>
+        <translation>RX %1 einstellen</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite</source>
+        <translation>Satellit RS-44</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite…</source>
+        <translation>Satellit RS-44…</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite in FT4: receive on 435.612 MHz in USB, transmit on 145.993 MHz in LSB, with the Doppler correction</source>
+        <translation>Satellit RS-44 in FT4: Empfang auf 435,612 MHz in USB, Senden auf 145,993 MHz in LSB, mit Doppler-Korrektur</translation>
+    </message>
+    <message>
+        <source>Max elevation</source>
+        <translation>Maximale Elevation</translation>
+    </message>
+    <message>
+        <source>Paste…</source>
+        <translation>Einfügen…</translation>
+    </message>
+    <message>
+        <source>The SDR if it covers 435 MHz, otherwise the radio</source>
+        <translation>Der SDR, wenn er 435 MHz abdeckt, sonst das Funkgerät</translation>
+    </message>
+    <message>
+        <source>The SDR, with the 70 cm antenna straight on it (no converter)</source>
+        <translation>Der SDR, mit der 70-cm-Antenne direkt daran (ohne Konverter)</translation>
+    </message>
+    <message>
+        <source>The radio</source>
+        <translation>Das Funkgerät</translation>
+    </message>
+    <message>
+        <source>RS-44 is received by</source>
+        <translation>RS-44 wird empfangen von</translation>
+    </message>
+    <message>
+        <source>Leave RS-44</source>
+        <translation>RS-44 verlassen</translation>
+    </message>
+    <message>
+        <source>435.610-435.670 MHz goes back to being an ordinary 70 cm frequency. The RS-44 band button turns it on again</source>
+        <translation>435,610-435,670 MHz ist wieder eine normale 70-cm-Frequenz. Die Bandtaste RS-44 schaltet es wieder ein</translation>
+    </message>
+    <message>
+        <source>Without orbital data there is no Doppler correction and no pass list.</source>
+        <translation>Ohne Bahndaten gibt es weder Doppler-Korrektur noch Überflugliste.</translation>
+    </message>
+    <message>
+        <source>Write your locator in Settings › General: without it there is no Doppler correction.</source>
+        <translation>Tragen Sie Ihren Locator unter Einstellungen › Allgemein ein: Ohne ihn gibt es keine Doppler-Korrektur.</translation>
+    </message>
+    <message>
+        <source>Above the horizon: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>Über dem Horizont: Elevation %1°, Azimut %2°, Entfernung %3 km</translation>
+    </message>
+    <message>
+        <source>Below the horizon: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>Unter dem Horizont: Elevation %1°, Azimut %2°, Entfernung %3 km</translation>
+    </message>
+    <message>
+        <source>The CAT of this radio cannot set the mode of the transmit VFO: put it in LSB by hand and choose Settings › Radio › Mode “None”</source>
+        <translation>Das CAT dieses Funkgeräts kann den Modus des Sende-VFO nicht einstellen: Stellen Sie ihn von Hand auf LSB und wählen Sie Einstellungen › Funkgerät › Modus «Keine»</translation>
+    </message>
+    <message>
+        <source>pasted by hand</source>
+        <translation>von Hand eingefügt</translation>
+    </message>
+    <message>
+        <source>The last update did not succeed</source>
+        <translation>Die letzte Aktualisierung ist fehlgeschlagen</translation>
+    </message>
+    <message>
+        <source>They come from CelesTrak (or AMSAT), at most once a day and only with RS-44 chosen. Without the Internet the last ones are used.</source>
+        <translation>Sie kommen von CelesTrak (oder AMSAT), höchstens einmal am Tag und nur, wenn RS-44 gewählt ist. Ohne Internet werden die letzten verwendet.</translation>
+    </message>
+    <message>
+        <source>Paste the orbital data</source>
+        <translation>Bahndaten einfügen</translation>
+    </message>
+    <message>
+        <source>The two lines of RS-44 (satellite 44909), with or without the name above:</source>
+        <translation>Die zwei Zeilen von RS-44 (Satellit 44909), mit oder ohne Namen darüber:</translation>
+    </message>
+    <message>
+        <source>Orbital data not accepted</source>
+        <translation>Bahndaten nicht akzeptiert</translation>
+    </message>
+    <message>
+        <source>The text pasted does not hold the two lines of RS-44 (satellite 44909).</source>
+        <translation>Der eingefügte Text enthält nicht die zwei Zeilen von RS-44 (Satellit 44909).</translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation>Ende</translation>
+    </message>
+    <message>
+        <source>full duplex</source>
+        <translation>Vollduplex</translation>
+    </message>
+    <message>
+        <source>my echo %1 Hz</source>
+        <translation>mein Echo %1 Hz</translation>
+    </message>
+    <message>
+        <source>my echo</source>
+        <translation>mein Echo</translation>
+    </message>
+    <message>
+        <source>Receiving from the SDR</source>
+        <translation>Empfang vom SDR</translation>
+    </message>
+    <message>
+        <source>The SDR does not cover this band: receiving from the radio</source>
+        <translation>Der SDR deckt dieses Band nicht ab: Empfang vom Funkgerät</translation>
+    </message>
+    <message>
+        <source>
+The SDR receives: the radio stays on the uplink</source>
+        <translation>
+Der SDR empfängt: Das Funkgerät bleibt auf der Uplink-Frequenz</translation>
+    </message>
+    <message>
+        <source>Waterfall lines and time</source>
+        <translation>Wasserfall: Linien und Zeit</translation>
+    </message>
+    <message>
+        <source>multiple FTOL: narrow windows on Pile-up and RX</source>
+        <translation>Mehrfach-FTOL: schmale Fenster auf Pile-up und RX</translation>
+    </message>
+    <message>
+        <source>Q65 multiple FTOL (narrow windows)</source>
+        <translation>Q65 Mehrfach-FTOL (schmale Fenster)</translation>
+    </message>
+    <message>
+        <source>Decoders</source>
+        <translation>Decoder</translation>
+    </message>
+    <message>
+        <source>Rx Frequency too</source>
+        <translation>auch Rx-Frequenz</translation>
+    </message>
+    <message>
+        <source>The lines hidden in Band Activity by these filters, by CQ/73 or by the Hide choices disappear from Rx Frequency too. Lines for you and for the current DX stay.
+Off: Rx Frequency also shows stations hidden in Band Activity, so you can see who is calling on top of the DX.
+Keywords work in both windows even when this is off, except for the lines for you and for the current DX.</source>
+        <translation>Die von diesen Filtern, von CQ/73 oder den Ausblenden-Optionen in Bandaktivität ausgeblendeten Zeilen verschwinden auch aus Rx-Frequenz. Zeilen für Sie und für den aktuellen DX bleiben.
+Aus: Rx-Frequenz zeigt auch in Bandaktivität ausgeblendete Stationen, damit Sie sehen, wer über den DX ruft.
+Stichwörter wirken in beiden Fenstern auch bei ausgeschalteter Option, außer für die Zeilen für Sie und für den aktuellen DX.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce, Best S+P and Hunt W&amp;P+ do not call the stations hidden by these filters (countries, grids, continents, only new).
+Off: they can also call stations you do not see in Band Activity.
+Stations calling you, the current DX, the hunt queue, the automatic call of the Wanted, the call lock and the «always pass» words do not change.</source>
+        <translation>Wait and Pounce, Best S+P und Jagd W&amp;P+ rufen die von diesen Filtern ausgeblendeten Stationen nicht an (Länder, Locator, Kontinente, nur neue).
+Aus: Sie können auch Stationen anrufen, die Sie in Bandaktivität nicht sehen.
+Stationen, die Sie rufen, der aktuelle DX, die Jagd-Warteschlange, der automatische Anruf der Gesuchten, die Rufzeichensperre und die Wörter «immer durchlassen» ändern sich nicht.</translation>
+    </message>
+    <message>
+        <source>%1; yellow underlines only from PSK Reporter</source>
+        <translation>%1; gelbe Unterstreichungen nur von PSK Reporter</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>Nach zwei Fehlversuchen auf dem ersten Server wird der Ersatzserver verwendet. Der erste wird alle 15 Minuten erneut versucht, nie beim Senden.</translation>
+    </message>
+    <message>
+        <source>paused below 144 MHz</source>
+        <translation>Pause unter 144 MHz</translation>
+    </message>
+    <message>
+        <source>paused on QO-100</source>
+        <translation>Pause auf QO-100</translation>
+    </message>
+    <message>
+        <source>Paused: on this band the aircraft calculation is not needed. It starts again by itself from 144 MHz up.</source>
+        <translation>Pause: Auf diesem Band wird die Flugzeugberechnung nicht gebraucht. Ab 144 MHz läuft sie von selbst wieder.</translation>
+    </message>
+    <message>
+        <source>Paused: on QO-100 the aircraft calculation is not needed. It starts again by itself on the other bands from 144 MHz up.</source>
+        <translation>Pause: Auf QO-100 wird die Flugzeugberechnung nicht gebraucht. Auf den anderen Bändern ab 144 MHz läuft sie von selbst wieder.</translation>
+    </message>
+    <message>
+        <source>The aircraft calculation works from 144 MHz up and not on QO-100: on this band there are no windows to send.</source>
+        <translation>Die Flugzeugberechnung arbeitet ab 144 MHz und nicht auf QO-100: Auf diesem Band gibt es keine Fenster zu senden.</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>MAP65 / QMAP vom SDR…</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP…</source>
+        <translation>MAP65 / QMAP…</translation>
+    </message>
+    <message>
+        <source>Confirms this window and opens the one that sends the I/Q to MAP65 and QMAP</source>
+        <translation>Bestätigt dieses Fenster und öffnet das, das die I/Q an MAP65 und QMAP sendet</translation>
+    </message>
+    <message>
+        <source>I/Q output</source>
+        <translation>I/Q-Ausgabe</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: a fault or standby had stopped it</source>
+        <translation>TX bleibt aus, bis Sie Tx aktivieren drücken: Eine Störung oder der Standby hatte sie gestoppt</translation>
+    </message>
+    <message>
+        <source>QSO with %1 logged in the Multi Answer file (%2 %3)</source>
+        <translation>QSO mit %1 in der Multi-Answer-Datei geloggt (%2 %3)</translation>
+    </message>
+    <message>
+        <source>Multi Answer log</source>
+        <translation>Multi-Answer-Log</translation>
+    </message>
+    <message>
+        <source>Multi Answer session ended: %1 QSOs are in the separate ADIF file
+%2
+
+They are not in the main log: import the file into your logging program when you want.</source>
+        <translation>Multi-Answer-Sitzung beendet: %1 QSOs stehen in der separaten ADIF-Datei
+%2
+
+Sie sind nicht im Hauptlog: Importieren Sie die Datei bei Bedarf in Ihr Logprogramm.</translation>
+    </message>
+    <message>
+        <source>The decoder did not start: new attempt in %1 s</source>
+        <translation>Der Decoder ist nicht gestartet: neuer Versuch in %1 s</translation>
+    </message>
+    <message>
+        <source>ALLCALL7.TXT not found or damaged: FT8 decodes without the callsign filter. Reinstall NBMODES.</source>
+        <translation>ALLCALL7.TXT fehlt oder ist beschädigt: FT8 dekodiert ohne Rufzeichenfilter. Installieren Sie NBMODES neu.</translation>
+    </message>
+    <message>
+        <source>The decoder could not be restarted (its shared memory could not be prepared). NBMODES will close: start it again and use Report a problem.</source>
+        <translation>Der Decoder konnte nicht neu gestartet werden (sein gemeinsamer Speicher ließ sich nicht vorbereiten). NBMODES wird geschlossen: Starten Sie es erneut und nutzen Sie «Problem melden».</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked. Click to see which file and what to do.</source>
+        <translation>Eine Decoderdatei fehlt oder ist blockiert. Klicken, um zu sehen, welche Datei und was zu tun ist.</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Quit NBMODES and install it again: open the downloaded .dmg, drag NBMODES to the Applications folder and choose Replace, then start it from there. Your settings and your log stay.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES kann den Decoder nicht starten, weil diese Datei fehlt oder blockiert ist:
+
+%1
+
+Beenden Sie NBMODES und installieren Sie es neu: Öffnen Sie die heruntergeladene .dmg, ziehen Sie NBMODES in den Ordner Programme, wählen Sie Ersetzen und starten Sie es von dort. Einstellungen und Log bleiben erhalten.
+
+Solange die Datei fehlt, startet die Dekodierung nicht.</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Install NBMODES again: download the package, or use the reinstall command of your package manager (with apt: sudo apt install --reinstall nbmodes-ic8tem). Your settings and your log stay.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES kann den Decoder nicht starten, weil diese Datei fehlt oder blockiert ist:
+
+%1
+
+Installieren Sie NBMODES neu: Laden Sie das Paket herunter oder verwenden Sie den Neuinstallationsbefehl Ihres Paketmanagers (mit apt: sudo apt install --reinstall nbmodes-ic8tem). Einstellungen und Log bleiben erhalten.
+
+Solange die Datei fehlt, startet die Dekodierung nicht.</translation>
+    </message>
+    <message>
+        <source>silent: radio off, wrong or muted input?</source>
+        <translation>stumm: Funkgerät aus, falscher oder stummer Eingang?</translation>
+    </message>
+    <message>
+        <source>Skip Tx1: QSOs start with the report</source>
+        <translation>Tx1 überspringen: QSOs beginnen mit dem Rapport</translation>
+    </message>
+    <message>
+        <source>skipped</source>
+        <translation>übersprungen</translation>
+    </message>
+    <message>
+        <source>NBMODES manual (Alt: transmit Tx6)</source>
+        <translation>NBMODES-Handbuch (Alt: Tx6 senden)</translation>
+    </message>
+    <message>
+        <source>These files cannot be read: their QSOs are missing from the ADIF extract.
+%1</source>
+        <translation>Diese Dateien können nicht gelesen werden: Ihre QSOs fehlen im ADIF-Auszug.
+%1</translation>
+    </message>
+    <message>
+        <source>DXCC, zones, distance and QSOs in the log of the DX call (new in bold), and QRZ.com or HamQTH data</source>
+        <translation>DXCC, Zonen, Entfernung und QSOs im Log zum DX-Rufzeichen (Neues fett) sowie Daten von QRZ.com oder HamQTH</translation>
+    </message>
+    <message>
+        <source>JT65: maximum decodes per period</source>
+        <translation>JT65: maximale Dekodierungen pro Periode</translation>
+    </message>
+    <message>
+        <source>Log QSO: the confirmed QSO with %1 is already in the log. Press again to log it anyway</source>
+        <translation>QSO loggen: Das bestätigte QSO mit %1 steht schon im Log. Erneut drücken, um es trotzdem zu loggen</translation>
+    </message>
+    <message>
+        <source>Transmission has been stopped: check that the radio is back in receive, then press Enable Tx when it answers.</source>
+        <translation>Die Sendung wurde gestoppt: Prüfen Sie, ob das Funkgerät wieder auf Empfang ist, und drücken Sie Tx aktivieren, wenn es antwortet.</translation>
+    </message>
+    <message>
+        <source>Transmission stopped: no output sound card is chosen. Choose it in Settings › Audio, then press Enable Tx.</source>
+        <translation>Sendung gestoppt: Keine Ausgabe-Soundkarte gewählt. Wählen Sie sie unter Einstellungen › Audio und drücken Sie dann Tx aktivieren.</translation>
+    </message>
+    <message>
+        <source>Transmission stopped: the output sound card &quot;%1&quot; is not there. Connect it again, then press Enable Tx.</source>
+        <translation>Sendung gestoppt: Die Ausgabe-Soundkarte «%1» ist nicht vorhanden. Schließen Sie sie wieder an und drücken Sie dann Tx aktivieren.</translation>
+    </message>
+    <message>
+        <source>TX not started: the radio does not answer.</source>
+        <translation>TX nicht gestartet: Das Funkgerät antwortet nicht.</translation>
+    </message>
+    <message>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;. Its ADIF line is in the verbose log, to add it by hand.</source>
+        <translation>Das QSO mit %1 ist NICHT im Log: Schreiben in «%2» nicht möglich. Seine ADIF-Zeile steht im ausführlichen Log, zum Nachtragen von Hand.</translation>
+    </message>
+    <message>
+        <source>The output sound card stopped during the transmission: transmission stopped. Check its cable, then press Enable Tx.</source>
+        <translation>Die Ausgabe-Soundkarte ist während der Sendung ausgefallen: Sendung gestoppt. Prüfen Sie ihr Kabel und drücken Sie dann Tx aktivieren.</translation>
+    </message>
+    <message>
+        <source>ADIF of another program…</source>
+        <translation>ADIF eines anderen Programms…</translation>
+    </message>
+    <message>
+        <source>ADIF of another program</source>
+        <translation>ADIF eines anderen Programms</translation>
+    </message>
+    <message>
+        <source>%1 is no longer there. The QSOs already read still count.</source>
+        <translation>%1 ist nicht mehr vorhanden. Die bereits gelesenen QSOs zählen weiter.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read. NBMODES goes on with its own log and tries again by itself.</source>
+        <translation>%1 kann nicht gelesen werden. NBMODES arbeitet mit dem eigenen Log weiter und versucht es selbst erneut.</translation>
+    </message>
+    <message>
+        <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
+        <translation>%1 enthält kein lesbares Log. NBMODES arbeitet mit dem eigenen weiter.</translation>
+    </message>
+    <message>
+        <source>Use the ADIF of another program without copying it…</source>
+        <translation>ADIF eines anderen Programms verwenden, ohne es zu kopieren…</translation>
+    </message>
+    <message>
+        <source>WSJT-X, JTDX, MSHV or your station log: the file is only read</source>
+        <translation>WSJT-X, JTDX, MSHV oder Ihr Stationslog: Die Datei wird nur gelesen</translation>
+    </message>
+    <message>
+        <source>rigctld server: the new port takes effect at the next start</source>
+        <translation>rigctld-Server: Der neue Port gilt ab dem nächsten Start</translation>
+    </message>
+    <message>
+        <source>Now %1, set in Settings › Radio (off on bands with a transverter)</source>
+        <translation>Jetzt %1, eingestellt unter Einstellungen › Funkgerät (aus auf Bändern mit Transverter)</translation>
+    </message>
+    <message>
+        <source>Decodium engine (SuperLDPC)</source>
+        <translation>Decodium-Engine (SuperLDPC)</translation>
+    </message>
+    <message>
+        <source>Always</source>
+        <translation>Immer</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>Nie</translation>
+    </message>
+    <message>
+        <source>Always (off in this session: errors)</source>
+        <translation>Immer (in dieser Sitzung aus: Fehler)</translation>
+    </message>
+    <message>
+        <source>Automatic (off in this session: errors)</source>
+        <translation>Automatisch (in dieser Sitzung aus: Fehler)</translation>
+    </message>
+    <message>
+        <source>Automatic (off in this session: %1% more lines)</source>
+        <translation>Automatisch (in dieser Sitzung aus: %1% mehr Zeilen)</translation>
+    </message>
+    <message>
+        <source>Automatic (turns off below %1% more lines)</source>
+        <translation>Automatisch (schaltet unter %1% mehr Zeilen ab)</translation>
+    </message>
+    <message>
+        <source>Decodium needs Windows 10 or later.</source>
+        <translation>Decodium benötigt Windows 10 oder neuer.</translation>
+    </message>
+    <message>
+        <source>This package does not contain Decodium.</source>
+        <translation>Dieses Paket enthält Decodium nicht.</translation>
+    </message>
+    <message>
+        <source>For 1024x768 screens: Band Activity at full height with at least 39 lines, on the right RX frequency, DX call and locator, Tx1-Tx6 and the essential buttons. Spectrum, Multi Answer and the other commands are in the ☰ menu or in their own windows</source>
+        <translation>Für Bildschirme mit 1024x768: Bandaktivität in voller Höhe mit mindestens 39 Zeilen, rechts Rx-Frequenz, DX-Rufzeichen und Locator, Tx1-Tx6 und die wichtigsten Tasten. Spektrum, Multi Answer und die übrigen Befehle sind im Menü ☰ oder in eigenen Fenstern</translation>
+    </message>
+    <message>
+        <source>Tune, Decode, Erase, Hold Tx Freq and Generate standard messages</source>
+        <translation>Abstimmen, Dekodieren, Löschen, Tx-Frequenz halten und Std.-Nachrichten erzeugen</translation>
+    </message>
+    <message>
+        <source>DX</source>
+        <translation>DX</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -22386,6 +23634,10 @@ Rufzeichen, SNR in dB, Entfernung oder Land, vor wie vielen Minuten. ⧉ öffnet
         <source>Free split: the rig is only the PTT. Settings › Radio: Rig “None” and PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”. The program sends no TX frequency: tune the rig by hand so that it transmits on the uplink %1 MHz at the dial (rig dial = uplink minus the up-converter oscillator, e.g. 2400.040 − 1968 = 432.040 MHz). The frequency shown is the downlink: “OK and go to RX frequency” puts it on %2 MHz. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; transmission is refused only if the uplink falls outside the transponder.</source>
         <translation>Freier Split: das Funkgerät ist nur PTT. Einstellungen › Funkgerät: Funkgerät „Keine“ und PTT über DTR oder RTS am COM-Port des Funkgeräts (oder VOX), Split-Betrieb „Keine“. Das Programm sendet keine TX-Frequenz: das Funkgerät von Hand so abstimmen, dass es auf dem Uplink %1 MHz sendet (Frequenz am Funkgerät = Uplink minus Oszillator des Aufwärtsmischers, z. B. 2400.040 − 1968 = 432.040 MHz). Die angezeigte Frequenz ist der Downlink: „OK und zur RX-Frequenz wechseln“ stellt ihn auf %2 MHz. Das QSO wird auf dem Uplink geloggt (FREQ/BAND) mit dem Downlink in FREQ_RX/BAND_RX; das Senden wird nur abgelehnt, wenn der Uplink außerhalb des Transponders liegt.</translation>
     </message>
+    <message>
+        <source>JT65: maximum decodes per period</source>
+        <translation>JT65: maximale Dekodierungen pro Periode</translation>
+    </message>
 </context>
 <context>
     <name>NbmIc7300Checkup</name>
@@ -22732,6 +23984,14 @@ Rufzeichen, SNR in dB, Entfernung oder Land, vor wie vielen Minuten. ⧉ öffnet
         <source>(CQRLOG must be open, or export to ADIF and import the .adi instead.)</source>
         <translation>(CQRLOG muss geöffnet sein, oder nach ADIF exportieren und stattdessen die .adi importieren.)</translation>
     </message>
+    <message>
+        <source>Import stopped because NBMODES is closing: nothing was written.</source>
+        <translation>Import gestoppt, weil NBMODES geschlossen wird: Es wurde nichts geschrieben.</translation>
+    </message>
+    <message>
+        <source>The NBMODES log is in use by another program: nothing was written, try again.</source>
+        <translation>Das NBMODES-Log wird von einem anderen Programm verwendet: Es wurde nichts geschrieben, versuchen Sie es erneut.</translation>
+    </message>
 </context>
 <context>
     <name>NbmTheme</name>
@@ -22777,6 +24037,10 @@ Rufzeichen, SNR in dB, Entfernung oder Land, vor wie vielen Minuten. ⧉ öffnet
         <location filename="../Network/NetworkAccessManager.cpp" line="38"/>
         <source>Network SSL/TLS Errors</source>
         <translation>SSL/TLS-Netzwerkfehler</translation>
+    </message>
+    <message>
+        <source>This request was not made. After &quot;Ignore&quot; the next ones go through: if you asked for it yourself, repeat it.</source>
+        <translation>Diese Anfrage wurde nicht ausgeführt. Nach «Ignorieren» gehen die nächsten durch: Wenn Sie sie selbst ausgelöst haben, wiederholen Sie sie.</translation>
     </message>
 </context>
 <context>
@@ -23313,6 +24577,10 @@ Rufzeichen, SNR in dB, Entfernung oder Land, vor wie vielen Minuten. ⧉ öffnet
     <message>
         <source>DXCC not confirmed on LoTW</source>
         <translation>DXCC auf LoTW nicht bestätigt</translation>
+    </message>
+    <message>
+        <source>drawn by the CPU (Auto on macOS)</source>
+        <translation>von der CPU gezeichnet (Auto unter macOS)</translation>
     </message>
 </context>
 <context>
@@ -24603,6 +25871,14 @@ Beispiel: Funkgerät auf 144 MHz, um 10368 MHz anzuzeigen -&gt; Offset -10224 MH
         <source>TCI WebSocket send progress; no radio DAC or RF playback confirmation</source>
         <translation>TCI-WebSocket-Sendefortschritt; keine Bestätigung der Wiedergabe durch DAC oder HF des Funkgeräts</translation>
     </message>
+    <message>
+        <source>The TCI server at %1 accepts the connection and closes it at once: check the TCI port in ExpertSDR/Thetis, or whether another program is using it</source>
+        <translation>Der TCI-Server an %1 nimmt die Verbindung an und schließt sie sofort: Prüfen Sie den TCI-Port in ExpertSDR/Thetis oder ob ein anderes Programm ihn verwendet</translation>
+    </message>
+    <message>
+        <source>TCI: the SDR program could not be started (press Start/Power in ExpertSDR/Thetis)</source>
+        <translation>TCI: Das SDR-Programm konnte nicht gestartet werden (drücken Sie Start/Power in ExpertSDR/Thetis)</translation>
+    </message>
 </context>
 <context>
     <name>TransceiverBase</name>
@@ -24610,6 +25886,10 @@ Beispiel: Funkgerät auf 144 MHz, um 10368 MHz anzuzeigen -&gt; Offset -10224 MH
         <location filename="../Transceiver/TransceiverBase.cpp" line="14"/>
         <source>Unexpected rig error</source>
         <translation>Unerwarteter Funkgerätfehler</translation>
+    </message>
+    <message>
+        <source>satellite mode is on but there is no transmit frequency</source>
+        <translation>Satellitenmodus ist ein, aber es fehlt die Sendefrequenz</translation>
     </message>
 </context>
 <context>
@@ -25068,6 +26348,46 @@ Beispiel: Funkgerät auf 144 MHz, um 10368 MHz anzuzeigen -&gt; Offset -10224 MH
         <source>Scale spectrum by median value.</source>
         <translation>Spektrum auf den Medianwert skalieren.</translation>
     </message>
+    <message>
+        <source>JTTY: a click on a callsign label also sets the Tx frequency to that signal</source>
+        <translation>JTTY: Ein Klick auf das Rufzeichen-Etikett setzt auch die Tx-Frequenz auf dieses Signal</translation>
+    </message>
+    <message>
+        <source>Tx on call</source>
+        <translation>Tx aufs Rufzeichen</translation>
+    </message>
+    <message>
+        <source>Lines and time</source>
+        <translation>Linien und Zeit</translation>
+    </message>
+    <message>
+        <source>RX and TX lines on the waterfall, and where to write the time. Also with a right-click on this bar and in ☰ › View.</source>
+        <translation>RX- und TX-Linien im Wasserfall und wo die Zeit steht. Auch per Rechtsklick auf diese Leiste und unter ☰ › Ansicht.</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: full height</source>
+        <translation>RX- und TX-Linien: ganz</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: only at the top</source>
+        <translation>RX- und TX-Linien: nur oben</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: none, no labels either</source>
+        <translation>RX- und TX-Linien: keine, auch keine Etiketten</translation>
+    </message>
+    <message>
+        <source>Time: on the left</source>
+        <translation>Zeit: links</translation>
+    </message>
+    <message>
+        <source>Time: on the right</source>
+        <translation>Zeit: rechts</translation>
+    </message>
+    <message>
+        <source>Time: none</source>
+        <translation>Zeit: keine</translation>
+    </message>
 </context>
 <context>
     <name>WorkedBefore</name>
@@ -25267,6 +26587,14 @@ Beispiel: Funkgerät auf 144 MHz, um 10368 MHz anzuzeigen -&gt; Offset -10224 MH
         <location filename="../logbook/WorkedBefore.cpp" line="1583"/>
         <source>Loading history… Previous results remain in use until loading completes.</source>
         <translation>Verlauf wird geladen… Die bisherigen Ergebnisse bleiben bis zum Abschluss in Verwendung.</translation>
+    </message>
+    <message>
+        <source>Not enough memory to read the log: the contacts already loaded stay in use, new attempt in %1 min.</source>
+        <translation>Nicht genug Speicher zum Lesen des Logs: Die bereits geladenen Kontakte bleiben in Verwendung, neuer Versuch in %1 min.</translation>
+    </message>
+    <message>
+        <source>Not enough memory to read the log: new attempt in %1 min.</source>
+        <translation>Nicht genug Speicher zum Lesen des Logs: neuer Versuch in %1 min.</translation>
     </message>
 </context>
 <context>
@@ -28378,6 +29706,14 @@ Rechtsklick für Einfüge- und Löschoptionen.</translation>
         <source>Free text phrases (as today, menu of the Tx lines)</source>
         <translation>Freitext-Sätze (wie bisher, Menü der Tx-Zeilen)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Log the receive dial frequency (for example 144.174 MHz) instead of dial + TX audio frequency (144.176 MHz). The same value goes to the ADIF log, UDP and the online logs. Satellite and crossband QSOs keep their uplink and downlink frequencies.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Die Dial-Frequenz des Empfangs loggen (zum Beispiel 144,174 MHz) statt Dial + TX-Audiofrequenz (144,176 MHz). Derselbe Wert geht ins ADIF-Log, in UDP und in die Online-Logs. Satelliten- und Crossband-QSOs behalten ihre Uplink- und Downlink-Frequenzen.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Log the dial frequency (without audio)</source>
+        <translation>Dial-Frequenz loggen (ohne Audio)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -28566,6 +29902,42 @@ The damaged file is kept as:
 
 Die beschädigte Datei wurde aufbewahrt als:
 %1</translation>
+    </message>
+    <message>
+        <source>The decoder of the previous session is still running</source>
+        <translation>Der Decoder der vorigen Sitzung läuft noch</translation>
+    </message>
+    <message>
+        <source>NBMODES closed without stopping it. Wait a minute and start NBMODES again. If it happens again, restart the computer.</source>
+        <translation>NBMODES wurde geschlossen, ohne ihn zu stoppen. Warten Sie eine Minute und starten Sie NBMODES erneut. Wenn es wieder passiert, starten Sie den Computer neu.</translation>
+    </message>
+    <message>
+        <source>%1 is still closing: it may be saving its files or finishing a QSO import.</source>
+        <translation>%1 wird noch geschlossen: Vielleicht speichert es seine Dateien oder beendet einen QSO-Import.</translation>
+    </message>
+    <message>
+        <source>Wait a minute, then start it again. Closing it by force now could leave the log half written.</source>
+        <translation>Warten Sie eine Minute und starten Sie es dann erneut. Jetzt das Beenden zu erzwingen, könnte das Log halb geschrieben lassen.</translation>
+    </message>
+    <message>
+        <source>«Close the stuck copy and start normally» closes it and starts with your usual settings.</source>
+        <translation>«Hängende Kopie schließen und normal starten» schließt sie und startet mit Ihren gewohnten Einstellungen.</translation>
+    </message>
+    <message>
+        <source>The stuck copy could not be closed. Restart the computer, then start %1 again.</source>
+        <translation>Die hängende Kopie konnte nicht geschlossen werden. Starten Sie den Computer neu und dann %1 erneut.</translation>
+    </message>
+    <message>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, end %1 (process %2) in Task Manager and start %3 again.</source>
+        <translation>Wenn Sie das Fenster der bereits geöffneten Kopie nicht sehen, warten Sie eine Minute: Vielleicht startet sie noch. Erscheint nichts, schließen Sie diese Meldung, beenden Sie %1 (Prozess %2) im Task-Manager und starten Sie %3 erneut.</translation>
+    </message>
+    <message>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, press Option-Command-Esc, choose %1 in the list, click Force Quit and start it again.</source>
+        <translation>Wenn Sie das Fenster der bereits geöffneten Kopie nicht sehen, warten Sie eine Minute: Vielleicht startet sie noch. Erscheint nichts, schließen Sie diese Meldung, drücken Sie Option-Command-Esc, wählen Sie %1 in der Liste, klicken Sie auf Sofort beenden und starten Sie es erneut.</translation>
+    </message>
+    <message>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, close process %1 (system monitor, or kill -9 %1) and start %2 again.</source>
+        <translation>Wenn Sie das Fenster der bereits geöffneten Kopie nicht sehen, warten Sie eine Minute: Vielleicht startet sie noch. Erscheint nichts, schließen Sie diese Meldung, beenden Sie den Prozess %1 (Systemmonitor oder kill -9 %1) und starten Sie %2 erneut.</translation>
     </message>
 </context>
 <context>
@@ -28908,6 +30280,10 @@ Die beschädigte Datei wurde aufbewahrt als:
         <source>%1 callsigns — %2. The previous one is in CALL3.bak.</source>
         <translation>%1 Rufzeichen — %2. Die vorherige Datei liegt in CALL3.bak.</translation>
     </message>
+    <message>
+        <source>%1 cannot be read now, perhaps another program is using it. Nothing was changed: it will be tried again later.</source>
+        <translation>%1 kann jetzt nicht gelesen werden, vielleicht verwendet es ein anderes Programm. Es wurde nichts geändert: Es wird später erneut versucht.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::CallInfo</name>
@@ -29152,6 +30528,30 @@ Die beschädigte Datei wurde aufbewahrt als:
     <message>
         <source>(not sent: not logged in)</source>
         <translation>(nicht gesendet: nicht angemeldet)</translation>
+    </message>
+    <message>
+        <source>closed by the server</source>
+        <translation>vom Server geschlossen</translation>
+    </message>
+    <message>
+        <source>not answering</source>
+        <translation>antwortet nicht</translation>
+    </message>
+    <message>
+        <source>not answering (connected, but the server stays silent)</source>
+        <translation>antwortet nicht (verbunden, aber der Server schweigt)</translation>
+    </message>
+    <message>
+        <source>the server refuses the connection: try another cluster</source>
+        <translation>der Server verweigert die Verbindung: anderen Cluster versuchen</translation>
+    </message>
+    <message>
+        <source>connection lost: no data from the server</source>
+        <translation>Verbindung verloren: keine Daten vom Server</translation>
+    </message>
+    <message>
+        <source>%1 is not answering: using the backup server %2</source>
+        <translation>%1 antwortet nicht: Ersatzserver %2 wird verwendet</translation>
     </message>
 </context>
 <context>
@@ -31143,6 +32543,32 @@ Rot, wenn es kein gültiges Datum ist: dann wird nichts gefiltert</translation>
         <source>Last 4 passes of each station: +3 dB or more is rising, -3 dB or less is fading. Only inside the same group: «answer now» and QSOs half done still come first. Not with «order of arrival».</source>
         <translation>Letzte 4 Durchgänge jeder Station: +3 dB oder mehr ist steigend, -3 dB oder weniger ist fallend. Nur innerhalb derselben Gruppe: „jetzt antworten“ und halb fertige QSOs kommen weiterhin zuerst. Nicht mit „Reihenfolge des Eingangs“.</translation>
     </message>
+    <message>
+        <source>Multi Answer log</source>
+        <translation>Multi-Answer-Log</translation>
+    </message>
+    <message>
+        <source>Log Multi Answer QSOs automatically, without the Log QSO window</source>
+        <translation>Multi-Answer-QSOs automatisch loggen, ohne das Fenster QSO loggen</translation>
+    </message>
+    <message>
+        <source>Each QSO goes into the log when it ends (RR73/73), even with «Prompt me to log QSO» on. A QSO already logged in the last 10 minutes (same call, band and mode) is not logged twice.</source>
+        <translation>Jedes QSO kommt ins Log, wenn es endet (RR73/73), auch mit «Zum Loggen des QSO auffordern». Ein in den letzten 10 Minuten geloggtes QSO (gleiches Rufzeichen, Band und Modus) wird nicht doppelt geloggt.</translation>
+    </message>
+    <message>
+        <source>together with the main log</source>
+        <translation>zusammen mit dem Hauptlog</translation>
+    </message>
+    <message>
+        <source>separate ADIF file</source>
+        <translation>in einer separaten ADIF-Datei</translation>
+    </message>
+    <message>
+        <source>Together: Multi Answer QSOs go into the main log, UDP and the online logs as usual.
+Separate: they go only into an ADIF file of their own, one per Multi Answer session (folder MultiAnswer next to the log); not into the main log, UDP, N1MM, Club Log, QRZ, Cloudlog or eQSL. They still count as worked. When you switch Multi Answer off the program shows where the file is.</source>
+        <translation>Zusammen: Multi-Answer-QSOs gehen wie gewohnt ins Hauptlog, in UDP und in die Online-Logs.
+Getrennt: Sie gehen nur in eine eigene ADIF-Datei, eine pro Multi-Answer-Sitzung (Ordner MultiAnswer neben dem Log); nicht ins Hauptlog, UDP, N1MM, Club Log, QRZ, Cloudlog oder eQSL. Sie zählen trotzdem als gearbeitet. Beim Ausschalten von Multi Answer zeigt das Programm, wo die Datei liegt.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::NotifyPage</name>
@@ -32618,6 +34044,46 @@ Rot, wenn es kein gültiges Datum ist: dann wird nichts gefiltert</translation>
         <source>IC-7610: the I/Q is back.</source>
         <translation>IC-7610: das I/Q ist wieder da.</translation>
     </message>
+    <message>
+        <source>the ExtIO DLL is still busy: close the other source that uses it, or restart NBMODES</source>
+        <translation>die ExtIO-DLL ist noch belegt: die andere Quelle schließen, die sie nutzt, oder NBMODES neu starten</translation>
+    </message>
+    <message>
+        <source>the receiver does not answer: close the other programs that use it, or restart NBMODES</source>
+        <translation>der Empfänger antwortet nicht: die anderen Programme schließen, die ihn nutzen, oder NBMODES neu starten</translation>
+    </message>
+    <message>
+        <source>the ExtIO DLL does not answer (%1)</source>
+        <translation>die ExtIO-DLL antwortet nicht (%1)</translation>
+    </message>
+    <message>
+        <source>the 32-bit bridge for ExtIO DLLs is from another NBMODES version: install NBMODES again</source>
+        <translation>die 32-Bit-Brücke für ExtIO-DLLs stammt aus einer anderen NBMODES-Version: NBMODES neu installieren</translation>
+    </message>
+    <message>
+        <source>another DLL that it needs is missing (often the Visual C++ runtime)</source>
+        <translation>eine benötigte weitere DLL fehlt (oft die Visual-C++-Laufzeit)</translation>
+    </message>
+    <message>
+        <source>the ExtIO DLL stopped the I/Q stream: start it again from its window, or reopen the SDR source</source>
+        <translation>die ExtIO-DLL hat den I/Q-Datenstrom gestoppt: in ihrem Fenster neu starten oder die SDR-Quelle neu öffnen</translation>
+    </message>
+    <message>
+        <source>the SDRplay receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>der SDRplay-Empfänger wurde abgezogen oder hat angehalten: USB-Kabel prüfen, dann die SDR-Quelle neu öffnen</translation>
+    </message>
+    <message>
+        <source>the 32-bit bridge for ExtIO DLLs is missing (%1): install NBMODES again</source>
+        <translation>die 32-Bit-Brücke für ExtIO-DLLs fehlt (%1): NBMODES neu installieren</translation>
+    </message>
+    <message>
+        <source>the 32-bit bridge for ExtIO DLLs did not start: %1</source>
+        <translation>die 32-Bit-Brücke für ExtIO-DLLs ist nicht gestartet: %1</translation>
+    </message>
+    <message>
+        <source>the ExtIO DLL stopped working (error 0x%1): reopen the SDR source to try again</source>
+        <translation>die ExtIO-DLL funktioniert nicht mehr (Fehler 0x%1): SDR-Quelle neu öffnen</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -33787,6 +35253,22 @@ Datei › Einstellungen › Frequenzen (hier klicken zum Öffnen).</translation>
         <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
         <translation>Beim IC-7610 ist die Mitte das Main-Band des Funkgeräts und die Abtastrate ist fest: das Funkgerät in die Nähe der Kanäle abstimmen oder sie aus der Liste entfernen.</translation>
     </message>
+    <message>
+        <source>Source: %1</source>
+        <translation>Quelle: %1</translation>
+    </message>
+    <message>
+        <source>FT2 calling frequencies (dial, USB). No IARU band plan lists them yet: they are the defaults of Decodium (IU8LMC) and MSHV (LZ2HV). 40 m has two in use, 7.052 and 7.062</source>
+        <translation>FT2-Anruffrequenzen (Dial, USB). Noch kein IARU-Bandplan führt sie auf: Es sind die Standardwerte von Decodium (IU8LMC) und MSHV (LZ2HV). Auf 40 m sind zwei in Gebrauch, 7,052 und 7,062</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Hinzufügen</translation>
+    </message>
+    <message>
+        <source>Adds the chosen FT2 frequency to the list, with the FT2 mode; then press Apply</source>
+        <translation>Fügt die gewählte FT2-Frequenz mit dem Modus FT2 zur Liste hinzu; dann Übernehmen drücken</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>
@@ -34494,6 +35976,22 @@ Schalten Sie das Funkgerät jetzt von Hand auf Empfang (oder aus).</translation>
     <message>
         <source>Preparing the support package…</source>
         <translation>Support-Paket wird vorbereitet…</translation>
+    </message>
+    <message>
+        <source>memory snapshot of a crash (what the program was doing at that moment)</source>
+        <translation>Speicherabbild eines Absturzes (was das Programm in diesem Moment tat)</translation>
+    </message>
+    <message>
+        <source>The memory snapshot is the exception: it cannot be filtered and may contain pieces of what was in memory, passwords included.</source>
+        <translation>Das Speicherabbild ist die Ausnahme: Es kann nicht gefiltert werden und kann Teile des Speicherinhalts enthalten, auch Passwörter.</translation>
+    </message>
+    <message>
+        <source>Include the memory snapshot of the crash (it may contain passwords)</source>
+        <translation>Speicherabbild des Absturzes beifügen (kann Passwörter enthalten)</translation>
+    </message>
+    <message>
+        <source>crash report</source>
+        <translation>Absturzbericht</translation>
     </message>
 </context>
 <context>
@@ -36573,6 +38071,14 @@ Mein Suffix = %O   Sein Suffix = %H   Trennziffer + mein Suffix = %SO   Trennzif
         <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
         <translation>Austausch alle 30 s. Reihenfolge: airplanes.live, dann OpenSky.</translation>
     </message>
+    <message>
+        <source>Aircraft scatter works from 144 MHz up: no exchange on this band.</source>
+        <translation>Flugzeugstreuung funktioniert ab 144 MHz: kein Austausch auf diesem Band.</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter is paused on QO-100: no exchange.</source>
+        <translation>Flugzeugstreuung ist auf QO-100 pausiert: kein Austausch.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::HighlightDialog</name>
@@ -38460,6 +39966,34 @@ Mein Suffix = %O   Sein Suffix = %H   Trennziffer + mein Suffix = %SO   Trennzif
         <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
         <translation>Die letzten 20 kurzen Hinweise mit Uhrzeit: geloggte QSOs, Ablehnungen, Fehler.</translation>
     </message>
+    <message>
+        <source>Green RX and red TX lines along the whole waterfall or only a mark at the top. Time on the left or on the right, from the next period.</source>
+        <translation>Grüne RX- und rote TX-Linien über den ganzen Wasserfall oder nur eine Marke oben. Zeit links oder rechts, ab der nächsten Periode.</translation>
+    </message>
+    <message>
+        <source>Free typing from the keyboard, as in RTTY: you transmit whenever you want, no timed periods. If locked, unlock it in Settings › General.</source>
+        <translation>Freies Schreiben über die Tastatur, wie in RTTY: Sie senden, wann Sie wollen, ohne feste Perioden. Falls gesperrt, unter Einstellungen › Allgemein freigeben.</translation>
+    </message>
+    <message>
+        <source>Q65 only: searches the band in many narrow windows, to hear more weak callers in the Pile-up. It stops in time for your answer.</source>
+        <translation>Nur Q65: durchsucht das Band in vielen schmalen Fenstern, um mehr schwache Anrufer im Pile-up zu hören. Stoppt rechtzeitig für Ihre Antwort.</translation>
+    </message>
+    <message>
+        <source>Next passes of the RS-44 satellite, orbital data for the Doppler correction, and who receives: SDR or radio.</source>
+        <translation>Nächste Überflüge des Satelliten RS-44, Bahndaten für die Doppler-Korrektur und wer empfängt: SDR oder Funkgerät.</translation>
+    </message>
+    <message>
+        <source>Decodes the whole moonbounce segment at once: choose the SDR and the band, then MAP65 or QMAP opens already set.</source>
+        <translation>Dekodiert das ganze EME-Segment auf einmal: SDR und Band wählen, dann öffnet MAP65 oder QMAP bereits eingestellt.</translation>
+    </message>
+    <message>
+        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
+        <translation>Nutzt das Log eines anderen Programms für «bereits gearbeitet»: Die Datei wird nur gelesen, nichts wird kopiert.</translation>
+    </message>
+    <message>
+        <source>Third engine of the late phase. Automatic: off for this session if after 10 periods it finds less than 3% more lines.</source>
+        <translation>Dritte Engine der späten Phase. Automatisch: für diese Sitzung aus, wenn sie nach 10 Perioden weniger als 3% mehr Zeilen findet.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -39634,6 +41168,30 @@ Die Änderung wird gespeichert, wenn Sie in den Einstellungen OK drücken; Abbre
         <source>FT8/FT4 late phase</source>
         <translation>FT8/FT4 späte Phase</translation>
     </message>
+    <message>
+        <source>Q65 multiple FTOL (narrow windows)</source>
+        <translation>Q65 Mehrfach-FTOL (schmale Fenster)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: it stops after 1-3 s when you may transmit, after 4-12 s when only listening</source>
+        <translation>nur Q65, in jeder Periode: stoppt nach 1-3 s, wenn Sie senden dürfen, nach 4-12 s beim reinen Hören</translation>
+    </message>
+    <message>
+        <source>On a slow PC the last windows are skipped: they never delay your answer.</source>
+        <translation>Auf langsamen PCs werden die letzten Fenster ausgelassen: Sie verzögern Ihre Antwort nie.</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
+        <translation>☰ › Extras › MAP65 / QMAP vom SDR…</translation>
+    </message>
+    <message>
+        <source>while MAP65 or QMAP is open</source>
+        <translation>solange MAP65 oder QMAP geöffnet ist</translation>
+    </message>
+    <message>
+        <source>every 30 s, only from 144 MHz up and not on QO-100</source>
+        <translation>alle 30 s, nur ab 144 MHz und nicht auf QO-100</translation>
+    </message>
 </context>
 <context>
     <name>nbm::notices::Strip</name>
@@ -39655,6 +41213,484 @@ Die Änderung wird gespeichert, wenn Sie in den Einstellungen OK drücken; Abbre
     <message>
         <source>No notices yet.</source>
         <translation>Noch keine Hinweise.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::OtherAdifDialog</name>
+    <message>
+        <source>ADIF file of the other program</source>
+        <translation>ADIF-Datei des anderen Programms</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>Datei wählen…</translation>
+    </message>
+    <message>
+        <source>This is the NBMODES log: it is already used.</source>
+        <translation>Das ist das NBMODES-Log: Es wird bereits verwendet.</translation>
+    </message>
+    <message>
+        <source>ADIF of another program</source>
+        <translation>ADIF eines anderen Programms</translation>
+    </message>
+    <message>
+        <source>The NBMODES log is still empty. Do you already have your QSOs in WSJT-X, JTDX, MSHV or in your station log?</source>
+        <translation>Das NBMODES-Log ist noch leer. Haben Sie Ihre QSOs schon in WSJT-X, JTDX, MSHV oder in Ihrem Stationslog?</translation>
+    </message>
+    <message>
+        <source>NBMODES can also use that ADIF file for &quot;worked before&quot;, for the colours, for new DXCC and grids, for the filters, for Multi Answer and for the hunt.</source>
+        <translation>NBMODES kann auch diese ADIF-Datei nutzen: für «bereits gearbeitet», für Farben, neue DXCC und Locator, für Filter, Multi Answer und Jagd.</translation>
+    </message>
+    <message>
+        <source>Use it: the file is only read, never changed. New QSOs go only into the NBMODES log, and the QSOs of this file are never sent to Club Log, eQSL, LoTW or other services.
+Import it: its QSOs are copied once into the NBMODES log, without duplicates.</source>
+        <translation>Verwenden: Die Datei wird nur gelesen, nie verändert. Neue QSOs kommen nur ins NBMODES-Log, und die QSOs dieser Datei werden nie an Club Log, eQSL, LoTW oder andere Dienste gesendet.
+Importieren: Ihre QSOs werden einmalig ohne Duplikate ins NBMODES-Log kopiert.</translation>
+    </message>
+    <message>
+        <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>
+        <translation>Diese Frage wird nur einmal gestellt. Sie finden sie unter Datei › Log und unter Einstellungen › Log und LoTW wieder.</translation>
+    </message>
+    <message>
+        <source>Use it</source>
+        <translation>Verwenden</translation>
+    </message>
+    <message>
+        <source>Import it</source>
+        <translation>Importieren</translation>
+    </message>
+    <message>
+        <source>No, thanks</source>
+        <translation>Nein, danke</translation>
+    </message>
+    <message>
+        <source>Do not use it any more</source>
+        <translation>Nicht mehr verwenden</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Schließen</translation>
+    </message>
+    <message>
+        <source>ADIF (*.adi *.adif);;All files (*)</source>
+        <translation>ADIF (*.adi *.adif);;Alle Dateien (*)</translation>
+    </message>
+    <message>
+        <source>No log of another program found on this computer: choose the ADIF file.</source>
+        <translation>Kein Log eines anderen Programms auf diesem Computer gefunden: Wählen Sie die ADIF-Datei.</translation>
+    </message>
+    <message>
+        <source>The file is not there now. NBMODES reads it as soon as it comes back.</source>
+        <translation>Die Datei ist im Moment nicht da. NBMODES liest sie, sobald sie wieder da ist.</translation>
+    </message>
+    <message>
+        <source>%1 MB, last written %2.</source>
+        <translation>%1 MB, zuletzt geschrieben %2.</translation>
+    </message>
+    <message>
+        <source>In use now.</source>
+        <translation>Wird gerade verwendet.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm</name>
+    <message>
+        <source>Not enough memory</source>
+        <translation>Nicht genug Speicher</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Map65Window</name>
+    <message>
+        <source>SDRplay RSP</source>
+        <translation>SDRplay RSP</translation>
+    </message>
+    <message>
+        <source>ExtIO DLL</source>
+        <translation>ExtIO-DLL</translation>
+    </message>
+    <message>
+        <source>IC-7610 ([USB 2] port)</source>
+        <translation>IC-7610 ([USB 2]-Anschluss)</translation>
+    </message>
+    <message>
+        <source>empty = automatic search</source>
+        <translation>leer = automatische Suche</translation>
+    </message>
+    <message>
+        <source>TCI (SunSDR, ExpertSDR)</source>
+        <translation>TCI (SunSDR, ExpertSDR)</translation>
+    </message>
+    <message>
+        <source>RTL-SDR via network (rtl_tcp)</source>
+        <translation>RTL-SDR über Netzwerk (rtl_tcp)</translation>
+    </message>
+    <message>
+        <source>SpyServer (Airspy, HF+)</source>
+        <translation>SpyServer (Airspy, HF+)</translation>
+    </message>
+    <message>
+        <source>Stereo sound card (FUNcube, Softrock)</source>
+        <translation>Stereo-Soundkarte (FUNcube, Softrock)</translation>
+    </message>
+    <message>
+        <source>I/Q WAV file</source>
+        <translation>I/Q-WAV-Datei</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP from the SDR</source>
+        <translation>MAP65 und QMAP vom SDR</translation>
+    </message>
+    <message>
+        <source>Receiver</source>
+        <translation>Empfänger</translation>
+    </message>
+    <message>
+        <source>The proposed rate is enough: a higher one only uses more CPU</source>
+        <translation>Die vorgeschlagene reicht: Eine höhere verbraucht nur mehr CPU</translation>
+    </message>
+    <message>
+        <source>Sample rate</source>
+        <translation>Abtastrate</translation>
+    </message>
+    <message>
+        <source>Browse…</source>
+        <translation>Durchsuchen…</translation>
+    </message>
+    <message>
+        <source>DLL window</source>
+        <translation>DLL-Fenster</translation>
+    </message>
+    <message>
+        <source>Shows the window of the DLL, where the gain and the antenna are set</source>
+        <translation>Zeigt das Fenster der DLL, in dem Verstärkung und Antenne eingestellt werden</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Band</translation>
+    </message>
+    <message>
+        <source>Centre</source>
+        <translation>Mitte</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP receive 43 kHz below and above</source>
+        <translation>MAP65 und QMAP empfangen 43 kHz darunter und darüber</translation>
+    </message>
+    <message>
+        <source>Frequency on the air minus frequency of the receiver: 116 for a 144 to 28 MHz transverter. 0 = no transverter</source>
+        <translation>Frequenz in der Luft minus Empfängerfrequenz: 116 für einen Transverter von 144 auf 28 MHz. 0 = kein Transverter</translation>
+    </message>
+    <message>
+        <source>Transverter oscillator (0 = none)</source>
+        <translation>Transverter-Oszillator (0 = keiner)</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Programme</translation>
+    </message>
+    <message>
+        <source>Open QMAP</source>
+        <translation>QMAP öffnen</translation>
+    </message>
+    <message>
+        <source>Open MAP65</source>
+        <translation>MAP65 öffnen</translation>
+    </message>
+    <message>
+        <source>Send the I/Q</source>
+        <translation>I/Q senden</translation>
+    </message>
+    <message>
+        <source>Sends 96 kHz of I/Q around the centre to MAP65 and QMAP while one of them is open, also with this window closed. It turns on by itself when you open them from here</source>
+        <translation>Sendet 96 kHz I/Q um die Mitte an MAP65 und QMAP, solange eines davon geöffnet ist, auch bei geschlossenem Fenster. Schaltet sich selbst ein, wenn Sie sie von hier öffnen</translation>
+    </message>
+    <message>
+        <source>Fixed level, to measure the noise of Sun and Moon</source>
+        <translation>Fester Pegel, um das Rauschen von Sonne und Mond zu messen</translation>
+    </message>
+    <message>
+        <source>Normally the level follows the noise, so MAP65 and QMAP always work at their best, but the noise they show never changes</source>
+        <translation>Normalerweise folgt der Pegel dem Rauschen, damit MAP65 und QMAP stets optimal arbeiten, aber das angezeigte Rauschen ändert sich nie</translation>
+    </message>
+    <message>
+        <source>This one</source>
+        <translation>Dieser</translation>
+    </message>
+    <message>
+        <source>Another one, IP address:</source>
+        <translation>Ein anderer, IP-Adresse:</translation>
+    </message>
+    <message>
+        <source>Computer</source>
+        <translation>Computer</translation>
+    </message>
+    <message>
+        <source>WAV (*.wav)</source>
+        <translation>WAV (*.wav)</translation>
+    </message>
+    <message>
+        <source>DLL (*.dll *.so *.dylib)</source>
+        <translation>DLL (*.dll *.so *.dylib)</translation>
+    </message>
+    <message>
+        <source>File or DLL</source>
+        <translation>Datei oder DLL</translation>
+    </message>
+    <message>
+        <source>Sound card</source>
+        <translation>Soundkarte</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adresse</translation>
+    </message>
+    <message>
+        <source>receiver on %1</source>
+        <translation>Empfänger auf %1</translation>
+    </message>
+    <message>
+        <source>too high for this band</source>
+        <translation>zu hoch für dieses Band</translation>
+    </message>
+    <message>
+        <source>On that computer: input from the network, port %1, 96000 Hz</source>
+        <translation>Auf dem anderen Computer: Eingang vom Netzwerk, Port %1, 96000 Hz</translation>
+    </message>
+    <message>
+        <source>It is open</source>
+        <translation>Ist geöffnet</translation>
+    </message>
+    <message>
+        <source>Already open (or port %1 is used by another program)</source>
+        <translation>Bereits geöffnet (oder Port %1 wird von einem anderen Programm verwendet)</translation>
+    </message>
+    <message>
+        <source>Its stations arrive in «Active Stations» only with NBMODES in Q65</source>
+        <translation>Seine Stationen erscheinen nur in «Aktive Stationen», wenn NBMODES in Q65 ist</translation>
+    </message>
+    <message>
+        <source>MAP65 is already open, but not from here: close it and press again</source>
+        <translation>MAP65 ist schon geöffnet, aber nicht von hier: schließen und erneut drücken</translation>
+    </message>
+    <message>
+        <source>Not found in the NBMODES folder</source>
+        <translation>Nicht im NBMODES-Ordner gefunden</translation>
+    </message>
+    <message>
+        <source>It did not start: %1</source>
+        <translation>Nicht gestartet: %1</translation>
+    </message>
+    <message>
+        <source>Opening…</source>
+        <translation>Wird geöffnet…</translation>
+    </message>
+    <message>
+        <source>Ready</source>
+        <translation>Bereit</translation>
+    </message>
+    <message>
+        <source>Off: it starts when you open MAP65 or QMAP.</source>
+        <translation>Aus: startet, wenn Sie MAP65 oder QMAP öffnen.</translation>
+    </message>
+    <message>
+        <source>Ready: the receiver opens together with MAP65 or QMAP.</source>
+        <translation>Bereit: Der Empfänger wird zusammen mit MAP65 oder QMAP geöffnet.</translation>
+    </message>
+    <message>
+        <source>Write the IP address of the other computer, for example 192.168.1.20.</source>
+        <translation>Geben Sie die IP-Adresse des anderen Computers ein, zum Beispiel 192.168.1.20.</translation>
+    </message>
+    <message>
+        <source>Running: %1, %2, centre %3</source>
+        <translation>Läuft: %1, %2, Mitte %3</translation>
+    </message>
+    <message>
+        <source>, noise %1 dB</source>
+        <translation>, Rauschen %1 dB</translation>
+    </message>
+    <message>
+        <source>, %1 packets/s</source>
+        <translation>, %1 Pakete/s</translation>
+    </message>
+    <message>
+        <source>File › SDR receive source</source>
+        <translation>Datei › SDR-Empfangsquelle</translation>
+    </message>
+    <message>
+        <source>in the window of the DLL</source>
+        <translation>im Fenster der DLL</translation>
+    </message>
+    <message>
+        <source>gain= in the address</source>
+        <translation>gain= in der Adresse</translation>
+    </message>
+    <message>
+        <source>Noise too low: raise the gain of the receiver (%1).</source>
+        <translation>Rauschen zu niedrig: Verstärkung des Empfängers erhöhen (%1).</translation>
+    </message>
+    <message>
+        <source>Noise too high: lower the gain of the receiver (%1).</source>
+        <translation>Rauschen zu hoch: Verstärkung des Empfängers senken (%1).</translation>
+    </message>
+    <message>
+        <source>%1 gives only %2: MAP65 and QMAP need at least 96 kS/s. Choose a higher sample rate.</source>
+        <translation>%1 liefert nur %2: MAP65 und QMAP brauchen mindestens 96 kS/s. Wählen Sie eine höhere Abtastrate.</translation>
+    </message>
+    <message>
+        <source>To try again press «Open MAP65» or «Open QMAP».</source>
+        <translation>Für einen neuen Versuch «MAP65 öffnen» oder «QMAP öffnen» drücken.</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting: the receiver opens as soon as it ends.</source>
+        <translation>NBMODES sendet: Der Empfänger öffnet, sobald das Senden endet.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): NBMODES does not know its frequency and sends nothing to MAP65 and QMAP.</source>
+        <translation>Das Funkgerät antwortet nicht (CAT): NBMODES kennt seine Frequenz nicht und sendet nichts an MAP65 und QMAP.</translation>
+    </message>
+    <message>
+        <source>The radio is not connected (CAT): this frequency may be wrong.</source>
+        <translation>Das Funkgerät ist nicht verbunden (CAT): Diese Frequenz kann falsch sein.</translation>
+    </message>
+    <message>
+        <source>Out of band: the radio is on %1. Tune it to %2, at most %3 kHz away.</source>
+        <translation>Außerhalb des Bandes: Das Funkgerät ist auf %1. Stimmen Sie es auf %2 ab, höchstens %3 kHz entfernt.</translation>
+    </message>
+    <message>
+        <source>Out of band: the receiver is on %1 and does not reach %2. Either the main reception or the HF wide listening is using it, or the transverter oscillator is missing.</source>
+        <translation>Außerhalb des Bandes: Der Empfänger ist auf %1 und erreicht %2 nicht. Entweder nutzt ihn der Hauptempfang oder das Breitband-Abhören, oder der Transverter-Oszillator fehlt.</translation>
+    </message>
+    <message>
+        <source>The address of the other computer is not valid: write its IP address.</source>
+        <translation>Die Adresse des anderen Computers ist ungültig: Geben Sie seine IP-Adresse ein.</translation>
+    </message>
+    <message>
+        <source>Waiting for the samples of the receiver…</source>
+        <translation>Warte auf die Samples des Empfängers…</translation>
+    </message>
+    <message>
+        <source>Choose the ExtIO DLL of your receiver: its maker supplies it (ExtIO_….dll).</source>
+        <translation>Wählen Sie die ExtIO-DLL Ihres Empfängers: Der Hersteller liefert sie (ExtIO_….dll).</translation>
+    </message>
+    <message>
+        <source>The file does not exist.</source>
+        <translation>Die Datei existiert nicht.</translation>
+    </message>
+    <message>
+        <source>%1-bit DLL: NBMODES opens it directly.</source>
+        <translation>%1-Bit-DLL: NBMODES öffnet sie direkt.</translation>
+    </message>
+    <message>
+        <source>32-bit DLL: NBMODES opens it with its nbm-extio32.exe program.</source>
+        <translation>32-Bit-DLL: NBMODES öffnet sie mit seinem Programm nbm-extio32.exe.</translation>
+    </message>
+    <message>
+        <source>32-bit DLL: it needs the nbm-extio32.exe program of NBMODES, which is missing. Install NBMODES again.</source>
+        <translation>32-Bit-DLL: Sie braucht das Programm nbm-extio32.exe von NBMODES, das fehlt. Installieren Sie NBMODES neu.</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: it needs the 64-bit NBMODES.</source>
+        <translation>64-Bit-DLL: Sie braucht das 64-Bit-NBMODES.</translation>
+    </message>
+    <message>
+        <source>This file is not a DLL for this computer.</source>
+        <translation>Diese Datei ist keine DLL für diesen Computer.</translation>
+    </message>
+    <message>
+        <source>SDRplay API found.</source>
+        <translation>SDRplay-API gefunden.</translation>
+    </message>
+    <message>
+        <source>SDRplay API not found: install the SDRplay API 3.x from %1, then come back here.</source>
+        <translation>SDRplay-API nicht gefunden: Installieren Sie die SDRplay API 3.x von %1 und kommen Sie dann hierher zurück.</translation>
+    </message>
+    <message>
+        <source>I/Q driver found (FTD3XX).</source>
+        <translation>I/Q-Treiber gefunden (FTD3XX).</translation>
+    </message>
+    <message>
+        <source>FTD3XX.dll not found: install the Icom USB I/Q package (folder drivers\icom-ic7610-usb-iq of NBMODES).</source>
+        <translation>FTD3XX.dll nicht gefunden: Installieren Sie das USB-I/Q-Paket von Icom (Ordner drivers\icom-ic7610-usb-iq von NBMODES).</translation>
+    </message>
+    <message>
+        <source>By itself the IC-7610 receives only HF and 50 MHz: for this band write the transverter oscillator below.</source>
+        <translation>Der IC-7610 empfängt allein nur HF und 50 MHz: Für dieses Band unten den Transverter-Oszillator eintragen.</translation>
+    </message>
+    <message>
+        <source>Keep the Main of the radio within %1 kHz of %2.</source>
+        <translation>Halten Sie Main des Funkgeräts innerhalb von %1 kHz um %2.</translation>
+    </message>
+    <message>
+        <source>The centre is the one of the radio: tune it (DDS) within %1 kHz of %2.</source>
+        <translation>Die Mitte ist die des Funkgeräts: Stimmen Sie es (DDS) innerhalb von %1 kHz um %2 ab.</translation>
+    </message>
+    <message>
+        <source>Start rtl_tcp first. Without an address: this computer, port 1234.</source>
+        <translation>Zuerst rtl_tcp starten. Ohne Adresse: dieser Computer, Port 1234.</translation>
+    </message>
+    <message>
+        <source>Start SpyServer first. Without an address: this computer, port 5555.</source>
+        <translation>Zuerst SpyServer starten. Ohne Adresse: dieser Computer, Port 5555.</translation>
+    </message>
+    <message>
+        <source>Write the name of the sound card, or part of it.</source>
+        <translation>Geben Sie den Namen der Soundkarte oder einen Teil davon ein.</translation>
+    </message>
+    <message>
+        <source>NBMODES does not tune this receiver: tune it to %1 with its program.</source>
+        <translation>NBMODES stimmt diesen Empfänger nicht ab: Stellen Sie ihn mit seinem Programm auf %1.</translation>
+    </message>
+    <message>
+        <source>An I/Q recording, for tests: choose a real receiver to use MAP65 and QMAP.</source>
+        <translation>Eine I/Q-Aufnahme, für Tests: Wählen Sie einen echten Empfänger, um MAP65 und QMAP zu nutzen.</translation>
+    </message>
+    <message>
+        <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
+        <translation>Dieser Empfänger ist zu schmal für MAP65 und QMAP: Wählen Sie einen anderen.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNews</name>
+    <message>
+        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
+        <translation>Satelliten: QO-100 ist jetzt ein Band wie die anderen, in Vollduplex, wenn das Funkgerät es kann. Neues Band RS-44 in FT4 mit automatischem Doppler (CE3SX).</translation>
+    </message>
+    <message>
+        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
+        <translation>Zwei Arten von Profilen: die leichten, wie bisher, und die vollständigen, die auch Funkgerät, Audio und alle Einstellungen wechseln (IZ5MMT, IU1MJS, IT9RWB).</translation>
+    </message>
+    <message>
+        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
+        <translation>Stationswechsel im Flug in FT8: Ihr Klick geht sofort auf Sendung, ohne die 4,5-Sekunden-Grenze. Bei eingeschaltetem Multi Answer kommt die angeklickte Station zuerst (IU1DOF).</translation>
+    </message>
+    <message>
+        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
+        <translation>Log: Multi-Answer-QSOs können ohne das Fenster QSO loggen gespeichert werden, auch in einer separaten ADIF-Datei (DK5EW). NBMODES kann das Log eines anderen Programms lesen, um zu wissen, wen Sie schon gearbeitet haben (IW1DQS).</translation>
+    </message>
+    <message>
+        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
+        <translation>Funkgerät oder Audio antworten nicht: Monitor schaltet sich trotzdem ein, die Soundkarte startet selbst neu und die Hinweise sind in jeder Ansicht zu sehen (IK0NHT).</translation>
+    </message>
+    <message>
+        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
+        <translation>In jeder Ansicht: Taste DX löschen, übersprungenes Tx1 bleibt übersprungen, RX- und TX-Linien des Wasserfalls wie Sie sie möchten (CE3SX). F1 öffnet das NBMODES-Handbuch mit Textsuche.</translation>
+    </message>
+    <message>
+        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
+        <translation>SDRplay, ExtIO und IC-7610 auch für MAP65 und QMAP. Q65: Rapporte in dB korrigiert und Hören in mehreren schmalen Fenstern gleichzeitig (DK5EW).</translation>
+    </message>
+    <message>
+        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
+        <translation>Mac: Die gefundenen Ursachen für das Selbstbeenden von NBMODES sind behoben (DV6YDG, IK0LYL). Wenn es weiterhin passiert, schicken Sie uns den macOS-Bericht.</translation>
+    </message>
+    <message>
+        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
+        <translation>Leichter: Die MSHV-Decoder brauchen bei gleichen Dekodierungen etwa 30% weniger CPU, und Decodium startet nur bei Bedarf.</translation>
+    </message>
+    <message>
+        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
+        <translation>Gespeicherte WAV-Dateien werden jetzt wirklich nach 7 Tagen gelöscht. Zum Behalten: ☰ › Datei › Speichern › Gespeicherte WAV-Dateien behalten › Für immer.</translation>
     </message>
 </context>
 </TS>

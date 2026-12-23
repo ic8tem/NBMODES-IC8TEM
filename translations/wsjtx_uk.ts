@@ -2856,6 +2856,502 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>FSK441: 2nd decoder (N)</source>
         <translation>FSK441: 2-й декодер (N)</translation>
     </message>
+    <message>
+        <source>closing the previous connection</source>
+        <translation>закриваю попереднє з&apos;єднання</translation>
+    </message>
+    <message>
+        <source>opening the port</source>
+        <translation>відкриваю порт</translation>
+    </message>
+    <message>
+        <source>connecting to the program or network</source>
+        <translation>з&apos;єднуюся з програмою або мережею</translation>
+    </message>
+    <message>
+        <source>waiting for the answer</source>
+        <translation>чекаю на відповідь</translation>
+    </message>
+    <message>
+        <source>reading the VFOs</source>
+        <translation>читаю VFO</translation>
+    </message>
+    <message>
+        <source>checking the frequency step</source>
+        <translation>перевіряю крок частоти</translation>
+    </message>
+    <message>
+        <source>starting the audio</source>
+        <translation>запускаю аудіо</translation>
+    </message>
+    <message>
+        <source>reading the radio</source>
+        <translation>читаю трансивер</translation>
+    </message>
+    <message>
+        <source>Connecting to the radio: %1 (%2 s)</source>
+        <translation>Під&apos;єднання до трансивера: %1 (%2 с)</translation>
+    </message>
+    <message>
+        <source>Radio connected in %1 s (longest step: %2, %3 s)</source>
+        <translation>Трансивер під&apos;єднано за %1 с (найдовший крок: %2, %3 с)</translation>
+    </message>
+    <message>
+        <source>Enable JTTY (experimental)</source>
+        <translation>Увімкнути JTTY (експериментально)</translation>
+    </message>
+    <message>
+        <source>The radio has not given its frequency yet: wait for Test CAT to turn green, or choose a band in the main window, then press Test PTT again.</source>
+        <translation>Трансивер ще не повідомив свою частоту: зачекайте, доки «Перевірити CAT» стане зеленим, або виберіть діапазон у головному вікні, потім знову натисніть «Перевірити PTT».</translation>
+    </message>
+    <message>
+        <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on here or in Tools.</source>
+        <translation>Тут під&apos;єднуються програми, що працюють з TCI (апаратні журнали, панелі, скімери): вони отримують аудіо RX і стан CAT (частоту, режим, split, TX) та, якщо дозволено, задають частоту. Передача й режим залишаються за NBMODES. Сервер вмикається тут або в меню «Інструменти».</translation>
+    </message>
+    <message>
+        <source>Lower Vol TX when the radio&apos;s ALC works</source>
+        <translation>Знижувати Vol TX, коли працює ALC трансивера</translation>
+    </message>
+    <message>
+        <source>If the radio reports the ALC (CAT or TCI) and it works during TX, NBMODES lowers Vol TX by itself: cleaner signal. Same choice as Tools › TX power and SWR.</source>
+        <translation>Якщо трансивер повідомляє ALC (CAT або TCI) і ALC працює під час передачі, NBMODES сам знижує Vol TX: сигнал чистіший. Те саме, що Інструменти › Потужність TX і КСХ.</translation>
+    </message>
+    <message>
+        <source>Warn if ALC stays over half scale</source>
+        <translation>Попереджати, якщо ALC тримається вище половини шкали</translation>
+    </message>
+    <message>
+        <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
+        <translation>Якщо під час передачі ALC трансивера 3 секунди тримається вище 50%, рядок стану попереджає один раз за передачу: зменште Vol TX (цифрові режими не повинні використовувати ALC). Потрібне читання потужності та КСХ через CAT</translation>
+    </message>
+    <message>
+        <source>Warn if power drops under half</source>
+        <translation>Попереджати, якщо потужність падає нижче половини</translation>
+    </message>
+    <message>
+        <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
+        <translation>Якщо під час передачі потужність, зчитана з трансивера, 3 секунди лишається нижчою за половину потужності попередньої передачі на цьому діапазоні, рядок стану попереджає один раз: перевірте антену, підсилювач і кабелі</translation>
+    </message>
+    <message>
+        <source>TX limits per band</source>
+        <translation>Межі TX за діапазонами</translation>
+    </message>
+    <message>
+        <source>NBMODES warns before transmitting outside these limits. Default: the whole band (ADIF). Narrow them to your licence; «Band default» goes back to the whole band.</source>
+        <translation>NBMODES попереджає перед передачею поза цими межами. Типово: увесь діапазон (ADIF). Звузьте їх до своєї ліцензії; «Типовий діапазон» повертає весь діапазон.</translation>
+    </message>
+    <message>
+        <source>Band default</source>
+        <translation>Типовий діапазон</translation>
+    </message>
+    <message>
+        <source>Band:</source>
+        <translation>Діапазон:</translation>
+    </message>
+    <message>
+        <source>from</source>
+        <translation>від</translation>
+    </message>
+    <message>
+        <source>to</source>
+        <translation>до</translation>
+    </message>
+    <message>
+        <source>FSK441 and JT6M: CW ID with the 73, even with «CW ID after 73» off</source>
+        <translation>FSK441 і JT6M: CW ID із 73, навіть коли «CW ID після 73» вимкнено</translation>
+    </message>
+    <message>
+        <source>In FSK441 and JT6M the 73 message carries your call in CW in the last seconds of the period. On by default; off = only if «CW ID after 73» is ticked</source>
+        <translation>У FSK441 і JT6M повідомлення 73 передає ваш позивний телеграфом в останні секунди періоду. Увімкнено типово; вимкнено = лише якщо позначено «CW ID після 73»</translation>
+    </message>
+    <message>
+        <source>RX frequency follows the DX if it moves (FT8, FT4, Q65)</source>
+        <translation>Частота прийому слідує за DX, якщо він зміщується (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <source>If the station in DX Call transmits far from the RX frequency, the RX frequency moves to it and its line goes to the right window. The TX frequency does not change</source>
+        <translation>Якщо станція з поля «Позивний DX» передає далеко від частоти прийому, частота прийому переходить на неї, а її рядок потрапляє в праве вікно. Частота передачі не змінюється</translation>
+    </message>
+    <message>
+        <source>FSK441 random: QSY between 144.360 and 144.370</source>
+        <translation>FSK441 random: QSY між 144,360 і 144,370</translation>
+    </message>
+    <message>
+        <source>Entering FSK441 from MSK144 on 144.360 the radio goes to 144.370, and back to 144.360 when you return to MSK144. A different frequency (a sked) is never touched</source>
+        <translation>При переході у FSK441 з MSK144 на 144,360 трансивер переходить на 144,370 і повертається на 144,360 при поверненні в MSK144. Інша частота (sked) ніколи не змінюється</translation>
+    </message>
+    <message>
+        <source>Block TX if another instance is transmitting</source>
+        <translation>Блокувати TX, якщо передає інший екземпляр</translation>
+    </message>
+    <message>
+        <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Same choice as Tools › Lock TX between instances</source>
+        <translation>Для двох і більше екземплярів NBMODES (запущених з --rig-name), що ділять антену, підсилювач або діапазон: екземпляр ніколи не починає передачу, поки передає інший екземпляр з тієї самої групи блокування. Те саме, що Інструменти › Блокування TX між екземплярами</translation>
+    </message>
+    <message>
+        <source>Only the instances with the same group block each other (capitals and spaces at the ends do not count)</source>
+        <translation>Одне одного блокують лише екземпляри з однаковою групою (регістр літер і пробіли на краях не враховуються)</translation>
+    </message>
+    <message>
+        <source>Lock group:</source>
+        <translation>Група блокування:</translation>
+    </message>
+    <message>
+        <source>Send 73 after RR73</source>
+        <translation>Надсилати 73 після RR73</translation>
+    </message>
+    <message>
+        <source>FT8/FT4/FT2 auto-sequence: after your RR73 send also a 73 (as WSJT-X). Off: the QSO ends with RR73. Same choice as Accessories › FT8/FT4 in the menu</source>
+        <translation>Автопослідовність FT8/FT4/FT2: після вашого RR73 надсилати ще й 73 (як WSJT-X). Вимкнено: QSO завершується на RR73. Те саме, що Аксесуари › FT8/FT4 у меню</translation>
+    </message>
+    <message>
+        <source>End of the QSO (FT8, FT4, FT2)</source>
+        <translation>Завершення QSO (FT8, FT4, FT2)</translation>
+    </message>
+    <message>
+        <source>TCI server on</source>
+        <translation>Сервер TCI увімкнено</translation>
+    </message>
+    <message>
+        <source>The same switch as Tools › Servers for other programs. If the port is busy the server stays off and the main window says so</source>
+        <translation>Той самий перемикач, що Інструменти › Сервери для інших програм. Якщо порт зайнятий, сервер лишається вимкненим, а головне вікно повідомляє про це</translation>
+    </message>
+    <message>
+        <source>Other servers for other programs</source>
+        <translation>Інші сервери для інших програм</translation>
+    </message>
+    <message>
+        <source>rigctld server (Hamlib NET rigctl), port</source>
+        <translation>Сервер rigctld (Hamlib NET rigctl), порт</translation>
+    </message>
+    <message>
+        <source>Loggers and other programs use Hamlib model 2 (NET rigctl) on 127.0.0.1: they read and set NBMODES&apos; frequency without opening the radio&apos;s CAT port. PTT stays with NBMODES.</source>
+        <translation>Апаратні журнали та інші програми використовують модель Hamlib 2 (NET rigctl) на 127.0.0.1: вони читають і змінюють частоту NBMODES, не відкриваючи CAT-порт трансивера. PTT лишається за NBMODES.</translation>
+    </message>
+    <message>
+        <source>A new port takes effect at the next start of NBMODES</source>
+        <translation>Новий порт запрацює з наступного запуску NBMODES</translation>
+    </message>
+    <message>
+        <source>(new port: at the next start)</source>
+        <translation>(новий порт: з наступного запуску)</translation>
+    </message>
+    <message>
+        <source>DX cluster server (telnet), port</source>
+        <translation>Сервер DX-кластера (telnet), порт</translation>
+    </message>
+    <message>
+        <source>Telnet DX cluster server: «DX de» spots of the stations decoded here and by the radio, for N1MM+, DXLog, Log4OM… (connect the logger to 127.0.0.1 and this port). The same station on the same band is spotted at most every 5 minutes</source>
+        <translation>Telnet-сервер DX-кластера: споти «DX de» станцій, декодованих тут і трансивером, для N1MM+, DXLog, Log4OM… (під&apos;єднайте журнал до 127.0.0.1 і цього порту). Одна й та сама станція на тому самому діапазоні спотиться не частіше ніж раз на 5 хвилин</translation>
+    </message>
+    <message>
+        <source>also from the network</source>
+        <translation>також із мережі</translation>
+    </message>
+    <message>
+        <source>Also other computers of the local network can connect (Windows may ask to allow it in the firewall)</source>
+        <translation>Під&apos;єднуватися зможуть і інші комп&apos;ютери локальної мережі (Windows може попросити дозволити це в брандмауері)</translation>
+    </message>
+    <message>
+        <source>Warn when calling a station already worked (band and mode)</source>
+        <translation>Попереджати під час виклику вже спрацьованої станції (діапазон і режим)</translation>
+    </message>
+    <message>
+        <source>After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual</source>
+        <translation>Після подвійного клацання на декодованому рядку рядок стану повідомляє, чи є позивний уже в журналі на цьому діапазоні й у цьому режимі. Лише попередження: виклик іде як завжди</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>Щоденна копія журналу (останні 14 днів)</translation>
+    </message>
+    <message>
+        <source>Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)</source>
+        <translation>Щодня, а потім щогодини, журнал ADIF і wsjtx.log копіюються в теку log-copies (по теці на день, зберігаються останні 14)</translation>
+    </message>
+    <message>
+        <source>Log upload (QRZ, Club Log)</source>
+        <translation>Вивантаження журналу (QRZ, Club Log)</translation>
+    </message>
+    <message>
+        <source>Upload each QSO to QRZ Logbook</source>
+        <translation>Вивантажувати кожне QSO до QRZ Logbook</translation>
+    </message>
+    <message>
+        <source>As soon as you save a QSO it is sent to QRZ.com. Needs the key of your Logbook: the first time NBMODES asks for it and keeps it in the system keychain</source>
+        <translation>Щойно ви зберігаєте QSO, воно надсилається на QRZ.com. Потрібен ключ вашого Logbook: уперше NBMODES запитає його та збереже в сховищі ключів системи</translation>
+    </message>
+    <message>
+        <source>Upload each QSO to Club Log</source>
+        <translation>Вивантажувати кожне QSO до Club Log</translation>
+    </message>
+    <message>
+        <source>As soon as you save a QSO it is sent to Club Log. Needs your Club Log login: the first time NBMODES asks for it and keeps it in the system keychain</source>
+        <translation>Щойно ви зберігаєте QSO, воно надсилається до Club Log. Потрібні ваші дані входу в Club Log: уперше NBMODES запитає їх і збереже в сховищі ключів системи</translation>
+    </message>
+    <message>
+        <source>TQSL and daily downloads</source>
+        <translation>TQSL і щоденні завантаження</translation>
+    </message>
+    <message>
+        <source>found by itself</source>
+        <translation>знайдено автоматично</translation>
+    </message>
+    <message>
+        <source>tqsl.exe used to send the log to LoTW. Empty: NBMODES looks for it by itself</source>
+        <translation>tqsl.exe для надсилання журналу до LoTW. Порожньо: NBMODES шукає його сам</translation>
+    </message>
+    <message>
+        <source>Where is TQSL (TrustedQSL)?</source>
+        <translation>Де TQSL (TrustedQSL)?</translation>
+    </message>
+    <message>
+        <source>TQSL program:</source>
+        <translation>Програма TQSL:</translation>
+    </message>
+    <message>
+        <source>TQSL station location:</source>
+        <translation>Station Location у TQSL:</translation>
+    </message>
+    <message>
+        <source>asked at the first upload</source>
+        <translation>запитується під час першого надсилання</translation>
+    </message>
+    <message>
+        <source>Name of the Station Location in TQSL used to sign the QSOs sent to LoTW</source>
+        <translation>Назва Station Location у TQSL, якою підписуються QSO, надіслані до LoTW</translation>
+    </message>
+    <message>
+        <source>Update CALL3.TXT and LoTW every day</source>
+        <translation>Оновлювати CALL3.TXT і LoTW щодня</translation>
+    </message>
+    <message>
+        <source>Once a day downloads the locators and the list of LoTW users by itself.</source>
+        <translation>Раз на день сам завантажує локатори та список користувачів LoTW.</translation>
+    </message>
+    <message>
+        <source>Fill in missing locators from G7VRD</source>
+        <translation>Доповнювати відсутні локатори з G7VRD</translation>
+    </message>
+    <message>
+        <source>For decoded callsigns that are missing from CALL3.TXT or have only a 4-character locator, asks the public G7VRD API for the 6-character locator (at most 40 per minute, once a day per callsign) and writes it to CALL3.TXT.</source>
+        <translation>Для декодованих позивних, яких немає в CALL3.TXT або які мають лише 4-значний локатор, запитує 6-значний локатор через відкритий API G7VRD (щонайбільше 40 за хвилину, раз на день на позивний) і записує його в CALL3.TXT.</translation>
+    </message>
+    <message>
+        <source>Rotator</source>
+        <translation>Поворотний пристрій</translation>
+    </message>
+    <message>
+        <source>Turn the antenna on a double click on a decode</source>
+        <translation>Повертати антену подвійним клацанням на декодованому рядку</translation>
+    </message>
+    <message>
+        <source>Double click on a decode: the rotator turns the antenna to the azimuth of the station</source>
+        <translation>Подвійне клацання на декодованому рядку: поворотний пристрій спрямовує антену на азимут станції</translation>
+    </message>
+    <message>
+        <source>PstRotator (UDP)</source>
+        <translation>PstRotator (UDP)</translation>
+    </message>
+    <message>
+        <source>Hamlib rotctld (TCP)</source>
+        <translation>Hamlib rotctld (TCP)</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>Протокол:</translation>
+    </message>
+    <message>
+        <source>Host:</source>
+        <translation>Хост:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Порт:</translation>
+    </message>
+    <message>
+        <source>Antenna lobe (half width):</source>
+        <translation>Пелюстка антени (піврозмах):</translation>
+    </message>
+    <message>
+        <source>After turning, the status bar warns if the station is outside the antenna lobe</source>
+        <translation>Після повороту рядок стану попереджає, якщо станція поза пелюсткою антени</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>Метеорний зв&apos;язок: спрямовувати антену на HOT A або HOT B замість прямого азимута</translation>
+    </message>
+    <message>
+        <source>In MSK144, FSK441, JT6M, JTMS and ISCAT send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>У MSK144, FSK441, JT6M, JTMS та ISCAT спрямовувати поворотний пристрій на HOT A або HOT B замість прямого азимута</translation>
+    </message>
+    <message>
+        <source>Hot spot:</source>
+        <translation>Точка HOT:</translation>
+    </message>
+    <message>
+        <source>Automatic (best side for sporadic meteors now)</source>
+        <translation>Автоматично (найкращий бік для спорадичних метеорів зараз)</translation>
+    </message>
+    <message>
+        <source>HOT A (left of the path)</source>
+        <translation>HOT A (ліворуч від траси)</translation>
+    </message>
+    <message>
+        <source>HOT B (right of the path)</source>
+        <translation>HOT B (праворуч від траси)</translation>
+    </message>
+    <message>
+        <source>AMS Bulletin 203 table (as WSJT-X)</source>
+        <translation>Таблиця AMS Bulletin 203 (як WSJT-X)</translation>
+    </message>
+    <message>
+        <source>Geometric: distance from the path line</source>
+        <translation>Геометричний: відстань від лінії траси</translation>
+    </message>
+    <message>
+        <source>Method:</source>
+        <translation>Метод:</translation>
+    </message>
+    <message>
+        <source> km</source>
+        <translation> км</translation>
+    </message>
+    <message>
+        <source>Distance of the hot spots from the middle of the path, at right angles (W8WN: 50–150 km)</source>
+        <translation>Відстань точок HOT від середини траси під прямим кутом (W8WN: 50–150 км)</translation>
+    </message>
+    <message>
+        <source>Distance from the path:</source>
+        <translation>Відстань від траси:</translation>
+    </message>
+    <message>
+        <source>Trail height:</source>
+        <translation>Висота слідів:</translation>
+    </message>
+    <message>
+        <source>Mean height of the meteor trails (E layer): it changes only the elevation shown, not the azimuth</source>
+        <translation>Середня висота метеорних слідів (шар E): змінює лише показаний кут місця, а не азимут</translation>
+    </message>
+    <message>
+        <source>Theme:</source>
+        <translation>Тема:</translation>
+    </message>
+    <message>
+        <source>Colours of the whole program. Changes at once, without restart. Same choice as View › Appearance › Theme</source>
+        <translation>Кольори всієї програми. Змінюються одразу, без перезапуску. Те саме, що Вигляд › Вигляд › Тема</translation>
+    </message>
+    <message>
+        <source>Country prefix beside the name</source>
+        <translation>Префікс країни поруч із назвою</translation>
+    </message>
+    <message>
+        <source>Writes the country prefix before the country name on the decoded lines (IT9 Sicily).</source>
+        <translation>Пише префікс країни перед назвою країни в декодованих рядках (IT9 Сицилія).</translation>
+    </message>
+    <message>
+        <source>Menu tooltips</source>
+        <translation>Підказки меню</translation>
+    </message>
+    <message>
+        <source>Shows these explanations when the pointer rests on a menu entry.</source>
+        <translation>Показує ці пояснення, коли вказівник затримується на пункті меню.</translation>
+    </message>
+    <message>
+        <source>Automatic Hound when a Fox is heard</source>
+        <translation>Автоматичний Hound, коли чути Fox</translation>
+    </message>
+    <message>
+        <source>In normal FT8, when a DXpedition Fox is decoded switch to Hound without changing the radio frequency, and go back to normal FT8 when the QSO with the Fox is over. TX is never enabled automatically.</source>
+        <translation>У звичайному FT8 при декодуванні Fox DX-експедиції переходити в Hound без зміни частоти трансивера й повертатися до звичайного FT8 після завершення QSO з Fox. TX ніколи не вмикається автоматично.</translation>
+    </message>
+    <message>
+        <source>Recognize SuperFox in normal FT8</source>
+        <translation>Розпізнавати SuperFox у звичайному FT8</translation>
+    </message>
+    <message>
+        <source>In normal FT8 also try the SuperFox decoder in the first (even) periods. Uses some more CPU every 30 seconds.</source>
+        <translation>У звичайному FT8 пробувати також декодер SuperFox у перших (парних) періодах. Трохи більше навантажує CPU кожні 30 секунд.</translation>
+    </message>
+    <message>
+        <source>NTP server:</source>
+        <translation>Сервер NTP:</translation>
+    </message>
+    <message>
+        <source>Server to compare the PC clock with (right click on the clock offers the same choice)</source>
+        <translation>Сервер для порівняння з годинником ПК (клацання правою кнопкою на годиннику пропонує той самий вибір)</translation>
+    </message>
+    <message>
+        <source>Correct the clock used by NBMODES automatically</source>
+        <translation>Автоматично коригувати годинник, який використовує NBMODES</translation>
+    </message>
+    <message>
+        <source>Corrects the time used by NBMODES by itself: from NTP, or from the DT of the decodes when no NTP server answers. The Windows clock does not change.</source>
+        <translation>Сам коригує час, що використовує NBMODES: за NTP або за DT декодованих сигналів, коли жоден сервер NTP не відповідає. Годинник Windows не змінюється.</translation>
+    </message>
+    <message>
+        <source>Waterfall drawing:</source>
+        <translation>Малювання водоспаду:</translation>
+    </message>
+    <message>
+        <source>Automatic (GPU if suitable)</source>
+        <translation>Автоматично (GPU, якщо придатний)</translation>
+    </message>
+    <message>
+        <source>Always with the GPU</source>
+        <translation>Завжди через GPU</translation>
+    </message>
+    <message>
+        <source>Always with the CPU</source>
+        <translation>Завжди через CPU</translation>
+    </message>
+    <message>
+        <source>Who draws the waterfall: graphics card or processor. Change it only if the waterfall stutters.</source>
+        <translation>Хто малює водоспад: відеокарта чи процесор. Змінюйте, лише якщо водоспад смикається.</translation>
+    </message>
+    <message>
+        <source>Late phase: MSHV engine</source>
+        <translation>Пізня фаза: рушій MSHV</translation>
+    </message>
+    <message>
+        <source>Used only with the late phase on (Decode menu). Off saves CPU on old PCs</source>
+        <translation>Використовується лише з увімкненою пізньою фазою (меню «Декодування»). Вимкнення економить CPU на старих ПК</translation>
+    </message>
+    <message>
+        <source>Late phase: Decodium engine</source>
+        <translation>Пізня фаза: рушій Decodium</translation>
+    </message>
+    <message>
+        <source>Used only with the late phase on (Decode menu), on Windows 10 and later. Off saves CPU on old PCs</source>
+        <translation>Використовується лише з увімкненою пізньою фазою (меню «Декодування»), у Windows 10 і новіших. Вимкнення економить CPU на старих ПК</translation>
+    </message>
+    <message>
+        <source>JT65: maximum decodes per period:</source>
+        <translation>JT65: максимум декодувань за період:</translation>
+    </message>
+    <message>
+        <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
+        <translation>JT65 зупиняється після такої кількості декодувань за період (як «Max decoded signals» у MSHV): на повільних комп&apos;ютерах декодер встигає. Усі = без обмеження</translation>
+    </message>
+    <message>
+        <source>Also use the ADIF of another program (read only)</source>
+        <translation>Також використовувати ADIF іншої програми (лише читання)</translation>
+    </message>
+    <message>
+        <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
+        <translation>QSO з WSJT-X, JTDX, MSHV або з апаратного журналу вашої станції також вважаються вже спрацьованими, на всіх діапазонах і в усіх режимах, за вибраними вами правилами. Файл лише читається: нові QSO потрапляють тільки в журнал NBMODES, а QSO з цього файлу ніколи не надсилаються до онлайн-сервісів.</translation>
+    </message>
+    <message>
+        <source>ADIF file of the other program</source>
+        <translation>Файл ADIF іншої програми</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>Вибрати файл…</translation>
+    </message>
+    <message>
+        <source>This is the NBMODES log: it is already used.</source>
+        <translation>Це журнал NBMODES: він уже використовується.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -5154,6 +5650,10 @@ Error: %2 - %3</source>
         <source>. The radio&apos;s port is held by another program, or by a copy of NBMODES that did not close: unplug the radio&apos;s USB cable for a few seconds (or restart Windows).</source>
         <translation>. Порт трансивера зайнятий іншою програмою або копією NBMODES, яка не закрилася: від'єднайте USB-кабель трансивера на кілька секунд (або перезапустіть Windows).</translation>
     </message>
+    <message>
+        <source>setting satellite mode</source>
+        <translation>вмикаю супутниковий режим</translation>
+    </message>
 </context>
 <context>
     <name>IARURegions</name>
@@ -5348,6 +5848,10 @@ Error: %2 - %3</source>
     <message>
         <source>Icom LAN: split is on at the radio and it refuses to switch it off</source>
         <translation>Icom LAN: на трансивері ввімкнено рознесення частот, і він відмовляється його вимкнути</translation>
+    </message>
+    <message>
+        <source>Icom LAN: the radio refused the satellite mode</source>
+        <translation>Icom LAN: трансивер відхилив супутниковий режим</translation>
     </message>
 </context>
 <context>
@@ -6244,6 +6748,10 @@ Error: %2 - %3</source>
         <location filename="../LiveAudioTestController.cpp" line="1505"/>
         <source>Unexpected modal window: %1</source>
         <translation>Неочікуване модальне вікно: %1</translation>
+    </message>
+    <message>
+        <source>The window did not notice that JTTY receive audio was arriving.</source>
+        <translation>Вікно не помітило, що надходить приймальне аудіо JTTY.</translation>
     </message>
 </context>
 <context>
@@ -21214,6 +21722,746 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>No effect in Fox and Hound.</source>
         <translation>Не діє у Fox та Hound.</translation>
     </message>
+    <message>
+        <source>The audio also comes from TCI: it will be back by itself.</source>
+        <translation>Аудіо надходить і через TCI: воно повернеться саме.</translation>
+    </message>
+    <message>
+        <source>TX in %1 s</source>
+        <translation>TX через %1 с</translation>
+    </message>
+    <message>
+        <source>The radio is transmitting but NBMODES is not</source>
+        <translation>Трансивер передає, а NBMODES — ні</translation>
+    </message>
+    <message>
+        <source>MOX left on, or another program? If it goes on, NBMODES stops the transmission after 20 seconds.</source>
+        <translation>Лишився увімкненим MOX чи це інша програма? Якщо так триватиме, NBMODES зупинить передачу через 20 секунд.</translation>
+    </message>
+    <message>
+        <source>NBMODES has sent the stop to the radio.</source>
+        <translation>NBMODES надіслав трансиверу команду зупинки.</translation>
+    </message>
+    <message>
+        <source>The radio does not obey the stop: put it back to receive by hand.</source>
+        <translation>Трансивер не виконує команду зупинки: переведіть його на прийом вручну.</translation>
+    </message>
+    <message>
+        <source>Transmission not started: the radio is not connected.</source>
+        <translation>Передачу не розпочато: трансивер не під&apos;єднано.</translation>
+    </message>
+    <message>
+        <source>Other active alerts: %1</source>
+        <translation>Інші активні попередження: %1</translation>
+    </message>
+    <message>
+        <source>Transmission not started</source>
+        <translation>Передачу не розпочато</translation>
+    </message>
+    <message>
+        <source>the radio is not connected. Check that it is switched on and the settings in Settings › Radio.</source>
+        <translation>трансивер не під&apos;єднано. Перевірте, чи він увімкнений, і налаштування в Налаштування › Трансивер.</translation>
+    </message>
+    <message>
+        <source>the radio is connected but does not give its frequency: choose the band.</source>
+        <translation>трансивер під&apos;єднано, але він не повідомляє частоту: виберіть діапазон.</translation>
+    </message>
+    <message>
+        <source>the radio is not connected</source>
+        <translation>трансивер не під&apos;єднано</translation>
+    </message>
+    <message>
+        <source>The radio is not answering: this is the last frequency used. Check it before sending.</source>
+        <translation>Трансивер не відповідає: це остання використана частота. Перевірте її перед передачею.</translation>
+    </message>
+    <message>
+        <source>The radio stays in USB and does not accept DATA: transmission stopped. If your radio has no DATA mode, choose USB in Settings, Radio, then press Enable Tx.</source>
+        <translation>Трансивер лишається в USB і не приймає DATA: передачу зупинено. Якщо ваш трансивер не має режиму DATA, виберіть USB в Налаштування, Трансивер, потім натисніть «Дозволити передачу».</translation>
+    </message>
+    <message>
+        <source>radio outside every band</source>
+        <translation>трансивер поза всіма діапазонами</translation>
+    </message>
+    <message>
+        <source>The radio is on %1 MHz, outside every amateur band: transmission, Multi Answer and Hunt stopped. Go back to a band and turn them on again.</source>
+        <translation>Трансивер на %1 МГц, поза всіма аматорськими діапазонами: передачу, Multi Answer і полювання зупинено. Поверніться на діапазон і ввімкніть їх знову.</translation>
+    </message>
+    <message>
+        <source>FreqCal outside the amateur bands: transmission stopped. Multi Answer and Hunt stay as they are: choose a band, then press Enable Tx to go on.</source>
+        <translation>FreqCal поза аматорськими діапазонами: передачу зупинено. Multi Answer і полювання лишаються як є: виберіть діапазон, потім натисніть «Дозволити передачу», щоб продовжити.</translation>
+    </message>
+    <message>
+        <source>Switch to JTTY mode: free typing from the keyboard, as in RTTY</source>
+        <translation>Перейти в режим JTTY: вільне набирання з клавіатури, як у RTTY</translation>
+    </message>
+    <message>
+        <source>Status and receive options cards in a separate window</source>
+        <translation>Картки стану та параметрів прийому в окремому вікні</translation>
+    </message>
+    <message>
+        <source>The Mac is short of memory: %1</source>
+        <translation>Mac бракує пам&apos;яті: %1</translation>
+    </message>
+    <message>
+        <source>The decoder did not start after %1 attempts.</source>
+        <translation>Декодер не запустився після %1 спроб.</translation>
+    </message>
+    <message>
+        <source>Tx not started: at %1 s there is no time left in this period; the whole message goes out in the next Tx period</source>
+        <translation>TX не розпочато: на %1 с у цьому періоді не лишилося часу; усе повідомлення піде в наступному періоді передачі</translation>
+    </message>
+    <message>
+        <source>Tx started late, %1 s into the period: this round will hardly be decoded, the whole message goes out in the next Tx period</source>
+        <translation>TX розпочато пізно, через %1 с від початку періоду: цього разу навряд чи декодують, усе повідомлення піде в наступному періоді передачі</translation>
+    </message>
+    <message>
+        <source>The station chosen transmits in this same period: Tx stops now, &quot;%1&quot; goes out in the next Tx period</source>
+        <translation>Вибрана станція передає в цьому самому періоді: TX зупиняється, «%1» піде в наступному періоді передачі</translation>
+    </message>
+    <message>
+        <source>Tx changed on air: now sending &quot;%1&quot;. Too late in this period to be decoded: the whole message goes out in the next Tx period</source>
+        <translation>Повідомлення змінено в ефірі: зараз передається «%1». У цьому періоді вже запізно для декодування: усе повідомлення піде в наступному періоді передачі</translation>
+    </message>
+    <message>
+        <source>Tx changed on air: now sending &quot;%1&quot;</source>
+        <translation>Повідомлення змінено в ефірі: зараз передається «%1»</translation>
+    </message>
+    <message>
+        <source>Receive audio is silent</source>
+        <translation>Приймальне аудіо мовчить</translation>
+    </message>
+    <message>
+        <source>Audio arrives from %1, but it has been silent for %2 s and nothing can be decoded. Check the radio (on, squelch open), the cable, the input (the right one, not muted), and that Vol RX and AGC are not at minimum.</source>
+        <translation>Аудіо надходить з %1, але вже %2 с там тиша, і декодувати нічого. Перевірте трансивер (увімкнений, шумоподавлювач відкритий), кабель, вхід (потрібний, не вимкнений) і чи Vol RX та AGC не на мінімумі.</translation>
+    </message>
+    <message>
+        <source>Also check the system settings, Privacy › Microphone: programs must be allowed to use it.</source>
+        <translation>Перевірте також системні налаштування, Конфіденційність › Мікрофон: програмам має бути дозволено його використовувати.</translation>
+    </message>
+    <message>
+        <source>A QSO import is already running: wait for it to finish</source>
+        <translation>Імпорт QSO вже триває: зачекайте на його завершення</translation>
+    </message>
+    <message>
+        <source>A QSO is in progress or TX is enabled.
+
+The import runs in the background and does not stop decoding or TX, but on a slow PC it can take a while. Import now?</source>
+        <translation>Триває QSO або ввімкнено передачу.
+
+Імпорт іде у фоні й не зупиняє декодування та TX, але на повільному ПК може тривати довго. Імпортувати зараз?</translation>
+    </message>
+    <message>
+        <source>Importing QSOs from %1…</source>
+        <translation>Імпорт QSO з %1…</translation>
+    </message>
+    <message>
+        <source>Run: macros for calling CQ and working the stations that answer (F1-F8, Shift+F1-F8).</source>
+        <translation>Run: макроси для виклику CQ і роботи зі станціями, що відповідають (F1-F8, Shift+F1-F8).</translation>
+    </message>
+    <message>
+        <source>Run</source>
+        <translation>Run</translation>
+    </message>
+    <message>
+        <source>Search and Pounce: macros for answering a station that is calling CQ.</source>
+        <translation>Search and Pounce: макроси для відповіді станції, що дає CQ.</translation>
+    </message>
+    <message>
+        <source>S&amp;&amp;P</source>
+        <translation>S&amp;&amp;P</translation>
+    </message>
+    <message>
+        <source>Chat: macros for an ordinary conversation. Optionally puts your call in front of a message that does not contain it.</source>
+        <translation>Chat: макроси для звичайної розмови. За бажанням ставить ваш позивний перед повідомленням, у якому його немає.</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <source>Chat style only: a message that does not contain your call gets &quot;YOURCALL: &quot; put in front of it, so whoever reads it knows who is sending.</source>
+        <translation>Лише в стилі Chat: у повідомленні без вашого позивного перед ним ставиться «YOURCALL: », щоб той, хто читає, знав, хто передає.</translation>
+    </message>
+    <message>
+        <source>MyCall: prefix</source>
+        <translation>Префікс MyCall:</translation>
+    </message>
+    <message>
+        <source>Installed with the .deb package: updates arrive from your distribution&apos;s update manager (Update Manager, Software Updater or «sudo apt update &amp;&amp; sudo apt upgrade») once the NBMODES repository has been added, see the manual</source>
+        <translation>Встановлено з пакета .deb: оновлення надходять з менеджера оновлень вашого дистрибутива (Update Manager, Software Updater або «sudo apt update &amp;&amp; sudo apt upgrade») після додавання репозиторію NBMODES, див. посібник</translation>
+    </message>
+    <message>
+        <source>Installed with the Arch package: updates arrive with «sudo pacman -Syu» (or Pamac) once the NBMODES repository has been added, see the manual</source>
+        <translation>Встановлено з пакета Arch: оновлення надходять через «sudo pacman -Syu» (або Pamac) після додавання репозиторію NBMODES, див. посібник</translation>
+    </message>
+    <message>
+        <source>AppImage: update it with AppImageUpdate or Gear Lever</source>
+        <translation>AppImage: оновлюйте через AppImageUpdate або Gear Lever</translation>
+    </message>
+    <message>
+        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
+        <translation>Миша та клавіатура теж мають бути без дії: NBMODES попередить вас за хвилину до перезапуску.</translation>
+    </message>
+    <message>
+        <source>In one minute NBMODES closes and restarts by itself with version %1. Move the mouse to postpone.</source>
+        <translation>Через хвилину NBMODES закриється і сам перезапуститься з версією %1. Порухайте мишу, щоб відкласти.</translation>
+    </message>
+    <message>
+        <source>Version %1 ready: waiting until MAP65 and QMAP are closed</source>
+        <translation>Версія %1 готова: чекаю на закриття MAP65 і QMAP</translation>
+    </message>
+    <message>
+        <source>The QSO import from %1 was interrupted because NBMODES closed.
+
+Nothing was written to the log: please run the import again.</source>
+        <translation>Імпорт QSO з %1 перервано, бо NBMODES закрився.
+
+У журнал нічого не записано: виконайте імпорт ще раз.</translation>
+    </message>
+    <message>
+        <source>On 70 cm the default is 60 K, on 23 cm 40 K.</source>
+        <translation>На 70 см типово 60 К, на 23 см — 40 К.</translation>
+    </message>
+    <message>
+        <source>
+Full duplex: reception and decoding go on while transmitting</source>
+        <translation>
+Повний дуплекс: прийом і декодування тривають під час передачі</translation>
+    </message>
+    <message>
+        <source>Next pass %1-%2 UTC, up to %3°.</source>
+        <translation>Наступний проліт %1-%2 UTC, до %3°.</translation>
+    </message>
+    <message>
+        <source>No pass in the next two days.</source>
+        <translation>У найближчі два дні прольотів немає.</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon</source>
+        <translation>RS-44 під горизонтом</translation>
+    </message>
+    <message>
+        <source>Nobody would receive you: CQ, Multi Answer and Hunt are stopped. Turn them on again when the satellite rises. %1</source>
+        <translation>Вас ніхто не прийме: CQ, Multi Answer і полювання зупинено. Увімкніть їх знову, коли супутник зійде. %1</translation>
+    </message>
+    <message>
+        <source>You are transmitting, but nobody will receive you through the satellite. %1</source>
+        <translation>Ви передаєте, але через супутник вас ніхто не прийме. %1</translation>
+    </message>
+    <message>
+        <source>RS-44: transmission refused</source>
+        <translation>RS-44: передачу відхилено</translation>
+    </message>
+    <message>
+        <source>With the Doppler correction your signal would leave the uplink of the satellite (145.935-145.995 MHz). Use a TX audio frequency between %1 and %2 Hz, or move the RX dial.</source>
+        <translation>З доплерівською поправкою ваш сигнал вийшов би за межі uplink супутника (145.935-145.995 МГц). Виберіть звукову частоту TX між %1 і %2 Гц або зсуньте частоту прийому.</translation>
+    </message>
+    <message>
+        <source>no orbital data</source>
+        <translation>немає орбітальних даних</translation>
+    </message>
+    <message>
+        <source>orbital data of today</source>
+        <translation>орбітальні дані за сьогодні</translation>
+    </message>
+    <message>
+        <source>orbital data 1 day old</source>
+        <translation>орбітальним даним 1 день</translation>
+    </message>
+    <message>
+        <source>orbital data %1 days old</source>
+        <translation>орбітальним даним %1 дн.</translation>
+    </message>
+    <message>
+        <source>Click for the passes and the orbital data</source>
+        <translation>Клацніть для прольотів та орбітальних даних</translation>
+    </message>
+    <message>
+        <source>RS-44 · no Doppler</source>
+        <translation>RS-44 · без Доплера</translation>
+    </message>
+    <message>
+        <source>write your locator in Settings › General</source>
+        <translation>вкажіть локатор у Налаштування › Загальні</translation>
+    </message>
+    <message>
+        <source>asking for the orbital data…</source>
+        <translation>запитую орбітальні дані…</translation>
+    </message>
+    <message>
+        <source>orbital data missing, click here</source>
+        <translation>немає орбітальних даних, клацніть тут</translation>
+    </message>
+    <message>
+        <source>RS-44: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>RS-44: кут місця %1°, азимут %2°, відстань %3 км</translation>
+    </message>
+    <message>
+        <source>Doppler applied: RX %1 Hz, TX %2 Hz</source>
+        <translation>Доплер враховано: RX %1 Гц, TX %2 Гц</translation>
+    </message>
+    <message>
+        <source>This pass ends at %1 UTC, up to %2° at %3</source>
+        <translation>Цей проліт закінчується о %1 UTC, до %2° о %3</translation>
+    </message>
+    <message>
+        <source>Your locator has only 4 characters: with 6 the Doppler is more accurate</source>
+        <translation>Ваш локатор має лише 4 знаки: з 6 Доплер точніший</translation>
+    </message>
+    <message>
+        <source>Full duplex: reception and decoding go on while transmitting</source>
+        <translation>Повний дуплекс: прийом і декодування тривають під час передачі</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon, no pass in the next two days</source>
+        <translation>RS-44 під горизонтом, у найближчі два дні прольотів немає</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · next pass %1-%2 UTC, up to %3°, from azimuth %4°</source>
+        <translation>RS-44 під горизонтом · наступний проліт %1-%2 UTC, до %3°, з азимута %4°</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · next pass %1-%2 UTC, up to %3°</source>
+        <translation>RS-44 під горизонтом · наступний проліт %1-%2 UTC, до %3°</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · %1-%2 UTC, %3°</source>
+        <translation>RS-44 під горизонтом · %1-%2 UTC, %3°</translation>
+    </message>
+    <message>
+        <source>RS-44 at %1 UTC, %2°</source>
+        <translation>RS-44 о %1 UTC, %2°</translation>
+    </message>
+    <message>
+        <source>until %1 UTC</source>
+        <translation>до %1 UTC</translation>
+    </message>
+    <message>
+        <source>up to %1°</source>
+        <translation>до %1°</translation>
+    </message>
+    <message>
+        <source>set TX %1</source>
+        <translation>уст. TX %1</translation>
+    </message>
+    <message>
+        <source>set RX %1</source>
+        <translation>уст. RX %1</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite</source>
+        <translation>Супутник RS-44</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite…</source>
+        <translation>Супутник RS-44…</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite in FT4: receive on 435.612 MHz in USB, transmit on 145.993 MHz in LSB, with the Doppler correction</source>
+        <translation>Супутник RS-44 у FT4: прийом на 435.612 МГц в USB, передача на 145.993 МГц в LSB, з доплерівською поправкою</translation>
+    </message>
+    <message>
+        <source>Max elevation</source>
+        <translation>Макс. кут місця</translation>
+    </message>
+    <message>
+        <source>Paste…</source>
+        <translation>Вставити…</translation>
+    </message>
+    <message>
+        <source>The SDR if it covers 435 MHz, otherwise the radio</source>
+        <translation>SDR, якщо він покриває 435 МГц, інакше трансивер</translation>
+    </message>
+    <message>
+        <source>The SDR, with the 70 cm antenna straight on it (no converter)</source>
+        <translation>SDR з антеною 70 см напряму (без конвертера)</translation>
+    </message>
+    <message>
+        <source>The radio</source>
+        <translation>Трансивер</translation>
+    </message>
+    <message>
+        <source>RS-44 is received by</source>
+        <translation>RS-44 приймає</translation>
+    </message>
+    <message>
+        <source>Leave RS-44</source>
+        <translation>Вийти з RS-44</translation>
+    </message>
+    <message>
+        <source>435.610-435.670 MHz goes back to being an ordinary 70 cm frequency. The RS-44 band button turns it on again</source>
+        <translation>435.610-435.670 МГц знову стає звичайною частотою 70 см. Кнопка діапазону RS-44 вмикає режим знову</translation>
+    </message>
+    <message>
+        <source>Without orbital data there is no Doppler correction and no pass list.</source>
+        <translation>Без орбітальних даних немає доплерівської поправки та списку прольотів.</translation>
+    </message>
+    <message>
+        <source>Write your locator in Settings › General: without it there is no Doppler correction.</source>
+        <translation>Вкажіть локатор у Налаштування › Загальні: без нього немає доплерівської поправки.</translation>
+    </message>
+    <message>
+        <source>Above the horizon: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>Над горизонтом: кут місця %1°, азимут %2°, відстань %3 км</translation>
+    </message>
+    <message>
+        <source>Below the horizon: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>Під горизонтом: кут місця %1°, азимут %2°, відстань %3 км</translation>
+    </message>
+    <message>
+        <source>The CAT of this radio cannot set the mode of the transmit VFO: put it in LSB by hand and choose Settings › Radio › Mode “None”</source>
+        <translation>CAT цього трансивера не може задати режим передавального VFO: увімкніть на ньому LSB вручну та виберіть Налаштування › Трансивер › Режим «Немає»</translation>
+    </message>
+    <message>
+        <source>pasted by hand</source>
+        <translation>вставлено вручну</translation>
+    </message>
+    <message>
+        <source>The last update did not succeed</source>
+        <translation>Останнє оновлення не вдалося</translation>
+    </message>
+    <message>
+        <source>They come from CelesTrak (or AMSAT), at most once a day and only with RS-44 chosen. Without the Internet the last ones are used.</source>
+        <translation>Вони беруться з CelesTrak (або AMSAT), щонайбільше раз на день і лише з вибраним RS-44. Без інтернету використовуються останні.</translation>
+    </message>
+    <message>
+        <source>Paste the orbital data</source>
+        <translation>Вставте орбітальні дані</translation>
+    </message>
+    <message>
+        <source>The two lines of RS-44 (satellite 44909), with or without the name above:</source>
+        <translation>Два рядки RS-44 (супутник 44909), з назвою над ними або без:</translation>
+    </message>
+    <message>
+        <source>Orbital data not accepted</source>
+        <translation>Орбітальні дані не прийнято</translation>
+    </message>
+    <message>
+        <source>The text pasted does not hold the two lines of RS-44 (satellite 44909).</source>
+        <translation>У вставленому тексті немає двох рядків RS-44 (супутник 44909).</translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation>Кінець</translation>
+    </message>
+    <message>
+        <source>full duplex</source>
+        <translation>повний дуплекс</translation>
+    </message>
+    <message>
+        <source>my echo %1 Hz</source>
+        <translation>моє відлуння %1 Гц</translation>
+    </message>
+    <message>
+        <source>my echo</source>
+        <translation>моє відлуння</translation>
+    </message>
+    <message>
+        <source>Receiving from the SDR</source>
+        <translation>Прийом з SDR</translation>
+    </message>
+    <message>
+        <source>The SDR does not cover this band: receiving from the radio</source>
+        <translation>SDR не покриває цей діапазон: прийом з трансивера</translation>
+    </message>
+    <message>
+        <source>
+The SDR receives: the radio stays on the uplink</source>
+        <translation>
+Приймає SDR: трансивер лишається на uplink</translation>
+    </message>
+    <message>
+        <source>Waterfall lines and time</source>
+        <translation>Лінії та час на водоспаді</translation>
+    </message>
+    <message>
+        <source>multiple FTOL: narrow windows on Pile-up and RX</source>
+        <translation>кілька FTOL: вузькі вікна на Pile-up і RX</translation>
+    </message>
+    <message>
+        <source>Q65 multiple FTOL (narrow windows)</source>
+        <translation>Q65 кілька FTOL (вузькі вікна)</translation>
+    </message>
+    <message>
+        <source>Decoders</source>
+        <translation>Декодери</translation>
+    </message>
+    <message>
+        <source>Rx Frequency too</source>
+        <translation>Також «Частота прийому»</translation>
+    </message>
+    <message>
+        <source>The lines hidden in Band Activity by these filters, by CQ/73 or by the Hide choices disappear from Rx Frequency too. Lines for you and for the current DX stay.
+Off: Rx Frequency also shows stations hidden in Band Activity, so you can see who is calling on top of the DX.
+Keywords work in both windows even when this is off, except for the lines for you and for the current DX.</source>
+        <translation>Рядки, сховані в «Активності на діапазоні» цими фільтрами, фільтрами CQ/73 або пунктами «Сховати», зникають і з вікна «Частота прийому». Рядки для вас і для поточного DX лишаються.
+Вимкнено: вікно «Частота прийому» показує й станції, сховані в «Активності на діапазоні», щоб бачити, хто кличе поверх DX.
+Ключові слова діють в обох вікнах, навіть коли це вимкнено, крім рядків для вас і для поточного DX.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce, Best S+P and Hunt W&amp;P+ do not call the stations hidden by these filters (countries, grids, continents, only new).
+Off: they can also call stations you do not see in Band Activity.
+Stations calling you, the current DX, the hunt queue, the automatic call of the Wanted, the call lock and the «always pass» words do not change.</source>
+        <translation>Wait and Pounce, Best S+P і полювання W&amp;P+ не кличуть станції, сховані цими фільтрами (країни, локатори, континенти, лише нові).
+Вимкнено: вони можуть кликати й станції, яких ви не бачите в «Активності на діапазоні».
+Станції, що кличуть вас, поточний DX, черга полювання, автоматичний виклик Wanted, блокування позивного та слова «завжди пропускати» не змінюються.</translation>
+    </message>
+    <message>
+        <source>%1; yellow underlines only from PSK Reporter</source>
+        <translation>%1; жовте підкреслення лише від PSK Reporter</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>Після двох невдалих спроб на першому сервері використовується резервний. Перший сервер пробується знову кожні 15 хвилин, але ніколи під час передачі.</translation>
+    </message>
+    <message>
+        <source>paused below 144 MHz</source>
+        <translation>на паузі нижче 144 МГц</translation>
+    </message>
+    <message>
+        <source>paused on QO-100</source>
+        <translation>на паузі на QO-100</translation>
+    </message>
+    <message>
+        <source>Paused: on this band the aircraft calculation is not needed. It starts again by itself from 144 MHz up.</source>
+        <translation>Пауза: на цьому діапазоні розрахунок літаків не потрібен. Він сам запуститься знову від 144 МГц і вище.</translation>
+    </message>
+    <message>
+        <source>Paused: on QO-100 the aircraft calculation is not needed. It starts again by itself on the other bands from 144 MHz up.</source>
+        <translation>Пауза: на QO-100 розрахунок літаків не потрібен. Він сам запуститься знову на інших діапазонах від 144 МГц і вище.</translation>
+    </message>
+    <message>
+        <source>The aircraft calculation works from 144 MHz up and not on QO-100: on this band there are no windows to send.</source>
+        <translation>Розрахунок літаків працює від 144 МГц і вище та не на QO-100: на цьому діапазоні надсилати вікна нема чого.</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>MAP65 / QMAP з SDR…</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP…</source>
+        <translation>MAP65 / QMAP…</translation>
+    </message>
+    <message>
+        <source>Confirms this window and opens the one that sends the I/Q to MAP65 and QMAP</source>
+        <translation>Підтверджує це вікно й відкриває вікно, що надсилає I/Q до MAP65 і QMAP</translation>
+    </message>
+    <message>
+        <source>I/Q output</source>
+        <translation>Вихід I/Q</translation>
+    </message>
+    <message>
+        <source>TX stays off until you press Enable Tx: a fault or standby had stopped it</source>
+        <translation>TX вимкнена, доки ви не натиснете «Дозволити передачу»: її зупинили несправність або режим сну</translation>
+    </message>
+    <message>
+        <source>QSO with %1 logged in the Multi Answer file (%2 %3)</source>
+        <translation>QSO з %1 записано у файл Multi Answer (%2 %3)</translation>
+    </message>
+    <message>
+        <source>Multi Answer log</source>
+        <translation>Журнал Multi Answer</translation>
+    </message>
+    <message>
+        <source>Multi Answer session ended: %1 QSOs are in the separate ADIF file
+%2
+
+They are not in the main log: import the file into your logging program when you want.</source>
+        <translation>Сеанс Multi Answer завершено: %1 QSO — в окремому файлі ADIF
+%2
+
+Їх немає в основному журналі: імпортуйте файл у свій апаратний журнал, коли захочете.</translation>
+    </message>
+    <message>
+        <source>The decoder did not start: new attempt in %1 s</source>
+        <translation>Декодер не запустився: нова спроба через %1 с</translation>
+    </message>
+    <message>
+        <source>ALLCALL7.TXT not found or damaged: FT8 decodes without the callsign filter. Reinstall NBMODES.</source>
+        <translation>ALLCALL7.TXT не знайдено або пошкоджено: FT8 декодує без фільтра позивних. Перевстановіть NBMODES.</translation>
+    </message>
+    <message>
+        <source>The decoder could not be restarted (its shared memory could not be prepared). NBMODES will close: start it again and use Report a problem.</source>
+        <translation>Декодер не вдалося перезапустити (не вдалося підготувати його спільну пам&apos;ять). NBMODES закриється: запустіть його знову та скористайтеся «Повідомити про проблему».</translation>
+    </message>
+    <message>
+        <source>A decoder file is missing or blocked. Click to see which file and what to do.</source>
+        <translation>Файл декодера відсутній або заблокований. Клацніть, щоб дізнатися, який і що робити.</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Quit NBMODES and install it again: open the downloaded .dmg, drag NBMODES to the Applications folder and choose Replace, then start it from there. Your settings and your log stay.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES не може запустити декодер, бо цей файл відсутній або заблокований:
+
+%1
+
+Вийдіть із NBMODES і встановіть його знову: відкрийте завантажений .dmg, перетягніть NBMODES у теку «Програми», виберіть «Замінити», потім запустіть звідти. Налаштування та журнал збережуться.
+
+Доки файлу немає, декодування не запуститься.</translation>
+    </message>
+    <message>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Install NBMODES again: download the package, or use the reinstall command of your package manager (with apt: sudo apt install --reinstall nbmodes-ic8tem). Your settings and your log stay.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES не може запустити декодер, бо цей файл відсутній або заблокований:
+
+%1
+
+Встановіть NBMODES знову: завантажте пакет або виконайте команду перевстановлення вашого менеджера пакетів (для apt: sudo apt install --reinstall nbmodes-ic8tem). Налаштування та журнал збережуться.
+
+Доки файлу немає, декодування не запуститься.</translation>
+    </message>
+    <message>
+        <source>silent: radio off, wrong or muted input?</source>
+        <translation>тиша: трансивер вимкнено, вхід не той чи заглушений?</translation>
+    </message>
+    <message>
+        <source>Skip Tx1: QSOs start with the report</source>
+        <translation>Пропускати Tx1: QSO починаються з рапорту</translation>
+    </message>
+    <message>
+        <source>skipped</source>
+        <translation>пропущено</translation>
+    </message>
+    <message>
+        <source>NBMODES manual (Alt: transmit Tx6)</source>
+        <translation>Посібник NBMODES (Alt: передати Tx6)</translation>
+    </message>
+    <message>
+        <source>These files cannot be read: their QSOs are missing from the ADIF extract.
+%1</source>
+        <translation>Ці файли не читаються: їхніх QSO немає у витягу ADIF.
+%1</translation>
+    </message>
+    <message>
+        <source>DXCC, zones, distance and QSOs in the log of the DX call (new in bold), and QRZ.com or HamQTH data</source>
+        <translation>DXCC, зони, відстань і QSO в журналі для позивного DX (нові жирним), а також дані QRZ.com або HamQTH</translation>
+    </message>
+    <message>
+        <source>JT65: maximum decodes per period</source>
+        <translation>JT65: максимум декодувань за період</translation>
+    </message>
+    <message>
+        <source>Log QSO: the confirmed QSO with %1 is already in the log. Press again to log it anyway</source>
+        <translation>Записати QSO: підтверджене QSO з %1 вже є в журналі. Натисніть ще раз, щоб записати попри це</translation>
+    </message>
+    <message>
+        <source>Transmission has been stopped: check that the radio is back in receive, then press Enable Tx when it answers.</source>
+        <translation>Передачу зупинено: переконайтеся, що трансивер повернувся на прийом, потім натисніть «Дозволити передачу», коли він відповість.</translation>
+    </message>
+    <message>
+        <source>Transmission stopped: no output sound card is chosen. Choose it in Settings › Audio, then press Enable Tx.</source>
+        <translation>Передачу зупинено: не вибрано вихідну звукову карту. Виберіть її в Налаштування › Аудіо, потім натисніть «Дозволити передачу».</translation>
+    </message>
+    <message>
+        <source>Transmission stopped: the output sound card &quot;%1&quot; is not there. Connect it again, then press Enable Tx.</source>
+        <translation>Передачу зупинено: вихідної звукової карти «%1» немає. Під&apos;єднайте її знову, потім натисніть «Дозволити передачу».</translation>
+    </message>
+    <message>
+        <source>TX not started: the radio does not answer.</source>
+        <translation>TX не розпочато: трансивер не відповідає.</translation>
+    </message>
+    <message>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;. Its ADIF line is in the verbose log, to add it by hand.</source>
+        <translation>QSO з %1 НЕМАЄ в журналі: не вдається записати в «%2». Його рядок ADIF є в детальному журналі, щоб додати вручну.</translation>
+    </message>
+    <message>
+        <source>The output sound card stopped during the transmission: transmission stopped. Check its cable, then press Enable Tx.</source>
+        <translation>Вихідна звукова карта зупинилася під час передачі: передачу припинено. Перевірте кабель, потім натисніть «Дозволити передачу».</translation>
+    </message>
+    <message>
+        <source>ADIF of another program…</source>
+        <translation>ADIF іншої програми…</translation>
+    </message>
+    <message>
+        <source>ADIF of another program</source>
+        <translation>ADIF іншої програми</translation>
+    </message>
+    <message>
+        <source>%1 is no longer there. The QSOs already read still count.</source>
+        <translation>%1 більше немає на місці. Уже прочитані QSO досі враховуються.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read. NBMODES goes on with its own log and tries again by itself.</source>
+        <translation>%1 не читається. NBMODES далі працює зі своїм журналом і сам повторить спробу.</translation>
+    </message>
+    <message>
+        <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
+        <translation>У %1 немає читабельного журналу. NBMODES далі працює зі своїм.</translation>
+    </message>
+    <message>
+        <source>Use the ADIF of another program without copying it…</source>
+        <translation>Використовувати ADIF іншої програми без копіювання…</translation>
+    </message>
+    <message>
+        <source>WSJT-X, JTDX, MSHV or your station log: the file is only read</source>
+        <translation>WSJT-X, JTDX, MSHV або апаратний журнал вашої станції: файл лише читається</translation>
+    </message>
+    <message>
+        <source>rigctld server: the new port takes effect at the next start</source>
+        <translation>Сервер rigctld: новий порт запрацює з наступного запуску</translation>
+    </message>
+    <message>
+        <source>Now %1, set in Settings › Radio (off on bands with a transverter)</source>
+        <translation>Зараз %1, задається в Налаштування › Трансивер (вимкнено на діапазонах із трансвертером)</translation>
+    </message>
+    <message>
+        <source>Decodium engine (SuperLDPC)</source>
+        <translation>Рушій Decodium (SuperLDPC)</translation>
+    </message>
+    <message>
+        <source>Always</source>
+        <translation>Завжди</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>Ніколи</translation>
+    </message>
+    <message>
+        <source>Always (off in this session: errors)</source>
+        <translation>Завжди (у цьому сеансі вимкнено: помилки)</translation>
+    </message>
+    <message>
+        <source>Automatic (off in this session: errors)</source>
+        <translation>Автоматично (у цьому сеансі вимкнено: помилки)</translation>
+    </message>
+    <message>
+        <source>Automatic (off in this session: %1% more lines)</source>
+        <translation>Автоматично (у цьому сеансі вимкнено: рядків більше на %1%)</translation>
+    </message>
+    <message>
+        <source>Automatic (turns off below %1% more lines)</source>
+        <translation>Автоматично (вимикається, якщо приріст рядків менший за %1%)</translation>
+    </message>
+    <message>
+        <source>Decodium needs Windows 10 or later.</source>
+        <translation>Для Decodium потрібна Windows 10 або новіша.</translation>
+    </message>
+    <message>
+        <source>This package does not contain Decodium.</source>
+        <translation>У цьому пакеті немає Decodium.</translation>
+    </message>
+    <message>
+        <source>For 1024x768 screens: Band Activity at full height with at least 39 lines, on the right RX frequency, DX call and locator, Tx1-Tx6 and the essential buttons. Spectrum, Multi Answer and the other commands are in the ☰ menu or in their own windows</source>
+        <translation>Для екранів 1024x768: «Активність на діапазоні» на всю висоту, щонайменше 39 рядків, праворуч — частота прийому, позивний і локатор DX, Tx1-Tx6 та основні кнопки. Спектр, Multi Answer та інші команди — в меню ☰ або у власних вікнах</translation>
+    </message>
+    <message>
+        <source>Tune, Decode, Erase, Hold Tx Freq and Generate standard messages</source>
+        <translation>«Налаштування тоном», «Декодувати», «Очистити», «Утримувати частоту передачі» та «Стандартні повідомлення»</translation>
+    </message>
+    <message>
+        <source>DX</source>
+        <translation>DX</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -21899,6 +23147,10 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>Free split: the rig is only the PTT. Settings › Radio: Rig “None” and PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”. The program sends no TX frequency: tune the rig by hand so that it transmits on the uplink %1 MHz at the dial (rig dial = uplink minus the up-converter oscillator, e.g. 2400.040 − 1968 = 432.040 MHz). The frequency shown is the downlink: “OK and go to RX frequency” puts it on %2 MHz. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; transmission is refused only if the uplink falls outside the transponder.</source>
         <translation>Вільне рознесення: трансивер — лише PTT. Налаштування › Трансивер: Трансивер «Немає» і PTT DTR або RTS на COM-порту трансивера (або VOX), Рознесення частот «Немає». Програма не надсилає частоту TX: налаштуйте трансивер вручну, щоб він передавав на uplink %1 МГц за шкалою (шкала трансивера = uplink мінус генератор конвертера, напр. 2400.040 − 1968 = 432.040 МГц). Показана частота — downlink: «OK і перейти на частоту RX» ставить її на %2 МГц. QSO записується на uplink (FREQ/BAND) з downlink у FREQ_RX/BAND_RX; передача відхиляється лише якщо uplink виходить за межі транспондера.</translation>
     </message>
+    <message>
+        <source>JT65: maximum decodes per period</source>
+        <translation>JT65: максимум декодувань за період</translation>
+    </message>
 </context>
 <context>
     <name>NbmIc7300Checkup</name>
@@ -22245,6 +23497,14 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>(CQRLOG must be open, or export to ADIF and import the .adi instead.)</source>
         <translation>(CQRLOG має бути відкритим, або експортуйте в ADIF та імпортуйте файл .adi.)</translation>
     </message>
+    <message>
+        <source>Import stopped because NBMODES is closing: nothing was written.</source>
+        <translation>Імпорт зупинено, бо NBMODES закривається: нічого не записано.</translation>
+    </message>
+    <message>
+        <source>The NBMODES log is in use by another program: nothing was written, try again.</source>
+        <translation>Журнал NBMODES зайнятий іншою програмою: нічого не записано, спробуйте ще раз.</translation>
+    </message>
 </context>
 <context>
     <name>NbmTheme</name>
@@ -22290,6 +23550,10 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <location filename="../Network/NetworkAccessManager.cpp" line="38"/>
         <source>Network SSL/TLS Errors</source>
         <translation>Помилки SSL/TLS у мережі</translation>
+    </message>
+    <message>
+        <source>This request was not made. After &quot;Ignore&quot; the next ones go through: if you asked for it yourself, repeat it.</source>
+        <translation>Цей запит не виконано. Після «Ігнорувати» наступні пройдуть: якщо ви самі його запитували, повторіть.</translation>
     </message>
 </context>
 <context>
@@ -22825,6 +24089,10 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <source>DXCC not confirmed on LoTW</source>
         <translation>DXCC не підтверджено в LoTW</translation>
+    </message>
+    <message>
+        <source>drawn by the CPU (Auto on macOS)</source>
+        <translation>малює CPU (Авто в macOS)</translation>
     </message>
 </context>
 <context>
@@ -24172,6 +25440,14 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <source>TCI WebSocket send progress; no radio DAC or RF playback confirmation</source>
         <translation>Хід надсилання WebSocket TCI; немає підтвердження відтворення DAC радіо чи RF</translation>
     </message>
+    <message>
+        <source>The TCI server at %1 accepts the connection and closes it at once: check the TCI port in ExpertSDR/Thetis, or whether another program is using it</source>
+        <translation>Сервер TCI за адресою %1 приймає з&apos;єднання і одразу його закриває: перевірте порт TCI в ExpertSDR/Thetis або чи не використовує його інша програма</translation>
+    </message>
+    <message>
+        <source>TCI: the SDR program could not be started (press Start/Power in ExpertSDR/Thetis)</source>
+        <translation>TCI: програму SDR не вдалося запустити (натисніть Start/Power в ExpertSDR/Thetis)</translation>
+    </message>
 </context>
 <context>
     <name>TransceiverBase</name>
@@ -24180,6 +25456,10 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <source>Unexpected rig error</source>
         <translatorcomment>JTDX 2.2.160-rc9</translatorcomment>
         <translation>Непередбачена помилка трансівера</translation>
+    </message>
+    <message>
+        <source>satellite mode is on but there is no transmit frequency</source>
+        <translation>супутниковий режим увімкнено, але немає частоти передачі</translation>
     </message>
 </context>
 <context>
@@ -24634,6 +25914,46 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <source>Scale spectrum by median value.</source>
         <translation>Масштабувати спектр за медіанним значенням.</translation>
     </message>
+    <message>
+        <source>JTTY: a click on a callsign label also sets the Tx frequency to that signal</source>
+        <translation>JTTY: клацання на мітці позивного також ставить частоту TX на цей сигнал</translation>
+    </message>
+    <message>
+        <source>Tx on call</source>
+        <translation>TX на позивний</translation>
+    </message>
+    <message>
+        <source>Lines and time</source>
+        <translation>Лінії та час</translation>
+    </message>
+    <message>
+        <source>RX and TX lines on the waterfall, and where to write the time. Also with a right-click on this bar and in ☰ › View.</source>
+        <translation>Лінії RX і TX на водоспаді та де писати час. Також правою кнопкою на цій панелі та в ☰ › Вигляд.</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: full height</source>
+        <translation>Лінії RX і TX: на всю висоту</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: only at the top</source>
+        <translation>Лінії RX і TX: лише вгорі</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: none, no labels either</source>
+        <translation>Лінії RX і TX: немає, і міток теж</translation>
+    </message>
+    <message>
+        <source>Time: on the left</source>
+        <translation>Час: ліворуч</translation>
+    </message>
+    <message>
+        <source>Time: on the right</source>
+        <translation>Час: праворуч</translation>
+    </message>
+    <message>
+        <source>Time: none</source>
+        <translation>Час: немає</translation>
+    </message>
 </context>
 <context>
     <name>WorkedBefore</name>
@@ -24833,6 +26153,14 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <location filename="../logbook/WorkedBefore.cpp" line="1583"/>
         <source>Loading history… Previous results remain in use until loading completes.</source>
         <translation>Завантаження історії… Попередні результати діють, доки завантаження не завершиться.</translation>
+    </message>
+    <message>
+        <source>Not enough memory to read the log: the contacts already loaded stay in use, new attempt in %1 min.</source>
+        <translation>Бракує пам&apos;яті для читання журналу: вже завантажені зв&apos;язки лишаються в роботі, нова спроба через %1 хв.</translation>
+    </message>
+    <message>
+        <source>Not enough memory to read the log: new attempt in %1 min.</source>
+        <translation>Бракує пам&apos;яті для читання журналу: нова спроба через %1 хв.</translation>
     </message>
 </context>
 <context>
@@ -27806,6 +29134,14 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
         <source>Free text phrases (as today, menu of the Tx lines)</source>
         <translation>Фрази вільного тексту (як зараз, меню рядків Tx)</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Log the receive dial frequency (for example 144.174 MHz) instead of dial + TX audio frequency (144.176 MHz). The same value goes to the ADIF log, UDP and the online logs. Satellite and crossband QSOs keep their uplink and downlink frequencies.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Записувати частоту налаштування приймача (наприклад, 144.174 МГц) замість частоти налаштування + звукової частоти TX (144.176 МГц). Те саме значення йде в журнал ADIF, UDP та онлайн-журнали. Супутникові та крос-бендові QSO зберігають свої частоти uplink і downlink.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Log the dial frequency (without audio)</source>
+        <translation>Записувати частоту налаштування (без звукової)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -27994,6 +29330,42 @@ The damaged file is kept as:
 
 Пошкоджений файл збережено як:
 %1</translation>
+    </message>
+    <message>
+        <source>The decoder of the previous session is still running</source>
+        <translation>Декодер попереднього сеансу досі працює</translation>
+    </message>
+    <message>
+        <source>NBMODES closed without stopping it. Wait a minute and start NBMODES again. If it happens again, restart the computer.</source>
+        <translation>NBMODES закрився, не зупинивши його. Зачекайте хвилину й запустіть NBMODES знову. Якщо повториться, перезавантажте комп&apos;ютер.</translation>
+    </message>
+    <message>
+        <source>%1 is still closing: it may be saving its files or finishing a QSO import.</source>
+        <translation>%1 ще закривається: можливо, він зберігає файли або завершує імпорт QSO.</translation>
+    </message>
+    <message>
+        <source>Wait a minute, then start it again. Closing it by force now could leave the log half written.</source>
+        <translation>Зачекайте хвилину й запустіть знову. Примусове закриття зараз може залишити журнал записаним наполовину.</translation>
+    </message>
+    <message>
+        <source>«Close the stuck copy and start normally» closes it and starts with your usual settings.</source>
+        <translation>«Закрити завислу копію і запустити звичайно» закриває її та запускає програму з вашими звичайними налаштуваннями.</translation>
+    </message>
+    <message>
+        <source>The stuck copy could not be closed. Restart the computer, then start %1 again.</source>
+        <translation>Завислу копію не вдалося закрити. Перезавантажте комп&apos;ютер, потім знову запустіть %1.</translation>
+    </message>
+    <message>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, end %1 (process %2) in Task Manager and start %3 again.</source>
+        <translation>Якщо вікна вже відкритої копії не видно, зачекайте хвилину: вона, можливо, ще запускається. Якщо нічого не з&apos;явиться, закрийте це повідомлення, завершіть %1 (процес %2) у Диспетчері завдань і знову запустіть %3.</translation>
+    </message>
+    <message>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, press Option-Command-Esc, choose %1 in the list, click Force Quit and start it again.</source>
+        <translation>Якщо вікна вже відкритої копії не видно, зачекайте хвилину: вона, можливо, ще запускається. Якщо нічого не з&apos;явиться, закрийте це повідомлення, натисніть Option-Command-Esc, виберіть %1 у списку, натисніть «Примусово завершити» й запустіть знову.</translation>
+    </message>
+    <message>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, close process %1 (system monitor, or kill -9 %1) and start %2 again.</source>
+        <translation>Якщо вікна вже відкритої копії не видно, зачекайте хвилину: вона, можливо, ще запускається. Якщо нічого не з&apos;явиться, закрийте це повідомлення, завершіть процес %1 (системний монітор або kill -9 %1) і знову запустіть %2.</translation>
     </message>
 </context>
 <context>
@@ -28336,6 +29708,10 @@ The damaged file is kept as:
         <source>%1 callsigns — %2. The previous one is in CALL3.bak.</source>
         <translation>позивних: %1 — %2. Попередній файл у CALL3.bak.</translation>
     </message>
+    <message>
+        <source>%1 cannot be read now, perhaps another program is using it. Nothing was changed: it will be tried again later.</source>
+        <translation>%1 зараз не читається, можливо, його використовує інша програма. Нічого не змінено: спробу повторять пізніше.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::CallInfo</name>
@@ -28580,6 +29956,30 @@ The damaged file is kept as:
     <message>
         <source>(not sent: not logged in)</source>
         <translation>(не надіслано: вхід не виконано)</translation>
+    </message>
+    <message>
+        <source>closed by the server</source>
+        <translation>закрито сервером</translation>
+    </message>
+    <message>
+        <source>not answering</source>
+        <translation>не відповідає</translation>
+    </message>
+    <message>
+        <source>not answering (connected, but the server stays silent)</source>
+        <translation>не відповідає (з&apos;єднання є, але сервер мовчить)</translation>
+    </message>
+    <message>
+        <source>the server refuses the connection: try another cluster</source>
+        <translation>сервер відхиляє з&apos;єднання: спробуйте інший кластер</translation>
+    </message>
+    <message>
+        <source>connection lost: no data from the server</source>
+        <translation>з&apos;єднання втрачено: немає даних від сервера</translation>
+    </message>
+    <message>
+        <source>%1 is not answering: using the backup server %2</source>
+        <translation>%1 не відповідає: використовується резервний сервер %2</translation>
     </message>
 </context>
 <context>
@@ -30572,6 +31972,32 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>Last 4 passes of each station: +3 dB or more is rising, -3 dB or less is fading. Only inside the same group: «answer now» and QSOs half done still come first. Not with «order of arrival».</source>
         <translation>Останні 4 проходи кожної станції: +3 dB або більше — посилюється, -3 dB або менше — слабшає. Лише в межах тієї самої групи: «відповісти зараз» і напівзавершені QSO і далі йдуть першими. Не з «порядком надходження».</translation>
     </message>
+    <message>
+        <source>Multi Answer log</source>
+        <translation>Журнал Multi Answer</translation>
+    </message>
+    <message>
+        <source>Log Multi Answer QSOs automatically, without the Log QSO window</source>
+        <translation>Записувати QSO Multi Answer автоматично, без вікна «Записати QSO»</translation>
+    </message>
+    <message>
+        <source>Each QSO goes into the log when it ends (RR73/73), even with «Prompt me to log QSO» on. A QSO already logged in the last 10 minutes (same call, band and mode) is not logged twice.</source>
+        <translation>Кожне QSO потрапляє в журнал після завершення (RR73/73), навіть коли ввімкнено «Питати перед записом QSO». QSO, уже записане за останні 10 хвилин (той самий позивний, діапазон і режим), двічі не записується.</translation>
+    </message>
+    <message>
+        <source>together with the main log</source>
+        <translation>разом з основним журналом</translation>
+    </message>
+    <message>
+        <source>separate ADIF file</source>
+        <translation>окремий файл ADIF</translation>
+    </message>
+    <message>
+        <source>Together: Multi Answer QSOs go into the main log, UDP and the online logs as usual.
+Separate: they go only into an ADIF file of their own, one per Multi Answer session (folder MultiAnswer next to the log); not into the main log, UDP, N1MM, Club Log, QRZ, Cloudlog or eQSL. They still count as worked. When you switch Multi Answer off the program shows where the file is.</source>
+        <translation>Разом: QSO Multi Answer ідуть в основний журнал, UDP та онлайн-журнали як зазвичай.
+Окремо: вони йдуть лише у власний файл ADIF, по одному на сеанс Multi Answer (тека MultiAnswer поруч із журналом); не в основний журнал, UDP, N1MM, Club Log, QRZ, Cloudlog чи eQSL. Вони все одно вважаються спрацьованими. Коли ви вимикаєте Multi Answer, програма показує, де файл.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::NotifyPage</name>
@@ -32047,6 +33473,46 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>IC-7610: the I/Q is back.</source>
         <translation>IC-7610: потік I/Q відновлено.</translation>
     </message>
+    <message>
+        <source>the ExtIO DLL is still busy: close the other source that uses it, or restart NBMODES</source>
+        <translation>DLL ExtIO досі зайнята: закрийте інше джерело, що її використовує, або перезапустіть NBMODES</translation>
+    </message>
+    <message>
+        <source>the receiver does not answer: close the other programs that use it, or restart NBMODES</source>
+        <translation>приймач не відповідає: закрийте інші програми, що його використовують, або перезапустіть NBMODES</translation>
+    </message>
+    <message>
+        <source>the ExtIO DLL does not answer (%1)</source>
+        <translation>DLL ExtIO не відповідає (%1)</translation>
+    </message>
+    <message>
+        <source>the 32-bit bridge for ExtIO DLLs is from another NBMODES version: install NBMODES again</source>
+        <translation>32-бітний міст для DLL ExtIO з іншої версії NBMODES: встановіть NBMODES знову</translation>
+    </message>
+    <message>
+        <source>another DLL that it needs is missing (often the Visual C++ runtime)</source>
+        <translation>бракує іншої потрібної їй DLL (часто це середовище виконання Visual C++)</translation>
+    </message>
+    <message>
+        <source>the ExtIO DLL stopped the I/Q stream: start it again from its window, or reopen the SDR source</source>
+        <translation>DLL ExtIO зупинила потік I/Q: запустіть його знову з її вікна або відкрийте джерело SDR заново</translation>
+    </message>
+    <message>
+        <source>the SDRplay receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>приймач SDRplay від&apos;єднано або він зупинився: перевірте USB-кабель, потім відкрийте джерело SDR заново</translation>
+    </message>
+    <message>
+        <source>the 32-bit bridge for ExtIO DLLs is missing (%1): install NBMODES again</source>
+        <translation>32-бітний міст для DLL ExtIO відсутній (%1): встановіть NBMODES знову</translation>
+    </message>
+    <message>
+        <source>the 32-bit bridge for ExtIO DLLs did not start: %1</source>
+        <translation>32-бітний міст для DLL ExtIO не запустився: %1</translation>
+    </message>
+    <message>
+        <source>the ExtIO DLL stopped working (error 0x%1): reopen the SDR source to try again</source>
+        <translation>DLL ExtIO перестала працювати (помилка 0x%1): відкрийте джерело SDR заново</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsImportDialog</name>
@@ -33218,6 +34684,22 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
         <translation>З IC-7610 центр — це діапазон Main трансивера, а частота дискретизації фіксована: налаштуйте трансивер поблизу каналів або видаліть їх зі списку.</translation>
     </message>
+    <message>
+        <source>Source: %1</source>
+        <translation>Джерело: %1</translation>
+    </message>
+    <message>
+        <source>FT2 calling frequencies (dial, USB). No IARU band plan lists them yet: they are the defaults of Decodium (IU8LMC) and MSHV (LZ2HV). 40 m has two in use, 7.052 and 7.062</source>
+        <translation>Викличні частоти FT2 (налаштування, USB). Їх ще немає в жодному бендплані IARU: це типові значення Decodium (IU8LMC) і MSHV (LZ2HV). На 40 м використовуються дві: 7.052 і 7.062</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Додати</translation>
+    </message>
+    <message>
+        <source>Adds the chosen FT2 frequency to the list, with the FT2 mode; then press Apply</source>
+        <translation>Додає вибрану частоту FT2 до списку з режимом FT2; потім натисніть «Застосувати»</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>
@@ -33925,6 +35407,22 @@ Switch the radio to receive by hand (or turn it off) now.</source>
     <message>
         <source>Preparing the support package…</source>
         <translation>Підготовка пакета для підтримки…</translation>
+    </message>
+    <message>
+        <source>memory snapshot of a crash (what the program was doing at that moment)</source>
+        <translation>знімок пам&apos;яті під час збою (що програма робила в той момент)</translation>
+    </message>
+    <message>
+        <source>The memory snapshot is the exception: it cannot be filtered and may contain pieces of what was in memory, passwords included.</source>
+        <translation>Знімок пам&apos;яті — виняток: його неможливо відфільтрувати, і він може містити фрагменти того, що було в пам&apos;яті, включно з паролями.</translation>
+    </message>
+    <message>
+        <source>Include the memory snapshot of the crash (it may contain passwords)</source>
+        <translation>Додати знімок пам&apos;яті під час збою (він може містити паролі)</translation>
+    </message>
+    <message>
+        <source>crash report</source>
+        <translation>звіт про збій</translation>
     </message>
 </context>
 <context>
@@ -36005,6 +37503,14 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
         <translation>Обмін кожні 30 с. Порядок: airplanes.live, потім OpenSky.</translation>
     </message>
+    <message>
+        <source>Aircraft scatter works from 144 MHz up: no exchange on this band.</source>
+        <translation>Розсіювання від літаків працює від 144 МГц і вище: на цьому діапазоні обміну немає.</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter is paused on QO-100: no exchange.</source>
+        <translation>Розсіювання від літаків на паузі на QO-100: обміну немає.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::HighlightDialog</name>
@@ -37892,6 +39398,34 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
         <translation>Останні 20 коротких сповіщень із часом: записані QSO, відмови, помилки.</translation>
     </message>
+    <message>
+        <source>Green RX and red TX lines along the whole waterfall or only a mark at the top. Time on the left or on the right, from the next period.</source>
+        <translation>Зелені лінії RX і червоні TX уздовж усього водоспаду або лише позначка вгорі. Час ліворуч або праворуч, з наступного періоду.</translation>
+    </message>
+    <message>
+        <source>Free typing from the keyboard, as in RTTY: you transmit whenever you want, no timed periods. If locked, unlock it in Settings › General.</source>
+        <translation>Вільне набирання з клавіатури, як у RTTY: ви передаєте, коли хочете, без часових періодів. Якщо заблоковано, розблокуйте в Налаштування › Загальні.</translation>
+    </message>
+    <message>
+        <source>Q65 only: searches the band in many narrow windows, to hear more weak callers in the Pile-up. It stops in time for your answer.</source>
+        <translation>Лише Q65: шукає по діапазону в багатьох вузьких вікнах, щоб чути більше слабких станцій у Pile-up. Встигає закінчити до вашої відповіді.</translation>
+    </message>
+    <message>
+        <source>Next passes of the RS-44 satellite, orbital data for the Doppler correction, and who receives: SDR or radio.</source>
+        <translation>Найближчі прольоти супутника RS-44, орбітальні дані для доплерівської поправки та хто приймає: SDR чи трансивер.</translation>
+    </message>
+    <message>
+        <source>Decodes the whole moonbounce segment at once: choose the SDR and the band, then MAP65 or QMAP opens already set.</source>
+        <translation>Декодує одразу всю ділянку EME: виберіть SDR і діапазон, і MAP65 або QMAP відкриється вже налаштованою.</translation>
+    </message>
+    <message>
+        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
+        <translation>Використовує журнал іншої програми для обліку спрацьованих: файл лише читається, нічого не копіюється.</translation>
+    </message>
+    <message>
+        <source>Third engine of the late phase. Automatic: off for this session if after 10 periods it finds less than 3% more lines.</source>
+        <translation>Третій рушій пізньої фази. Автоматично: вимикається на цей сеанс, якщо за 10 періодів дає менше ніж на 3% більше рядків.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -39066,6 +40600,30 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <source>FT8/FT4 late phase</source>
         <translation>Пізня фаза FT8/FT4</translation>
     </message>
+    <message>
+        <source>Q65 multiple FTOL (narrow windows)</source>
+        <translation>Q65 кілька FTOL (вузькі вікна)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: it stops after 1-3 s when you may transmit, after 4-12 s when only listening</source>
+        <translation>Лише Q65, кожен період: зупиняється за 1-3 с, коли ви можете передавати, і за 4-12 с, коли лише слухаєте</translation>
+    </message>
+    <message>
+        <source>On a slow PC the last windows are skipped: they never delay your answer.</source>
+        <translation>На повільному ПК останні вікна пропускаються: вони ніколи не затримують вашу відповідь.</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
+        <translation>☰ › Інструменти › MAP65 / QMAP з SDR…</translation>
+    </message>
+    <message>
+        <source>while MAP65 or QMAP is open</source>
+        <translation>поки відкрита MAP65 або QMAP</translation>
+    </message>
+    <message>
+        <source>every 30 s, only from 144 MHz up and not on QO-100</source>
+        <translation>кожні 30 с, лише від 144 МГц і вище та не на QO-100</translation>
+    </message>
 </context>
 <context>
     <name>nbm::notices::Strip</name>
@@ -39087,6 +40645,484 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
     <message>
         <source>No notices yet.</source>
         <translation>Сповіщень ще немає.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::OtherAdifDialog</name>
+    <message>
+        <source>ADIF file of the other program</source>
+        <translation>Файл ADIF іншої програми</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>Вибрати файл…</translation>
+    </message>
+    <message>
+        <source>This is the NBMODES log: it is already used.</source>
+        <translation>Це журнал NBMODES: він уже використовується.</translation>
+    </message>
+    <message>
+        <source>ADIF of another program</source>
+        <translation>ADIF іншої програми</translation>
+    </message>
+    <message>
+        <source>The NBMODES log is still empty. Do you already have your QSOs in WSJT-X, JTDX, MSHV or in your station log?</source>
+        <translation>Журнал NBMODES ще порожній. Ваші QSO вже є у WSJT-X, JTDX, MSHV або в апаратному журналі вашої станції?</translation>
+    </message>
+    <message>
+        <source>NBMODES can also use that ADIF file for &quot;worked before&quot;, for the colours, for new DXCC and grids, for the filters, for Multi Answer and for the hunt.</source>
+        <translation>NBMODES може використовувати цей файл ADIF і для обліку спрацьованих, для кольорів, нових DXCC і локаторів, для фільтрів, для Multi Answer і для полювання.</translation>
+    </message>
+    <message>
+        <source>Use it: the file is only read, never changed. New QSOs go only into the NBMODES log, and the QSOs of this file are never sent to Club Log, eQSL, LoTW or other services.
+Import it: its QSOs are copied once into the NBMODES log, without duplicates.</source>
+        <translation>Використовувати: файл лише читається й ніколи не змінюється. Нові QSO йдуть тільки в журнал NBMODES, а QSO з цього файлу ніколи не надсилаються до Club Log, eQSL, LoTW чи інших сервісів.
+Імпортувати: його QSO один раз копіюються в журнал NBMODES, без дублікатів.</translation>
+    </message>
+    <message>
+        <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>
+        <translation>Це запитання ставиться лише раз. Його можна знайти у Файл › Журнал і в Налаштування › Журнал і LoTW.</translation>
+    </message>
+    <message>
+        <source>Use it</source>
+        <translation>Використовувати</translation>
+    </message>
+    <message>
+        <source>Import it</source>
+        <translation>Імпортувати</translation>
+    </message>
+    <message>
+        <source>No, thanks</source>
+        <translation>Ні, дякую</translation>
+    </message>
+    <message>
+        <source>Do not use it any more</source>
+        <translation>Більше не використовувати</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Закрити</translation>
+    </message>
+    <message>
+        <source>ADIF (*.adi *.adif);;All files (*)</source>
+        <translation>ADIF (*.adi *.adif);;Усі файли (*)</translation>
+    </message>
+    <message>
+        <source>No log of another program found on this computer: choose the ADIF file.</source>
+        <translation>На цьому комп&apos;ютері не знайдено журналу іншої програми: виберіть файл ADIF.</translation>
+    </message>
+    <message>
+        <source>The file is not there now. NBMODES reads it as soon as it comes back.</source>
+        <translation>Файлу зараз немає на місці. NBMODES прочитає його, щойно він повернеться.</translation>
+    </message>
+    <message>
+        <source>%1 MB, last written %2.</source>
+        <translation>%1 МБ, востаннє записано %2.</translation>
+    </message>
+    <message>
+        <source>In use now.</source>
+        <translation>Зараз використовується.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm</name>
+    <message>
+        <source>Not enough memory</source>
+        <translation>Недостатньо пам&apos;яті</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Map65Window</name>
+    <message>
+        <source>SDRplay RSP</source>
+        <translation>SDRplay RSP</translation>
+    </message>
+    <message>
+        <source>ExtIO DLL</source>
+        <translation>ExtIO DLL</translation>
+    </message>
+    <message>
+        <source>IC-7610 ([USB 2] port)</source>
+        <translation>IC-7610 (порт [USB 2])</translation>
+    </message>
+    <message>
+        <source>empty = automatic search</source>
+        <translation>порожньо = автопошук</translation>
+    </message>
+    <message>
+        <source>TCI (SunSDR, ExpertSDR)</source>
+        <translation>TCI (SunSDR, ExpertSDR)</translation>
+    </message>
+    <message>
+        <source>RTL-SDR via network (rtl_tcp)</source>
+        <translation>RTL-SDR через мережу (rtl_tcp)</translation>
+    </message>
+    <message>
+        <source>SpyServer (Airspy, HF+)</source>
+        <translation>SpyServer (Airspy, HF+)</translation>
+    </message>
+    <message>
+        <source>Stereo sound card (FUNcube, Softrock)</source>
+        <translation>Стерео звукова карта (FUNcube, Softrock)</translation>
+    </message>
+    <message>
+        <source>I/Q WAV file</source>
+        <translation>Файл I/Q WAV</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP from the SDR</source>
+        <translation>MAP65 і QMAP з SDR</translation>
+    </message>
+    <message>
+        <source>Receiver</source>
+        <translation>Приймач</translation>
+    </message>
+    <message>
+        <source>The proposed rate is enough: a higher one only uses more CPU</source>
+        <translation>Запропонованої частоти досить: вища лише навантажує CPU</translation>
+    </message>
+    <message>
+        <source>Sample rate</source>
+        <translation>Частота дискретизації</translation>
+    </message>
+    <message>
+        <source>Browse…</source>
+        <translation>Огляд…</translation>
+    </message>
+    <message>
+        <source>DLL window</source>
+        <translation>Вікно DLL</translation>
+    </message>
+    <message>
+        <source>Shows the window of the DLL, where the gain and the antenna are set</source>
+        <translation>Показує вікно DLL, де задаються підсилення та антена</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>Діапазон</translation>
+    </message>
+    <message>
+        <source>Centre</source>
+        <translation>Центр</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP receive 43 kHz below and above</source>
+        <translation>MAP65 і QMAP приймають на 43 кГц нижче та вище</translation>
+    </message>
+    <message>
+        <source>Frequency on the air minus frequency of the receiver: 116 for a 144 to 28 MHz transverter. 0 = no transverter</source>
+        <translation>Частота в ефірі мінус частота приймача: 116 для трансвертера 144 на 28 МГц. 0 = без трансвертера</translation>
+    </message>
+    <message>
+        <source>Transverter oscillator (0 = none)</source>
+        <translation>Гетеродин трансвертера (0 = немає)</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>Програми</translation>
+    </message>
+    <message>
+        <source>Open QMAP</source>
+        <translation>Відкрити QMAP</translation>
+    </message>
+    <message>
+        <source>Open MAP65</source>
+        <translation>Відкрити MAP65</translation>
+    </message>
+    <message>
+        <source>Send the I/Q</source>
+        <translation>Надсилати I/Q</translation>
+    </message>
+    <message>
+        <source>Sends 96 kHz of I/Q around the centre to MAP65 and QMAP while one of them is open, also with this window closed. It turns on by itself when you open them from here</source>
+        <translation>Надсилає 96 кГц I/Q навколо центру до MAP65 і QMAP, поки відкрита одна з них, навіть коли це вікно закрите. Вмикається само, коли ви відкриваєте їх звідси</translation>
+    </message>
+    <message>
+        <source>Fixed level, to measure the noise of Sun and Moon</source>
+        <translation>Фіксований рівень для вимірювання шуму Сонця та Місяця</translation>
+    </message>
+    <message>
+        <source>Normally the level follows the noise, so MAP65 and QMAP always work at their best, but the noise they show never changes</source>
+        <translation>Зазвичай рівень слідує за шумом, тож MAP65 і QMAP завжди працюють найкраще, але шум, який вони показують, не змінюється</translation>
+    </message>
+    <message>
+        <source>This one</source>
+        <translation>Цей</translation>
+    </message>
+    <message>
+        <source>Another one, IP address:</source>
+        <translation>Інший, IP-адреса:</translation>
+    </message>
+    <message>
+        <source>Computer</source>
+        <translation>Комп&apos;ютер</translation>
+    </message>
+    <message>
+        <source>WAV (*.wav)</source>
+        <translation>WAV (*.wav)</translation>
+    </message>
+    <message>
+        <source>DLL (*.dll *.so *.dylib)</source>
+        <translation>DLL (*.dll *.so *.dylib)</translation>
+    </message>
+    <message>
+        <source>File or DLL</source>
+        <translation>Файл або DLL</translation>
+    </message>
+    <message>
+        <source>Sound card</source>
+        <translation>Звукова карта</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Адреса</translation>
+    </message>
+    <message>
+        <source>receiver on %1</source>
+        <translation>приймач на %1</translation>
+    </message>
+    <message>
+        <source>too high for this band</source>
+        <translation>зависоко для цього діапазону</translation>
+    </message>
+    <message>
+        <source>On that computer: input from the network, port %1, 96000 Hz</source>
+        <translation>На тому комп&apos;ютері: вхід з мережі, порт %1, 96000 Гц</translation>
+    </message>
+    <message>
+        <source>It is open</source>
+        <translation>Відкрито</translation>
+    </message>
+    <message>
+        <source>Already open (or port %1 is used by another program)</source>
+        <translation>Уже відкрито (або порт %1 зайнятий іншою програмою)</translation>
+    </message>
+    <message>
+        <source>Its stations arrive in «Active Stations» only with NBMODES in Q65</source>
+        <translation>Їхні станції потрапляють в «Активні станції», лише коли NBMODES у режимі Q65</translation>
+    </message>
+    <message>
+        <source>MAP65 is already open, but not from here: close it and press again</source>
+        <translation>MAP65 уже відкрита, але не звідси: закрийте її й натисніть знову</translation>
+    </message>
+    <message>
+        <source>Not found in the NBMODES folder</source>
+        <translation>Не знайдено в теці NBMODES</translation>
+    </message>
+    <message>
+        <source>It did not start: %1</source>
+        <translation>Не запустилося: %1</translation>
+    </message>
+    <message>
+        <source>Opening…</source>
+        <translation>Відкриваю…</translation>
+    </message>
+    <message>
+        <source>Ready</source>
+        <translation>Готово</translation>
+    </message>
+    <message>
+        <source>Off: it starts when you open MAP65 or QMAP.</source>
+        <translation>Вимкнено: запуститься, коли ви відкриєте MAP65 або QMAP.</translation>
+    </message>
+    <message>
+        <source>Ready: the receiver opens together with MAP65 or QMAP.</source>
+        <translation>Готово: приймач відкриється разом із MAP65 або QMAP.</translation>
+    </message>
+    <message>
+        <source>Write the IP address of the other computer, for example 192.168.1.20.</source>
+        <translation>Впишіть IP-адресу іншого комп&apos;ютера, наприклад 192.168.1.20.</translation>
+    </message>
+    <message>
+        <source>Running: %1, %2, centre %3</source>
+        <translation>Працює: %1, %2, центр %3</translation>
+    </message>
+    <message>
+        <source>, noise %1 dB</source>
+        <translation>, шум %1 дБ</translation>
+    </message>
+    <message>
+        <source>, %1 packets/s</source>
+        <translation>, %1 пакетів/с</translation>
+    </message>
+    <message>
+        <source>File › SDR receive source</source>
+        <translation>Файл › Джерело прийому SDR</translation>
+    </message>
+    <message>
+        <source>in the window of the DLL</source>
+        <translation>у вікні DLL</translation>
+    </message>
+    <message>
+        <source>gain= in the address</source>
+        <translation>gain= в адресі</translation>
+    </message>
+    <message>
+        <source>Noise too low: raise the gain of the receiver (%1).</source>
+        <translation>Шум заслабкий: збільште підсилення приймача (%1).</translation>
+    </message>
+    <message>
+        <source>Noise too high: lower the gain of the receiver (%1).</source>
+        <translation>Шум засильний: зменште підсилення приймача (%1).</translation>
+    </message>
+    <message>
+        <source>%1 gives only %2: MAP65 and QMAP need at least 96 kS/s. Choose a higher sample rate.</source>
+        <translation>%1 дає лише %2: MAP65 і QMAP потребують щонайменше 96 kS/s. Виберіть вищу частоту дискретизації.</translation>
+    </message>
+    <message>
+        <source>To try again press «Open MAP65» or «Open QMAP».</source>
+        <translation>Щоб спробувати знову, натисніть «Відкрити MAP65» або «Відкрити QMAP».</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting: the receiver opens as soon as it ends.</source>
+        <translation>NBMODES передає: приймач відкриється, щойно передача завершиться.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): NBMODES does not know its frequency and sends nothing to MAP65 and QMAP.</source>
+        <translation>Трансивер не відповідає (CAT): NBMODES не знає його частоти й нічого не надсилає до MAP65 і QMAP.</translation>
+    </message>
+    <message>
+        <source>The radio is not connected (CAT): this frequency may be wrong.</source>
+        <translation>Трансивер не під&apos;єднано (CAT): ця частота може бути хибною.</translation>
+    </message>
+    <message>
+        <source>Out of band: the radio is on %1. Tune it to %2, at most %3 kHz away.</source>
+        <translation>Поза діапазоном: трансивер на %1. Налаштуйте його на %2, не далі %3 кГц.</translation>
+    </message>
+    <message>
+        <source>Out of band: the receiver is on %1 and does not reach %2. Either the main reception or the HF wide listening is using it, or the transverter oscillator is missing.</source>
+        <translation>Поза діапазоном: приймач на %1 і не дістає %2. Або його займає основний прийом чи широке прослуховування КХ, або не вказано гетеродин трансвертера.</translation>
+    </message>
+    <message>
+        <source>The address of the other computer is not valid: write its IP address.</source>
+        <translation>Адреса іншого комп&apos;ютера неправильна: впишіть його IP-адресу.</translation>
+    </message>
+    <message>
+        <source>Waiting for the samples of the receiver…</source>
+        <translation>Чекаю на відліки приймача…</translation>
+    </message>
+    <message>
+        <source>Choose the ExtIO DLL of your receiver: its maker supplies it (ExtIO_….dll).</source>
+        <translation>Виберіть DLL ExtIO вашого приймача: її надає виробник (ExtIO_….dll).</translation>
+    </message>
+    <message>
+        <source>The file does not exist.</source>
+        <translation>Файл не існує.</translation>
+    </message>
+    <message>
+        <source>%1-bit DLL: NBMODES opens it directly.</source>
+        <translation>%1-бітна DLL: NBMODES відкриває її напряму.</translation>
+    </message>
+    <message>
+        <source>32-bit DLL: NBMODES opens it with its nbm-extio32.exe program.</source>
+        <translation>32-бітна DLL: NBMODES відкриває її своєю програмою nbm-extio32.exe.</translation>
+    </message>
+    <message>
+        <source>32-bit DLL: it needs the nbm-extio32.exe program of NBMODES, which is missing. Install NBMODES again.</source>
+        <translation>32-бітна DLL: потрібна програма nbm-extio32.exe з NBMODES, а її немає. Встановіть NBMODES знову.</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: it needs the 64-bit NBMODES.</source>
+        <translation>64-бітна DLL: потрібен 64-бітний NBMODES.</translation>
+    </message>
+    <message>
+        <source>This file is not a DLL for this computer.</source>
+        <translation>Цей файл не є DLL для цього комп&apos;ютера.</translation>
+    </message>
+    <message>
+        <source>SDRplay API found.</source>
+        <translation>API SDRplay знайдено.</translation>
+    </message>
+    <message>
+        <source>SDRplay API not found: install the SDRplay API 3.x from %1, then come back here.</source>
+        <translation>API SDRplay не знайдено: встановіть SDRplay API 3.x з %1, потім поверніться сюди.</translation>
+    </message>
+    <message>
+        <source>I/Q driver found (FTD3XX).</source>
+        <translation>Драйвер I/Q знайдено (FTD3XX).</translation>
+    </message>
+    <message>
+        <source>FTD3XX.dll not found: install the Icom USB I/Q package (folder drivers\icom-ic7610-usb-iq of NBMODES).</source>
+        <translation>FTD3XX.dll не знайдено: встановіть пакет Icom USB I/Q (тека drivers\icom-ic7610-usb-iq у NBMODES).</translation>
+    </message>
+    <message>
+        <source>By itself the IC-7610 receives only HF and 50 MHz: for this band write the transverter oscillator below.</source>
+        <translation>Сам IC-7610 приймає лише КХ і 50 МГц: для цього діапазону впишіть гетеродин трансвертера нижче.</translation>
+    </message>
+    <message>
+        <source>Keep the Main of the radio within %1 kHz of %2.</source>
+        <translation>Тримайте Main трансивера в межах %1 кГц від %2.</translation>
+    </message>
+    <message>
+        <source>The centre is the one of the radio: tune it (DDS) within %1 kHz of %2.</source>
+        <translation>Центр береться з трансивера: налаштуйте його (DDS) в межах %1 кГц від %2.</translation>
+    </message>
+    <message>
+        <source>Start rtl_tcp first. Without an address: this computer, port 1234.</source>
+        <translation>Спершу запустіть rtl_tcp. Без адреси: цей комп&apos;ютер, порт 1234.</translation>
+    </message>
+    <message>
+        <source>Start SpyServer first. Without an address: this computer, port 5555.</source>
+        <translation>Спершу запустіть SpyServer. Без адреси: цей комп&apos;ютер, порт 5555.</translation>
+    </message>
+    <message>
+        <source>Write the name of the sound card, or part of it.</source>
+        <translation>Впишіть назву звукової карти або її частину.</translation>
+    </message>
+    <message>
+        <source>NBMODES does not tune this receiver: tune it to %1 with its program.</source>
+        <translation>NBMODES не налаштовує цей приймач: налаштуйте його на %1 його програмою.</translation>
+    </message>
+    <message>
+        <source>An I/Q recording, for tests: choose a real receiver to use MAP65 and QMAP.</source>
+        <translation>Запис I/Q для тестів: щоб користуватися MAP65 і QMAP, виберіть справжній приймач.</translation>
+    </message>
+    <message>
+        <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
+        <translation>Цей приймач завузький для MAP65 і QMAP: виберіть інший.</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNews</name>
+    <message>
+        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
+        <translation>Супутники: QO-100 тепер діапазон як усі інші, у повному дуплексі, якщо трансивер це дозволяє. Новий діапазон RS-44 у FT4 з автоматичним Доплером (CE3SX).</translation>
+    </message>
+    <message>
+        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
+        <translation>Два види профілів: легкі, як раніше, і повні, що змінюють також трансивер, аудіо та всі налаштування (IZ5MMT, IU1MJS, IT9RWB).</translation>
+    </message>
+    <message>
+        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
+        <translation>Зміна станції на льоту в FT8: ваше клацання одразу йде в ефір, без обмеження в 4,5 секунди. З увімкненим Multi Answer станція, яку ви клацнули, іде першою (IU1DOF).</translation>
+    </message>
+    <message>
+        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
+        <translation>Журнал: QSO Multi Answer можна зберігати без вікна «Записати QSO», також в окремий файл ADIF (DK5EW). NBMODES може читати журнал іншої програми, щоб знати, з ким ви вже працювали (IW1DQS).</translation>
+    </message>
+    <message>
+        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
+        <translation>Трансивер або аудіо не відповідають: Прослуховування все одно вмикається, звукова карта перезапускається сама, а сповіщення видно в будь-якому вигляді (IK0NHT).</translation>
+    </message>
+    <message>
+        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
+        <translation>У кожному вигляді: кнопка очищення DX, пропущений Tx1 лишається пропущеним, лінії RX і TX на водоспаді — як вам зручно (CE3SX). F1 відкриває посібник NBMODES з пошуком у тексті.</translation>
+    </message>
+    <message>
+        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
+        <translation>SDRplay, ExtIO та IC-7610 також для MAP65 і QMAP. Q65: виправлено рапорти в дБ і прийом одразу в кількох вузьких вікнах (DK5EW).</translation>
+    </message>
+    <message>
+        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
+        <translation>Mac: виправлено знайдені нами причини самовільного закриття NBMODES (DV6YDG, IK0LYL). Якщо це повториться, надішліть нам звіт macOS.</translation>
+    </message>
+    <message>
+        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
+        <translation>Легше: декодери MSHV використовують приблизно на 30% менше CPU за тих самих декодувань, а Decodium запускається лише коли потрібен.</translation>
+    </message>
+    <message>
+        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
+        <translation>Збережені WAV тепер справді видаляються через 7 днів. Щоб зберігати їх: ☰ › Файл › Зберегти › Зберігати записані WAV-файли › Назавжди.</translation>
     </message>
 </context>
 </TS>
