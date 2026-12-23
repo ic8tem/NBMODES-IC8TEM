@@ -3354,6 +3354,14 @@ Soha adás közben, CAT hiba vagy összeomlás után, illetve amíg az NBMODES m
         <source>This is the NBMODES log: it is already used.</source>
         <translation>Ez az NBMODES naplója: már használatban van.</translation>
     </message>
+    <message>
+        <source>AGC off via CAT in MS modes</source>
+        <translation>AGC kikapcsolása CAT-tal MS módokban</translation>
+    </message>
+    <message>
+        <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
+        <translation>MSK144, FSK441, JT6M, JTMS vagy ISCAT módba lépéskor az NBMODES parancsot küld a rádiónak az AGC kikapcsolására (Hamlib: IC-7300, IC-9700, IC-7610 és más rádiók, amelyek elfogadják). Ha nincs bejelölve: helyette emlékeztető jelenik meg, hacsak a «Ne mutassa többé» nincs bejelölve. Ugyanaz a beállítás, mint az emlékeztető gombja.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22707,6 +22715,18 @@ Amíg a fájl nincs meg, a dekódolás nem indul el.</translation>
     <message>
         <source>DX</source>
         <translation>DX</translation>
+    </message>
+    <message>
+        <source>Double click a decode to turn the antenna to its azimuth. Opens Settings › Extras › Rotator.</source>
+        <translation>Dupla kattintás egy dekódolásra: az antenna az azimutjára fordul. Megnyitja: Beállítások › Egyebek › Forgató.</translation>
+    </message>
+    <message>
+        <source>The rotator (protocol, address, port, HOT A/B) is set in Settings › Extras › Rotator.</source>
+        <translation>A forgató (protokoll, cím, port, HOT A/B) itt állítható be: Beállítások › Egyebek › Forgató.</translation>
+    </message>
+    <message>
+        <source>Rotator settings…</source>
+        <translation>Forgató beállításai…</translation>
     </message>
 </context>
 <context>

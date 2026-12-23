@@ -3382,6 +3382,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>This is the NBMODES log: it is already used.</source>
         <translation>Это лог NBMODES: он уже используется.</translation>
     </message>
+    <message>
+        <source>AGC off via CAT in MS modes</source>
+        <translation>АРУ выключается по CAT в режимах MS</translation>
+    </message>
+    <message>
+        <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
+        <translation>При переходе в MSK144, FSK441, JT6M, JTMS или ISCAT NBMODES отправляет радиостанции команду выключить АРУ (Hamlib: IC-7300, IC-9700, IC-7610 и другие радиостанции, которые её принимают). Не отмечено: вместо этого появляется напоминание, если не отмечено «Больше не показывать». Это тот же выбор, что и кнопка в этом напоминании.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22728,6 +22736,18 @@ Until the file is back, decoding does not start.</source>
     <message>
         <source>DX</source>
         <translation>DX</translation>
+    </message>
+    <message>
+        <source>Double click a decode to turn the antenna to its azimuth. Opens Settings › Extras › Rotator.</source>
+        <translation>Двойной щелчок по декоду: антенна поворачивается на его азимут. Открывает Настройки › Разное › Поворотное устройство.</translation>
+    </message>
+    <message>
+        <source>The rotator (protocol, address, port, HOT A/B) is set in Settings › Extras › Rotator.</source>
+        <translation>Поворотное устройство (протокол, адрес, порт, HOT A/B) настраивается в Настройки › Разное › Поворотное устройство.</translation>
+    </message>
+    <message>
+        <source>Rotator settings…</source>
+        <translation>Настройки поворотного устройства…</translation>
     </message>
 </context>
 <context>

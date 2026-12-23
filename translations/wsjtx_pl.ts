@@ -3393,6 +3393,14 @@ Nigdy podczas nadawania, po błędzie CAT lub awarii, ani gdy NBMODES dzieli rad
         <source>This is the NBMODES log: it is already used.</source>
         <translation>To jest log NBMODES: jest już używany.</translation>
     </message>
+    <message>
+        <source>AGC off via CAT in MS modes</source>
+        <translation>AGC wyłączane przez CAT w trybach MS</translation>
+    </message>
+    <message>
+        <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
+        <translation>Po przejściu do MSK144, FSK441, JT6M, JTMS lub ISCAT NBMODES wysyła do radia polecenie wyłączenia AGC (Hamlib: IC-7300, IC-9700, IC-7610 i inne radia, które je przyjmują). Niezaznaczone: zamiast tego pojawia się przypomnienie, chyba że zaznaczono «Nie pokazuj ponownie». Ta sama opcja co przycisk w tym przypomnieniu.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23044,6 +23052,18 @@ Dopóki plik nie wróci, dekodowanie się nie uruchomi.</translation>
     <message>
         <source>DX</source>
         <translation>DX</translation>
+    </message>
+    <message>
+        <source>Double click a decode to turn the antenna to its azimuth. Opens Settings › Extras › Rotator.</source>
+        <translation>Dwuklik na dekodowaniu: antena obraca się na jego azymut. Otwiera Ustawienia › Różne › Rotor.</translation>
+    </message>
+    <message>
+        <source>The rotator (protocol, address, port, HOT A/B) is set in Settings › Extras › Rotator.</source>
+        <translation>Rotor (protokół, adres, port, HOT A/B) ustawia się w Ustawienia › Różne › Rotor.</translation>
+    </message>
+    <message>
+        <source>Rotator settings…</source>
+        <translation>Ustawienia rotora…</translation>
     </message>
 </context>
 <context>

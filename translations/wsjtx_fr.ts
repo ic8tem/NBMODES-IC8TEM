@@ -3380,6 +3380,14 @@ Jamais pendant une émission, après une erreur CAT ou un plantage, ni quand NBM
         <source>This is the NBMODES log: it is already used.</source>
         <translation>C&apos;est le journal de NBMODES : il est déjà utilisé.</translation>
     </message>
+    <message>
+        <source>AGC off via CAT in MS modes</source>
+        <translation>AGC coupé par CAT dans les modes MS</translation>
+    </message>
+    <message>
+        <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
+        <translation>En passant en MSK144, FSK441, JT6M, JTMS ou ISCAT, NBMODES envoie à la radio la commande pour couper l&apos;AGC (Hamlib : IC-7300, IC-9700, IC-7610 et les autres radios qui l&apos;acceptent). Non coché : un rappel s&apos;affiche à la place, sauf si «Ne plus afficher» a été coché. Même choix que le bouton de ce rappel.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22506,6 +22514,18 @@ Tant que le fichier n&apos;est pas revenu, le décodage ne démarre pas.</transl
     <message>
         <source>DX</source>
         <translation>DX</translation>
+    </message>
+    <message>
+        <source>Double click a decode to turn the antenna to its azimuth. Opens Settings › Extras › Rotator.</source>
+        <translation>Double-clic sur un décodage : l&apos;antenne tourne vers son azimut. Ouvre Paramètres › Divers › Rotor.</translation>
+    </message>
+    <message>
+        <source>The rotator (protocol, address, port, HOT A/B) is set in Settings › Extras › Rotator.</source>
+        <translation>Le rotor (protocole, adresse, port, HOT A/B) se règle dans Paramètres › Divers › Rotor.</translation>
+    </message>
+    <message>
+        <source>Rotator settings…</source>
+        <translation>Paramètres du rotor…</translation>
     </message>
 </context>
 <context>

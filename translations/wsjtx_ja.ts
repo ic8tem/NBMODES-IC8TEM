@@ -3415,6 +3415,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>This is the NBMODES log: it is already used.</source>
         <translation>これはNBMODESのログです: すでに使われています。</translation>
     </message>
+    <message>
+        <source>AGC off via CAT in MS modes</source>
+        <translation>MS モードで CAT により AGC をオフ</translation>
+    </message>
+    <message>
+        <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
+        <translation>MSK144, FSK441, JT6M, JTMS、ISCAT に切り替えると、NBMODES は無線機に AGC をオフにするコマンドを送ります(Hamlib: IC-7300, IC-9700, IC-7610 など対応する無線機)。チェックなし: 代わりに通知が表示されます(«今後表示しない» をチェックした場合を除く)。その通知のボタンと同じ設定です。</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23549,6 +23557,18 @@ NBMODESを再インストールしてください: パッケージをダウン�
     <message>
         <source>DX</source>
         <translation>DX</translation>
+    </message>
+    <message>
+        <source>Double click a decode to turn the antenna to its azimuth. Opens Settings › Extras › Rotator.</source>
+        <translation>デコードをダブルクリックすると、アンテナがその方位に回ります。設定 › その他 › ローテーター を開きます。</translation>
+    </message>
+    <message>
+        <source>The rotator (protocol, address, port, HOT A/B) is set in Settings › Extras › Rotator.</source>
+        <translation>ローテーター(プロトコル、アドレス、ポート、HOT A/B)は 設定 › その他 › ローテーター で設定します。</translation>
+    </message>
+    <message>
+        <source>Rotator settings…</source>
+        <translation>ローテーターの設定…</translation>
     </message>
 </context>
 <context>

@@ -3386,6 +3386,14 @@ Nekad raidīšanas laikā, pēc CAT kļūdas vai avārijas, vai kamēr NBMODES k
         <source>This is the NBMODES log: it is already used.</source>
         <translation>Šis ir NBMODES žurnāls: tas jau tiek izmantots.</translation>
     </message>
+    <message>
+        <source>AGC off via CAT in MS modes</source>
+        <translation>AGC izslēgts ar CAT MS režīmos</translation>
+    </message>
+    <message>
+        <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
+        <translation>Pārejot uz MSK144, FSK441, JT6M, JTMS vai ISCAT, NBMODES nosūta radio komandu izslēgt AGC (Hamlib: IC-7300, IC-9700, IC-7610 un citi radio, kas to pieņem). Neatzīmēts: tā vietā parādās atgādinājums, ja nav atzīmēts «Vairs nerādīt». Tā pati izvēle kā šī atgādinājuma pogai.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22388,6 +22396,18 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
     <message>
         <source>DX</source>
         <translation>DX</translation>
+    </message>
+    <message>
+        <source>Double click a decode to turn the antenna to its azimuth. Opens Settings › Extras › Rotator.</source>
+        <translation>Dubultklikšķis uz dekodējuma: antena pagriežas uz tā azimutu. Atver Iestatījumi › Dažādi › Rotators.</translation>
+    </message>
+    <message>
+        <source>The rotator (protocol, address, port, HOT A/B) is set in Settings › Extras › Rotator.</source>
+        <translation>Rotatoru (protokols, adrese, ports, HOT A/B) iestata sadaļā Iestatījumi › Dažādi › Rotators.</translation>
+    </message>
+    <message>
+        <source>Rotator settings…</source>
+        <translation>Rotatora iestatījumi…</translation>
     </message>
 </context>
 <context>

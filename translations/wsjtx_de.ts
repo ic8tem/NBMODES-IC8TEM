@@ -3392,6 +3392,14 @@ Nie während einer Aussendung, nach einem CAT-Fehler oder Absturz, oder wenn NBM
         <source>This is the NBMODES log: it is already used.</source>
         <translation>Das ist das NBMODES-Log: Es wird bereits verwendet.</translation>
     </message>
+    <message>
+        <source>AGC off via CAT in MS modes</source>
+        <translation>AGC in MS-Modi per CAT ausschalten</translation>
+    </message>
+    <message>
+        <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
+        <translation>Beim Wechsel zu MSK144, FSK441, JT6M, JTMS oder ISCAT sendet NBMODES dem Funkgerät den Befehl, die AGC auszuschalten (Hamlib: IC-7300, IC-9700, IC-7610 und andere Geräte, die ihn annehmen). Nicht angehakt: Stattdessen erscheint ein Hinweis, sofern «Nicht mehr anzeigen» nicht angehakt wurde. Dieselbe Einstellung wie die Schaltfläche in diesem Hinweis.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22948,6 +22956,18 @@ Solange die Datei fehlt, startet die Dekodierung nicht.</translation>
     <message>
         <source>DX</source>
         <translation>DX</translation>
+    </message>
+    <message>
+        <source>Double click a decode to turn the antenna to its azimuth. Opens Settings › Extras › Rotator.</source>
+        <translation>Doppelklick auf eine Dekodierung: Die Antenne dreht auf deren Azimut. Öffnet Einstellungen › Sonstiges › Rotor.</translation>
+    </message>
+    <message>
+        <source>The rotator (protocol, address, port, HOT A/B) is set in Settings › Extras › Rotator.</source>
+        <translation>Der Rotor (Protokoll, Adresse, Port, HOT A/B) wird unter Einstellungen › Sonstiges › Rotor eingestellt.</translation>
+    </message>
+    <message>
+        <source>Rotator settings…</source>
+        <translation>Rotoreinstellungen…</translation>
     </message>
 </context>
 <context>

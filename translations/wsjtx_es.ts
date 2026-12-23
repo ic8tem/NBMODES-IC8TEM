@@ -3423,6 +3423,14 @@ Nunca durante una transmisión, tras un error CAT o un cierre inesperado, ni mie
         <source>This is the NBMODES log: it is already used.</source>
         <translation>Este es el log de NBMODES: ya se está usando.</translation>
     </message>
+    <message>
+        <source>AGC off via CAT in MS modes</source>
+        <translation>AGC desactivado por CAT en los modos MS</translation>
+    </message>
+    <message>
+        <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
+        <translation>Al entrar en MSK144, FSK441, JT6M, JTMS o ISCAT, NBMODES envía a la radio la orden de desactivar el AGC (Hamlib: IC-7300, IC-9700, IC-7610 y otras radios que la aceptan). Sin marcar: aparece un recordatorio, si no marcaste «No volver a mostrar». Es la misma opción que el botón de ese recordatorio.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23684,6 +23692,18 @@ Hasta que el archivo vuelva, la decodificación no arranca.</translation>
     <message>
         <source>DX</source>
         <translation>DX</translation>
+    </message>
+    <message>
+        <source>Double click a decode to turn the antenna to its azimuth. Opens Settings › Extras › Rotator.</source>
+        <translation>Doble clic en una decodificación: la antena gira hacia su acimut. Abre Ajustes › Varios › Rotor.</translation>
+    </message>
+    <message>
+        <source>The rotator (protocol, address, port, HOT A/B) is set in Settings › Extras › Rotator.</source>
+        <translation>El rotor (protocolo, dirección, puerto, HOT A/B) se configura en Ajustes › Varios › Rotor.</translation>
+    </message>
+    <message>
+        <source>Rotator settings…</source>
+        <translation>Ajustes del rotor…</translation>
     </message>
 </context>
 <context>

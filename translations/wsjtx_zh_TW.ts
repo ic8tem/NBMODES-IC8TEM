@@ -3377,6 +3377,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <source>This is the NBMODES log: it is already used.</source>
         <translation>這是 NBMODES 的日誌：已在使用中。</translation>
     </message>
+    <message>
+        <source>AGC off via CAT in MS modes</source>
+        <translation>MS 模式下透過 CAT 關閉 AGC</translation>
+    </message>
+    <message>
+        <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
+        <translation>進入 MSK144, FSK441, JT6M, JTMS 或 ISCAT 時，NBMODES 會向電台傳送關閉 AGC 的命令（Hamlib：IC-7300, IC-9700, IC-7610 及其他支援該命令的電台）。未勾選：改為顯示提醒，除非已勾選«不再顯示»。與該提醒中的按鈕是同一選項。</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23145,6 +23153,18 @@ Until the file is back, decoding does not start.</source>
     <message>
         <source>DX</source>
         <translation>DX</translation>
+    </message>
+    <message>
+        <source>Double click a decode to turn the antenna to its azimuth. Opens Settings › Extras › Rotator.</source>
+        <translation>雙擊一條解碼：天線轉向其方位角。開啟 設定 › 其他 › 天線旋轉器。</translation>
+    </message>
+    <message>
+        <source>The rotator (protocol, address, port, HOT A/B) is set in Settings › Extras › Rotator.</source>
+        <translation>天線旋轉器（協定、位址、連接埠、HOT A/B）在 設定 › 其他 › 天線旋轉器 中設定。</translation>
+    </message>
+    <message>
+        <source>Rotator settings…</source>
+        <translation>天線旋轉器設定…</translation>
     </message>
 </context>
 <context>

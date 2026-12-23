@@ -652,7 +652,7 @@ namespace nbm
         seen.insert (c);
         out += (c + ',' + g + ",,,\n").toLatin1 ();
       });
-    if (seen.size () < 300) return false;   // stessa soglia della fusione: «invalid file»
+    if (seen.size () < 300) return false;   // stessa soglia della fusione: Â«invalid fileÂ»
     auto const file = QFileInfo {path}.absolutePath () + "/CALL3-EME.txt";
     QByteArray old;
     if (call3files::readWhole (file, &old) && old == out) return false;

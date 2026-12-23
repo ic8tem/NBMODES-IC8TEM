@@ -3376,6 +3376,14 @@ Asla yayın sırasında, bir CAT hatası veya çökme sonrasında, ya da NBMODES
         <source>This is the NBMODES log: it is already used.</source>
         <translation>Bu NBMODES logu: zaten kullanılıyor.</translation>
     </message>
+    <message>
+        <source>AGC off via CAT in MS modes</source>
+        <translation>MS modlarında AGC CAT ile kapalı</translation>
+    </message>
+    <message>
+        <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
+        <translation>MSK144, FSK441, JT6M, JTMS veya ISCAT moduna geçince NBMODES telsize AGC&apos;yi kapatma komutunu gönderir (Hamlib: IC-7300, IC-9700, IC-7610 ve bunu kabul eden diğer telsizler). İşaretli değilse: «Bir daha gösterme» işaretlenmediyse bunun yerine bir hatırlatma çıkar. Bu hatırlatmadaki düğmeyle aynı seçimdir.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22507,6 +22515,18 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
     <message>
         <source>DX</source>
         <translation>DX</translation>
+    </message>
+    <message>
+        <source>Double click a decode to turn the antenna to its azimuth. Opens Settings › Extras › Rotator.</source>
+        <translation>Bir çözüme çift tıklayınca anten onun azimutuna döner. Ayarlar › Çeşitli › Rotor bölümünü açar.</translation>
+    </message>
+    <message>
+        <source>The rotator (protocol, address, port, HOT A/B) is set in Settings › Extras › Rotator.</source>
+        <translation>Rotor (protokol, adres, port, HOT A/B) Ayarlar › Çeşitli › Rotor bölümünde ayarlanır.</translation>
+    </message>
+    <message>
+        <source>Rotator settings…</source>
+        <translation>Rotor ayarları…</translation>
     </message>
 </context>
 <context>

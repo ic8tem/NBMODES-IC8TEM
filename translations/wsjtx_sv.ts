@@ -3372,6 +3372,14 @@ Aldrig under en sändning, efter ett CAT-fel eller en krasch, eller medan NBMODE
         <source>This is the NBMODES log: it is already used.</source>
         <translation>Det här är NBMODES logg: den används redan.</translation>
     </message>
+    <message>
+        <source>AGC off via CAT in MS modes</source>
+        <translation>AGC av via CAT i MS-lägen</translation>
+    </message>
+    <message>
+        <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
+        <translation>När du går till MSK144, FSK441, JT6M, JTMS eller ISCAT skickar NBMODES kommandot att stänga av AGC till radion (Hamlib: IC-7300, IC-9700, IC-7610 och andra radior som accepterar det). Omarkerad: en påminnelse visas i stället, om inte «Visa inte igen» är markerad. Samma val som knappen i den påminnelsen.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22499,6 +22507,18 @@ Tills filen är tillbaka startar inte avkodningen.</translation>
     <message>
         <source>DX</source>
         <translation>DX</translation>
+    </message>
+    <message>
+        <source>Double click a decode to turn the antenna to its azimuth. Opens Settings › Extras › Rotator.</source>
+        <translation>Dubbelklicka på en avkodning: antennen vrids till dess azimut. Öppnar Inställningar › Övrigt › Rotor.</translation>
+    </message>
+    <message>
+        <source>The rotator (protocol, address, port, HOT A/B) is set in Settings › Extras › Rotator.</source>
+        <translation>Rotorn (protokoll, adress, port, HOT A/B) ställs in i Inställningar › Övrigt › Rotor.</translation>
+    </message>
+    <message>
+        <source>Rotator settings…</source>
+        <translation>Rotorinställningar…</translation>
     </message>
 </context>
 <context>

@@ -3383,6 +3383,14 @@ Nunca durante uma transmissão, após um erro de CAT ou uma falha, ou enquanto o
         <source>This is the NBMODES log: it is already used.</source>
         <translation>Este é o log do NBMODES: já está em uso.</translation>
     </message>
+    <message>
+        <source>AGC off via CAT in MS modes</source>
+        <translation>AGC desligado por CAT nos modos MS</translation>
+    </message>
+    <message>
+        <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
+        <translation>Ao entrar em MSK144, FSK441, JT6M, JTMS ou ISCAT, o NBMODES envia ao rádio o comando para desligar o AGC (Hamlib: IC-7300, IC-9700, IC-7610 e outros rádios que o aceitam). Desmarcado: aparece um lembrete, a menos que «Não mostrar novamente» esteja marcado. É a mesma opção do botão desse lembrete.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22515,6 +22523,18 @@ Até o arquivo voltar, a decodificação não começa.</translation>
     <message>
         <source>DX</source>
         <translation>DX</translation>
+    </message>
+    <message>
+        <source>Double click a decode to turn the antenna to its azimuth. Opens Settings › Extras › Rotator.</source>
+        <translation>Clique duplo em uma decodificação: a antena gira para o azimute dela. Abre Configurações › Diversos › Rotor.</translation>
+    </message>
+    <message>
+        <source>The rotator (protocol, address, port, HOT A/B) is set in Settings › Extras › Rotator.</source>
+        <translation>O rotor (protocolo, endereço, porta, HOT A/B) é configurado em Configurações › Diversos › Rotor.</translation>
+    </message>
+    <message>
+        <source>Rotator settings…</source>
+        <translation>Configurações do rotor…</translation>
     </message>
 </context>
 <context>

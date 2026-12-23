@@ -3377,6 +3377,14 @@ Nikad tijekom odašiljanja, nakon CAT pogreške ili rušenja, ili dok NBMODES di
         <source>This is the NBMODES log: it is already used.</source>
         <translation>To je dnevnik NBMODES-a: već se koristi.</translation>
     </message>
+    <message>
+        <source>AGC off via CAT in MS modes</source>
+        <translation>AGC isključen putem CAT-a u MS modovima</translation>
+    </message>
+    <message>
+        <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
+        <translation>Pri ulasku u MSK144, FSK441, JT6M, JTMS ili ISCAT NBMODES šalje radiju naredbu za isključivanje AGC-a (Hamlib: IC-7300, IC-9700, IC-7610 i drugi uređaji koji je prihvaćaju). Neoznačeno: umjesto toga pojavljuje se podsjetnik, osim ako je označeno «Ne prikazuj ponovno». Isti izbor kao gumb u tom podsjetniku.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22516,6 +22524,18 @@ Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
     <message>
         <source>DX</source>
         <translation>DX</translation>
+    </message>
+    <message>
+        <source>Double click a decode to turn the antenna to its azimuth. Opens Settings › Extras › Rotator.</source>
+        <translation>Dvostruki klik na dekodiranje: antena se okreće prema njegovom azimutu. Otvara Postavke › Razno › Rotator.</translation>
+    </message>
+    <message>
+        <source>The rotator (protocol, address, port, HOT A/B) is set in Settings › Extras › Rotator.</source>
+        <translation>Rotator (protokol, adresa, port, HOT A/B) postavlja se u Postavke › Razno › Rotator.</translation>
+    </message>
+    <message>
+        <source>Rotator settings…</source>
+        <translation>Postavke rotatora…</translation>
     </message>
 </context>
 <context>

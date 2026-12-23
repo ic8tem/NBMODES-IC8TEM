@@ -3412,6 +3412,14 @@ Aldrig under en udsendelse, efter en CAT-fejl eller et nedbrud, eller mens NBMOD
         <source>This is the NBMODES log: it is already used.</source>
         <translation>Dette er NBMODES-loggen: den bruges allerede.</translation>
     </message>
+    <message>
+        <source>AGC off via CAT in MS modes</source>
+        <translation>AGC slået fra via CAT i MS-modes</translation>
+    </message>
+    <message>
+        <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
+        <translation>Når du skifter til MSK144, FSK441, JT6M, JTMS eller ISCAT, sender NBMODES radioen kommandoen til at slå AGC fra (Hamlib: IC-7300, IC-9700, IC-7610 og andre radioer, der accepterer den). Ikke markeret: der vises i stedet en påmindelse, medmindre «Vis ikke igen» er markeret. Samme valg som knappen i den påmindelse.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -23676,6 +23684,18 @@ Indtil filen er tilbage, starter dekodningen ikke.</translation>
     <message>
         <source>DX</source>
         <translation>DX</translation>
+    </message>
+    <message>
+        <source>Double click a decode to turn the antenna to its azimuth. Opens Settings › Extras › Rotator.</source>
+        <translation>Dobbeltklik på en dekodning: antennen drejer til dens azimut. Åbner Indstillinger › Diverse › Rotor.</translation>
+    </message>
+    <message>
+        <source>The rotator (protocol, address, port, HOT A/B) is set in Settings › Extras › Rotator.</source>
+        <translation>Rotoren (protokol, adresse, port, HOT A/B) indstilles i Indstillinger › Diverse › Rotor.</translation>
+    </message>
+    <message>
+        <source>Rotator settings…</source>
+        <translation>Rotorindstillinger…</translation>
     </message>
 </context>
 <context>

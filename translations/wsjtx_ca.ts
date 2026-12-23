@@ -3379,6 +3379,14 @@ Mai durant una transmissió, després d'un error CAT o una fallada, ni mentre NB
         <source>This is the NBMODES log: it is already used.</source>
         <translation>Aquest és el log de NBMODES: ja s&apos;està usant.</translation>
     </message>
+    <message>
+        <source>AGC off via CAT in MS modes</source>
+        <translation>AGC desactivat per CAT en els modes MS</translation>
+    </message>
+    <message>
+        <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
+        <translation>En entrar a MSK144, FSK441, JT6M, JTMS o ISCAT, NBMODES envia a la ràdio l&apos;ordre de desactivar l&apos;AGC (Hamlib: IC-7300, IC-9700, IC-7610 i altres ràdios que l&apos;accepten). Sense marcar: apareix un recordatori, si no has marcat «No ho tornis a mostrar». És la mateixa opció que el botó d&apos;aquell recordatori.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -22890,6 +22898,18 @@ Fins que no torni el fitxer, la descodificació no arrenca.</translation>
     <message>
         <source>DX</source>
         <translation>DX</translation>
+    </message>
+    <message>
+        <source>Double click a decode to turn the antenna to its azimuth. Opens Settings › Extras › Rotator.</source>
+        <translation>Doble clic en una descodificació: l&apos;antena gira cap al seu azimut. Obre Configuració › Altres › Rotor.</translation>
+    </message>
+    <message>
+        <source>The rotator (protocol, address, port, HOT A/B) is set in Settings › Extras › Rotator.</source>
+        <translation>El rotor (protocol, adreça, port, HOT A/B) es configura a Configuració › Altres › Rotor.</translation>
+    </message>
+    <message>
+        <source>Rotator settings…</source>
+        <translation>Configuració del rotor…</translation>
     </message>
 </context>
 <context>
