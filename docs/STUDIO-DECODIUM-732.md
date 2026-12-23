@@ -111,3 +111,37 @@ Non ho riproposto le voci 230-237 né le cose già scartate in `memoria/studio-d
 2. **Riga 3**, se si vuole alleggerire il decoder.
 3. **Riga 2**, solo se la 1 trova righe vere in più sui WAV registrati. Le righe 4 e 5 possono aspettare.
 4. Per il Q65: le righe Q65 della voce 704, già ordinate in quello studio.
+
+## 6. Prove della voce 734 (23/12)
+
+40 registrazioni FT8 vere del 10/12 (`banco-registrazioni/ft8`) e 40 periodi di solo rumore. Programmi limitati a 2 core. Il PC stava anche compilando: i tempi sono indicativi, le righe no. «Sospetta» = ha un nominativo mai visto prima nei registri né negli elenchi.
+
+### Riga 1: il Decodium di oggi, in attesa di quello nuovo
+
+| Programma | Righe | In più del motore principale (1.102) | Che non trova nessun altro | False sul rumore | CPU per periodo | RAM di picco |
+|---|---|---|---|---|---|---|
+| beta8, fase tardiva | 995 | 33 | 14 | non provato | 3,4 s | 32 MB |
+| MSHV, fase tardiva | 754 | 4 | 4 | 0 | 0,9 s | 51 MB |
+| Decodium di oggi (94c6f44) | 1.008 | 44 | **25** (1 sospetta) | 0 | **10,6 s** | 98 MB |
+| Decodium nuovo (3a7d77e) | da misurare | | | | | |
+
+- Motore, beta8 e MSHV insieme fanno 1.137 righe. Decodium di oggi ne aggiunge 25, il 2,2%: è il numero che quello nuovo deve battere. La voce 601 misurava lo 0,2% in un altro modo, quindi i due valori non si confrontano.
+- In uno dei 40 periodi di rumore il Decodium di oggi è uscito con un errore di memoria (0xC0000374). In tutti e 40 aveva già scritto la riga di fine decodifica.
+- Windows 7: nemmeno il Decodium nuovo ci può girare, usa Qt6. CPU senza AVX2: nei sorgenti c'è il ramo SSE2; da provare.
+- La compilazione è pronta in `.github/workflows/prova-decodium-734.yml`: versione di oggi e nuova, stesso compilatore. Non è ancora stata eseguita.
+
+### Riga 3: superldpc più leggero
+
+| Versione | CPU del decoder, due periodi, un filo | Messaggi sui 40 WAV |
+|---|---|---|
+| di oggi | 19,47 e 19,36 miliardi di cicli | 1.105 |
+| con i conti di Decodium | 19,47 e 19,05 (da 0 a -1,6%) | identici |
+| **con i conti di Decodium e il nucleo a 8 corsie** | **18,35 e 18,01 (-6% e -7%)** | identici |
+| superldpc spento | 16,52 e 15,66 | non confrontati sui 40 |
+
+- I conti di Decodium da soli rendono poco. Il guadagno viene da una cosa trovata provando: sulle CPU con AVX2 il nucleo lavora su 16 parole alla volta, ma il nostro decoder gliene passa una sola. Quello a 8 corsie, che usiamo già sulle CPU senza AVX2, qui è più veloce.
+- La parte di CPU dovuta a superldpc scende di circa il 37%. Su 1.500 parole simulate i risultati sono identici bit per bit, anche nel ramo SSE2.
+- Sulle CPU senza AVX2 il nucleo è già quello giusto: lì restano solo i conti di Decodium, da 0 a -2%.
+- La modifica è piccola: `osd_fast.hpp`, una condizione in `minsum_avx2.hpp` e una definizione in `CMakeLists.txt`. **Non è applicata**: la prova è in `NBMODES-build/bench-v734/riga3.patch`. I conti vengono da Decodium 1.0.1051 (GPLv3, compatibile): se si applica, va aggiunto il ringraziamento.
+
+Strumenti e uscite per rifare il confronto: `NBMODES-build/bench-v734`.
