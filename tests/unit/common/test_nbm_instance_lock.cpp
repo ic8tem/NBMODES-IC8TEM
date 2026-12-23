@@ -44,6 +44,42 @@ private Q_SLOTS:
     QCOMPARE (afterWait (owner (false, 0, false), false), LockVerdict::Orphan);   // si e' chiuso da solo nell'attesa
   }
 
+  // voce 681: «Remove Lock File» su Mac e Linux toglieva il blocco anche a un NBMODES aperto
+  void removeLockSparesTheLiveCopy ()
+  {
+    LockOwner o;
+    QVERIFY (mayRemoveLock (o));          // file rovinato: non si sa di chi e', decide l'operatore
+    o.infoKnown = true;
+    o.alive = o.sameProgram = o.surelyOurs = true;
+    for (int windows : {-1, 0, 1}) {o.windows = windows; QVERIFY (!mayRemoveLock (o));}
+    o.saidClosing = true;
+    QVERIFY (!mayRemoveLock (o));         // si sta chiudendo: sta ancora scrivendo
+    o.saidClosing = false;
+    o.alive = false;
+    QVERIFY (mayRemoveLock (o));
+    o.alive = true;
+    o.surelyOurs = false;                 // PID riusato da un processo che non si puo' leggere: l'operatore non resta fuori
+    QVERIFY (mayRemoveLock (o));
+    o.sameProgram = false;                // o da un altro programma
+    QVERIFY (mayRemoveLock (o));
+    o.sameProgram = o.surelyOurs = true;
+    o.sameHost = false;
+    QVERIFY (mayRemoveLock (o));
+
+    // main.cpp chiede il permesso prima di qualunque cancellazione
+    QFile f {QStringLiteral (NBM_SOURCE_DIR "/main.cpp")};
+    QVERIFY (f.open (QIODevice::ReadOnly));
+    auto const text = QString::fromUtf8 (f.readAll ());
+    int const from = text.indexOf ("LockFileRemovalResult remove_stale_lock_file (QLockFile& lock, QString const& path)\n  {");
+    QVERIFY (from > 0);
+    auto const body = text.mid (from, text.indexOf ("\n  }\n", from) - from);
+    int const guard = body.indexOf ("mayRemoveLock (probe_lock_owner (");
+    QVERIFY2 (guard > 0, "si cancella il blocco senza guardare chi lo tiene");
+    QVERIFY (guard < body.indexOf ("removeStaleLockFile ()"));
+    QVERIFY (guard < body.indexOf ("lock_file.remove ()"));
+    QCOMPARE (text.count ("lock_file.remove ()"), 1);
+  }
+
   // revisione: doppio clic sull'icona su un PC lento, la prima copia non ha ancora finestre: mai «bloccata»
   void youngCopyIsNeverStuck ()
   {

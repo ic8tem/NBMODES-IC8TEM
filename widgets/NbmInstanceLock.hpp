@@ -49,6 +49,7 @@ namespace nbm
       int windows = -1;           // finestre visibili del processo; -1 = non si sa (fuori da Windows)
       bool responds = false;      // almeno una finestra visibile risponde entro 2 s
       qint64 ageMs = -1;          // da quanto e' partito il processo; -1 = non si sa
+      bool surelyOurs = false;    // voce 681: nome del programma letto davvero, ed e' il nostro (solo fuori da Windows)
       bool saidClosing = false;   // voce 652: l'ha scritto lui, chiudendosi (noteClosing)
     };
 
@@ -119,6 +120,15 @@ namespace nbm
       if (o.windows < 0) return LockVerdict::Running;                 // finestre non note: non si decide al posto suo
       if (o.windows == 0) return LockVerdict::Closing;
       return o.responds ? LockVerdict::Running : LockVerdict::Hung;
+    }
+
+    // IC8TEM-Claude (23/12, voce 681): «Remove Lock File». Su Windows il file di blocco di un NBMODES aperto non si cancella; su
+    // Mac e Linux si', e partiva una seconda copia sulle stesse impostazioni, sullo stesso log e sulla stessa radio. Si toglie
+    // solo se nessun NBMODES vivo lo tiene, o se non si puo' sapere (file rovinato, altro computer, processo di un altro utente
+    // che ha preso lo stesso numero dopo un crash): li' decide l'operatore, se no resterebbe fuori. Su Windows ci pensa il sistema
+    inline bool mayRemoveLock (LockOwner const& o)
+    {
+      return !(o.infoKnown && o.sameHost && o.alive && o.surelyOurs);
     }
 
     // dopo l'attesa della chiusura: se e' ancora vivo senza finestre, e' bloccato nella chiusura

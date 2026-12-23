@@ -75,7 +75,7 @@
   - **678** (bassa, dalla 536): la larghezza di Attività di banda si perde partendo dalla vista MSHV.
   - **679** (media, alla 526): le voci del rotore aprono il riquadro «Rotore» delle Impostazioni; casella per spegnere l'AGC automatico via CAT (`NBM/AgcAutoCat`).
   - **680** (bassa, sessione generale): prove di guardia mancanti.
-  - **681** (bassa, alla 549): «Segnala problema» lento con un registro grande; «Remove Lock File» su Mac e Linux toglie il blocco anche a un NBMODES aperto.
+  - **681** (bassa, alla 549): «Segnala problema» lento con un registro grande; «Remove Lock File» su Mac e Linux toglie il blocco anche a un NBMODES aperto. FATTA il 23/12 (sessione 549, dettagli in REQUISITI).
 - **682-689**, trovate dalla revisione della 561 (22/12, elenco completo nella nota di consegna), DA FARE per la 1.13, le basse se c'è tempo:
   - **682** FATTA il 23/12 (media): il rinvio di tutte le decodifiche a JTAlert e GridTracker non parte se l'ultima riga decodificata era nascosta (`replayDecodes`).
   - **683** FATTA il 23/12 (media): Hound, l'RR73 della Fox letto solo dalla fase tardiva si vede ma non ferma la TX e non registra il QSO.
