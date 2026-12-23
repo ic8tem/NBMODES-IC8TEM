@@ -1123,6 +1123,23 @@ private slots:
   }
 
   // una frequenza che la radio non ha resta un errore, con Main e Sub al loro posto; in trasmissione nessuno scambio
+  // un cambio di banda arrivato mentre si trasmette non scambia i ricevitori
+  void noExchangeWhileTransmitting ()
+  {
+    auto r = std::make_shared<SatRadio> ();
+    r->receiver[0] = {144174000, 0x01, 1};
+    SatRig rig {r, ""};
+    auto st = terrestrial (144174000);
+    rig.set (st);
+    st.ptt (true);
+    rig.set (st);
+    QVERIFY (r->ptt);
+    rig.set ([&st] {auto other = st; other.frequency (432174000); return other;} ());
+    QCOMPARE (r->count ("07b0"), 0);
+    QCOMPARE (r->receiver[0].freq, quint64 {144174000});
+    QCOMPARE (r->receiver[1].freq, quint64 {433500000});
+    rig.rig.stop ();
+  }
   void refusedFrequencyLeavesTheReceivers ()
   {
     for (bool transmitting : {false, true})
