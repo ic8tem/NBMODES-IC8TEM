@@ -23520,6 +23520,10 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <source>Settings of the past days…</source>
         <translation>過去の日の設定…</translation>
     </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>軽量またはフルの FT8 デコーダー…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40643,6 +40647,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>Goes back to the settings of one of the last 7 days.</source>
         <translation>過去 7 日間のいずれかの日の設定に戻します。</translation>
     </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>遅い PC 向け: 軽量では処理量が約 4 分の 1、デコードは約 5% 減ります。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -42399,6 +42407,61 @@ NBMODES は今すぐ終了します。もう一度開くと、この設定にな
     <message>
         <source>The settings file cannot be written: nothing was changed.</source>
         <translation>設定ファイルに書き込めません: 何も変更されていません。</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>この PC は %1 コア、メモリー %2 GB です。</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>フル FT8 デコーダーではデコードが遅れることがあります。</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>軽量: 処理量は約 4 分の 1、混雑したバンドでデコードが約 5% 減ります。</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>フル: すべてのデコード。PC が追いつかないときは NBMODES が自動で処理を軽くします。</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>現在使用中: %1。</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>フル</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>軽量</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>独自の設定</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>いつでも変更できます: ☰ › デコード › PC の性能 › 軽量またはフルの FT8 デコーダー…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>軽量またはフルの FT8 デコーダー</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>軽量デコーダー</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>フルデコーダー</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>このままにする</translation>
     </message>
 </context>
 </TS>

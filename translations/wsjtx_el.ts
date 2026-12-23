@@ -17558,6 +17558,10 @@ This cannot be undone.</source>
         <source>Settings of the past days…</source>
         <translation>Ρυθμίσεις των προηγούμενων ημερών…</translation>
     </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Ελαφρύς ή πλήρης αποκωδικοποιητής FT8…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -27696,6 +27700,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Goes back to the settings of one of the last 7 days.</source>
         <translation>Επιστρέφει στις ρυθμίσεις μιας από τις τελευταίες 7 ημέρες.</translation>
     </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>Αργό PC: με τον ελαφρύ περίπου το ένα τέταρτο της εργασίας και περίπου 5% λιγότερες αποκωδικοποιήσεις.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27898,6 +27906,61 @@ NBMODES closes now: open it again and you will find them. The current settings a
     <message>
         <source>The settings file cannot be written: nothing was changed.</source>
         <translation>Δεν είναι δυνατή η εγγραφή του αρχείου ρυθμίσεων: δεν άλλαξε τίποτα.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>Αυτό το PC έχει %1 πυρήνες και %2 GB μνήμης.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>Με τον πλήρη αποκωδικοποιητή FT8 οι αποκωδικοποιήσεις μπορεί να αργούν.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Ελαφρύς: περίπου το ένα τέταρτο της εργασίας, περίπου 5% λιγότερες αποκωδικοποιήσεις σε γεμάτη μπάντα.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Πλήρης: όλες οι αποκωδικοποιήσεις. Αν το PC δεν προλαβαίνει, το NBMODES μειώνει μόνο του την εργασία.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>Σε χρήση τώρα: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>πλήρης</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>ελαφρύς</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>δικές σας ρυθμίσεις</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>Μπορείτε να το αλλάξετε οποτεδήποτε: ☰ › Αποκωδικοποίηση › Ισχύς Η/Υ › Ελαφρύς ή πλήρης αποκωδικοποιητής FT8…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Ελαφρύς ή πλήρης αποκωδικοποιητής FT8</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Ελαφρύς αποκωδικοποιητής</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Πλήρης αποκωδικοποιητής</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>Να μείνει ως έχει</translation>
     </message>
 </context>
 </TS>

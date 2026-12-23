@@ -17558,6 +17558,10 @@ Dette kan ikke angres.</translation>
         <source>Settings of the past days…</source>
         <translation>Innstillinger fra de siste dagene…</translation>
     </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Lett eller full FT8-dekoder…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -27696,6 +27700,10 @@ Fil › Innstillinger › Frekvenser (klikk her for å åpne det).</translation>
         <source>Goes back to the settings of one of the last 7 days.</source>
         <translation>Går tilbake til innstillingene fra en av de siste 7 dagene.</translation>
     </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>Treg PC: med den lette omtrent en fjerdedel av arbeidet og omtrent 5 % færre dekodinger.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27898,6 +27906,61 @@ NBMODES lukkes nå: åpne det igjen, så finner du dem. De nåværende innstilli
     <message>
         <source>The settings file cannot be written: nothing was changed.</source>
         <translation>Kan ikke skrive til innstillingsfilen: ingenting er endret.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>Denne PC-en har %1 kjerner og %2 GB minne.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>Med den fulle FT8-dekoderen kan dekodingene komme for sent.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Lett: omtrent en fjerdedel av arbeidet, omtrent 5 % færre dekodinger på et travelt bånd.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Full: alle dekodinger. Hvis PC-en ikke henger med, letter NBMODES arbeidet selv.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>I bruk nå: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>full</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>lett</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>dine egne innstillinger</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>Du kan endre det når som helst: ☰ › Dekod › PC-effekt › Lett eller full FT8-dekoder…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Lett eller full FT8-dekoder</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Lett dekoder</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Full dekoder</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>La det være som det er</translation>
     </message>
 </context>
 </TS>

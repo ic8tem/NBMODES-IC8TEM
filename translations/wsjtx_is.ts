@@ -17558,6 +17558,10 @@ This cannot be undone.</source>
         <source>Settings of the past days…</source>
         <translation>Stillingar síðustu daga…</translation>
     </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Léttur eða fullur FT8-afkóðari…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -27696,6 +27700,10 @@ Skrá › Stillingar › Tíðnir (smelltu hér til að opna það).</translatio
         <source>Goes back to the settings of one of the last 7 days.</source>
         <translation>Fer aftur í stillingar eins af síðustu 7 dögum.</translation>
     </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>Hæg tölva: með þeim létta um fjórðungur vinnunnar og um 5% færri afkóðanir.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27898,6 +27906,61 @@ NBMODES lokast núna: opnaðu það aftur og þá eru þær komnar. Núverandi s
     <message>
         <source>The settings file cannot be written: nothing was changed.</source>
         <translation>Ekki er hægt að skrifa í stillingaskrána: engu var breytt.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>Þessi tölva er með %1 kjarna og %2 GB af minni.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>Með fulla FT8-afkóðaranum geta afkóðanir komið of seint.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Léttur: um fjórðungur vinnunnar, um 5% færri afkóðanir á þéttsetnu bandi.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Fullur: allar afkóðanir. Ef tölvan hefur ekki undan léttir NBMODES vinnuna sjálft.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>Í notkun núna: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>fullur</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>léttur</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>þínar eigin stillingar</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>Þú getur breytt þessu hvenær sem er: ☰ › Afkóða › Afl tölvu › Léttur eða fullur FT8-afkóðari…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Léttur eða fullur FT8-afkóðari</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Léttur afkóðari</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Fullur afkóðari</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>Láta það vera eins og það er</translation>
     </message>
 </context>
 </TS>

@@ -22478,6 +22478,10 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <source>Settings of the past days…</source>
         <translation>Geçmiş günlerin ayarları…</translation>
     </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Hafif veya tam FT8 çözücü…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39477,6 +39481,10 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <source>Goes back to the settings of one of the last 7 days.</source>
         <translation>Son 7 günden birinin ayarlarına geri döner.</translation>
     </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>Yavaş PC: hafif olanla işin yaklaşık dörtte biri ve yaklaşık yüzde 5 daha az çözüm.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -41233,6 +41241,61 @@ NBMODES şimdi kapanıyor: yeniden açtığınızda bunları bulacaksınız. Şi
     <message>
         <source>The settings file cannot be written: nothing was changed.</source>
         <translation>Ayar dosyası yazılamıyor: hiçbir şey değiştirilmedi.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>Bu PC&apos;de %1 çekirdek ve %2 GB bellek var.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>Tam FT8 çözücüyle çözümler geç gelebilir.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Hafif: işin yaklaşık dörtte biri, kalabalık bir bantta yaklaşık %5 daha az çözüm.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Tam: tüm çözümler. PC yetişemezse NBMODES işi kendiliğinden hafifletir.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>Şu anda kullanılan: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>tam</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>hafif</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>kendi ayarlarınız</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>İstediğiniz zaman değiştirebilirsiniz: ☰ › Kod Çöz › PC gücü › Hafif veya tam FT8 çözücü…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Hafif veya tam FT8 çözücü</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Hafif çözücü</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Tam çözücü</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>Olduğu gibi bırak</translation>
     </message>
 </context>
 </TS>

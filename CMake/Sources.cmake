@@ -260,6 +260,7 @@ set (wsjtx_CXXSRCS
   widgets/SpecOpLabel.cpp
   widgets/mainwindow.cpp
   widgets/NbmHostDialogs.cpp
+  widgets/NbmCores.cpp   # voce 742
   widgets/NbmGpu.cpp
   widgets/NbmStrips.cpp
   widgets/NbmCall3.cpp

@@ -22699,6 +22699,10 @@ Until the file is back, decoding does not start.</source>
         <source>Settings of the past days…</source>
         <translation>Настройки прошлых дней…</translation>
     </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Лёгкий или полный декодер FT8…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39691,6 +39695,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>Goes back to the settings of one of the last 7 days.</source>
         <translation>Возвращает настройки одного из последних 7 дней.</translation>
     </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>Медленный ПК: с лёгким примерно четверть работы и примерно на 5 % меньше декодирований.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -41447,6 +41455,61 @@ NBMODES сейчас закроется: откройте программу с�
     <message>
         <source>The settings file cannot be written: nothing was changed.</source>
         <translation>Не удаётся записать файл настроек: ничего не изменено.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>Ядер в этом ПК: %1, памяти: %2 ГБ.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>С полным декодером FT8 декодирования могут запаздывать.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Лёгкий: примерно четверть работы, примерно на 5 % меньше декодирований в загруженном диапазоне.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Полный: все декодирования. Если ПК не справляется, NBMODES сам уменьшает нагрузку.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>Сейчас используется: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>полный</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>лёгкий</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>ваши настройки</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>Это можно изменить в любое время: ☰ › Декодировать › Мощность ПК › Лёгкий или полный декодер FT8…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Лёгкий или полный декодер FT8</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Лёгкий декодер</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Полный декодер</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>Оставить как есть</translation>
     </message>
 </context>
 </TS>

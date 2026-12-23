@@ -21956,6 +21956,10 @@ Klicni znak, SNR v dB, razdalja ali država, pred koliko minutami. ⧉ odpre cel
         <source>Rotator settings…</source>
         <translation>Nastavitve rotatorja…</translation>
     </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Lahki ali polni dekoder FT8…</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -39451,6 +39455,10 @@ Moja pripona = %O   Njegova pripona = %H   Ločilna števka + moja pripona = %SO
         <source>Goes back to the settings of one of the last 7 days.</source>
         <translation>Vrne nastavitve enega od zadnjih 7 dni.</translation>
     </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>Počasen računalnik: z lahkim približno četrtina dela in približno 5 % manj dekodiranj.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -40749,6 +40757,61 @@ NBMODES se zdaj zapre: znova ga odprite in nastavitve bodo tam. Trenutne nastavi
     <message>
         <source>The settings file cannot be written: nothing was changed.</source>
         <translation>Datoteke nastavitev ni mogoče zapisati: nič se ni spremenilo.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>Jedra tega računalnika: %1, pomnilnik: %2 GB.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>S polnim dekoderjem FT8 lahko dekodiranja pridejo prepozno.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Lahki: približno četrtina dela, približno 5 % manj dekodiranj na zasedenem pasu.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Polni: vsa dekodiranja. Če računalnik ne zmore, NBMODES sam zmanjša delo.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>Zdaj v uporabi: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>polni</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>lahki</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>vaše nastavitve</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>To lahko kadar koli spremenite: ☰ › Dekodiraj › Zmogljivost računalnika › Lahki ali polni dekoder FT8…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Lahki ali polni dekoder FT8</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Lahki dekoder</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Polni dekoder</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>Pusti, kot je</translation>
     </message>
 </context>
 </TS>

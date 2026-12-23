@@ -17558,6 +17558,10 @@ This cannot be undone.</source>
         <source>Settings of the past days…</source>
         <translation>پچھلے دنوں کی ترتیبات…</translation>
     </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>ہلکا یا مکمل FT8 ڈیکوڈر…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -27696,6 +27700,10 @@ File › Settings › Frequencies سے آتی ہے (اسے کھولنے کے ل�
         <source>Goes back to the settings of one of the last 7 days.</source>
         <translation>پچھلے 7 دنوں میں سے کسی ایک دن کی ترتیبات پر واپس جاتا ہے۔</translation>
     </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>سست PC: ہلکے کے ساتھ تقریباً ایک چوتھائی کام اور تقریباً 5% کم ڈیکوڈ۔</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27898,6 +27906,61 @@ NBMODES ابھی بند ہو رہا ہے: اسے دوبارہ کھولیں تو 
     <message>
         <source>The settings file cannot be written: nothing was changed.</source>
         <translation>ترتیبات کی فائل لکھی نہیں جا سکتی: کچھ نہیں بدلا۔</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>اس PC میں %1 کور اور %2 GB میموری ہے۔</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>مکمل FT8 ڈیکوڈر کے ساتھ ڈیکوڈ دیر سے آ سکتے ہیں۔</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>ہلکا: تقریباً ایک چوتھائی کام، مصروف بینڈ پر تقریباً 5% کم ڈیکوڈ۔</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>مکمل: تمام ڈیکوڈ۔ اگر PC ساتھ نہ دے سکے تو NBMODES خود کام کم کر دیتا ہے۔</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>اس وقت استعمال میں: %1۔</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>مکمل</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>ہلکا</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>آپ کی اپنی ترتیبات</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>آپ اسے کسی بھی وقت بدل سکتے ہیں: ☰ › ڈی کوڈ › PC پاور › ہلکا یا مکمل FT8 ڈیکوڈر…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>ہلکا یا مکمل FT8 ڈیکوڈر</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>ہلکا ڈیکوڈر</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>مکمل ڈیکوڈر</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>جیسا ہے ویسا رہنے دیں</translation>
     </message>
 </context>
 </TS>

@@ -17556,6 +17556,10 @@ Tindakan ini tidak dapat dibatalkan.</translation>
         <source>Settings of the past days…</source>
         <translation>Pengaturan hari-hari lalu…</translation>
     </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Dekoder FT8 ringan atau penuh…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -27692,6 +27696,10 @@ File › Pengaturan › Frekuensi (klik di sini untuk membukanya).</translation>
         <source>Goes back to the settings of one of the last 7 days.</source>
         <translation>Kembali ke pengaturan salah satu dari 7 hari terakhir.</translation>
     </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>PC lambat: dengan yang ringan sekitar seperempat beban kerja dan sekitar 5% lebih sedikit dekode.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27894,6 +27902,61 @@ NBMODES akan ditutup sekarang: buka lagi dan Anda akan menemukannya. Pengaturan 
     <message>
         <source>The settings file cannot be written: nothing was changed.</source>
         <translation>File pengaturan tidak dapat ditulis: tidak ada yang diubah.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>PC ini memiliki %1 inti dan memori %2 GB.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>Dengan dekoder FT8 penuh, hasil dekode bisa terlambat.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Ringan: sekitar seperempat beban kerja, sekitar 5% lebih sedikit dekode di band yang padat.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Penuh: semua dekode. Jika PC tidak sanggup, NBMODES mengurangi beban kerja sendiri.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>Dipakai sekarang: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>penuh</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>ringan</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>pengaturan Anda sendiri</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>Anda dapat mengubahnya kapan saja: ☰ › Dekode › Daya PC › Dekoder FT8 ringan atau penuh…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Dekoder FT8 ringan atau penuh</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Dekoder ringan</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Dekoder penuh</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>Biarkan apa adanya</translation>
     </message>
 </context>
 </TS>

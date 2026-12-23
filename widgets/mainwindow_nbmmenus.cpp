@@ -409,7 +409,7 @@ void MainWindow::nbmMenuTree ()
                    act ("nbmActOnlyNew"), act ("nbmActHideB4"), act ("nbmActOnlyLotw"), act ("nbmActWorkedByGroup"),
                    ui->actionHide_FT8_dupe_messages, act ("nbmActHidePartialTx")});   // voce 465: TX interrotte (JTDX)
   auto * decPc = newSub (ui->menuDecode, "nbmMenuPcPower", tr ("PC power"));
-  place (decPc, {m_nbmAdaptLoad, sub ("nbmMenuThinning")});
+  place (decPc, {act ("nbmActFt8Light"), m_nbmAdaptLoad, sub ("nbmMenuThinning")});   // voce 742: leggero o pieno
   place (ui->menuDecode, {ui->menuMode->menuAction (), SEP,
                           ui->actionQuickDecode, ui->actionMediumDecode, ui->actionDeepestDecode, SEP,
                           act ("nbmActSensitive"), act ("nbmActRc9"), act ("nbmActB8Extra"), m_nbmLateAct, ui->actionReduce_false_decodes, act ("nbmActDriftRecovery"),

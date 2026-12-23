@@ -17560,6 +17560,10 @@ Toto sa nedá vrátiť späť.</translation>
         <source>Settings of the past days…</source>
         <translation>Nastavenia z minulých dní…</translation>
     </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Ľahký alebo plný dekodér FT8…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -27700,6 +27704,10 @@ Súbor › Nastavenia › Frekvencie (kliknutím ich otvoríte).</translation>
         <source>Goes back to the settings of one of the last 7 days.</source>
         <translation>Vráti nastavenia z jedného z posledných 7 dní.</translation>
     </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>Pomalý PC: s ľahkým asi štvrtina práce a asi o 5 % menej dekódovaní.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27902,6 +27910,61 @@ NBMODES sa teraz zavrie: otvorte ho znova a nájdete ich. Súčasné nastavenia 
     <message>
         <source>The settings file cannot be written: nothing was changed.</source>
         <translation>Súbor nastavení sa nedá zapísať: nič sa nezmenilo.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>Jadrá tohto PC: %1, pamäť: %2 GB.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>S plným dekodérom FT8 môžu dekódovania prísť neskoro.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Ľahký: asi štvrtina práce, asi o 5 % menej dekódovaní na plnom pásme.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Plný: všetky dekódovania. Ak PC nestíha, NBMODES prácu sám obmedzí.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>Teraz sa používa: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>plný</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>ľahký</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>vlastné nastavenia</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>Môžete to kedykoľvek zmeniť: ☰ › Dekódovanie › Napájanie PC › Ľahký alebo plný dekodér FT8…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Ľahký alebo plný dekodér FT8</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Ľahký dekodér</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Plný dekodér</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>Nechať tak, ako je</translation>
     </message>
 </context>
 </TS>

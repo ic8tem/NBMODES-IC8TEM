@@ -65,6 +65,7 @@ namespace nbm {class CallInfo; class GridWindow; class JtdxCompanion; class Mshv
 namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "NbmDecodeLoad.hpp"
 #include "NbmDecodeBand.hpp"   // voce 490: banda a 3000 Hz quando il PC non ce la fa
+#include "widgets/NbmFt8Light.hpp"   // voce 742
 
 #include "DecodedGridHistory.hpp"
 #include "MultiGeometryWidget.hpp"
@@ -2953,6 +2954,10 @@ private:
   void nbmFt8ActivityOffForEvening (QDate evening);   // voce 112: spento per la serata, senza salvare
   void nbmRunSelfTest (bool interactive);
   void nbmFirstRun ();                        // popup di primo avvio
+  // IC8TEM-Claude (23/12, voce 742): decoder FT8 leggero o pieno, domanda al primo avvio sui PC lenti e dal menu
+  void nbmFt8LightSetup (bool firstRunNow, bool testModeWithoutGui);
+  void nbmFt8LightWindow ();
+  nbm::ft8light::Decoder nbmFt8LightNow () const;
   void nbmImportQsosDialog (int kind);
   // IC8TEM-Claude (22/12, voce 560, IW1DQS): ADIF di un altro programma, dal menu e come proposta a chi parte senza log
   // IC8TEM-Claude (22/12, voce 517): in un thread a parte; done gira nella finestra a importazione finita (anche fallita)

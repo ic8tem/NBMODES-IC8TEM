@@ -17560,6 +17560,10 @@ This cannot be undone.</source>
         <source>Settings of the past days…</source>
         <translation>Praėjusių dienų nustatymai…</translation>
     </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Lengvas arba pilnas FT8 dekoderis…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -27700,6 +27704,10 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
         <source>Goes back to the settings of one of the last 7 days.</source>
         <translation>Grąžina vienos iš paskutinių 7 dienų nustatymus.</translation>
     </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>Lėtas kompiuteris: su lengvu maždaug ketvirtadalis darbo ir maždaug 5 % mažiau dekodavimų.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27902,6 +27910,61 @@ NBMODES dabar užsidarys: atverkite ją iš naujo ir juos rasite. Dabartiniai nu
     <message>
         <source>The settings file cannot be written: nothing was changed.</source>
         <translation>Į nustatymų failą įrašyti negalima: niekas nepakeista.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>Šio kompiuterio branduoliai: %1, atmintis: %2 GB.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>Naudojant pilną FT8 dekoderį, dekodavimai gali vėluoti.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Lengvas: maždaug ketvirtadalis darbo, maždaug 5 % mažiau dekodavimų perpildytame diapazone.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Pilnas: visi dekodavimai. Jei kompiuteris nespėja, NBMODES pats sumažina darbą.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>Dabar naudojamas: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>pilnas</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>lengvas</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>jūsų nustatymai</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>Tai galite pakeisti bet kada: ☰ › Dekoduoti › Kompiuterio galia › Lengvas arba pilnas FT8 dekoderis…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Lengvas arba pilnas FT8 dekoderis</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Lengvas dekoderis</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Pilnas dekoderis</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>Palikti kaip yra</translation>
     </message>
 </context>
 </TS>

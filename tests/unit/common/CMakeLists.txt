@@ -2332,6 +2332,15 @@ add_test (NAME test_nbm_splash_checkbox COMMAND test_nbm_splash_checkbox)
 set_tests_properties (test_nbm_splash_checkbox PROPERTIES
   ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
   TIMEOUT 60)
+# IC8TEM-Claude (23/12, voce 742): decoder FT8 leggero o pieno al primo avvio sui PC con 2 core e 4 GB
+add_executable (test_nbm_ft8_light test_nbm_ft8_light.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmCores.cpp)
+set_target_properties (test_nbm_ft8_light PROPERTIES AUTOMOC ON)
+target_include_directories (test_nbm_ft8_light PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_ft8_light wsjt_qt Qt5::Widgets Qt5::Test)
+add_test (NAME test_nbm_ft8_light COMMAND test_nbm_ft8_light)
+set_tests_properties (test_nbm_ft8_light PROPERTIES
+  ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+  TIMEOUT 60)
 # IC8TEM-Claude (17/12, voce 487): cane da guardia della finestra (soglie, blocco, sospensione, messaggio aperto)
 add_executable (test_nbm_gui_watch test_nbm_gui_watch.cpp)
 target_include_directories (test_nbm_gui_watch PRIVATE ${CMAKE_SOURCE_DIR})

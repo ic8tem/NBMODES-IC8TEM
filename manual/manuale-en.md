@@ -2871,6 +2871,7 @@ On an old PC the final decode may not finish in time. If it arrives late, you mi
 
 **Decode › PC power**:
 
+- **Light or full FT8 decoder…** (since 1.14): the light one uses 1 cycle and the «Use low thresholds» sensitivity, about a quarter of the work, with about 5% fewer decodes on a crowded band (measured on recordings). The full one is the default. At the first installation, on PCs with 2 cores and 4 GB, NBMODES asks this by itself, once: if you close the notice the full one stays. Those who update do not see the question, but find the item here.
 - **Adapt the decoder to the PC's power**: on by default. Leave it on.
 - **FT8 candidate thinning (CL)** ▸ **Automatic (only when the PC is at its limit)** (default), **Off: all candidates**, **60%**, **40%**, **25%**.
 

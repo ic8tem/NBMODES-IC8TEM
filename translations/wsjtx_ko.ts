@@ -17556,6 +17556,10 @@ This cannot be undone.</source>
         <source>Settings of the past days…</source>
         <translation>지난 날의 설정…</translation>
     </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>경량 또는 전체 FT8 디코더…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -27692,6 +27696,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Goes back to the settings of one of the last 7 days.</source>
         <translation>최근 7일 중 하루의 설정으로 돌아갑니다.</translation>
     </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>느린 PC: 경량은 작업량이 약 4분의 1이고 디코딩이 약 5% 적습니다.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27894,6 +27902,61 @@ NBMODES가 지금 종료됩니다. 다시 열면 이 설정이 적용되어 있�
     <message>
         <source>The settings file cannot be written: nothing was changed.</source>
         <translation>설정 파일에 쓸 수 없습니다: 아무것도 변경되지 않았습니다.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>이 PC는 %1코어, 메모리 %2 GB입니다.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>전체 FT8 디코더를 쓰면 디코딩이 늦게 나올 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>경량: 작업량은 약 4분의 1, 혼잡한 밴드에서 디코딩이 약 5% 적습니다.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>전체: 모든 디코딩. PC가 따라가지 못하면 NBMODES가 스스로 작업을 줄입니다.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>현재 사용 중: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>전체</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>경량</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>사용자 설정</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>언제든지 바꿀 수 있습니다: ☰ › 디코딩 › PC 전원 › 경량 또는 전체 FT8 디코더…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>경량 또는 전체 FT8 디코더</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>경량 디코더</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>전체 디코더</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>그대로 두기</translation>
     </message>
 </context>
 </TS>

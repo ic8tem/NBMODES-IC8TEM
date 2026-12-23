@@ -17560,6 +17560,10 @@ Acțiunea nu poate fi anulată.</translation>
         <source>Settings of the past days…</source>
         <translation>Setările din zilele trecute…</translation>
     </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Decodor FT8 ușor sau complet…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -27700,6 +27704,10 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
         <source>Goes back to the settings of one of the last 7 days.</source>
         <translation>Revine la setările din una dintre ultimele 7 zile.</translation>
     </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>PC lent: cu cel ușor, circa un sfert din muncă și cu circa 5% mai puține decodări.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27902,6 +27910,61 @@ NBMODES se închide acum: deschideți-l din nou și le veți găsi. Setările ac
     <message>
         <source>The settings file cannot be written: nothing was changed.</source>
         <translation>Fișierul de setări nu poate fi scris: nu s-a schimbat nimic.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>Acest PC are %1 nuclee și %2 GB de memorie.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>Cu decodorul FT8 complet, decodările pot sosi târziu.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Ușor: circa un sfert din muncă, cu circa 5% mai puține decodări pe o bandă aglomerată.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Complet: toate decodările. Dacă PC-ul nu face față, NBMODES reduce singur munca.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>În uz acum: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>complet</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>ușor</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>setările dvs.</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>Îl puteți schimba oricând: ☰ › Decodare › Putere PC › Decodor FT8 ușor sau complet…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Decodor FT8 ușor sau complet</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Decodor ușor</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Decodor complet</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>Lasă așa cum este</translation>
     </message>
 </context>
 </TS>

@@ -22484,6 +22484,10 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
         <source>Settings of the past days…</source>
         <translation>Möödunud päevade seaded…</translation>
     </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Kerge või täielik FT8 dekooder…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39512,6 +39516,10 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
         <source>Goes back to the settings of one of the last 7 days.</source>
         <translation>Läheb tagasi ühe viimase 7 päeva seadete juurde.</translation>
     </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>Aeglane arvuti: kergega umbes veerand tööst ja umbes 5% vähem dekodeeringuid.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -41268,6 +41276,61 @@ NBMODES sulgub nüüd: avage see uuesti ja leiate need eest. Praegused seaded s�
     <message>
         <source>The settings file cannot be written: nothing was changed.</source>
         <translation>Seadete faili ei saa kirjutada: midagi ei muudetud.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>Sellel arvutil on %1 tuuma ja %2 GB mälu.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>Täieliku FT8 dekoodriga võivad dekodeeringud hilineda.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Kerge: umbes veerand tööst, tiheda liiklusega ribal umbes 5% vähem dekodeeringuid.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Täielik: kõik dekodeeringud. Kui arvuti ei jõua, vähendab NBMODES tööd ise.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>Praegu kasutusel: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>täielik</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>kerge</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>teie enda seaded</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>Seda saab igal ajal muuta: ☰ › Dekodeeri › Arvuti jõudlus › Kerge või täielik FT8 dekooder…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Kerge või täielik FT8 dekooder</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Kerge dekooder</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Täielik dekooder</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>Jäta nii, nagu on</translation>
     </message>
 </context>
 </TS>

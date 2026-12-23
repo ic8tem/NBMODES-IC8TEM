@@ -22480,6 +22480,10 @@ Enquanto o ficheiro não voltar, a descodificação não arranca.</translation>
         <source>Settings of the past days…</source>
         <translation>Definições dos dias passados…</translation>
     </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Descodificador FT8 leve ou completo…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39539,6 +39543,10 @@ O meu sufixo = %O   Sufixo dele = %H   Número separador + o meu sufixo = %SO   
         <source>Goes back to the settings of one of the last 7 days.</source>
         <translation>Volta às definições de um dos últimos 7 dias.</translation>
     </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>PC lento: com o leve, cerca de um quarto do trabalho e cerca de 5 % menos descodificações.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -41295,6 +41303,61 @@ O NBMODES fecha agora: abra-o de novo e irá encontrá-las. As definições atua
     <message>
         <source>The settings file cannot be written: nothing was changed.</source>
         <translation>Não é possível escrever o ficheiro de definições: nada foi alterado.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>Este PC tem %1 núcleos e %2 GB de memória.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>Com o descodificador FT8 completo as descodificações podem chegar tarde.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Leve: cerca de um quarto do trabalho, cerca de 5 % menos descodificações numa banda cheia.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Completo: todas as descodificações. Se o PC não conseguir acompanhar, o NBMODES alivia o trabalho sozinho.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>Em uso agora: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>completo</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>leve</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>as suas próprias definições</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>Pode mudar quando quiser: ☰ › Descodificar › Potência do PC › Descodificador FT8 leve ou completo…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Descodificador FT8 leve ou completo</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Descodificador leve</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Descodificador completo</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>Deixar como está</translation>
     </message>
 </context>
 </TS>

@@ -17566,6 +17566,10 @@ This cannot be undone.</source>
         <source>Settings of the past days…</source>
         <translation>إعدادات الأيام الماضية…</translation>
     </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>مفكك FT8 الخفيف أو الكامل…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -27712,6 +27716,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Goes back to the settings of one of the last 7 days.</source>
         <translation>يعود إلى إعدادات أحد الأيام السبعة الأخيرة.</translation>
     </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>حاسوب بطيء: مع الخفيف نحو ربع العمل ونتائج أقل بنحو 5%.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27914,6 +27922,61 @@ NBMODES closes now: open it again and you will find them. The current settings a
     <message>
         <source>The settings file cannot be written: nothing was changed.</source>
         <translation>لا يمكن الكتابة في ملف الإعدادات: لم يتغير شيء.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>أنوية هذا الحاسوب: %1، والذاكرة: %2 GB.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>مع مفكك FT8 الكامل قد يتأخر ظهور النتائج.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>الخفيف: نحو ربع العمل، ونتائج أقل بنحو 5% على نطاق مزدحم.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>الكامل: جميع النتائج. إذا لم يستطع الحاسوب المتابعة، يخفف NBMODES العمل تلقائيًا.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>المستخدم الآن: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>الكامل</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>الخفيف</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>إعداداتك الخاصة</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>يمكنك تغييره في أي وقت: ☰ › فك الترميز › طاقة الكمبيوتر › مفكك FT8 الخفيف أو الكامل…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>مفكك FT8 الخفيف أو الكامل</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>المفكك الخفيف</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>المفكك الكامل</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>تركه كما هو</translation>
     </message>
 </context>
 </TS>

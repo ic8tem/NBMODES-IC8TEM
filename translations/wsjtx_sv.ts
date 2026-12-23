@@ -22470,6 +22470,10 @@ Tills filen är tillbaka startar inte avkodningen.</translation>
         <source>Settings of the past days…</source>
         <translation>Inställningar från de senaste dagarna…</translation>
     </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Lätt eller fullständig FT8-avkodare…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39462,6 +39466,10 @@ Mitt suffix = %O   Hans suffix = %H   Skiljesiffra + mitt suffix = %SO   Skiljes
         <source>Goes back to the settings of one of the last 7 days.</source>
         <translation>Går tillbaka till inställningarna från en av de senaste 7 dagarna.</translation>
     </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>Långsam dator: med den lätta ungefär en fjärdedel av arbetet och ungefär 5 % färre avkodningar.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -41218,6 +41226,61 @@ NBMODES stängs nu: öppna det igen så hittar du dem. De nuvarande inställning
     <message>
         <source>The settings file cannot be written: nothing was changed.</source>
         <translation>Det går inte att skriva inställningsfilen: inget har ändrats.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>Den här datorn har %1 kärnor och %2 GB minne.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>Med den fullständiga FT8-avkodaren kan avkodningarna komma för sent.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Lätt: ungefär en fjärdedel av arbetet, ungefär 5 % färre avkodningar på ett fullt band.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Fullständig: alla avkodningar. Om datorn inte hinner med minskar NBMODES arbetet själv.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>Används nu: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>fullständig</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>lätt</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>dina egna inställningar</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>Du kan ändra det när som helst: ☰ › Avkoda › Datorns kapacitet › Lätt eller fullständig FT8-avkodare…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Lätt eller fullständig FT8-avkodare</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Lätt avkodare</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Fullständig avkodare</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>Lämna som det är</translation>
     </message>
 </context>
 </TS>

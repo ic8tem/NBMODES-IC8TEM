@@ -22359,6 +22359,10 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
         <source>Settings of the past days…</source>
         <translation>Iepriekšējo dienu iestatījumi…</translation>
     </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Vieglais vai pilnais FT8 dekoderis…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39204,6 +39208,10 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
         <source>Goes back to the settings of one of the last 7 days.</source>
         <translation>Atgriež vienas no pēdējo 7 dienu iestatījumus.</translation>
     </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>Lēns dators: ar vieglo apmēram ceturtdaļa darba un apmēram par 5 % mazāk dekodējumu.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -40960,6 +40968,61 @@ NBMODES tagad tiks aizvērts: atveriet to vēlreiz, un tie būs atpakaļ. Pašre
     <message>
         <source>The settings file cannot be written: nothing was changed.</source>
         <translation>Iestatījumu failā nevar ierakstīt: nekas netika mainīts.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>Šim datoram ir %1 kodoli un %2 GB atmiņas.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>Ar pilno FT8 dekoderi dekodējumi var kavēties.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Vieglais: apmēram ceturtdaļa darba, apmēram par 5 % mazāk dekodējumu noslogotā diapazonā.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Pilnais: visi dekodējumi. Ja dators netiek galā, NBMODES pats samazina darbu.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>Tagad lietots: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>pilnais</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>vieglais</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>jūsu iestatījumi</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>To var mainīt jebkurā laikā: ☰ › Dekodēšana › Datora jauda › Vieglais vai pilnais FT8 dekoderis…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Vieglais vai pilnais FT8 dekoderis</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Vieglais dekoderis</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Pilnais dekoderis</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>Atstāt, kā ir</translation>
     </message>
 </context>
 </TS>

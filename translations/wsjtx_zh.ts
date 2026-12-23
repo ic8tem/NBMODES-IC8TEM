@@ -23426,6 +23426,10 @@ Until the file is back, decoding does not start.</source>
         <source>Settings of the past days…</source>
         <translation>过去几天的设置…</translation>
     </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>轻量或完整 FT8 解码器…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40502,6 +40506,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>Goes back to the settings of one of the last 7 days.</source>
         <translation>恢复到最近 7 天中某一天的设置。</translation>
     </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>慢速电脑：轻量解码器的工作量约为四分之一，解码约少 5%。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -42258,6 +42266,61 @@ NBMODES 现在将关闭：重新打开后即可看到这些设置。当前设置
     <message>
         <source>The settings file cannot be written: nothing was changed.</source>
         <translation>无法写入设置文件：未做任何更改。</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>此电脑有 %1 个核心和 %2 GB 内存。</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>使用完整 FT8 解码器时，解码结果可能会延迟。</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>轻量：工作量约为四分之一，在拥挤的波段上解码约少 5%。</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>完整：全部解码。如果电脑跟不上，NBMODES 会自动减轻工作量。</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>当前使用：%1。</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>完整</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>轻量</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>您自己的设置</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>您可以随时更改：☰ › 解码 › 电脑性能 › 轻量或完整 FT8 解码器…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>轻量或完整 FT8 解码器</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>轻量解码器</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>完整解码器</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>保持不变</translation>
     </message>
 </context>
 </TS>

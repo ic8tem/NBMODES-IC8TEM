@@ -22678,6 +22678,10 @@ Amíg a fájl nincs meg, a dekódolás nem indul el.</translation>
         <source>Settings of the past days…</source>
         <translation>Az elmúlt napok beállításai…</translation>
     </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Könnyű vagy teljes FT8-dekóder…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39644,6 +39648,10 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
         <source>Goes back to the settings of one of the last 7 days.</source>
         <translation>Visszaállítja az utolsó 7 nap egyikének beállításait.</translation>
     </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>Lassú PC: a könnyűvel a munka kb. negyede és kb. 5%-kal kevesebb dekódolás.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -41400,6 +41408,61 @@ Az NBMODES most bezárul: nyissa meg újra, és ott lesznek. A jelenlegi beáll�
     <message>
         <source>The settings file cannot be written: nothing was changed.</source>
         <translation>A beállításfájl nem írható: semmi sem változott.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>Ebben a PC-ben %1 mag és %2 GB memória van.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>A teljes FT8-dekóderrel a dekódolások késhetnek.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Könnyű: a munka kb. negyede, kb. 5%-kal kevesebb dekódolás zsúfolt sávon.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Teljes: minden dekódolás. Ha a PC nem bírja, az NBMODES magától csökkenti a munkát.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>Jelenleg használt: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>teljes</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>könnyű</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>saját beállítások</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>Bármikor megváltoztatható: ☰ › Dekódolás › A PC teljesítménye › Könnyű vagy teljes FT8-dekóder…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Könnyű vagy teljes FT8-dekóder</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Könnyű dekóder</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Teljes dekóder</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>Maradjon így</translation>
     </message>
 </context>
 </TS>

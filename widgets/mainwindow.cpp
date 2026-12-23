@@ -2714,6 +2714,13 @@ MainWindow::MainWindow(QDir const& temp_directory,
         showStatusMessage (on ? tr ("Decoder adaptation to the PC on") : tr ("Decoder adaptation to the PC off: your settings apply"));
       });
     if (auto * m = menu_of (ui->actionDeepestDecode)) {m->addSeparator (); m->addAction (m_nbmAdaptLoad);}
+    // IC8TEM-Claude (23/12, voce 742): la stessa domanda del primo avvio, su ogni PC
+    {
+      auto * light = new QAction {tr ("Light or full FT8 decoder…"), this};
+      light->setObjectName (QStringLiteral ("nbmActFt8Light"));
+      connect (light, &QAction::triggered, this, [this] {nbmFt8LightWindow ();});
+      if (auto * m = menu_of (ui->actionDeepestDecode)) m->addAction (light);
+    }
     // IC8TEM-Claude (11/12, voce 193 = proposta Q1 di studi/PROPOSTE-Q65.md, IC8TEM: «Q1 Q2 Q5 Q7 sono d'accordo»):
     // periodo, sottomodo, F Tol, Max Drift, Tx Hz, media e ritardo EME giusti per l'uso, in un clic. La frequenza
     // della radio non si tocca.

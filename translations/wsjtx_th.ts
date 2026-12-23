@@ -17556,6 +17556,10 @@ This cannot be undone.</source>
         <source>Settings of the past days…</source>
         <translation>การตั้งค่าของวันที่ผ่านมา…</translation>
     </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>ตัวถอดรหัส FT8 แบบเบาหรือแบบเต็ม…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -27692,6 +27696,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Goes back to the settings of one of the last 7 days.</source>
         <translation>กลับไปใช้การตั้งค่าของวันใดวันหนึ่งใน 7 วันล่าสุด</translation>
     </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>พีซีช้า: แบบเบาใช้งานประมาณหนึ่งในสี่และถอดรหัสได้น้อยลงประมาณ 5%</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27894,6 +27902,61 @@ NBMODES จะปิดตอนนี้: เปิดใหม่แล้ว�
     <message>
         <source>The settings file cannot be written: nothing was changed.</source>
         <translation>เขียนไฟล์การตั้งค่าไม่ได้: ไม่มีการเปลี่ยนแปลง</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>พีซีเครื่องนี้มี %1 คอร์และหน่วยความจำ %2 GB</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>เมื่อใช้ตัวถอดรหัส FT8 แบบเต็ม การถอดรหัสอาจมาช้า</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>แบบเบา: ใช้งานประมาณหนึ่งในสี่ ถอดรหัสได้น้อยลงประมาณ 5% ในแบนด์ที่หนาแน่น</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>แบบเต็ม: ถอดรหัสทั้งหมด หากพีซีทำไม่ทัน NBMODES จะลดงานให้เอง</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>กำลังใช้: %1</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>แบบเต็ม</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>แบบเบา</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>การตั้งค่าของคุณเอง</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>คุณเปลี่ยนได้ทุกเมื่อ: ☰ › ถอดรหัส › พลังงานพีซี › ตัวถอดรหัส FT8 แบบเบาหรือแบบเต็ม…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>ตัวถอดรหัส FT8 แบบเบาหรือแบบเต็ม</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>ตัวถอดรหัสแบบเบา</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>ตัวถอดรหัสแบบเต็ม</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>ปล่อยไว้ตามเดิม</translation>
     </message>
 </context>
 </TS>

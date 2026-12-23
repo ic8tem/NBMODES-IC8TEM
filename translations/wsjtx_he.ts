@@ -17558,6 +17558,10 @@ This cannot be undone.</source>
         <source>Settings of the past days…</source>
         <translation>הגדרות מהימים הקודמים…</translation>
     </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>מפענח FT8 קל או מלא…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -27696,6 +27700,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Goes back to the settings of one of the last 7 days.</source>
         <translation>חוזר להגדרות של אחד מ-7 הימים האחרונים.</translation>
     </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>מחשב איטי: עם הקל כרבע מהעבודה וכ-5% פחות פענוחים.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27898,6 +27906,61 @@ NBMODES ייסגר כעת: פתחו אותו שוב ותמצאו אותן. הה�
     <message>
         <source>The settings file cannot be written: nothing was changed.</source>
         <translation>לא ניתן לכתוב לקובץ ההגדרות: שום דבר לא השתנה.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>במחשב זה %1 ליבות ו-%2 GB זיכרון.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>עם מפענח FT8 המלא הפענוחים עלולים להגיע באיחור.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>קל: כרבע מהעבודה, כ-5% פחות פענוחים בתחום עמוס.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>מלא: כל הפענוחים. אם המחשב לא עומד בקצב, NBMODES מקל את העבודה בעצמו.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>בשימוש כעת: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>מלא</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>קל</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>ההגדרות שלך</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>אפשר לשנות זאת בכל עת: ☰ › פענוח › הספק המחשב › מפענח FT8 קל או מלא…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>מפענח FT8 קל או מלא</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>מפענח קל</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>מפענח מלא</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>להשאיר כמו שזה</translation>
     </message>
 </context>
 </TS>

@@ -3274,6 +3274,7 @@ Su un PC vecchio la decodifica finale può non finire in tempo. Se arriva tardi,
 
 **Decodifica › Potenza del PC**:
 
+- **Decoder FT8 leggero o pieno…** (dalla 1.14): il leggero usa 1 ciclo e la sensibilità «Utilizzare soglie basse», cioè circa un quarto del lavoro, con circa il 5% di decodifiche in meno su una banda affollata (misurato su registrazioni). Il pieno è quello di serie. Alla prima installazione, sui PC con 2 core e 4 GB, NBMODES fa questa domanda da solo, una volta: se chiudi l'avviso resta il pieno. Chi aggiorna non vede la domanda, ma trova la voce qui.
 - **Adatta il decoder alla potenza del PC**: accesa di serie. Lasciala accesa.
 - **Riduzione dei candidati FT8 (CL)** ▸ **Automatica (solo quando il PC è al limite)** (di serie), **Spenta: tutti i candidati**, **60%**, **40%**, **25%**.
 
