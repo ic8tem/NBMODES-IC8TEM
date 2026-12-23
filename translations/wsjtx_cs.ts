@@ -12105,11 +12105,6 @@ Dvojklik: zpět na automatickou šířku.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
-        <source>superldpc + OSD (Decodium)</source>
-        <translation>superldpc + OSD (Decodium)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
         <source>FT8/FT4/FT2, OSD order 0–3 · always on</source>
         <translation>FT8/FT4/FT2, řád OSD 0–3 · vždy zapnuto</translation>
     </message>
@@ -12513,8 +12508,8 @@ Dvojklik: zpět na automatickou šířku.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
-        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
-        <translation>Pro každou periodu FT8: celkový počet dekódování a kolik jich pochází ze tří průchodů WSJT-X beta8, z dekodéru SD a z LDPC (superldpc, BP+OSD)</translation>
+        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (BP+OSD)</source>
+        <translation>Pro každou periodu FT8: celkový počet dekódování a kolik jich pochází ze tří průchodů WSJT-X beta8, z dekodéru SD a z LDPC (BP+OSD)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3972"/>
@@ -18079,16 +18074,6 @@ Tuto akci nelze vrátit zpět.</translation>
         <location filename="../widgets/NbmHostDialogs.cpp" line="216"/>
         <source>Graphics card: %1</source>
         <translation>Grafická karta: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
-        <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation>Dekodér FT8: superldpc, rychlá verze AVX2</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
-        <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation>Dekodér FT8: superldpc, sestavení SSE2 pro procesory bez AVX2 (stejná dekódování, o něco pomalejší)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
@@ -23761,13 +23746,13 @@ Po zavření druhé instance zvolte Opakovat.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
-        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
-        <translation>Jeden řádek na periodu FT8: odkud každé dekódování pochází. Tři průchody WSJT-X 3.3.0-beta8 existují jen s jednovláknovým dekodérem; SD, superldpc, BP+OSD a FT8S jen s vícevláknovým dekodérem. «Ostatní» = obnova driftu, NB2, a7, a8.</translation>
+        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
+        <translation>Jeden řádek na periodu FT8: odkud každé dekódování pochází. Tři průchody WSJT-X 3.3.0-beta8 existují jen s jednovláknovým dekodérem; SD, BP+OSD a FT8S jen s vícevláknovým dekodérem. «Ostatní» = obnova driftu, NB2, a7, a8.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="96"/>
-        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
-        <translation>Sloupce odpovídají pořadí, ve kterém dekodéry nastupují (1°, 2°…): vícevláknový = BP+OSD (JTDX), pak superldpc (Decodium), když BP a OSD selžou, pak SD (MSHV), pak FT8S (JTDX, jen v QSO). V QSO se SD a FT8S také napřed rychle podívají na signál DX. Sloupce nepoužívaného dekodéru jsou vpravo, s «—».</translation>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>Sloupce odpovídají pořadí, ve kterém dekodéry nastupují (1°, 2°…): vícevláknový = BP+OSD (JTDX), pak SD (MSHV), pak FT8S (JTDX, jen v QSO). V QSO se SD a FT8S také napřed rychle podívají na signál DX. Sloupce nepoužívaného dekodéru jsou vpravo, s «—».</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -23828,11 +23813,6 @@ Po zavření druhé instance zvolte Opakovat.</translation>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>SD</source>
         <translation>SD</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
-        <source>superldpc</source>
-        <translation>superldpc</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>

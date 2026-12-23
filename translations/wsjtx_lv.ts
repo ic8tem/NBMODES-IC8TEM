@@ -486,18 +486,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: superldpc (extra LDPC pass written by IU8LMC, also in the SSE2 version; separate AVX2 unit, NEON version and fix for CPUs without AVX2 by 9H1SR) and the jt9 program of the late FT8/FT4 phase (commit 94c6f44, run apart in the decodium folder, Qt6, Windows 10 or later).</source>
-        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, un Salvatore Raccampo, 9H1SR, GPLv3: superldpc (papildu LDPC gājiens, ko uzrakstījis IU8LMC, arī SSE2 versijā; atsevišķs AVX2 bloks, NEON versija un labojums procesoriem bez AVX2 — 9H1SR) un vēlās FT8/FT4 fāzes jt9 programma (commit 94c6f44, darbojas atsevišķi mapē decodium, Qt6, Windows 10 vai jaunāka).</translation>
-    </message>
-    <message>
-        <location filename="../widgets/about.cpp"/>
-        <source>Adaptation to NBMODES (AVX2/SSE2 choice, multithreaded decoder hook, AP check, minimal build patch): IC8TEM.</source>
-        <translation>Pielāgošana NBMODES (AVX2/SSE2 izvēle, daudzpavedienu dekodera pieslēgums, AP pārbaude, minimāls būvējuma ielāps): IC8TEM.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/about.cpp"/>
-        <source>LDPC tables checked against ft8_lib by Karlis Goba, YL3JG (MIT).</source>
-        <translation>LDPC tabulas pārbaudītas pret Karlis Goba, YL3JG, ft8_lib (MIT).</translation>
+        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: ideas, rewritten for NBMODES.</source>
+        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, un Salvatore Raccampo, 9H1SR, GPLv3: idejas, pārrakstītas NBMODES vajadzībām.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -3349,14 +3339,6 @@ Nekad raidīšanas laikā, pēc CAT kļūdas vai avārijas, vai kamēr NBMODES k
     <message>
         <source>Used only with the late phase on (Decode menu). Off saves CPU on old PCs</source>
         <translation>Izmanto tikai ar ieslēgtu vēlo fāzi (izvēlne Dekodēšana). Izslēgts taupa CPU vecos datoros</translation>
-    </message>
-    <message>
-        <source>Late phase: Decodium engine</source>
-        <translation>Vēlā fāze: Decodium dzinējs</translation>
-    </message>
-    <message>
-        <source>Used only with the late phase on (Decode menu), on Windows 10 and later. Off saves CPU on old PCs</source>
-        <translation>Izmanto tikai ar ieslēgtu vēlo fāzi (izvēlne Dekodēšana), sākot ar Windows 10. Izslēgts taupa CPU vecos datoros</translation>
     </message>
     <message>
         <source>JT65: maximum decodes per period:</source>
@@ -14957,11 +14939,6 @@ Pārbaudiet antenu</translation>
         <translation>skaņas brīdinājumi</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
-        <source>superldpc + OSD (Decodium)</source>
-        <translation>superldpc + OSD (Decodium)</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3147"/>
         <source>✓ on · ☐ off · ▮ CPU load: lightest at the top, heaviest at the bottom</source>
         <translation>✓ ieslēgts · ☐ izslēgts · ▮ CPU slodze: augšā vieglākie, apakšā smagākie</translation>
@@ -17128,8 +17105,8 @@ Split darbība izslēgta: raidīšana atteikta</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
-        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
-        <translation>Katram FT8 periodam: dekodējumi kopā un cik no tiem nāca no trim WSJT-X beta8 gājieniem, SD dekodera un LDPC (superldpc, BP+OSD)</translation>
+        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (BP+OSD)</source>
+        <translation>Katram FT8 periodam: dekodējumi kopā un cik no tiem nāca no trim WSJT-X beta8 gājieniem, SD dekodera un LDPC (BP+OSD)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11454"/>
@@ -19065,8 +19042,8 @@ Brīvais split: radio netiek sūtīta Tx frekvence, noskaņojiet to ar roku (rad
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
-        <source>FT8 multithread/FT4 · retries what the others missed, lines with «?»</source>
-        <translation>FT8 daudzpavedienu/FT4 · atkārtoti mēģina to, ko citi palaida garām, rindas ar «?»</translation>
+        <source>FT4 · retries what the others missed, lines with «?»</source>
+        <translation>FT4 · atkārtoti mēģina to, ko citi palaida garām, rindas ar «?»</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
@@ -22348,40 +22325,12 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
         <translation>Pašlaik %1, iestatīts sadaļā Iestatījumi › Radio (izslēgts joslās ar transverteru)</translation>
     </message>
     <message>
-        <source>Decodium engine (SuperLDPC)</source>
-        <translation>Decodium dzinējs (SuperLDPC)</translation>
-    </message>
-    <message>
         <source>Always</source>
         <translation>Vienmēr</translation>
     </message>
     <message>
         <source>Never</source>
         <translation>Nekad</translation>
-    </message>
-    <message>
-        <source>Always (off in this session: errors)</source>
-        <translation>Vienmēr (šajā sesijā izslēgts: kļūdas)</translation>
-    </message>
-    <message>
-        <source>Automatic (off in this session: errors)</source>
-        <translation>Automātiski (šajā sesijā izslēgts: kļūdas)</translation>
-    </message>
-    <message>
-        <source>Automatic (off in this session: %1% more lines)</source>
-        <translation>Automātiski (šajā sesijā izslēgts: par %1% vairāk rindu)</translation>
-    </message>
-    <message>
-        <source>Automatic (turns off below %1% more lines)</source>
-        <translation>Automātiski (izslēdzas zem %1% papildu rindu)</translation>
-    </message>
-    <message>
-        <source>Decodium needs Windows 10 or later.</source>
-        <translation>Decodium vajadzīga Windows 10 vai jaunāka.</translation>
-    </message>
-    <message>
-        <source>This package does not contain Decodium.</source>
-        <translation>Šajā pakotnē nav Decodium.</translation>
     </message>
     <message>
         <source>For 1024x768 screens: Band Activity at full height with at least 39 lines, on the right RX frequency, DX call and locator, Tx1-Tx6 and the essential buttons. Spectrum, Multi Answer and the other commands are in the ☰ menu or in their own windows</source>
@@ -23754,16 +23703,6 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
         <location filename="../widgets/NbmHostDialogs.cpp" line="216"/>
         <source>Graphics card: %1</source>
         <translation>Grafikas karte: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
-        <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation>FT8 dekoderis: superldpc, ātrā AVX2 versija</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
-        <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation>FT8 dekoderis: superldpc, SSE2 versija procesoriem bez AVX2 (tie paši dekodējumi, nedaudz lēnāk)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
@@ -29827,8 +29766,8 @@ Bojātais fails ir saglabāts kā:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
-        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
-        <translation>Viena rinda katram FT8 periodam: no kurienes nāca katrs dekodējums. Trīs WSJT-X 3.3.0-beta8 gājieni ir tikai ar viena pavediena dekoderu; SD, superldpc, BP+OSD un FT8S tikai ar daudzpavedienu dekoderu. «Citi» = dreifa atjaunošana, NB2, a7, a8.</translation>
+        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
+        <translation>Viena rinda katram FT8 periodam: no kurienes nāca katrs dekodējums. Trīs WSJT-X 3.3.0-beta8 gājieni ir tikai ar viena pavediena dekoderu; SD, BP+OSD un FT8S tikai ar daudzpavedienu dekoderu. «Citi» = dreifa atjaunošana, NB2, a7, a8.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -29892,11 +29831,6 @@ Bojātais fails ir saglabāts kā:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
-        <source>superldpc</source>
-        <translation>superldpc</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>BP+OSD</source>
         <translation>BP+OSD</translation>
     </message>
@@ -29932,12 +29866,8 @@ Bojātais fails ir saglabāts kā:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="96"/>
-        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
-        <translation>Kolonnas seko secībai, kādā dekoderi iesaistās (1., 2. …): daudzpavedienu = BP+OSD (JTDX), tad superldpc (Decodium), ja BP un OSD neizdodas, tad SD (MSHV), tad FT8S (JTDX, tikai QSO laikā). QSO laikā SD un FT8S arī vispirms ātri apskata DX signālu. Neizmantotā dekodera kolonnas ir pa labi, ar «—».</translation>
-    </message>
-    <message>
-        <source>Lines of the sensitive engine («?») are counted in superldpc.</source>
-        <translation>Jutīgā dzinēja rindas («?») tiek skaitītas superldpc.</translation>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>Kolonnas seko secībai, kādā dekoderi iesaistās (1., 2. …): daudzpavedienu = BP+OSD (JTDX), tad SD (MSHV), tad FT8S (JTDX, tikai QSO laikā). QSO laikā SD un FT8S arī vispirms ātri apskata DX signālu. Neizmantotā dekodera kolonnas ir pa labi, ar «—».</translation>
     </message>
 </context>
 <context>
@@ -37470,8 +37400,8 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
         <translation>neskar ne audio, ne dekoderu</translation>
     </message>
     <message>
-        <source>superldpc and SD decoder: always on</source>
-        <translation>superldpc un SD dekoders: vienmēr ieslēgti</translation>
+        <source>SD decoder: always on</source>
+        <translation>SD dekoders: vienmēr ieslēgts</translation>
     </message>
     <message>
         <source>Receive options</source>
@@ -39259,10 +39189,6 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>Izmanto citas programmas žurnālu «jau nostrādāts» noteikšanai: fails tiek tikai lasīts, nekas netiek kopēts.</translation>
     </message>
-    <message>
-        <source>Third engine of the late phase. Automatic: off for this session if after 10 periods it finds less than 3% more lines.</source>
-        <translation>Vēlās fāzes trešais dzinējs. Automātiski: šajā sesijā izslēgts, ja pēc 10 periodiem tas atrod mazāk par 3% papildu rindu.</translation>
-    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -39658,12 +39584,12 @@ Izmaiņas tiek saglabātas, kad Iestatījumos nospiežat OK; Atcelt atstāj visu
         <translation>☰ › Dekodēšana</translation>
     </message>
     <message>
-        <source>FT8 multithread final decode and FT4; it pauses by itself when the PC is at its limit</source>
-        <translation>FT8 daudzpavedienu gala dekodēšana un FT4; apstājas pats, kad dators ir pie robežas</translation>
+        <source>FT4; it pauses by itself when the PC is at its limit</source>
+        <translation>FT4; apstājas pats, kad dators ir pie robežas</translation>
     </message>
     <message>
-        <source>FT8: about 4% more decoder work; FT4: about 45% more.</source>
-        <translation>FT8: dekoderim aptuveni par 4% vairāk darba; FT4: aptuveni par 45% vairāk.</translation>
+        <source>FT4: about 45% more.</source>
+        <translation>FT4: aptuveni par 45% vairāk.</translation>
     </message>
     <message>
         <source>JTDX rc9 front end (experimental)</source>
@@ -39948,22 +39874,6 @@ Izmaiņas tiek saglabātas, kad Iestatījumos nospiežat OK; Atcelt atstāj visu
     <message>
         <source>Turned off, the engine already loaded stays in memory until the restart.</source>
         <translation>Ja izslēgts, jau ielādētais dzinējs paliek atmiņā līdz restartam.</translation>
-    </message>
-    <message>
-        <source>Late phase: Decodium engine</source>
-        <translation>Vēlā fāze: Decodium dzinējs</translation>
-    </message>
-    <message>
-        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
-        <translation>Iestatījumi › Papildu; ☰ › Dekodēšana › Decodium engine (SuperLDPC)</translation>
-    </message>
-    <message>
-        <source>every period, only with the late phase on and Windows 10 or later</source>
-        <translation>katrā periodā, tikai ar ieslēgtu vēlo fāzi un Windows 10 vai jaunāku</translation>
-    </message>
-    <message>
-        <source>It never runs on Windows 7.</source>
-        <translation>Windows 7 sistēmā tas nekad nedarbojas.</translation>
     </message>
     <message>
         <source>JTDX in parallel (comparison)</source>

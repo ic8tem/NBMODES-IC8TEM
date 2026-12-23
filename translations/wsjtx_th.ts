@@ -12103,11 +12103,6 @@ Double-click: back to the automatic width.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
-        <source>superldpc + OSD (Decodium)</source>
-        <translation>superldpc + OSD (Decodium)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
         <source>FT8/FT4/FT2, OSD order 0–3 · always on</source>
         <translation>FT8/FT4/FT2, OSD ลำดับ 0–3 · เปิดตลอด</translation>
     </message>
@@ -12511,8 +12506,8 @@ Double-click: back to the automatic width.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
-        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
-        <translation>สำหรับแต่ละคาบ FT8: จำนวนการถอดรหัสทั้งหมด และจำนวนที่มาจากสามรอบของ WSJT-X beta8 ตัวถอดรหัส SD และ LDPC (superldpc, BP+OSD)</translation>
+        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (BP+OSD)</source>
+        <translation>สำหรับแต่ละคาบ FT8: จำนวนการถอดรหัสทั้งหมด และจำนวนที่มาจากสามรอบของ WSJT-X beta8 ตัวถอดรหัส SD และ LDPC (BP+OSD)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3972"/>
@@ -18075,16 +18070,6 @@ This cannot be undone.</source>
         <location filename="../widgets/NbmHostDialogs.cpp" line="216"/>
         <source>Graphics card: %1</source>
         <translation>การ์ดจอ: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
-        <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation>ตัวถอดรหัส FT8: superldpc, บิลด์ AVX2 เร็ว</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
-        <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation>ตัวถอดรหัส FT8: superldpc รุ่น SSE2 สำหรับโปรเซสเซอร์ที่ไม่มี AVX2 (ถอดรหัสได้เท่ากัน ช้ากว่าเล็กน้อย)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
@@ -23757,13 +23742,13 @@ Choose Retry after closing the other instance.</source>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
-        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
-        <translation>หนึ่งแถวต่อคาบ FT8: แต่ละการถอดรหัสมาจากที่ใด สามรอบของ WSJT-X 3.3.0-beta8 มีเฉพาะกับตัวถอดรหัสเธรดเดียว; SD, superldpc, BP+OSD และ FT8S มีเฉพาะกับตัวถอดรหัสแบบมัลติเธรด «อื่น ๆ» = การกู้คืนดริฟต์ NB2, a7, a8</translation>
+        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
+        <translation>หนึ่งแถวต่อคาบ FT8: แต่ละการถอดรหัสมาจากที่ใด สามรอบของ WSJT-X 3.3.0-beta8 มีเฉพาะกับตัวถอดรหัสเธรดเดียว; SD, BP+OSD และ FT8S มีเฉพาะกับตัวถอดรหัสแบบมัลติเธรด «อื่น ๆ» = การกู้คืนดริฟต์ NB2, a7, a8</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="96"/>
-        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
-        <translation>คอลัมน์เรียงตามลำดับที่ตัวถอดรหัสเข้ามาทำงาน (1°, 2°…): มัลติเธรด = BP+OSD (JTDX) จากนั้น superldpc (Decodium) เมื่อ BP และ OSD ล้มเหลว จากนั้น SD (MSHV) แล้ว FT8S (JTDX เฉพาะใน QSO) ใน QSO นั้น SD และ FT8S จะดูสัญญาณ DX อย่างรวดเร็วก่อนด้วย คอลัมน์ของตัวถอดรหัสที่ไม่ได้ใช้อยู่ทางขวา พร้อม «—»</translation>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>คอลัมน์เรียงตามลำดับที่ตัวถอดรหัสเข้ามาทำงาน (1°, 2°…): มัลติเธรด = BP+OSD (JTDX) จากนั้น SD (MSHV) แล้ว FT8S (JTDX เฉพาะใน QSO) ใน QSO นั้น SD และ FT8S จะดูสัญญาณ DX อย่างรวดเร็วก่อนด้วย คอลัมน์ของตัวถอดรหัสที่ไม่ได้ใช้อยู่ทางขวา พร้อม «—»</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -23824,11 +23809,6 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>SD</source>
         <translation>SD</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
-        <source>superldpc</source>
-        <translation>superldpc</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>

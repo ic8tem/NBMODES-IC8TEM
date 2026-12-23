@@ -636,7 +636,7 @@ namespace nbm
             }
           if (head.group == Group::Decoding)
             {
-              auto * always = new QLabel {tr ("superldpc and SD decoder: always on"), this};
+              auto * always = new QLabel {tr ("SD decoder: always on"), this};
               always->setObjectName (QStringLiteral ("nbmMuted"));
               v->addWidget (always);
             }

@@ -443,8 +443,7 @@ set (wsjt_CXXSRCS
   lib/nbm_mscleaner.cpp
   lib/nbm_pingfeatures.cpp
   lib/nbm_iqchan.cpp
-  lib/superldpc/nbm_sldpc.cpp
-  lib/superldpc/ldpc_tables.cpp
+  lib/nbm_sens.cpp
   Logger.cpp
   Ft8MtdDecodeScheduler.cpp
   lib/decoder_ipc_control.cpp

@@ -8,7 +8,7 @@ export PATH=/ucrt64/bin:/usr/bin:$PATH
 # ccache vuole USERPROFILE: alcune shell (agent, -l pulite) non lo passano
 export USERPROFILE="${USERPROFILE:-C:\Users\IC8TEM}"
 # IC8TEM-Claude (4/12, prove simulate): bash -l pulita non passa PROCESSOR_ARCHITECTURE: senza, CMake lascia
-# CMAKE_SYSTEM_PROCESSOR vuoto, salta NBM_SUPERLDPC_X86 e nbm_sldpc.cpp fallisce con -Werror (unused-parameter)
+# CMAKE_SYSTEM_PROCESSOR vuoto, e la build prende la CPU sbagliata
 export PROCESSOR_ARCHITECTURE="${PROCESSOR_ARCHITECTURE:-AMD64}"
 OUT=/c/Users/IC8TEM/Documents/NBMODES-build
 TB=$OUT/wsjtx-tests

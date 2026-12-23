@@ -12104,11 +12104,6 @@ Tvísmellur: aftur í sjálfvirka breidd.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
-        <source>superldpc + OSD (Decodium)</source>
-        <translation>superldpc + OSD (Decodium)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
         <source>FT8/FT4/FT2, OSD order 0–3 · always on</source>
         <translation>FT8/FT4/FT2, OSD röð 0–3 · alltaf á</translation>
     </message>
@@ -12512,8 +12507,8 @@ Tvísmellur: aftur í sjálfvirka breidd.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
-        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
-        <translation>Fyrir hvert FT8 tímabil: heildarafkóðanir og hve margar komu úr þremur umferðum WSJT-X beta8, SD afkóðaranum og LDPC (superldpc, BP+OSD)</translation>
+        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (BP+OSD)</source>
+        <translation>Fyrir hvert FT8 tímabil: heildarafkóðanir og hve margar komu úr þremur umferðum WSJT-X beta8, SD afkóðaranum og LDPC (BP+OSD)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3972"/>
@@ -18077,16 +18072,6 @@ This cannot be undone.</source>
         <location filename="../widgets/NbmHostDialogs.cpp" line="216"/>
         <source>Graphics card: %1</source>
         <translation>Skjákort: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
-        <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation>FT8 afkóðari: superldpc, hröð AVX2 útgáfa</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
-        <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation>FT8 afkóðari: superldpc, SSE2 útgáfa fyrir örgjörva án AVX2 (sömu afkóðanir, aðeins hægari)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
@@ -23759,13 +23744,13 @@ Veldu Reyna aftur eftir að hafa lokað hinu tilvikinu.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
-        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
-        <translation>Ein röð fyrir hvert FT8 tímabil: hvaðan hver afkóðun kom. Umferðirnar þrjár í WSJT-X 3.3.0-beta8 eru aðeins til með einþráða afkóðaranum; SD, superldpc, BP+OSD og FT8S aðeins með fjölþráða afkóðaranum. «Annað» = endurheimt reks, NB2, a7, a8.</translation>
+        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
+        <translation>Ein röð fyrir hvert FT8 tímabil: hvaðan hver afkóðun kom. Umferðirnar þrjár í WSJT-X 3.3.0-beta8 eru aðeins til með einþráða afkóðaranum; SD, BP+OSD og FT8S aðeins með fjölþráða afkóðaranum. «Annað» = endurheimt reks, NB2, a7, a8.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="96"/>
-        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
-        <translation>Dálkarnir fylgja röðinni sem afkóðararnir taka við (1°, 2°…): fjölþráða = BP+OSD (JTDX), síðan superldpc (Decodium) þegar BP og OSD bregðast, síðan SD (MSHV), síðan FT8S (JTDX, aðeins í QSO). Í QSO líta SD og FT8S líka snöggt fyrst á DX merkið. Dálkar afkóðara sem ekki er í notkun eru til hægri, með «—».</translation>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>Dálkarnir fylgja röðinni sem afkóðararnir taka við (1°, 2°…): fjölþráða = BP+OSD (JTDX), síðan SD (MSHV), síðan FT8S (JTDX, aðeins í QSO). Í QSO líta SD og FT8S líka snöggt fyrst á DX merkið. Dálkar afkóðara sem ekki er í notkun eru til hægri, með «—».</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -23826,11 +23811,6 @@ Veldu Reyna aftur eftir að hafa lokað hinu tilvikinu.</translation>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>SD</source>
         <translation>SD</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
-        <source>superldpc</source>
-        <translation>superldpc</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>

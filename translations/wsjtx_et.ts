@@ -485,18 +485,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: superldpc (extra LDPC pass written by IU8LMC, also in the SSE2 version; separate AVX2 unit, NEON version and fix for CPUs without AVX2 by 9H1SR) and the jt9 program of the late FT8/FT4 phase (commit 94c6f44, run apart in the decodium folder, Qt6, Windows 10 or later).</source>
-        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, ja Salvatore Raccampo, 9H1SR, GPLv3: superldpc (IU8LMC kirjutatud täiendav LDPC käik, ka SSE2 versioonis; eraldi AVX2 moodul, NEON versioon ja parandus AVX2-ta protsessoritele 9H1SR-ilt) ning FT8/FT4 hilise faasi jt9 programm (commit 94c6f44, käivitatakse eraldi kaustas decodium, Qt6, Windows 10 või uuem).</translation>
-    </message>
-    <message>
-        <location filename="../widgets/about.cpp"/>
-        <source>Adaptation to NBMODES (AVX2/SSE2 choice, multithreaded decoder hook, AP check, minimal build patch): IC8TEM.</source>
-        <translation>Kohandamine NBMODES-ile (AVX2/SSE2 valik, ühendus mitmelõimelise dekoodriga, AP kontroll, minimaalne kompileerimisparandus): IC8TEM.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/about.cpp"/>
-        <source>LDPC tables checked against ft8_lib by Karlis Goba, YL3JG (MIT).</source>
-        <translation>LDPC tabelid kontrollitud Karlis Goba, YL3JG, ft8_lib-i vastu (MIT).</translation>
+        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: ideas, rewritten for NBMODES.</source>
+        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, ja Salvatore Raccampo, 9H1SR, GPLv3: ideed, NBMODES-i jaoks ümber kirjutatud.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -3341,14 +3331,6 @@ Mitte kunagi saatmise ajal, pärast CAT-viga või krahhi ega siis, kui NBMODES j
     <message>
         <source>Used only with the late phase on (Decode menu). Off saves CPU on old PCs</source>
         <translation>Kasutatakse ainult sisselülitatud hilise faasiga (menüü Dekodeerimine). Väljas säästab vanadel arvutitel CPU-d</translation>
-    </message>
-    <message>
-        <source>Late phase: Decodium engine</source>
-        <translation>Hiline faas: Decodiumi mootor</translation>
-    </message>
-    <message>
-        <source>Used only with the late phase on (Decode menu), on Windows 10 and later. Off saves CPU on old PCs</source>
-        <translation>Kasutatakse ainult sisselülitatud hilise faasiga (menüü Dekodeerimine), alates Windows 10-st. Väljas säästab vanadel arvutitel CPU-d</translation>
     </message>
     <message>
         <source>JT65: maximum decodes per period:</source>
@@ -15082,11 +15064,6 @@ Kontrolli antenni</translation>
         <translation>helimärguanded</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
-        <source>superldpc + OSD (Decodium)</source>
-        <translation>superldpc + OSD (Decodium)</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3147"/>
         <source>✓ on · ☐ off · ▮ CPU load: lightest at the top, heaviest at the bottom</source>
         <translation>✓ sees · ☐ väljas · ▮ CPU koormus: kõige kergemad üleval, kõige raskemad all</translation>
@@ -17254,8 +17231,8 @@ Splitis töötamine on välja lülitatud: saatmine keelatud</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
-        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
-        <translation>Iga FT8 perioodi kohta: dekodeeringud kokku ja kui palju tuli WSJT-X beta8 kolmest läbimisest, SD-dekooderist ja LDPC-st (superldpc, BP+OSD)</translation>
+        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (BP+OSD)</source>
+        <translation>Iga FT8 perioodi kohta: dekodeeringud kokku ja kui palju tuli WSJT-X beta8 kolmest läbimisest, SD-dekooderist ja LDPC-st (BP+OSD)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11454"/>
@@ -19191,8 +19168,8 @@ Vaba split: raadiole ei saadeta Tx sagedust, häälesta see käsitsi (raadio ska
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
-        <source>FT8 multithread/FT4 · retries what the others missed, lines with «?»</source>
-        <translation>FT8 mitmelõimeline/FT4 · proovib uuesti seda, mis teistel jäi vahele, read „?“-ga</translation>
+        <source>FT4 · retries what the others missed, lines with «?»</source>
+        <translation>FT4 · proovib uuesti seda, mis teistel jäi vahele, read „?“-ga</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
@@ -22473,40 +22450,12 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
         <translation>Praegu %1, määratud jaotises Seaded › Raadio (väljas transverteriga sagedusaladel)</translation>
     </message>
     <message>
-        <source>Decodium engine (SuperLDPC)</source>
-        <translation>Decodiumi mootor (SuperLDPC)</translation>
-    </message>
-    <message>
         <source>Always</source>
         <translation>Alati</translation>
     </message>
     <message>
         <source>Never</source>
         <translation>Mitte kunagi</translation>
-    </message>
-    <message>
-        <source>Always (off in this session: errors)</source>
-        <translation>Alati (selles seansis väljas: vead)</translation>
-    </message>
-    <message>
-        <source>Automatic (off in this session: errors)</source>
-        <translation>Automaatne (selles seansis väljas: vead)</translation>
-    </message>
-    <message>
-        <source>Automatic (off in this session: %1% more lines)</source>
-        <translation>Automaatne (selles seansis väljas: %1% rohkem ridu)</translation>
-    </message>
-    <message>
-        <source>Automatic (turns off below %1% more lines)</source>
-        <translation>Automaatne (lülitub välja alla %1% lisaridade)</translation>
-    </message>
-    <message>
-        <source>Decodium needs Windows 10 or later.</source>
-        <translation>Decodium vajab Windows 10 või uuemat.</translation>
-    </message>
-    <message>
-        <source>This package does not contain Decodium.</source>
-        <translation>See pakett ei sisalda Decodiumi.</translation>
     </message>
     <message>
         <source>For 1024x768 screens: Band Activity at full height with at least 39 lines, on the right RX frequency, DX call and locator, Tx1-Tx6 and the essential buttons. Spectrum, Multi Answer and the other commands are in the ☰ menu or in their own windows</source>
@@ -23886,16 +23835,6 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
         <location filename="../widgets/NbmHostDialogs.cpp" line="216"/>
         <source>Graphics card: %1</source>
         <translation>Graafikakaart: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
-        <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation>FT8 dekooder: superldpc, kiire AVX2 versioon</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
-        <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation>FT8 dekooder: superldpc, SSE2 versioon ilma AVX2-ta protsessoritele (samad dekodeeringud, veidi aeglasem)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
@@ -30139,8 +30078,8 @@ Kahjustatud fail on säilitatud nimega:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
-        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
-        <translation>Üks rida iga FT8 perioodi kohta: kust iga dekodeering pärineb. WSJT-X 3.3.0-beta8 kolm läbimist on olemas ainult ühelõimelise dekooderiga; SD, superldpc, BP+OSD ja FT8S ainult mitmelõimelise dekooderiga. «Muud» = triivi taastamine, NB2, a7, a8.</translation>
+        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
+        <translation>Üks rida iga FT8 perioodi kohta: kust iga dekodeering pärineb. WSJT-X 3.3.0-beta8 kolm läbimist on olemas ainult ühelõimelise dekooderiga; SD, BP+OSD ja FT8S ainult mitmelõimelise dekooderiga. «Muud» = triivi taastamine, NB2, a7, a8.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -30204,11 +30143,6 @@ Kahjustatud fail on säilitatud nimega:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
-        <source>superldpc</source>
-        <translation>superldpc</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>BP+OSD</source>
         <translation>BP+OSD</translation>
     </message>
@@ -30244,12 +30178,8 @@ Kahjustatud fail on säilitatud nimega:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="96"/>
-        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
-        <translation>Veerud järgivad dekoodrite sekkumise järjekorda (1., 2. …): mitmelõimeline = BP+OSD (JTDX), siis superldpc (Decodium), kui BP ja OSD ebaõnnestuvad, siis SD (MSHV), siis FT8S (JTDX, ainult QSO ajal). QSO ajal vaatavad SD ja FT8S ka kiirelt esimesena DX-i signaali. Kasutamata dekoodri veerud on paremal, märgiga «—».</translation>
-    </message>
-    <message>
-        <source>Lines of the sensitive engine («?») are counted in superldpc.</source>
-        <translation>Tundliku mootori read („?“) loetakse superldpc alla.</translation>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>Veerud järgivad dekoodrite sekkumise järjekorda (1., 2. …): mitmelõimeline = BP+OSD (JTDX), siis SD (MSHV), siis FT8S (JTDX, ainult QSO ajal). QSO ajal vaatavad SD ja FT8S ka kiirelt esimesena DX-i signaali. Kasutamata dekoodri veerud on paremal, märgiga «—».</translation>
     </message>
 </context>
 <context>
@@ -37778,8 +37708,8 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
         <translation>ei puuduta ei heli ega dekoodrit</translation>
     </message>
     <message>
-        <source>superldpc and SD decoder: always on</source>
-        <translation>superldpc ja SD dekooder: alati sees</translation>
+        <source>SD decoder: always on</source>
+        <translation>SD dekooder: alati sees</translation>
     </message>
     <message>
         <source>Receive options</source>
@@ -39567,10 +39497,6 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>Kasutab teise programmi logi «varem töötatud» jaoks: faili ainult loetakse, midagi ei kopeerita.</translation>
     </message>
-    <message>
-        <source>Third engine of the late phase. Automatic: off for this session if after 10 periods it finds less than 3% more lines.</source>
-        <translation>Hilise faasi kolmas mootor. Automaatne: selles seansis välja, kui see leiab 10 perioodi järel alla 3% rohkem ridu.</translation>
-    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -39966,12 +39892,12 @@ Muudatus salvestatakse, kui vajutad Seadetes OK; Loobu jätab kõik nii, nagu ol
         <translation>☰ › Dekodeerimine</translation>
     </message>
     <message>
-        <source>FT8 multithread final decode and FT4; it pauses by itself when the PC is at its limit</source>
-        <translation>FT8 mitmelõimeline lõplik dekodeerimine ja FT4; peatub ise, kui arvuti on piiril</translation>
+        <source>FT4; it pauses by itself when the PC is at its limit</source>
+        <translation>FT4; peatub ise, kui arvuti on piiril</translation>
     </message>
     <message>
-        <source>FT8: about 4% more decoder work; FT4: about 45% more.</source>
-        <translation>FT8: umbes 4% rohkem dekooderi tööd; FT4: umbes 45% rohkem.</translation>
+        <source>FT4: about 45% more.</source>
+        <translation>FT4: umbes 45% rohkem.</translation>
     </message>
     <message>
         <source>JTDX rc9 front end (experimental)</source>
@@ -40256,22 +40182,6 @@ Muudatus salvestatakse, kui vajutad Seadetes OK; Loobu jätab kõik nii, nagu ol
     <message>
         <source>Turned off, the engine already loaded stays in memory until the restart.</source>
         <translation>Välja lülitades jääb juba laaditud mootor mällu kuni taaskäivituseni.</translation>
-    </message>
-    <message>
-        <source>Late phase: Decodium engine</source>
-        <translation>Hiline faas: Decodiumi mootor</translation>
-    </message>
-    <message>
-        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
-        <translation>Seaded › Täpsemad; ☰ › Dekodeerimine › Decodium engine (SuperLDPC)</translation>
-    </message>
-    <message>
-        <source>every period, only with the late phase on and Windows 10 or later</source>
-        <translation>igal perioodil, ainult kui hiline faas on sees ja Windows 10 või uuem</translation>
-    </message>
-    <message>
-        <source>It never runs on Windows 7.</source>
-        <translation>Windows 7-s see kunagi ei tööta.</translation>
     </message>
     <message>
         <source>JTDX in parallel (comparison)</source>

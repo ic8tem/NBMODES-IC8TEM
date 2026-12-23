@@ -71,7 +71,7 @@ void MainWindow::nbmListenSetup ()
     };
 
   m_nbmSensAct = make ("nbmActSensitive", tr ("Sensitive engine (experimental)"),
-                       tr ("FT8 multithread/FT4 · retries what the others missed, lines with «?»"), [this] (bool on) {
+                       tr ("FT4 · retries what the others missed, lines with «?»"), [this] (bool on) {
       m_settings->setValue ("NBM/SensitiveEngine", on);
       // IC8TEM-Claude (12/12, registro di IU1DOF): accendendolo si riparte da livello 0, se no con il livello gia' alto
       // (periodi lenti di prima) restava sospeso senza mai provare. Spegnendolo niente azzeramento (il carico puo' solo

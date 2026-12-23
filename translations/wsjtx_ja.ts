@@ -522,18 +522,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: superldpc (extra LDPC pass written by IU8LMC, also in the SSE2 version; separate AVX2 unit, NEON version and fix for CPUs without AVX2 by 9H1SR) and the jt9 program of the late FT8/FT4 phase (commit 94c6f44, run apart in the decodium folder, Qt6, Windows 10 or later).</source>
-        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC と Salvatore Raccampo, 9H1SR、GPLv3: superldpc(IU8LMC が書いた追加の LDPC パス、SSE2 版も。独立した AVX2 ユニット、NEON 版、AVX2 非対応 CPU 向け修正は 9H1SR)と、FT8/FT4 後半フェーズの jt9 プログラム(コミット 94c6f44、decodium フォルダで別に実行、Qt6、Windows 10 以降)。</translation>
-    </message>
-    <message>
-        <location filename="../widgets/about.cpp"/>
-        <source>Adaptation to NBMODES (AVX2/SSE2 choice, multithreaded decoder hook, AP check, minimal build patch): IC8TEM.</source>
-        <translation>NBMODES への適合(AVX2/SSE2 の選択、マルチスレッド デコーダのフック、AP チェック、最小限のビルドパッチ): IC8TEM。</translation>
-    </message>
-    <message>
-        <location filename="../widgets/about.cpp"/>
-        <source>LDPC tables checked against ft8_lib by Karlis Goba, YL3JG (MIT).</source>
-        <translation>LDPC テーブルは Karlis Goba, YL3JG の ft8_lib(MIT)と照合済み。</translation>
+        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: ideas, rewritten for NBMODES.</source>
+        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC と Salvatore Raccampo, 9H1SR、GPLv3: アイデア(NBMODES 向けに書き直し)。</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -3378,14 +3368,6 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     <message>
         <source>Used only with the late phase on (Decode menu). Off saves CPU on old PCs</source>
         <translation>遅延フェーズがオンのときだけ使います (デコードメニュー)。オフにすると古いPCでCPUを節約できます</translation>
-    </message>
-    <message>
-        <source>Late phase: Decodium engine</source>
-        <translation>遅延フェーズ: Decodiumエンジン</translation>
-    </message>
-    <message>
-        <source>Used only with the late phase on (Decode menu), on Windows 10 and later. Off saves CPU on old PCs</source>
-        <translation>遅延フェーズがオンのときだけ使います (デコードメニュー)、Windows 10以降。オフにすると古いPCでCPUを節約できます</translation>
     </message>
     <message>
         <source>JT65: maximum decodes per period:</source>
@@ -9979,11 +9961,6 @@ RR73は、メッセージの再送が不要とかなり確信できる場合に�
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3117"/>
         <source>always on</source>
         <translation>常時オン</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
-        <source>superldpc + OSD (Decodium)</source>
-        <translation>superldpc + OSD(Decodium)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
@@ -18316,8 +18293,8 @@ Split operation is off: transmission refused</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
-        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
-        <translation>FT8 の各ピリオドについて: デコードの合計と、そのうち WSJT-X beta8 の 3 パス、SD デコーダー、LDPC(superldpc、BP+OSD)から来た数</translation>
+        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (BP+OSD)</source>
+        <translation>FT8 の各ピリオドについて: デコードの合計と、そのうち WSJT-X beta8 の 3 パス、SD デコーダー、LDPC(BP+OSD)から来た数</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11454"/>
@@ -20228,8 +20205,8 @@ Free split: no TX frequency is sent to the rig, tune it by hand (rig dial = TX d
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
-        <source>FT8 multithread/FT4 · retries what the others missed, lines with «?»</source>
-        <translation>FT8 マルチスレッド/FT4 · 他が逃したものを再試行、「?」付きの行</translation>
+        <source>FT4 · retries what the others missed, lines with «?»</source>
+        <translation>FT4 · 他が逃したものを再試行、「?」付きの行</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
@@ -23509,40 +23486,12 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <translation>現在 %1、「設定 › 無線機」で設定 (トランスバーター使用バンドではオフ)</translation>
     </message>
     <message>
-        <source>Decodium engine (SuperLDPC)</source>
-        <translation>Decodiumエンジン (SuperLDPC)</translation>
-    </message>
-    <message>
         <source>Always</source>
         <translation>常に</translation>
     </message>
     <message>
         <source>Never</source>
         <translation>しない</translation>
-    </message>
-    <message>
-        <source>Always (off in this session: errors)</source>
-        <translation>常に (このセッションではオフ: エラー)</translation>
-    </message>
-    <message>
-        <source>Automatic (off in this session: errors)</source>
-        <translation>自動 (このセッションではオフ: エラー)</translation>
-    </message>
-    <message>
-        <source>Automatic (off in this session: %1% more lines)</source>
-        <translation>自動 (このセッションではオフ: 行が %1% 増)</translation>
-    </message>
-    <message>
-        <source>Automatic (turns off below %1% more lines)</source>
-        <translation>自動 (行の増加が %1% 未満ならオフ)</translation>
-    </message>
-    <message>
-        <source>Decodium needs Windows 10 or later.</source>
-        <translation>DecodiumにはWindows 10以降が必要です。</translation>
-    </message>
-    <message>
-        <source>This package does not contain Decodium.</source>
-        <translation>このパッケージにはDecodiumは含まれていません。</translation>
     </message>
     <message>
         <source>For 1024x768 screens: Band Activity at full height with at least 39 lines, on the right RX frequency, DX call and locator, Tx1-Tx6 and the essential buttons. Spectrum, Multi Answer and the other commands are in the ☰ menu or in their own windows</source>
@@ -24870,16 +24819,6 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <location filename="../widgets/NbmHostDialogs.cpp" line="216"/>
         <source>Graphics card: %1</source>
         <translation>グラフィックカード: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
-        <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation>FT8デコーダー: superldpc、高速なAVX2版</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
-        <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation>FT8デコーダー: superldpc、AVX2非対応プロセッサー向けSSE2版 (デコード結果は同じ、やや低速)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
@@ -31275,8 +31214,8 @@ The damaged file is kept as:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
-        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
-        <translation>FT8 のピリオドごとに 1 行: 各デコードがどこから来たか。WSJT-X 3.3.0-beta8 の 3 パスはシングルスレッドのデコーダーでのみ、SD、superldpc、BP+OSD、FT8S はマルチスレッドのデコーダーでのみ存在します。「その他」= ドリフト補正、NB2、a7、a8。</translation>
+        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
+        <translation>FT8 のピリオドごとに 1 行: 各デコードがどこから来たか。WSJT-X 3.3.0-beta8 の 3 パスはシングルスレッドのデコーダーでのみ、SD、BP+OSD、FT8S はマルチスレッドのデコーダーでのみ存在します。「その他」= ドリフト補正、NB2、a7、a8。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -31340,11 +31279,6 @@ The damaged file is kept as:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
-        <source>superldpc</source>
-        <translation>superldpc</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>BP+OSD</source>
         <translation>BP+OSD</translation>
     </message>
@@ -31380,12 +31314,8 @@ The damaged file is kept as:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="96"/>
-        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
-        <translation>列はデコーダが働く順番に並びます(1°、2°…):マルチスレッド = BP+OSD(JTDX)、BP と OSD が失敗したら superldpc(Decodium)、次に SD(MSHV)、次に FT8S(JTDX、QSO 中のみ)。QSO 中は SD と FT8S が DX の信号を最初に素早く確認もします。使っていないデコーダの列は右側に「—」で表示されます。</translation>
-    </message>
-    <message>
-        <source>Lines of the sensitive engine («?») are counted in superldpc.</source>
-        <translation>高感度エンジンの行(「?」)は superldpc に数えられます。</translation>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>列はデコーダが働く順番に並びます(1°、2°…):マルチスレッド = BP+OSD(JTDX)、次に SD(MSHV)、次に FT8S(JTDX、QSO 中のみ)。QSO 中は SD と FT8S が DX の信号を最初に素早く確認もします。使っていないデコーダの列は右側に「—」で表示されます。</translation>
     </message>
 </context>
 <context>
@@ -38909,8 +38839,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>音声にもデコーダにも影響しません</translation>
     </message>
     <message>
-        <source>superldpc and SD decoder: always on</source>
-        <translation>superldpc と SD デコーダ: 常にオン</translation>
+        <source>SD decoder: always on</source>
+        <translation>SD デコーダ: 常にオン</translation>
     </message>
     <message>
         <source>Receive options</source>
@@ -40698,10 +40628,6 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>交信済みの判定に他のプログラムのログを使います: ファイルは読むだけで、何もコピーしません。</translation>
     </message>
-    <message>
-        <source>Third engine of the late phase. Automatic: off for this session if after 10 periods it finds less than 3% more lines.</source>
-        <translation>遅延フェーズの3番目のエンジン。自動: 10周期後に行の増加が3%未満なら、このセッションはオフになります。</translation>
-    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -41097,12 +41023,12 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>☰ › デコード</translation>
     </message>
     <message>
-        <source>FT8 multithread final decode and FT4; it pauses by itself when the PC is at its limit</source>
-        <translation>FT8 マルチスレッドの最終デコードと FT4。PC が限界のときは自動で一時停止</translation>
+        <source>FT4; it pauses by itself when the PC is at its limit</source>
+        <translation>FT4。PC が限界のときは自動で一時停止</translation>
     </message>
     <message>
-        <source>FT8: about 4% more decoder work; FT4: about 45% more.</source>
-        <translation>FT8: デコーダーの処理が約 4% 増加。FT4: 約 45% 増加。</translation>
+        <source>FT4: about 45% more.</source>
+        <translation>FT4: 約 45% 増加。</translation>
     </message>
     <message>
         <source>JTDX rc9 front end (experimental)</source>
@@ -41387,22 +41313,6 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
     <message>
         <source>Turned off, the engine already loaded stays in memory until the restart.</source>
         <translation>オフにしても、読み込み済みのエンジンは再起動までメモリに残ります。</translation>
-    </message>
-    <message>
-        <source>Late phase: Decodium engine</source>
-        <translation>後半フェーズ: Decodium エンジン</translation>
-    </message>
-    <message>
-        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
-        <translation>設定 › 詳細、☰ › デコード › Decodium engine (SuperLDPC)</translation>
-    </message>
-    <message>
-        <source>every period, only with the late phase on and Windows 10 or later</source>
-        <translation>毎周期、後半フェーズがオンで Windows 10 以降のときだけ</translation>
-    </message>
-    <message>
-        <source>It never runs on Windows 7.</source>
-        <translation>Windows 7 では動作しません。</translation>
     </message>
     <message>
         <source>JTDX in parallel (comparison)</source>

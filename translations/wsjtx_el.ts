@@ -12104,11 +12104,6 @@ Double-click: back to the automatic width.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
-        <source>superldpc + OSD (Decodium)</source>
-        <translation>superldpc + OSD (Decodium)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
         <source>FT8/FT4/FT2, OSD order 0–3 · always on</source>
         <translation>FT8/FT4/FT2, τάξη OSD 0–3 · πάντα ενεργό</translation>
     </message>
@@ -12512,8 +12507,8 @@ Double-click: back to the automatic width.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
-        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
-        <translation>Για κάθε περίοδο FT8: σύνολο αποκωδικοποιήσεων και πόσες προήλθαν από τα τρία περάσματα του WSJT-X beta8, τον αποκωδικοποιητή SD και το LDPC (superldpc, BP+OSD)</translation>
+        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (BP+OSD)</source>
+        <translation>Για κάθε περίοδο FT8: σύνολο αποκωδικοποιήσεων και πόσες προήλθαν από τα τρία περάσματα του WSJT-X beta8, τον αποκωδικοποιητή SD και το LDPC (BP+OSD)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3972"/>
@@ -18077,16 +18072,6 @@ This cannot be undone.</source>
         <location filename="../widgets/NbmHostDialogs.cpp" line="216"/>
         <source>Graphics card: %1</source>
         <translation>Κάρτα γραφικών: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
-        <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation>Αποκωδικοποιητής FT8: superldpc, γρήγορη έκδοση AVX2</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
-        <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation>Αποκωδικοποιητής FT8: superldpc, έκδοση SSE2 για επεξεργαστές χωρίς AVX2 (ίδιες αποκωδικοποιήσεις, λίγο πιο αργός)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
@@ -23759,13 +23744,13 @@ Choose Retry after closing the other instance.</source>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
-        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
-        <translation>Μία γραμμή ανά περίοδο FT8: από πού προήλθε κάθε αποκωδικοποίηση. Τα τρία περάσματα του WSJT-X 3.3.0-beta8 υπάρχουν μόνο με τον μονονηματικό αποκωδικοποιητή· τα SD, superldpc, BP+OSD και FT8S μόνο με τον πολυνηματικό αποκωδικοποιητή. «Άλλο» = ανάκτηση ολίσθησης, NB2, a7, a8.</translation>
+        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
+        <translation>Μία γραμμή ανά περίοδο FT8: από πού προήλθε κάθε αποκωδικοποίηση. Τα τρία περάσματα του WSJT-X 3.3.0-beta8 υπάρχουν μόνο με τον μονονηματικό αποκωδικοποιητή· τα SD, BP+OSD και FT8S μόνο με τον πολυνηματικό αποκωδικοποιητή. «Άλλο» = ανάκτηση ολίσθησης, NB2, a7, a8.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="96"/>
-        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
-        <translation>Οι στήλες ακολουθούν τη σειρά με την οποία μπαίνουν οι αποκωδικοποιητές (1°, 2°…): πολυνηματικός = BP+OSD (JTDX), μετά superldpc (Decodium) όταν αποτύχουν τα BP και OSD, μετά SD (MSHV), μετά FT8S (JTDX, μόνο σε QSO). Σε QSO, τα SD και FT8S ρίχνουν επίσης μια γρήγορη πρώτη ματιά στο σήμα του DX. Οι στήλες του αποκωδικοποιητή που δεν χρησιμοποιείται είναι δεξιά, με «—».</translation>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>Οι στήλες ακολουθούν τη σειρά με την οποία μπαίνουν οι αποκωδικοποιητές (1°, 2°…): πολυνηματικός = BP+OSD (JTDX), μετά SD (MSHV), μετά FT8S (JTDX, μόνο σε QSO). Σε QSO, τα SD και FT8S ρίχνουν επίσης μια γρήγορη πρώτη ματιά στο σήμα του DX. Οι στήλες του αποκωδικοποιητή που δεν χρησιμοποιείται είναι δεξιά, με «—».</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -23826,11 +23811,6 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>SD</source>
         <translation>SD</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
-        <source>superldpc</source>
-        <translation>superldpc</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>

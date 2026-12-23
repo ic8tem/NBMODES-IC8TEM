@@ -511,18 +511,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: superldpc (extra LDPC pass written by IU8LMC, also in the SSE2 version; separate AVX2 unit, NEON version and fix for CPUs without AVX2 by 9H1SR) and the jt9 program of the late FT8/FT4 phase (commit 94c6f44, run apart in the decodium folder, Qt6, Windows 10 or later).</source>
-        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, und Salvatore Raccampo, 9H1SR, GPLv3: superldpc (zusätzlicher LDPC-Durchgang von IU8LMC, auch in der SSE2-Version; separate AVX2-Einheit, NEON-Version und Korrektur für CPUs ohne AVX2 von 9H1SR) und das Programm jt9 der späten FT8/FT4-Phase (Commit 94c6f44, separat im Ordner decodium ausgeführt, Qt6, Windows 10 oder neuer).</translation>
-    </message>
-    <message>
-        <location filename="../widgets/about.cpp"/>
-        <source>Adaptation to NBMODES (AVX2/SSE2 choice, multithreaded decoder hook, AP check, minimal build patch): IC8TEM.</source>
-        <translation>Anpassung an NBMODES (Wahl AVX2/SSE2, Anbindung des Multithread-Decoders, AP-Prüfung, minimaler Build-Patch): IC8TEM.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/about.cpp"/>
-        <source>LDPC tables checked against ft8_lib by Karlis Goba, YL3JG (MIT).</source>
-        <translation>LDPC-Tabellen geprüft gegen ft8_lib von Karlis Goba, YL3JG (MIT).</translation>
+        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: ideas, rewritten for NBMODES.</source>
+        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, und Salvatore Raccampo, 9H1SR, GPLv3: Ideen, für NBMODES neu geschrieben.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -3355,14 +3345,6 @@ Nie während einer Aussendung, nach einem CAT-Fehler oder Absturz, oder wenn NBM
     <message>
         <source>Used only with the late phase on (Decode menu). Off saves CPU on old PCs</source>
         <translation>Nur bei eingeschalteter später Phase (Menü Dekodierung). Aus spart CPU auf alten PCs</translation>
-    </message>
-    <message>
-        <source>Late phase: Decodium engine</source>
-        <translation>Späte Phase: Decodium-Engine</translation>
-    </message>
-    <message>
-        <source>Used only with the late phase on (Decode menu), on Windows 10 and later. Off saves CPU on old PCs</source>
-        <translation>Nur bei eingeschalteter später Phase (Menü Dekodierung), ab Windows 10. Aus spart CPU auf alten PCs</translation>
     </message>
     <message>
         <source>JT65: maximum decodes per period:</source>
@@ -12505,11 +12487,6 @@ ist bereits in CALL3.TXT vorhanden. Möchten Sie den Eintrag ersetzen?</translat
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
-        <source>superldpc + OSD (Decodium)</source>
-        <translation>superldpc + OSD (Decodium)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
         <source>FT8/FT4/FT2, OSD order 0–3 · always on</source>
         <translation>FT8/FT4/FT2, OSD-Ordnung 0–3 · immer aktiv</translation>
     </message>
@@ -17726,8 +17703,8 @@ Split-Betrieb ist aus: Senden verweigert</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
-        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
-        <translation>Für jede FT8-Periode: Dekodierungen insgesamt und wie viele aus den drei WSJT-X-beta8-Durchläufen, dem SD-Decoder und LDPC (superldpc, BP+OSD) kamen</translation>
+        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (BP+OSD)</source>
+        <translation>Für jede FT8-Periode: Dekodierungen insgesamt und wie viele aus den drei WSJT-X-beta8-Durchläufen, dem SD-Decoder und LDPC (BP+OSD) kamen</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11454"/>
@@ -19626,8 +19603,8 @@ Freier Split: es wird keine TX-Frequenz an das Funkgerät gesendet, von Hand abs
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
-        <source>FT8 multithread/FT4 · retries what the others missed, lines with «?»</source>
-        <translation>FT8 Multithread/FT4 · versucht erneut, was die anderen verpasst haben, Zeilen mit „?“</translation>
+        <source>FT4 · retries what the others missed, lines with «?»</source>
+        <translation>FT4 · versucht erneut, was die anderen verpasst haben, Zeilen mit „?“</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
@@ -22908,40 +22885,12 @@ Solange die Datei fehlt, startet die Dekodierung nicht.</translation>
         <translation>Jetzt %1, eingestellt unter Einstellungen › Funkgerät (aus auf Bändern mit Transverter)</translation>
     </message>
     <message>
-        <source>Decodium engine (SuperLDPC)</source>
-        <translation>Decodium-Engine (SuperLDPC)</translation>
-    </message>
-    <message>
         <source>Always</source>
         <translation>Immer</translation>
     </message>
     <message>
         <source>Never</source>
         <translation>Nie</translation>
-    </message>
-    <message>
-        <source>Always (off in this session: errors)</source>
-        <translation>Immer (in dieser Sitzung aus: Fehler)</translation>
-    </message>
-    <message>
-        <source>Automatic (off in this session: errors)</source>
-        <translation>Automatisch (in dieser Sitzung aus: Fehler)</translation>
-    </message>
-    <message>
-        <source>Automatic (off in this session: %1% more lines)</source>
-        <translation>Automatisch (in dieser Sitzung aus: %1% mehr Zeilen)</translation>
-    </message>
-    <message>
-        <source>Automatic (turns off below %1% more lines)</source>
-        <translation>Automatisch (schaltet unter %1% mehr Zeilen ab)</translation>
-    </message>
-    <message>
-        <source>Decodium needs Windows 10 or later.</source>
-        <translation>Decodium benötigt Windows 10 oder neuer.</translation>
-    </message>
-    <message>
-        <source>This package does not contain Decodium.</source>
-        <translation>Dieses Paket enthält Decodium nicht.</translation>
     </message>
     <message>
         <source>For 1024x768 screens: Band Activity at full height with at least 39 lines, on the right RX frequency, DX call and locator, Tx1-Tx6 and the essential buttons. Spectrum, Multi Answer and the other commands are in the ☰ menu or in their own windows</source>
@@ -24261,16 +24210,6 @@ Solange die Datei fehlt, startet die Dekodierung nicht.</translation>
         <location filename="../widgets/NbmHostDialogs.cpp" line="216"/>
         <source>Graphics card: %1</source>
         <translation>Grafikkarte: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
-        <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation>FT8-Decoder: superldpc, schnelle AVX2-Version</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
-        <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation>FT8-Decoder: superldpc, SSE2-Version für Prozessoren ohne AVX2 (gleiche Dekodierungen, etwas langsamer)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
@@ -30581,8 +30520,8 @@ Die beschädigte Datei wurde aufbewahrt als:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
-        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
-        <translation>Eine Zeile pro FT8-Periode: woher jede Dekodierung kam. Die drei Durchläufe von WSJT-X 3.3.0-beta8 gibt es nur beim Decoder mit einem Thread; SD, superldpc, BP+OSD und FT8S nur beim Multithread-Decoder. «Andere» = Drift-Korrektur, NB2, a7, a8.</translation>
+        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
+        <translation>Eine Zeile pro FT8-Periode: woher jede Dekodierung kam. Die drei Durchläufe von WSJT-X 3.3.0-beta8 gibt es nur beim Decoder mit einem Thread; SD, BP+OSD und FT8S nur beim Multithread-Decoder. «Andere» = Drift-Korrektur, NB2, a7, a8.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -30646,11 +30585,6 @@ Die beschädigte Datei wurde aufbewahrt als:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
-        <source>superldpc</source>
-        <translation>superldpc</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>BP+OSD</source>
         <translation>BP+OSD</translation>
     </message>
@@ -30686,12 +30620,8 @@ Die beschädigte Datei wurde aufbewahrt als:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="96"/>
-        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
-        <translation>Die Spalten folgen der Reihenfolge, in der die Decoder eingreifen (1., 2. …): Multithread = BP+OSD (JTDX), dann superldpc (Decodium), wenn BP und OSD scheitern, dann SD (MSHV), dann FT8S (JTDX, nur im QSO). Im QSO werfen SD und FT8S zusätzlich einen schnellen ersten Blick auf das DX-Signal. Spalten des nicht benutzten Decoders stehen rechts, mit «—».</translation>
-    </message>
-    <message>
-        <source>Lines of the sensitive engine («?») are counted in superldpc.</source>
-        <translation>Zeilen der empfindlichen Engine („?“) werden bei superldpc gezählt.</translation>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>Die Spalten folgen der Reihenfolge, in der die Decoder eingreifen (1., 2. …): Multithread = BP+OSD (JTDX), dann SD (MSHV), dann FT8S (JTDX, nur im QSO). Im QSO werfen SD und FT8S zusätzlich einen schnellen ersten Blick auf das DX-Signal. Spalten des nicht benutzten Decoders stehen rechts, mit «—».</translation>
     </message>
 </context>
 <context>
@@ -38219,8 +38149,8 @@ Mein Suffix = %O   Sein Suffix = %H   Trennziffer + mein Suffix = %SO   Trennzif
         <translation>berührt weder Audio noch Decoder</translation>
     </message>
     <message>
-        <source>superldpc and SD decoder: always on</source>
-        <translation>superldpc und SD-Decoder: immer an</translation>
+        <source>SD decoder: always on</source>
+        <translation>SD-Decoder: immer an</translation>
     </message>
     <message>
         <source>Receive options</source>
@@ -40008,10 +39938,6 @@ Mein Suffix = %O   Sein Suffix = %H   Trennziffer + mein Suffix = %SO   Trennzif
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>Nutzt das Log eines anderen Programms für «bereits gearbeitet»: Die Datei wird nur gelesen, nichts wird kopiert.</translation>
     </message>
-    <message>
-        <source>Third engine of the late phase. Automatic: off for this session if after 10 periods it finds less than 3% more lines.</source>
-        <translation>Dritte Engine der späten Phase. Automatisch: für diese Sitzung aus, wenn sie nach 10 Perioden weniger als 3% mehr Zeilen findet.</translation>
-    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -40407,12 +40333,12 @@ Die Änderung wird gespeichert, wenn Sie in den Einstellungen OK drücken; Abbre
         <translation>☰ › Dekodieren</translation>
     </message>
     <message>
-        <source>FT8 multithread final decode and FT4; it pauses by itself when the PC is at its limit</source>
-        <translation>endgültige FT8-Multithread-Dekodierung und FT4; pausiert von selbst, wenn der PC an seiner Grenze ist</translation>
+        <source>FT4; it pauses by itself when the PC is at its limit</source>
+        <translation>FT4; pausiert von selbst, wenn der PC an seiner Grenze ist</translation>
     </message>
     <message>
-        <source>FT8: about 4% more decoder work; FT4: about 45% more.</source>
-        <translation>FT8: etwa 4% mehr Arbeit für den Decoder; FT4: etwa 45% mehr.</translation>
+        <source>FT4: about 45% more.</source>
+        <translation>FT4: etwa 45% mehr.</translation>
     </message>
     <message>
         <source>JTDX rc9 front end (experimental)</source>
@@ -40697,22 +40623,6 @@ Die Änderung wird gespeichert, wenn Sie in den Einstellungen OK drücken; Abbre
     <message>
         <source>Turned off, the engine already loaded stays in memory until the restart.</source>
         <translation>Ausgeschaltet bleibt die bereits geladene Engine bis zum Neustart im Speicher.</translation>
-    </message>
-    <message>
-        <source>Late phase: Decodium engine</source>
-        <translation>Späte Phase: Decodium-Engine</translation>
-    </message>
-    <message>
-        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
-        <translation>Einstellungen › Erweitert; ☰ › Dekodieren › Decodium engine (SuperLDPC)</translation>
-    </message>
-    <message>
-        <source>every period, only with the late phase on and Windows 10 or later</source>
-        <translation>in jeder Periode, nur mit eingeschalteter später Phase und Windows 10 oder neuer</translation>
-    </message>
-    <message>
-        <source>It never runs on Windows 7.</source>
-        <translation>Unter Windows 7 läuft sie nie.</translation>
     </message>
     <message>
         <source>JTDX in parallel (comparison)</source>

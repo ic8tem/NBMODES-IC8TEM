@@ -12105,11 +12105,6 @@ Dvigubas spustelėjimas: grįžti prie automatinio pločio.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
-        <source>superldpc + OSD (Decodium)</source>
-        <translation>superldpc + OSD (Decodium)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
         <source>FT8/FT4/FT2, OSD order 0–3 · always on</source>
         <translation>FT8/FT4/FT2, OSD eilė 0–3 · visada įjungta</translation>
     </message>
@@ -12513,8 +12508,8 @@ Dvigubas spustelėjimas: grįžti prie automatinio pločio.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
-        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
-        <translation>Kiekvienam FT8 periodui: iš viso dekodavimų ir kiek jų gauta iš trijų WSJT-X beta8 praėjimų, SD dekoderio ir LDPC (superldpc, BP+OSD)</translation>
+        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (BP+OSD)</source>
+        <translation>Kiekvienam FT8 periodui: iš viso dekodavimų ir kiek jų gauta iš trijų WSJT-X beta8 praėjimų, SD dekoderio ir LDPC (BP+OSD)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3972"/>
@@ -18079,16 +18074,6 @@ This cannot be undone.</source>
         <location filename="../widgets/NbmHostDialogs.cpp" line="216"/>
         <source>Graphics card: %1</source>
         <translation>Vaizdo plokštė: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
-        <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation>FT8 dekoderis: superldpc, greitas AVX2 variantas</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
-        <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation>FT8 dekoderis: superldpc, SSE2 versija procesoriams be AVX2 (tie patys dekodavimai, šiek tiek lėčiau)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
@@ -23761,13 +23746,13 @@ Uždarę kitą egzempliorių, pasirinkite Bandyti dar kartą.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
-        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
-        <translation>Po vieną eilutę kiekvienam FT8 periodui: iš kur atsirado kiekvienas dekodavimas. Trys WSJT-X 3.3.0-beta8 praėjimai yra tik su vienagijiu dekoderiu; SD, superldpc, BP+OSD ir FT8S – tik su daugiagijiu dekoderiu. «Kiti» = dreifo atkūrimas, NB2, a7, a8.</translation>
+        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
+        <translation>Po vieną eilutę kiekvienam FT8 periodui: iš kur atsirado kiekvienas dekodavimas. Trys WSJT-X 3.3.0-beta8 praėjimai yra tik su vienagijiu dekoderiu; SD, BP+OSD ir FT8S – tik su daugiagijiu dekoderiu. «Kiti» = dreifo atkūrimas, NB2, a7, a8.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="96"/>
-        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
-        <translation>Stulpeliai eina ta tvarka, kuria įsijungia dekoderiai (1°, 2°…): daugiagijis = BP+OSD (JTDX), tada superldpc (Decodium), kai BP ir OSD nepavyksta, tada SD (MSHV), tada FT8S (JTDX, tik QSO metu). QSO metu SD ir FT8S taip pat greitai pirmi peržiūri DX signalą. Nenaudojamo dekoderio stulpeliai yra dešinėje, su «—».</translation>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>Stulpeliai eina ta tvarka, kuria įsijungia dekoderiai (1°, 2°…): daugiagijis = BP+OSD (JTDX), tada SD (MSHV), tada FT8S (JTDX, tik QSO metu). QSO metu SD ir FT8S taip pat greitai pirmi peržiūri DX signalą. Nenaudojamo dekoderio stulpeliai yra dešinėje, su «—».</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -23828,11 +23813,6 @@ Uždarę kitą egzempliorių, pasirinkite Bandyti dar kartą.</translation>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>SD</source>
         <translation>SD</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
-        <source>superldpc</source>
-        <translation>superldpc</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>

@@ -19,7 +19,6 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
   use decode_completion_module, only : write_decode_progress
   use ft8_symbol_spectrum, only : ft8_symbol_spectra
   use ft8_bit_metrics, only : ft8_bit_marginals
-  use nbm_srcstat, only : nbm_last_sldpc,nbm_last_sens   ! IC8TEM-Claude (6/12): benchmark dei decoder; 12/12 voce 391
   use ft8_fft32, only : fft32_first_eight
   use ft8var_waveform_generator, only : gen_ft8wavevar_samples
   use ft8_mod1, only : ft8_message_seen,ft8_lookup_call_dt,apsym,mcq,m73,       &
@@ -61,15 +60,6 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
   real llra(174),llrb(174),llrc(174),llrd(174),llrz(174)
   real qual !ft8md  
   integer*1 message77(77),apmask(174),cw(174),nsmax(8)
-  integer, external :: nbm_sldpc_mode   ! NBMODES-IC8TEM: superldpc (Decodium)
-  integer, external :: nbm_sens         ! IC8TEM-Claude (12/12, voce 391): motore sensibile (spento di serie)
-  ! voce 391: risultato del motore sensibile tenuto da parte (iqso, isubp1, isubp2 dove e' stato trovato) e
-  ! ripetizione di quel solo punto se alla fine nessun decoder ha trovato il segnale
-  integer nbm_pq,nbm_p1,nbm_p2,nbm_nh
-  real nbm_dm,nbm_dms
-  logical nbm_replay
-  integer*1 nbm_m77(77),nbm_cw(174),nbm_m77s(77),nbm_cws(174)
-  complex nbm_cd0(-800:4000)   ! cd0 com'era prima del ciclo: il ciclo lo sposta in frequenza sul posto
   integer itone(79),ip(1),ka(1),nqsoend(3)
   integer, intent(in) :: nQSOProgress,nfqso,nftx,napwid,nthr,ipass,nft8rxfsens, &
        progress_generation
@@ -218,16 +208,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
 !  6      CQ BB1BB PL35
 
   if(nqso.eq.4) cd1=cd0
-  nbm_pq=0
-  nbm_p1=0
-  nbm_p2=0
-  nbm_nh=-1
-  nbm_dm=0.0
-  nbm_replay=.false.
-  if(nbm_sens().ne.0 .and. ipass.eq.npass) nbm_cd0=cd0
-7391 continue
-  if(nbm_replay) cd0=nbm_cd0
-  do iqso=merge(nbm_pq,1,nbm_replay),merge(nbm_pq,nqso,nbm_replay)
+  do iqso=1,nqso
      lapcqonly=.false.
      if(iqso.gt.1 .and. iqso.lt.4 .and. nqso.eq.4) cycle
      if(xdt0.lt.-4.9 .or. xdt0.gt.4.9) cycle
@@ -553,7 +534,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
         if(nsync+nsync2.lt.12) then
            if(rscq.lt.6.6) then
               nbadcrc=1
-              go to 7392
+              go to 2
            endif
         endif
         lapcqonly=.true.
@@ -561,7 +542,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
         if(nsync+nsync2.lt.12) then
            if(rscq.lt.6.1) then
               nbadcrc=1
-              go to 7392
+              go to 2
            endif
         endif
         lapcqonly=.true.
@@ -569,14 +550,14 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
         if(nsync+nsync2.lt.11) then
            if(rscq.lt.5.6) then
               nbadcrc=1
-              go to 7392
+              go to 2
            endif
         endif
         lapcqonly=.true.
      else
         if(nsync.lt.7) then
            nbadcrc=1
-           go to 7392
+           go to 2
         endif
      endif
 
@@ -632,124 +613,124 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
            if(nsyncscore.lt.8 .or. (nsyncscore.lt.10 .and. scoreratio.lt.5.5) .or. &
                 (nsyncscore.lt.11 .and. scoreratio.lt.3.63)) then
               nbadcrc=1
-              go to 7392 ! 377 out of 20709
+              go to 2 ! 377 out of 20709
            else if(nsyncscore.eq.11 .and. scoreratio.lt.5.37) then
               if(nsyncscore1.lt.5 .and. nsyncscore3.lt.5 .and. scoreratio1.lt.4.2  &
                    .and. scoreratio3.lt.4.2) then
                  nbadcrc=1
-                 go to 7392 ! 261
+                 go to 2 ! 261
               endif
            else if(nsyncscore.eq.12 .and. scoreratio.lt.4.6) then
               if(nsyncscore1.lt.5 .and. nsyncscore3.lt.5 .and. scoreratio1.lt.4.0  &
                    .and. scoreratio3.lt.4.0) then
                  nbadcrc=1
-                 go to 7392 ! 222
+                 go to 2 ! 222
               endif
            else if(nsyncscore.eq.13 .and. scoreratio.lt.4.4) then
               if(nsyncscore1.lt.5 .and. nsyncscore2.lt.6 .and. nsyncscore3.lt.5    &
                    .and. scoreratio1.lt.4.4 .and. scoreratio3.lt.4.4) then
                  nbadcrc=1
-                 go to 7392 ! 98
+                 go to 2 ! 98
               endif
            else if(nsyncscorew.lt.3) then
               if((nsyncscore1.gt.5 .and. scoreratio1.gt.13.8) .or.                &
                    (nsyncscore2.gt.5 .and. scoreratio2.gt.13.8) .or.              &
                    (nsyncscore3.gt.5 .and. scoreratio3.gt.13.8)) go to 32
               nbadcrc=1
-              go to 7392 ! 75
+              go to 2 ! 75
            else if(nsyncscorew.eq.3) then
               if(scoreratio1.gt.15. .or. scoreratio2.gt.15. .or. scoreratio3.gt.15.) &
                    go to 32
               nbadcrc=1
-              go to 7392 ! 125
+              go to 2 ! 125
            else if(nsyncscorew.eq.4) then
               if(nsyncscore1.eq.7 .or. nsyncscore2.eq.7 .or. nsyncscore3.eq.7 .or. &
                    scoreratio1.gt.10. .or. scoreratio2.gt.10. .or.                 &
                    scoreratio3.gt.10.) go to 32
               nbadcrc=1
-              go to 7392 ! 94
+              go to 2 ! 94
            else if(nsyncscorew.eq.5) then
               if(nsyncscore.gt.17 .or. nsyncscore1.eq.7 .or. nsyncscore2.eq.7 .or. &
                    nsyncscore3.eq.7 .or. scoreratio1.gt.10. .or.                   &
                    scoreratio2.gt.10. .or. scoreratio3.gt.10.) go to 32
               nbadcrc=1
-              go to 7392 ! 131
+              go to 2 ! 131
            endif
         else if(rrxdt.lt.-0.5) then
            if(nsyncscore.lt.6 .or. (nsyncscore.gt.5 .and. nsyncscore.lt.8 .and.    &
                 nsyncscorew.lt.6 .and. scoreratio2.lt.5.5 .and.                    &
                 scoreratio3.lt.5.5)) then
               nbadcrc=1
-              go to 7392 ! 46
+              go to 2 ! 46
            else if(nsyncscore.eq.8) then
               if(nsyncscore2.lt.6 .and. nsyncscore3.lt.6 .and. scoreratio2.lt.6.6  &
                    .and. scoreratio3.lt.6.6) then
                  nbadcrc=1
-                 go to 7392 ! 20 
+                 go to 2 ! 20 
               endif
            else if(nsyncscore.eq.9 .and. scoreratio.lt.6.0) then
               if(nsyncscore2.lt.6 .and. nsyncscore3.lt.6 .and. scoreratio2.lt.6.6  &
                    .and. scoreratio3.lt.6.5) then
                  nbadcrc=1
-                 go to 7392 ! 5 
+                 go to 2 ! 5 
               endif
            else if(nsyncscorew.lt.3) then
               if((nsyncscore2.gt.5 .and. scoreratio2.gt.13.8) .or.                 &
                    (nsyncscore3.gt.5 .and. scoreratio3.gt.13.8)) go to 32
               nbadcrc=1
-              go to 7392 ! 22
+              go to 2 ! 22
            else if(nsyncscorew.eq.3) then
               if(scoreratio2.gt.15. .or. nsyncscore3.gt.15) go to 32
               nbadcrc=1
-              go to 7392 ! 31
+              go to 2 ! 31
            else if(nsyncscorew.eq.4) then
               if(nsyncscore2.eq.7 .or. nsyncscore3.eq.7 .or. scoreratio2.gt.10.   &
                    .or. nsyncscore3.gt.10) go to 32
               nbadcrc=1
-              go to 7392 ! 34
+              go to 2 ! 34
            else if(nsyncscorew.eq.5) then
               if(nsyncscore.gt.11 .or. nsyncscore2.eq.7 .or. nsyncscore3.eq.7     &
                    .or. scoreratio2.gt.10. .or. scoreratio3.gt.10.) go to 32
               nbadcrc=1
-              go to 7392 ! 35
+              go to 2 ! 35
            endif
         else if(rrxdt.gt.2.13) then
            if(nsyncscore.lt.6 .or. (nsyncscore.gt.5 .and. nsyncscore.lt.8 .and.   &
                 nsyncscorew.lt.6 .and. scoreratio1.lt.5.5 .and.                   &
                 scoreratio2.lt.5.5)) then
               nbadcrc=1
-              go to 7392 ! 4
+              go to 2 ! 4
            else if(nsyncscore.eq.8) then
               if(nsyncscore1.lt.6 .and. nsyncscore2.lt.6 .and. scoreratio1.lt.6.6 &
                    .and. scoreratio2.lt.6.6) then
                  nbadcrc=1
-                 go to 7392 ! 8
+                 go to 2 ! 8
               endif
            else if(nsyncscore.eq.9 .and. scoreratio.lt.6.0) then
               if(nsyncscore1.lt.6 .and. nsyncscore2.lt.6 .and. scoreratio2.lt.6.6 &
                    .and. scoreratio1.lt.6.5) then
                  nbadcrc=1
-                 go to 7392 ! 2
+                 go to 2 ! 2
               endif
            else if(nsyncscorew.lt.3) then
               if((nsyncscore1.gt.5 .and. scoreratio1.gt.13.8) .or.                &
                    (nsyncscore2.gt.5 .and. scoreratio2.gt.13.8)) go to 32
               nbadcrc=1
-              go to 7392 ! 12
+              go to 2 ! 12
            else if(nsyncscorew.eq.3) then
               if(scoreratio1.gt.15. .or. scoreratio2.gt.15.) go to 32
               nbadcrc=1
-              go to 7392 ! 32
+              go to 2 ! 32
            else if(nsyncscorew.eq.4) then
               if(nsyncscore1.eq.7 .or. nsyncscore2.eq.7 .or. scoreratio1.gt.10.   &
                    .or. nsyncscore2.gt.10) go to 32
               nbadcrc=1
-              go to 7392 ! 103
+              go to 2 ! 103
            else if(nsyncscorew.eq.5) then
               if(nsyncscore.gt.11 .or. nsyncscore1.eq.7 .or. nsyncscore2.eq.7     &
                    .or. scoreratio1.gt.10. .or. scoreratio2.gt.10.) go to 32
               nbadcrc=1
-              go to 7392 ! 0
+              go to 2 ! 0
            endif
         endif
      endif
@@ -799,7 +780,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
 
      if(iqso.eq.4) then
         nbadcrc=1
-        go to 7392   ! voce 391: prima la ripetizione del motore sensibile, poi 2
+        go to 2
      endif
      
      synclev=0.0
@@ -1101,7 +1082,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
         endif
      endif
 
-     do isubp1=merge(nbm_p1,1,nbm_replay),merge(nbm_p1,nsubpasses,nbm_replay)
+     do isubp1=1,nsubpasses
         call write_decode_progress(progress_generation)
         if(nweak.eq.1 .and. isubp1.eq.2) cycle
         ! voce 541 («Scelta A»): con «Abilita AP» spenta niente sottopassate AP (dalla 3 in su sono solo AP)
@@ -1467,7 +1448,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
     !  print*,'hiscall ',hiscall,hisbcall
     !  print*,'hisgrid is ',hisgrid
 
-        do isubp2=merge(nbm_p2,1,nbm_replay),merge(nbm_p2,31,nbm_replay)
+        do isubp2=1,31
            call write_decode_progress(progress_generation)
            if(.not.lapon .and. isubp2.ge.5) cycle   ! voce 541: passaggi AP solo con «Abilita AP»
            if(isubp2.lt.5) then
@@ -2255,20 +2236,6 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
               endif
            endif
            cw=0
-           nbm_last_sldpc=.false.   ! IC8TEM-Claude (6/12): benchmark, chi ha trovato questa parola di codice
-           nbm_last_sens=.false.
-           if(nbm_replay) then
-             ! voce 391: ripetizione, si usa la parola di codice trovata prima dal motore sensibile
-             message77=nbm_m77
-             cw=nbm_cw
-             nharderrors=nbm_nh
-             dmin=nbm_dm
-             nbm_last_sldpc=.true.
-             nbm_last_sens=.true.
-           else if(nbm_sldpc_mode().eq.1) then
-             call nbm_sldpc_decode(llrz,apmask,message77,cw,nharderrors,dmin)
-             if(nharderrors.ge.0) nbm_last_sldpc=.true.
-           else
            call bpdecode174_91var(llrz,apmask,max_iterations,message77,cw,        &
                 nharderrors,niterations)
            dmin=0.0
@@ -2290,39 +2257,7 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
               call osd174_91var(llrz,apmask,ndeep,message77,cw,nharderrors,dmin, &
                    nthr,progress_generation)
            endif
-             if(nharderrors.lt.0 .and. nbm_sldpc_mode().eq.2) then
-               dmin=0.0
-               call nbm_sldpc_decode(llrz,apmask,message77,cw,nharderrors,dmin)
-               if(nharderrors.ge.0) nbm_last_sldpc=.true.
-               ! IC8TEM-Claude (12/12, voce 391): motore sensibile, solo se anche superldpc ha fallito:
-               ! superldpc col preset sensibile (norder 6). Quello che trova si tiene da parte e qui si
-               ! prosegue come se avesse fallito: il giro resta identico a motore spento. Se alla fine nessun
-               ! decoder ha trovato il segnale, si ripete solo questo punto (sotto «nqso sync») con la parola
-               ! tenuta da parte; le regole di accettazione restano quelle di sempre. Solo nell'ultimo giro
-               ! (ipass=npass): nei giri prima anticiperebbe righe che il decoder trova dopo la sottrazione.
-               if(nharderrors.lt.0 .and. nbm_sens().ne.0 .and. nbm_pq.eq.0 .and. ipass.eq.npass) then
-                 nbm_m77s=message77
-                 nbm_cws=cw
-                 nbm_dms=dmin
-                 dmin=0.0
-                 call nbm_sldpc_decode_sens(llrz,apmask,message77,cw,nharderrors,dmin)
-                 if(nharderrors.ge.0) then
-                   nbm_pq=iqso
-                   nbm_p1=isubp1
-                   nbm_p2=isubp2
-                   nbm_m77=message77
-                   nbm_cw=cw
-                   nbm_nh=nharderrors
-                   nbm_dm=dmin
-                 endif
-                 message77=nbm_m77s
-                 cw=nbm_cws
-                 dmin=nbm_dms
-                 nharderrors=-1
-               endif
-             endif
-           endif
-           
+
            nbadcrc=1
            msg37=''
            if(count(cw.eq.0).eq.174) cycle           !Reject the all-zero codeword
@@ -2541,13 +2476,6 @@ subroutine ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,napwid, &
      enddo ! weak sigs
      if(nbadcrc.eq.0) exit
   enddo !nqso sync
-  ! voce 391 (correzione): ci arrivano anche i filtri di sync e il «go to 2» di iqso=4 con nbadcrc=1;
-  ! a motore spento nbm_pq=0 e si scende subito alla label 2, che con nbadcrc=1 esce come il «return» di prima
-7392 if(nbadcrc.ne.0 .and. nbm_pq.gt.0 .and. .not.nbm_replay) then
-     nbm_replay=.true.   ! voce 391: nessun decoder l'ha trovato, si ripete il punto del motore sensibile
-     go to 7391
-  endif
-  
 2 if(nbadcrc.eq.0) then
 ! check for the false FT8Svar decode
      if(lft8s .and. lrepliedother) then

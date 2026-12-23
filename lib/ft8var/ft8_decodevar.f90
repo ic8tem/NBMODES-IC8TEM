@@ -1,6 +1,6 @@
 module ft8_decodevar
   use packjt77, only: pack77_state
-  use nbm_srcstat, only: nbm_src_note,nbm_last_sldpc,nbm_last_sens,NBM_SRC_LDPC,NBM_SRC_SLDPC,NBM_SRC_SD,NBM_SRC_S
+  use nbm_srcstat, only: nbm_src_note,nbm_last_sens,NBM_SRC_LDPC,NBM_SRC_SD,NBM_SRC_S
   use decoder_engine_types, only: ft8_signal_evidence
   use ft8var_work_types
 
@@ -18,7 +18,6 @@ module ft8_decodevar
      real :: dt=0.,freq=0.,qual=0.
      integer :: aptype=0,i3=0,nspecial=1
      logical :: free_text=.false.,from_sd=.false.,from_s=.false.,hidden=.false.,hash=.false.
-     logical :: from_sldpc=.false.,from_sens=.false.
      type(ft8_signal_evidence) :: evidence
   end type border_decode
   integer, parameter, private :: max_border=60
@@ -270,8 +269,6 @@ contains
           msg37=''
           i3=16
           n3=16
-          nbm_last_sldpc=.false.   ! IC8TEM-Claude (6/12): benchmark (ft8bvar lo accende se decide superldpc)
-          nbm_last_sens=.false.    ! IC8TEM-Claude (12/12, voce 391): idem per il motore sensibile
 
           call ft8bvar(residual,spectrum,newdat1,nQSOProgress,nfqso,nftx,      &
                napwid,lsubtract,tmpcqdec,tmpmyc,nagainfil,iaptype,f1,xdt,      &
@@ -407,7 +404,7 @@ contains
       nborder(nthr)=nborder(nthr)+1
       border(nborder(nthr),nthr)=border_decode(msg37,nsnr,xdt,f1,qual,iaptype2,i3,nspecial, &
            lFreeText,logical(lft8sd),logical(lft8s),logical(lhidemsg),          &
-           logical(lhashmsg),nbm_last_sldpc,nbm_last_sens,evidence)
+           logical(lhashmsg),evidence)
     end subroutine queue_border_decode
 
     subroutine merge_workers(transform)
@@ -446,8 +443,6 @@ contains
             lft8s=border(iborder,nthr)%from_s
             lhidemsg=border(iborder,nthr)%hidden
             lhashmsg=border(iborder,nthr)%hash
-            nbm_last_sldpc=border(iborder,nthr)%from_sldpc
-            nbm_last_sens=border(iborder,nthr)%from_sens
             evidence=border(iborder,nthr)%evidence
             call accept_decode()
          enddo
@@ -512,15 +507,13 @@ contains
                            logical(levenint),logical(loddint),xdt,nthr,numthreads)   ! voci 690 e 730
                       msg26=msg37(1:37) !ft8md was 1:26
                       if(associated(this%callback)) then
-                         if(lft8sd .or. lft8s) nbm_last_sens=.false.   ! voce 391: «?» solo per righe LDPC
+                         nbm_last_sens=.false.   ! voce 391: il motore sensibile c'e' solo in FT4 (voce 757)
                          call this%callback(nsnr,xdt,f1,msg26,iaptype2,qual,evidence)
                          ! IC8TEM-Claude (6/12, benchmark dei decoder): da quale decoder viene la riga
                          if(lft8sd) then
                             call nbm_src_note(NBM_SRC_SD)
                          else if(lft8s) then
                             call nbm_src_note(NBM_SRC_S)
-                         else if(nbm_last_sldpc) then
-                            call nbm_src_note(NBM_SRC_SLDPC)
                          else
                             call nbm_src_note(NBM_SRC_LDPC)
                          endif

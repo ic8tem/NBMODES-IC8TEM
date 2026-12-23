@@ -12103,11 +12103,6 @@ Klik ganda: kembali ke lebar otomatis.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
-        <source>superldpc + OSD (Decodium)</source>
-        <translation>superldpc + OSD (Decodium)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
         <source>FT8/FT4/FT2, OSD order 0–3 · always on</source>
         <translation>FT8/FT4/FT2, urutan OSD 0–3 · selalu aktif</translation>
     </message>
@@ -12511,8 +12506,8 @@ Klik ganda: kembali ke lebar otomatis.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
-        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
-        <translation>Untuk setiap periode FT8: total dekode dan berapa banyak yang berasal dari tiga pass WSJT-X beta8, dekoder SD, dan LDPC (superldpc, BP+OSD)</translation>
+        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (BP+OSD)</source>
+        <translation>Untuk setiap periode FT8: total dekode dan berapa banyak yang berasal dari tiga pass WSJT-X beta8, dekoder SD, dan LDPC (BP+OSD)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3972"/>
@@ -18075,16 +18070,6 @@ Tindakan ini tidak dapat dibatalkan.</translation>
         <location filename="../widgets/NbmHostDialogs.cpp" line="216"/>
         <source>Graphics card: %1</source>
         <translation>Kartu grafis: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
-        <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation>Dekoder FT8: superldpc, build cepat AVX2</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
-        <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation>Dekoder FT8: superldpc, build SSE2 untuk prosesor tanpa AVX2 (dekode sama, sedikit lebih lambat)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
@@ -23757,13 +23742,13 @@ Pilih Coba lagi setelah menutup instans lainnya.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
-        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
-        <translation>Satu baris per periode FT8: asal setiap dekode. Ketiga pass WSJT-X 3.3.0-beta8 hanya ada dengan dekoder satu thread; SD, superldpc, BP+OSD, dan FT8S hanya dengan dekoder multithread. «Lainnya» = pemulihan drift, NB2, a7, a8.</translation>
+        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
+        <translation>Satu baris per periode FT8: asal setiap dekode. Ketiga pass WSJT-X 3.3.0-beta8 hanya ada dengan dekoder satu thread; SD, BP+OSD, dan FT8S hanya dengan dekoder multithread. «Lainnya» = pemulihan drift, NB2, a7, a8.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="96"/>
-        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
-        <translation>Kolom mengikuti urutan dekoder mulai bekerja (1°, 2°…): multithread = BP+OSD (JTDX), lalu superldpc (Decodium) bila BP dan OSD gagal, lalu SD (MSHV), lalu FT8S (JTDX, hanya dalam QSO). Dalam QSO, SD dan FT8S juga melihat sekilas sinyal DX terlebih dahulu. Kolom dekoder yang tidak dipakai ada di kanan, dengan «—».</translation>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>Kolom mengikuti urutan dekoder mulai bekerja (1°, 2°…): multithread = BP+OSD (JTDX), lalu SD (MSHV), lalu FT8S (JTDX, hanya dalam QSO). Dalam QSO, SD dan FT8S juga melihat sekilas sinyal DX terlebih dahulu. Kolom dekoder yang tidak dipakai ada di kanan, dengan «—».</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -23824,11 +23809,6 @@ Pilih Coba lagi setelah menutup instans lainnya.</translation>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>SD</source>
         <translation>SD</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
-        <source>superldpc</source>
-        <translation>superldpc</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>

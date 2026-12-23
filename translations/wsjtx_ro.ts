@@ -12105,11 +12105,6 @@ Dublu clic: revine la lățimea automată.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
-        <source>superldpc + OSD (Decodium)</source>
-        <translation>superldpc + OSD (Decodium)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
         <source>FT8/FT4/FT2, OSD order 0–3 · always on</source>
         <translation>FT8/FT4/FT2, ordin OSD 0–3 · mereu activ</translation>
     </message>
@@ -12513,8 +12508,8 @@ Dublu clic: revine la lățimea automată.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
-        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
-        <translation>Pentru fiecare perioadă FT8: totalul decodărilor și câte au venit din cele trei treceri WSJT-X beta8, din decodorul SD și din LDPC (superldpc, BP+OSD)</translation>
+        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (BP+OSD)</source>
+        <translation>Pentru fiecare perioadă FT8: totalul decodărilor și câte au venit din cele trei treceri WSJT-X beta8, din decodorul SD și din LDPC (BP+OSD)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3972"/>
@@ -18079,16 +18074,6 @@ Acțiunea nu poate fi anulată.</translation>
         <location filename="../widgets/NbmHostDialogs.cpp" line="216"/>
         <source>Graphics card: %1</source>
         <translation>Placă video: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
-        <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation>Decodor FT8: superldpc, build rapid AVX2</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
-        <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation>Decodor FT8: superldpc, versiune SSE2 pentru procesoare fără AVX2 (aceleași decodări, puțin mai lent)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
@@ -23761,13 +23746,13 @@ Alege Reîncearcă după ce închizi cealaltă instanță.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
-        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
-        <translation>Un rând pe perioadă FT8: de unde a venit fiecare decodare. Cele trei treceri WSJT-X 3.3.0-beta8 există doar cu decodorul single-thread; SD, superldpc, BP+OSD și FT8S doar cu decodorul multithread. «Altele» = recuperarea derivei, NB2, a7, a8.</translation>
+        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
+        <translation>Un rând pe perioadă FT8: de unde a venit fiecare decodare. Cele trei treceri WSJT-X 3.3.0-beta8 există doar cu decodorul single-thread; SD, BP+OSD și FT8S doar cu decodorul multithread. «Altele» = recuperarea derivei, NB2, a7, a8.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="96"/>
-        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
-        <translation>Coloanele urmează ordinea în care intră decodoarele (1°, 2°…): multithread = BP+OSD (JTDX), apoi superldpc (Decodium) când BP și OSD eșuează, apoi SD (MSHV), apoi FT8S (JTDX, doar într-un QSO). Într-un QSO, SD și FT8S aruncă și o primă privire rapidă asupra semnalului DX. Coloanele decodorului nefolosit sunt în dreapta, cu «—».</translation>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>Coloanele urmează ordinea în care intră decodoarele (1°, 2°…): multithread = BP+OSD (JTDX), apoi SD (MSHV), apoi FT8S (JTDX, doar într-un QSO). Într-un QSO, SD și FT8S aruncă și o primă privire rapidă asupra semnalului DX. Coloanele decodorului nefolosit sunt în dreapta, cu «—».</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -23828,11 +23813,6 @@ Alege Reîncearcă după ce închizi cealaltă instanță.</translation>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>SD</source>
         <translation>SD</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
-        <source>superldpc</source>
-        <translation>superldpc</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>

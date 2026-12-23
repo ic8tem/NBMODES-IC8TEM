@@ -12103,11 +12103,6 @@ Double-click: back to the automatic width.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
-        <source>superldpc + OSD (Decodium)</source>
-        <translation>superldpc + OSD (Decodium)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
         <source>FT8/FT4/FT2, OSD order 0–3 · always on</source>
         <translation>FT8/FT4/FT2, OSD 차수 0–3 · 항상 켜짐</translation>
     </message>
@@ -12511,8 +12506,8 @@ Double-click: back to the automatic width.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
-        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
-        <translation>각 FT8 주기마다: 총 디코딩 수와 그중 WSJT-X beta8의 세 패스, SD 디코더 및 LDPC(superldpc, BP+OSD)에서 나온 수</translation>
+        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (BP+OSD)</source>
+        <translation>각 FT8 주기마다: 총 디코딩 수와 그중 WSJT-X beta8의 세 패스, SD 디코더 및 LDPC(BP+OSD)에서 나온 수</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3972"/>
@@ -18075,16 +18070,6 @@ This cannot be undone.</source>
         <location filename="../widgets/NbmHostDialogs.cpp" line="216"/>
         <source>Graphics card: %1</source>
         <translation>그래픽 카드: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
-        <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation>FT8 디코더: superldpc, 고속 AVX2 빌드</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
-        <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation>FT8 디코더: superldpc, AVX2가 없는 프로세서용 SSE2 빌드 (디코딩 결과는 같고 조금 느림)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
@@ -23757,13 +23742,13 @@ WSJT-X가 비정상 종료되었거나 다시 시작되지 않으면 잠금 파�
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
-        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
-        <translation>FT8 주기마다 한 행: 각 디코딩이 어디에서 왔는지 보여 줍니다. WSJT-X 3.3.0-beta8의 세 패스는 단일 스레드 디코더에만 있고, SD, superldpc, BP+OSD 및 FT8S는 멀티스레드 디코더에만 있습니다. «기타» = 드리프트 복구, NB2, a7, a8.</translation>
+        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
+        <translation>FT8 주기마다 한 행: 각 디코딩이 어디에서 왔는지 보여 줍니다. WSJT-X 3.3.0-beta8의 세 패스는 단일 스레드 디코더에만 있고, SD, BP+OSD 및 FT8S는 멀티스레드 디코더에만 있습니다. «기타» = 드리프트 복구, NB2, a7, a8.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="96"/>
-        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
-        <translation>열은 디코더가 개입하는 순서 (1°, 2°…)를 따릅니다: 멀티스레드 = BP+OSD (JTDX), BP와 OSD가 실패하면 superldpc (Decodium), 그다음 SD (MSHV), 그다음 FT8S (JTDX, QSO 중에만). QSO 중에는 SD와 FT8S가 DX 신호를 먼저 빠르게 살펴보기도 합니다. 사용하지 않는 디코더의 열은 오른쪽에 «—»로 표시됩니다.</translation>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>열은 디코더가 개입하는 순서 (1°, 2°…)를 따릅니다: 멀티스레드 = BP+OSD (JTDX), 그다음 SD (MSHV), 그다음 FT8S (JTDX, QSO 중에만). QSO 중에는 SD와 FT8S가 DX 신호를 먼저 빠르게 살펴보기도 합니다. 사용하지 않는 디코더의 열은 오른쪽에 «—»로 표시됩니다.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -23824,11 +23809,6 @@ WSJT-X가 비정상 종료되었거나 다시 시작되지 않으면 잠금 파�
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>SD</source>
         <translation>SD</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
-        <source>superldpc</source>
-        <translation>superldpc</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>

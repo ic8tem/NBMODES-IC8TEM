@@ -12104,11 +12104,6 @@ Dobbeltklikk: tilbake til automatisk bredde.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
-        <source>superldpc + OSD (Decodium)</source>
-        <translation>superldpc + OSD (Decodium)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
         <source>FT8/FT4/FT2, OSD order 0–3 · always on</source>
         <translation>FT8/FT4/FT2, OSD-rekkefølge 0–3 · alltid på</translation>
     </message>
@@ -12512,8 +12507,8 @@ Dobbeltklikk: tilbake til automatisk bredde.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
-        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
-        <translation>For hver FT8-periode: totalt antall dekodinger og hvor mange som kom fra de tre WSJT-X beta8-passeringene, SD-dekoderen og LDPC (superldpc, BP+OSD)</translation>
+        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (BP+OSD)</source>
+        <translation>For hver FT8-periode: totalt antall dekodinger og hvor mange som kom fra de tre WSJT-X beta8-passeringene, SD-dekoderen og LDPC (BP+OSD)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3972"/>
@@ -18077,16 +18072,6 @@ Dette kan ikke angres.</translation>
         <location filename="../widgets/NbmHostDialogs.cpp" line="216"/>
         <source>Graphics card: %1</source>
         <translation>Grafikkort: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
-        <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation>FT8-dekoder: superldpc, rask AVX2-bygg</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
-        <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation>FT8-dekoder: superldpc, SSE2-bygg for prosessorer uten AVX2 (samme dekodinger, litt tregere)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
@@ -23759,13 +23744,13 @@ Velg Prøv igjen etter å ha lukket den andre instansen.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
-        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
-        <translation>Én rad per FT8-periode: hvor hver dekoding kom fra. De tre gjennomgangene i WSJT-X 3.3.0-beta8 finnes bare med den entrådede dekoderen; SD, superldpc, BP+OSD og FT8S bare med den flertrådede dekoderen. «Andre» = driftgjenoppretting, NB2, a7, a8.</translation>
+        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
+        <translation>Én rad per FT8-periode: hvor hver dekoding kom fra. De tre gjennomgangene i WSJT-X 3.3.0-beta8 finnes bare med den entrådede dekoderen; SD, BP+OSD og FT8S bare med den flertrådede dekoderen. «Andre» = driftgjenoppretting, NB2, a7, a8.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="96"/>
-        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
-        <translation>Kolonnene følger rekkefølgen dekoderne trer inn i (1°, 2°…): flertrådet = BP+OSD (JTDX), deretter superldpc (Decodium) når BP og OSD feiler, deretter SD (MSHV), deretter FT8S (JTDX, bare i en QSO). I en QSO tar SD og FT8S også en rask første titt på DX-signalet. Kolonnene for dekoderen som ikke er i bruk, står til høyre, med «—».</translation>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>Kolonnene følger rekkefølgen dekoderne trer inn i (1°, 2°…): flertrådet = BP+OSD (JTDX), deretter SD (MSHV), deretter FT8S (JTDX, bare i en QSO). I en QSO tar SD og FT8S også en rask første titt på DX-signalet. Kolonnene for dekoderen som ikke er i bruk, står til høyre, med «—».</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -23826,11 +23811,6 @@ Velg Prøv igjen etter å ha lukket den andre instansen.</translation>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>SD</source>
         <translation>SD</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
-        <source>superldpc</source>
-        <translation>superldpc</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>

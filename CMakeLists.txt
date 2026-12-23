@@ -501,35 +501,12 @@ if (WSJT_OPENMP_FORTRAN_AVAILABLE)
   endif ()
 endif ()
 
-# NBMODES-IC8TEM: superldpc (Decodium, GPLv3). Backend AVX2/FMA in una unita' a parte,
-# scelto a runtime da lib/superldpc/nbm_sldpc.cpp; il backend SSE2 e' compilato per la CPU minima.
 # IC8TEM-Claude (11/12, voce 290, IC8TEM: «mi servono almeno due pacchetti per mac, pacchetti win 7, win 32-64,
 # pacchetti linux»): Windows 32 bit (MXE i686). Senza -msse2 -mfpmath=sse gcc a 32 bit usa
 # la FPU x87 (precisione a 80 bit, risultati diversi dal 64 bit nei decoder) e niente SSE2 per i vettori. Non a RC:
-# windres non conosce queste opzioni. Superldpc resta solo a 64 bit: oltre al nome del processore (che con
-# la toolchain MXE puo' essere vuoto o i686) si controlla anche la dimensione dei puntatori.
+# windres non conosce queste opzioni.
 if (MINGW AND CMAKE_SIZEOF_VOID_P EQUAL 4)
   add_compile_options ("$<$<NOT:$<COMPILE_LANGUAGE:RC>>:-msse2>" "$<$<NOT:$<COMPILE_LANGUAGE:RC>>:-mfpmath=sse>")
-endif ()
-if (CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64)$" AND CMAKE_SIZEOF_VOID_P EQUAL 8)
-  list (APPEND wsjt_CXXSRCS lib/superldpc/decodium_bridge.cpp lib/superldpc/decodium_bridge_sse2.cpp)
-  add_compile_definitions (NBM_SUPERLDPC_X86=1)
-  if (CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
-    if (MINGW)
-      # GCC su Windows non allinea lo stack a 32 byte: l'assemblatore converte le copie AVX allineate
-      # in non allineate, altrimenti il passaggio superldpc puo' andare in crash (GCC bug 54412).
-      set_source_files_properties (lib/superldpc/decodium_bridge.cpp PROPERTIES COMPILE_OPTIONS "-O3;-mavx2;-mfma;-Wa,-muse-unaligned-vector-move")
-    else ()
-      set_source_files_properties (lib/superldpc/decodium_bridge.cpp PROPERTIES COMPILE_OPTIONS "-O3;-mavx2;-mfma")
-    endif ()
-    set_source_files_properties (lib/superldpc/decodium_bridge_sse2.cpp PROPERTIES COMPILE_OPTIONS "-O3")
-  endif ()
-  set_source_files_properties (lib/superldpc/decodium_bridge.cpp lib/superldpc/decodium_bridge_sse2.cpp
-    PROPERTIES COMPILE_DEFINITIONS "SUPERLDPC_HAVE_GATE_WEIGHTS=1")
-  # IC8TEM-Claude (23/12, voce 744): anche con AVX2 il min-sum usa il nucleo a 8 corsie. Quello AVX2 lavora su 16
-  # parole insieme, ma nbm_sldpc.cpp ne passa una per volta: 8 corsie costano meno e i risultati sono identici.
-  # L'OSD resta in AVX2. decodium_bridge_sse2.cpp la definisce gia' da se'.
-  set_property (SOURCE lib/superldpc/decodium_bridge.cpp APPEND PROPERTY COMPILE_DEFINITIONS "SUPERLDPC_SSE2_KERNEL=1")
 endif ()
 
 # build a library of package functionality (without and optionally with OpenMP support)

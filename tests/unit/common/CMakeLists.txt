@@ -1251,11 +1251,11 @@ target_link_libraries (test_nbm_msk_decoders Qt5::Test)
 add_test (NAME test_nbm_msk_decoders COMMAND test_nbm_msk_decoders)
 set_tests_properties (test_nbm_msk_decoders PROPERTIES TIMEOUT 30)
 
-# IC8TEM-Claude (6/12, voce 38): decoder SD e superldpc verificati sul WAV FT8 di esempio col benchmark dei decoder
-add_test (NAME test_nbm_ft8_sd_sldpc
+# IC8TEM-Claude (6/12, voce 38): decoder SD verificato sul WAV FT8 di esempio col benchmark dei decoder
+add_test (NAME test_nbm_ft8_sd
   COMMAND ${CMAKE_COMMAND} -DJT9=$<TARGET_FILE:jt9> -DWAV=${CMAKE_SOURCE_DIR}/samples/FT8/210703_133430.wav
-          -DWORK=${CMAKE_CURRENT_BINARY_DIR}/ft8_sd_sldpc -P ${CMAKE_CURRENT_SOURCE_DIR}/check_ft8_sd_sldpc.cmake)
-set_tests_properties (test_nbm_ft8_sd_sldpc PROPERTIES TIMEOUT 300 RUN_SERIAL TRUE LABELS "collaudo;decode-thread-long")
+          -DWORK=${CMAKE_CURRENT_BINARY_DIR}/ft8_sd -P ${CMAKE_CURRENT_SOURCE_DIR}/check_ft8_sd.cmake)
+set_tests_properties (test_nbm_ft8_sd PROPERTIES TIMEOUT 300 RUN_SERIAL TRUE LABELS "collaudo;decode-thread-long")
 
 # IC8TEM-Claude (7/12, voce 28): le impostazioni non perdono le chiavi sconosciute (QSettings e copia di JTDX.ini)
 add_executable (test_nbm_settings_keep_keys test_nbm_settings_keep_keys.cpp)

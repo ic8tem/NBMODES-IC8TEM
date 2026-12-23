@@ -2125,9 +2125,5 @@ subroutine run_decoder_engine(id2,params,nfsample,completion,progress_generation
         call nbm_sens_set(nbm_sv)
      endif
   endif
-  ! voce 391: in FT8 il motore sensibile solo nella decodifica finale, non in quelle anticipate. La finale
-  ! arriva a nzhsym 48, 49 o 50 secondo «Inizio decodifica» (di serie 49), le anticipate a 41, 46 o 47: stessa
-  ! soglia del bit 25 in ft8_engine_kernel.f90 (correzione della revisione sera 1.10.0: prima era <50).
-  call nbm_sens_phase(merge(0,1,params%nmode.eq.8 .and. params%nzhsym.lt.48))
   call engine_host_decode(id2,params,nfsample,completion,progress_generation,input_id,analysis_id,attempt_no,valid_samples)
 end subroutine

@@ -498,18 +498,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: superldpc (extra LDPC pass written by IU8LMC, also in the SSE2 version; separate AVX2 unit, NEON version and fix for CPUs without AVX2 by 9H1SR) and the jt9 program of the late FT8/FT4 phase (commit 94c6f44, run apart in the decodium folder, Qt6, Windows 10 or later).</source>
-        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC és Salvatore Raccampo, 9H1SR, GPLv3: superldpc (IU8LMC által írt extra LDPC menet, SSE2 változatban is; külön AVX2 egység, NEON változat és javítás AVX2 nélküli CPU-khoz: 9H1SR) és a késői FT8/FT4 fázis jt9 programja (94c6f44 commit, külön fut a decodium mappában, Qt6, Windows 10 vagy újabb).</translation>
-    </message>
-    <message>
-        <location filename="../widgets/about.cpp"/>
-        <source>Adaptation to NBMODES (AVX2/SSE2 choice, multithreaded decoder hook, AP check, minimal build patch): IC8TEM.</source>
-        <translation>Az NBMODES-hoz való igazítás (AVX2/SSE2 választás, többszálú dekóder csatlakozás, AP ellenőrzés, minimális build javítás): IC8TEM.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/about.cpp"/>
-        <source>LDPC tables checked against ft8_lib by Karlis Goba, YL3JG (MIT).</source>
-        <translation>Az LDPC táblázatok ellenőrizve a Karlis Goba, YL3JG ft8_lib könyvtárával (MIT).</translation>
+        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: ideas, rewritten for NBMODES.</source>
+        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC és Salvatore Raccampo, 9H1SR, GPLv3: ötletek, az NBMODES számára újraírva.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -3317,14 +3307,6 @@ Soha adás közben, CAT hiba vagy összeomlás után, illetve amíg az NBMODES m
     <message>
         <source>Used only with the late phase on (Decode menu). Off saves CPU on old PCs</source>
         <translation>Csak bekapcsolt késői fázissal használatos (Dekódolás menü). Kikapcsolva CPU-t takarít meg a régi PC-ken</translation>
-    </message>
-    <message>
-        <source>Late phase: Decodium engine</source>
-        <translation>Késői fázis: Decodium motor</translation>
-    </message>
-    <message>
-        <source>Used only with the late phase on (Decode menu), on Windows 10 and later. Off saves CPU on old PCs</source>
-        <translation>Csak bekapcsolt késői fázissal használatos (Dekódolás menü), Windows 10-től. Kikapcsolva CPU-t takarít meg a régi PC-ken</translation>
     </message>
     <message>
         <source>JT65: maximum decodes per period:</source>
@@ -12320,11 +12302,6 @@ Change CQ: None to another option.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
-        <source>superldpc + OSD (Decodium)</source>
-        <translation>superldpc + OSD (Decodium)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
         <source>FT8/FT4/FT2, OSD order 0–3 · always on</source>
         <translation>FT8/FT4/FT2, OSD rend 0–3 · mindig be</translation>
     </message>
@@ -17474,8 +17451,8 @@ Az osztott működés ki van kapcsolva: adás elutasítva</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
-        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
-        <translation>Minden FT8 periódusra: összes dekódolás, és ebből mennyi jött a WSJT-X beta8 három menetéből, az SD dekóderből és az LDPC-ből (superldpc, BP+OSD)</translation>
+        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (BP+OSD)</source>
+        <translation>Minden FT8 periódusra: összes dekódolás, és ebből mennyi jött a WSJT-X beta8 három menetéből, az SD dekóderből és az LDPC-ből (BP+OSD)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11454"/>
@@ -19386,8 +19363,8 @@ Szabad split: a rádió nem kap TX frekvenciát, hangolja kézzel (rádióskála
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
-        <source>FT8 multithread/FT4 · retries what the others missed, lines with «?»</source>
-        <translation>FT8 többszálú/FT4 · újrapróbálja, amit a többiek elvétettek, „?” jelű sorok</translation>
+        <source>FT4 · retries what the others missed, lines with «?»</source>
+        <translation>FT4 · újrapróbálja, amit a többiek elvétettek, „?” jelű sorok</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
@@ -22667,40 +22644,12 @@ Amíg a fájl nincs meg, a dekódolás nem indul el.</translation>
         <translation>Most %1, itt beállítva: Beállítások › Rádió (transzverteres sávokon kikapcsolva)</translation>
     </message>
     <message>
-        <source>Decodium engine (SuperLDPC)</source>
-        <translation>Decodium motor (SuperLDPC)</translation>
-    </message>
-    <message>
         <source>Always</source>
         <translation>Mindig</translation>
     </message>
     <message>
         <source>Never</source>
         <translation>Soha</translation>
-    </message>
-    <message>
-        <source>Always (off in this session: errors)</source>
-        <translation>Mindig (ebben a munkamenetben ki: hibák)</translation>
-    </message>
-    <message>
-        <source>Automatic (off in this session: errors)</source>
-        <translation>Automatikus (ebben a munkamenetben ki: hibák)</translation>
-    </message>
-    <message>
-        <source>Automatic (off in this session: %1% more lines)</source>
-        <translation>Automatikus (ebben a munkamenetben ki: %1% több sor)</translation>
-    </message>
-    <message>
-        <source>Automatic (turns off below %1% more lines)</source>
-        <translation>Automatikus (%1% többletsor alatt kikapcsol)</translation>
-    </message>
-    <message>
-        <source>Decodium needs Windows 10 or later.</source>
-        <translation>A Decodiumhoz Windows 10 vagy újabb szükséges.</translation>
-    </message>
-    <message>
-        <source>This package does not contain Decodium.</source>
-        <translation>Ez a csomag nem tartalmazza a Decodiumot.</translation>
     </message>
     <message>
         <source>For 1024x768 screens: Band Activity at full height with at least 39 lines, on the right RX frequency, DX call and locator, Tx1-Tx6 and the essential buttons. Spectrum, Multi Answer and the other commands are in the ☰ menu or in their own windows</source>
@@ -24020,16 +23969,6 @@ Amíg a fájl nincs meg, a dekódolás nem indul el.</translation>
         <location filename="../widgets/NbmHostDialogs.cpp" line="216"/>
         <source>Graphics card: %1</source>
         <translation>Videokártya: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
-        <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation>FT8 dekóder: superldpc, gyors AVX2 változat</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
-        <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation>FT8 dekóder: superldpc, SSE2 változat AVX2 nélküli processzorokhoz (ugyanazok a dekódolások, kicsit lassabb)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
@@ -30276,8 +30215,8 @@ A sérült fájl ezen a néven maradt meg:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
-        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
-        <translation>Egy sor FT8 periódusonként: honnan jött az egyes dekódolás. A WSJT-X 3.3.0-beta8 három menete csak az egyszálú dekóderrel létezik; SD, superldpc, BP+OSD és FT8S csak a többszálúval. «Egyéb» = drift-visszaállítás, NB2, a7, a8.</translation>
+        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
+        <translation>Egy sor FT8 periódusonként: honnan jött az egyes dekódolás. A WSJT-X 3.3.0-beta8 három menete csak az egyszálú dekóderrel létezik; SD, BP+OSD és FT8S csak a többszálúval. «Egyéb» = drift-visszaállítás, NB2, a7, a8.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -30341,11 +30280,6 @@ A sérült fájl ezen a néven maradt meg:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
-        <source>superldpc</source>
-        <translation>superldpc</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>BP+OSD</source>
         <translation>BP+OSD</translation>
     </message>
@@ -30381,12 +30315,8 @@ A sérült fájl ezen a néven maradt meg:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="96"/>
-        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
-        <translation>Az oszlopok a dekóderek belépési sorrendjét követik (1., 2. …): többszálú = BP+OSD (JTDX), majd superldpc (Decodium), ha a BP és az OSD sikertelen, majd SD (MSHV), majd FT8S (JTDX, csak QSO közben). QSO közben az SD és az FT8S előbb gyorsan rá is néz a DX jelére. A nem használt dekóder oszlopai jobbra vannak, «—» jellel.</translation>
-    </message>
-    <message>
-        <source>Lines of the sensitive engine («?») are counted in superldpc.</source>
-        <translation>Az érzékeny motor sorai („?”) a superldpc-nél számítanak.</translation>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>Az oszlopok a dekóderek belépési sorrendjét követik (1., 2. …): többszálú = BP+OSD (JTDX), majd SD (MSHV), majd FT8S (JTDX, csak QSO közben). QSO közben az SD és az FT8S előbb gyorsan rá is néz a DX jelére. A nem használt dekóder oszlopai jobbra vannak, «—» jellel.</translation>
     </message>
 </context>
 <context>
@@ -37910,8 +37840,8 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
         <translation>sem a hangot, sem a dekódert nem érinti</translation>
     </message>
     <message>
-        <source>superldpc and SD decoder: always on</source>
-        <translation>superldpc és SD dekóder: mindig be</translation>
+        <source>SD decoder: always on</source>
+        <translation>SD dekóder: mindig be</translation>
     </message>
     <message>
         <source>Receive options</source>
@@ -39699,10 +39629,6 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>Egy másik program naplóját használja a «korábban forgalmazott» jelzéshez: a fájlt csak olvassa, semmit sem másol.</translation>
     </message>
-    <message>
-        <source>Third engine of the late phase. Automatic: off for this session if after 10 periods it finds less than 3% more lines.</source>
-        <translation>A késői fázis harmadik motorja. Automatikus: erre a munkamenetre kikapcsol, ha 10 periódus után 3%-nál kevesebb többletsort talál.</translation>
-    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -40098,12 +40024,12 @@ A változás akkor mentődik, amikor megnyomja az OK gombot a Beállításokban;
         <translation>☰ › Dekódolás</translation>
     </message>
     <message>
-        <source>FT8 multithread final decode and FT4; it pauses by itself when the PC is at its limit</source>
-        <translation>FT8 többszálú végső dekódolás és FT4; magától szünetel, ha a PC a határán van</translation>
+        <source>FT4; it pauses by itself when the PC is at its limit</source>
+        <translation>FT4; magától szünetel, ha a PC a határán van</translation>
     </message>
     <message>
-        <source>FT8: about 4% more decoder work; FT4: about 45% more.</source>
-        <translation>FT8: kb. 4%-kal több dekódermunka; FT4: kb. 45%-kal több.</translation>
+        <source>FT4: about 45% more.</source>
+        <translation>FT4: kb. 45%-kal több.</translation>
     </message>
     <message>
         <source>JTDX rc9 front end (experimental)</source>
@@ -40388,22 +40314,6 @@ A változás akkor mentődik, amikor megnyomja az OK gombot a Beállításokban;
     <message>
         <source>Turned off, the engine already loaded stays in memory until the restart.</source>
         <translation>Kikapcsolás után a már betöltött motor az újraindításig a memóriában marad.</translation>
-    </message>
-    <message>
-        <source>Late phase: Decodium engine</source>
-        <translation>Késői fázis: Decodium motor</translation>
-    </message>
-    <message>
-        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
-        <translation>Beállítások › Haladó; ☰ › Dekódolás › Decodium engine (SuperLDPC)</translation>
-    </message>
-    <message>
-        <source>every period, only with the late phase on and Windows 10 or later</source>
-        <translation>minden periódusban, csak bekapcsolt késői fázissal és Windows 10 vagy újabb rendszeren</translation>
-    </message>
-    <message>
-        <source>It never runs on Windows 7.</source>
-        <translation>Windows 7-en soha nem fut.</translation>
     </message>
     <message>
         <source>JTDX in parallel (comparison)</source>

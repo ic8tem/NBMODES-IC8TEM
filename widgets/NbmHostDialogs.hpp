@@ -14,7 +14,6 @@ namespace nbm
   {
     QString cpu;          // marca e modello
     int cores {0};        // thread logici
-    bool avx2 {false};    // AVX2+FMA usabili (superldpc veloce)
     QString os;           // es. "Windows 10 Version 22H2"
     QString kernel;       // versione del kernel/build
     QString screens;      // uno per riga: risoluzione, DPI, scala

@@ -5418,7 +5418,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
   {
     auto * act = new QAction {tr ("FT8 decoder benchmark…"), this};
     act->setObjectName (QStringLiteral ("nbmActDecoderBench"));
-    act->setToolTip (tr ("For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)"));
+    act->setToolTip (tr ("For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (BP+OSD)"));
     connect (act, &QAction::triggered, this, [this] {
         nbm::decoderBench::showWindow (this, m_config.writeable_data_dir ().absolutePath ());
       });
@@ -16847,20 +16847,19 @@ void MainWindow::nbmWriteDriftConfig ()
     }
 }
 
-// IC8TEM-Claude (12/12, revisione IU1DOF): il motore sensibile c'e' solo nel decoder FT8 multithread (ft8bvar) e in
-// FT4: con l'FT8 a un thread la voce del menu non fa niente e non va detto che e' «sospeso»
+// IC8TEM-Claude (12/12, revisione IU1DOF; 23/12, voce 757): il motore sensibile c'e' solo in FT4. In FT8 la voce del menu
+// non fa niente e non va detto che e' «sospeso»
 bool MainWindow::nbmSensWanted () const
 {
-  return m_settings->value ("NBM/SensitiveEngine", false).toBool ()
-         && (m_mode == "FT4" || (m_mode == "FT8" && nbmUsesFt8Mtd ()));
+  return m_settings->value ("NBM/SensitiveEngine", false).toBool () && m_mode == "FT4";
 }
 
-// IC8TEM-Claude (12/12, voce 391): il motore sensibile gira se scelto nel menu Decodifica, in FT8 e FT4, e solo se l'adattamento al PC non ha gia' dovuto alleggerire il
+// IC8TEM-Claude (12/12, voce 391): il motore sensibile gira se scelto nel menu Decodifica, in FT4, e solo se l'adattamento al PC non ha gia' dovuto alleggerire il
 // decoder: sui PC lenti si spegne da solo e torna quando il PC ce la fa.
 bool MainWindow::nbmSensOn () const
 {
   if (!m_settings->value ("NBM/SensitiveEngine", false).toBool ()) return false;
-  if (m_mode != "FT8" && m_mode != "FT4") return false;
+  if (m_mode != "FT4") return false;
   return !(nbmAdaptActive () && m_nbmLoad.level () > 0);
 }
 

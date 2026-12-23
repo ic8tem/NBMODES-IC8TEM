@@ -12108,11 +12108,6 @@ Double-click: back to the automatic width.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
-        <source>superldpc + OSD (Decodium)</source>
-        <translation>superldpc + OSD (Decodium)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
         <source>FT8/FT4/FT2, OSD order 0–3 · always on</source>
         <translation>FT8/FT4/FT2، ترتيب OSD من 0–3 · مفعّل دائماً</translation>
     </message>
@@ -12516,8 +12511,8 @@ Double-click: back to the automatic width.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
-        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
-        <translation>لكل فترة FT8: إجمالي فكوك الترميز وكم منها جاء من تمريرات WSJT-X beta8 الثلاث، ومفكك SD، وLDPC (superldpc، BP+OSD)</translation>
+        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (BP+OSD)</source>
+        <translation>لكل فترة FT8: إجمالي فكوك الترميز وكم منها جاء من تمريرات WSJT-X beta8 الثلاث، ومفكك SD، وLDPC (BP+OSD)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3972"/>
@@ -18085,16 +18080,6 @@ This cannot be undone.</source>
         <location filename="../widgets/NbmHostDialogs.cpp" line="216"/>
         <source>Graphics card: %1</source>
         <translation>بطاقة الرسوميات: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
-        <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation>مفكك FT8: superldpc، إصدار AVX2 سريع</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
-        <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation>مفكك FT8: superldpc، إصدار SSE2 للمعالجات بدون AVX2 (فكوك الترميز نفسها، أبطأ قليلاً)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
@@ -23767,13 +23752,13 @@ Choose Retry after closing the other instance.</source>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
-        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
-        <translation>صف واحد لكل فترة FT8: من أين جاء كل فك ترميز. التمريرات الثلاث لـ WSJT-X 3.3.0-beta8 موجودة فقط مع المفكك أحادي الخيط؛ وSD وsuperldpc وBP+OSD وFT8S فقط مع المفكك متعدد الخيوط. «أخرى» = استعادة الانحراف، NB2، a7، a8.</translation>
+        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
+        <translation>صف واحد لكل فترة FT8: من أين جاء كل فك ترميز. التمريرات الثلاث لـ WSJT-X 3.3.0-beta8 موجودة فقط مع المفكك أحادي الخيط؛ وSD وBP+OSD وFT8S فقط مع المفكك متعدد الخيوط. «أخرى» = استعادة الانحراف، NB2، a7، a8.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="96"/>
-        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
-        <translation>تتبع الأعمدة ترتيب تدخّل المفككات (الأول، الثاني…): متعدد الخيوط = BP+OSD (JTDX)، ثم superldpc (Decodium) عند فشل BP وOSD، ثم SD (MSHV)، ثم FT8S (JTDX، في الاتصال فقط). أثناء الاتصال، يلقي SD وFT8S أيضاً نظرة أولى سريعة على إشارة DX. أعمدة المفكك غير المستخدم تكون على اليمين، مع «—».</translation>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>تتبع الأعمدة ترتيب تدخّل المفككات (الأول، الثاني…): متعدد الخيوط = BP+OSD (JTDX)، ثم SD (MSHV)، ثم FT8S (JTDX، في الاتصال فقط). أثناء الاتصال، يلقي SD وFT8S أيضاً نظرة أولى سريعة على إشارة DX. أعمدة المفكك غير المستخدم تكون على اليمين، مع «—».</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -23834,11 +23819,6 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>SD</source>
         <translation>SD</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
-        <source>superldpc</source>
-        <translation>superldpc</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>

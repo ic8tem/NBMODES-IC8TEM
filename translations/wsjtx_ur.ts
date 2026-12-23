@@ -12104,11 +12104,6 @@ Double-click: back to the automatic width.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
-        <source>superldpc + OSD (Decodium)</source>
-        <translation>superldpc + OSD (Decodium)</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
         <source>FT8/FT4/FT2, OSD order 0–3 · always on</source>
         <translation>FT8/FT4/FT2، OSD آرڈر 0–3 · ہمیشہ آن</translation>
     </message>
@@ -12512,8 +12507,8 @@ Double-click: back to the automatic width.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
-        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
-        <translation>ہر FT8 پیریڈ کے لیے: کل ڈی کوڈز اور ان میں سے کتنے WSJT-X beta8 کے تین پاسز، SD ڈی کوڈر اور LDPC (superldpc، BP+OSD) سے آئے</translation>
+        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (BP+OSD)</source>
+        <translation>ہر FT8 پیریڈ کے لیے: کل ڈی کوڈز اور ان میں سے کتنے WSJT-X beta8 کے تین پاسز، SD ڈی کوڈر اور LDPC (BP+OSD) سے آئے</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3972"/>
@@ -18077,16 +18072,6 @@ This cannot be undone.</source>
         <location filename="../widgets/NbmHostDialogs.cpp" line="216"/>
         <source>Graphics card: %1</source>
         <translation>گرافکس کارڈ: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
-        <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation>FT8 ڈی کوڈر: superldpc، تیز AVX2 بلڈ</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
-        <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation>FT8 ڈی کوڈر: superldpc، AVX2 کے بغیر پروسیسرز کے لیے SSE2 بلڈ (وہی ڈی کوڈز، تھوڑا سست)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
@@ -23759,13 +23744,13 @@ Choose Retry after closing the other instance.</source>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
-        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
-        <translation>ہر FT8 پیریڈ کے لیے ایک قطار: ہر ڈی کوڈ کہاں سے آیا۔ WSJT-X 3.3.0-beta8 کے تین پاس صرف سنگل تھریڈ ڈی کوڈر کے ساتھ ہوتے ہیں؛ SD، superldpc، BP+OSD اور FT8S صرف ملٹی تھریڈڈ ڈی کوڈر کے ساتھ۔ «دیگر» = ڈرفٹ کی بحالی، NB2، a7، a8۔</translation>
+        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
+        <translation>ہر FT8 پیریڈ کے لیے ایک قطار: ہر ڈی کوڈ کہاں سے آیا۔ WSJT-X 3.3.0-beta8 کے تین پاس صرف سنگل تھریڈ ڈی کوڈر کے ساتھ ہوتے ہیں؛ SD، BP+OSD اور FT8S صرف ملٹی تھریڈڈ ڈی کوڈر کے ساتھ۔ «دیگر» = ڈرفٹ کی بحالی، NB2، a7، a8۔</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="96"/>
-        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
-        <translation>کالم اس ترتیب کی پیروی کرتے ہیں جس میں ڈی کوڈرز کام میں آتے ہیں (1°، 2°…): multithread = BP+OSD (JTDX)، پھر BP اور OSD ناکام ہونے پر superldpc (Decodium)، پھر SD (MSHV)، پھر FT8S (JTDX، صرف QSO میں)۔ QSO میں SD اور FT8S بھی DX سگنل پر ایک تیز ابتدائی نظر ڈالتے ہیں۔ غیر استعمال شدہ ڈی کوڈر کے کالم دائیں طرف «—» کے ساتھ ہوتے ہیں۔</translation>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>کالم اس ترتیب کی پیروی کرتے ہیں جس میں ڈی کوڈرز کام میں آتے ہیں (1°، 2°…): multithread = BP+OSD (JTDX)، پھر SD (MSHV)، پھر FT8S (JTDX، صرف QSO میں)۔ QSO میں SD اور FT8S بھی DX سگنل پر ایک تیز ابتدائی نظر ڈالتے ہیں۔ غیر استعمال شدہ ڈی کوڈر کے کالم دائیں طرف «—» کے ساتھ ہوتے ہیں۔</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -23826,11 +23811,6 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>SD</source>
         <translation>SD</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
-        <source>superldpc</source>
-        <translation>superldpc</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>

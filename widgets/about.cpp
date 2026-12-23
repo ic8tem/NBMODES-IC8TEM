@@ -101,17 +101,9 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
     + QCoreApplication::translate ("CAboutDlg", "MSHV &mdash; Hrisimir Hristov, LZ2HV, GPLv3 (folder mshv/): meteor scatter modes JTMS, FSK441, FSK315, ISCAT,"
          " JT6M, MS display, noise blanker, FT8/FT4 decoder for the SDR channels, Multi Answer idea and limits.") + br
     + QCoreApplication::translate ("CAboutDlg", "MSHV-IC8TEM &mdash; IC8TEM, GPLv3.") + br
-    // IC8TEM-Claude (12/12, IC8TEM: «fai le ricerche in internet, cerca chi ha fatto cosa, e scrivi per bene»): il decoder
-    // superldpc e' di IU8LMC (anche SSE2); di 9H1SR, manutentore di Decodium con lui, l'unita' AVX2 separata con ricaduta,
-    // la versione NEON e la correzione per le CPU senza AVX2 (Decodium 1.0.599, 1.0.638, 1.0.1009). Fonti in
-    // lib/superldpc/ORIGINE.txt. Niente piu' «with assistance of Claude (Anthropic)»: e' uno strumento, non un autore.
+    // IC8TEM-Claude (23/12, voce 757): superldpc e il jt9 della fase tardiva non ci sono piu'; restano le idee (voci 230-237)
     + QCoreApplication::translate ("CAboutDlg", "Decodium 4.0 Core Shannon &mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3:"
-         " superldpc (extra LDPC pass written by IU8LMC, also in the SSE2 version; separate AVX2 unit, NEON version and"
-         " fix for CPUs without AVX2 by 9H1SR) and the jt9 program of the late"
-         " FT8/FT4 phase (commit 94c6f44, run apart in the decodium folder, Qt6, Windows 10 or later).") + br
-    + QCoreApplication::translate ("CAboutDlg", "Adaptation to NBMODES (AVX2/SSE2 choice, multithreaded decoder hook, AP check, minimal build patch): IC8TEM.")
-    + br
-    + QCoreApplication::translate ("CAboutDlg", "LDPC tables checked against ft8_lib by Karlis Goba, YL3JG (MIT).") + br
+         " ideas, rewritten for NBMODES.") + br
     + QCoreApplication::translate ("CAboutDlg", "MadModem &mdash; Lucian-Ioan Papadopol, IZ6NNH, GPLv3: algorithm and DSP routines of the FT8/FT4 drift"
          " recovery; thanks to IZ6NNH also for sharing ideas.") + br
     + QCoreApplication::translate ("CAboutDlg", "WSJT-Z &mdash; SQ9FVE and contributors, GPLv3: ideas of the W&amp;P+ Hunt (Pounce, priority queue, Auto CQ,"

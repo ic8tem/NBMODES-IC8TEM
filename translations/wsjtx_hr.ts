@@ -486,18 +486,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: superldpc (extra LDPC pass written by IU8LMC, also in the SSE2 version; separate AVX2 unit, NEON version and fix for CPUs without AVX2 by 9H1SR) and the jt9 program of the late FT8/FT4 phase (commit 94c6f44, run apart in the decodium folder, Qt6, Windows 10 or later).</source>
-        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, i Salvatore Raccampo, 9H1SR, GPLv3: superldpc (dodatni LDPC prolaz koji je napisao IU8LMC, i u SSE2 verziji; zasebna AVX2 jedinica, NEON verzija i popravak za procesore bez AVX2 od 9H1SR) i program jt9 kasne faze FT8/FT4 (commit 94c6f44, pokreće se zasebno u mapi decodium, Qt6, Windows 10 ili noviji).</translation>
-    </message>
-    <message>
-        <location filename="../widgets/about.cpp"/>
-        <source>Adaptation to NBMODES (AVX2/SSE2 choice, multithreaded decoder hook, AP check, minimal build patch): IC8TEM.</source>
-        <translation>Prilagodba za NBMODES (odabir AVX2/SSE2, priključak na višenitni dekoder, AP provjera, minimalna zakrpa za izgradnju): IC8TEM.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/about.cpp"/>
-        <source>LDPC tables checked against ft8_lib by Karlis Goba, YL3JG (MIT).</source>
-        <translation>LDPC tablice provjerene prema ft8_lib od Karlisa Gobe, YL3JG (MIT).</translation>
+        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: ideas, rewritten for NBMODES.</source>
+        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, i Salvatore Raccampo, 9H1SR, GPLv3: ideje, ponovno napisane za NBMODES.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -3340,14 +3330,6 @@ Nikad tijekom odašiljanja, nakon CAT pogreške ili rušenja, ili dok NBMODES di
     <message>
         <source>Used only with the late phase on (Decode menu). Off saves CPU on old PCs</source>
         <translation>Koristi se samo uz uključenu kasnu fazu (izbornik Dekodiranje). Isključeno štedi CPU na starim računalima</translation>
-    </message>
-    <message>
-        <source>Late phase: Decodium engine</source>
-        <translation>Kasna faza: Decodium engine</translation>
-    </message>
-    <message>
-        <source>Used only with the late phase on (Decode menu), on Windows 10 and later. Off saves CPU on old PCs</source>
-        <translation>Koristi se samo uz uključenu kasnu fazu (izbornik Dekodiranje), na Windowsu 10 i novijem. Isključeno štedi CPU na starim računalima</translation>
     </message>
     <message>
         <source>JT65: maximum decodes per period:</source>
@@ -15084,11 +15066,6 @@ Provjerite antenu</translation>
         <translation>zvučna upozorenja</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
-        <source>superldpc + OSD (Decodium)</source>
-        <translation>superldpc + OSD (Decodium)</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3147"/>
         <source>✓ on · ☐ off · ▮ CPU load: lightest at the top, heaviest at the bottom</source>
         <translation>✓ uključeno · ☐ isključeno · ▮ opterećenje CPU-a: najlakši na vrhu, najteži na dnu</translation>
@@ -17256,8 +17233,8 @@ Split operacija isključena: odašiljanje odbijeno</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
-        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
-        <translation>Za svako FT8 razdoblje: ukupno dekodiranja i koliko ih dolazi iz tri prolaza WSJT-X beta8, SD dekodera i LDPC-a (superldpc, BP+OSD)</translation>
+        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (BP+OSD)</source>
+        <translation>Za svako FT8 razdoblje: ukupno dekodiranja i koliko ih dolazi iz tri prolaza WSJT-X beta8, SD dekodera i LDPC-a (BP+OSD)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11454"/>
@@ -19193,8 +19170,8 @@ Slobodni split: uređaju se ne šalje TX frekvencija, ugodite ga ručno (skala u
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
-        <source>FT8 multithread/FT4 · retries what the others missed, lines with «?»</source>
-        <translation>FT8 višenitno/FT4 · ponovno pokušava ono što su drugi propustili, retci s „?”</translation>
+        <source>FT4 · retries what the others missed, lines with «?»</source>
+        <translation>FT4 · ponovno pokušava ono što su drugi propustili, retci s „?”</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
@@ -22476,40 +22453,12 @@ Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
         <translation>Sada %1, postavljeno u Postavke › Radio (isključeno na opsezima s transverterom)</translation>
     </message>
     <message>
-        <source>Decodium engine (SuperLDPC)</source>
-        <translation>Decodium engine (SuperLDPC)</translation>
-    </message>
-    <message>
         <source>Always</source>
         <translation>Uvijek</translation>
     </message>
     <message>
         <source>Never</source>
         <translation>Nikada</translation>
-    </message>
-    <message>
-        <source>Always (off in this session: errors)</source>
-        <translation>Uvijek (isključeno u ovoj sesiji: pogreške)</translation>
-    </message>
-    <message>
-        <source>Automatic (off in this session: errors)</source>
-        <translation>Automatski (isključeno u ovoj sesiji: pogreške)</translation>
-    </message>
-    <message>
-        <source>Automatic (off in this session: %1% more lines)</source>
-        <translation>Automatski (isključeno u ovoj sesiji: %1% više redaka)</translation>
-    </message>
-    <message>
-        <source>Automatic (turns off below %1% more lines)</source>
-        <translation>Automatski (isključuje se ispod %1% više redaka)</translation>
-    </message>
-    <message>
-        <source>Decodium needs Windows 10 or later.</source>
-        <translation>Decodium treba Windows 10 ili noviji.</translation>
-    </message>
-    <message>
-        <source>This package does not contain Decodium.</source>
-        <translation>Ovaj paket ne sadrži Decodium.</translation>
     </message>
     <message>
         <source>For 1024x768 screens: Band Activity at full height with at least 39 lines, on the right RX frequency, DX call and locator, Tx1-Tx6 and the essential buttons. Spectrum, Multi Answer and the other commands are in the ☰ menu or in their own windows</source>
@@ -23888,16 +23837,6 @@ Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
         <location filename="../widgets/NbmHostDialogs.cpp" line="216"/>
         <source>Graphics card: %1</source>
         <translation>Grafička kartica: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
-        <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation>FT8 dekoder: superldpc, brza AVX2 inačica</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
-        <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation>FT8 dekoder: superldpc, SSE2 inačica za procesore bez AVX2 (ista dekodiranja, malo sporije)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
@@ -30130,8 +30069,8 @@ Oštećena datoteka sačuvana je kao:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
-        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
-        <translation>Jedan red po FT8 razdoblju: odakle dolazi svako dekodiranje. Tri prolaza WSJT-X 3.3.0-beta8 postoje samo s jednonitnim dekoderom; SD, superldpc, BP+OSD i FT8S samo s višenitnim. «Ostalo» = oporavak drifta, NB2, a7, a8.</translation>
+        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
+        <translation>Jedan red po FT8 razdoblju: odakle dolazi svako dekodiranje. Tri prolaza WSJT-X 3.3.0-beta8 postoje samo s jednonitnim dekoderom; SD, BP+OSD i FT8S samo s višenitnim. «Ostalo» = oporavak drifta, NB2, a7, a8.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -30195,11 +30134,6 @@ Oštećena datoteka sačuvana je kao:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
-        <source>superldpc</source>
-        <translation>superldpc</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>BP+OSD</source>
         <translation>BP+OSD</translation>
     </message>
@@ -30235,12 +30169,8 @@ Oštećena datoteka sačuvana je kao:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="96"/>
-        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
-        <translation>Stupci slijede redoslijed kojim dekoderi nastupaju (1., 2. …): višenitni = BP+OSD (JTDX), zatim superldpc (Decodium) ako BP i OSD ne uspiju, zatim SD (MSHV), zatim FT8S (JTDX, samo u QSO-u). U QSO-u SD i FT8S također prvo brzo pogledaju signal DX-a. Stupci dekodera koji se ne koristi su desno, s «—».</translation>
-    </message>
-    <message>
-        <source>Lines of the sensitive engine («?») are counted in superldpc.</source>
-        <translation>Retci osjetljivog pogona („?”) broje se u superldpc.</translation>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>Stupci slijede redoslijed kojim dekoderi nastupaju (1., 2. …): višenitni = BP+OSD (JTDX), zatim SD (MSHV), zatim FT8S (JTDX, samo u QSO-u). U QSO-u SD i FT8S također prvo brzo pogledaju signal DX-a. Stupci dekodera koji se ne koristi su desno, s «—».</translation>
     </message>
 </context>
 <context>
@@ -37773,8 +37703,8 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
         <translation>ne dira ni zvuk ni dekoder</translation>
     </message>
     <message>
-        <source>superldpc and SD decoder: always on</source>
-        <translation>superldpc i SD dekoder: uvijek uključeni</translation>
+        <source>SD decoder: always on</source>
+        <translation>SD dekoder: uvijek uključen</translation>
     </message>
     <message>
         <source>Receive options</source>
@@ -39562,10 +39492,6 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>Koristi dnevnik drugog programa za već odrađeno: datoteka se samo čita, ništa se ne kopira.</translation>
     </message>
-    <message>
-        <source>Third engine of the late phase. Automatic: off for this session if after 10 periods it finds less than 3% more lines.</source>
-        <translation>Treći engine kasne faze. Automatski: isključuje se za ovu sesiju ako nakon 10 perioda nađe manje od 3% više redaka.</translation>
-    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -39961,12 +39887,12 @@ Promjena se sprema kada pritisnete OK u Postavkama; Odustani ostavlja sve kako j
         <translation>☰ › Dekodiranje</translation>
     </message>
     <message>
-        <source>FT8 multithread final decode and FT4; it pauses by itself when the PC is at its limit</source>
-        <translation>FT8 višenitno završno dekodiranje i FT4; sam se pauzira kada je računalo na granici</translation>
+        <source>FT4; it pauses by itself when the PC is at its limit</source>
+        <translation>FT4; sam se pauzira kada je računalo na granici</translation>
     </message>
     <message>
-        <source>FT8: about 4% more decoder work; FT4: about 45% more.</source>
-        <translation>FT8: oko 4% više rada za dekoder; FT4: oko 45% više.</translation>
+        <source>FT4: about 45% more.</source>
+        <translation>FT4: oko 45% više.</translation>
     </message>
     <message>
         <source>JTDX rc9 front end (experimental)</source>
@@ -40251,22 +40177,6 @@ Promjena se sprema kada pritisnete OK u Postavkama; Odustani ostavlja sve kako j
     <message>
         <source>Turned off, the engine already loaded stays in memory until the restart.</source>
         <translation>Kada se isključi, već učitani pogon ostaje u memoriji do ponovnog pokretanja.</translation>
-    </message>
-    <message>
-        <source>Late phase: Decodium engine</source>
-        <translation>Kasna faza: Decodium pogon</translation>
-    </message>
-    <message>
-        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
-        <translation>Postavke › Napredno; ☰ › Dekodiranje › Decodium engine (SuperLDPC)</translation>
-    </message>
-    <message>
-        <source>every period, only with the late phase on and Windows 10 or later</source>
-        <translation>svako razdoblje, samo s uključenom kasnom fazom i na Windows 10 ili novijem</translation>
-    </message>
-    <message>
-        <source>It never runs on Windows 7.</source>
-        <translation>Na Windows 7 nikad ne radi.</translation>
     </message>
     <message>
         <source>JTDX in parallel (comparison)</source>

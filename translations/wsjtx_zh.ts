@@ -514,18 +514,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: superldpc (extra LDPC pass written by IU8LMC, also in the SSE2 version; separate AVX2 unit, NEON version and fix for CPUs without AVX2 by 9H1SR) and the jt9 program of the late FT8/FT4 phase (commit 94c6f44, run apart in the decodium folder, Qt6, Windows 10 or later).</source>
-        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC 和 Salvatore Raccampo, 9H1SR，GPLv3：superldpc（由 IU8LMC 编写的额外 LDPC 处理，也有 SSE2 版本；独立的 AVX2 单元、NEON 版本以及对无 AVX2 的 CPU 的修复由 9H1SR 完成）以及 FT8/FT4 后期阶段的 jt9 程序（commit 94c6f44，在 decodium 文件夹中单独运行，Qt6，Windows 10 或更高版本）。</translation>
-    </message>
-    <message>
-        <location filename="../widgets/about.cpp"/>
-        <source>Adaptation to NBMODES (AVX2/SSE2 choice, multithreaded decoder hook, AP check, minimal build patch): IC8TEM.</source>
-        <translation>适配 NBMODES（AVX2/SSE2 选择、多线程解码器挂钩、AP 检查、最小构建补丁）：IC8TEM。</translation>
-    </message>
-    <message>
-        <location filename="../widgets/about.cpp"/>
-        <source>LDPC tables checked against ft8_lib by Karlis Goba, YL3JG (MIT).</source>
-        <translation>LDPC 表已与 Karlis Goba, YL3JG 的 ft8_lib（MIT）核对。</translation>
+        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: ideas, rewritten for NBMODES.</source>
+        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC 和 Salvatore Raccampo, 9H1SR，GPLv3：创意，为 NBMODES 重新编写。</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -3358,14 +3348,6 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     <message>
         <source>Used only with the late phase on (Decode menu). Off saves CPU on old PCs</source>
         <translation>仅在开启迟到阶段时使用（解码菜单）。关闭可在旧电脑上节省 CPU</translation>
-    </message>
-    <message>
-        <source>Late phase: Decodium engine</source>
-        <translation>迟到阶段：Decodium 引擎</translation>
-    </message>
-    <message>
-        <source>Used only with the late phase on (Decode menu), on Windows 10 and later. Off saves CPU on old PCs</source>
-        <translation>仅在开启迟到阶段时使用（解码菜单），适用于 Windows 10 及以上。关闭可在旧电脑上节省 CPU</translation>
     </message>
     <message>
         <source>JT65: maximum decodes per period:</source>
@@ -13158,11 +13140,6 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
-        <source>superldpc + OSD (Decodium)</source>
-        <translation>superldpc + OSD（Decodium）</translation>
-    </message>
-    <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
         <source>FT8/FT4/FT2, OSD order 0–3 · always on</source>
         <translation>FT8/FT4/FT2，OSD 阶数 0–3 · 始终开启</translation>
     </message>
@@ -18222,8 +18199,8 @@ Split operation is off: transmission refused</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
-        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
-        <translation>每个 FT8 周期:解码总数,以及其中来自 WSJT-X beta8 三次扫描、SD 解码器和 LDPC(superldpc、BP+OSD)的数量</translation>
+        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (BP+OSD)</source>
+        <translation>每个 FT8 周期:解码总数,以及其中来自 WSJT-X beta8 三次扫描、SD 解码器和 LDPC(BP+OSD)的数量</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11454"/>
@@ -20134,8 +20111,8 @@ Free split: no TX frequency is sent to the rig, tune it by hand (rig dial = TX d
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
-        <source>FT8 multithread/FT4 · retries what the others missed, lines with «?»</source>
-        <translation>FT8 多线程/FT4 · 重试其他解码器漏掉的信号，行带“?”</translation>
+        <source>FT4 · retries what the others missed, lines with «?»</source>
+        <translation>FT4 · 重试其他解码器漏掉的信号，行带“?”</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
@@ -23415,40 +23392,12 @@ Until the file is back, decoding does not start.</source>
         <translation>现为 %1，在 设置 › 电台 中设置（使用变频器的波段上关闭）</translation>
     </message>
     <message>
-        <source>Decodium engine (SuperLDPC)</source>
-        <translation>Decodium 引擎（SuperLDPC）</translation>
-    </message>
-    <message>
         <source>Always</source>
         <translation>始终</translation>
     </message>
     <message>
         <source>Never</source>
         <translation>从不</translation>
-    </message>
-    <message>
-        <source>Always (off in this session: errors)</source>
-        <translation>始终（本次会话已关闭：出错）</translation>
-    </message>
-    <message>
-        <source>Automatic (off in this session: errors)</source>
-        <translation>自动（本次会话已关闭：出错）</translation>
-    </message>
-    <message>
-        <source>Automatic (off in this session: %1% more lines)</source>
-        <translation>自动（本次会话已关闭：行数多 %1%）</translation>
-    </message>
-    <message>
-        <source>Automatic (turns off below %1% more lines)</source>
-        <translation>自动（多出行数低于 %1% 时关闭）</translation>
-    </message>
-    <message>
-        <source>Decodium needs Windows 10 or later.</source>
-        <translation>Decodium 需要 Windows 10 或更高版本。</translation>
-    </message>
-    <message>
-        <source>This package does not contain Decodium.</source>
-        <translation>此软件包不含 Decodium。</translation>
     </message>
     <message>
         <source>For 1024x768 screens: Band Activity at full height with at least 39 lines, on the right RX frequency, DX call and locator, Tx1-Tx6 and the essential buttons. Spectrum, Multi Answer and the other commands are in the ☰ menu or in their own windows</source>
@@ -24764,16 +24713,6 @@ Until the file is back, decoding does not start.</source>
         <location filename="../widgets/NbmHostDialogs.cpp" line="216"/>
         <source>Graphics card: %1</source>
         <translation>显卡：%1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
-        <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation>FT8 解码器：superldpc，快速 AVX2 版本</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
-        <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation>FT8 解码器：superldpc，适用于不支持 AVX2 处理器的 SSE2 版本（解码结果相同，稍慢）</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
@@ -31134,8 +31073,8 @@ The damaged file is kept as:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
-        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
-        <translation>每个 FT8 周期一行:每条解码来自哪里。WSJT-X 3.3.0-beta8 的三次扫描只在单线程解码器中存在;SD、superldpc、BP+OSD 和 FT8S 只在多线程解码器中存在。“其他”= 漂移恢复、NB2、a7、a8。</translation>
+        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
+        <translation>每个 FT8 周期一行:每条解码来自哪里。WSJT-X 3.3.0-beta8 的三次扫描只在单线程解码器中存在;SD、BP+OSD 和 FT8S 只在多线程解码器中存在。“其他”= 漂移恢复、NB2、a7、a8。</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -31199,11 +31138,6 @@ The damaged file is kept as:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
-        <source>superldpc</source>
-        <translation>superldpc</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>BP+OSD</source>
         <translation>BP+OSD</translation>
     </message>
@@ -31239,12 +31173,8 @@ The damaged file is kept as:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="96"/>
-        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
-        <translation>列按解码器介入的顺序排列(1°、2°…):多线程 = BP+OSD(JTDX),BP 和 OSD 失败时再用 superldpc(Decodium),然后 SD(MSHV),然后 FT8S(JTDX,仅在 QSO 中)。在 QSO 中,SD 和 FT8S 还会先快速查看 DX 信号。未使用的解码器的列在右侧,显示「—」。</translation>
-    </message>
-    <message>
-        <source>Lines of the sensitive engine («?») are counted in superldpc.</source>
-        <translation>灵敏引擎的行（“?”）计入 superldpc。</translation>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>列按解码器介入的顺序排列(1°、2°…):多线程 = BP+OSD(JTDX),然后 SD(MSHV),然后 FT8S(JTDX,仅在 QSO 中)。在 QSO 中,SD 和 FT8S 还会先快速查看 DX 信号。未使用的解码器的列在右侧,显示「—」。</translation>
     </message>
 </context>
 <context>
@@ -38768,8 +38698,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>既不改变音频也不影响解码器</translation>
     </message>
     <message>
-        <source>superldpc and SD decoder: always on</source>
-        <translation>superldpc 和 SD 解码器：始终开启</translation>
+        <source>SD decoder: always on</source>
+        <translation>SD 解码器：始终开启</translation>
     </message>
     <message>
         <source>Receive options</source>
@@ -40557,10 +40487,6 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>用另一程序的日志判断是否通联过：文件只读，不复制任何内容。</translation>
     </message>
-    <message>
-        <source>Third engine of the late phase. Automatic: off for this session if after 10 periods it finds less than 3% more lines.</source>
-        <translation>迟到阶段的第三个引擎。自动：若 10 个周期后多找到的行数不足 3%，本次会话内关闭。</translation>
-    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -40956,12 +40882,12 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <translation>☰ › 解码</translation>
     </message>
     <message>
-        <source>FT8 multithread final decode and FT4; it pauses by itself when the PC is at its limit</source>
-        <translation>FT8 多线程最终解码和 FT4；电脑达到极限时会自动暂停</translation>
+        <source>FT4; it pauses by itself when the PC is at its limit</source>
+        <translation>FT4；电脑达到极限时会自动暂停</translation>
     </message>
     <message>
-        <source>FT8: about 4% more decoder work; FT4: about 45% more.</source>
-        <translation>FT8：解码器工作量约增加 4%；FT4：约增加 45%。</translation>
+        <source>FT4: about 45% more.</source>
+        <translation>FT4：约增加 45%。</translation>
     </message>
     <message>
         <source>JTDX rc9 front end (experimental)</source>
@@ -41246,22 +41172,6 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
     <message>
         <source>Turned off, the engine already loaded stays in memory until the restart.</source>
         <translation>关闭后，已加载的引擎仍留在内存中，直到重启。</translation>
-    </message>
-    <message>
-        <source>Late phase: Decodium engine</source>
-        <translation>后期阶段：Decodium 引擎</translation>
-    </message>
-    <message>
-        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
-        <translation>设置 › 高级设置；☰ › 解码 › Decodium engine (SuperLDPC)</translation>
-    </message>
-    <message>
-        <source>every period, only with the late phase on and Windows 10 or later</source>
-        <translation>每个周期，仅在后期阶段开启且系统为 Windows 10 或更新版本时</translation>
-    </message>
-    <message>
-        <source>It never runs on Windows 7.</source>
-        <translation>在 Windows 7 上从不运行。</translation>
     </message>
     <message>
         <source>JTDX in parallel (comparison)</source>

@@ -39,7 +39,6 @@
 #include <cstring>
 #endif
 
-extern "C" int nbm_sldpc_avx2_c ();
 
 namespace nbm
 {
@@ -151,7 +150,6 @@ namespace nbm
     h.ramMB = totalRamMB ();
     h.cpu = cpuBrand ();
     h.cores = QThread::idealThreadCount ();
-    h.avx2 = nbm_sldpc_avx2_c () != 0;
     h.os = QSysInfo::prettyProductName ();
     h.kernel = QSysInfo::kernelType () + ' ' + QSysInfo::kernelVersion ();
     QStringList s;
@@ -227,9 +225,7 @@ namespace nbm
     }
     found << h.screens.split ('\n');
     QStringList set;
-    set << (h.avx2 ? QObject::tr ("FT8 decoder: superldpc, fast AVX2 build")
-                   : QObject::tr ("FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)"))
-        << (autoFt8Threads () > 0
+    set << (autoFt8Threads () > 0
             ? QObject::tr ("Multithread FT8 decoder: %1 of %2 threads, to avoid using too much memory").arg (autoFt8Threads ()).arg (h.cores)
             : QObject::tr ("Multithread FT8 decoder: all %1 available threads").arg (h.cores))
         << QObject::tr ("Memory: audio buffers allocated only when needed; chat, aircraft and satellites loaded only when you open their window")

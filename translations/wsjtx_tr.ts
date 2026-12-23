@@ -483,18 +483,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: superldpc (extra LDPC pass written by IU8LMC, also in the SSE2 version; separate AVX2 unit, NEON version and fix for CPUs without AVX2 by 9H1SR) and the jt9 program of the late FT8/FT4 phase (commit 94c6f44, run apart in the decodium folder, Qt6, Windows 10 or later).</source>
-        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC ve Salvatore Raccampo, 9H1SR, GPLv3: superldpc (IU8LMC'nin yazdığı ek LDPC geçişi, SSE2 sürümünde de; ayrı AVX2 birimi, NEON sürümü ve AVX2'siz CPU'lar için düzeltme 9H1SR'den) ve geç FT8/FT4 aşamasının jt9 programı (commit 94c6f44, decodium klasöründe ayrı çalışır, Qt6, Windows 10 veya üstü).</translation>
-    </message>
-    <message>
-        <location filename="../widgets/about.cpp"/>
-        <source>Adaptation to NBMODES (AVX2/SSE2 choice, multithreaded decoder hook, AP check, minimal build patch): IC8TEM.</source>
-        <translation>NBMODES'e uyarlama (AVX2/SSE2 seçimi, çoklu iş parçacıklı çözücü bağlantısı, AP kontrolü, asgari derleme yaması): IC8TEM.</translation>
-    </message>
-    <message>
-        <location filename="../widgets/about.cpp"/>
-        <source>LDPC tables checked against ft8_lib by Karlis Goba, YL3JG (MIT).</source>
-        <translation>LDPC tabloları Karlis Goba, YL3JG'nin ft8_lib'ine (MIT) göre kontrol edildi.</translation>
+        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: ideas, rewritten for NBMODES.</source>
+        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC ve Salvatore Raccampo, 9H1SR, GPLv3: fikirler, NBMODES için yeniden yazıldı.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -3339,14 +3329,6 @@ Asla yayın sırasında, bir CAT hatası veya çökme sonrasında, ya da NBMODES
     <message>
         <source>Used only with the late phase on (Decode menu). Off saves CPU on old PCs</source>
         <translation>Yalnızca geç aşama açıkken kullanılır (Kod Çöz menüsü). Kapalıyken eski PC&apos;lerde CPU tasarrufu sağlar</translation>
-    </message>
-    <message>
-        <source>Late phase: Decodium engine</source>
-        <translation>Geç aşama: Decodium motoru</translation>
-    </message>
-    <message>
-        <source>Used only with the late phase on (Decode menu), on Windows 10 and later. Off saves CPU on old PCs</source>
-        <translation>Yalnızca geç aşama açıkken kullanılır (Kod Çöz menüsü), Windows 10 ve sonrasında. Kapalıyken eski PC&apos;lerde CPU tasarrufu sağlar</translation>
     </message>
     <message>
         <source>JT65: maximum decodes per period:</source>
@@ -15077,11 +15059,6 @@ Antenninizi kontrol edin</translation>
         <translation>sesli uyarılar</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3116"/>
-        <source>superldpc + OSD (Decodium)</source>
-        <translation>superldpc + OSD (Decodium)</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3147"/>
         <source>✓ on · ☐ off · ▮ CPU load: lightest at the top, heaviest at the bottom</source>
         <translation>✓ açık · ☐ kapalı · ▮ CPU yükü: en hafif üstte, en ağır altta</translation>
@@ -17249,8 +17226,8 @@ Split çalışma kapalı: gönderim reddedildi</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3963"/>
-        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (superldpc, BP+OSD)</source>
-        <translation>Her FT8 periyodu için: toplam kod çözümü ve bunların kaçının WSJT-X beta8&apos;in üç geçişinden, SD kod çözücüden ve LDPC&apos;den (superldpc, BP+OSD) geldiği</translation>
+        <source>For each FT8 period: total decodes and how many came from the three WSJT-X beta8 passes, the SD decoder and LDPC (BP+OSD)</source>
+        <translation>Her FT8 periyodu için: toplam kod çözümü ve bunların kaçının WSJT-X beta8&apos;in üç geçişinden, SD kod çözücüden ve LDPC&apos;den (BP+OSD) geldiği</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="11454"/>
@@ -19186,8 +19163,8 @@ Serbest split: telsize TX frekansı gönderilmez, onu elle ayarlayın (telsiz ka
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
-        <source>FT8 multithread/FT4 · retries what the others missed, lines with «?»</source>
-        <translation>FT8 çoklu iş parçacığı/FT4 · diğerlerinin kaçırdığını yeniden dener, “?” ile satırlar</translation>
+        <source>FT4 · retries what the others missed, lines with «?»</source>
+        <translation>FT4 · diğerlerinin kaçırdığını yeniden dener, “?” ile satırlar</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
@@ -22467,40 +22444,12 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <translation>Şu an %1, Ayarlar › Telsiz&apos;den ayarlanır (transverterli bantlarda kapalı)</translation>
     </message>
     <message>
-        <source>Decodium engine (SuperLDPC)</source>
-        <translation>Decodium motoru (SuperLDPC)</translation>
-    </message>
-    <message>
         <source>Always</source>
         <translation>Her zaman</translation>
     </message>
     <message>
         <source>Never</source>
         <translation>Asla</translation>
-    </message>
-    <message>
-        <source>Always (off in this session: errors)</source>
-        <translation>Her zaman (bu oturumda kapalı: hatalar)</translation>
-    </message>
-    <message>
-        <source>Automatic (off in this session: errors)</source>
-        <translation>Otomatik (bu oturumda kapalı: hatalar)</translation>
-    </message>
-    <message>
-        <source>Automatic (off in this session: %1% more lines)</source>
-        <translation>Otomatik (bu oturumda kapalı: yüzde %1 daha fazla satır)</translation>
-    </message>
-    <message>
-        <source>Automatic (turns off below %1% more lines)</source>
-        <translation>Otomatik (yüzde %1&apos;den az fazla satır varsa kapanır)</translation>
-    </message>
-    <message>
-        <source>Decodium needs Windows 10 or later.</source>
-        <translation>Decodium için Windows 10 veya sonrası gerekir.</translation>
-    </message>
-    <message>
-        <source>This package does not contain Decodium.</source>
-        <translation>Bu pakette Decodium yok.</translation>
     </message>
     <message>
         <source>For 1024x768 screens: Band Activity at full height with at least 39 lines, on the right RX frequency, DX call and locator, Tx1-Tx6 and the essential buttons. Spectrum, Multi Answer and the other commands are in the ☰ menu or in their own windows</source>
@@ -23879,16 +23828,6 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <location filename="../widgets/NbmHostDialogs.cpp" line="216"/>
         <source>Graphics card: %1</source>
         <translation>Ekran kartı: %1</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="220"/>
-        <source>FT8 decoder: superldpc, fast AVX2 build</source>
-        <translation>FT8 çözücü: superldpc, hızlı AVX2 sürümü</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmHostDialogs.cpp" line="221"/>
-        <source>FT8 decoder: superldpc, SSE2 build for processors without AVX2 (same decodes, a little slower)</source>
-        <translation>FT8 çözücü: superldpc, AVX2&apos;siz işlemciler için SSE2 sürümü (aynı çözümlemeler, biraz daha yavaş)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHostDialogs.cpp" line="223"/>
@@ -30108,8 +30047,8 @@ Bozuk dosya şu adla saklandı:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="90"/>
-        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, superldpc, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
-        <translation>Her FT8 periyodu için bir satır: her kod çözümünün nereden geldiği. WSJT-X 3.3.0-beta8&apos;in üç geçişi yalnızca tek iş parçacıklı kod çözücüde vardır; SD, superldpc, BP+OSD ve FT8S yalnızca çok iş parçacıklıda. «Diğer» = kayma kurtarma, NB2, a7, a8.</translation>
+        <source>One row per FT8 period: where each decode came from. The three WSJT-X 3.3.0-beta8 passes exist only with the single-thread decoder; SD, BP+OSD and FT8S only with the multithreaded decoder. «Other» = drift recovery, NB2, a7, a8.</source>
+        <translation>Her FT8 periyodu için bir satır: her kod çözümünün nereden geldiği. WSJT-X 3.3.0-beta8&apos;in üç geçişi yalnızca tek iş parçacıklı kod çözücüde vardır; SD, BP+OSD ve FT8S yalnızca çok iş parçacıklıda. «Diğer» = kayma kurtarma, NB2, a7, a8.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="104"/>
@@ -30173,11 +30112,6 @@ Bozuk dosya şu adla saklandı:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
-        <source>superldpc</source>
-        <translation>superldpc</translation>
-    </message>
-    <message>
-        <location filename="../widgets/NbmDecoderBench.cpp" line="106"/>
         <source>BP+OSD</source>
         <translation>BP+OSD</translation>
     </message>
@@ -30213,12 +30147,8 @@ Bozuk dosya şu adla saklandı:
     </message>
     <message>
         <location filename="../widgets/NbmDecoderBench.cpp" line="96"/>
-        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then superldpc (Decodium) when BP and OSD fail, then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
-        <translation>Sütunlar kod çözücülerin devreye girme sırasını izler (1., 2. …): çok iş parçacıklı = BP+OSD (JTDX), BP ve OSD başarısız olursa superldpc (Decodium), sonra SD (MSHV), sonra FT8S (JTDX, yalnızca QSO&apos;da). QSO&apos;da SD ve FT8S ayrıca DX sinyaline önce hızlıca bakar. Kullanılmayan kod çözücünün sütunları sağda, «—» ile.</translation>
-    </message>
-    <message>
-        <source>Lines of the sensitive engine («?») are counted in superldpc.</source>
-        <translation>Hassas motorun satırları (“?”) superldpc içinde sayılır.</translation>
+        <source>Columns follow the order in which the decoders step in (1°, 2°…): multithread = BP+OSD (JTDX), then SD (MSHV), then FT8S (JTDX, only in a QSO). In a QSO, SD and FT8S also take a quick first look at the DX signal. Columns of the decoder not in use are on the right, with «—».</source>
+        <translation>Sütunlar kod çözücülerin devreye girme sırasını izler (1., 2. …): çok iş parçacıklı = BP+OSD (JTDX), sonra SD (MSHV), sonra FT8S (JTDX, yalnızca QSO&apos;da). QSO&apos;da SD ve FT8S ayrıca DX sinyaline önce hızlıca bakar. Kullanılmayan kod çözücünün sütunları sağda, «—» ile.</translation>
     </message>
 </context>
 <context>
@@ -37743,8 +37673,8 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <translation>ne sese ne çözücüye dokunur</translation>
     </message>
     <message>
-        <source>superldpc and SD decoder: always on</source>
-        <translation>superldpc ve SD çözücü: her zaman açık</translation>
+        <source>SD decoder: always on</source>
+        <translation>SD çözücü: her zaman açık</translation>
     </message>
     <message>
         <source>Receive options</source>
@@ -39532,10 +39462,6 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>Daha önce çalışılanlar için başka bir programın logunu kullanır: dosya yalnızca okunur, hiçbir şey kopyalanmaz.</translation>
     </message>
-    <message>
-        <source>Third engine of the late phase. Automatic: off for this session if after 10 periods it finds less than 3% more lines.</source>
-        <translation>Geç aşamanın üçüncü motoru. Otomatik: 10 periyottan sonra yüzde 3&apos;ten az fazla satır bulursa bu oturumda kapanır.</translation>
-    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -39931,12 +39857,12 @@ Değişiklik Ayarlar'da Tamam'a bastığınızda kaydedilir; İptal her şeyi ol
         <translation>☰ › Kod Çöz</translation>
     </message>
     <message>
-        <source>FT8 multithread final decode and FT4; it pauses by itself when the PC is at its limit</source>
-        <translation>FT8 çoklu iş parçacıklı son çözme ve FT4; PC sınırındayken kendiliğinden durur</translation>
+        <source>FT4; it pauses by itself when the PC is at its limit</source>
+        <translation>FT4; PC sınırındayken kendiliğinden durur</translation>
     </message>
     <message>
-        <source>FT8: about 4% more decoder work; FT4: about 45% more.</source>
-        <translation>FT8: çözücü için yaklaşık 4% daha fazla iş; FT4: yaklaşık 45% daha fazla.</translation>
+        <source>FT4: about 45% more.</source>
+        <translation>FT4: yaklaşık 45% daha fazla.</translation>
     </message>
     <message>
         <source>JTDX rc9 front end (experimental)</source>
@@ -40221,22 +40147,6 @@ Değişiklik Ayarlar'da Tamam'a bastığınızda kaydedilir; İptal her şeyi ol
     <message>
         <source>Turned off, the engine already loaded stays in memory until the restart.</source>
         <translation>Kapatılınca, zaten yüklenmiş motor yeniden başlatmaya kadar bellekte kalır.</translation>
-    </message>
-    <message>
-        <source>Late phase: Decodium engine</source>
-        <translation>Geç aşama: Decodium motoru</translation>
-    </message>
-    <message>
-        <source>Settings › Advanced; ☰ › Decoding › Decodium engine (SuperLDPC)</source>
-        <translation>Ayarlar › Gelişmiş; ☰ › Kod Çöz › Decodium engine (SuperLDPC)</translation>
-    </message>
-    <message>
-        <source>every period, only with the late phase on and Windows 10 or later</source>
-        <translation>her periyotta, yalnızca geç aşama açıkken ve Windows 10 veya sonrasında</translation>
-    </message>
-    <message>
-        <source>It never runs on Windows 7.</source>
-        <translation>Windows 7'de hiç çalışmaz.</translation>
     </message>
     <message>
         <source>JTDX in parallel (comparison)</source>
