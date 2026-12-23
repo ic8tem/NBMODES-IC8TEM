@@ -37986,49 +37986,6 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
     </message>
 </context>
 <context>
-    <name>NbmNews</name>
-    <message>
-        <source>Simpler window: a single ☰ menu, profile and Mode/Band drop-downs in the blue bar, JTDX view in columns.</source>
-        <translation>Daha basit pencere: tek bir ☰ menüsü, mavi çubukta profil ve Mod/Bant açılır listeleri, sütunlu JTDX görünümü.</translation>
-    </message>
-    <message>
-        <source>0-3000 Hz spectrum by default on new installations, but decoding always reaches at least 4000 Hz, also with the MSHV decoders.</source>
-        <translation>Yeni kurulumlarda varsayılan olarak 0-3000 Hz spektrum, ancak çözme MSHV çözücüleriyle de her zaman en az 4000 Hz'e ulaşır.</translation>
-    </message>
-    <message>
-        <source>TX on the same frequency as the DX: now allowed (box on for everybody, can be turned off in Settings). With W&amp;P+ Hunt and Multi Answer the stop stays.</source>
-        <translation>DX ile aynı frekansta TX: artık izinli (kutu herkes için açık, Ayarlar'dan kapatılabilir). W&amp;P+ Hunt ve Multi Answer ile durdurma sürer.</translation>
-    </message>
-    <message>
-        <source>No more freezes with the radio: stuck CAT detected with a warning after 45 s, TCI (ExpertSDR, SunSDR) reconnecting by itself, program closing without waits.</source>
-        <translation>Telsizle artık donma yok: takılan CAT 45 s sonra uyarıyla algılanır, TCI (ExpertSDR, SunSDR) kendiliğinden yeniden bağlanır, program beklemeden kapanır.</translation>
-    </message>
-    <message>
-        <source>If NBMODES does not respond for 60 s a warning appears with the support zip ready. The program never closes by itself.</source>
-        <translation>NBMODES 60 s yanıt vermezse hazır destek zip'iyle birlikte bir uyarı çıkar. Program kendiliğinden asla kapanmaz.</translation>
-    </message>
-    <message>
-        <source>A second NBMODES on the same radio starts in listen-only mode: no conflicts and no transmission.</source>
-        <translation>Aynı telsizdeki ikinci bir NBMODES yalnızca dinleme modunda başlar: çakışma yok, yayın yok.</translation>
-    </message>
-    <message>
-        <source>Less RAM: about 80 MB less, panel history at 2000 lines on 4 GB PCs and in the 32-bit version, GPU waterfall moved to the CPU if the driver leaks memory.</source>
-        <translation>Daha az RAM: yaklaşık 80 MB daha az, 4 GB'lık bilgisayarlarda ve 32 bit sürümde panel geçmişi 2000 satır, sürücü bellek sızdırırsa GPU şelalesi CPU'ya alınır.</translation>
-    </message>
-    <message>
-        <source>Fast CALL3: the callsign list loads in under half a second instead of 7 and is saved every hour. Late &quot;(L)&quot; decodes from two open NBMODES no longer mix.</source>
-        <translation>Hızlı CALL3: çağrı işareti listesi 7 yerine yarım saniyeden kısa sürede yüklenir ve her saat kaydedilir. Açık iki NBMODES'un geç “(L)” çözmeleri artık karışmaz.</translation>
-    </message>
-    <message>
-        <source>Better JTDX import: light and dark colours, Wanted lists, sound alerts and filters.</source>
-        <translation>Daha iyi JTDX içe aktarma: açık ve koyu renkler, Wanted listeleri, sesli uyarılar ve filtreler.</translation>
-    </message>
-    <message>
-        <source>Updated manual in Italian, English and 19 more languages.</source>
-        <translation>İtalyanca, İngilizce ve 19 dilde daha güncellenmiş kılavuz.</translation>
-    </message>
-</context>
-<context>
     <name>nbm::TciServerParamsEditor</name>
     <message>
         <source>If the server is on, it restarts by itself with the new parameters. Transmission and TX audio from the other programs stay blocked.</source>

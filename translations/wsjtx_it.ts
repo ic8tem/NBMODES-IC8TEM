@@ -42295,44 +42295,44 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
 <context>
     <name>NbmNews</name>
     <message>
-        <source>Simpler window: a single ☰ menu, profile and Mode/Band drop-downs in the blue bar, JTDX view in columns.</source>
-        <translation>Finestra più semplice: un solo menu ☰, il profilo e le tendine Modo/Banda nella barra blu, vista JTDX a colonne.</translation>
+        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
+        <translation>Satelliti: QO-100 è una banda come le altre, in full duplex se la radio lo permette. Nuova banda RS-44 in FT4 con il Doppler automatico (CE3SX).</translation>
     </message>
     <message>
-        <source>0-3000 Hz spectrum by default on new installations, but decoding always reaches at least 4000 Hz, also with the MSHV decoders.</source>
-        <translation>Spettro 0-3000 Hz di serie sulle installazioni nuove, ma la decodifica arriva sempre almeno a 4000 Hz, anche con i decoder MSHV.</translation>
+        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
+        <translation>Due tipi di profilo: quelli leggeri, come prima, e quelli completi, che cambiano anche radio, audio e tutte le impostazioni (IZ5MMT, IU1MJS, IT9RWB).</translation>
     </message>
     <message>
-        <source>TX on the same frequency as the DX: now allowed (box on for everybody, can be turned off in Settings). With W&amp;P+ Hunt and Multi Answer the stop stays.</source>
-        <translation>TX sulla stessa frequenza del DX: ora è permessa (casella accesa per tutti, si spegne nelle Impostazioni). Con Caccia W&amp;P+ e Multi Answer lo stop resta.</translation>
+        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
+        <translation>Cambio di stazione al volo in FT8: il tuo clic va in aria subito, senza il limite dei 4,5 secondi. Con la Multi Answer accesa la stazione che clicchi viene prima (IU1DOF).</translation>
     </message>
     <message>
-        <source>No more freezes with the radio: stuck CAT detected with a warning after 45 s, TCI (ExpertSDR, SunSDR) reconnecting by itself, program closing without waits.</source>
-        <translation>Niente più blocchi con la radio: CAT fermo riconosciuto con un avviso dopo 45 s, TCI (ExpertSDR, SunSDR) che si riconnette da solo, chiusura del programma senza attese.</translation>
+        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
+        <translation>Log: i QSO della Multi Answer si possono salvare senza la finestra Log QSO, anche in un file ADIF a parte (DK5EW). NBMODES può leggere il log di un altro programma per sapere chi hai già lavorato (IW1DQS).</translation>
     </message>
     <message>
-        <source>If NBMODES does not respond for 60 s a warning appears with the support zip ready. The program never closes by itself.</source>
-        <translation>Se NBMODES non risponde per 60 s compare un avviso con lo zip pronto per l&apos;assistenza. Il programma non si chiude mai da solo.</translation>
+        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
+        <translation>Radio o audio che non rispondono: il Monitor si accende lo stesso, la scheda audio riparte da sola e gli avvisi si vedono in ogni vista (IK0NHT).</translation>
     </message>
     <message>
-        <source>A second NBMODES on the same radio starts in listen-only mode: no conflicts and no transmission.</source>
-        <translation>Un secondo NBMODES sulla stessa radio parte in solo ascolto: niente conflitti e niente trasmissione.</translation>
+        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
+        <translation>In ogni vista: pulsante Pulisci DX, Tx1 saltato che resta saltato, righe RX e TX della cascata come le vuoi tu (CE3SX). F1 apre il manuale di NBMODES, con la ricerca nel testo.</translation>
     </message>
     <message>
-        <source>Less RAM: about 80 MB less, panel history at 2000 lines on 4 GB PCs and in the 32-bit version, GPU waterfall moved to the CPU if the driver leaks memory.</source>
-        <translation>Meno RAM: circa 80 MB in meno, storico dei pannelli a 2000 righe sui PC da 4 GB e nella versione a 32 bit, cascata su GPU spostata sul processore se il driver perde memoria.</translation>
+        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
+        <translation>SDRplay, ExtIO e IC-7610 anche per MAP65 e QMAP. Q65: rapporti in dB corretti e ascolto in più finestre strette insieme (DK5EW).</translation>
     </message>
     <message>
-        <source>Fast CALL3: the callsign list loads in under half a second instead of 7 and is saved every hour. Late &quot;(L)&quot; decodes from two open NBMODES no longer mix.</source>
-        <translation>CALL3 veloce: l&apos;elenco dei nominativi si carica in meno di mezzo secondo invece di 7 e si salva ogni ora. Le decodifiche tardive «(L)» di due NBMODES aperti non si mescolano più.</translation>
+        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
+        <translation>Mac: corrette le cause che abbiamo trovato delle chiusure improvvise di NBMODES (DV6YDG, IK0LYL). Se succede ancora, mandaci il rapporto di macOS.</translation>
     </message>
     <message>
-        <source>Better JTDX import: light and dark colours, Wanted lists, sound alerts and filters.</source>
-        <translation>Import da JTDX migliorato: colori chiari e scuri, Ricercati, avvisi sonori e filtri.</translation>
+        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
+        <translation>Più leggero: i decoder MSHV usano circa il 30% di CPU in meno con le stesse decodifiche, e Decodium parte solo quando serve.</translation>
     </message>
     <message>
-        <source>Updated manual in Italian, English and 19 more languages.</source>
-        <translation>Manuale aggiornato in italiano, inglese e altre 19 lingue.</translation>
+        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
+        <translation>I WAV salvati ora si cancellano davvero dopo 7 giorni. Per tenerli: ☰ › File › Salva › Conserva i WAV salvati › Per sempre.</translation>
     </message>
 </context>
 <context>

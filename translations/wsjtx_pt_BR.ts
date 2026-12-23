@@ -38039,49 +38039,6 @@ Meu sufixo = %O   Sufixo dele = %H   Numeral separador + meu sufixo = %SO   Nume
     </message>
 </context>
 <context>
-    <name>NbmNews</name>
-    <message>
-        <source>Simpler window: a single ☰ menu, profile and Mode/Band drop-downs in the blue bar, JTDX view in columns.</source>
-        <translation>Janela mais simples: um único menu ☰, perfil e listas Modo/Banda na barra azul, vista JTDX em colunas.</translation>
-    </message>
-    <message>
-        <source>0-3000 Hz spectrum by default on new installations, but decoding always reaches at least 4000 Hz, also with the MSHV decoders.</source>
-        <translation>Espectro de 0-3000 Hz por padrão nas instalações novas, mas a decodificação sempre chega a pelo menos 4000 Hz, também com os decodificadores MSHV.</translation>
-    </message>
-    <message>
-        <source>TX on the same frequency as the DX: now allowed (box on for everybody, can be turned off in Settings). With W&amp;P+ Hunt and Multi Answer the stop stays.</source>
-        <translation>TX na mesma frequência do DX: agora permitido (caixa ativada para todos, pode ser desligada em Configurações). Com W&amp;P+ Hunt e Multi Answer a parada continua.</translation>
-    </message>
-    <message>
-        <source>No more freezes with the radio: stuck CAT detected with a warning after 45 s, TCI (ExpertSDR, SunSDR) reconnecting by itself, program closing without waits.</source>
-        <translation>Chega de travamentos com o rádio: CAT travado detectado com um aviso após 45 s, TCI (ExpertSDR, SunSDR) que se reconecta sozinho, programa que fecha sem esperas.</translation>
-    </message>
-    <message>
-        <source>If NBMODES does not respond for 60 s a warning appears with the support zip ready. The program never closes by itself.</source>
-        <translation>Se o NBMODES não responder por 60 s, aparece um aviso com o zip de suporte pronto. O programa nunca fecha sozinho.</translation>
-    </message>
-    <message>
-        <source>A second NBMODES on the same radio starts in listen-only mode: no conflicts and no transmission.</source>
-        <translation>Um segundo NBMODES no mesmo rádio inicia em modo somente escuta: sem conflitos e sem transmissão.</translation>
-    </message>
-    <message>
-        <source>Less RAM: about 80 MB less, panel history at 2000 lines on 4 GB PCs and in the 32-bit version, GPU waterfall moved to the CPU if the driver leaks memory.</source>
-        <translation>Menos RAM: cerca de 80 MB a menos, histórico dos painéis em 2000 linhas em PCs de 4 GB e na versão de 32 bits, cascata de GPU passada para a CPU se o driver vazar memória.</translation>
-    </message>
-    <message>
-        <source>Fast CALL3: the callsign list loads in under half a second instead of 7 and is saved every hour. Late &quot;(L)&quot; decodes from two open NBMODES no longer mix.</source>
-        <translation>CALL3 rápido: a lista de indicativos carrega em menos de meio segundo em vez de 7 e é salva a cada hora. As decodificações tardias “(L)” de dois NBMODES abertos não se misturam mais.</translation>
-    </message>
-    <message>
-        <source>Better JTDX import: light and dark colours, Wanted lists, sound alerts and filters.</source>
-        <translation>Melhor importação do JTDX: cores claras e escuras, listas Wanted, alertas sonoros e filtros.</translation>
-    </message>
-    <message>
-        <source>Updated manual in Italian, English and 19 more languages.</source>
-        <translation>Manual atualizado em italiano, inglês e mais 19 idiomas.</translation>
-    </message>
-</context>
-<context>
     <name>nbm::TciServerParamsEditor</name>
     <message>
         <source>If the server is on, it restarts by itself with the new parameters. Transmission and TX audio from the other programs stay blocked.</source>

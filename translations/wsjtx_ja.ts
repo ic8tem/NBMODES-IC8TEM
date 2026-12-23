@@ -39152,49 +39152,6 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     </message>
 </context>
 <context>
-    <name>NbmNews</name>
-    <message>
-        <source>Simpler window: a single ☰ menu, profile and Mode/Band drop-downs in the blue bar, JTDX view in columns.</source>
-        <translation>よりシンプルなウィンドウ：☰ メニュー 1 つ、青いバーにプロファイルとモード/バンドのドロップダウン、JTDX ビューは列表示。</translation>
-    </message>
-    <message>
-        <source>0-3000 Hz spectrum by default on new installations, but decoding always reaches at least 4000 Hz, also with the MSHV decoders.</source>
-        <translation>新規インストールではスペクトルは既定で 0-3000 Hz ですが、デコードは MSHV デコーダでも常に少なくとも 4000 Hz まで届きます。</translation>
-    </message>
-    <message>
-        <source>TX on the same frequency as the DX: now allowed (box on for everybody, can be turned off in Settings). With W&amp;P+ Hunt and Multi Answer the stop stays.</source>
-        <translation>DX と同じ周波数での送信：許可されるようになりました（チェックは全員オン、設定でオフにできます）。W&amp;P+ Hunt と Multi Answer では停止は維持されます。</translation>
-    </message>
-    <message>
-        <source>No more freezes with the radio: stuck CAT detected with a warning after 45 s, TCI (ExpertSDR, SunSDR) reconnecting by itself, program closing without waits.</source>
-        <translation>無線機でのフリーズはなくなりました：固まった CAT は 45 s 後に警告で検出、TCI（ExpertSDR、SunSDR）は自動で再接続、プログラムは待たずに終了します。</translation>
-    </message>
-    <message>
-        <source>If NBMODES does not respond for 60 s a warning appears with the support zip ready. The program never closes by itself.</source>
-        <translation>NBMODES が 60 s 応答しないと、サポート用 ZIP を用意した警告が表示されます。プログラムが勝手に終了することはありません。</translation>
-    </message>
-    <message>
-        <source>A second NBMODES on the same radio starts in listen-only mode: no conflicts and no transmission.</source>
-        <translation>同じ無線機で 2 つ目の NBMODES は受信専用モードで起動します：競合も送信もありません。</translation>
-    </message>
-    <message>
-        <source>Less RAM: about 80 MB less, panel history at 2000 lines on 4 GB PCs and in the 32-bit version, GPU waterfall moved to the CPU if the driver leaks memory.</source>
-        <translation>RAM を削減：約 80 MB 減、4 GB の PC と 32 ビット版ではパネル履歴を 2000 行に、ドライバがメモリリークする場合は GPU ウォーターフォールを CPU に切り替えます。</translation>
-    </message>
-    <message>
-        <source>Fast CALL3: the callsign list loads in under half a second instead of 7 and is saved every hour. Late &quot;(L)&quot; decodes from two open NBMODES no longer mix.</source>
-        <translation>高速 CALL3：コールサイン一覧は 7 秒ではなく 0.5 秒未満で読み込まれ、1 時間ごとに保存されます。開いている 2 つの NBMODES の遅延「(L)」デコードは混ざらなくなりました。</translation>
-    </message>
-    <message>
-        <source>Better JTDX import: light and dark colours, Wanted lists, sound alerts and filters.</source>
-        <translation>JTDX インポートの改善：明るい色と暗い色、Wanted リスト、サウンドアラート、フィルタ。</translation>
-    </message>
-    <message>
-        <source>Updated manual in Italian, English and 19 more languages.</source>
-        <translation>マニュアルを更新：イタリア語、英語、さらに 19 言語。</translation>
-    </message>
-</context>
-<context>
     <name>nbm::TciServerParamsEditor</name>
     <message>
         <source>If the server is on, it restarts by itself with the new parameters. Transmission and TX audio from the other programs stay blocked.</source>

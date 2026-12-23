@@ -131,26 +131,26 @@ private Q_SLOTS:
   {
     using namespace nbm::news;
     Start const normal {false, false, false};
-    QCOMPARE (newsVersion (), QStringLiteral ("1.11.0"));
-    QVERIFY (shouldShow (QString {}, "1.11.0", normal));                 // mai vista: si mostra
-    QVERIFY (!shouldShow ("1.11.0", "1.11.0", normal));                  // gia' vista: basta
-    QVERIFY (!shouldShow (" 1.11.0 ", "1.11.0", normal));
-    QVERIFY (shouldShow ("1.10.0", "1.11.0", normal));                   // vista con la versione di prima
-    QVERIFY (shouldShow (QString {}, "1.11.0-v491", normal));            // stessi X.Y: build di prova
-    QVERIFY (shouldShow ("1.11.0", "1.11.1", normal));                   // correttiva: una volta anche lei
-    QVERIFY (!shouldShow (QString {}, "1.12.0", normal));                // testi vecchi: mai spacciati per nuovi
+    QCOMPARE (newsVersion (), QStringLiteral ("1.13.0"));
+    QVERIFY (shouldShow (QString {}, "1.13.0", normal));                 // mai vista: si mostra
+    QVERIFY (!shouldShow ("1.13.0", "1.13.0", normal));                  // gia' vista: basta
+    QVERIFY (!shouldShow (" 1.13.0 ", "1.13.0", normal));
+    QVERIFY (shouldShow ("1.12.0", "1.13.0", normal));                   // vista con la versione di prima
+    QVERIFY (shouldShow (QString {}, "1.13.0-v491", normal));            // stessi X.Y: build di prova
+    QVERIFY (shouldShow ("1.13.0", "1.13.1", normal));                   // correttiva: una volta anche lei
+    QVERIFY (!shouldShow (QString {}, "1.14.0", normal));                // testi vecchi: mai spacciati per nuovi
     QVERIFY (!shouldShow (QString {}, QString {}, normal));
-    QVERIFY (!shouldShow (QString {}, "1.11.0", {true, false, false}));  // --test-mode delle prove automatiche
-    QVERIFY (!shouldShow (QString {}, "1.11.0", {false, true, false}));  // --force-setup
-    QVERIFY (!shouldShow (QString {}, "1.11.0", {false, false, true}));  // con la finestra del primo avvio: dopo
-    QCOMPARE (majorMinor ("1.11.0"), QStringLiteral ("1.11"));
+    QVERIFY (!shouldShow (QString {}, "1.13.0", {true, false, false}));  // --test-mode delle prove automatiche
+    QVERIFY (!shouldShow (QString {}, "1.13.0", {false, true, false}));  // --force-setup
+    QVERIFY (!shouldShow (QString {}, "1.13.0", {false, false, true}));  // con la finestra del primo avvio: dopo
+    QCOMPARE (majorMinor ("1.13.0"), QStringLiteral ("1.13"));
     QCOMPARE (majorMinor ("x"), QString {});
     QVERIFY (!seenForVersionKey ().contains (QLatin1Char {'/'}));         // non un sottogruppo di [MultiSettings]
     auto const list = items ();
     QCOMPARE (list.size (), 10);
     for (auto const& t : list) QVERIFY (!t.trimmed ().isEmpty ());
-    QVERIFY (text ().startsWith (QStringLiteral ("1. Simpler window")));
-    QVERIFY (text ().contains (QStringLiteral ("\n10. Updated manual")));
+    QVERIFY (text ().startsWith (QStringLiteral ("1. Satellites")));
+    QVERIFY (text ().contains (QStringLiteral ("\n10. Saved WAV files")));
     QVERIFY (!text ().contains (QLatin1Char {'<'}));                      // testo semplice, niente HTML
   }
 
