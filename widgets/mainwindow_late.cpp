@@ -309,9 +309,8 @@ void MainWindow::nbmLateFinished ()
 
 // righe di una fonte della fase tardiva (decoder della beta8 a una passata o FT8 di MSHV), nel formato del decoder
 // rende le righe trovate solo da questa fonte (mostrate o nascoste dai filtri), -1 se il lotto e' scartato
-int MainWindow::nbmLateIngest (QString const& utc, QStringList const& sourceLines, QString const& src, qint64 ms)
+int MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, QString const& src, qint64 ms)
 {
-  auto const rawLines = nbm::late::withMidnightUtc (sourceLines, utc);   // voce 753
   auto const sourceDone = [&] (QString const& quiet) {   // voce 522: esito nella riga del periodo dopo
       auto const line = m_nbmLatePeriodLine.done (utc, src, quiet);
       if (!line.isEmpty ()) LOG_INFO (line.toStdString ());

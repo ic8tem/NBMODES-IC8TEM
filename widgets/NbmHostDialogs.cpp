@@ -115,7 +115,7 @@ namespace nbm
 
   QString HostProfile::key () const
   {
-    return QStringList {cpu, QString::number (cores), avx2 ? "avx2" : "sse2", os, screens, QString::number (ramMB / 512), gpuName ()}.join ('|');   // voce 462: senza sonda OpenGL
+    return QStringList {cpu, QString::number (cores), os, screens, QString::number (ramMB / 512), gpuName ()}.join ('|');   // voce 462: senza sonda OpenGL
   }
 
   qint64 totalRamMB ()
@@ -179,7 +179,8 @@ namespace nbm
   {
     if (!interactiveSession () && !force) return;
     auto const h = detectHost ();
-    auto const saved = settings ? settings->value ("NBM/HostProfile").toString () : QString {};
+    // voce 757: fino alla 1.13 la chiave aveva anche avx2/sse2 (superldpc): si toglie, se no chi aggiorna rivede la finestra
+    auto const saved = QString {settings ? settings->value ("NBM/HostProfile").toString () : QString {}}.remove (QLatin1String ("|avx2")).remove (QLatin1String ("|sse2"));
 #ifdef Q_OS_MACOS
     // IC8TEM-Claude (22/12, voce 551): sul Mac l'ultimo campo (la scheda grafica) non e' piu' quello della 1.12.0
     // (gpuName () senza sonda): non si confronta, altrimenti la finestra ricompariva a tutti dopo l'aggiornamento
