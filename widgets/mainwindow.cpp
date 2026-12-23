@@ -19368,8 +19368,8 @@ void MainWindow::showQ65QsoCount()
     : m_logBook.calls_worked_on_band (band, m_ActiveStationsWidget->wantedDays ()));
 }
 
-
 // -------------------------- Code for FT8 DXpedition Mode ---------------------------
+
 // IC8TEM-Claude (23/12, voce 683): la riga della Fox in modo Hound, dal decoder principale e dalla fase tardiva (regole in
 // NbmHoundLine.hpp). Falso = la riga finisce qui, come il «return» che c'era prima
 bool MainWindow::nbmHoundLine (DecodedText const& line, DecodedText const& shown, bool late)
@@ -22013,17 +22013,17 @@ DecodeOutputPlan::KeywordFilterDecision MainWindow::decodeFilterDecision (
     visibilityContext.today = QDateTime::currentDateTimeUtc().toString("yyyy-MM-dd");
     visibilityContext.yesterday = QDateTime::currentDateTimeUtc().addDays(-1).toString("yyyy-MM-dd");
   }
-  visibilityContext.countryFullName = [this, classification] (QString const& deCall) {   // voce 685
-    auto const entity_view = m_config.include_WAE_entities () ? AD1CCty::EntityView::WAE : AD1CCty::EntityView::DXCC;
-    if (classification && classification->sender == deCall && classification->entity)
-      return classification->entity->identity (entity_view).name;
-    return m_logBook.countries ()->lookup (deCall).identity (entity_view).name;
-  };
   visibilityContext.countryName = [this, classification] (QString const& deCall) {
     auto const entity_view = m_config.include_WAE_entities () ? AD1CCty::EntityView::WAE : AD1CCty::EntityView::DXCC;
     if (classification && classification->sender == deCall && classification->entity)
       return classification->entity->identity (entity_view).abbreviated_name;
     return m_logBook.countries()->lookup(deCall).identity(entity_view).abbreviated_name;
+  };
+  visibilityContext.countryFullName = [this, classification] (QString const& deCall) {   // voce 685
+    auto const entity_view = m_config.include_WAE_entities () ? AD1CCty::EntityView::WAE : AD1CCty::EntityView::DXCC;
+    if (classification && classification->sender == deCall && classification->entity)
+      return classification->entity->identity (entity_view).name;
+    return m_logBook.countries ()->lookup (deCall).identity (entity_view).name;
   };
   visibilityContext.continent = [this, classification] (QString const& deCall) {
     if (classification && classification->sender == deCall && classification->entity)

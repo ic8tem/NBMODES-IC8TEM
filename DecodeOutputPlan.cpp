@@ -141,12 +141,12 @@ namespace
   {
     if (context.bypass) return false;
     bool const usesTerritory = (context.hideTerritory1 && !context.territory1.isEmpty())
-      auto const fullName = context.countryFullName ? context.countryFullName(deCall) : QString {};
       || (context.hideTerritory2 && !context.territory2.isEmpty())
       || (context.hideTerritory3 && !context.territory3.isEmpty())
       || (context.hideTerritory4 && !context.territory4.isEmpty());
     if (usesTerritory && context.countryName) {
       auto const countryName = context.countryName(deCall);
+      auto const fullName = context.countryFullName ? context.countryFullName(deCall) : QString {};
       if (context.hideTerritory1 && !context.territory1.isEmpty()
           && nbm::territoryMatches (context.territory1, countryName, fullName)) return true;
       if (context.hideTerritory2 && !context.territory2.isEmpty()
