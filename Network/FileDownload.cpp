@@ -48,17 +48,63 @@ void FileDownload::configure(QNetworkAccessManager *network_manager, const QStri
 
 void FileDownload::store()
 {
-  if (destfile_.isOpen())
-    destfile_.write (reply_->read (reply_->bytesAvailable ()));
-  else
-    LOG_INFO(QString{ "FileDownload [%1]: file is not open."}.arg(user_agent_));
+  if (!destfile_.isOpen ())
+    {
+      LOG_INFO(QString{ "FileDownload [%1]: file is not open."}.arg(user_agent_));
+      return;
+    }
+  auto const available = reply_->bytesAvailable ();
+  if (available <= 0) return;
+  // IC8TEM-Claude (23/12, voce 729, da WSJT-X e069b9ea0 e a1fa3cd85): un tetto a quello che si scarica, guardando anche la
+  // lunghezza dichiarata, e un disco pieno si dice subito
+  if (bytes_received_ + available > max_download_bytes
+      || reply_->header (QNetworkRequest::ContentLengthHeader).toLongLong () > max_download_bytes)
+    {
+      abort_failed_download (tr ("Network Error:\n%1").arg (QStringLiteral ("> %1 MiB").arg (max_download_bytes / (1024 * 1024))));
+      return;
+    }
+  auto const chunk = reply_->read (available);
+  if (destfile_.write (chunk) != chunk.size ())
+    {
+      abort_failed_download (file_error ());
+      return;
+    }
+  bytes_received_ += chunk.size ();
+}
+
+QString FileDownload::file_error () const
+{
+  return QDir::toNativeSeparators (destination_filename_) + QStringLiteral (":\n") + destfile_.errorString ();
+}
+
+void FileDownload::abort_failed_download (QString const& reason)
+{
+  auto * const failed_reply = reply_.data ();
+  reply_.clear ();
+  // abort() puo' emettere finished() subito: il motivo e la fine si dicono una volta sola
+  disconnect (failed_reply, nullptr, this, nullptr);
+  failed_reply->abort ();
+  failed_reply->deleteLater ();
+  fail_download (reason);
+}
+
+// chi ascolta usa «error» (Impostazioni) oppure «download_error» e «load_finished» (LoTW)
+void FileDownload::fail_download (QString const& reason)
+{
+  LOG_WARN (QString {"FileDownload [%1]: %2"}.arg (user_agent_, reason));
+  if (destfile_.isOpen ())
+    {
+      destfile_.cancelWriting ();
+      destfile_.commit ();
+    }
+  url_valid_ = false;
+  Q_EMIT error (reason);
+  Q_EMIT download_error (reason);
+  Q_EMIT load_finished ();
 }
 
 void FileDownload::replyComplete()
 {
-  QFileInfo destination_file(destination_filename_);
-  QDir tmpdir_(destination_file.absoluteFilePath());
-
   LOG_DEBUG(QString{ "FileDownload [%1]: replyComplete"}.arg(user_agent_));
   if (!reply_)
   {
@@ -72,10 +118,8 @@ void FileDownload::replyComplete()
   {
     if ("https" == redirect_url.scheme () && !QSslSocket::supportsSsl ())
     {
-      Q_EMIT download_error (tr ("Network Error - SSL/TLS support not installed, cannot fetch:\n\'%1\'")
+      fail_download (tr ("Network Error - SSL/TLS support not installed, cannot fetch:\n\'%1\'")
                                               .arg (redirect_url.toDisplayString ()));
-      url_valid_ = false; // reset
-      Q_EMIT load_finished ();
     }
     else if (++redirect_count_ < 10) // maintain sanity
     {
@@ -84,10 +128,8 @@ void FileDownload::replyComplete()
     }
     else
     {
-      Q_EMIT download_error (tr ("Network Error - Too many redirects:\n\'%1\'")
+      fail_download (tr ("Network Error - Too many redirects:\n\'%1\'")
                                               .arg (redirect_url.toDisplayString ()));
-      url_valid_ = false; // reset
-      Q_EMIT load_finished ();
     }
   }
   else if (reply_->error () != QNetworkReply::NoError)
@@ -114,11 +156,15 @@ void FileDownload::replyComplete()
       else // the body has completed. Save it.
       {
         url_valid_ = false; // reset
-        // load the database asynchronously
-        // future_load_ = std::async (std::launch::async, &LotWUsers::impl::load_dictionary, this, csv_file_.fileName ());
-        LOG_INFO(QString{ "FileDownload [%1]: complete. File path is %2"}.arg(user_agent_).arg(destfile_.fileName()));
-        destfile_.commit();
-        emit complete(destination_filename_);
+        // IC8TEM-Claude (23/12, voce 729, da WSJT-X 9c43989bb): prima si diceva «finito» anche a file non salvato, e
+        // l'aggiornamento di Hamlib toglieva la DLL buona
+        if (destfile_.commit ())
+          {
+            LOG_INFO(QString{ "FileDownload [%1]: complete. File path is %2"}.arg(user_agent_).arg(destfile_.fileName()));
+            Q_EMIT complete (destination_filename_);
+          }
+        else
+          fail_download (file_error ());
       }
   }
 
@@ -159,6 +205,8 @@ void FileDownload::downloadComplete(QNetworkReply *data)
 void FileDownload::start_download()
 {
   url_valid_ = false;
+  redirect_count_ = 0;   // voce 729: si sommavano fra uno scaricamento e l'altro
+  bytes_received_ = 0;
   download(QUrl(source_url_));
 }
 
@@ -187,6 +235,15 @@ void FileDownload::download(QUrl qurl)
   }
   else
   {
+    // il file si apre prima di chiedere i dati (voce 729)
+    QFileInfo const destination {destination_filename_};
+    QDir {}.mkpath (destination.absolutePath ());
+    destfile_.setFileName (destination.absoluteFilePath ());
+    if (!destfile_.open (QIODevice::WriteOnly))
+      {
+        fail_download (file_error ());
+        return;
+      }
     reply_ = manager_->get (request_);
   }
 
@@ -199,25 +256,6 @@ void FileDownload::download(QUrl qurl)
   QObject::connect(reply_, QOverload<QNetworkReply::NetworkError>::of(&QNetworkReply::error), this, &FileDownload::obsoleteError, Qt::UniqueConnection);
 #endif
   QObject::connect(reply_, &QNetworkReply::readyRead, this, &FileDownload::store, Qt::UniqueConnection);
-
-  QFileInfo destination_file(destination_filename_);
-  QString const tmpfile_base = destination_file.fileName();
-  QString const &tmpfile_path = destination_file.absolutePath();
-  QDir tmpdir{};
-  if (!tmpdir.mkpath(tmpfile_path))
-  {
-      LOG_INFO(QString{"FileDownload [%1]: Directory %2 does not exist"}.arg(user_agent_).arg(tmpfile_path).arg(
-              destfile_.errorString()));
-  }
-  
-  if (url_valid_) {
-      destfile_.setFileName(destination_file.absoluteFilePath());
-      if (!destfile_.open(QSaveFile::WriteOnly | QIODevice::WriteOnly)) {
-          LOG_INFO(QString{"FileDownload [%1]: Unable to open %2: %3"}.arg(user_agent_).arg(destfile_.fileName()).arg(
-                  destfile_.errorString()));
-          return;
-      }
-  }
 }
 
 void FileDownload::downloadProgress(qint64 received, qint64 total)

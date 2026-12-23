@@ -399,6 +399,7 @@ namespace
     QVariantMap vals;
     {
       QSettings s {scan.parsePath, QSettings::IniFormat};
+      s.setIniCodec ("UTF-8");   // voce 729: WSJT-X con Qt 6 scrive le accentate in UTF-8
       s.beginGroup ("Configuration");
       for (auto const& k : keys) if (s.contains (k)) vals[k] = s.value (k);
     }
@@ -739,6 +740,7 @@ namespace
             QVariantMap fullVals, current;
             {
               QSettings s {fullPath, QSettings::IniFormat};
+              s.setIniCodec ("UTF-8");   // voce 729: WSJT-X con Qt 6 scrive le accentate in UTF-8
               for (auto const& k : s.allKeys ()) fullVals[k] = s.value (k);
             }
             current["Common/NDepth"] = settings->value ("Common/NDepth", 3);

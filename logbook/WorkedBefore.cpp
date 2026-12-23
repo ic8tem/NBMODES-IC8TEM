@@ -1,5 +1,6 @@
 #include "WorkedBefore.hpp"
 #include "logbook/NbmMaLogFile.hpp"   // IC8TEM-Claude (22/12, voce 553)
+#include "logbook/NbmAdifTime.hpp"    // voce 729
 #include "BandGroups.hpp"
 #include <QMutex>
 #include <QMutexLocker>
@@ -730,7 +731,7 @@ namespace
   {
     std::atomic_bool const no_stop {false};
     auto parsed = inspect_adif_record (QString::fromUtf8 (record), no_stop);
-    auto date = QDate::fromString (parsed.fields.value ("QSO_DATE"), "yyyyMMdd");
+    auto date = nbm::adiftime::date (parsed.fields.value ("QSO_DATE"));
     return date.isValid () ? date : QDateTime::currentDateTimeUtc ().date ();
   }
 
@@ -1004,11 +1005,11 @@ namespace
                             auto const from = nbm::workedFilterFrom ();
                             if (from.isValid () && (!cutoff.isValid () || from > cutoff)) cutoff = from;
                             if (!cutoff.isValid ()) return false;
-                            auto const date = QDate::fromString (record.fields.value ("QSO_DATE"), "yyyyMMdd");
+                            auto const date = nbm::adiftime::date (record.fields.value ("QSO_DATE"));
                             if (!date.isValid ()) return false;
                             auto t = record.fields.value ("TIME_ON").left (6);
                             while (t.size () < 6) t += '0';
-                            auto const time = QTime::fromString (t, "hhmmss");
+                            auto const time = nbm::adiftime::time (t);
                             return QDateTime {date, time.isValid () ? time : QTime {0, 0}, Qt::UTC} < cutoff;
                           } ();
                         if (!call.trimmed ().isEmpty () && before_cutoff)
@@ -1037,7 +1038,7 @@ namespace
                               || (lotwReport && record.fields.value ("QSL_RCVD").trimmed ().toUpper ().startsWith ('Y'));
                             worked_entry e {call.toUpper (), shared (record.fields.value ("GRIDSQUARE").left (4).toUpper ()),
                               shared (record.fields.value ("BAND").toUpper ()), shared (record.mode ()), prefixes->lookup (call),
-                              QDate::fromString (record.fields.value ("QSO_DATE"), "yyyyMMdd"), confirmed};
+                              nbm::adiftime::date (record.fields.value ("QSO_DATE")), confirmed};
                             if (lotwReport) e.qsos_ = 0;
                             else if (keys) keys->take (record, e, count_repeats);   // voce 560
                             e.history_ = foreign;

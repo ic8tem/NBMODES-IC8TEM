@@ -614,7 +614,8 @@ void MainWindow::on_DX_Call_Button_clicked (bool checked)
 void MainWindow::on_genStdMsgsPushButton_clicked()          //genStdMsgs button
 {
   ui->pbBandHopping->setChecked(false); // disable band hopping
-  genStdMsgsForSelection(m_rpt);
+  // IC8TEM-Claude (23/12, voce 729, da WSJT-X ffa162881): senza nominativo si pulisce anche il Tx5 (se non e' bloccato), come Alt+G
+  genStdMsgsForSelection(m_rpt, ui->dxCallEntry->text().isEmpty());
   if (!m_bDoubleClicked && m_hisCall!="") {
       if (ui->tx1->isEnabled ()) {
           QTimer::singleShot (0, this, [this] {selectTxNextMessage(1);});

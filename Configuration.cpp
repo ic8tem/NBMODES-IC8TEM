@@ -5177,6 +5177,9 @@ void Configuration::impl::initialize_models ()
 {
   QScopedValueRollback<bool> initializing_models {initializing_models_, true};
 
+  next_font_ = font_;                             // voce 729: annullando le Impostazioni si scordano anche i caratteri provati
+  next_decoded_text_font_ = decoded_text_font_;
+
   ui_->language_combo_box->setCurrentIndex (ui_->language_combo_box->findData (ui_language_preference_));
   next_audio_input_device_ = audio_input_device_;
   next_audio_input_channel_ = audio_input_channel_;
@@ -6438,9 +6441,11 @@ void Configuration::impl::normalize_rig_selections (bool restore)
   QSignalBlocker cat_signals {ui_->CAT_port_combo_box};
   QSignalBlocker ptt_signals {ui_->PTT_port_combo_box};
   auto const rig = ui_->rig_combo_box->currentText ();
-  auto const port_type = transceiver_factory_.CAT_port_type (rig);
-  if (TransceiverFactory::basic_transceiver_name_ != rig
-      && (restore || port_type != last_port_type_))
+  // IC8TEM-Claude (23/12, voce 729, da WSJT-X 38ac914d9): con «None» l'OK legge questa casella come porta seriale. Venendo da
+  // una radio in rete ci restava l'indirizzo, e la porta COM di prima andava persa
+  auto const port_type = TransceiverFactory::basic_transceiver_name_ == rig
+    ? TransceiverFactory::Capabilities::serial : transceiver_factory_.CAT_port_type (rig);
+  if (restore || port_type != last_port_type_)
     {
       last_port_type_ = port_type;
       switch (port_type)
@@ -8821,7 +8826,7 @@ void Configuration::impl::on_CTY_download_button_clicked (bool /*clicked*/)
   ui_->CTY_download_button->setEnabled (false); // disable button until download is complete
   QDir dataPath {QStandardPaths::writableLocation (QStandardPaths::DataLocation)};
   cty_download_.configure(network_manager_,
-                          "http://www.country-files.com/bigcty/cty.dat",
+                          "https://www.country-files.com/bigcty/cty.dat",
                           dataPath.absoluteFilePath("cty.dat"),
                           "WSJT-X CTY Downloader");
 
@@ -8952,7 +8957,7 @@ void Configuration::impl::on_LotW_CSV_fetch_push_button_clicked (bool /*checked*
 
 void Configuration::impl::on_decoded_text_font_push_button_clicked ()
 {
-  next_decoded_text_font_ = QFontDialog::getFont (0, decoded_text_font_ , this
+  next_decoded_text_font_ = QFontDialog::getFont (0, next_decoded_text_font_, this
                                                   , tr ("WSJT-X Decoded Text Font Chooser")
                                                   , QFontDialog::MonospacedFonts
                                                   );
@@ -10006,9 +10011,14 @@ void Configuration::impl::merge_frequencies ()
 FrequencyList_v2_101::FrequencyItems Configuration::impl::read_frequencies_file (QString const& file_name)
 {
   QFile frequencies_file {file_name};
-  frequencies_file.open (QFile::ReadOnly);
-  QDataStream ids {&frequencies_file};
   FrequencyList_v2_101::FrequencyItems list;
+  // IC8TEM-Claude (23/12, voce 729, da WSJT-X 6d7964885): il file che non si apre lo si dice col motivo vero
+  if (!frequencies_file.open (QFile::ReadOnly))
+    {
+      MessageBox::warning_message (this, tr ("Error reading frequency file"), frequencies_file.errorString (), QDir::toNativeSeparators (file_name));
+      return list;
+    }
+  QDataStream ids {&frequencies_file};
   FrequencyList_v2::FrequencyItems list_v100;
 
   // read file as json if ends with qrg.json.
@@ -10102,7 +10112,14 @@ void Configuration::impl::save_frequencies ()
       bool b_write_json = file_name.endsWith(".qrg.json", Qt::CaseInsensitive);
 
       QFile frequencies_file {file_name};
-      frequencies_file.open (QFile::WriteOnly);
+      auto const not_saved = [&] {
+        MessageBox::warning_message (this, tr ("Save Working Frequencies"), frequencies_file.errorString (), QDir::toNativeSeparators (file_name));
+      };
+      if (!frequencies_file.open (QFile::WriteOnly))   // voce 729: prima si taceva
+        {
+          not_saved ();
+          return;
+        }
 
       QDataStream ods {&frequencies_file};
 
@@ -10138,6 +10155,7 @@ void Configuration::impl::save_frequencies ()
               ods << qrg_magic << qrg_version << next_frequencies_.frequency_list();
             }
         }
+      if (!frequencies_file.flush () || QFileDevice::NoError != frequencies_file.error ()) not_saved ();
     }
 }
 

@@ -14148,7 +14148,11 @@ void MainWindow::genStdMsgs(QString rpt, bool unconditional)
     ui->tx2->clear ();
     ui->tx3->clear ();
     ui->tx4->clear ();
-    if(unconditional && !keepTx5) ui->tx5->lineEdit ()->clear ();   //Test if it needs sending again
+    if (unconditional && !keepTx5) {
+      ui->tx5->lineEdit ()->clear ();   //Test if it needs sending again
+      // IC8TEM-Claude (23/12, voce 729, da WSJT-X f9c2105f6): rimettendo lo stesso nominativo il Tx5 restava vuoto
+      m_lastCallsign.clear ();
+    }
     m_gen_message_is_cq = false;
     return;
   }
