@@ -460,7 +460,7 @@ private Q_SLOTS:
                             "m_config.my_callsign (), +baseOf), routing.displayRight, rightNotUsed || nbmRightClosed () "
                             "|| !ui->rh_decodes_widget->isVisibleTo (this), SpecOp::FOX == m_specOp);"));
     QVERIFY (main.contains ("bool const hiddenLeft = filtered && (m_nbmLateLine || !nbmMineOnlyLeft (decodedtext, true));"));
-    QVERIFY (main.contains ("if ((!hiddenLeft or m_config.filters_for_Wait_and_Pounce_only()) && !nbmFiltriHide) {"));
+    QVERIFY (main.contains ("if ((!hiddenLeft or m_config.filters_for_Wait_and_Pounce_only()) && !nbmFiltriHide && !nbmFoxQueueLeft ()) {"));
     // una media non passa mai da sinistra: se e' per me e la destra e' chiusa, ci va
     QVERIFY (main.contains ("} else if (bAvgMsg && for_us) { ui->decodedTextBrowser->displayDecodedText (decodedtext0,"));
   }
@@ -603,7 +603,7 @@ private Q_SLOTS:
     // la vista: righe normali, meteor scatter, tardive, a priori confermate
     QVERIFY (main.contains ("bool const hiddenByWindow = keptLeft && nbmFilterHides (decodedtext1);"));
     QVERIFY (main.contains ("bool const nbmFiltriHide = !m_nbmLateLine && !nbmMsDoubt && !nbmMsText && nbmFilterHides (decodedtext);"));
-    QVERIFY (main.contains ("filters_for_Wait_and_Pounce_only()) && !nbmFiltriHide) {"));
+    QVERIFY (main.contains ("filters_for_Wait_and_Pounce_only()) && !nbmFiltriHide && !nbmFoxQueueLeft ()) {"));
     QVERIFY (late.contains ("auto const view = nbmLineView (DecodedText {l}); if (view == nbm::LineView::Nowhere) { ++hidden; "
                             "LOG_INFO (\"FASE TARDIVA \" << utc.toStdString () << \" (\" << src.toStdString () << \"): nuova ma nascosta dai filtri: \" "
                             "<< l.toStdString ()); continue; }"));
@@ -622,7 +622,7 @@ private Q_SLOTS:
     QVERIFY (late.contains ("if (view == nbm::LineView::RxFrequencyOnly) { hideLeft = true;"));
     QVERIFY (ap.contains ("auto const view = nbmLineView (dt); if (view == nbm::LineView::Nowhere) { "
                           "LOG_INFO (what << \" ma nascosta dai filtri: \" << e.d.line.simplified ()); return; }"));   // voce 646: «what» dice se confermata o del Bypass
-    QVERIFY (ap.contains ("if (view == nbm::LineView::Everywhere) { if (!nbmCqOnlyHides (dt) && e.startsPeriod (QDateTime::currentMSecsSinceEpoch ())) "
+    QVERIFY (ap.contains ("if (view == nbm::LineView::Everywhere && !nbmFoxQueueLeft ()) { if (!nbmCqOnlyHides (dt) && e.startsPeriod (QDateTime::currentMSecsSinceEpoch ())) "
                          "ui->decodedTextBrowser->nbmPeriodLine (e.d.line, m_TRperiod); ui->decodedTextBrowser->displayDecodedText (dt,"));
     // nessuno interroga la finestra Filtri per conto suo: resta solo dentro le tre regole
     for (auto const * text : {&main, &late, &ap})
