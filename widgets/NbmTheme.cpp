@@ -45,6 +45,8 @@ namespace
 
   // Il blocco agisce solo sulle superfici e sui controlli comuni; i pulsanti con colori di stato
   // (Abilita TX, Halt, Tune...) hanno un loro foglio di stile per widget e restano come in WSJT-X.
+  // IC8TEM-Claude (23/12, voce 719): «QMainWindow > QWidget» vince su «QStatusBar», e nella vista JTDX i messaggi della barra (anche
+  // «TX non partita») uscivano neri su blu scuro: la barra della finestra principale ha una regola sua
   char const * const kTemplate = R"QSS(
 QMainWindow, QDialog, QWidget[nbmWindow="true"] { background-color: @back@; }
 QWidget[nbmWindow="true"] { color: @fore@; }
@@ -72,6 +74,7 @@ QMenuBar::item:selected { background: @barbtn@; }
 QMenu { background-color: @panel@; color: @fore@; border: 1px solid @border@; }
 QMenu::item:selected { background-color: @accent@; color: @accentfore@; }
 QStatusBar { background-color: @bar@; color: @barmuted@; }
+QMainWindow > QStatusBar { color: @barfore@; }
 QStatusBar QLabel { color: @barfore@; }
 QToolTip { background-color: @panel@; color: @fore@; border: 1px solid @border@; }
 QSplitter::handle { background-color: @border@; }
