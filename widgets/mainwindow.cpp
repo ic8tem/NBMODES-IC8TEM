@@ -31,6 +31,7 @@
 #include "NbmMaLogic.hpp"
 #include "NbmLogGuard.hpp"   // IC8TEM-Claude (9/12, voce 5 + V11): log all'RR73 e niente doppio log
 #include "NbmAddressedToMe.hpp"   // voce 643: dualLineForMe
+#include "NbmHoundLine.hpp"       // voce 683
 #include "NbmGpu.hpp"
 #include "NbmTheme.hpp"
 #include "NbmStrips.hpp"
@@ -5211,7 +5212,10 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
       lateForMyQso = w.size () >= 2 && !dx.isEmpty ()
         && Radio::base_callsign (w.value (0)) == Radio::base_callsign (m_config.my_callsign ())
         && Radio::base_callsign (w.value (1).remove ('<').remove ('>')) == dx;
-      if (lateForMyQso)
+      // voce 683: in Hound la riga tardiva della Fox fa la strada di Hound, che scrive da sola nel registro che cosa ha fatto
+      bool const hound = m_mode == "FT8" && SpecOp::HOUND == m_specOp;
+      if (hound) nbmHoundLine (decodedtext, decodedtext, true);
+      if (lateForMyQso && !hound)
         {
           // le condizioni di planAutoSequence: in Fox, in Hound e senza Auto Seq o Abilita TX la riga si vede soltanto
           auto const now = qsoReactionSnapshot ();
@@ -10592,55 +10596,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
 
       postDecode (true, decodedtext.string ());
 
-      if(m_mode=="FT8" and SpecOp::HOUND==m_specOp and !nbmShowOnly) {
-        if(decodedtext.string().contains(";")) {
-          QString text = decodedtext.string().remove("<").remove(">");   // needed for MSHV multistream messages
-          QStringList w=text.mid(24).split(" ",SkipEmptyParts);
-          if(w.size() >= 5) {
-            // IC8TEM-Claude (22/12, voce 575): una riga dubbia («?») chiude solo se e' della Fox scelta per me
-            if(!DecodedMessageReaction::isDoubtfulForeignSignoff (decodedtext, m_config.my_callsign (), ui->dxCallEntry->text ().trimmed ()) and
-               (w.at(0)==m_config.my_callsign() or w.at(0)==Radio::base_callsign(m_config.my_callsign()))) {
-              ui->stopTxButton->click ();
-              scheduleLogQso();
-            }
-            if((w.at(2)==m_config.my_callsign() or w.at(2)==Radio::base_callsign(m_config.my_callsign()))
-               and ui->tx3->text().length()>0) {
-              m_rptRcvd=w.at(4);
-              m_rptSent=decodedtext.string().mid(7,3);
-              hound_reply (decodedtext.string().mid(16,4).toInt());
-            }
-          }
-        } else {
-          QString text = decodedtext.string().remove("<").remove(">");   // needed for MSHV multistream messages
-          QStringList w=text.mid(24).split(" ",SkipEmptyParts);
-          if(decodedtext.string().contains("/")) w.append(" +00");  //Add a dummy report
-          if(w.size()>=3) {
-            QString foxCall=w.at(1);
-            if((w.at(0)==m_config.my_callsign() or w.at(0)==Radio::base_callsign(m_config.my_callsign())) and
-               ui->tx3->text().length()>0) {
-              if(w.at(2)=="RR73") {
-                if (!DecodedMessageReaction::isDoubtfulForeignSignoff (decodedtext, m_config.my_callsign (), ui->dxCallEntry->text ().trimmed ())) {   // voce 575
-                  ui->stopTxButton->click ();
-                  scheduleLogQso();
-                }
-              } else {
-                if(w.at(1)==Radio::base_callsign(ui->dxCallEntry->text()) and
-                   (w.at(2).mid(0,1)=="+" or w.at(2).mid(0,1)=="-")) {
-                  m_rptRcvd=w.at(2);
-                  m_rptSent=decodedtext.string().mid(7,3);
-                  hound_reply (decodedtext.string().mid(16,4).toInt());
-                } else {
-                  if (SpecOp::HOUND==m_specOp && (text.mid(4,2).contains("15") or text.mid(4,2).contains("45"))) return;
-                  auto const fields = parseDecodedMessage(decodedtext.message());
-                  if (text.contains(" " + m_config.my_callsign() + " " + m_hisCall)
-                      && fields.exchange != "73" && fields.exchange != "RR73")
-                    processSyntheticMessage(decodedtext0);
-                }
-              }
-            }
-          }
-        }
-      }
+      if (m_mode == "FT8" && SpecOp::HOUND == m_specOp && !nbmShowOnly && !nbmHoundLine (decodedtext, decodedtext0, false)) return;
 
 //### I think this is where we are preventing Hounds from spotting Fox ###
       if(m_mode!="FT8" or (SpecOp::HOUND != m_specOp) or (SpecOp::HOUND == m_specOp and m_config.superFox())) {
@@ -19414,6 +19370,69 @@ void MainWindow::showQ65QsoCount()
 }
 
 // -------------------------- Code for FT8 DXpedition Mode ---------------------------
+// IC8TEM-Claude (23/12, voce 683): la riga della Fox in modo Hound, dal decoder principale e dalla fase tardiva (regole in
+// NbmHoundLine.hpp). Falso = la riga finisce qui, come il «return» che c'era prima
+bool MainWindow::nbmHoundLine (DecodedText const& line, DecodedText const& shown, bool late)
+{
+  auto const my = m_config.my_callsign ();
+  auto const text = line.string ();
+  auto const dxText = ui->dxCallEntry->text ().trimmed ();
+  auto const dx = Radio::base_callsign (dxText);
+  auto const h = nbm::houndLine (text, my, Radio::base_callsign (my), dx, !ui->tx3->text ().isEmpty ());
+  if (!h.forMe) return true;
+  if (late)
+    {
+      auto const dual = nbm::dualLineForMe (text, my);
+      auto const from = DecodedText {dual.isEmpty () ? text : dual}.message ().simplified ().section (' ', 1, 1).remove ('<').remove ('>');
+      if (!nbm::houndLateSender (text, dx, from == QLatin1String ("...") ? from : Radio::base_callsign (from))) return true;
+    }
+  auto const note = [&] (char const * what) {
+      if (late) LOG_INFO ("FASE TARDIVA: riga della Fox, " << what << ": " << line.message ().toStdString ());
+    };
+  // voce 575: una riga dubbia («?») chiude solo se e' della Fox scelta per me
+  if (h.closes && !DecodedMessageReaction::isDoubtfulForeignSignoff (line, my, dxText))
+    {
+      note ("ferma la TX e registra il QSO");
+      ui->stopTxButton->click ();
+      scheduleLogQso ();
+    }
+  if (!h.report.isEmpty ())
+    {
+      auto const reply = [this, h, text] {
+          m_rptRcvd = h.report;
+          m_rptSent = text.mid (7, 3);
+          hound_reply (text.mid (16, 4).toInt ());
+        };
+      if (!late) reply ();
+      else if (!m_auto) note ("solo mostrata, Abilita TX e' spento");   // una riga tardiva non accende mai la TX
+      else if (!m_transmitting)
+        {
+          note ("si risponde con Tx3");
+          reply ();
+        }
+      else
+        {
+          // il Tx1 e' gia' in aria: cambiare adesso la frequenza TX lo rovinerebbe. Si aspetta la fine, a 13,5 s
+          note ("si risponde con Tx3 dal prossimo periodo");
+          int const wait = qMax (0, 13500 - int (nbm::clockfix::nowMs () % 15000));
+          QTimer::singleShot (wait, this, [this, reply, dxText] {
+              if (m_auto && !m_transmitting && m_mode == "FT8" && SpecOp::HOUND == m_specOp
+                  && ui->dxCallEntry->text ().trimmed () == dxText)
+                reply ();
+            });
+        }
+    }
+  if (h.other && !late)
+    {
+      if (text.mid (4, 2).contains ("15") || text.mid (4, 2).contains ("45")) return false;
+      auto const fields = parseDecodedMessage (line.message ());
+      if (QString {text}.remove ('<').remove ('>').contains (" " + my + " " + m_hisCall)
+          && fields.exchange != "73" && fields.exchange != "RR73")
+        processSyntheticMessage (shown);
+    }
+  return true;
+}
+
 
 void MainWindow::hound_reply (int foxFrequency)
 {
