@@ -2439,7 +2439,7 @@ MainWindow::MainWindow(QDir const& temp_directory,
   // IC8TEM-Claude (22/12, voce 650): dopo un cambio di profilo con la stessa radio e lo stesso modo la radio resta dov'e'. Il cambio di
   // modo dell'avvio aspettava la sua prima risposta e poi la portava sulla frequenza standard (da 14,0755 a 14,074)
   // IC8TEM-Claude (23/12, voce 710): lo stesso salto c'era a ogni avvio normale, come nella base WSJT-X 3.3, anche con «Monitor returns
-  // to last used frequency» acceso: la radio tornava all'ultima frequenza e subito dopo andava su quella standard. Ora con l'opzione
+  // to last used frequency» acceso: la radio andava sulla frequenza standard della banda in cui si trovava, non sull'ultima. Ora con l'opzione
   // accesa, la radio in CAT e il modo dell'ultima volta resta li'. Opzione spenta (di serie), Monitor spento, senza CAT (voce 448), Echo,
   // FreqCal o frequenza salvata fuori banda: come prima
   auto const saved_dial = m_settings->value (QStringLiteral ("Common/DialFreq")).value<Frequency> ();
