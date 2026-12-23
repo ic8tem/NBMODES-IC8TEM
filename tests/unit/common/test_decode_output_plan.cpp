@@ -927,6 +927,16 @@ private slots:
       QVERIFY2(!DecodeOutputPlan::withoutAutomaticAnswer (line (text), true, true), text);
   }
 
+  // voce 686: dove sta il rapporto nelle parole del messaggio, letto dalla risposta alle medie
+  void theReportIsTheFifthWord()
+  {
+    for (auto const * report : {"R-10", "R+05", "RRR", "RR73"})
+      {
+        DecodedText const line {QString {"120000 -10  0.3 1500 :  K1ABC W9XYZ %1"}.arg (report)};
+        QCOMPARE(line.messageWords ().value (4), QString {report});
+      }
+  }
+
   // voce 561: il testo libero del DX non dice chi parla; una riga incerta («?» in colonna 37) il mittente ce l'ha
   void freeTextWithoutSenderIsNotAnUncertainLine()
   {

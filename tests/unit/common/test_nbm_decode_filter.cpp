@@ -675,8 +675,11 @@ private Q_SLOTS:
     QVERIFY (source ("widgets/mainwindow_nbmlisten.cpp").contains ("m_nbmFilter.onlyNew = on; nbmClusterRefresh ();"));
     // voce 616 (revisione): in Q65 con le medie una riga nascosta o «Ignora» non ha risposta automatica, da nessuna delle due strade
     // (la regola e' in test_decode_output_plan)
-    QVERIFY (main.contains ("bool const noAutomaticAnswer = DecodeOutputPlan::withoutAutomaticAnswer (decodedtext, filtered, ignored); "
+    QVERIFY (main.contains ("bool const noAutomaticAnswer = DecodeOutputPlan::withoutAutomaticAnswer (decodedtext, filtered || averageHidden, ignored); "
                             "if(m_bCallingCQ && !m_bAutoReply && for_us && !noAutomaticAnswer && m_specOp!=SpecOp::FOX"));
+    // voce 686: nemmeno la media di una stazione esclusa; con «CQ: nessuno» risponde a chi mi manda R-10
+    QVERIFY (main.contains ("bool const averageHidden = bAvgMsg && for_us && !nbmEcho && decodeFilterDecision (decodedtext, false, &classification).filtered;"));
+    QVERIFY (main.contains ("QString t=decodedtext.messageWords().value(4);"));
     QVERIFY (main.contains ("auto_sequence (mine, 25, 50, noAutomaticAnswer);"));
     QVERIFY (main.contains ("auto_sequence (decodedtext, 25, 50, noAutomaticAnswer);"));
     QVERIFY (main.contains ("auto snapshot = qsoReactionSnapshot(); if (noAutomaticAnswer) snapshot.autoReply = false;"));

@@ -10511,14 +10511,19 @@ void MainWindow::readFromStdout()                             //readFromStdout
 
       // Reply also to averaged messages that are only displayed in the right window
       // IC8TEM-Claude (22/12, voce 616, revisione): qui passano anche le righe normali del Q65. Chi e' nascosto o «Ignora»
-      // updateRespondTarget l'ha gia' lasciato stare: niente risposta automatica nemmeno da qui. Le medie non passano dai filtri
-      bool const noAutomaticAnswer = DecodeOutputPlan::withoutAutomaticAnswer (decodedtext, filtered, ignored);
+      // updateRespondTarget l'ha gia' lasciato stare: niente risposta automatica nemmeno da qui.
+      // IC8TEM-Claude (23/12, voce 686): una media per me si vede sempre, ma se la stazione e' esclusa dai filtri nemmeno lei ha
+      // risposta automatica
+      bool const averageHidden = bAvgMsg && for_us && !nbmEcho && decodeFilterDecision (decodedtext, false, &classification).filtered;
+      bool const noAutomaticAnswer = DecodeOutputPlan::withoutAutomaticAnswer (decodedtext, filtered || averageHidden, ignored);
       if(m_bCallingCQ && !m_bAutoReply && for_us && !noAutomaticAnswer && m_specOp!=SpecOp::FOX && m_specOp!=SpecOp::HOUND
           && ui->actionInclude_averaging->isVisible() && ui->actionInclude_averaging->isChecked()) {
         bool bProcessMsgNormally=autoRespondPolicy () != AutoRespondPolicy::None or
                                    (m_ActiveStationsWidget!=NULL and !m_ActiveStationsWidget->isVisible());
         if (decodedtext.messageWords().length() >= 3) {
-          QString t=decodedtext.messageWords()[2];
+          // voce 686: la terza parola del messaggio (0 = riga intera, 1 = «IO RR73; ALTRO»). Con [2] si guardava il mio
+          // nominativo, e con «CQ: nessuno» chi mi mandava R-10 non aveva risposta
+          QString t=decodedtext.messageWords().value(4);
           if(t.contains("R+") or t.contains("R-") or t=="R" or t=="RRR" or t=="RR73") bProcessMsgNormally=true;
         } else {
           bProcessMsgNormally=true;
