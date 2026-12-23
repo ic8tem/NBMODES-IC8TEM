@@ -130,7 +130,7 @@ Die Makros Tx1–Tx7 wie bei MSHV, auch für MSK144, FT8, FT4, Q65 und JT65, ste
 ## Speicher auf PCs mit wenig RAM
 
 - **Wasserfall und Grafikkarte**: Mit manchen Grafikkarten belegte der von der GPU gezeichnete Wasserfall immer mehr Speicher. Jetzt merkt NBMODES das, verlegt das Zeichnen auf den Prozessor und meldet es in der Statuszeile. Mit **☰ › Ansicht › Darstellung › Darstellung von Wasserfall und Spektrum › Automatisch (GPU, wenn geeignet)** versucht es die GPU nach 7 Tagen erneut; mit **Immer mit der GPU** bleibt es auf der GPU.
-- **Verlauf der Bereiche**: Auf PCs mit 4 GB RAM oder weniger behalten die Dekodierbereiche die letzten 2000 Zeilen (in der 32-Bit-Version immer), damit der Speicher in langen Sitzungen nicht wächst.
+- **Verlauf der Bereiche**: Auf PCs mit 4 GB RAM oder weniger behalten die Dekodierbereiche die letzten 1000 Zeilen (bis 1.13 waren es 2000; in der 32-Bit-Version mit mehr als 4 GB sind es 2000), damit der Speicher in langen Sitzungen nicht wächst.
 - **Schnellere CALL3.TXT**: Sie wird in einem Bruchteil einer Sekunde gelesen, die späte Phase hält keine zweite Kopie davon im Speicher, und die Datei wird höchstens einmal pro Stunde und beim Schließen gespeichert.
 
 ## Schließen, Hänger und Protokolle

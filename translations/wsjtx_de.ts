@@ -22911,6 +22911,18 @@ Solange die Datei fehlt, startet die Dekodierung nicht.</translation>
         <source>Rotator settings…</source>
         <translation>Rotoreinstellungen…</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Bessel-Metrik (schmale Signale)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>Einstellungen der letzten Tage…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Leichter oder voller FT8-Decoder…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -26339,6 +26351,10 @@ Beispiel: Funkgerät auf 144 MHz, um 10368 MHz anzuzeigen -&gt; Offset -10224 MH
     <message>
         <source>Time: none</source>
         <translation>Zeit: keine</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>Rufzeichen über den Signalen (FT8 und FT4)</translation>
     </message>
 </context>
 <context>
@@ -39933,6 +39949,18 @@ Mein Suffix = %O   Sein Suffix = %H   Trennziffer + mein Suffix = %SO   Trennzif
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>Nutzt das Log eines anderen Programms für «bereits gearbeitet»: Die Datei wird nur gelesen, nichts wird kopiert.</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Nur Q65: liest mehr schwache Signale mit geringer Doppler-Verbreiterung und vorab unbekannten Rufzeichen, markiert mit (B). Braucht etwas mehr CPU.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>Kehrt zu den Einstellungen eines der letzten 7 Tage zurück.</translation>
+    </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>Langsamer PC: mit dem leichten etwa ein Viertel der Arbeit und etwa 5 % weniger Dekodierungen.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -41115,6 +41143,14 @@ Die Änderung wird gespeichert, wenn Sie in den Einstellungen OK drücken; Abbre
         <source>every 30 s, only from 144 MHz up and not on QO-100</source>
         <translation>alle 30 s, nur ab 144 MHz und nicht auf QO-100</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Bessel-Metrik (schmale Signale)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>nur Q65, in jeder Periode: etwa 1 s mehr, wenn nichts dekodiert wird (3 s auf einem langsamen PC)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::notices::Strip</name>
@@ -41614,6 +41650,128 @@ Importieren: Ihre QSOs werden einmalig ohne Duplikate ins NBMODES-Log kopiert.</
     <message>
         <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
         <translation>Gespeicherte WAV-Dateien werden jetzt wirklich nach 7 Tagen gelöscht. Zum Behalten: ☰ › Datei › Speichern › Gespeicherte WAV-Dateien behalten › Für immer.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>Einstellungen der letzten Tage</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES bewahrt für jeden der letzten 7 Tage, an denen es benutzt wurde, eine Kopie der Einstellungen auf. Beim Zurückkehren ändern sich Funkgerät, Audio, Profile und alle Optionen; das Log und ALL.TXT bleiben unberührt.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Tag</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Rufzeichen</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Funkgerät</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Audioeingang</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>Die gewählten Einstellungen gelten ab dem nächsten Start von NBMODES wieder.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>Zu diesem Tag zurückkehren…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>Aktuelle Einstellungen behalten</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Schließen</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>Vor der letzten Rückkehr</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>Heute, erster Start (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>Zu diesen Einstellungen zurückkehren: %1?
+
+NBMODES wird jetzt beendet: Öffnen Sie es wieder, dann sind sie da. Die aktuellen Einstellungen werden aufbewahrt und bleiben in dieser Liste.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>NBMODES beenden und zurückkehren</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Die Einstellungsdatei kann nicht geschrieben werden: es wurde nichts geändert.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>Dieser PC hat %1 Kerne und %2 GB Speicher.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>Mit dem vollen FT8-Decoder kommen die Dekodierungen möglicherweise zu spät.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Leicht: etwa ein Viertel der Arbeit, etwa 5 % weniger Dekodierungen auf einem vollen Band.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Voll: alle Dekodierungen. Wenn der PC nicht mitkommt, verringert NBMODES die Arbeit von selbst.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>Jetzt in Gebrauch: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>voll</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>leicht</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>eigene Einstellungen</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>Sie können es jederzeit ändern: ☰ › Dekodieren › PC-Leistung › Leichter oder voller FT8-Decoder…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Leichter oder voller FT8-Decoder</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Leichter Decoder</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Voller Decoder</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>So lassen</translation>
     </message>
 </context>
 </TS>

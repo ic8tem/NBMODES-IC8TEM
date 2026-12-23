@@ -22479,6 +22479,18 @@ Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
         <source>Rotator settings…</source>
         <translation>Postavke rotatora…</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Besselova metrika (uski signali)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>Postavke proteklih dana…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Lagani ili puni FT8 dekoder…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -26009,6 +26021,10 @@ Primjer: radio na 144 MHz za prikaz 10368 MHz -&gt; pomak -10224 MHz.</translati
     <message>
         <source>Time: none</source>
         <translation>Vrijeme: nema</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>Pozivni znakovi iznad signala (FT8 i FT4)</translation>
     </message>
 </context>
 <context>
@@ -39487,6 +39503,18 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>Koristi dnevnik drugog programa za već odrađeno: datoteka se samo čita, ništa se ne kopira.</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Samo Q65: čita više slabih signala s malim Dopplerovim širenjem i unaprijed nepoznatim pozivnim znakovima, označeni (B). Troši malo više CPU-a.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>Vraća postavke jednog od zadnjih 7 dana.</translation>
+    </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>Sporo računalo: s laganim oko četvrtine posla i oko 5 % manje dekodiranja.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -40669,6 +40697,14 @@ Promjena se sprema kada pritisnete OK u Postavkama; Odustani ostavlja sve kako j
         <source>every 30 s, only from 144 MHz up and not on QO-100</source>
         <translation>svakih 30 s, samo od 144 MHz naviše i ne na QO-100</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Besselova metrika (uski signali)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>samo Q65, svako razdoblje: oko 1 s više kad se ništa ne dekodira (3 s na sporom računalu)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::notices::Strip</name>
@@ -41168,6 +41204,128 @@ Uvezi ga: njegovi QSO-i kopiraju se jednom u dnevnik NBMODES-a, bez duplikata.</
     <message>
         <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
         <translation>Spremljene WAV datoteke sada se stvarno brišu nakon 7 dana. Da ih zadržite: ☰ › Datoteka › Spremanje › Čuvaj spremljene WAV datoteke › Zauvijek.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>Postavke proteklih dana</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES čuva kopiju postavki za svaki od zadnjih 7 dana u kojima je korišten. Povratkom se mijenjaju radio, zvuk, profili i sve opcije; dnevnik i ALL.TXT se ne diraju.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Dan</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Pozivni znak</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Radio</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Audio ulaz</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>Odabrane postavke vratit će se pri sljedećem pokretanju NBMODES-a.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>Vrati se na ovaj dan…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>Zadrži trenutačne postavke</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Zatvori</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>Prije zadnjeg povratka</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>Danas, prvo pokretanje (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>Vratiti se na ove postavke: %1?
+
+NBMODES se sada zatvara: ponovno ga otvorite i naći ćete ih. Trenutačne postavke se čuvaju i ostaju na ovom popisu.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>Zatvori NBMODES i vrati se</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Datoteka postavki ne može se zapisati: ništa nije promijenjeno.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>Jezgre ovog računala: %1, memorija: %2 GB.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>S punim FT8 dekoderom dekodiranja mogu stići prekasno.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Lagani: oko četvrtine posla, oko 5 % manje dekodiranja na punom opsegu.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Puni: sva dekodiranja. Ako računalo ne stiže, NBMODES sam smanjuje posao.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>Sada u upotrebi: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>puni</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>lagani</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>vaše postavke</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>Možete to promijeniti u bilo kojem trenutku: ☰ › Dekodiranje › Snaga računala › Lagani ili puni FT8 dekoder…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Lagani ili puni FT8 dekoder</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Lagani dekoder</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Puni dekoder</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>Ostavi kako jest</translation>
     </message>
 </context>
 </TS>

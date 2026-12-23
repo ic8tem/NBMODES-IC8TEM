@@ -17552,6 +17552,18 @@ This cannot be undone.</source>
         <source>FT8/FT4 late phase</source>
         <translation>FT8/FT4 vėlyvoji fazė</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Beselio metrika (siauri signalai)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>Praėjusių dienų nustatymai…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Lengvas arba pilnas FT8 dekoderis…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -19995,6 +20007,10 @@ Pavyzdys: radijas ties 144 MHz, kad būtų rodoma 10368 MHz -&gt; poslinkis -102
         <location filename="../widgets/widegraph.cpp" line="653"/>
         <source>Read Palette</source>
         <translation>Skaityti paletę</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>Šaukiniai virš signalų (FT8 ir FT4)</translation>
     </message>
 </context>
 <context>
@@ -27680,6 +27696,18 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
         <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
         <translation>Paskutiniai 20 trumpų pranešimų su laiku: įrašyti QSO, atmetimai, klaidos.</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Tik Q65: perskaito daugiau silpnų signalų su mažu Doplerio išplitimu ir iš anksto nežinomais šaukiniais, pažymėti (B). Naudoja kiek daugiau CPU.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>Grąžina vienos iš paskutinių 7 dienų nustatymus.</translation>
+    </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>Lėtas kompiuteris: su lengvu maždaug ketvirtadalis darbo ir maždaug 5 % mažiau dekodavimų.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27768,6 +27796,14 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Sulaikyti silpnus nepatvirtintus AP dekodavimus</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Beselio metrika (siauri signalai)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>tik Q65, kiekvienu periodu: maždaug 1 s ilgiau, kai nieko nedekoduojama (3 s lėtame kompiuteryje)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
@@ -27807,6 +27843,203 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
     <message>
         <source>No notices yet.</source>
         <translation>Pranešimų dar nėra.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>Praėjusių dienų nustatymai</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES saugo nustatymų kopiją už kiekvieną iš paskutinių 7 dienų, kai buvo naudojama. Grįžus pasikeičia radijas, garsas, profiliai ir visos parinktys; žurnalas ir ALL.TXT neliečiami.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Diena</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Šaukinys</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Radijas</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Garso įvestis</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>Pasirinkti nustatymai grįš kitą kartą paleidus NBMODES.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>Grįžti į šią dieną…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>Palikti dabartinius nustatymus</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Uždaryti</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>Prieš paskutinį grįžimą</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>Šiandien, pirmas paleidimas (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>Grįžti prie šių nustatymų: %1?
+
+NBMODES dabar užsidarys: atverkite ją iš naujo ir juos rasite. Dabartiniai nustatymai išsaugomi ir lieka šiame sąraše.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>Uždaryti NBMODES ir grįžti</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Į nustatymų failą įrašyti negalima: niekas nepakeista.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>Šio kompiuterio branduoliai: %1, atmintis: %2 GB.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>Naudojant pilną FT8 dekoderį, dekodavimai gali vėluoti.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Lengvas: maždaug ketvirtadalis darbo, maždaug 5 % mažiau dekodavimų perpildytame diapazone.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Pilnas: visi dekodavimai. Jei kompiuteris nespėja, NBMODES pats sumažina darbą.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>Dabar naudojamas: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>pilnas</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>lengvas</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>jūsų nustatymai</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>Tai galite pakeisti bet kada: ☰ › Dekoduoti › Kompiuterio galia › Lengvas arba pilnas FT8 dekoderis…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Lengvas arba pilnas FT8 dekoderis</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Lengvas dekoderis</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Pilnas dekoderis</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>Palikti kaip yra</translation>
+    </message>
+</context>
+<context>
+    <name>QPlatformTheme</name>
+    <message>
+        <source>OK</source>
+        <translation>Gerai</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Išsaugoti</translation>
+    </message>
+    <message>
+        <source>Save All</source>
+        <translation>Išsaugoti viską</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Atidaryti</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>&amp;Taip</translation>
+    </message>
+    <message>
+        <source>Yes to &amp;All</source>
+        <translation>Taip &amp;visiems</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>&amp;Ne</translation>
+    </message>
+    <message>
+        <source>N&amp;o to All</source>
+        <translation>N&amp;e visiems</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>Nutraukti</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Bandyti dar kartą</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>Ignoruoti</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Uždaryti</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Atšaukti</translation>
+    </message>
+    <message>
+        <source>Discard</source>
+        <translation>Atmesti</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Pagalba</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Taikyti</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Atstatyti</translation>
+    </message>
+    <message>
+        <source>Restore Defaults</source>
+        <translation>Atkurti numatytuosius</translation>
     </message>
 </context>
 </TS>

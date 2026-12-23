@@ -17550,6 +17550,18 @@ This cannot be undone.</source>
         <source>FT8/FT4 late phase</source>
         <translation>שלב מאוחר של FT8/FT4</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, מדד בסל (אותות צרים)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>הגדרות מהימים הקודמים…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>מפענח FT8 קל או מלא…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -19993,6 +20005,10 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <location filename="../widgets/widegraph.cpp" line="653"/>
         <source>Read Palette</source>
         <translation>קרא פלטה</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>אותות קריאה מעל האותות (FT8 ו-FT4)</translation>
     </message>
 </context>
 <context>
@@ -27676,6 +27692,18 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
         <translation>20 ההודעות הקצרות האחרונות עם השעה שלהן: QSO שנרשמו, דחיות, שגיאות.</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Q65 בלבד: קורא יותר אותות חלשים עם פיזור דופלר קטן ואותות קריאה שאינם ידועים מראש, מסומנים (B). משתמש במעט יותר CPU.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>חוזר להגדרות של אחד מ-7 הימים האחרונים.</translation>
+    </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>מחשב איטי: עם הקל כרבע מהעבודה וכ-5% פחות פענוחים.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27764,6 +27792,14 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>החזק פענוחי AP חלשים שלא אושרו</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, מדד בסל (אותות צרים)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>Q65 בלבד, בכל מחזור: כשנייה אחת יותר כשלא מפוענח דבר (3 שניות במחשב איטי)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
@@ -27803,6 +27839,128 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>No notices yet.</source>
         <translation>אין עדיין הודעות.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>הגדרות מהימים הקודמים</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES שומר עותק של ההגדרות לכל אחד מ-7 הימים האחרונים שבהם נעשה בו שימוש. חזרה לאחור משנה את הרדיו, השמע, הפרופילים וכל האפשרויות; היומן ו-ALL.TXT אינם משתנים.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>יום</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>אות קריאה</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>רדיו</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>כניסת שמע</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>ההגדרות שנבחרו יחזרו בהפעלה הבאה של NBMODES.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>חזרה ליום זה…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>שמירת ההגדרות הנוכחיות</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>סגור</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>לפני החזרה האחרונה</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>היום, הפעלה ראשונה (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>לחזור להגדרות אלה: %1?
+
+NBMODES ייסגר כעת: פתחו אותו שוב ותמצאו אותן. ההגדרות הנוכחיות נשמרות ונשארות ברשימה זו.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>סגירת NBMODES וחזרה</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>לא ניתן לכתוב לקובץ ההגדרות: שום דבר לא השתנה.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>במחשב זה %1 ליבות ו-%2 GB זיכרון.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>עם מפענח FT8 המלא הפענוחים עלולים להגיע באיחור.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>קל: כרבע מהעבודה, כ-5% פחות פענוחים בתחום עמוס.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>מלא: כל הפענוחים. אם המחשב לא עומד בקצב, NBMODES מקל את העבודה בעצמו.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>בשימוש כעת: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>מלא</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>קל</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>ההגדרות שלך</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>אפשר לשנות זאת בכל עת: ☰ › פענוח › הספק המחשב › מפענח FT8 קל או מלא…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>מפענח FT8 קל או מלא</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>מפענח קל</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>מפענח מלא</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>להשאיר כמו שזה</translation>
     </message>
 </context>
 </TS>

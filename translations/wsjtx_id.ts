@@ -17548,6 +17548,18 @@ Tindakan ini tidak dapat dibatalkan.</translation>
         <source>FT8/FT4 late phase</source>
         <translation>Fase akhir FT8/FT4</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, metrik Bessel (sinyal sempit)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>Pengaturan hari-hari lalu…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Dekoder FT8 ringan atau penuh…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -19991,6 +20003,10 @@ Contoh: radio di 144 MHz untuk menampilkan 10368 MHz -&gt; offset -10224 MHz.</t
         <location filename="../widgets/widegraph.cpp" line="653"/>
         <source>Read Palette</source>
         <translation>Baca Palet</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>Callsign di atas sinyal (FT8 dan FT4)</translation>
     </message>
 </context>
 <context>
@@ -27672,6 +27688,18 @@ File › Pengaturan › Frekuensi (klik di sini untuk membukanya).</translation>
         <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
         <translation>20 pemberitahuan singkat terakhir beserta waktunya: QSO tercatat, penolakan, kesalahan.</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Hanya Q65: membaca lebih banyak sinyal lemah dengan sebaran Doppler kecil dan callsign yang belum diketahui, ditandai (B). CPU sedikit lebih banyak.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>Kembali ke pengaturan salah satu dari 7 hari terakhir.</translation>
+    </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>PC lambat: dengan yang ringan sekitar seperempat beban kerja dan sekitar 5% lebih sedikit dekode.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27760,6 +27788,14 @@ File › Pengaturan › Frekuensi (klik di sini untuk membukanya).</translation>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Tahan dekode AP lemah yang belum dikonfirmasi</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, metrik Bessel (sinyal sempit)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>hanya Q65, setiap periode: sekitar 1 dtk lebih lama bila tidak ada yang didekode (3 dtk di PC lambat)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
@@ -27799,6 +27835,203 @@ File › Pengaturan › Frekuensi (klik di sini untuk membukanya).</translation>
     <message>
         <source>No notices yet.</source>
         <translation>Belum ada pemberitahuan.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>Pengaturan hari-hari lalu</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES menyimpan salinan pengaturan untuk setiap hari dari 7 hari terakhir pemakaiannya. Kembali ke hari lalu mengubah radio, audio, profil, dan semua opsi; log dan ALL.TXT tidak disentuh.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Hari</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Callsign</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Radio</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Masukan audio</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>Pengaturan yang dipilih akan kembali saat NBMODES dijalankan berikutnya.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>Kembali ke hari yang dipilih…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>Pertahankan pengaturan saat ini</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Tutup</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>Sebelum terakhir kali kembali</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>Hari ini, start pertama (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>Kembali ke pengaturan ini: %1?
+
+NBMODES akan ditutup sekarang: buka lagi dan Anda akan menemukannya. Pengaturan saat ini disimpan dan tetap ada di daftar ini.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>Tutup NBMODES dan kembali</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>File pengaturan tidak dapat ditulis: tidak ada yang diubah.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>PC ini memiliki %1 inti dan memori %2 GB.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>Dengan dekoder FT8 penuh, hasil dekode bisa terlambat.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Ringan: sekitar seperempat beban kerja, sekitar 5% lebih sedikit dekode di band yang padat.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Penuh: semua dekode. Jika PC tidak sanggup, NBMODES mengurangi beban kerja sendiri.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>Dipakai sekarang: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>penuh</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>ringan</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>pengaturan Anda sendiri</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>Anda dapat mengubahnya kapan saja: ☰ › Dekode › Daya PC › Dekoder FT8 ringan atau penuh…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Dekoder FT8 ringan atau penuh</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Dekoder ringan</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Dekoder penuh</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>Biarkan apa adanya</translation>
+    </message>
+</context>
+<context>
+    <name>QPlatformTheme</name>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Simpan</translation>
+    </message>
+    <message>
+        <source>Save All</source>
+        <translation>Simpan Semua</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Buka</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>&amp;Ya</translation>
+    </message>
+    <message>
+        <source>Yes to &amp;All</source>
+        <translation>Ya untuk &amp;Semua</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>&amp;Tidak</translation>
+    </message>
+    <message>
+        <source>N&amp;o to All</source>
+        <translation>T&amp;idak untuk Semua</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>Gugurkan</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Coba Lagi</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>Abaikan</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Tutup</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Batal</translation>
+    </message>
+    <message>
+        <source>Discard</source>
+        <translation>Buang</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Bantuan</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Terapkan</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Reset</translation>
+    </message>
+    <message>
+        <source>Restore Defaults</source>
+        <translation>Pulihkan Bawaan</translation>
     </message>
 </context>
 </TS>

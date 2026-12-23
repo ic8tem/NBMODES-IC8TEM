@@ -22470,6 +22470,18 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <source>Rotator settings…</source>
         <translation>Rotor ayarları…</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Bessel ölçütü (dar sinyaller)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>Geçmiş günlerin ayarları…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Hafif veya tam FT8 çözücü…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -25991,6 +26003,10 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <source>Time: none</source>
         <translation>Zaman: yok</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>Sinyallerin üstünde çağrı işaretleri (FT8 ve FT4)</translation>
     </message>
 </context>
 <context>
@@ -39457,6 +39473,18 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>Daha önce çalışılanlar için başka bir programın logunu kullanır: dosya yalnızca okunur, hiçbir şey kopyalanmaz.</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Yalnızca Q65: Doppler yayılması az ve çağrı işaretleri önceden bilinmeyen daha çok zayıf sinyali okur, (B) ile işaretler. Biraz daha çok CPU kullanır.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>Son 7 günden birinin ayarlarına geri döner.</translation>
+    </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>Yavaş PC: hafif olanla işin yaklaşık dörtte biri ve yaklaşık yüzde 5 daha az çözüm.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -40639,6 +40667,14 @@ Değişiklik Ayarlar'da Tamam'a bastığınızda kaydedilir; İptal her şeyi ol
         <source>every 30 s, only from 144 MHz up and not on QO-100</source>
         <translation>30 sn&apos;de bir, yalnızca 144 MHz ve üstünde, QO-100&apos;de değil</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Bessel ölçütü (dar sinyaller)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>yalnızca Q65, her periyotta: hiçbir şey çözülmediğinde yaklaşık 1 sn daha fazla (yavaş bir PC&apos;de 3 sn)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::notices::Strip</name>
@@ -41138,6 +41174,128 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
         <translation>Kaydedilen WAV dosyaları artık 7 gün sonra gerçekten siliniyor. Saklamak için: ☰ › Dosya › Kaydet › Kaydedilen WAV dosyalarını sakla › Süresiz.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>Geçmiş günlerin ayarları</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES, kullanıldığı son 7 günün her biri için ayarların bir kopyasını saklar. Geri dönmek telsizi, sesi, profilleri ve tüm seçenekleri değiştirir; log ve ALL.TXT değişmez.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Gün</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Çağrı işareti</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Telsiz</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Ses girişi</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>Seçilen ayarlar NBMODES&apos;in bir sonraki başlatılışında geri gelir.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>Bu güne geri dön…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>Şimdiki ayarları koru</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Kapat</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>Son geri dönüşten önce</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>Bugün, ilk başlatma (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>Bu ayarlara geri dönülsün mü: %1?
+
+NBMODES şimdi kapanıyor: yeniden açtığınızda bunları bulacaksınız. Şimdiki ayarlar saklanır ve bu listede kalır.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>NBMODES&apos;i kapat ve geri dön</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Ayar dosyası yazılamıyor: hiçbir şey değiştirilmedi.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>Bu PC&apos;de %1 çekirdek ve %2 GB bellek var.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>Tam FT8 çözücüyle çözümler geç gelebilir.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Hafif: işin yaklaşık dörtte biri, kalabalık bir bantta yaklaşık %5 daha az çözüm.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Tam: tüm çözümler. PC yetişemezse NBMODES işi kendiliğinden hafifletir.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>Şu anda kullanılan: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>tam</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>hafif</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>kendi ayarlarınız</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>İstediğiniz zaman değiştirebilirsiniz: ☰ › Kod Çöz › PC gücü › Hafif veya tam FT8 çözücü…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Hafif veya tam FT8 çözücü</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Hafif çözücü</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Tam çözücü</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>Olduğu gibi bırak</translation>
     </message>
 </context>
 </TS>

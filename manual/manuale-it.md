@@ -223,10 +223,10 @@ In questo manuale i comandi sono scritti come appaiono in italiano: *Menu › So
 
 - **Dalla 1.11.0 c'è un solo menu, ☰, in tutte le viste.** Nelle viste normale e JTDX la barra in alto ha solo **☰ Menu** (le parole File, Vista, Decodifica… non ci sono più); nelle viste compatta e MSHV è il pulsante **☰** della fascia in alto. **Ctrl+Maiusc+M** lo apre in ogni vista. Dentro trovi, in cima, **Automatismi** (Multi Answer, Caccia W&P+, Wait and Pounce, risposta ai CQ, DXpedition Fox/Hound, Locatori e DXCC) e poi, come prima, **File**, **Vista**, **Decodifica**, **Accessori**, **Strumenti**, **Profili** e **Aiuto**. Quando il manuale scrive **File › Log › Log…** intende **☰ › File › Log › Log…**. Le scorciatoie da tastiera restano le stesse. Dalla versione dopo la 1.12.0 cambia solo qualche lettera Alt+ dei menu: se la stessa lettera è di un comando vale il comando, e Alt+H ferma sempre la TX (tabelle in **Scorciatoie utili**).
 - Fermando il mouse su una voce di menu compare un **fumetto** che dice cosa fa, se fa trasmettere e perché è grigia. Si spengono con **☰ › Vista › Fumetti nei menu** (accesi di serie).
-- La lingua si sceglie in **Impostazioni › Generale**, riquadro «Grafica», casella **Lingua (serve il riavvio):**, oppure all'avvio con `--language <codice>` (per esempio `nbmodes.exe --language en`), che ha la precedenza. I file di traduzione sono 38 (l'inglese ne ha due, americano e britannico); arabo, ebraico e urdu si leggono da destra a sinistra. I pulsanti standard (OK, Annulla, Sì, No) sono tradotti dove Qt ha la traduzione.
+- La lingua si sceglie in **Impostazioni › Generale**, riquadro «Grafica», casella **Lingua (serve il riavvio):**, oppure all'avvio con `--language <codice>` (per esempio `nbmodes.exe --language en`), che ha la precedenza. I file di traduzione sono 38 (l'inglese ne ha due, americano e britannico); arabo, ebraico e urdu si leggono da destra a sinistra. I pulsanti standard (OK, Annulla, Sì, No) sono tradotti in tutte le lingue (dalla 1.14 anche in svedese, estone, norvegese, rumeno, greco, lituano, hindi, indonesiano, islandese, tailandese, urdu e sloveno).
 - Se usi un'altra lingua i nomi cambiano, ma la posizione dei comandi resta la stessa.
 - Nelle 15 lingue aggiunte per ultime (arabo, ceco, greco, ebraico, hindi, indonesiano, islandese, coreano, lituano, norvegese, olandese, rumeno, slovacco, tailandese, urdu) dalla 1.10.0 sono tradotti anche i testi originali di WSJT-X; alcune finestre nuove di NBMODES restano in inglese, e il manuale è quello inglese.
-- Dalla 1.14 c'è anche lo **sloveno**, per tutto il programma. È una traduzione automatica non ancora riletta da un radioamatore sloveno: se trovi un termine sbagliato, scrivilo a IC8TEM. I pulsanti standard di Qt e il manuale restano in inglese.
+- Dalla 1.14 c'è anche lo **sloveno**, per tutto il programma. È una traduzione automatica non ancora riletta da un radioamatore sloveno: se trovi un termine sbagliato, scrivilo a IC8TEM. Il manuale è quello inglese.
 
 
 ## Come leggere le novità
@@ -3274,6 +3274,7 @@ Su un PC vecchio la decodifica finale può non finire in tempo. Se arriva tardi,
 
 **Decodifica › Potenza del PC**:
 
+- **Decoder FT8 leggero o pieno…** (dalla 1.14): il leggero usa 1 ciclo e la sensibilità «Utilizzare soglie basse», cioè circa un quarto del lavoro, con circa il 5% di decodifiche in meno su una banda affollata (misurato su registrazioni). Il pieno è quello di serie. Alla prima installazione, sui PC con 2 core e 4 GB, NBMODES fa questa domanda da solo, una volta: se chiudi l'avviso resta il pieno. Chi aggiorna non vede la domanda, ma trova la voce qui.
 - **Adatta il decoder alla potenza del PC**: accesa di serie. Lasciala accesa.
 - **Riduzione dei candidati FT8 (CL)** ▸ **Automatica (solo quando il PC è al limite)** (di serie), **Spenta: tutti i candidati**, **60%**, **40%**, **25%**.
 

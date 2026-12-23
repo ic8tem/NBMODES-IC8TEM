@@ -130,7 +130,7 @@ As macros Tx1–Tx7 como no MSHV, também para MSK144, FT8, FT4, Q65 e JT65, fic
 ## Memória em PCs com pouca RAM
 
 - **Waterfall e placa de vídeo**: com algumas placas de vídeo, o waterfall desenhado pela GPU ia ocupando cada vez mais memória. Agora o NBMODES percebe isso, passa o desenho para o processador e avisa na barra de status. Com **☰ › Exibir › Aparência › Desenho do waterfall e do espectro › Automático (GPU se adequada)** ele volta a tentar a GPU depois de 7 dias; com **Sempre com a GPU** fica na GPU.
-- **Histórico dos painéis**: nos PCs com 4 GB de RAM ou menos, os painéis das decodificações guardam as últimas 2000 linhas (na versão de 32 bits sempre), para que a memória não cresça nas sessões longas.
+- **Histórico dos painéis**: nos PCs com 4 GB de RAM ou menos, os painéis das decodificações guardam as últimas 1000 linhas (2000 até a 1.13; na versão de 32 bits com mais de 4 GB são 2000), para que a memória não cresça nas sessões longas.
 - **CALL3.TXT mais rápido**: é lido em uma fração de segundo, a fase tardia não guarda uma segunda cópia dele na memória, e o arquivo é salvo no máximo uma vez por hora e ao fechar.
 
 ## Fechamento, travamentos e logs

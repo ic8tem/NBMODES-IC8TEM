@@ -17550,6 +17550,18 @@ This cannot be undone.</source>
         <source>FT8/FT4 late phase</source>
         <translation>FT8/FT4 विलंबित चरण</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, बेसेल मेट्रिक (संकीर्ण सिग्नल)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>पिछले दिनों की सेटिंग्स…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>हल्का या पूर्ण FT8 डिकोडर…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -19993,6 +20005,10 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <location filename="../widgets/widegraph.cpp" line="653"/>
         <source>Read Palette</source>
         <translation>पैलेट पढ़ें</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>सिग्नलों के ऊपर कॉलसाइन (FT8 और FT4)</translation>
     </message>
 </context>
 <context>
@@ -27676,6 +27692,18 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
         <translation>पिछली 20 छोटी सूचनाएँ, समय सहित: लॉग किए गए QSO, अस्वीकृतियाँ, त्रुटियाँ।</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>केवल Q65: कम डॉप्लर फैलाव और पहले से अज्ञात कॉलसाइन वाले अधिक कमज़ोर सिग्नल पढ़ता है, (B) चिह्न के साथ। CPU का थोड़ा अधिक उपयोग होता है।</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>पिछले 7 दिनों में से किसी एक दिन की सेटिंग्स पर लौटता है।</translation>
+    </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>धीमा PC: हल्के वाले से लगभग एक चौथाई काम और लगभग 5% कम डिकोड।</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27764,6 +27792,14 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>कमज़ोर अपुष्ट AP डिकोड रोकें</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, बेसेल मेट्रिक (संकीर्ण सिग्नल)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>केवल Q65, हर अवधि में: कुछ भी डिकोड न होने पर लगभग 1 सेकंड अधिक (धीमे PC पर 3 सेकंड)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
@@ -27803,6 +27839,203 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>No notices yet.</source>
         <translation>अभी तक कोई सूचना नहीं।</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>पिछले दिनों की सेटिंग्स</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES उपयोग के पिछले 7 दिनों में से हर दिन की सेटिंग्स की एक प्रति रखता है। पीछे लौटने पर रेडियो, ऑडियो, प्रोफ़ाइल और सभी विकल्प बदल जाते हैं; लॉग और ALL.TXT नहीं बदलते।</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>दिन</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>कॉलसाइन</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>रेडियो</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>ऑडियो इनपुट</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>चुनी गई सेटिंग्स NBMODES के अगली बार शुरू होने पर लौट आएँगी।</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>इस दिन पर लौटें…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>मौजूदा सेटिंग्स रखें</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>बंद करें</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>पिछली बार लौटने से पहले</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>आज, पहली शुरुआत (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>इन सेटिंग्स पर लौटें: %1?
+
+NBMODES अभी बंद होगा: इसे फिर से खोलें, वे मिल जाएँगी। मौजूदा सेटिंग्स सुरक्षित रहती हैं और इस सूची में बनी रहती हैं।</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>NBMODES बंद करें और लौटें</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>सेटिंग्स फ़ाइल में लिखा नहीं जा सकता: कुछ भी नहीं बदला गया।</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>इस PC में %1 कोर और %2 GB मेमोरी है।</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>पूर्ण FT8 डिकोडर के साथ डिकोड देर से आ सकते हैं।</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>हल्का: लगभग एक चौथाई काम, भीड़ वाले बैंड पर लगभग 5% कम डिकोड।</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>पूर्ण: सभी डिकोड। यदि PC साथ न दे पाए, तो NBMODES अपने आप काम घटा देता है।</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>अभी उपयोग में: %1।</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>पूर्ण</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>हल्का</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>आपकी अपनी सेटिंग्स</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>आप इसे कभी भी बदल सकते हैं: ☰ › डिकोड › PC शक्ति › हल्का या पूर्ण FT8 डिकोडर…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>हल्का या पूर्ण FT8 डिकोडर</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>हल्का डिकोडर</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>पूर्ण डिकोडर</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>जैसा है वैसा रहने दें</translation>
+    </message>
+</context>
+<context>
+    <name>QPlatformTheme</name>
+    <message>
+        <source>OK</source>
+        <translation>ठीक है</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>सहेजें</translation>
+    </message>
+    <message>
+        <source>Save All</source>
+        <translation>सभी सहेजें</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>खोलें</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>हाँ(&amp;Y)</translation>
+    </message>
+    <message>
+        <source>Yes to &amp;All</source>
+        <translation>सभी के लिए हाँ(&amp;A)</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>नहीं(&amp;N)</translation>
+    </message>
+    <message>
+        <source>N&amp;o to All</source>
+        <translation>सभी के लिए नहीं(&amp;O)</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>निरस्त करें</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>पुनः प्रयास करें</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>अनदेखा करें</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>बंद करें</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>रद्द करें</translation>
+    </message>
+    <message>
+        <source>Discard</source>
+        <translation>खारिज करें</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>सहायता</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>लागू करें</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>रीसेट करें</translation>
+    </message>
+    <message>
+        <source>Restore Defaults</source>
+        <translation>डिफ़ॉल्ट पुनर्स्थापित करें</translation>
     </message>
 </context>
 </TS>

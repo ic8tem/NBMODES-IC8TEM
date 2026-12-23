@@ -22462,6 +22462,18 @@ Tills filen är tillbaka startar inte avkodningen.</translation>
         <source>Rotator settings…</source>
         <translation>Rotorinställningar…</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Bessel-metrik (smala signaler)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>Inställningar från de senaste dagarna…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Lätt eller fullständig FT8-avkodare…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -25977,6 +25989,10 @@ Exempel: riggen på 144 MHz för att visa 10368 MHz -&gt; offset -10224 MHz.</tr
     <message>
         <source>Time: none</source>
         <translation>Tid: ingen</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>Anropssignaler ovanför signalerna (FT8 och FT4)</translation>
     </message>
 </context>
 <context>
@@ -39442,6 +39458,18 @@ Mitt suffix = %O   Hans suffix = %H   Skiljesiffra + mitt suffix = %SO   Skiljes
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>Använder ett annat programs logg för «tidigare körd»: filen läses bara, inget kopieras.</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Endast Q65: läser fler svaga signaler med liten Dopplerspridning och anropssignaler som inte är kända i förväg, märkta (B). Använder lite mer CPU.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>Går tillbaka till inställningarna från en av de senaste 7 dagarna.</translation>
+    </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>Långsam dator: med den lätta ungefär en fjärdedel av arbetet och ungefär 5 % färre avkodningar.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -40624,6 +40652,14 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <source>every 30 s, only from 144 MHz up and not on QO-100</source>
         <translation>var 30:e s, endast från 144 MHz och uppåt och inte på QO-100</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Bessel-metrik (smala signaler)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>endast Q65, varje period: cirka 1 s mer när inget avkodas (3 s på en långsam dator)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::notices::Strip</name>
@@ -41123,6 +41159,203 @@ Importera den: dess QSO:n kopieras en gång till NBMODES logg, utan dubbletter.<
     <message>
         <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
         <translation>Sparade WAV-filer raderas nu verkligen efter 7 dagar. För att behålla dem: ☰ › Arkiv › Spara › Behåll sparade WAV-filer › För alltid.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>Inställningar från de senaste dagarna</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES sparar en kopia av inställningarna för var och en av de senaste 7 dagarna då det användes. När du går tillbaka ändras radio, ljud, profiler och alla alternativ; loggen och ALL.TXT rörs inte.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Dag</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Anropssignal</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Radio</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Ljudingång</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>De valda inställningarna är tillbaka vid nästa start av NBMODES.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>Gå tillbaka till den här dagen…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>Behåll de nuvarande inställningarna</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Stäng</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>Innan du senast gick tillbaka</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>I dag, första starten (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>Gå tillbaka till de här inställningarna: %1?
+
+NBMODES stängs nu: öppna det igen så hittar du dem. De nuvarande inställningarna sparas och finns kvar i listan.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>Stäng NBMODES och gå tillbaka</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Det går inte att skriva inställningsfilen: inget har ändrats.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>Den här datorn har %1 kärnor och %2 GB minne.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>Med den fullständiga FT8-avkodaren kan avkodningarna komma för sent.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Lätt: ungefär en fjärdedel av arbetet, ungefär 5 % färre avkodningar på ett fullt band.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Fullständig: alla avkodningar. Om datorn inte hinner med minskar NBMODES arbetet själv.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>Används nu: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>fullständig</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>lätt</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>dina egna inställningar</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>Du kan ändra det när som helst: ☰ › Avkoda › Datorns kapacitet › Lätt eller fullständig FT8-avkodare…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Lätt eller fullständig FT8-avkodare</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Lätt avkodare</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Fullständig avkodare</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>Lämna som det är</translation>
+    </message>
+</context>
+<context>
+    <name>QPlatformTheme</name>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Spara</translation>
+    </message>
+    <message>
+        <source>Save All</source>
+        <translation>Spara alla</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Öppna</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>&amp;Ja</translation>
+    </message>
+    <message>
+        <source>Yes to &amp;All</source>
+        <translation>Ja till &amp;alla</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>&amp;Nej</translation>
+    </message>
+    <message>
+        <source>N&amp;o to All</source>
+        <translation>N&amp;ej till alla</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>Avbryt åtgärden</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Försök igen</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>Ignorera</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Stäng</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Avbryt</translation>
+    </message>
+    <message>
+        <source>Discard</source>
+        <translation>Kasta</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Hjälp</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Verkställ</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Återställ</translation>
+    </message>
+    <message>
+        <source>Restore Defaults</source>
+        <translation>Återställ standardvärden</translation>
     </message>
 </context>
 </TS>

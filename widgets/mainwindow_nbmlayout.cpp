@@ -246,6 +246,7 @@
 #include <QRadioButton>
 #include "NbmResources.hpp"
 #include "NbmHostDialogs.hpp"   // nbm::totalRamMB ()
+#include "NbmCores.hpp"        // voce 742
 #include "lib/nbm_mscleaner.hpp"
 #include "NbmAircraft.hpp"
 #include "NbmAircraftAsync.hpp"
@@ -6407,6 +6408,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                                                && !testModeWithoutGui);
     if (firstRunNow)
       QTimer::singleShot (2500, this, &MainWindow::nbmFirstRun);
+    nbmFt8LightSetup (firstRunNow, testModeWithoutGui);   // voce 742: solo PC con 2 core e 4 GB, una volta
     // IC8TEM-Claude (18/12, voce 491 punto 6, IC8TEM: «Sì, una volta»): al primo avvio di una versione nuova le novità
     // e il pulsante del manuale, una volta sola (NbmNewsSeenForVersion in [MultiSettings]). Leggera: una QMessageBox
     // non modale, testo semplice. Mai con --force-setup, in --test-mode senza NBM_TEST_GUI e nello stesso avvio
@@ -15963,6 +15965,84 @@ void MainWindow::nbmSyncGridColors ()
     };
   m_nbmGridWin->setHighlightColors (bgFor (H::GridBand, QColor {0xc8, 0xf2, 0xcf}),
                                     bgFor (H::DXCCBand, QColor {0xe9, 0xc8, 0xf5}));
+}
+
+// IC8TEM-Claude (23/12, voce 742, IC8TEM: «Chiedi al primo avvio»): regole e testi in NbmFt8Light.hpp
+nbm::ft8light::Decoder MainWindow::nbmFt8LightNow () const
+{
+  nbm::ft8light::Decoder d;
+  d.multithread = m_multithreadFT8;
+  d.cycles = m_nFT8Cycles;
+  d.sensitivity = m_ft8Sensitivity;
+  d.threads = m_ft8threads;
+  d.thinning = m_settings->value ("NBM/CandThin", 0).toInt ();
+  d.swlCycles = m_settings->value ("NBM/Ft8SwlCycles", 0).toInt ();
+  return d;
+}
+
+void MainWindow::nbmFt8LightSetup (bool firstRunNow, bool testModeWithoutGui)
+{
+  using namespace nbm::ft8light;
+  auto const saved = m_settings->value (askKey ()).toString ();
+  if (saved == done ()) return;
+  Start s;
+  s.testModeWithoutGui = testModeWithoutGui;
+  s.firstRunNow = firstRunNow;
+  s.hadDecoderSettings = m_settings->contains ("Common/NFT8Cycles");
+  s.cores = nbm::physicalCores ();
+  s.ramMB = nbm::totalRamMB ();
+  auto const state = stateAtStart (saved, s);
+  if (state != saved) m_settings->setValue (askKey (), state);
+  if (state != pending () || testModeWithoutGui) return;
+  auto * t = new QTimer {this};
+  connect (t, &QTimer::timeout, this, [this, t] {
+      if (m_closing) {t->stop (); return;}
+      switch (step (m_settings->value (askKey ()).toString (), m_settings->value ("NBM/FirstRunDone", false).toBool (),
+                    QApplication::activeModalWidget () || QApplication::activePopupWidget (), nbmFt8LightNow ()))
+        {
+        case Step::Wait: return;
+        case Step::Drop: break;
+        case Step::Ask:
+          LOG_INFO ("Primo avvio: PC con " << nbm::physicalCores () << " core e " << nbm::totalRamMB ()
+                    << " MB, domanda sul decoder FT8 leggero o pieno (una volta sola)");
+          nbmFt8LightWindow ();
+          break;
+        }
+      m_settings->setValue (askKey (), done ());
+      t->stop ();
+      t->deleteLater ();
+    });
+  t->start (5000);   // dopo il benvenuto (2,5 s) e la finestra del computer (1,5 s)
+}
+
+void MainWindow::nbmFt8LightWindow ()
+{
+  using namespace nbm::ft8light;
+  if (auto * open = findChild<QMessageBox *> (QStringLiteral ("nbmFt8LightBox"))) {open->raise (); open->activateWindow (); return;}
+  auto const b = makeBox (this, nbm::physicalCores (), nbm::totalRamMB (), kindOf (nbmFt8LightNow ()));
+  auto choose = [this] (bool light) {
+      // le stesse voci del menu: il regolatore del carico riparte da livello 0 e le spunte restano giuste
+      if (!m_multithreadFT8) ui->actionUse_multithreaded_FT8_decoder->trigger ();
+      (light ? ui->actionDecFT8cycles1 : ui->actionDecFT8cycles3)->trigger ();
+      (light ? ui->actionlowFT8thresholds : ui->actionFT8subpass)->trigger ();
+      m_settings->setValue ("Common/MultithreadedFT8decoder", true);
+      m_settings->setValue ("Common/NFT8Cycles", m_nFT8Cycles);
+      m_settings->setValue ("Common/FT8Sensitivity", m_ft8Sensitivity);
+      LOG_INFO ("OPZIONE decoder FT8 " << (light ? "leggero" : "pieno") << ": cicli " << m_nFT8Cycles
+                << ", sensibilita' " << m_ft8Sensitivity);
+    };
+  connect (b.light, &QPushButton::clicked, this, [choose] {choose (true);});
+  connect (b.full, &QPushButton::clicked, this, [choose] {choose (false);});
+  if (m_splash && m_splash->isVisible ()) m_splash->hide ();
+  b.box->show ();
+  // prova a vista (solo NBM_TEST_GUI): NBM_FT8LIGHT_GRAB=<png> fotografa la domanda e la chiude
+  auto const grab = qEnvironmentVariable ("NBM_FT8LIGHT_GRAB");
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && !grab.isEmpty ())
+    QTimer::singleShot (1500, b.box, [box = b.box, grab] {
+        bool const ok = box->grab ().save (grab);
+        LOG_INFO ("Decoder FT8 leggero o pieno: foto di prova " << (ok ? "salvata in " : "NON salvata in ") << grab.toStdString ());
+        box->close ();
+      });
 }
 
 void MainWindow::nbmFirstRun ()

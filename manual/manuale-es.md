@@ -130,7 +130,7 @@ Las macros Tx1–Tx7 como en MSHV, también para MSK144, FT8, FT4, Q65 y JT65, e
 ## Memoria en PC con poca RAM
 
 - **Cascada y tarjeta gráfica**: con algunas tarjetas gráficas, la cascada dibujada por la GPU iba ocupando cada vez más memoria. Ahora NBMODES lo nota, pasa el dibujo al procesador y lo indica en la barra de estado. Con **☰ › Ver › Apariencia › Dibujo de la cascada y del espectro › Automático (GPU si es adecuada)** vuelve a probar la GPU al cabo de 7 días; con **Siempre con la GPU** se queda en la GPU.
-- **Historial de los paneles**: en los PC con 4 GB de RAM o menos los paneles de decodificaciones guardan las últimas 2000 líneas (en la versión de 32 bits siempre), para que la memoria no crezca en las sesiones largas.
+- **Historial de los paneles**: en los PC con 4 GB de RAM o menos los paneles de decodificaciones guardan las últimas 1000 líneas (2000 hasta la 1.13; en la versión de 32 bits con más de 4 GB son 2000), para que la memoria no crezca en las sesiones largas.
 - **CALL3.TXT más rápido**: se lee en una fracción de segundo, la fase tardía no guarda una segunda copia en memoria, y el archivo se guarda como mucho una vez por hora y al cerrar.
 
 ## Cierre, bloqueos y registros

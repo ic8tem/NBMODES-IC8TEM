@@ -17548,6 +17548,18 @@ This cannot be undone.</source>
         <source>FT8/FT4 late phase</source>
         <translation>FT8/FT4 후반 단계</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, 베셀 메트릭(좁은 신호)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>지난 날의 설정…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>경량 또는 전체 FT8 디코더…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -19991,6 +20003,10 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <location filename="../widgets/widegraph.cpp" line="653"/>
         <source>Read Palette</source>
         <translation>팔레트 읽기</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>신호 위에 콜사인 표시(FT8 및 FT4)</translation>
     </message>
 </context>
 <context>
@@ -27672,6 +27688,18 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
         <translation>최근의 짧은 알림 20개를 시각과 함께 표시합니다: 기록된 QSO, 거부, 오류.</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Q65 전용: 도플러 확산이 작고 콜사인을 미리 알 수 없는 약한 신호를 더 많이 읽어 (B)로 표시합니다. CPU를 조금 더 사용합니다.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>최근 7일 중 하루의 설정으로 돌아갑니다.</translation>
+    </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>느린 PC: 경량은 작업량이 약 4분의 1이고 디코딩이 약 5% 적습니다.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27760,6 +27788,14 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>확인되지 않은 약한 AP 디코딩 보류</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, 베셀 메트릭(좁은 신호)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>Q65 전용, 매 주기: 아무것도 디코딩되지 않으면 약 1초 추가(느린 PC에서는 3초)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
@@ -27799,6 +27835,128 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>No notices yet.</source>
         <translation>아직 알림이 없습니다.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>지난 날의 설정</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES는 사용한 최근 7일 각각에 대해 설정 사본을 보관합니다. 되돌리면 무전기, 오디오, 프로필 및 모든 옵션이 바뀌며, 로그와 ALL.TXT는 그대로입니다.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>날짜</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>콜사인</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>무전기</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>오디오 입력</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>선택한 설정은 다음에 NBMODES를 시작할 때 적용됩니다.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>이 날로 돌아가기…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>현재 설정 유지</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>닫기</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>마지막으로 되돌리기 전</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>오늘, 첫 시작(%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>이 설정으로 돌아갈까요: %1?
+
+NBMODES가 지금 종료됩니다. 다시 열면 이 설정이 적용되어 있습니다. 현재 설정은 보관되며 이 목록에 남습니다.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>NBMODES를 종료하고 되돌리기</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>설정 파일에 쓸 수 없습니다: 아무것도 변경되지 않았습니다.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>이 PC는 %1코어, 메모리 %2 GB입니다.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>전체 FT8 디코더를 쓰면 디코딩이 늦게 나올 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>경량: 작업량은 약 4분의 1, 혼잡한 밴드에서 디코딩이 약 5% 적습니다.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>전체: 모든 디코딩. PC가 따라가지 못하면 NBMODES가 스스로 작업을 줄입니다.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>현재 사용 중: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>전체</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>경량</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>사용자 설정</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>언제든지 바꿀 수 있습니다: ☰ › 디코딩 › PC 전원 › 경량 또는 전체 FT8 디코더…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>경량 또는 전체 FT8 디코더</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>경량 디코더</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>전체 디코더</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>그대로 두기</translation>
     </message>
 </context>
 </TS>

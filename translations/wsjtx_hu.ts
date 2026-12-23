@@ -22670,6 +22670,18 @@ Amíg a fájl nincs meg, a dekódolás nem indul el.</translation>
         <source>Rotator settings…</source>
         <translation>Forgató beállításai…</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Bessel-metrika (keskeny jelek)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>Az elmúlt napok beállításai…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Könnyű vagy teljes FT8-dekóder…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -26102,6 +26114,10 @@ Példa: a rádió 144 MHz-en, hogy 10368 MHz látsszon -&gt; eltolás -10224 MHz
     <message>
         <source>Time: none</source>
         <translation>Idő: nincs</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>Hívójelek a jelek fölött (FT8 és FT4)</translation>
     </message>
 </context>
 <context>
@@ -39624,6 +39640,18 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>Egy másik program naplóját használja a «korábban forgalmazott» jelzéshez: a fájlt csak olvassa, semmit sem másol.</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Csak Q65: több gyenge, kis Doppler-szórású, előre nem ismert hívójelű jelet olvas ki, (B) jelöléssel. Kicsit több CPU-t használ.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>Visszaállítja az utolsó 7 nap egyikének beállításait.</translation>
+    </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>Lassú PC: a könnyűvel a munka kb. negyede és kb. 5%-kal kevesebb dekódolás.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -40806,6 +40834,14 @@ A változás akkor mentődik, amikor megnyomja az OK gombot a Beállításokban;
         <source>every 30 s, only from 144 MHz up and not on QO-100</source>
         <translation>30 s-onként, csak 144 MHz-től felfelé, a QO-100-on nem</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Bessel-metrika (keskeny jelek)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>csak Q65, minden periódusban: kb. 1 másodperccel több, ha semmi sem dekódolódik (lassú PC-n 3 s)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::notices::Strip</name>
@@ -41305,6 +41341,128 @@ Importálás: a QSO-it egyszer átmásolja az NBMODES naplóba, ismétlődések 
     <message>
         <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
         <translation>A mentett WAV fájlok mostantól valóban törlődnek 7 nap után. A megtartásukhoz: ☰ › Fájl › Mentés › Mentett WAV fájlok megtartása › Örökre.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>Az elmúlt napok beállításai</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>Az NBMODES minden olyan napról megőrzi a beállítások másolatát, amikor használták, az utolsó 7 napig. A visszatérés megváltoztatja a rádiót, a hangot, a profilokat és az összes beállítást; a naplót és az ALL.TXT fájlt nem érinti.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Nap</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Hívójel</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Rádió</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Hangbemenet</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>A kiválasztott beállítások az NBMODES következő indításakor térnek vissza.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>Visszatérés ehhez a naphoz…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>A jelenlegi beállítások megtartása</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Bezárás</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>A legutóbbi visszatérés előtt</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>Ma, első indítás (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>Visszatér ezekhez a beállításokhoz: %1?
+
+Az NBMODES most bezárul: nyissa meg újra, és ott lesznek. A jelenlegi beállítások megmaradnak ebben a listában.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>Az NBMODES bezárása és visszatérés</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>A beállításfájl nem írható: semmi sem változott.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>Ebben a PC-ben %1 mag és %2 GB memória van.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>A teljes FT8-dekóderrel a dekódolások késhetnek.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Könnyű: a munka kb. negyede, kb. 5%-kal kevesebb dekódolás zsúfolt sávon.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Teljes: minden dekódolás. Ha a PC nem bírja, az NBMODES magától csökkenti a munkát.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>Jelenleg használt: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>teljes</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>könnyű</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>saját beállítások</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>Bármikor megváltoztatható: ☰ › Dekódolás › A PC teljesítménye › Könnyű vagy teljes FT8-dekóder…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Könnyű vagy teljes FT8-dekóder</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Könnyű dekóder</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Teljes dekóder</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>Maradjon így</translation>
     </message>
 </context>
 </TS>

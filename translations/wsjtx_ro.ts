@@ -17552,6 +17552,18 @@ Acțiunea nu poate fi anulată.</translation>
         <source>FT8/FT4 late phase</source>
         <translation>Faza târzie FT8/FT4</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, metrica Bessel (semnale înguste)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>Setările din zilele trecute…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Decodor FT8 ușor sau complet…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -19995,6 +20007,10 @@ Exemplu: radio pe 144 MHz pentru a afișa 10368 MHz -&gt; decalaj -10224 MHz.</t
         <location filename="../widgets/widegraph.cpp" line="653"/>
         <source>Read Palette</source>
         <translation>Citește paleta</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>Indicative deasupra semnalelor (FT8 și FT4)</translation>
     </message>
 </context>
 <context>
@@ -27680,6 +27696,18 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
         <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
         <translation>Ultimele 20 de notificări scurte, cu ora lor: QSO-uri înregistrate, refuzuri, erori.</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Doar Q65: citește mai multe semnale slabe cu lărgire Doppler mică și indicative necunoscute dinainte, marcate (B). Folosește puțin mai mult CPU.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>Revine la setările din una dintre ultimele 7 zile.</translation>
+    </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>PC lent: cu cel ușor, circa un sfert din muncă și cu circa 5% mai puține decodări.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27768,6 +27796,14 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Reține decodările AP slabe neconfirmate</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, metrica Bessel (semnale înguste)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>doar Q65, în fiecare perioadă: cu circa 1 s mai mult când nu se decodează nimic (3 s pe un PC lent)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
@@ -27807,6 +27843,203 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
     <message>
         <source>No notices yet.</source>
         <translation>Nicio notificare încă.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>Setările din zilele trecute</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES păstrează o copie a setărilor pentru fiecare dintre ultimele 7 zile în care a fost folosit. Revenirea schimbă stația radio, sunetul, profilurile și toate opțiunile; logul și ALL.TXT nu sunt modificate.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Zi</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Indicativ</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Radio</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Intrare audio</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>Setările alese vor reveni la următoarea pornire a NBMODES.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>Revino la această zi…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>Păstrează setările actuale</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Închide</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>Înainte de ultima revenire</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>Astăzi, prima pornire (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>Reveniți la aceste setări: %1?
+
+NBMODES se închide acum: deschideți-l din nou și le veți găsi. Setările actuale sunt păstrate și rămân în această listă.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>Închide NBMODES și revino</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Fișierul de setări nu poate fi scris: nu s-a schimbat nimic.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>Acest PC are %1 nuclee și %2 GB de memorie.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>Cu decodorul FT8 complet, decodările pot sosi târziu.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Ușor: circa un sfert din muncă, cu circa 5% mai puține decodări pe o bandă aglomerată.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Complet: toate decodările. Dacă PC-ul nu face față, NBMODES reduce singur munca.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>În uz acum: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>complet</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>ușor</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>setările dvs.</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>Îl puteți schimba oricând: ☰ › Decodare › Putere PC › Decodor FT8 ușor sau complet…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Decodor FT8 ușor sau complet</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Decodor ușor</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Decodor complet</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>Lasă așa cum este</translation>
+    </message>
+</context>
+<context>
+    <name>QPlatformTheme</name>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Salvează</translation>
+    </message>
+    <message>
+        <source>Save All</source>
+        <translation>Salvează tot</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Deschide</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>&amp;Da</translation>
+    </message>
+    <message>
+        <source>Yes to &amp;All</source>
+        <translation>Da pentru &amp;toate</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>&amp;Nu</translation>
+    </message>
+    <message>
+        <source>N&amp;o to All</source>
+        <translation>N&amp;u pentru toate</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>Abandonează</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Reîncearcă</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>Ignoră</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Închide</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anulează</translation>
+    </message>
+    <message>
+        <source>Discard</source>
+        <translation>Renunță la modificări</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Ajutor</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Aplică</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Resetează</translation>
+    </message>
+    <message>
+        <source>Restore Defaults</source>
+        <translation>Restabilește valorile implicite</translation>
     </message>
 </context>
 </TS>

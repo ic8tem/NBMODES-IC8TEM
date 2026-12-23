@@ -130,7 +130,7 @@ A Tx1–Tx7 makrók az MSHV mintájára, MSK144-hez, FT8-hoz, FT4-hez, Q65-höz 
 ## Memória kevés RAM-mal
 
 - **Vízesés és grafikus kártya**: egyes grafikus kártyákkal a GPU által rajzolt vízesés egyre több memóriát foglalt. Most az NBMODES ezt észreveszi, a rajzolást a processzorra helyezi át, és ezt az állapotsorban jelzi. A **☰ › Nézet › Megjelenés › Vízesés és spektrum rajzolása › Automatikus (GPU, ha alkalmas)** beállítással 7 nap múlva újra megpróbálja a GPU-t; a **Mindig a GPU-val** beállítással a GPU-n marad.
-- **A panelek előzményei**: 4 GB vagy kevesebb RAM-mal rendelkező PC-ken a dekódolási panelek az utolsó 2000 sort őrzik meg (a 32 bites verzióban mindig), így hosszú munkamenetekben sem nő a memória.
+- **A panelek előzményei**: 4 GB vagy kevesebb RAM-mal rendelkező PC-ken a dekódolási panelek az utolsó 1000 sort őrzik meg (az 1.13-ig 2000; a 32 bites verzióban 4 GB-nál több RAM-mal 2000), így hosszú munkamenetekben sem nő a memória.
 - **Gyorsabb CALL3.TXT**: a másodperc töredéke alatt beolvassa, a késői fázis nem tart belőle második példányt a memóriában, és a fájlt legfeljebb óránként egyszer és bezáráskor menti.
 
 ## Bezárás, lefagyások és naplók

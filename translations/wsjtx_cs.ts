@@ -17552,6 +17552,18 @@ Tuto akci nelze vrátit zpět.</translation>
         <source>FT8/FT4 late phase</source>
         <translation>FT8/FT4 late phase</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Besselova metrika (úzké signály)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>Nastavení z minulých dnů…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Lehký nebo plný dekodér FT8…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -19995,6 +20007,10 @@ Příklad: rádio na 144 MHz pro zobrazení 10368 MHz → offset −10224 MHz.</
         <location filename="../widgets/widegraph.cpp" line="653"/>
         <source>Read Palette</source>
         <translation>Načíst paletu</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>Značky nad signály (FT8 a FT4)</translation>
     </message>
 </context>
 <context>
@@ -27680,6 +27696,18 @@ Soubor › Nastavení › Frekvence (kliknutím sem je otevřete).</translation>
         <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
         <translation>Posledních 20 krátkých upozornění s časem: zapsaná QSO, odmítnutí, chyby.</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Pouze Q65: přečte více slabých signálů s malým Dopplerovým rozšířením a předem neznámými značkami, označené (B). Zabere trochu více CPU.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>Vrátí nastavení z jednoho z posledních 7 dnů.</translation>
+    </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>Pomalý PC: s lehkým asi čtvrtina práce a asi o 5 % méně dekódování.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27768,6 +27796,14 @@ Soubor › Nastavení › Frekvence (kliknutím sem je otevřete).</translation>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Zadržet slabá nepotvrzená dekódování AP</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Besselova metrika (úzké signály)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>pouze Q65, každou periodu: asi o 1 s více, když se nic nedekóduje (3 s na pomalém PC)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
@@ -27807,6 +27843,128 @@ Soubor › Nastavení › Frekvence (kliknutím sem je otevřete).</translation>
     <message>
         <source>No notices yet.</source>
         <translation>Zatím žádná upozornění.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>Nastavení z minulých dnů</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES uchovává kopii nastavení za každý z posledních 7 dnů, kdy byl použit. Návratem se změní rádio, zvuk, profily a všechny volby; log a ALL.TXT zůstanou beze změny.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Den</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Značka</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Rádio</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Zvukový vstup</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>Vybraná nastavení se vrátí při příštím spuštění NBMODES.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>Vrátit se k tomuto dni…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>Ponechat současná nastavení</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Zavřít</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>Před posledním návratem</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>Dnes, první spuštění (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>Vrátit se k těmto nastavením: %1?
+
+NBMODES se nyní zavře: otevřete jej znovu a najdete je. Současná nastavení se uchovají a zůstanou v tomto seznamu.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>Zavřít NBMODES a vrátit se</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Do souboru nastavení nelze zapsat: nic se nezměnilo.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>Jádra tohoto PC: %1, paměť: %2 GB.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>S plným dekodérem FT8 mohou dekódování přijít pozdě.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Lehký: asi čtvrtina práce, asi o 5 % méně dekódování na plném pásmu.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Plný: všechna dekódování. Pokud PC nestíhá, NBMODES práci sám omezí.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>Nyní se používá: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>plný</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>lehký</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>vlastní nastavení</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>Můžete to kdykoli změnit: ☰ › Dekódovat › Výkon PC › Lehký nebo plný dekodér FT8…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Lehký nebo plný dekodér FT8</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Lehký dekodér</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Plný dekodér</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>Nechat, jak je</translation>
     </message>
 </context>
 </TS>

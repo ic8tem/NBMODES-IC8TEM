@@ -17552,6 +17552,18 @@ Toto sa nedá vrátiť späť.</translation>
         <source>FT8/FT4 late phase</source>
         <translation>Neskorá fáza FT8/FT4</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Besselova metrika (úzke signály)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>Nastavenia z minulých dní…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Ľahký alebo plný dekodér FT8…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -19995,6 +20007,10 @@ Príklad: rádio na 144 MHz na zobrazenie 10368 MHz -&gt; posun -10224 MHz.</tra
         <location filename="../widgets/widegraph.cpp" line="653"/>
         <source>Read Palette</source>
         <translation>Načítať paletu</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>Značky nad signálmi (FT8 a FT4)</translation>
     </message>
 </context>
 <context>
@@ -27680,6 +27696,18 @@ Súbor › Nastavenia › Frekvencie (kliknutím ich otvoríte).</translation>
         <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
         <translation>Posledných 20 krátkych oznámení s časom: zalogované QSO, odmietnutia, chyby.</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Iba Q65: prečíta viac slabých signálov s malým Dopplerovým rozšírením a vopred neznámymi značkami, označené (B). Zaberie trochu viac CPU.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>Vráti nastavenia z jedného z posledných 7 dní.</translation>
+    </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>Pomalý PC: s ľahkým asi štvrtina práce a asi o 5 % menej dekódovaní.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27768,6 +27796,14 @@ Súbor › Nastavenia › Frekvencie (kliknutím ich otvoríte).</translation>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Pozdržať slabé nepotvrdené AP dekódovania</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Besselova metrika (úzke signály)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>iba Q65, každú periódu: asi o 1 s viac, keď sa nič nedekóduje (3 s na pomalom PC)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
@@ -27807,6 +27843,128 @@ Súbor › Nastavenia › Frekvencie (kliknutím ich otvoríte).</translation>
     <message>
         <source>No notices yet.</source>
         <translation>Zatiaľ žiadne oznámenia.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>Nastavenia z minulých dní</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES uchováva kópiu nastavení za každý z posledných 7 dní, keď bol použitý. Návratom sa zmení rádio, zvuk, profily a všetky voľby; log a ALL.TXT zostanú bez zmeny.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Deň</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Značka</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Rádio</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Zvukový vstup</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>Vybrané nastavenia sa vrátia pri najbližšom spustení NBMODES.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>Vrátiť sa k tomuto dňu…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>Ponechať súčasné nastavenia</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Zavrieť</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>Pred posledným návratom</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>Dnes, prvé spustenie (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>Vrátiť sa k týmto nastaveniam: %1?
+
+NBMODES sa teraz zavrie: otvorte ho znova a nájdete ich. Súčasné nastavenia sa uchovajú a zostanú v tomto zozname.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>Zavrieť NBMODES a vrátiť sa</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Súbor nastavení sa nedá zapísať: nič sa nezmenilo.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>Jadrá tohto PC: %1, pamäť: %2 GB.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>S plným dekodérom FT8 môžu dekódovania prísť neskoro.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Ľahký: asi štvrtina práce, asi o 5 % menej dekódovaní na plnom pásme.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Plný: všetky dekódovania. Ak PC nestíha, NBMODES prácu sám obmedzí.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>Teraz sa používa: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>plný</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>ľahký</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>vlastné nastavenia</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>Môžete to kedykoľvek zmeniť: ☰ › Dekódovanie › Napájanie PC › Ľahký alebo plný dekodér FT8…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Ľahký alebo plný dekodér FT8</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Ľahký dekodér</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Plný dekodér</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>Nechať tak, ako je</translation>
     </message>
 </context>
 </TS>

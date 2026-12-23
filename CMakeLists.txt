@@ -729,8 +729,8 @@ foreach (lang_ ${LANGUAGES})
   list (APPEND TS_FILES ${ts_})
   # IC8TEM-Claude (4/12, L2a): Qt non ha qtbase_zh.qm ma qtbase_zh_CN.qm (cinese semplificato):
   # si legge quello e si produce comunque qt_zh.qm, il nome che L10nLoader cerca per «zh».
-  # zh_TW resta qtbase_zh_TW (mai il semplificato); sv, et, nb, ro, el, lt, hi, id, is, th, ur, sl non hanno qtbase e restano
-  # in inglese (Qt 5.15 non li traduce).
+  # zh_TW resta qtbase_zh_TW (mai il semplificato); sv, et, nb, ro, el, lt, hi, id, is, th, ur, sl non hanno qtbase
+  # (Qt 5.15 non li traduce): i pulsanti standard stanno nel contesto QPlatformTheme dei loro wsjtx_*.ts (voce 751).
   # I qtbase_*.qm arrivano dal pacchetto MSYS2 mingw-w64-ucrt-x86_64-qt5-translations: se manca,
   # questo ciclo non aggiunge nulla (dialoghi e pulsanti standard di Qt in inglese).
   set (qt_lang_ ${lang_})

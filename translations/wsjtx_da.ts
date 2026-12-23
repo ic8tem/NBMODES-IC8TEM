@@ -23639,6 +23639,18 @@ Indtil filen er tilbage, starter dekodningen ikke.</translation>
         <source>Rotator settings…</source>
         <translation>Rotorindstillinger…</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Bessel-metrik (smalle signaler)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>Indstillinger fra de seneste dage…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>Let eller fuld FT8-dekoder…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -27096,6 +27108,10 @@ Eksempel: radio på 144 MHz for at vise 10368 MHz -&gt; offset -10224 MHz.</tran
     <message>
         <source>Time: none</source>
         <translation>Tid: ingen</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>Kaldesignaler over signalerne (FT8 og FT4)</translation>
     </message>
 </context>
 <context>
@@ -40758,6 +40774,18 @@ Mit suffiks = %O   Hans suffiks = %H   Adskillende tal + mit suffiks = %SO   Ads
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>Bruger et andet programs log til «kørt før»: filen læses kun, intet kopieres.</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Kun Q65: læser flere svage signaler med lille Doppler-spredning og kaldesignaler, der ikke er kendt på forhånd, mærket (B). Bruger lidt mere CPU.</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>Går tilbage til indstillingerne fra en af de sidste 7 dage.</translation>
+    </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>Langsom pc: med den lette omkring en fjerdedel af arbejdet og omkring 5 % færre dekodninger.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -41940,6 +41968,14 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <source>every 30 s, only from 144 MHz up and not on QO-100</source>
         <translation>hvert 30. s, kun fra 144 MHz og opefter og ikke på QO-100</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65, Bessel-metrik (smalle signaler)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>kun Q65, hver periode: ca. 1 s mere, når intet dekodes (3 s på en langsom pc)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::notices::Strip</name>
@@ -42439,6 +42475,128 @@ Importér den: dens QSO&apos;er kopieres én gang til NBMODES-loggen uden dublet
     <message>
         <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
         <translation>Gemte WAV-filer slettes nu virkelig efter 7 dage. For at beholde dem: ☰ › Fil › Gem › Behold gemte WAV-filer › For altid.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>Indstillinger fra de seneste dage</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES gemmer en kopi af indstillingerne for hver af de sidste 7 dage, det blev brugt. Når du går tilbage, ændres radio, lyd, profiler og alle valg; loggen og ALL.TXT røres ikke.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Dag</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Kaldesignal</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Radio</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Lydindgang</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>De valgte indstillinger er tilbage ved næste start af NBMODES.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>Gå tilbage til denne dag…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>Behold de nuværende indstillinger</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Luk</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>Før du sidst gik tilbage</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>I dag, første start (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>Gå tilbage til disse indstillinger: %1?
+
+NBMODES lukker nu: åbn det igen, så finder du dem. De nuværende indstillinger gemmes og bliver på denne liste.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>Luk NBMODES og gå tilbage</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Indstillingsfilen kan ikke skrives: intet er ændret.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>Denne pc har %1 kerner og %2 GB hukommelse.</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>Med den fulde FT8-dekoder kan dekodningerne komme for sent.</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>Let: omkring en fjerdedel af arbejdet, omkring 5 % færre dekodninger på et travlt bånd.</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>Fuld: alle dekodninger. Hvis pc&apos;en ikke kan følge med, letter NBMODES selv arbejdet.</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>I brug nu: %1.</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>fuld</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>let</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>dine egne indstillinger</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>Du kan altid ændre det: ☰ › Dekod › PC&apos;ens ydeevne › Let eller fuld FT8-dekoder…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>Let eller fuld FT8-dekoder</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>Let dekoder</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>Fuld dekoder</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>Lad det være, som det er</translation>
     </message>
 </context>
 </TS>

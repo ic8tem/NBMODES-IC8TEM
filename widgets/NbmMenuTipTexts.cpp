@@ -209,6 +209,7 @@ namespace nbm
         {"nbmActFsk441N", QT_TRANSLATE_NOOP ("NbmMenuTips", "A second FSK441 decoder next to the first one."), nullptr, false, false},
         {"nbmActSwl", QT_TRANSLATE_NOOP ("NbmMenuTips", "Also shows the short MSK144 messages between other stations."), nullptr, false, false},
         {"nbmMenuPcPower", QT_TRANSLATE_NOOP ("NbmMenuTips", "For slow PCs: how to lighten the decoder."), nullptr, false, false},
+        {"nbmActFt8Light", QT_TRANSLATE_NOOP ("NbmMenuTips", "Slow PC: about a quarter of the work and about 5% fewer decodes with the light one."), nullptr, false, false},   // voce 742
         {"nbmActAdaptLoad", QT_TRANSLATE_NOOP ("NbmMenuTips", "If the PC cannot finish in time it lowers the decoder effort by itself, and raises it again later."), nullptr, false, false},
         {"nbmMenuThinning", QT_TRANSLATE_NOOP ("NbmMenuTips", "Examines fewer FT8 candidates, so a slow PC finishes in time."), nullptr, true, false},
         {"nbmMenuClean", QT_TRANSLATE_NOOP ("NbmMenuTips", "Noise blanker and other cleaning of the received signal."), nullptr, false, false},

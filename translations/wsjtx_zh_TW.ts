@@ -23108,6 +23108,18 @@ Until the file is back, decoding does not start.</source>
         <source>Rotator settings…</source>
         <translation>天線旋轉器設定…</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65 貝塞爾度量(窄訊號)</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>過去幾天的設定…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder…</source>
+        <translation>輕量或完整 FT8 解碼器…</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -26591,6 +26603,10 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <source>Time: none</source>
         <translation>時間：無</translation>
+    </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>在訊號上方顯示呼號(FT8 與 FT4)</translation>
     </message>
 </context>
 <context>
@@ -40207,6 +40223,18 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>以另一程式的日誌判斷是否通聯過：檔案僅供讀取，不複製任何內容。</translation>
     </message>
+    <message>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>僅 Q65:讀出更多都卜勒展寬較小且事先不知道呼號的微弱訊號,並標上 (B)。會稍微多用一些 CPU。</translation>
+    </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>還原到最近 7 天中某一天的設定。</translation>
+    </message>
+    <message>
+        <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
+        <translation>慢速電腦:輕量解碼器的工作量約為四分之一,解碼約少 5%。</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TciServerParamsEditor</name>
@@ -41389,6 +41417,14 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <source>every 30 s, only from 144 MHz up and not on QO-100</source>
         <translation>每 30 秒，僅限 144 MHz 以上且非 QO-100</translation>
     </message>
+    <message>
+        <source>Q65 Bessel metric (narrow signals)</source>
+        <translation>Q65 貝塞爾度量(窄訊號)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
+        <translation>僅 Q65,每個週期:沒有解碼到任何內容時約多 1 秒(慢速電腦上為 3 秒)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::notices::Strip</name>
@@ -41888,6 +41924,128 @@ Import it: its QSOs are copied once into the NBMODES log, without duplicates.</s
     <message>
         <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
         <translation>儲存的 WAV 檔現在會在 7 天後真正刪除。要保留請選：☰ › 檔案 › 儲存 › 保留已儲存的 WAV 檔 › 永久。</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>過去幾天的設定</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES 會為最近使用過的 7 天各保留一份設定副本。還原後,電台、音訊、設定檔及所有選項都會改變;日誌與 ALL.TXT 不受影響。</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>日期</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>呼號</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>電台</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>音訊輸入</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>所選設定將在下次啟動 NBMODES 時還原。</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>還原到這一天…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>保留目前的設定</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>關閉</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>上次還原之前</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>今天,首次啟動 (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>要還原到這些設定嗎:%1?
+
+NBMODES 現在會關閉:重新開啟後即可看到這些設定。目前的設定會保留,並仍在此清單中。</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>關閉 NBMODES 並還原</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>無法寫入儲存設定的檔案:未做任何變更。</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Ft8Light</name>
+    <message>
+        <source>This PC has %1 cores and %2 GB of memory.</source>
+        <translation>此電腦有 %1 個核心和 %2 GB 記憶體。</translation>
+    </message>
+    <message>
+        <source>With the full FT8 decoder the decodes may arrive late.</source>
+        <translation>使用完整 FT8 解碼器時,解碼結果可能會延遲。</translation>
+    </message>
+    <message>
+        <source>Light: about a quarter of the work, about 5% fewer decodes on a crowded band.</source>
+        <translation>輕量:工作量約為四分之一,在擁擠的波段上解碼約少 5%。</translation>
+    </message>
+    <message>
+        <source>Full: all the decodes. If the PC cannot keep up, NBMODES lightens the work by itself.</source>
+        <translation>完整:全部解碼。如果電腦跟不上,NBMODES 會自動減輕工作量。</translation>
+    </message>
+    <message>
+        <source>In use now: %1.</source>
+        <translation>目前使用:%1。</translation>
+    </message>
+    <message>
+        <source>full</source>
+        <translation>完整</translation>
+    </message>
+    <message>
+        <source>light</source>
+        <translation>輕量</translation>
+    </message>
+    <message>
+        <source>your own settings</source>
+        <translation>您自己的設定</translation>
+    </message>
+    <message>
+        <source>You can change it at any time: ☰ › Decode › PC power › Light or full FT8 decoder…</source>
+        <translation>您可以隨時變更: ☰ › 解碼 › 電腦效能 › 輕量或完整 FT8 解碼器…</translation>
+    </message>
+    <message>
+        <source>Light or full FT8 decoder</source>
+        <translation>輕量或完整 FT8 解碼器</translation>
+    </message>
+    <message>
+        <source>Light decoder</source>
+        <translation>輕量解碼器</translation>
+    </message>
+    <message>
+        <source>Full decoder</source>
+        <translation>完整解碼器</translation>
+    </message>
+    <message>
+        <source>Leave it as it is</source>
+        <translation>維持不變</translation>
     </message>
 </context>
 </TS>
