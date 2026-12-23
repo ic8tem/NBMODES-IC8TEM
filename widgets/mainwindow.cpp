@@ -4843,13 +4843,10 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
   ctx.territory4 = m_config.Territory4();
   ctx.currentBand = nominalRxBand ();
   ctx.mode = m_mode;
-  ctx.pounce = pounce;
-  ctx.respondPolicy = autoRespondPolicy ();
   ctx.alwaysShown = (ctx.blacklisted || ctx.whitelisted) && nbmFilterAlwaysShown (decodedtext);   // voce 616
 
   auto filterResult = MessageFilterLogic::evaluateMSK144(decodedtext, ctx, &m_logBook);
   if (filterResult.filtered) filtered = true;
-  if (filterResult.resetPoints) m_autoRespondScores.reset();
   if (filterResult.shouldReturn) return;
 
   // IC8TEM-Claude (10/12, voce 145, IC8TEM: «l'esclusione dei filtri, ad esempio DL, OK, HB9 ecc., credo che non funzioni
@@ -21943,7 +21940,6 @@ bool MainWindow::applyFiltering(const DecodedText& decodedtext, bool& filtered,
   if (decision.continueProcessing && filtered && !decision.reason.isEmpty () && !m_config.filters_for_Wait_and_Pounce_only ())
     LOG_INFO ("Parole chiave (" << decision.reason.toStdString () << "): nascosta, ma continua per auto-sequenza e Multi Answer: "
               << decodedtext.string ().simplified ().toStdString ());
-  if (decision.resetPounceScores) m_autoRespondScores.reset ();
   return decision.continueProcessing;
 }
 
@@ -21962,8 +21958,6 @@ DecodeOutputPlan::KeywordFilterDecision MainWindow::decodeFilterDecision (
   keywordContext.whitelistKeywords = m_config.whitelist_keywords();
   keywordContext.waitAndPounceOnly = m_config.filters_for_Wait_and_Pounce_only();
   keywordContext.bypass = ui->cbBypass->isChecked();
-  keywordContext.pounce = pounce;
-  keywordContext.respondPolicy = autoRespondPolicy ();
   keywordContext.alwaysShown = (keywordContext.blacklistEnabled || keywordContext.whitelistEnabled)   // voce 616: solo se serve
     && (nbmFilterAlwaysShown (decodedtext) || nbmFreeTextInQso (decodedtext));
   auto keywordDecision = DecodeOutputPlan::decideKeywordFilter(decodedtext, keywordContext);

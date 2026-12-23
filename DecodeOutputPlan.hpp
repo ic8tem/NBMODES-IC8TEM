@@ -90,8 +90,6 @@ namespace DecodeOutputPlan
     QStringList whitelistKeywords;
     bool waitAndPounceOnly {false};
     bool bypass {false};
-    bool pounce {false};
-    AutoRespondPolicy respondPolicy {AutoRespondPolicy::None};
     // IC8TEM-Claude (22/12, voce 616; regola della voce 114: i messaggi per me non si nascondono MAI): la riga e' per me o
     // del DX in corso (nbm::alwaysShown), o e' testo libero durante un QSO («TNX 73 GL»). «nascondi» e «mostra solo» la
     // buttavano via: ne' Frequenza RX, ne' Multi Answer, ne' auto-sequenza. Ora fanno come le scelte «Nascondi»: la tolgono
@@ -104,7 +102,6 @@ namespace DecodeOutputPlan
     bool filtered {false};
     bool continueProcessing {true};
     bool alwaysPassed {false};
-    bool resetPounceScores {false};
     QString selectedWord;
     QString reason;
   };

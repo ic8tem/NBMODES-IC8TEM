@@ -135,11 +135,6 @@ namespace
     averaged = count >= 2;
   }
 
-  bool shouldResetScores(DecodeOutputPlan::KeywordFilterContext const& context)
-  {
-    return context.pounce && isScoringAutoRespondPolicy (context.respondPolicy);
-  }
-
   bool hiddenByGeographyOrWorkedBefore(
     DecodeOutputPlan::VisibilityFilterContext const& context,
     QString const& deCall, QString const& deGrid)
@@ -372,12 +367,13 @@ namespace DecodeOutputPlan
     }
     if (rejectedByList) {
       if (!context.bypass) decision.filtered = true;
+      // voce 684: qui si azzeravano i punteggi del W&P («CQ: Max Dist»...) e vinceva una stazione peggiore di quella gia'
+      // trovata. Non serve: col Bypass la parola chiave non conta, senza la riga e' «filtered» e il W&P non la sceglie
       bool const seesAll = context.waitAndPounceOnly || context.bypass;
       if (!seesAll && !context.alwaysShown) {   // voce 616: la riga per me o del DX in corso continua, «filtered»
         decision.continueProcessing = false;
         return decision;
       }
-      if (seesAll && shouldResetScores(context)) decision.resetPounceScores = true;
     }
     return decision;
   }

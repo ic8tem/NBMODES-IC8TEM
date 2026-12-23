@@ -19,8 +19,6 @@ class TestDecodeOutputPlan final
     Whitelist = 1 << 3,
     Bypass = 1 << 4,
     WaitAndPounceOnly = 1 << 5,
-    ScoringPounce = 1 << 6,
-    NonScoringPounce = 1 << 7,
     HideIgnored = 1 << 8,
     HideWorkedToday = 1 << 9,
     MineOrDx = 1 << 10
@@ -32,7 +30,6 @@ class TestDecodeOutputPlan final
     FinallyFiltered = 1 << 1,
     ContinueProcessing = 1 << 2,
     AlwaysPassed = 1 << 3,
-    ResetPounceScores = 1 << 4,
     DisplayLeft = 1 << 5
   };
 
@@ -658,7 +655,7 @@ private slots:
     QCOMPARE(actionNames(plan.actions), QStringList({"qsy"}));
   }
 
-  void blacklistCanRejectOrContinueWithScoreReset()
+  void blacklistCanRejectOrContinue()
   {
     DecodedText const message {"060500 -10  0.3 1500 ~  CQ W1AW FN31"};
     DecodeOutputPlan::KeywordFilterContext context;
@@ -668,15 +665,11 @@ private slots:
     auto decision = DecodeOutputPlan::decideKeywordFilter(message, context);
     QVERIFY(decision.filtered);
     QVERIFY(!decision.continueProcessing);
-    QVERIFY(!decision.resetPounceScores);
 
     context.waitAndPounceOnly = true;
-    context.pounce = true;
-    context.respondPolicy = AutoRespondPolicy::MaxDistance;
     decision = DecodeOutputPlan::decideKeywordFilter(message, context);
     QVERIFY(decision.filtered);
     QVERIFY(decision.continueProcessing);
-    QVERIFY(decision.resetPounceScores);
   }
 
   void filterPrecedenceMatrix_data()
@@ -707,30 +700,23 @@ private slots:
            FinallyFiltered | ContinueProcessing | AlwaysPassed, {}, "ignore-list filter");
     addRow("always-pass does not bypass worked-today", AlwaysPass | HideWorkedToday,
            FinallyFiltered | ContinueProcessing | AlwaysPassed, {}, "recently-worked filter");
-    addRow("bypass suppresses all filters but resets scoring pounce",
-           Blacklist | Whitelist | Bypass | ScoringPounce | HideIgnored | HideWorkedToday,
-           ContinueProcessing | ResetPounceScores | DisplayLeft, "blacklist matched");
+    addRow("bypass suppresses all filters",
+           Blacklist | Whitelist | Bypass | HideIgnored | HideWorkedToday,
+           ContinueProcessing | DisplayLeft, "blacklist matched");
     addRow("wait-and-pounce filter continues and displays",
-           Blacklist | WaitAndPounceOnly | ScoringPounce,
-           KeywordFiltered | FinallyFiltered | ContinueProcessing | ResetPounceScores | DisplayLeft,
-           "blacklist matched");
-    addRow("non-scoring pounce does not reset", Blacklist | WaitAndPounceOnly | NonScoringPounce,
+           Blacklist | WaitAndPounceOnly,
            KeywordFiltered | FinallyFiltered | ContinueProcessing | DisplayLeft,
            "blacklist matched");
-    addRow("rejected message does not reset scoring pounce", Blacklist | ScoringPounce,
-           KeywordFiltered | FinallyFiltered, "blacklist matched");
     // voce 616: per me o del DX in corso, si toglie solo da Attivita' di banda; «filtered» la tiene fuori dal W&P
     addRow("mine, blacklist", Blacklist | MineOrDx,
            KeywordFiltered | FinallyFiltered | ContinueProcessing, "blacklist matched");
     addRow("mine, whitelist miss", Whitelist | MineOrDx,
            KeywordFiltered | FinallyFiltered | ContinueProcessing, "whitelist did not match");
-    addRow("mine does not reset scoring pounce", Blacklist | MineOrDx | ScoringPounce,
-           KeywordFiltered | FinallyFiltered | ContinueProcessing, "blacklist matched");
-    addRow("mine, wait-and-pounce only: as before", Blacklist | MineOrDx | WaitAndPounceOnly | ScoringPounce,
-           KeywordFiltered | FinallyFiltered | ContinueProcessing | ResetPounceScores | DisplayLeft,
+    addRow("mine, wait-and-pounce only: as before", Blacklist | MineOrDx | WaitAndPounceOnly,
+           KeywordFiltered | FinallyFiltered | ContinueProcessing | DisplayLeft,
            "blacklist matched");
-    addRow("mine, bypass: as before", Blacklist | MineOrDx | Bypass | ScoringPounce,
-           ContinueProcessing | ResetPounceScores | DisplayLeft, "blacklist matched");
+    addRow("mine, bypass: as before", Blacklist | MineOrDx | Bypass,
+           ContinueProcessing | DisplayLeft, "blacklist matched");
     addRow("mine, no list matches", MineOrDx, ContinueProcessing | DisplayLeft);
   }
 
@@ -753,9 +739,6 @@ private slots:
     keywordContext.bypass = options & Bypass;
     keywordContext.waitAndPounceOnly = options & WaitAndPounceOnly;
     keywordContext.alwaysShown = options & MineOrDx;
-    keywordContext.pounce = options & (ScoringPounce | NonScoringPounce);
-    keywordContext.respondPolicy = options & ScoringPounce
-      ? AutoRespondPolicy::MaxDistance : AutoRespondPolicy::First;
 
     auto const keywordDecision = DecodeOutputPlan::decideKeywordFilter(message, keywordContext);
     bool finalFiltered = keywordDecision.filtered;
@@ -783,7 +766,6 @@ private slots:
     QCOMPARE(finalFiltered, bool(expectedOutcomes & FinallyFiltered));
     QCOMPARE(keywordDecision.continueProcessing, bool(expectedOutcomes & ContinueProcessing));
     QCOMPARE(keywordDecision.alwaysPassed, bool(expectedOutcomes & AlwaysPassed));
-    QCOMPARE(keywordDecision.resetPounceScores, bool(expectedOutcomes & ResetPounceScores));
     QCOMPARE(keywordDecision.reason, expectedKeywordReason);
     QCOMPARE(visibilityReason, expectedVisibilityReason);
     QCOMPARE(displayLeft, bool(expectedOutcomes & DisplayLeft));
@@ -805,8 +787,6 @@ private slots:
         keyword.whitelistKeywords = QStringList {"K9XYZ"};
         keyword.bypass = options & 8;
         keyword.waitAndPounceOnly = options & 16;
-        keyword.pounce = options & 32;
-        keyword.respondPolicy = AutoRespondPolicy::MaxDistance;
         keyword.alwaysShown = options & 64;   // voce 616
         auto const alone = DecodeOutputPlan::decideKeywordFilter(message, keyword);
         keyword.alreadyFiltered = true;
@@ -814,7 +794,6 @@ private slots:
         QVERIFY(after.filtered);
         QCOMPARE(after.continueProcessing, alone.continueProcessing);
         QCOMPARE(after.alwaysPassed, alone.alwaysPassed);
-        QCOMPARE(after.resetPounceScores, alone.resetPounceScores);
 
         DecodeOutputPlan::VisibilityFilterContext visibility;
         visibility.alwaysPassed = options & 1;
