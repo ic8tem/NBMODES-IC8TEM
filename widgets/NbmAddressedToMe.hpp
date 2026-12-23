@@ -20,9 +20,12 @@ namespace nbm
   inline QString addressBase (QString call)
   {
     call.remove ('<').remove ('>');
+    static QRegularExpression const digit {QStringLiteral ("[0-9]")};
     QString best;
     for (auto const& p : call.trimmed ().toUpper ().split ('/'))
-      if (p.size () > best.size ()) best = p;
+      // voce 702: a pari lunghezza vale la seconda parte, come Radio::base_callsign (VP2V/WE9G, CE0Y/W1AW): chi mi risponde
+      // puo' scrivere solo WE9G, e la riga non diventava rossa. Senza cifre non e' un nominativo (K1A/QRP)
+      if (p.size () > best.size () || (p.size () == best.size () && p.contains (digit))) best = p;
     return best;
   }
 
@@ -47,13 +50,8 @@ namespace nbm
     static QRegularExpression const dual {R"((\S+) RR73; (\S+) <([^<>\s]+)>(?: +([+-]\d\d))?)"};
     auto const m = dual.match (line);
     if (!m.hasMatch ()) return {};
-    // di VP2V/WE9G Fox e Multi Answer scrivono WE9G, ma con le parti lunghe uguali addressBase tiene VP2V: vale anche l'altra
-    auto const me = addressBase (myCall);
-    auto const parts = myCall.trimmed ().toUpper ().split ('/');
-    auto const mine = [&] (QString const& word) {
-        auto const base = addressBase (word);
-        return !me.isEmpty () && (base == me || (base.size () == me.size () && parts.contains (base)));
-      };
+    auto const me = addressBase (myCall);   // di VP2V/WE9G Fox e Multi Answer scrivono WE9G (voce 702)
+    auto const mine = [&] (QString const& word) {return !me.isEmpty () && addressBase (word) == me;};
     bool const closing = mine (m.captured (1));
     if (!closing && !mine (m.captured (2))) return {};
     auto const dx = m.captured (3) == QLatin1String ("...") ? m.captured (3) : '<' + m.captured (3) + '>';

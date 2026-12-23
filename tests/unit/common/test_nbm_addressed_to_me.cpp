@@ -18,6 +18,15 @@ private Q_SLOTS:
     QVERIFY (!nbm::addressedToMe ("M0ZJB IU1TKT -10", "IU1TKT"));   // sono io che chiamo
     QVERIFY (!nbm::addressedToMe ("IU1TKT", "IU1TKT"));
     QVERIFY (!nbm::addressedToMe ("IU1TKT M0ZJB JO02", ""));
+    // voce 702: prefisso lungo quanto il nominativo
+    QCOMPARE (nbm::addressBase ("VP2V/WE9G"), QString {"WE9G"});
+    QCOMPARE (nbm::addressBase ("<DU3/W6QT>"), QString {"W6QT"});
+    QCOMPARE (nbm::addressBase ("K1A/QRP"), QString {"K1A"});
+    QCOMPARE (nbm::addressBase ("IC8TEM/P"), QString {"IC8TEM"});
+    QVERIFY (nbm::addressedToMe ("WE9G K1ABC -10", "VP2V/WE9G"));
+    QVERIFY (nbm::addressedToMe ("<VP2V/WE9G> K1ABC -10", "VP2V/WE9G"));
+    QVERIFY (nbm::addressedToMe ("K1ABC RR73; WE9G <KH1Z> -10", "VP2V/WE9G"));
+    QVERIFY (!nbm::addressedToMe ("VP2V/W1AW K1ABC -10", "VP2V/WE9G"));   // un altro della stessa spedizione
   }
 
   // voce 643: della riga doppia di una DXpedition resta il messaggio per me, coi segni nelle loro colonne

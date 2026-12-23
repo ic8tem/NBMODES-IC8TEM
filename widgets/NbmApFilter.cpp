@@ -71,10 +71,11 @@ namespace nbm
   {
     auto const c = stripAngles (call.trimmed ().toUpper ());
     if (!c.contains ('/')) return c;
-    // la parte piu' lunga con una cifra e' il nominativo (EA8/DL1ABC, K1ABC/P, VP2V/K1ABC/M)
+    // la parte piu' lunga con una cifra e' il nominativo (EA8/DL1ABC, K1ABC/P, VP2V/K1ABC/M); a pari lunghezza la seconda
+    // (VP2V/WE9G, voce 702)
     QString best;
     for (auto const& p : c.split ('/', Qt::SkipEmptyParts))
-      if (p.size () > best.size () && p.contains (digitRe)) best = p;
+      if (p.size () >= best.size () && p.contains (digitRe)) best = p;
     return best.isEmpty () ? c : best;
   }
 

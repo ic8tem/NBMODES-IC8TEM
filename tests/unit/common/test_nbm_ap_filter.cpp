@@ -284,6 +284,8 @@ private slots:
   {
     QCOMPARE (apBaseCall ("EA8/DL1ABC"), QString {"DL1ABC"});
     QCOMPARE (apBaseCall ("k1abc/p"), QString {"K1ABC"});
+    QCOMPARE (apBaseCall ("VP2V/WE9G"), QString {"WE9G"});     // voce 702
+    QCOMPARE (apBaseCall ("K1A/QRP"), QString {"K1A"});
     QCOMPARE (apBaseCall ("<II2ZME/9>"), QString {"II2ZME"});
     QCOMPARE (apBaseCall ("K1ABC"), QString {"K1ABC"});
     QCOMPARE (apMessageKey ("CQ  K1ABC   FN42 a1"), QString {"CQ K1ABC FN42"});
