@@ -20,7 +20,7 @@ div.indice { background-color: #f6f8fb; }
 <body>
 <a name="inizio"></a>
 <p class="titolo">NBMODES-IC8TEM — Wait and Pounce</p>
-<p class="sottotitolo">Manuale dedicato · versione 1.9.0 · dicembre
+<p class="sottotitolo">Manuale dedicato · versione 1.13.0 · dicembre
 2026</p>
 <div class="indice">
 <ul>
@@ -140,8 +140,8 @@ class="header-section-number">1</span> Che cos’è il Wait and Pounce</h1>
 vuol dire: ascolti la banda, aspetti che una stazione interessante
 chiami <strong>CQ</strong> e le rispondi subito. È il modo di lavorare
 di chi caccia DX e nuovi paesi invece di chiamare CQ.</p>
-<p>In NBMODES-IC8TEM 1.9.0 ci sono quattro comandi che lavorano in
-questo modo. Somigliano, ma non sono la stessa cosa:</p>
+<p>In NBMODES-IC8TEM ci sono quattro comandi che lavorano in questo
+modo. Somigliano, ma non sono la stessa cosa:</p>
 <table>
 <colgroup>
 <col width="20%" />
@@ -206,8 +206,10 @@ possono stare accesi insieme: accendere uno spegne l’altro.</p>
 <blockquote>
 <p><strong>Nota sui nomi.</strong> I comandi sono scritti come appaiono
 in italiano: <em>Menu › Sottomenu › Voce</em>. In un’altra lingua i nomi
-cambiano ma la posizione resta la stessa. Il manuale generale è in
-<strong>Aiuto › Manuale NBMODES…</strong>.</p>
+cambiano ma la posizione resta la stessa. Dalla 1.11.0 i menu stanno
+tutti dentro <strong>☰</strong>: «Accessori › …» vuol dire «☰ ›
+Accessori › …». Il manuale generale è in <strong>☰ › Aiuto › Manuale
+NBMODES…</strong>.</p>
 </blockquote>
 <h1 id="prima-di-cominciare"><a name="prima-di-cominciare"></a><span
 class="header-section-number">2</span> Prima di cominciare</h1>
@@ -232,13 +234,13 @@ il capitolo «La scelta: la tendina CQ:».</li>
 riga dei comandi in basso (lì si chiama <strong>Watchdog TX</strong>).
 Ferma la trasmissione se non tocchi niente per quel tempo.</li>
 <li>Facoltative, sempre in <strong>Impostazioni › Generale</strong>,
-nella riga sotto il watchdog: <strong>Ferma la TX se il DX non è
-decodificato per</strong> (<em>mai</em>), <strong>Pausa mentre il DX
-lavora un’altra stazione</strong> (<em>spento</em>), <strong>CQ
-direzionali solo se per me</strong> (<em>acceso</em>). Sono spiegate nel
-capitolo «Opzioni che lavorano con il W&amp;P».</li>
+sotto il watchdog: <strong>Ferma la TX se il DX non è decodificato
+per</strong> (<em>mai</em>), <strong>Pausa mentre il DX lavora un’altra
+stazione</strong> (<em>spento</em>), <strong>CQ direzionali solo se per
+me</strong> (<em>acceso</em>). Sono spiegate nel capitolo «Opzioni che
+lavorano con il W&amp;P».</li>
 </ol>
-<p>In 1.9.0 <strong>Q65 e JT65 sono spenti di serie</strong> (non ancora
+<p><strong>Q65 e JT65 sono spenti di serie</strong> (non ancora
 collaudati in aria): per usarli, anche col W&amp;P, vanno sbloccati in
 <em>Impostazioni › Generale › Modi non ancora collaudati in
 aria</em>.</p>
@@ -254,15 +256,17 @@ dappertutto.</p>
 comandi, subito prima di <strong>Caccia W&amp;P+</strong> e del suo
 ⚙.</li>
 <li><strong>Vista compatta</strong> e <strong>vista MSHV</strong>: nella
-fascia in alto.</li>
+fascia in alto; se la finestra è stretta il pulsante sparisce e si usa
+il menu. Nella <strong>Vista 1024</strong> (dalla 1.12.0) il pulsante
+non c’è: si usa il menu.</li>
 <li><strong>Vista JTDX</strong>: a destra di <strong>SkipTx1</strong>,
 insieme a <strong>DXCC…</strong>; se la finestra è stretta i due
 pulsanti scendono sotto la griglia dei pulsanti.</li>
-<li><strong>Menu</strong>: nel menu <strong>☰</strong>, dopo Multi
-Answer e Caccia W&amp;P+, e in <strong>Accessori › FT8/FT4 › Wait and
-Pounce</strong>. Accanto c’è la scelta <strong>Risposta ai CQ
-(CQ:)</strong>, utile nelle viste compatta, MSHV e JTDX, dove la tendina
-«CQ:» non si vede.</li>
+<li><strong>Menu</strong>: in <strong>☰ › Automatismi › Wait and
+Pounce</strong>, dopo Multi Answer e Caccia W&amp;P+, e in
+<strong>Accessori › FT8/FT4 › Wait and Pounce</strong>. Accanto c’è la
+scelta <strong>Risposta ai CQ (CQ:)</strong>, utile dove la tendina
+«CQ:» non si vede, per esempio nelle viste JTDX e 1024.</li>
 </ul>
 <p>Il pulsante c’è solo nei modi con la risposta automatica al CQ:
 <strong>FT8, FT4, FST4, Q65, MSK144</strong> (anche i modi MS di MSHV:
@@ -278,10 +282,10 @@ rossa. Prova in modalità di prova, senza trasmettere.</div>
 </div>
 <div class="float">
 <img src="wp-img/wp-menu.png" width="420"
-alt="Il menu ☰: in alto Multi Answer, Caccia W&amp;P+, Wait and Pounce, Risposta ai CQ (CQ:), «rispondi a tutti» e Locatori e DXCC…." />
-<div class="figcaption">Il menu ☰: in alto Multi Answer, Caccia
-W&amp;P+, Wait and Pounce, Risposta ai CQ (CQ:), «rispondi a tutti» e
-Locatori e DXCC….</div>
+alt="Il sottomenu ☰ › Automatismi: Multi Answer, Caccia W&amp;P+, Wait and Pounce, Risposta ai CQ (CQ:), «rispondi a tutti» e Locatori e DXCC…." />
+<div class="figcaption">Il sottomenu ☰ › Automatismi: Multi Answer,
+Caccia W&amp;P+, Wait and Pounce, Risposta ai CQ (CQ:), «rispondi a
+tutti» e Locatori e DXCC….</div>
 </div>
 <div class="float">
 <img src="wp-img/wp-vista-jtdx.png" width="640"
@@ -321,9 +325,9 @@ Abilita TX si spegne da sola. Prima può fermarla il watchdog, o le
 </ol>
 <div class="float">
 <img src="wp-img/wp-armato-compatta.png" width="520"
-alt="Vista compatta con il W&amp;P armato: pulsante W&amp;P verde in alto a destra, Abilita TX arancione." />
-<div class="figcaption">Vista compatta con il W&amp;P armato: pulsante
-W&amp;P verde in alto a destra, Abilita TX arancione.</div>
+alt="Vista compatta: pulsante W&amp;P verde in alto a destra; il W&amp;P ha preso il CQ di F5RXL e Abilita TX è rossa." />
+<div class="figcaption">Vista compatta: pulsante W&amp;P verde in alto a
+destra; il W&amp;P ha preso il CQ di F5RXL e Abilita TX è rossa.</div>
 </div>
 <p>Il W&amp;P è <strong>a colpo singolo</strong>: risponde a un CQ e poi
 si spegne. Per aspettare il prossimo, premi di nuovo
@@ -347,8 +351,9 @@ caso</h2>
 <td>«CQ: nessuno»</td>
 <td>resta spento; un fumetto dice di scegliere un’altra voce di «CQ:».
 Nelle viste dove la tendina non si vede, l’avviso compare sul pulsante
-W&amp;P e nella barra di stato, con la strada del menu (<strong>☰ ›
-Risposta ai CQ (CQ:)</strong>)</td>
+W&amp;P (su Abilita TX, se il pulsante non si vede) e, nella vista JTDX,
+anche nella barra di stato, con la strada del menu (<strong>☰ ›
+Automatismi › Risposta ai CQ (CQ:)</strong>)</td>
 </tr>
 <tr>
 <td>Abilita TX accesa</td>
@@ -385,7 +390,8 @@ quella del W&amp;P;</li>
 <li>un clic su uno dei messaggi <strong>Tx1–Tx6</strong> o sui pallini
 accanto;</li>
 <li><strong>Alt+G</strong> (genera i messaggi) o <strong>Ctrl+L</strong>
-(cerca nel log) con il Nominativo DX scritto;</li>
+(cerca il locatore in <code>CALL3.TXT</code>) con il Nominativo DX
+scritto;</li>
 <li><strong>Stop</strong> dell’ascolto (Monitor spento);</li>
 <li>una riga scelta da un altro programma via UDP (per esempio
 JTAlert);</li>
@@ -399,11 +405,16 @@ pulsante o dal menu.</p>
 <h1 id="la-scelta-la-tendina-cq"><a name="la-scelta-la-tendina-cq"></a><span
 class="header-section-number">4</span> La scelta: la tendina «CQ:»</h1>
 <p>La tendina <strong>«CQ:»</strong> (nella vista normale accanto ad
-Auto Seq; nelle altre viste in <strong>☰ › Risposta ai CQ
-(CQ:)</strong> e <strong>Accessori › FT8/FT4 › Risposta ai CQ
-(CQ:)</strong>) dice al W&amp;P <strong>quale</strong> CQ prendere. Si
-cambia anche con <strong>Alt+C</strong>, che passa alla voce
-seguente.</p>
+Auto Seq; in tutte le viste anche in <strong>☰ › Automatismi › Risposta
+ai CQ (CQ:)</strong> e <strong>Accessori › FT8/FT4 › Risposta ai CQ
+(CQ:)</strong>) dice al W&amp;P <strong>quale</strong> CQ prendere. In
+italiano <strong>Alt+C</strong> preme il pulsante
+<strong>Cancella</strong>, se si vede, e non cambia la tendina. Senza
+mouse si cambia dal menu (<strong>Ctrl+Maiusc+M</strong>), oppure con
+<strong>F6</strong>, che passa alla voce seguente se in
+<strong>Impostazioni › Generale</strong> è accesa la casella
+<strong>Tasti F1-F6 alternativi</strong> (allora però F1–F5
+trasmettono).</p>
 <table>
 <colgroup>
 <col width="33%" />
@@ -453,11 +464,11 @@ nominativo nuovo sulla banda; a parità il più lontano</td>
 </tbody>
 </table>
 <p>«Già nel log» qui vuol dire che il nominativo compare nel log dei QSO
-del programma (<code>wsjtx.log</code>), su qualunque banda. Il confronto
-è sul testo del log: un nominativo contenuto in uno più lungo risulta
-già nel log (K1AB viene saltato se nel log c’è K1ABC). Con il
-<strong>Multi Answer</strong> acceso «DXCC+Dist» vale come «il
-primo».</p>
+del programma (<code>wsjtx.log</code>, più i file della Multi Answer col
+log diviso), su qualunque banda. Il confronto è sul testo del log: un
+nominativo contenuto in uno più lungo risulta già nel log (K1AB viene
+saltato se nel log c’è K1ABC). Con il <strong>Multi Answer</strong>
+acceso «DXCC+Dist» vale come «il primo».</p>
 <p>La stessa tendina vale anche quando <strong>chiami tu CQ</strong> con
 Auto Seq: se nello stesso periodo rispondono in più stazioni, sceglie
 con la stessa regola a chi rispondere.</p>
@@ -467,14 +478,33 @@ mai</h2>
 <ul>
 <li>le righe <strong>nascoste</strong> o <strong>ignorate</strong> dai
 filtri (finestra <strong>Filtri</strong>, righe <em>Nascondi</em> e
-<em>Ignora</em>). <strong>Ignora le stazioni lavorate prima sulla
-banda</strong> vale quando il W&amp;P è armato o Abilita TX è accesa:
-chi è già lavorato sulla banda non viene chiamato (dalla 1.10.0 in tutti
-i modi; nella 1.9.0 solo in MSK144). Nella vista JTDX il pulsante
-<strong>Risp. B4</strong> è il contrario di questa casella (acceso =
-rispondi anche ai già lavorati). L’elenco degli
-<strong>ignorati</strong> vale sempre; <em>Ignora</em> non vale per chi
-risponde al tuo CQ se è accesa «rispondi a tutti» della Caccia;</li>
+<em>Ignora</em>). I filtri per <strong>paese (DXCC), quadrati,
+continenti e solo nuovi</strong> della stessa finestra contano per il
+W&amp;P, il Best S+P e la Caccia solo se è accesa la pillola
+<strong>Wait and Pounce</strong> (o <strong>solo per W&amp;P e CQ: il
+primo</strong>), e mai per le parole di <strong>passa sempre</strong>;
+se sono spente tutte e due, di serie, il W&amp;P può chiamare anche una
+stazione che quei filtri nascondono (la pillola funziona dalla versione
+dopo la 1.12.0: prima non aveva effetto). I continenti non nascondono
+una stazione di cui NBMODES non conosce il paese (<code>/MM</code>,
+<code>/AM</code>, prefisso nuovo), quindi il W&amp;P può chiamarla: se
+non la vuoi, accendi <strong>DXCC sconosciuti</strong> nella finestra
+Filtri (non vale nei modi meteor scatter). <strong>Ignora le stazioni
+lavorate prima sulla banda</strong> vale quando il W&amp;P è armato o
+Abilita TX è accesa: chi è già lavorato sulla banda non viene chiamato
+(dalla 1.10.0 in tutti i modi; nella 1.9.0 solo in MSK144). Nella vista
+JTDX il pulsante <strong>Risp. B4</strong> è il contrario di questa
+casella (acceso = rispondi anche ai già lavorati). L’<strong>elenco
+esclusi</strong> vale solo se è accesa la sua pillola nella riga
+<em>Ignora</em> o nella riga <em>Nascondi</em> (di serie sono spente
+tutte e due). Con <strong>Bypass</strong> acceso le pillole della riga
+<em>Nascondi</em> e <strong>Ignora le stazioni lavorate prima sulla
+banda</strong> non contano; nei modi meteor scatter la riga
+<em>Nascondi</em> non conta mai. La pillola <strong>elenco
+esclusi</strong> della riga <em>Ignora</em> conta sempre. Le pillole
+<strong>lavorati prima</strong> e <strong>lavorati oggi</strong> delle
+due righe non valgono per chi risponde al tuo CQ se è accesa «rispondi a
+tutti» della Caccia;</li>
 <li>i <strong>CQ direzionali non per te</strong>, se è accesa <em>CQ
 direzionali solo se per me</em> (di serie sì);</li>
 <li>le righe della <strong>fase tardiva</strong> (con
@@ -627,10 +657,10 @@ nessuno, conta i QSO. Funziona <strong>solo in FT8 e FT4</strong>.</p>
 <ul>
 <li>Si accende col pulsante <strong>Caccia W&amp;P+</strong> (vista
 normale, accanto a W&amp;P; pallino verde = accesa), da <strong>☰ ›
-Caccia W&amp;P+</strong>, e nella vista JTDX con la casella
-<strong>Ricercati</strong>.</li>
+Automatismi › Caccia W&amp;P+</strong>, e nella vista JTDX con la
+casella <strong>Ricercati</strong>.</li>
 <li>Le opzioni: pulsante <strong>⚙</strong> accanto, oppure <strong>☰ ›
-Opzioni Caccia W&amp;P+…</strong>.</li>
+Automatismi › Opzioni Caccia W&amp;P+…</strong>.</li>
 <li>Mentre è accesa, una riga di stato dice il bersaglio, il criterio, i
 QSO della sessione, l’Auto CQ e l’ascolto.</li>
 </ul>
@@ -706,8 +736,8 @@ questa o altre bande)</strong></td>
 <td>spento</td>
 <td>chi risponde al tuo CQ viene servito anche se è già nel log; i
 filtri «già lavorati» e «lavorati oggi» non scartano la sua risposta. La
-caccia ai CQ degli altri non cambia. Stessa voce in <strong>☰</strong>
-e in <strong>Accessori › FT8/FT4</strong></td>
+caccia ai CQ degli altri non cambia. Stessa voce in <strong>☰ ›
+Automatismi</strong> e in <strong>Accessori › FT8/FT4</strong></td>
 </tr>
 <tr>
 <td><strong>Solo utenti LoTW</strong></td>
@@ -890,12 +920,13 @@ frequenti</h1>
 <p><strong>Premo W&amp;P e resta spento.</strong> Controlla,
 nell’ordine: «CQ:» non deve essere <em>CQ: nessuno</em>; <strong>Abilita
 TX</strong> deve essere spenta; <strong>Funzioni di attesa
-(Wait)</strong> accesa; non devi essere in modo <strong>Fox</strong>. Il
-fumetto e la barra di stato dicono quale manca.</p>
-<p><strong>Non vedo il pulsante W&amp;P.</strong> Sei in un modo senza
-risposta automatica al CQ (WSPR, FST4W, Echo, JT4): lì è nascosto. Il
-comando c’è comunque nel menu <strong>☰</strong> quando torni in
-FT8/FT4.</p>
+(Wait)</strong> accesa; non devi essere in modo <strong>Fox</strong>. Un
+fumetto dice quale manca.</p>
+<p><strong>Non vedo il pulsante W&amp;P.</strong> O sei in un modo senza
+risposta automatica al CQ (WSPR, FST4W, Echo, JT4): lì è nascosto e
+torna in FT8/FT4. Oppure sei nella <strong>Vista 1024</strong>, o in
+vista compatta o MSHV con la finestra stretta: lì usa <strong>☰ ›
+Automatismi › Wait and Pounce</strong>.</p>
 <p><strong>Il W&amp;P è verde ma non chiama nessuno.</strong> -
 <strong>Auto Seq</strong> spento: la tendina «CQ:» sparisce e la scelta
 non avviene. - I CQ che senti sono <strong>nascosti o ignorati</strong>

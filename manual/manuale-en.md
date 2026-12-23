@@ -292,6 +292,8 @@ See «Log and LoTW» in the **Settings** chapter.
 - **1024 view at start-up** (item 714): 1.12.0 could close by itself when starting in this view. Fixed.
 - **Width of Band Activity** (item 678): the one you chose stays, also when starting in the MSHV, JTDX or compact view.
 - **Dark themes** (item 715): links and the meter scale can be read.
+- **Night theme** (item 720): when you change mode, the lines already written in Band Activity stay readable.
+- **JTDX view** (item 719): the messages of the bottom bar can be read; they were black on dark blue.
 - **Log QSO window** (item 718): the **Add** button of the comments is no longer cut off in the other languages.
 
 See «Normal view arrangement and small screens» and «Mode and band pills» in the **The main window** chapter and the **Useful shortcuts** chapter.

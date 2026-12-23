@@ -362,6 +362,8 @@ Vedi «Registro e LoTW» nel capitolo **Impostazioni**.
 - **Vista 1024 all'avvio** (voce 714): la 1.12.0 poteva chiudersi da sola partendo in questa vista. Corretto.
 - **Larghezza di Attività di banda** (voce 678): resta quella scelta da te anche partendo dalla vista MSHV, JTDX o compatta.
 - **Temi scuri** (voce 715): si leggono i collegamenti e la scala del misuratore.
+- **Tema Notte** (voce 720): cambiando modo, le righe già scritte in Attività di banda restano leggibili.
+- **Vista JTDX** (voce 719): si leggono i messaggi della barra in basso, che erano neri su blu scuro.
 - **Finestra Log QSO** (voce 718): il pulsante **Aggiungi** dei commenti non è più tagliato.
 
 Vedi «Disposizione della vista normale e schermi piccoli» e «Pillole dei modi e delle bande» nel capitolo **La finestra
