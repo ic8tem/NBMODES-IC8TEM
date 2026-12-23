@@ -90,7 +90,6 @@ set (wsjt_qt_CXXSRCS
   widgets/NbmDxccAlert.cpp
   widgets/NbmListenBlock.cpp
   widgets/NbmNotices.cpp
-  widgets/mainwindow_v581.cpp
   logbook/logbook.cpp
   logbook/AdifQso.cpp
   logbook/EmeCabrillo.cpp
@@ -392,6 +391,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_nbmmenus.cpp
   widgets/mainwindow_nbmlisten.cpp   # voce 410
   widgets/mainwindow_v528.cpp   # voce 528: vista 1024 essenziale FT8
+  widgets/mainwindow_v581.cpp   # voce 581: qui e non in wsjt_qt, perche' ui_mainwindow.h nasce col programma
   widgets/mainwindow_v583.cpp   # voce 583: prova della vista compatta con la finestra bassa
   widgets/mainwindow_v678.cpp   # voce 678: prova della larghezza salvata di Attivita' di banda
   widgets/mainwindow_v655.cpp   # voci 655-658 (CE3SX): Pulisci DX, Tx1 saltato
