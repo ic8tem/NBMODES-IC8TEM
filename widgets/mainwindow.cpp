@@ -11859,8 +11859,6 @@ void MainWindow::guiUpdate()
         hc.tune = m_tune;
         hc.multiAnswer = m_nbmMaOn;
         hc.specialOperation = SpecOp::NONE != m_specOp;
-        hc.callArmCalling = m_nbmCallArm.state () == nbm::CallArmState::Calling
-          && nbm::CallArm::sameCall (m_hisCall, m_nbmCallArm.call ());
         hc.mode = m_mode;
         hc.ntx = m_ntx;
         hc.dx = Radio::base_callsign (ui->dxCallEntry->text ().trimmed ().toUpper ());
@@ -11888,6 +11886,7 @@ void MainWindow::guiUpdate()
                 // riarmo (niente limiti della voce 250 su un aggancio dell'operatore, conto dei richiami intatto)
                 if (m_nbmCallArm.armed () && nbm::CallArm::sameCall (dxField, m_nbmCallArm.call ()))
                   {
+                    m_nbmCallArm.notHeard ();   // voce 752: se lo stava chiamando l'aggancio, si torna subito in attesa
                     LOG_INFO ("AGGANCIO: gia' armato su " << m_nbmCallArm.call ().toStdString ()
                               << (m_nbmCallArmAuto ? " (dalla voce 250)" : " (dall'operatore)") << ", resta com'e'");
                     nbmCallArmDecorate ();

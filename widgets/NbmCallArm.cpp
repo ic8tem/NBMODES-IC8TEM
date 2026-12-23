@@ -28,6 +28,8 @@ namespace nbm
     m_candidateToMe = false;
     m_cycles = 0;
     m_fires = 0;
+    m_shortCalls = 0;
+    m_totalCycles = 0;
     m_firedPeriod = m_lastCountedPeriod = -1;
     return true;
   }
@@ -89,6 +91,7 @@ namespace nbm
         if (idx != m_lastCountedPeriod)
           {
             ++m_cycles;   // un periodo di RX dopo una TX: un ciclo fatto
+            ++m_totalCycles;
             m_lastCountedPeriod = idx;
           }
         if (m_cycles >= maxCycles (ctx.watchdogMinutes, ctx.trPeriod))
@@ -111,6 +114,14 @@ namespace nbm
   void CallArm::fireFailed ()
   {
     if (m_state == CallArmState::Calling) m_state = CallArmState::Waiting;
+  }
+
+  bool CallArm::notHeard ()
+  {
+    if (m_state != CallArmState::Calling) return false;
+    m_state = CallArmState::Waiting;
+    ++m_shortCalls;
+    return true;
   }
 
   bool CallArm::qsoLogged (QString const& call)

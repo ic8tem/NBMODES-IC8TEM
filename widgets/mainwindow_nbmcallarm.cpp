@@ -307,9 +307,10 @@ void MainWindow::nbmCallArmComplete ()
       break;
     }
   // IC8TEM-Claude (11/12, IK0NHT, revisione): l'attesa armata dalla voce 250 richiama al massimo
-  // nbm::jtdxseq::autoWaitMaxCalls volte, poi si chiude (mai TX senza fine con nessuno alla radio)
+  // nbm::jtdxseq::autoWaitMaxCalls volte, poi si chiude (mai TX senza fine con nessuno alla radio); voce 752: vedi autoWaitExhausted
   if (m_nbmCallArmAuto && m_nbmCallArm.state () == nbm::CallArmState::Waiting
-      && nbm::jtdxseq::autoWaitExhausted (m_nbmCallArm.fires ()))
+      && nbm::jtdxseq::autoWaitExhausted (m_nbmCallArm.fullCalls (), m_nbmCallArm.totalCycles (),
+                                          nbm::CallArm::maxCycles (c.watchdogMinutes, c.trPeriod)))
     {
       LOG_INFO ("AGGANCIO: " << target.toStdString () << " richiamato " << m_nbmCallArm.fires ()
                 << " volte senza QSO dopo la voce 250, attesa chiusa");
