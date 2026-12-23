@@ -485,7 +485,7 @@ endif ()
 add_dependencies (test_nbm_cfg_more translations)
 add_test (NAME test_nbm_cfg_more COMMAND test_nbm_cfg_more)
 set_tests_properties (test_nbm_cfg_more PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 60)
-# 22/12 (sessione generale): a 1024x768 nessuna linguetta scorre di lato (it, en, de); tempo e memoria della costruzione
+# 22/12 (sessione generale): a 1024x768 nessuna linguetta scorre di lato (tutte le lingue tranne el, ru, uk: voce 721); tempo e memoria della costruzione
 add_test (NAME test_nbm_cfg_more_layout COMMAND test_nbm_cfg_more noTabScrollsSidewaysAt1024)
 set_tests_properties (test_nbm_cfg_more_layout PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_CFG_SLOW=1" TIMEOUT 120)
 add_test (NAME test_nbm_cfg_more_time COMMAND test_nbm_cfg_more constructionTime)

@@ -3323,7 +3323,7 @@ Nigdy podczas nadawania, po błędzie CAT lub awarii, ani gdy NBMODES dzieli rad
     </message>
     <message>
         <source>Correct the clock used by NBMODES automatically</source>
-        <translation>Automatycznie koryguj zegar używany przez NBMODES</translation>
+        <translation>Automatycznie koryguj zegar NBMODES</translation>
     </message>
     <message>
         <source>Corrects the time used by NBMODES by itself: from NTP, or from the DT of the decodes when no NTP server answers. The Windows clock does not change.</source>
@@ -3367,7 +3367,7 @@ Nigdy podczas nadawania, po błędzie CAT lub awarii, ani gdy NBMODES dzieli rad
     </message>
     <message>
         <source>JT65: maximum decodes per period:</source>
-        <translation>JT65: maksymalna liczba dekodowań na okres:</translation>
+        <translation>JT65: maks. dekodowań na okres:</translation>
     </message>
     <message>
         <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>

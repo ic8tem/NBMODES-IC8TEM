@@ -136,14 +136,15 @@ private Q_SLOTS:
     dialog_->hide ();
   }
 
-  // a 1024x768 (area utile 1008x690) nessuna linguetta scorre di lato, in italiano, inglese e tedesco.
-  // Lenta (tre finestre complete): gira solo con NBM_CFG_SLOW (voce test_nbm_cfg_more_layout)
+  // a 1024x768 (area utile 1008x690) nessuna linguetta scorre di lato. Mancano greco, russo e ucraino (voce 721).
+  // Lenta (una finestra completa per lingua): gira solo con NBM_CFG_SLOW (voce test_nbm_cfg_more_layout)
   void noTabScrollsSidewaysAt1024_data ()
   {
     QTest::addColumn<QString> ("language");
-    QTest::newRow ("it") << QString {"it"};
-    QTest::newRow ("en") << QString {"en"};
-    QTest::newRow ("de") << QString {"de"};
+    for (auto const * language : {"it", "en", "de", "ar", "ca", "cs", "da", "es", "et", "fr", "he", "hi", "hr", "hu", "id",
+                                  "is", "ja", "ko", "lt", "lv", "nb", "nl", "pl", "pt", "pt_BR", "ro", "sk", "sv", "th",
+                                  "tr", "ur", "zh", "zh_TW"})
+      QTest::newRow (language) << QString {language};
   }
 
   void noTabScrollsSidewaysAt1024 ()
@@ -179,8 +180,15 @@ private Q_SLOTS:
         if (auto * page = qobject_cast<QScrollArea *> (tabs->currentWidget ())) areas.prepend (page);
         for (auto * area : areas)
           if (area->isVisible () && area->horizontalScrollBar ()->maximum () > 0)
-            wide << QString {"%1 (%2: %3 px in piu')"}.arg (tabs->tabText (i).remove (QLatin1Char {'&'}))
-                      .arg (area->objectName ()).arg (area->horizontalScrollBar ()->maximum ());
+            {
+              // chi allarga la scheda: i pezzi piu' larghi, cosi' si trova subito la scritta da accorciare
+              for (auto * w : area->widget ()->findChildren<QWidget *> ())
+                if (w->isVisible () && w->minimumSizeHint ().width () > 220)
+                  qInfo () << w->minimumSizeHint ().width () << w->metaObject ()->className () << w->objectName ()
+                           << w->property ("text").toString ().left (90) << w->property ("title").toString ();
+              wide << QString {"%1 (%2: %3 px in piu')"}.arg (tabs->tabText (i).remove (QLatin1Char {'&'}))
+                        .arg (area->objectName ()).arg (area->horizontalScrollBar ()->maximum ());
+            }
       }
     dialog_->hide ();
     QVERIFY2 (wide.isEmpty (), qPrintable (language + QStringLiteral (": ") + wide.join (QStringLiteral ("; "))));

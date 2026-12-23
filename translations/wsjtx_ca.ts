@@ -2985,7 +2985,7 @@ Mai durant una transmissió, després d'un error CAT o una fallada, ni mentre NB
     </message>
     <message>
         <source>FSK441 and JT6M: CW ID with the 73, even with «CW ID after 73» off</source>
-        <translation>FSK441 i JT6M: CW ID amb el 73, fins i tot amb «CW ID després del 73» desactivat</translation>
+        <translation>FSK441, JT6M: CW ID amb el 73 en tots els casos</translation>
     </message>
     <message>
         <source>In FSK441 and JT6M the 73 message carries your call in CW in the last seconds of the period. On by default; off = only if «CW ID after 73» is ticked</source>
@@ -2993,7 +2993,7 @@ Mai durant una transmissió, després d'un error CAT o una fallada, ni mentre NB
     </message>
     <message>
         <source>RX frequency follows the DX if it moves (FT8, FT4, Q65)</source>
-        <translation>La freqüència RX segueix el DX si es mou (FT8, FT4, Q65)</translation>
+        <translation>RX segueix el DX si es mou (FT8, FT4, Q65)</translation>
     </message>
     <message>
         <source>If the station in DX Call transmits far from the RX frequency, the RX frequency moves to it and its line goes to the right window. The TX frequency does not change</source>
@@ -26993,7 +26993,7 @@ període tranquil quan es fa la descodificació.</translation>
     <message>
         <location filename="../Configuration.ui" line="440"/>
         <source>Auto-open/close Astronomical data window</source>
-        <translation>Obre/tanca automàticament la finestra de dades astronòmiques</translation>
+        <translation>Obre/tanca sol les dades astronòmiques</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="447"/>
@@ -27028,7 +27028,7 @@ període tranquil quan es fa la descodificació.</translation>
     <message>
         <location filename="../Configuration.ui" line="477"/>
         <source>Allow Tx-frequency corrections while transmitting</source>
-        <translation>Permet corregir la freqüència de TX durant la transmissió</translation>
+        <translation>Permet corregir la freqüència en TX</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="500"/>

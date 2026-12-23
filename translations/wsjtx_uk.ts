@@ -2694,7 +2694,7 @@ Reverted Hamlib will be used after restart</source>
     </message>
     <message>
         <source>Switch off the radio when NBMODES closes?</source>
-        <translation>Вимикати трансивер під час закриття NBMODES?</translation>
+        <translation>Вимикати трансивер на виході NBMODES?</translation>
     </message>
     <message>
         <source>When you confirm the exit from NBMODES, it will switch off the radio via CAT.
@@ -2918,7 +2918,7 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     </message>
     <message>
         <source>Warn if ALC stays over half scale</source>
-        <translation>Попереджати, якщо ALC тримається вище половини шкали</translation>
+        <translation>Повідомляти, якщо ALC вище половини шкали</translation>
     </message>
     <message>
         <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
@@ -2926,7 +2926,7 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     </message>
     <message>
         <source>Warn if power drops under half</source>
-        <translation>Попереджати, якщо потужність падає нижче половини</translation>
+        <translation>Повідомляти, якщо потужність нижче половини</translation>
     </message>
     <message>
         <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
@@ -3282,7 +3282,7 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     </message>
     <message>
         <source>Correct the clock used by NBMODES automatically</source>
-        <translation>Автоматично коригувати годинник, який використовує NBMODES</translation>
+        <translation>Автоматично коригувати годинник NBMODES</translation>
     </message>
     <message>
         <source>Corrects the time used by NBMODES by itself: from NTP, or from the DT of the decodes when no NTP server answers. The Windows clock does not change.</source>
@@ -20639,7 +20639,7 @@ This cannot be undone.</source>
     </message>
     <message>
         <source>Warn if ALC stays over half scale</source>
-        <translation>Попереджати, якщо ALC тримається вище половини шкали</translation>
+        <translation>Повідомляти, якщо ALC вище половини шкали</translation>
     </message>
     <message>
         <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
@@ -20647,7 +20647,7 @@ This cannot be undone.</source>
     </message>
     <message>
         <source>Warn if power drops under half</source>
-        <translation>Попереджати, якщо потужність падає нижче половини</translation>
+        <translation>Повідомляти, якщо потужність нижче половини</translation>
     </message>
     <message>
         <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
@@ -23078,7 +23078,7 @@ Until the file is back, decoding does not start.</source>
     </message>
     <message>
         <source>Warn if ALC stays over half scale</source>
-        <translation>Попереджати, якщо ALC тримається вище половини шкали</translation>
+        <translation>Повідомляти, якщо ALC вище половини шкали</translation>
     </message>
     <message>
         <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
@@ -23086,7 +23086,7 @@ Until the file is back, decoding does not start.</source>
     </message>
     <message>
         <source>Warn if power drops under half</source>
-        <translation>Попереджати, якщо потужність падає нижче половини</translation>
+        <translation>Повідомляти, якщо потужність нижче половини</translation>
     </message>
     <message>
         <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
@@ -27160,7 +27160,7 @@ other hardware interface for PTT.</source>
     <message>
         <location filename="../Configuration.ui" line="1862"/>
         <source>Read and display PWR and SWR</source>
-        <translation>Зчитувати й показувати потужність і КСХ</translation>
+        <translation>Показувати потужність і КСХ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1885"/>
@@ -29111,7 +29111,7 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="3790"/>
         <source>Callsign not worked on this band</source>
-        <translation>Позивний, з яким не працювали на цьому діапазоні</translation>
+        <translation>Новий позивний на цьому діапазоні</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3797"/>
@@ -29125,7 +29125,7 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     </message>
     <message>
         <source>Switch on the radio at startup</source>
-        <translation>Вмикати трансивер під час запуску</translation>
+        <translation>Вмикати трансивер на старті</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;At the first CAT connection after NBMODES starts, switch on the radio via CAT. Hamlib (radios that support it), native Kenwood/Yaesu CAT and TCI. Many radios lose the USB port when switched off: then only a serial port or a network connection can switch them on. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -29133,7 +29133,7 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     </message>
     <message>
         <source>Switch off the radio when closing</source>
-        <translation>Вимикати трансивер під час закриття</translation>
+        <translation>Вимикати трансивер на виході</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>

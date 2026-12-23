@@ -2986,7 +2986,7 @@ Jamais pendant une émission, après une erreur CAT ou un plantage, ni quand NBM
     </message>
     <message>
         <source>FSK441 and JT6M: CW ID with the 73, even with «CW ID after 73» off</source>
-        <translation>FSK441 et JT6M : CW ID avec le 73, même avec «CW ID après 73» désactivé</translation>
+        <translation>FSK441, JT6M : CW ID avec le 73 dans tous les cas</translation>
     </message>
     <message>
         <source>In FSK441 and JT6M the 73 message carries your call in CW in the last seconds of the period. On by default; off = only if «CW ID after 73» is ticked</source>
@@ -2994,7 +2994,7 @@ Jamais pendant une émission, après une erreur CAT ou un plantage, ni quand NBM
     </message>
     <message>
         <source>RX frequency follows the DX if it moves (FT8, FT4, Q65)</source>
-        <translation>La fréquence Rx suit le DX s&apos;il se déplace (FT8, FT4, Q65)</translation>
+        <translation>Rx suit le DX s&apos;il se déplace (FT8, FT4, Q65)</translation>
     </message>
     <message>
         <source>If the station in DX Call transmits far from the RX frequency, the RX frequency moves to it and its line goes to the right window. The TX frequency does not change</source>
@@ -27388,7 +27388,7 @@ les deux ici.</translation>
     <message>
         <location filename="../Configuration.ui" line="477"/>
         <source>Allow Tx-frequency corrections while transmitting</source>
-        <translation>Permettre la correction de la fréquence Tx pendant l&apos;émission</translation>
+        <translation>Permettre la correction de fréquence en Tx</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="503"/>

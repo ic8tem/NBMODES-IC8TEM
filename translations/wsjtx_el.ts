@@ -22233,7 +22233,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3790"/>
         <source>Callsign not worked on this band</source>
-        <translation>Σήμα κλήσης που δεν έχει εργαστεί σε αυτή τη μπάντα</translation>
+        <translation>Νέο σήμα κλήσης σε αυτή τη μπάντα</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3797"/>
@@ -22322,7 +22322,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="3959"/>
         <source>Report live radio status</source>
-        <translation>Αναφορά κατάστασης ραδιοφώνου σε πραγματικό χρόνο</translation>
+        <translation>Αποστολή κατάστασης πομποδέκτη</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3966"/>

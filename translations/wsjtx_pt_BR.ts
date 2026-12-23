@@ -2989,7 +2989,7 @@ Nunca durante uma transmissão, após um erro de CAT ou uma falha, ou enquanto o
     </message>
     <message>
         <source>FSK441 and JT6M: CW ID with the 73, even with «CW ID after 73» off</source>
-        <translation>FSK441 e JT6M: CW ID com o 73, mesmo com «CW ID depois do 73» desligado</translation>
+        <translation>FSK441, JT6M: CW ID com o 73 em todos os casos</translation>
     </message>
     <message>
         <source>In FSK441 and JT6M the 73 message carries your call in CW in the last seconds of the period. On by default; off = only if «CW ID after 73» is ticked</source>
@@ -2997,7 +2997,7 @@ Nunca durante uma transmissão, após um erro de CAT ou uma falha, ou enquanto o
     </message>
     <message>
         <source>RX frequency follows the DX if it moves (FT8, FT4, Q65)</source>
-        <translation>A frequência de RX segue o DX se ele se mover (FT8, FT4, Q65)</translation>
+        <translation>RX segue o DX se ele se mover (FT8, FT4, Q65)</translation>
     </message>
     <message>
         <source>If the station in DX Call transmits far from the RX frequency, the RX frequency moves to it and its line goes to the right window. The TX frequency does not change</source>
@@ -27399,7 +27399,7 @@ ambos aqui.</translation>
     <message>
         <location filename="../Configuration.ui" line="440"/>
         <source>Auto-open/close Astronomical data window</source>
-        <translation>Abrir/fechar automaticamente a janela Dados astronômicos</translation>
+        <translation>Abrir/fechar sozinha a janela Dados astronômicos</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="454"/>
@@ -27424,7 +27424,7 @@ ambos aqui.</translation>
     <message>
         <location filename="../Configuration.ui" line="477"/>
         <source>Allow Tx-frequency corrections while transmitting</source>
-        <translation>Permitir correções da frequência Tx durante a transmissão</translation>
+        <translation>Permitir correções da frequência em Tx</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="503"/>

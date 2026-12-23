@@ -2998,7 +2998,7 @@ Nie während einer Aussendung, nach einem CAT-Fehler oder Absturz, oder wenn NBM
     </message>
     <message>
         <source>FSK441 and JT6M: CW ID with the 73, even with «CW ID after 73» off</source>
-        <translation>FSK441 und JT6M: CW ID mit der 73, auch wenn «CW ID after 73» aus ist</translation>
+        <translation>FSK441, JT6M: CW ID mit der 73, auch ohne „CW ID after 73“</translation>
     </message>
     <message>
         <source>In FSK441 and JT6M the 73 message carries your call in CW in the last seconds of the period. On by default; off = only if «CW ID after 73» is ticked</source>
@@ -3006,7 +3006,7 @@ Nie während einer Aussendung, nach einem CAT-Fehler oder Absturz, oder wenn NBM
     </message>
     <message>
         <source>RX frequency follows the DX if it moves (FT8, FT4, Q65)</source>
-        <translation>RX-Frequenz folgt dem DX, wenn er sich verschiebt (FT8, FT4, Q65)</translation>
+        <translation>RX folgt dem DX, wenn er sich verschiebt (FT8, FT4, Q65)</translation>
     </message>
     <message>
         <source>If the station in DX Call transmits far from the RX frequency, the RX frequency moves to it and its line goes to the right window. The TX frequency does not change</source>
@@ -26978,7 +26978,7 @@ Ruhephase während der Dekodierung gesendet wird.</translation>
     <message>
         <location filename="../Configuration.ui" line="440"/>
         <source>Auto-open/close Astronomical data window</source>
-        <translation>Fenster Astronomische Daten automatisch öffnen/schließen</translation>
+        <translation>Astronomische Daten automatisch öffnen/schließen</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="447"/>
@@ -27013,7 +27013,7 @@ Ruhephase während der Dekodierung gesendet wird.</translation>
     <message>
         <location filename="../Configuration.ui" line="477"/>
         <source>Allow Tx-frequency corrections while transmitting</source>
-        <translation>Korrekturen der Tx-Frequenz während des Sendens zulassen</translation>
+        <translation>Tx-Frequenzkorrektur beim Senden zulassen</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="500"/>

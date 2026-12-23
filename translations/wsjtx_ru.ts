@@ -2948,7 +2948,7 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     </message>
     <message>
         <source>Warn if ALC stays over half scale</source>
-        <translation>Предупреждать, если ALC держится выше половины шкалы</translation>
+        <translation>Сообщать, если ALC выше половины шкалы</translation>
     </message>
     <message>
         <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
@@ -2956,7 +2956,7 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     </message>
     <message>
         <source>Warn if power drops under half</source>
-        <translation>Предупреждать, если мощность падает ниже половины</translation>
+        <translation>Сообщать, если мощность ниже половины</translation>
     </message>
     <message>
         <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
@@ -3312,7 +3312,7 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     </message>
     <message>
         <source>Correct the clock used by NBMODES automatically</source>
-        <translation>Автоматически корректировать часы, используемые NBMODES</translation>
+        <translation>Автоматически корректировать часы NBMODES</translation>
     </message>
     <message>
         <source>Corrects the time used by NBMODES by itself: from NTP, or from the DT of the decodes when no NTP server answers. The Windows clock does not change.</source>
@@ -3356,7 +3356,7 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     </message>
     <message>
         <source>JT65: maximum decodes per period:</source>
-        <translation>JT65: максимум декодирований за период:</translation>
+        <translation>JT65: макс. декодирований за период:</translation>
     </message>
     <message>
         <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
@@ -20906,7 +20906,7 @@ This cannot be undone.</source>
     </message>
     <message>
         <source>Warn if ALC stays over half scale</source>
-        <translation>Предупреждать, если ALC держится выше половины шкалы</translation>
+        <translation>Сообщать, если ALC выше половины шкалы</translation>
     </message>
     <message>
         <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
@@ -20914,7 +20914,7 @@ This cannot be undone.</source>
     </message>
     <message>
         <source>Warn if power drops under half</source>
-        <translation>Предупреждать, если мощность падает ниже половины</translation>
+        <translation>Сообщать, если мощность ниже половины</translation>
     </message>
     <message>
         <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
@@ -23345,7 +23345,7 @@ Until the file is back, decoding does not start.</source>
     </message>
     <message>
         <source>Warn if ALC stays over half scale</source>
-        <translation>Предупреждать, если ALC держится выше половины шкалы</translation>
+        <translation>Сообщать, если ALC выше половины шкалы</translation>
     </message>
     <message>
         <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
@@ -23353,7 +23353,7 @@ Until the file is back, decoding does not start.</source>
     </message>
     <message>
         <source>Warn if power drops under half</source>
-        <translation>Предупреждать, если мощность падает ниже половины</translation>
+        <translation>Сообщать, если мощность ниже половины</translation>
     </message>
     <message>
         <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
@@ -27523,7 +27523,7 @@ both here.</source>
     <message>
         <location filename="../Configuration.ui" line="1862"/>
         <source>Read and display PWR and SWR</source>
-        <translation>Считывать и показывать мощность и КСВ</translation>
+        <translation>Показывать мощность и КСВ</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1951"/>
@@ -29417,7 +29417,7 @@ Click, SHIFT+Click and, CTRL+Click to select items</source>
     <message>
         <location filename="../Configuration.ui" line="3790"/>
         <source>Callsign not worked on this band</source>
-        <translation>Позывной, не проведённый на этом диапазоне</translation>
+        <translation>Новый позывной на этом диапазоне</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="3797"/>
@@ -35103,7 +35103,7 @@ File › Settings › Frequencies (click here to open it).</source>
 Random QRG = %QRG   Serial number = %N
 My suffix = %O   His suffix = %H
 Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</source>
-        <translation>Мой позывной = %M   Его позывной = %T   Рапорт (RST или RSQ) = %R
+        <translation>Мой позывной = %M   Его = %T   Рапорт (RST или RSQ) = %R
 Локатор из 4 символов = %G4   Локатор из 6 символов = %G6
 Случайная QRG = %QRG   Порядковый номер = %N
 Мой суффикс = %O   Его суффикс = %H
@@ -37450,7 +37450,7 @@ Switch the radio to receive by hand (or turn it off) now.</source>
         <source>My call = %M   His call = %T   Report (RST or RSQ) = %R   4 characters locator = %G4
 6 characters locator = %G6   Listening frequency (QRG) = %QRG   Serial number = %N
 My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</source>
-        <translation>Мой позывной = %M   Его позывной = %T   Рапорт (RST или RSQ) = %R   Локатор из 4 символов = %G4
+        <translation>Мой позывной = %M   Его = %T   Рапорт (RST или RSQ) = %R   Локатор из 4 символов = %G4
 Локатор из 6 символов = %G6   Частота прослушивания (QRG) = %QRG   Порядковый номер = %N
 Мой суффикс = %O   Его суффикс = %H   Разделительная цифра + мой суффикс = %SO   Разделительная цифра + его суффикс = %SH</translation>
     </message>

@@ -2912,7 +2912,7 @@ Soha adás közben, CAT hiba vagy összeomlás után, illetve amíg az NBMODES m
     </message>
     <message>
         <source>Lower Vol TX when the radio&apos;s ALC works</source>
-        <translation>Vol TX csökkentése, amikor a rádió ALC-je működik</translation>
+        <translation>Vol TX csökkentése, ha az ALC működik</translation>
     </message>
     <message>
         <source>If the radio reports the ALC (CAT or TCI) and it works during TX, NBMODES lowers Vol TX by itself: cleaner signal. Same choice as Tools › TX power and SWR.</source>
@@ -2920,7 +2920,7 @@ Soha adás közben, CAT hiba vagy összeomlás után, illetve amíg az NBMODES m
     </message>
     <message>
         <source>Warn if ALC stays over half scale</source>
-        <translation>Figyelmeztetés, ha az ALC a skála fele fölött marad</translation>
+        <translation>Jelzés, ha az ALC a skála fele fölött marad</translation>
     </message>
     <message>
         <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
@@ -2928,7 +2928,7 @@ Soha adás közben, CAT hiba vagy összeomlás után, illetve amíg az NBMODES m
     </message>
     <message>
         <source>Warn if power drops under half</source>
-        <translation>Figyelmeztetés, ha a teljesítmény a fele alá esik</translation>
+        <translation>Jelzés, ha a teljesítmény a fele alá esik</translation>
     </message>
     <message>
         <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
@@ -3356,7 +3356,7 @@ Soha adás közben, CAT hiba vagy összeomlás után, illetve amíg az NBMODES m
     </message>
     <message>
         <source>AGC off via CAT in MS modes</source>
-        <translation>AGC kikapcsolása CAT-tal MS módokban</translation>
+        <translation>AGC ki CAT-tal MS módokban</translation>
     </message>
     <message>
         <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
@@ -20887,7 +20887,7 @@ Ez nem vonható vissza.</translation>
     </message>
     <message>
         <source>Warn if ALC stays over half scale</source>
-        <translation>Figyelmeztetés, ha az ALC a skála fele felett marad</translation>
+        <translation>Jelzés, ha az ALC a skála fele felett marad</translation>
     </message>
     <message>
         <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
@@ -20895,7 +20895,7 @@ Ez nem vonható vissza.</translation>
     </message>
     <message>
         <source>Warn if power drops under half</source>
-        <translation>Figyelmeztetés, ha a teljesítmény a fele alá esik</translation>
+        <translation>Jelzés, ha a teljesítmény a fele alá esik</translation>
     </message>
     <message>
         <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
@@ -23324,7 +23324,7 @@ Amíg a fájl nincs meg, a dekódolás nem indul el.</translation>
     </message>
     <message>
         <source>Warn if ALC stays over half scale</source>
-        <translation>Figyelmeztetés, ha az ALC a skála fele felett marad</translation>
+        <translation>Jelzés, ha az ALC a skála fele felett marad</translation>
     </message>
     <message>
         <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
@@ -23332,7 +23332,7 @@ Amíg a fájl nincs meg, a dekódolás nem indul el.</translation>
     </message>
     <message>
         <source>Warn if power drops under half</source>
-        <translation>Figyelmeztetés, ha a teljesítmény a fele alá esik</translation>
+        <translation>Jelzés, ha a teljesítmény a fele alá esik</translation>
     </message>
     <message>
         <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
@@ -27451,7 +27451,7 @@ a sztereo csatornát kell kiválasztani.</translation>
     <message>
         <location filename="../Configuration.ui" line="1862"/>
         <source>Read and display PWR and SWR</source>
-        <translation>PWR és SWR kiolvasása és megjelenítése</translation>
+        <translation>PWR és SWR megjelenítése</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1951"/>

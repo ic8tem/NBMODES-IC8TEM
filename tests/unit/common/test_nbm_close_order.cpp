@@ -384,8 +384,8 @@ private Q_SLOTS:
     int const again = ask.indexOf (QStringLiteral ("probe_lock_owner ("));
     QVERIFY (again > ask.indexOf (QStringLiteral ("box.exec ()")) && again < ask.indexOf (QStringLiteral ("terminate_owner (")));
     QVERIFY (ask.contains (QStringLiteral ("nbm::instance::afterWait (now, said)")));
-    // il consiglio c'e' in tutti e due i messaggi «gia' aperto»
-    QCOMPARE (main.count (QStringLiteral ("no_window_hint (")), 4);   // dichiarazione, funzione e i due messaggi
+    // il consiglio c'e' nei due messaggi «gia' aperto» e, dalla voce 681, in quello che propone di togliere il blocco
+    QCOMPARE (main.count (QStringLiteral ("no_window_hint (")), 5);   // dichiarazione, funzione e i tre messaggi
     // e si legge anche su uno schermo piccolo: la scritta di QInputDialog da sola non va a capo
     int const second = main.indexOf (QStringLiteral ("QInputDialog second;"));
     QVERIFY (second > 0 && main.mid (second, 1800).contains (QStringLiteral ("label->setWordWrap (true);")));

@@ -3029,7 +3029,7 @@ Nunca durante una transmisión, tras un error CAT o un cierre inesperado, ni mie
     </message>
     <message>
         <source>FSK441 and JT6M: CW ID with the 73, even with «CW ID after 73» off</source>
-        <translation>FSK441 y JT6M: CW ID con el 73, incluso con «CW ID después del 73» desactivado</translation>
+        <translation>FSK441, JT6M: CW ID con el 73 en todos los casos</translation>
     </message>
     <message>
         <source>In FSK441 and JT6M the 73 message carries your call in CW in the last seconds of the period. On by default; off = only if «CW ID after 73» is ticked</source>
@@ -3037,7 +3037,7 @@ Nunca durante una transmisión, tras un error CAT o un cierre inesperado, ni mie
     </message>
     <message>
         <source>RX frequency follows the DX if it moves (FT8, FT4, Q65)</source>
-        <translation>La frecuencia de RX sigue al DX si se mueve (FT8, FT4, Q65)</translation>
+        <translation>RX sigue al DX si se mueve (FT8, FT4, Q65)</translation>
     </message>
     <message>
         <source>If the station in DX Call transmits far from the RX frequency, the RX frequency moves to it and its line goes to the right window. The TX frequency does not change</source>
@@ -27762,7 +27762,7 @@ período de silencio cuando se ha realizado la decodificación.</translation>
     <message>
         <location filename="../Configuration.ui" line="440"/>
         <source>Auto-open/close Astronomical data window</source>
-        <translation>Apertura y cierre automáticos de la ventana de datos astronómicos</translation>
+        <translation>Abrir/cerrar solos los datos astronómicos</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="447"/>
@@ -27797,7 +27797,7 @@ período de silencio cuando se ha realizado la decodificación.</translation>
     <message>
         <location filename="../Configuration.ui" line="477"/>
         <source>Allow Tx-frequency corrections while transmitting</source>
-        <translation>Permitir corregir la frecuencia de TX durante la transmisión</translation>
+        <translation>Permitir corregir la frecuencia en TX</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="500"/>
