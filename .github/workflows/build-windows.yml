@@ -704,6 +704,13 @@ jobs:
           root = ET.parse('ctest-results.xml').getroot()
           bad = [t.get('name') for t in root.iter('testcase') if t.find('failure') is not None or t.get('status') == 'fail']
           print(f"::warning title=Prove fallite ({len(bad)})::" + ', '.join(bad))
+          # IC8TEM-Claude (23/12, 1.13.0): col solo nome non si capiva se era un tempo scaduto o un difetto
+          for t in root.iter('testcase'):
+              if t.get('name') not in bad[:9]: continue
+              why = t.find('failure')
+              rows = [r for r in (t.findtext('system-out') or '').splitlines() if r.strip()]
+              text = f"{(why.get('message') or '') if why is not None else ''}, {t.get('time')} s: " + ' | '.join(rows[-6:])[-900:]
+              print(f"::warning title={t.get('name')}::" + text.replace('%', '%25').replace('\r', ' '))
           PY
 
       - name: Upload release tarballs
