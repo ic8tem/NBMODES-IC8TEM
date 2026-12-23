@@ -22,7 +22,11 @@ module ft8_decodevar
      type(ft8_signal_evidence) :: evidence
   end type border_decode
   integer, parameter, private :: max_border=60
-  integer, parameter, private :: pass_stages=5   ! con 4 a 8 thread si perdeva una riga, con 5 nessuna (40 registrazioni)
+! IC8TEM-Claude (23/12, voce 690, IC8TEM: "ok prepara"): fino a 4 thread bastano 3 tappe (nessuna riga persa su 40
+! registrazioni, attesa piu' corta); a 8 thread con 3 o 4 se ne perdeva una, con 5 nessuna.
+  integer, parameter, private :: few_threads=4
+  integer, parameter, private :: pass_stages_few=3
+  integer, parameter, private :: pass_stages_many=5
   real, parameter, private :: border_width=60.0
   type(border_decode), private, save :: border(max_border,24)
   integer, private, save :: nborder(24)=0
@@ -238,7 +242,10 @@ contains
 ! le sottrazioni dei segnali forti del thread accanto, come prima ma sempre allo stesso punto (senza, 064930 perdeva
 ! JH6XOD a 1590 Hz, coperto da BG9CHE a 1642, e poi UA0JBY).
        nstage=1
-       if(lsubtract .and. numthreads.gt.1) nstage=pass_stages
+       if(lsubtract .and. numthreads.gt.1) then
+          nstage=pass_stages_many
+          if(numthreads.le.few_threads) nstage=pass_stages_few
+       endif
        do istage=1,nstage
        if(istage.gt.1) then
           call merge_workers(.false.)
