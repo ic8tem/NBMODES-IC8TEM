@@ -2541,6 +2541,13 @@ target_link_libraries (test_nbm_compact_low Qt5::Core Qt5::Test)
 add_test (NAME test_nbm_compact_low COMMAND test_nbm_compact_low)
 set_tests_properties (test_nbm_compact_low PROPERTIES TIMEOUT 30)
 
+# IC8TEM-Claude (23/12, voce 678): misure del divisore tenute da parte nelle altre viste
+add_executable (test_nbm_split_keep test_nbm_split_keep.cpp)
+target_include_directories (test_nbm_split_keep PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_split_keep Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_split_keep COMMAND test_nbm_split_keep)
+set_tests_properties (test_nbm_split_keep PROPERTIES TIMEOUT 30)
+
 # IC8TEM-Claude (19/12, voce 542): file nbm_*.cfg per il decoder riscritti solo se cambiano (widgets/NbmCfgWrite.hpp)
 add_executable (test_nbm_cfg_write test_nbm_cfg_write.cpp)
 target_include_directories (test_nbm_cfg_write PRIVATE ${CMAKE_SOURCE_DIR})
