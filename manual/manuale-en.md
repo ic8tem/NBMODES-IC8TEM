@@ -3062,8 +3062,8 @@ The first two choices are also in the **More…** panel of the listening block: 
 2. It is shown, with a mark after the message, as soon as it is confirmed:
    - **[PSK]**: the sender is active on PSK Reporter on the band in the last 5 minutes;
    - **[BIS]**: the same message comes back in a later period.
-3. Messages **for you** from the station you are in QSO with (and, with Multi Answer, from the stations in the slots) are **always shown at once**.
-4. With **Bypass** on it is shown **at once**, in grey with the mark **[BYP]** (from the version after 1.12.0); if it calls you it stays red, but with **[BYP]**. This is only for reading it: it stays held, so no auto-sequence, Multi Answer or spots. When the confirmation arrives, the held line goes away and only the confirmed one stays, with **[PSK]** or **[BIS]**. Exception: the a-priori lines of the second SDR channel, the SDR wide band and the QO-100 comparison: if they are not confirmed they are not shown even with Bypass. In **Fox** there is no [BYP] mark: whoever calls you is in the list on the left anyway, while replies with a report (R-12) weaker than the threshold stay in ALL.TXT until they are confirmed.
+3. Messages **for you** from the station you are in QSO with (and, with Multi Answer or in **Fox**, from the stations in the slots) are **always shown at once**.
+4. With **Bypass** on it is shown **at once**, in grey with the mark **[BYP]** (from the version after 1.12.0); if it calls you it stays red, but with **[BYP]**. This is only for reading it: it stays held, so no auto-sequence, Multi Answer or spots. When the confirmation arrives, the held line goes away and only the confirmed one stays, with **[PSK]** or **[BIS]**. Exception: the a-priori lines of the second SDR channel, the SDR wide band and the QO-100 comparison: if they are not confirmed they are not shown even with Bypass, and they do not go to ALL.TXT either, only to the detailed log. In **Fox** there is no [BYP] mark: whoever calls you is in the list on the left anyway, and the report (R-12) of a station already in QSO with you always passes at once (from the version after 1.13.0). Lines confirmed later and late lines no longer enter the list on the left.
 5. A line shown later, with any mark, is added: it does not remove from the list the line that the same station already has in that period.
 
 The same PSK Reporter answer, with no extra requests, also confirms the AP decodes of the SDR wide band and the weak lines (−20 dB or less) of the late phase. It is always and only a confirmation: a missing sender is never discarded for that. With `--test-mode` the program sends no spots to PSK Reporter.
@@ -3223,7 +3223,7 @@ The **RR73/73** box next to the table decides whether lines with RR73 or 73 also
 
 **Settings › Notifications** has the JTDX items:
 
-- **'New one' and 'worked B4' status notifications**: one row for each category (**Check and highlight new DXCC**, CQ zone, ITU zone, state, grids, prefixes, callsigns), with **per band**, **per mode** and **Beep as well**;
+- **'New one' and 'worked B4' status notifications**: one row for each category (**Check and highlight new DXCC**, CQ zone, ITU zone, state, grids, prefixes, callsigns), with **per band** and **per mode**;
 - **Highlight worked ones**: **strike it**, **underline it** or **don't show it**;
 - **Show DX**: writes the country or prefix of the DX in the message, in the «My Call in message» color;
 - **Highlight other standard messages** (checks for novelties also on reports, RRR and 73) and **Inverse text/background color**;
@@ -3231,7 +3231,7 @@ The **RR73/73** box next to the table decides whether lines with RR73 or 73 also
 
 > **Beeps and alert sounds: NBMODES never plays them.**
 >
-> - The boxes **Beep as well**, **Beep on my call** and **Beep on 1st decoded message** of this tab never sound, by design: they stay for compatibility with the JTDX settings, and instead the log writes a line «BIP (senza suono…)» (beep, without sound).
+> - The boxes **Beep as well**, **Beep on my call** and **Beep on 1st decoded message** of this tab **are gone** (from the version after 1.13.0): they never sounded. The import from JTDX no longer brings them either.
 > - The **Alert sounds** tab of the Settings **is gone** (from the version after 1.12.0): it promised sounds that NBMODES never makes. The choices saved in the past stay in the settings file, with no effect, and the import from JTDX no longer brings the sound alerts. New ones are shown with the colors of the lines; for new DXCCs there is also the desktop notification, without sound (below). For the same reason the **Filters** window no longer has the «sound alerts» pill.
 
 ### Desktop notification for DXCC

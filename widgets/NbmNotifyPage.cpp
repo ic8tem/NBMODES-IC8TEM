@@ -104,16 +104,14 @@ namespace nbm
     for (auto const& d : kCats)
       {
         Row row {d.base, d.band, new QCheckBox {catText (d.cat), box}, new QCheckBox {tr ("per band"), box},
-                 new QCheckBox {tr ("per mode"), box}, new QCheckBox {tr ("Beep as well"), box}};
+                 new QCheckBox {tr ("per mode"), box}};
         g->addWidget (row.on, r, 0);
         g->addWidget (row.perBand, r, 1);
         g->addWidget (row.perMode, r, 2);
-        g->addWidget (row.beep, r, 3);
         auto sync = [row, this] {
             bool const on = row.on->isChecked ();
             row.perBand->setEnabled (on);
             row.perMode->setEnabled (on);
-            row.beep->setEnabled (on);
             refreshPreview ();
           };
         connect (row.on, &QCheckBox::toggled, this, sync);
@@ -133,14 +131,11 @@ namespace nbm
     connect (strike_, &QCheckBox::toggled, this, [this] (bool on) {if (on) underline_->setChecked (false); refreshPreview ();});
     connect (underline_, &QCheckBox::toggled, this, [this] (bool on) {if (on) strike_->setChecked (false); refreshPreview ();});
     connect (workedOn_, &QCheckBox::toggled, this, [this] {refreshPreview ();});
-    beepMyCall_ = new QCheckBox {tr ("Beep on my call"), box};
-    beepFirst_ = new QCheckBox {tr ("Beep on 1st decoded message"), box};
-    // IC8TEM-Claude (7/12, da JTDX 2.2.160 rc9): «Show DX» accanto ai bip, come JTDX
+    // IC8TEM-Claude (7/12, da JTDX 2.2.160 rc9): «Show DX», come JTDX. Voce 688 (23/12): le caselle dei bip accanto non ci
+    // sono piu': non suonavano mai (IC8TEM: «avvisi sonori mai»). Le scelte salvate restano nel file, senza effetto
     showDx_ = new QCheckBox {tr ("Show DX"), box};
     showDx_->setToolTip (tr ("Show the DX country name/prefix in the message with the colour of «My Call in message»"));
     g->addWidget (showDx_, r, 1);
-    g->addWidget (beepMyCall_, r, 2);
-    g->addWidget (beepFirst_, r, 3);
     // IC8TEM-Claude (4/12, C13): voci JTDX «altri messaggi standard», «inverti», segni a fine riga
     ++r;
     potential_ = new QCheckBox {tr ("Highlight other standard messages"), box};
@@ -478,18 +473,14 @@ namespace nbm
         set (row.on, "on/" + n);
         set (row.perBand, "band/" + n);
         set (row.perMode, "mode/" + n);
-        set (row.beep, "beep/" + n);
         row.perBand->setEnabled (row.on->isChecked ());
         row.perMode->setEnabled (row.on->isChecked ());
-        row.beep->setEnabled (row.on->isChecked ());
       }
     auto set = [&pack] (QCheckBox * b, char const * key) {if (pack.contains (key)) b->setChecked (pack.value (key).toBool ());};
     set (workedOn_, "worked/on");
     set (hide_, "worked/hide");
     set (underline_, "worked/underline");
     set (strike_, "worked/strike");   // dopo «sottolinea»: barrato e sottolineato non vanno insieme
-    set (beepMyCall_, "beepMyCall");
-    set (beepFirst_, "beepFirst");
     set (showDx_, "showDx");
     set (inverse_, "inverse");
     set (markRed_, "markRed");
@@ -519,14 +510,12 @@ namespace nbm
       {
         auto const& row = rows_[k];
         auto const key = kGroup + kCats[k].key;
-        QSignalBlocker b1 {row.on}, b2 {row.perBand}, b3 {row.perMode}, b4 {row.beep};
+        QSignalBlocker b1 {row.on}, b2 {row.perBand}, b3 {row.perMode};
         row.on->setChecked (enabled (row.base));
         row.perBand->setChecked (enabled (row.band));
         row.perMode->setChecked (settings_->value (key + "/PerMode", false).toBool ());
-        row.beep->setChecked (settings_->value (key + "/Beep", false).toBool ());
         row.perBand->setEnabled (row.on->isChecked ());
         row.perMode->setEnabled (row.on->isChecked ());
-        row.beep->setEnabled (row.on->isChecked ());
       }
     QSignalBlocker b1 {strike_}, b2 {underline_};
     workedOn_->setChecked (settings_->value ("NBM/WorkedBackground", false).toBool ());
@@ -535,8 +524,6 @@ namespace nbm
     // revisione C13: senza NBM/HideWorked vale la vecchia chiave HideB4 (come il menu), se no l'OK spegneva
     // «nascondi gia' lavorati» senza che l'operatore la toccasse
     hide_->setChecked (settings_->value ("NBM/HideWorked", settings_->value ("HideB4", false)).toBool ());
-    beepMyCall_->setChecked (settings_->value (kGroup + "BeepMyCall", false).toBool ());
-    beepFirst_->setChecked (settings_->value (kGroup + "BeepFirst", false).toBool ());
     showDx_->setChecked (settings_->value (kGroup + "ShowDx", false).toBool ());
     desktopAtno_->setChecked (settings_->value (kGroup + "DesktopAtno", false).toBool ());
     desktopNewBand_->setChecked (settings_->value (kGroup + "DesktopNewBand", false).toBool ());
@@ -613,7 +600,6 @@ namespace nbm
       {
         auto const key = kGroup + kCats[k].key;
         set (key + "/PerMode", rows_[k].perMode->isChecked ());
-        set (key + "/Beep", rows_[k].beep->isChecked ());
       }
     set ("NBM/WorkedBackground", workedOn_->isChecked ());
     set ("NBM/WorkedStrike", strike_->isChecked ());
@@ -640,8 +626,6 @@ namespace nbm
     otherStdChosen_ = true;
     workedColor_ = workedSet_[liveDark_];
     editDark_ = liveDark_;
-    set (kGroup + "BeepMyCall", beepMyCall_->isChecked ());
-    set (kGroup + "BeepFirst", beepFirst_->isChecked ());
     set (kGroup + "ShowDx", showDx_->isChecked ());
     set (kGroup + "DesktopAtno", desktopAtno_->isChecked ());
     set (kGroup + "DesktopNewBand", desktopNewBand_->isChecked ());
@@ -665,10 +649,7 @@ namespace nbm
       {
         auto const key = kGroup + d.key;
         rules.perMode[d.cat] = settings->value (key + "/PerMode", false).toBool ();
-        rules.beep[d.cat] = settings->value (key + "/Beep", false).toBool ();
       }
-    rules.beepMyCall = settings->value (kGroup + "BeepMyCall", false).toBool ();
-    rules.beepFirstDecode = settings->value (kGroup + "BeepFirst", false).toBool ();
     rules.desktopAtno = settings->value (kGroup + "DesktopAtno", false).toBool ();
     rules.desktopNewBand = settings->value (kGroup + "DesktopNewBand", false).toBool ();
   }

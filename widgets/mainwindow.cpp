@@ -255,6 +255,7 @@
 #include "widgets/NbmTxWindow.hpp"   // IC8TEM-Claude (16/12, voce 455): dial TX vicina alla RX prima del PTT
 #include "widgets/NbmJtdxLineOptions.hpp"   // IC8TEM-Claude (17/12, voce 465): TX interrotte, prefisso accanto al paese
 #include "widgets/NbmDecodeBand.hpp"   // IC8TEM-Claude (17/12, voce 483 seguito): decodifica almeno fino a 4000 Hz
+#include "widgets/NbmApBenchmark.hpp"   // voce 703: riga trattenuta gia' in ALL.TXT
 #include "widgets/NbmMshvEngine.hpp"   // voce 483 (seguito): stesso limite alla fase tardiva e al secondo canale SDR
 #include "widgets/NbmFullProfiles.hpp"   // IC8TEM-Claude (22/12, voce 650): righe del profilo di prima, avviso del cambio
 #include "widgets/nbm_status_file.hpp"   // voce 134: nbmodes_status.txt per YA-ROT
@@ -4946,7 +4947,8 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
   // le righe tardive: se un filtro la toglie da Attivita' di banda resta li'. Cambia solo la vista
   bool const hiddenLeft = filtered && (m_nbmLateLine || !nbmMineOnlyLeft (decodedtext, true));
   // show distance and bearing for MSK144
-  if ((!hiddenLeft or m_config.filters_for_Wait_and_Pounce_only()) && !nbmFiltriHide) {   // voce 145: Filtri, solo la vista
+  if ((!hiddenLeft or m_config.filters_for_Wait_and_Pounce_only()) && !nbmFiltriHide   // voce 145: Filtri, solo la vista
+      && !nbmFoxQueueLeft ()) {   // voce 701: riga tardiva o del secondo canale SDR, non nella coda di chi chiama la Fox
       QString distance;
       QString deCall;
       QString deGrid;
@@ -10175,8 +10177,10 @@ void MainWindow::readFromStdout()                             //readFromStdout
     if (prepared.disposition == DecodeOutputPlan::LineDisposition::Decode && !nbmEcho
         && nbmApFilterHold (QString::fromUtf8 (raw_line), *decodedOriginalText, decodeContext, false))
       {
-        for (auto const& action : prepared.actions)
-          if (action.kind == DecodeOutputPlan::ActionKind::WriteAll) write_all ("Rx", action.text, &decodeContext);
+        // voce 703: la stessa riga ritrovata da un'altra passata del periodo e' gia' in ALL.TXT, come per la fase tardiva
+        if (!m_nbmApf->lastHoldDuplicate ())
+          for (auto const& action : prepared.actions)
+            if (action.kind == DecodeOutputPlan::ActionKind::WriteAll) write_all ("Rx", action.text, &decodeContext);
         return;
       }
     if (lateNoteAfterAp) nbmLateNoteDecode (lateNote);
@@ -10206,7 +10210,6 @@ void MainWindow::readFromStdout()                             //readFromStdout
                                                  m_logBook, &m_config.lotw_users ());
     if (!nbmShowOnly) m_bestSP.observe ({m_decodeCycleGeneration, static_cast<quint64> (output.request), decodeContext},
                                         decodedtext0);
-    if (!decodeContext.diskData && !nbmEcho) nbmNotifyBeep (decodedtext0, classification.highlights);
     // IC8TEM-Claude (9/12, voce 34): notifica del desktop per DXCC ATNO / nuovo sulla banda (spenta di serie)
     if (!decodeContext.diskData && !nbmEcho) nbm::dxccDesktopAlert (classification, decodeContext.band, m_logBook, this);
     bool const deferCQSelection = m_bestSP.armed () && decodeContext.mode == "FT4"

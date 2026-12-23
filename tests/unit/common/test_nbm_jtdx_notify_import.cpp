@@ -57,7 +57,9 @@ private Q_SLOTS:
     QCOMPARE (p.value ("worked/hide").toBool (), true);
     QCOMPARE (p.value ("markRed").toBool (), true);
     QVERIFY (!p.contains ("on/Grid"));   // non nel file: la scelta di NBMODES resta
-    QCOMPARE (choices, 10);
+    QCOMPARE (choices, 9);
+    // voce 688: NBMODES non suona mai, i bip di JTDX non si portano
+    for (auto const& k : p.keys ()) QVERIFY2 (!k.contains ("beep", Qt::CaseInsensitive), qPrintable (k));
   }
   void darkSet ()
   {
@@ -150,7 +152,7 @@ private Q_SLOTS:
     auto const k = iniKeys ();
     QVERIFY (k.contains ("colorNewGridBand_dark"));
     QVERIFY (k.contains ("newCallBandMode"));
-    QVERIFY (k.contains ("BeepOnNewPx"));
+    QVERIFY (k.filter ("Beep").isEmpty ());
     QVERIFY (!k.contains ("JTDX_contest\\colorCQ"));
     QVERIFY (payload ({}, false).isEmpty ());
   }

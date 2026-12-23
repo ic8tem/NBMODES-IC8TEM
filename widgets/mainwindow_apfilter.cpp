@@ -32,6 +32,9 @@ void MainWindow::nbmApFilterSetup ()
       // IC8TEM-Claude (22/12, voce 588): anche chi ha un QSO in sospeso (il mio RR73 o 73 interrotto): la sua conferma lo chiude
       if (m_nbmTxSwitchPending.active ()) c.qsoCalls << m_nbmTxSwitchPending.call;
       c.qsoCalls << m_nbmTxSwitchOwed.bases ();
+      // IC8TEM-Claude (23/12, voce 701): in Fox i QSO in corso sono quelli dei suoi slot. Il «R-12» di un Hound decodificato
+      // a priori si tratteneva e la Fox lo riceveva solo quando lui lo ripeteva, 30 s dopo
+      if (SpecOp::FOX == m_specOp) c.qsoCalls << m_foxQSO.keys () << m_foxQSOinProgress;
       c.bypass = ui->cbBypass->isChecked () && SpecOp::FOX != m_specOp;   // voce 646: in Fox a sinistra c'e' la coda di chi chiama
       return c;
     };
@@ -134,8 +137,10 @@ void MainWindow::nbmApShowReleased (nbm::ApEntry const& e, QString const& mark)
       // a destra se ne va anche se intanto e' cambiata la frequenza RX: la confermata e' a sinistra
       if (left || right) ui->decodedTextBrowser2->nbmRemoveHeldRow (e.id);
     }
+  if (nbmFoxQueueLeft () && !right) LOG_INFO (what << ", in Fox non si scrive nella coda di chi chiama: " << e.d.line.simplified ());
   for (auto * const pane : {ui->decodedTextBrowser, ui->decodedTextBrowser2}) pane->setNbmHeldRow (held ? e.id : 0);
-  if (view == nbm::LineView::Everywhere)
+  // voce 701: in Fox a sinistra c'e' la coda di chi chiama, la riga confermata non ci va (a destra vanno i rapporti dei Hound)
+  if (view == nbm::LineView::Everywhere && !nbmFoxQueueLeft ())
     {
       if (!nbmCqOnlyHides (dt) && e.startsPeriod (QDateTime::currentMSecsSinceEpoch ()))
         ui->decodedTextBrowser->nbmPeriodLine (e.d.line, m_TRperiod);   // voce 597: come le tardive

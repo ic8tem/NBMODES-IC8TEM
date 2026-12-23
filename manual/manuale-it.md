@@ -3470,8 +3470,8 @@ Le prime due scelte sono anche nel pannello **Altro…** del blocco di ascolto: 
 2. Viene mostrata, con una marca dopo il messaggio, appena è confermata:
    - **[PSK]**: il mittente risulta attivo su PSK Reporter sulla banda negli ultimi 5 minuti;
    - **[BIS]**: lo stesso messaggio torna in un periodo successivo.
-3. I messaggi **per te** della stazione con cui sei in QSO (e, con la Multi Answer, delle stazioni negli slot) si mostrano **sempre subito**.
-4. Con **Bypass** acceso si vede **subito**, in grigio con la marca **[BYP]** (dalla versione dopo la 1.12.0); se chiama te resta rossa, ma con **[BYP]**. È solo per leggerla: resta trattenuta, quindi niente auto-sequenza, Multi Answer e spot. Quando arriva la conferma, la riga trattenuta sparisce e resta solo quella confermata, con **[PSK]** o **[BIS]**. Fanno eccezione le righe a priori del secondo canale SDR, della banda larga SDR e del confronto QO-100: se non sono confermate non si vedono neanche con Bypass. In **Fox** la marca [BYP] non c'è: chi ti chiama è comunque nell'elenco a sinistra, mentre le risposte col rapporto (R-12) più deboli della soglia restano in ALL.TXT finché non sono confermate.
+3. I messaggi **per te** della stazione con cui sei in QSO (e, con la Multi Answer o in **Fox**, delle stazioni negli slot) si mostrano **sempre subito**.
+4. Con **Bypass** acceso si vede **subito**, in grigio con la marca **[BYP]** (dalla versione dopo la 1.12.0); se chiama te resta rossa, ma con **[BYP]**. È solo per leggerla: resta trattenuta, quindi niente auto-sequenza, Multi Answer e spot. Quando arriva la conferma, la riga trattenuta sparisce e resta solo quella confermata, con **[PSK]** o **[BIS]**. Fanno eccezione le righe a priori del secondo canale SDR, della banda larga SDR e del confronto QO-100: se non sono confermate non si vedono neanche con Bypass e non vanno nemmeno in ALL.TXT, solo nel registro dettagliato. In **Fox** la marca [BYP] non c'è: chi ti chiama è comunque nell'elenco a sinistra, e il rapporto (R-12) di chi è già in QSO con te passa sempre subito (dalla versione dopo la 1.13.0). Nell'elenco a sinistra non entrano più le righe confermate dopo né quelle tardive.
 5. Una riga mostrata dopo, con qualunque marca, si aggiunge: non toglie dalla lista la riga che la stessa stazione ha già in quel periodo.
 
 La stessa risposta di PSK Reporter, senza richieste in più, conferma anche le AP della banda larga SDR e le righe deboli (−20 dB o meno) della fase tardiva. È sempre e solo una conferma: un mittente assente non viene mai scartato per questo. Con `--test-mode` il programma non invia spot a PSK Reporter.
@@ -3634,7 +3634,7 @@ La casella **RR73/73** accanto alla tabella decide se anche le righe con RR73 o 
 
 **Impostazioni › Notifiche** ha le voci di JTDX:
 
-- **Notifiche «nuovo» e «già lavorato»**: una riga per ogni categoria (**Controlla ed evidenzia nuovo DXCC**, zona CQ, zona ITU, stato, quadrati, prefissi, nominativi), con **per banda**, **per modo** e **anche bip**;
+- **Notifiche «nuovo» e «già lavorato»**: una riga per ogni categoria (**Controlla ed evidenzia nuovo DXCC**, zona CQ, zona ITU, stato, quadrati, prefissi, nominativi), con **per banda** e **per modo**;
 - **Evidenzia i già lavorati**: **barrato**, **sottolineato** oppure **non mostrarli**;
 - **Mostra DX**: scrive il paese o il prefisso del DX nel messaggio, nel colore «Mio nominativo nel messaggio»;
 - **Evidenzia anche gli altri messaggi standard** (controlla le novità anche su rapporti, RRR e 73) e **Inverti colore testo/sfondo**;
@@ -3642,7 +3642,7 @@ La casella **RR73/73** accanto alla tabella decide se anche le righe con RR73 o 
 
 > **Bip e avvisi sonori: NBMODES non suona mai.**
 >
-> - Le caselle **anche bip**, **Bip col mio nominativo** e **Bip alla prima decodifica** di questa scheda non suonano mai, per scelta: restano per compatibilità con le impostazioni di JTDX, e al loro posto il registro scrive una riga «BIP (senza suono…)».
+> - Le caselle **anche bip**, **Bip col mio nominativo** e **Bip alla prima decodifica** di questa scheda **non ci sono più** (dalla versione dopo la 1.13.0): non suonavano mai. L'importazione da JTDX non porta più nemmeno quelle.
 > - La scheda **Avvisi sonori** delle Impostazioni **non c'è più** (dalla versione dopo la 1.12.0): prometteva suoni che NBMODES non fa. Le scelte salvate in passato restano nel file delle impostazioni, senza effetto, e l'importazione da JTDX non porta più gli avvisi sonori. Le novità si vedono con i colori delle righe; per i DXCC nuovi c'è anche la notifica del desktop, senza suono (qui sotto). Per lo stesso motivo nella finestra **Filtri** non c'è più la pillola «avvisi sonori».
 
 ### Notifica del desktop per i DXCC

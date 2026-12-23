@@ -284,6 +284,8 @@ private slots:
   {
     QCOMPARE (apBaseCall ("EA8/DL1ABC"), QString {"DL1ABC"});
     QCOMPARE (apBaseCall ("k1abc/p"), QString {"K1ABC"});
+    QCOMPARE (apBaseCall ("VP2V/WE9G"), QString {"WE9G"});     // voce 702
+    QCOMPARE (apBaseCall ("K1A/QRP"), QString {"K1A"});
     QCOMPARE (apBaseCall ("<II2ZME/9>"), QString {"II2ZME"});
     QCOMPARE (apBaseCall ("K1ABC"), QString {"K1ABC"});
     QCOMPARE (apMessageKey ("CQ  K1ABC   FN42 a1"), QString {"CQ K1ABC FN42"});
@@ -705,6 +707,43 @@ private slots:
     // non in uno slot: trattenuta
     QCOMPARE (c.onDecode (ft8 ("120015", 1300, "IC8TEM VK2ABC -12", "a2"), x, 1000).action, ApResult::Action::Hold);
     QCOMPARE (c.totals ().qsoExempt, 1);
+  }
+
+  // voce 703: una riga trattenuta e' una sola volta in ALL.TXT, dal decoder normale come dalla fase tardiva
+  void heldLineOnceInAllTxt ()
+  {
+    ApFilterCore c;
+    auto const first = c.onDecode (ft8 ("120000", 640, "CQ VK9ZZZ QH70", "a1"), ctx (), 1000);
+    auto const again = c.onDecode (ft8 ("120000", 640, "CQ VK9ZZZ QH70", "a3"), ctx (), 2000);
+    QCOMPARE (int (again.action), int (ApResult::Action::Hold));
+    QVERIFY (first.reason != QLatin1String ("doppione dello stesso periodo"));
+    QCOMPARE (again.reason, QString {"doppione dello stesso periodo"});   // quello che guarda ApFilterService::lastHoldDuplicate
+    for (auto const * name : {"mainwindow.cpp", "mainwindow_late.cpp"})
+      {
+        QFile f {QStringLiteral (NBM_SOURCE_DIR "/widgets/") + name};
+        QVERIFY (f.open (QIODevice::ReadOnly));
+        QVERIFY2 (f.readAll ().contains ("if (!m_nbmApf->lastHoldDuplicate ())"), name);
+      }
+  }
+
+  // voce 701: in Fox sono esenti i QSO dei suoi slot, e la riga confermata dopo non entra nella coda di chi chiama
+  void foxSlotsExempt ()
+  {
+    ApFilterCore c;
+    auto x = ctx ("");
+    x.qsoCalls << "DL1ABC" << "EA8/K1ABC";
+    QCOMPARE (c.onDecode (ft8 ("120015", 900, "IC8TEM DL1ABC R-12", "a2"), x, 1000).outcome, ApOutcome::QsoExempt);
+    QCOMPARE (c.onDecode (ft8 ("120015", 960, "IC8TEM K1ABC R-12", "a2"), x, 1000).outcome, ApOutcome::QsoExempt);
+    QCOMPARE (c.onDecode (ft8 ("120015", 1300, "IC8TEM VK2ABC R-12", "a2"), x, 1000).action, ApResult::Action::Hold);
+
+    auto const source = [] (char const * name) {
+        QFile f {QStringLiteral (NBM_SOURCE_DIR "/widgets/") + name};
+        return f.open (QIODevice::ReadOnly) ? f.readAll () : QByteArray {};
+      };
+    auto const ap = source ("mainwindow_apfilter.cpp");
+    QVERIFY (ap.contains ("if (SpecOp::FOX == m_specOp) c.qsoCalls << m_foxQSO.keys () << m_foxQSOinProgress;"));
+    QVERIFY (ap.contains ("if (view == nbm::LineView::Everywhere && !nbmFoxQueueLeft ())"));
+    QVERIFY (source ("mainwindow.cpp").contains ("      && !nbmFoxQueueLeft ()) {"));
   }
 
   // voce 646 (IC8TEM: «bypass supera tutte le filtrazioni a prescindere»): con Bypass la riga trattenuta si vede, ma resta

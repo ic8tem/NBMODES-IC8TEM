@@ -651,6 +651,9 @@ int MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, 
           {
             ++hidden;
             LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): nuova ma nascosta dai filtri: " << l.toStdString ());
+            // IC8TEM-Claude (23/12, voce 723): i filtri tolgono solo la vista, in ALL.TXT la riga ci va, con «(L)», come quelle del
+            // decoder normale. Una volta sola: e' gia' in m_nbmLateSeen, e le altre fonti la saltano
+            write_all ("Rx", DecoderAnnotations::late_marked (l));
             continue;
           }
         if (view == nbm::LineView::RxFrequencyOnly)
@@ -893,7 +896,7 @@ bool MainWindow::nbmLatePlausible (QString const& message, QString * why)
       if (nbm::late::notACallsign (w, i)) continue;   // voci 642 e 643: CQ, direzione, «RR73;», locatore, rapporto, scambio
       if (!callRe.match (x).hasMatch () || x.size () > 11) {*why = "formato: " + x; return false;}
       ++calls;
-      auto const base = x.contains ('/') ? x.section ('/', 0, 0).size () >= 3 ? x.section ('/', 0, 0) : x.section ('/', 1, 1) : x;
+      auto const base = Radio::base_callsign (x);   // voce 702: di DU3/W6QT e VP2V/WE9G si cercava il prefisso
       // voce 486: CALL3 dall'indice dei locatori (anche i nominativi senza locatore)
       auto const inCall3 = [this] (QString const& c) {
           return (m_nbmG7 && m_nbmG7->call3Known (c)) || (m_nbmLateCall3Db && m_nbmLateCall3Db->contains (c));

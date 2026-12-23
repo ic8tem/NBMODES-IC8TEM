@@ -34,6 +34,16 @@ namespace nbm
     return re.match (grid).hasMatch ();
   }
 
+  // IC8TEM-Claude (23/12, voce 688): il fumetto di un elenco lungo (le chiavi di JTDX senza equivalente sono piu' di cento)
+  // usciva dallo schermo. Si vedono le prime 30 righe e quante ne restano; l'elenco intero va nel registro
+  inline QString shortDetail (QString const& detail)
+  {
+    constexpr int lines = 30;
+    auto const all = detail.split (QLatin1Char ('\n'));
+    if (all.size () <= lines) return detail;
+    return QStringList {all.mid (0, lines)}.join (QLatin1Char ('\n')) + QStringLiteral ("\n… (+%1)").arg (all.size () - lines);
+  }
+
   struct SettingsImportSource
   {
     QString program;   // "WSJT-X", "JTDX", "MSHV"

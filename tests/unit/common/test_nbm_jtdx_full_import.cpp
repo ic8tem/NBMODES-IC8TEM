@@ -318,11 +318,26 @@ private Q_SLOTS:
     QCOMPARE (target (res2, "NBM/Filter/On").toBool (), true);       // niente altro impostato: si accendono
   }
 
+  // voce 688: un elenco di 100 chiavi non fa piu' un fumetto piu' alto dello schermo; quelli corti restano interi
+  void longListsAreCutInTheTooltip ()
+  {
+    QStringList keys;
+    for (int i = 1; i <= 30; ++i) keys << QString {"Configuration/k%1"}.arg (i);
+    QCOMPARE (nbm::shortDetail (keys.join ('\n')), keys.join ('\n'));
+    QCOMPARE (nbm::shortDetail ({}), QString {});
+    for (int i = 31; i <= 100; ++i) keys << QString {"Configuration/k%1"}.arg (i);
+    auto const cut = nbm::shortDetail (keys.join ('\n')).split ('\n');
+    QCOMPARE (cut.size (), 31);
+    QCOMPARE (cut[29], QString {"Configuration/k30"});
+    QCOMPARE (cut[30], QString {"… (+70)"});
+  }
+
   // IC8TEM-Claude (22/12, voce 597, IC8TEM: «avvisi sonori mai»): gli avvisi sonori di JTDX non si portano piu'. Dalla
   // voce 465 accendevano le caselle della linguetta «Avvisi sonori», che non faceva suonare niente e ora non c'e' piu'
   void alertSoundsOfJtdxStayOut ()
   {
     QStringList const keys {
+      "Configuration/BeepOnMyCall", "Configuration/BeepOnFirstMsg", "Configuration/BeepOnNewDXCC",   // voce 688
       "Configuration/AlertOnMyCall", "Configuration/AlertOnDXCall", "Configuration/AlertOnNewDXCC",
       "Configuration/AlertOnNewDXCCOB", "Configuration/AlertOnNewGrid", "Configuration/AlertOnNewGridOB",
       "Configuration/AlertOnNewCQZ", "Configuration/AlertOnNewCQZOB", "Configuration/AlertOnNewITUZ",

@@ -32,14 +32,14 @@ Stato: **importata** = c'era già (7/12, voce 122); **nuova** = aggiunta con la 
 | `new<Cat>` (CQZ, ITUZ, DXCC, State, Grid, Px, Call) | Check and highlight new … | Notifiche › casella della categoria (modello dei colori) | importata |
 | `new<Cat>Band` | per band | Notifiche › per banda | importata |
 | `new<Cat>BandMode` | per mode | `NBM/Notify/<cat>/PerMode` | importata |
-| `BeepOnNew<Cat>` | Beep as well | `NBM/Notify/<cat>/Beep` | importata |
+| `BeepOnNew<Cat>` | Beep as well | `NBM/Notify/<cat>/Beep` | tolta con la voce 688: NBMODES non suona mai |
 | `workedColor` | Highlight worked ones | `NBM/WorkedBackground` | importata |
 | `workedStriked` / `workedUnderlined` | strike it / underline it (si escludono) | `NBM/WorkedStrike` / `NBM/WorkedUnderline` | importata |
 | `workedDontShow` | don't show it | `NBM/HideWorked` (Nascondi già lavorati) | importata (vedi domanda 1) |
 | `txtColor` | Inverse text/background color | `NBM/Notify/Inverse` | importata |
 | `newPotential` | Highlight other standard messages | `NBM/ColorEveryLine` | importata |
 | `ShowDX` | Show DX | `NBM/Notify/ShowDx` | importata |
-| `BeepOnMyCall` / `BeepOnFirstMsg` | Beep on my call / on 1st decoded message | `NBM/Notify/BeepMyCall` / `BeepFirst` | importata |
+| `BeepOnMyCall` / `BeepOnFirstMsg` | Beep on my call / on 1st decoded message | `NBM/Notify/BeepMyCall` / `BeepFirst` | tolta con la voce 688 |
 | `OtherStandardMessagesMarker` | Markers › Other standard messages | `NBM/Notify/MarkOtherStd` | importata |
 | `redMarker` / `blueMarker` | red / my call in message, blue / my call at QSO | `NBM/Notify/MarkMyCall` / `MarkQsoPartner` | importata |
 | `hidehintMarker` | Hide hint char | `NBM/Notify/HideHint` | importata |

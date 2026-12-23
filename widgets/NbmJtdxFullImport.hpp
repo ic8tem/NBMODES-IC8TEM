@@ -357,6 +357,7 @@ namespace nbm
       // IC8TEM-Claude (22/12, voce 597, IC8TEM: «avvisi sonori mai»): gli avvisi sonori di JTDX. Dalla 465 finivano nella
       // linguetta «Avvisi sonori», che non faceva suonare niente e non c'e' piu'
       if (key.startsWith (QLatin1String ("Configuration/AlertOn"))) return true;
+      if (key.startsWith (QLatin1String ("Configuration/BeepOn"))) return true;   // voce 688: i bip della scheda Notifications
       auto const name = key.section ('/', -1);
       return name.startsWith (QLatin1String ("geometry")) || name == QLatin1String ("state")
         || key.startsWith (QLatin1String ("ShowQSOs/")) || key.startsWith (QLatin1String ("QSYMessageCreator/geometry"));

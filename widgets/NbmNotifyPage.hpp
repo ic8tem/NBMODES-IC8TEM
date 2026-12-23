@@ -32,7 +32,7 @@ namespace nbm
 
     // ordine (priorita') e categorie accese del bozzetto JTDX; i gruppi di bande e i continenti spenti
     static DecodeHighlightingModel::HighlightItems jtdxOrder (DecodeHighlightingModel::HighlightItems items, bool defaults);
-    static void loadRules (QSettings * settings);   // regole per modo/bip lette all'avvio
+    static void loadRules (QSettings * settings);   // regole per modo lette all'avvio
 
     // IC8TEM-Claude (4/12, C13): casella RR73/73 accanto al pulsante CQ, specchio di
     // «Highlight also messages with 73 or RR73» (scheda Registro e LoTW)
@@ -52,7 +52,6 @@ namespace nbm
       QCheckBox * on;
       QCheckBox * perBand;
       QCheckBox * perMode;
-      QCheckBox * beep;
     };
     void refreshPreview ();
     QColor colorOf (H type, bool background) const;
@@ -68,8 +67,6 @@ namespace nbm
     QCheckBox * strike_;
     QCheckBox * underline_;
     QCheckBox * hide_;
-    QCheckBox * beepMyCall_;
-    QCheckBox * beepFirst_;
     QCheckBox * showDx_ {nullptr};   // IC8TEM-Claude (7/12): JTDX «Show DX»
     QCheckBox * desktopAtno_ {nullptr};      // IC8TEM-Claude (9/12, voce 34): notifica del desktop ATNO
     QCheckBox * desktopNewBand_ {nullptr};   // ... e DXCC nuovo sulla banda
