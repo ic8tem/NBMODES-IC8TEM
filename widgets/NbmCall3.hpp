@@ -77,6 +77,10 @@ namespace nbm
       QString key {};
       qint64 size {0};
     };
+    // IC8TEM-Claude (23/12, voce 676): i nominativi della fonte EME (W7GJ) in CALL3-EME.txt accanto a CALL3.TXT. Nel file
+    // unito non si distinguono piu', e la deep search JT65 ne carica 10.000 al massimo (lib/jt65_host_support.f90): questi
+    // per primi. Fonte non scaricata o non valida: resta il file di prima. Vero se il file e' stato scritto
+    static bool writeEmeList (QString const& path, QList<QByteArray> const& data);
     static Outcome mergeFiles (QString const& path, QString const& installed, QList<QByteArray> const& data,
                                QString const& lastKey = {}, qint64 lastSize = 0);
     void start ();
