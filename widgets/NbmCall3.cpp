@@ -641,9 +641,30 @@ namespace nbm
     return sources + '|' + QString::fromLatin1 (call3.left (qMax (0, call3.indexOf ('\n'))).trimmed ());
   }
 
+  bool Call3Updater::writeEmeList (QString const& path, QList<QByteArray> const& data)
+  {
+    int constexpr eme = 1;   // W7GJ in sources ()
+    if (data.size () <= eme) return false;
+    QByteArray out {"// NBMODES-IC8TEM: nominativi EME (CALL3.TXT di W7GJ) per la deep search JT65, rifatto dall'aggiornamento di CALL3.TXT\n"};
+    QSet<QString> seen;
+    each_call3 (data[eme], [&] (QString const& c, QString const& g) {
+        if (seen.contains (c)) return;
+        seen.insert (c);
+        out += (c + ',' + g + ",,,\n").toLatin1 ();
+      });
+    if (seen.size () < 300) return false;   // stessa soglia della fusione: «invalid file»
+    auto const file = QFileInfo {path}.absolutePath () + "/CALL3-EME.txt";
+    QByteArray old;
+    if (call3files::readWhole (file, &old) && old == out) return false;
+    QSaveFile f {file};
+    return f.open (QIODevice::WriteOnly) && f.write (out) == out.size () && f.commit ();
+  }
+
   auto Call3Updater::mergeFiles (QString const& path, QString const& installed, QList<QByteArray> const& data,
                                  QString const& lastKey, qint64 lastSize) -> Outcome
   {
+    // voce 676: prima del confronto qui sotto, cosi' nasce anche quando CALL3.TXT non e' da rifare
+    writeEmeList (path, data);
     auto const key = sourcesKey (data, installed);
     {
       QFile f {path};

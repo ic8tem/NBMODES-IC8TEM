@@ -13,30 +13,43 @@ contains
     character(len=4), allocatable, intent(out) :: grids(:)
     character(len=12), allocatable :: call_buffer(:)
     character(len=4), allocatable :: grid_buffer(:)
-    character(len=180) :: line
-    integer :: unit,ios,count,first,second
+    integer :: count
 
     allocate(call_buffer(10000),grid_buffer(10000))
     count=0
-    open(newunit=unit,file=trim(data_dir)//'/CALL3.TXT',status='old',action='read',iostat=ios)
-    if(ios==0) then
-       do while(count<size(call_buffer))
-          read(unit,'(a)',iostat=ios) line
-          if(ios/=0) exit
-          if(line(:4)=='ZZZZ'.or.line(:2)=='//') cycle
-          first=index(line,',')
-          if(first<4) cycle
-          second=index(line(first+1:),',')
-          if(second<5) cycle
-          count=count+1
-          call_buffer(count)=line(:first-1)
-          grid_buffer(count)=line(first+1:first+4)
-       enddo
-       close(unit)
-    endif
+    ! IC8TEM-Claude (23/12, voce 676): prima i nominativi EME (elenco di W7GJ, scritto dall'aggiornamento di CALL3).
+    ! CALL3.TXT ha 1,3 milioni di righe in ordine alfabetico: i primi 10000 finivano a 8J, senza le stazioni EME
+    call read_calls('CALL3-EME.txt',call_buffer,grid_buffer,count)
+    call read_calls('CALL3.TXT',call_buffer,grid_buffer,count)
     calls=call_buffer(:count)
     grids=grid_buffer(:count)
   end subroutine load_jt65_calls
+
+  ! Appends the valid entries of one CALL3-format file until the buffers are full.
+  subroutine read_calls(name,call_buffer,grid_buffer,count)
+    character(len=*), intent(in) :: name
+    character(len=12), intent(inout) :: call_buffer(:)
+    character(len=4), intent(inout) :: grid_buffer(:)
+    integer, intent(inout) :: count
+    character(len=180) :: line
+    integer :: unit,ios,first,second
+
+    open(newunit=unit,file=trim(data_dir)//'/'//name,status='old',action='read',iostat=ios)
+    if(ios/=0) return
+    do while(count<size(call_buffer))
+       read(unit,'(a)',iostat=ios) line
+       if(ios/=0) exit
+       if(line(:4)=='ZZZZ'.or.line(:2)=='//') cycle
+       first=index(line,',')
+       if(first<4) cycle
+       second=index(line(first+1:),',')
+       if(second<5) cycle
+       count=count+1
+       call_buffer(count)=line(:first-1)
+       grid_buffer(count)=line(first+1:first+4)
+    enddo
+    close(unit)
+  end subroutine read_calls
 
   subroutine write_jt65_averages(decoder,unit)
     class(jt65_decoder), intent(inout) :: decoder

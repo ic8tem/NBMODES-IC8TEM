@@ -339,6 +339,31 @@ private slots:
     QVERIFY (nbm::call3files::addLearned (learned, news, 1, 0));
     QVERIFY (Call3Updater::mergeFiles (call3, installed, data).ok);
   }
+
+  // voce 676: i nominativi della fonte EME restano a parte per la deep search JT65, che ne carica 10.000 al massimo
+  void emeCallsKeptForDeepSearch ()
+  {
+    QTemporaryDir dir;
+    QVERIFY (dir.isValid ());
+    auto const call3 = dir.filePath ("CALL3.TXT"), eme = dir.filePath ("CALL3-EME.txt");
+    QByteArray w7gj {"// W7GJ\nW7GJ,DN27UB,EME\nw7gj,DN27,EME\nDK5EW,JN48MB,EME,note\nrovinata\n"};
+    for (int i = 0; i < 400; ++i) w7gj += "K" + QByteArray::number (i % 10) + char ('A' + i / 26 % 26) + char ('A' + i % 26) + char ('A' + i % 10) + ",FN42,EME\n";
+    // le altre fonti mancano: CALL3.TXT non si fa (meno di 50.000), l'elenco EME si'
+    QVERIFY (!Call3Updater::mergeFiles (call3, {}, {QByteArray {}, w7gj, QByteArray {}}).ok);
+    auto read = [&eme] {QFile f {eme}; return f.open (QIODevice::ReadOnly) ? f.readAll () : QByteArray {};};
+    auto const first = read ();
+    QVERIFY (first.startsWith ("// ") && first.contains ("\nW7GJ,DN27UB,,,\nDK5EW,JN48MB,,,\n"));
+    QCOMPARE (first.count ("W7GJ,DN27"), 1);
+    QVERIFY (!first.contains ("rovinata"));
+    // uguale: non si riscrive; fonte mancante o rovinata: resta quello di prima
+    QVERIFY (!Call3Updater::writeEmeList (call3, {QByteArray {}, w7gj, QByteArray {}}));
+    QVERIFY (!Call3Updater::writeEmeList (call3, {QByteArray {}, QByteArray {}, QByteArray {}}));
+    QVERIFY (!Call3Updater::writeEmeList (call3, {QByteArray {}, "<html>errore</html>\nW7GJ,DN27\n", QByteArray {}}));
+    QCOMPARE (read (), first);
+    QVERIFY (Call3Updater::writeEmeList (call3, {QByteArray {}, w7gj + "I2FAK,JN45OB,EME\n", QByteArray {}}));
+    QVERIFY (read ().contains ("\nI2FAK,JN45OB,,,\n"));
+    QCOMPARE (Call3Updater::sources ()[1].name, QString {"W7GJ (EME)"});
+  }
 };
 
 QTEST_GUILESS_MAIN (TestNbmCall3Merge)
