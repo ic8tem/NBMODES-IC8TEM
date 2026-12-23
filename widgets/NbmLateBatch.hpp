@@ -56,6 +56,27 @@ inline bool notACallsign (QStringList const& w, int i)
   return !callIsThird && w[0] != QLatin1String ("TU;") && third.match (x).hasMatch ();
 }
 
+// IC8TEM-Claude (23/12, voce 753, trovata col benchmark 750): nel periodo delle 00:00:00 UTC il Decodium interno stampa le
+// righe senza l'ora («  -1  0.4 2403 ~  CQ 4I1FCI PK04»: per lui utc 0 vuol dire «non so») e qui, senza le sei cifre, si
+// scartavano tutte. Solo per quel periodo l'ora si rimette davanti; negli altri una riga senza ora resta scartata.
+inline QStringList withMidnightUtc (QStringList lines, QString const& utc)
+{
+  if (utc != QLatin1String ("000000")) return lines;
+  static QRegularExpression const noTime {R"(^\s*-?\d{1,3}\s+-?\d*\.\d+\s+\d+\s+[~+]\s)"};
+  for (auto & l : lines)
+    if (noTime.match (l).hasMatch ()) l.prepend (l.startsWith (QLatin1Char (' ')) ? utc : utc + QLatin1Char (' '));
+  return lines;
+}
+
+// IC8TEM-Claude (23/12, voce 754, benchmark 750: 29 volte su circa 2000 file): il Decodium interno a volte va in errore
+// mentre si chiude (0xC0000374, 0xC0000005), dopo aver scritto tutto. «<DecodeFinished>» e' la sua ultima riga: se c'e',
+// la decodifica e' completa e l'errore non conta fra i tre di fila che lo spengono.
+inline bool decodeCompleted (QStringList const& lines)
+{
+  for (auto const& l : lines) if (l.startsWith (QLatin1String ("<DecodeFinished>"))) return true;
+  return false;
+}
+
 struct BatchCount
 {
   int lines {0};   // righe del periodo uscite dalla fonte tardiva

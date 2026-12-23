@@ -319,7 +319,7 @@ endfunction ()
 set (streaming_render_rows fst4-15 fst4-15-doppler q65-15)
 set (streaming_render_sample_rows ft8 ft8-d3 ft8-mtd ft4 jt9 jt9-d3 jt65 jt65-seq jt65-seq-avg
   jt65-seq-avg-utc jt65-seq-vhf-avg jt65jt9 jt4f jt4a jt4a-avg q65-30a q65-30a-ap q65-30a-seq
-  q65-30a-seq-avg q65-60a q65-60b-seq-avg q65-60d q65-120d q65-120e-seq-avg-counts q65-300a fst4
+  q65-30a-seq-avg q65-60a q65-60b-seq-avg q65-60d q65-120d q65-120e-seq-avg q65-300a fst4
   fst4-doppler fst4w)
 set (streaming_render_ap_rows ft8-ap ft4-ap q65-pileup-ap q65-pileup-off-counts)
 if (WSJT_ENABLE_TSAN OR WSJT_ENABLE_ASAN_UBSAN)

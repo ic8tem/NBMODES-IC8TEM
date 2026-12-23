@@ -564,6 +564,37 @@ private slots:
                               "nuovo da MSHV (3721 ms, 9 righe), beta8 (5590 ms, 11 righe), Decodium (8832 ms, 10 righe)"));
   }
 
+  // voce 753: uscita vera del Decodium interno su un periodo delle 00:00:00 UTC (benchmark 750), a capo di Windows compresi
+  void midnightLinesGetTheirTimeBack ()
+  {
+    using nbm::late::withMidnightUtc;
+    QStringList const out {"[superldpc] CPU=x86 AVX2=1\r", "  -1  0.4 2403 ~  CQ 4I1FCI PK04                          \r",
+                           " -19 -0.0  340 ~  UA3TFF N0K -24                          \r",
+                           " -10 -0.4  377 +  IC8TEM R0SA OO06                        \r", "<DecodeFinished>   0  37        0\r", ""};
+    auto const known = [] (QString const& m) {return m == "CQ 4I1FCI PK04";};
+    QCOMPARE (nbm::late::countBatch (out, "000000", known).lines, 0);   // com'era: tutte perse
+    auto const fixed = withMidnightUtc (out, "000000");
+    QCOMPARE (fixed.at (1).left (30), QStringLiteral ("000000  -1  0.4 2403 ~  CQ 4I1"));   // stesse colonne delle altre ore
+    QCOMPARE (fixed.at (0), out.at (0));
+    QCOMPARE (fixed.at (4), out.at (4));
+    auto const c = nbm::late::countBatch (fixed, "000000", known);
+    QCOMPARE (c.lines, 3);
+    QCOMPARE (c.known, 1);
+    QCOMPARE (withMidnightUtc (out, "000015"), out);            // solo a mezzanotte
+    QStringList const whole {"000000  -1  0.4 2403 ~  CQ 4I1FCI PK04"};
+    QCOMPARE (withMidnightUtc (whole, "000000"), whole);        // le altre fonti l'ora ce l'hanno gia'
+  }
+
+  // voce 754: errore in chiusura dopo «<DecodeFinished>» = decodifica completa; prima (stack overflow, 4/12) no
+  void aCrashAfterTheEndIsNotAFailure ()
+  {
+    using nbm::late::decodeCompleted;
+    QVERIFY (decodeCompleted ({"000015  -1  0.4 2403 ~  CQ 4I1FCI PK04\r", "<DecodeFinished>   0  37        0\r", ""}));
+    QVERIFY (decodeCompleted ({"<DecodeFinished>   0   0        0\r"}));   // banda vuota, 0 righe
+    QVERIFY (!decodeCompleted ({"000015  -1  0.4 2403 ~  CQ 4I1FCI PK04\r"}));
+    QVERIFY (!decodeCompleted ({}));
+  }
+
   void newsKeepTheirOwnLine ()
   {
     nbm::late::PeriodLine p;

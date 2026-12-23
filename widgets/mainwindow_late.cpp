@@ -306,7 +306,12 @@ void MainWindow::nbmLateMaybeStart ()
                              m_nbmLateDecSkip = 4;
                              LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (Decodium): " << ms << " ms, troppo lento: pausa di 4 periodi");
                            }
-                         bool const good = st == QProcess::NormalExit && code == 0;
+                         auto const lines = out.split ('\n');
+                         bool const cleanExit = st == QProcess::NormalExit && code == 0;
+                         bool const good = cleanExit || nbm::late::decodeCompleted (lines);   // voce 754
+                         if (good && !cleanExit)
+                           LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (Decodium): decodifica completa, errore solo in chiusura (codice "
+                                     << code << ", " << decodiumExitWhy (code).toStdString () << "): non conta");
                          if (!good)
                            {
                              auto const why = "codice " + QString::number (code) + " (" + decodiumExitWhy (code) + ")";
@@ -316,7 +321,7 @@ void MainWindow::nbmLateMaybeStart ()
                          else
                            m_nbmLateDecFails = 0;
                          if (m_mode != m_nbmLateMode) return;
-                         int const own = nbmLateIngest (utc, out.split ('\n'), QStringLiteral ("Decodium"), ms);
+                         int const own = nbmLateIngest (utc, lines, QStringLiteral ("Decodium"), ms);
                          if (good) nbmLateDecodiumPass (utc, own);   // voce 601
                        });
               // IC8TEM-Claude (4/12, log IK0NHT): conta solo il mancato avvio; un crash arriva anche da finished
@@ -582,8 +587,9 @@ void MainWindow::nbmLateFinished ()
 
 // righe di una fonte della fase tardiva (decoder della beta8 a una passata o FT8 di MSHV), nel formato del decoder
 // rende le righe trovate solo da questa fonte (mostrate o nascoste dai filtri), -1 se il lotto e' scartato
-int MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, QString const& src, qint64 ms)
+int MainWindow::nbmLateIngest (QString const& utc, QStringList const& sourceLines, QString const& src, qint64 ms)
 {
+  auto const rawLines = nbm::late::withMidnightUtc (sourceLines, utc);   // voce 753
   auto const sourceDone = [&] (QString const& quiet) {   // voce 522: esito nella riga del periodo dopo
       auto const line = m_nbmLatePeriodLine.done (utc, src, quiet);
       if (!line.isEmpty ()) LOG_INFO (line.toStdString ());
