@@ -45,6 +45,18 @@ module ft8_mtd_residual
 ! IC8TEM-Claude (16/12, voce 439, revisione 3.1): residuo del worker cambiato fuori dai commit (sottrazione di una
 ! portante di ft8var_rc9): al passo dopo si riparte dal residuo canonico e niente cache del sync grossolano
   logical, allocatable, save :: worker_dirty(:)
+! IC8TEM-Claude (23/12, voce 690): con piu' thread ogni sottrazione resta al thread che l'ha trovata fino alla fine
+! della passata; li', con tutti fermi, mtd_merge_pass le applica al residuo comune sempre nello stesso ordine. Prima
+! ognuno vedeva quelle degli altri appena arrivavano: un segnale al limite cambiava di 1 dB o mancava secondo i tempi.
+! Si somma la correzione gia' calcolata dal thread. Solo se vicino al bordo basso della fetta il thread ha tolto un
+! segnale che ne tocca uno tolto dal vicino (o lo stesso), quelle del bordo si ricalcolano sul residuo comune.
+  real, parameter :: mtd_border_width=60.0   ! banda di interazione (50 Hz) piu' lo spostamento fine del candidato
+  logical, save :: deferred_commits=.false.
+  real, allocatable, save :: worker_change(:,:),border_change(:,:)
+  type(ft8_subtraction_descriptor), allocatable, save :: pending(:,:)
+  logical, allocatable, save :: pending_border(:,:)
+  integer, allocatable, save :: pending_count(:),worker_spectrum_count(:)
+  real, allocatable, save :: worker_low(:)
   integer, save :: active_workers=0
   integer, save :: coarse_team_size=0
   logical, save :: coarse_frame_active=.false.
@@ -84,6 +96,15 @@ contains
        if(cooperative) coarse_team_size=nworkers
     endif
     call ensure_capacity(nworkers)
+    deferred_commits=coarse_team_size.gt.1
+    if(deferred_commits) then
+       pending_count(1:nworkers)=0
+       worker_spectrum_count(1:nworkers)=0
+       worker_change(:,1:nworkers)=0.0
+       border_change(:,1:nworkers)=0.0
+       ! Senza le fette (mtd_set_range) tutto vale come bordo.
+       worker_low(1:nworkers)=huge(1.0)
+    endif
 !$omp critical(ft8_mtd_canonical)
     call wsjt_tsan_acquire_ft8_mtd()
     active_workers=nworkers
@@ -109,6 +130,22 @@ contains
     if(allocated(mtd_worker_residual)) current_workers=size(mtd_worker_residual,2)
     if(current_workers.ge.nworkers) return
 
+    if(allocated(worker_change)) deallocate(worker_change)
+    if(allocated(border_change)) deallocate(border_change)
+    if(allocated(pending)) deallocate(pending)
+    if(allocated(pending_border)) deallocate(pending_border)
+    if(allocated(pending_count)) deallocate(pending_count)
+    if(allocated(worker_spectrum_count)) deallocate(worker_spectrum_count)
+    if(allocated(worker_low)) deallocate(worker_low)
+    if(nworkers.gt.1) allocate(worker_change(mtd_residual_samples,nworkers), &
+         border_change(mtd_residual_samples,nworkers), &
+         pending(mtd_max_subtractions_per_worker,nworkers), &
+         pending_border(mtd_max_subtractions_per_worker,nworkers))
+    allocate(pending_count(nworkers),worker_spectrum_count(nworkers), &
+         worker_low(nworkers))
+    pending_count=0
+    worker_spectrum_count=0
+
     if(allocated(mtd_worker_residual)) deallocate(mtd_worker_residual)
     if(allocated(mtd_worker_spectrum)) deallocate(mtd_worker_spectrum)
     if(allocated(subtraction_delta)) deallocate(subtraction_delta)
@@ -133,6 +170,113 @@ contains
     allocate(worker_dirty(nworkers))
     worker_dirty=.false.
   end subroutine ensure_capacity
+
+  subroutine mtd_set_range(worker,nfa)
+! Voce 690: inizio della fetta di frequenza del thread. Il primo non ha vicini sotto.
+    integer, intent(in) :: worker,nfa
+
+    call assert_worker(worker)
+    worker_low(worker)=real(nfa)
+    if(worker.eq.1) worker_low(worker)=-huge(1.0)
+  end subroutine mtd_set_range
+
+  subroutine mtd_merge_pass()
+! Voce 690: fine passata. Lo chiama un solo thread mentre gli altri aspettano alla barriera.
+    integer :: worker,i
+    logical :: refit
+
+    if(.not.deferred_commits) return
+!$omp critical(ft8_mtd_canonical)
+    call wsjt_tsan_acquire_ft8_mtd()
+    do worker=1,active_workers
+       if(pending_count(worker).eq.0) cycle
+       refit=touches_previous_workers(worker)
+       call add_change(worker_change(:,worker))
+       if(.not.refit) call add_change(border_change(:,worker))
+       border_change(:,worker)=0.0
+       do i=1,pending_count(worker)
+          if(.not.(refit .and. pending_border(i,worker))) call record_commit(pending(i,worker))
+       enddo
+       if(.not.refit) cycle
+       do i=1,pending_count(worker)
+          if(.not.pending_border(i,worker)) cycle
+          if(history_contains_duplicate(pending(i,worker))) cycle
+          call subtractft8var(canonical_residual,pending(i,worker)%tones, &
+               pending(i,worker)%frequency,pending(i,worker)%dt)
+          call record_commit(pending(i,worker))
+       enddo
+    enddo
+    ! Anche se tutto era un doppione il thread ha cambiato la sua copia: deve ripartire dal residuo comune.
+    if(any(pending_count(1:active_workers).gt.0)) canonical_generation=canonical_generation+1_int64
+    pending_count(1:active_workers)=0
+    worker_spectrum_count(1:active_workers)=0
+    call wsjt_tsan_release_ft8_mtd()
+!$omp end critical(ft8_mtd_canonical)
+  end subroutine mtd_merge_pass
+
+  subroutine add_change(change)
+    real, intent(inout) :: change(mtd_residual_samples)
+
+    canonical_residual=canonical_residual+change
+    change=0.0
+  end subroutine add_change
+
+  logical function touches_previous_workers(worker) result(touches)
+    integer, intent(in) :: worker
+    integer :: i,k,other
+
+    touches=.false.
+    do i=1,pending_count(worker)
+       if(.not.pending_border(i,worker)) cycle
+       do other=1,worker-1
+          do k=1,pending_count(other)
+             touches=mtd_descriptors_conflict(pending(i,worker),pending(k,other))
+             if(touches) return
+          enddo
+       enddo
+    enddo
+  end function touches_previous_workers
+
+  subroutine defer_subtraction(worker,descriptor,residual,outcome)
+! Voce 690: toglie il segnale dalla copia del thread e lo mette da parte per mtd_merge_pass.
+    integer, intent(in) :: worker
+    type(ft8_subtraction_descriptor), intent(in) :: descriptor
+    real, intent(inout) :: residual(mtd_residual_samples)
+    integer, intent(out) :: outcome
+    integer :: i,n
+    logical :: border
+
+    ! Lo storico cambia solo in mtd_merge_pass, a thread fermi: qui si puo' leggere senza chiudere la sezione.
+    outcome=mtd_commit_duplicate
+    if(history_contains_duplicate(descriptor)) return
+    do i=1,pending_count(worker)
+       if(mtd_same_signal(pending(i,worker),descriptor)) return
+    enddo
+    n=pending_count(worker)+1
+    if(n.gt.mtd_max_subtractions_per_worker) error stop 'MTD pending subtraction capacity exceeded'
+    border=descriptor%frequency.lt.worker_low(worker)+mtd_border_width
+    call fit_subtraction(worker,residual,descriptor)
+    if(border) then
+       call note_change(border_change(:,worker),subtraction_delta(:,worker),descriptor)
+    else
+       call note_change(worker_change(:,worker),subtraction_delta(:,worker),descriptor)
+    endif
+    pending(n,worker)=descriptor
+    pending_border(n,worker)=border
+    pending_count(worker)=n
+    outcome=mtd_commit_current
+  end subroutine defer_subtraction
+
+  subroutine note_change(change,delta,descriptor)
+    real, intent(inout) :: change(mtd_residual_samples)
+    real, intent(in) :: delta(mtd_frame_samples)
+    type(ft8_subtraction_descriptor), intent(in) :: descriptor
+    integer :: j
+
+    do j=descriptor%clipped_start,descriptor%clipped_end
+       change(j)=change(j)+delta(j-descriptor%start_sample+1)
+    enddo
+  end subroutine note_change
 
   subroutine mtd_publish_worker(worker,spectrum_required)
     integer, intent(in) :: worker
@@ -172,6 +316,14 @@ contains
     logical :: refresh_residual
 
     call assert_worker(worker)
+    if(deferred_commits) then
+       ! Voce 690: a passata in corso contano solo le sottrazioni fatte da questo thread.
+       if(worker_spectrum_epoch(worker).ne.worker_epoch(worker)) newdat1=.true.
+       if(.not.newdat1) newdat1=any(abs(pending(worker_spectrum_count(worker)+1: &
+            pending_count(worker),worker)%frequency-frequency).lt.mtd_interaction_bandwidth)
+       rebuild_spectrum=newdat1
+       return
+    endif
 !$omp critical(ft8_mtd_canonical)
     call wsjt_tsan_acquire_ft8_mtd()
     refresh_residual=worker_epoch(worker).ne.current_epoch
@@ -226,6 +378,7 @@ contains
     call assert_worker(worker)
     worker_spectrum_generation(worker)=worker_generation(worker)
     worker_spectrum_epoch(worker)=worker_epoch(worker)
+    worker_spectrum_count(worker)=pending_count(worker)
   end subroutine mtd_mark_spectrum_current
 
   subroutine mtd_commit_subtraction(worker,ipass,itone,f0,dt,residual,final_outcome)
@@ -242,6 +395,11 @@ contains
     base_generation=worker_generation(worker)
     base_epoch=worker_epoch(worker)
     descriptor%epoch=base_epoch
+    if(deferred_commits) then
+       call defer_subtraction(worker,descriptor,residual,outcome)
+       if(present(final_outcome)) final_outcome=outcome
+       return
+    endif
     call fit_subtraction(worker,residual,descriptor)
     call mtd_try_commit_delta(worker,residual,descriptor,base_epoch, &
          base_generation,subtraction_delta(:,worker),outcome)
@@ -494,6 +652,8 @@ contains
 
     if(size(output_residual).ne.mtd_residual_samples) error stop &
          'MTD output residual has an unexpected sample count'
+    call mtd_merge_pass()
+    deferred_commits=.false.
 !$omp critical(ft8_mtd_canonical)
     call wsjt_tsan_acquire_ft8_mtd()
     output_residual=canonical_residual

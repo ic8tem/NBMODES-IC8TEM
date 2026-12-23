@@ -11,6 +11,26 @@ module ft8_decodevar
 ! vicino). Di serie ACCESO dal 16/12 (IC8TEM: «Accendila»). -1 = da leggere.
   integer, save :: nft8sdc=-1
   integer, parameter :: NFT8SDC_DEFAULT=1
+! IC8TEM-Claude (23/12, voce 690): righe trovate vicino al bordo di una fetta, in attesa della fine della tappa
+  type, private :: border_decode
+     character(len=37) :: msg=''
+     integer :: snr=0
+     real :: dt=0.,freq=0.,qual=0.
+     integer :: aptype=0,i3=0,nspecial=1
+     logical :: free_text=.false.,from_sd=.false.,from_s=.false.,hidden=.false.,hash=.false.
+     logical :: from_sldpc=.false.,from_sens=.false.
+     type(ft8_signal_evidence) :: evidence
+  end type border_decode
+  integer, parameter, private :: max_border=60
+! IC8TEM-Claude (23/12, voce 690, IC8TEM: "ok prepara"): fino a 4 thread bastano 3 tappe (nessuna riga persa su 40
+! registrazioni, attesa piu' corta); a 8 thread con 3 o 4 se ne perdeva una, con 5 nessuna.
+  integer, parameter, private :: few_threads=4
+  integer, parameter, private :: pass_stages_few=3
+  integer, parameter, private :: pass_stages_many=5
+  real, parameter, private :: border_width=60.0
+  type(border_decode), private, save :: border(max_border,24)
+  integer, private, save :: nborder(24)=0
+
   type :: ft8_decodervar
      procedure(ft8_decodevar_callback), pointer :: callback
      type(pack77_state), pointer :: knowledge => null()
@@ -71,12 +91,12 @@ contains
 
     use omp_lib
     use ft8_codec_context, only: get_ft8_codec_state
-    use ft8_mtd_residual, only : mtd_publish_worker,mtd_transform_phase
+    use ft8_mtd_residual, only : mtd_publish_worker,mtd_transform_phase,mtd_merge_pass,mtd_set_range
     use decode_completion_module, only : write_decode_progress
 
     use ft8_mod1, only : ndecodes,allmessages,allsnrs,allfreq,odd,even,nmsg, &
          ft8_store_decoded_message_locked,    &
-         ft8_store_call_dt_locked, &
+         ft8_store_call_dt_locked,ft8_publish_call_dt, &
          avexdt,mycall,hiscall,nft8cycles,ncandallthr,nincallthr,evencq,        &
          oddcq,numcqsig,numdeccq,evenmyc,oddmyc,nummycsig,numdecmyc,lapmyc,     &
          evenqso,oddqso,ft8_qso_hints_suppressed,hisgrid4
@@ -110,7 +130,7 @@ contains
          lnomycall,lnohisgrid
     character msg37*37,msg37_2*37,msg26*37 !ft8md msg26 was *26
     character*37 msgsrcvd(130)
-    integer nsnr,nmsgcopy
+    integer nsnr,nmsgcopy,iteam,nteam,istage,nstage
     type(pack77_state), pointer :: codec
     type(ft8_signal_evidence) :: evidence
 
@@ -196,13 +216,12 @@ contains
     endif
 
     syncmin=1.3
+    call mtd_set_range(nthr,nfa)
     do ipass=1,npass
-       if(ipass.eq.4 .or. ipass.eq.7) then
-!$omp barrier
-!$omp single
-          call mtd_transform_phase(ipass)
-!$omp end single
-       endif
+! IC8TEM-Claude (23/12, voce 690): a ogni passata, e a ogni tappa di una passata, i thread si aspettano e uno solo
+! unisce quello che hanno trovato (sottrazioni e DT dei nominativi) in ordine fisso: l'uscita non dipende piu' da chi
+! arriva prima.
+       if(ipass.gt.1) call merge_workers(ipass.eq.4 .or. ipass.eq.7)
        call mtd_publish_worker(nthr,newdat1)
        lsubtract=.true.
        if(ipass.eq.1 .or. ipass.eq.4 .or. ipass.eq.7) then
@@ -218,7 +237,20 @@ contains
        call sync8var(residual,nfa,nfb,syncmin,nfqso,candidate,ncand,jzb,jzt,    &
             ipass,lqsothread,ncandthin,ndtcenter,progress_generation)
        call write_decode_progress(progress_generation)
-       do icand=1,ncand
+! Voce 690: i candidati vanno dal piu' forte al piu' debole. Le tappe fanno vedere ai segnali deboli vicini al bordo
+! le sottrazioni dei segnali forti del thread accanto, come prima ma sempre allo stesso punto (senza, 064930 perdeva
+! JH6XOD a 1590 Hz, coperto da BG9CHE a 1642, e poi UA0JBY).
+       nstage=1
+       if(lsubtract .and. numthreads.gt.1) then
+          nstage=pass_stages_many
+          if(numthreads.le.few_threads) nstage=pass_stages_few
+       endif
+       do istage=1,nstage
+       if(istage.gt.1) then
+          call merge_workers(.false.)
+          call mtd_publish_worker(nthr,newdat1)
+       endif
+       do icand=1+(ncand*(istage-1))/nstage,(ncand*istage)/nstage
           if(mod(icand,8).eq.0) call write_decode_progress(progress_generation)
           sync=candidate(3,icand)
           f1=candidate(1,icand)
@@ -261,6 +293,188 @@ contains
                 nspecial=1
              endif
 
+! IC8TEM-Claude (23/12, voce 690): vicino al bordo della fetta la stessa riga puo' trovarla anche il thread accanto, e
+! vinceva chi arrivava prima. Queste righe aspettano la fine della tappa (flush_border_decodes).
+             if(near_border(f1)) then
+                call queue_border_decode()
+             else
+                call accept_decode()
+             endif
+          endif
+       enddo !icand
+       enddo !istage
+       call write_decode_progress(progress_generation)
+       ncandthr=ncandthr+ncand
+    enddo !ipass
+    call flush_border_decodes()
+            
+!a8 test code was here            
+
+    if(levenint) then
+       evencq(1:ncqsignal,nthr)%freq=tmpcqsig(1:ncqsignal)%freq
+       evencq(1:ncqsignal,nthr)%xdt=tmpcqsig(1:ncqsignal)%xdt
+       do ik=1,ncqsignal
+          evencq(ik,nthr)%cs=tmpcqsig(ik)%cs
+       enddo
+       if(lapmyc) then
+          evenmyc(1:nmycsignal,nthr)%freq=tmpmycsig(1:nmycsignal)%freq
+          evenmyc(1:nmycsignal,nthr)%xdt=tmpmycsig(1:nmycsignal)%xdt
+          do ik=1,nmycsignal
+             evenmyc(ik,nthr)%cs=tmpmycsig(ik)%cs
+          enddo
+          if(.not.ft8_qso_hints_suppressed() .and. tmpqsosig(1)%freq.lt.5001.) then
+             evenqso(1,nthr)%freq=tmpqsosig(1)%freq
+             evenqso(1,nthr)%xdt=tmpqsosig(1)%xdt
+             evenqso(1,nthr)%cs=tmpqsosig(1)%cs
+          endif
+       endif
+    else if(loddint) then
+       oddcq(1:ncqsignal,nthr)%freq=tmpcqsig(1:ncqsignal)%freq
+       oddcq(1:ncqsignal,nthr)%xdt=tmpcqsig(1:ncqsignal)%xdt
+       do ik=1,ncqsignal
+          oddcq(ik,nthr)%cs=tmpcqsig(ik)%cs
+       enddo
+       if(lapmyc) then
+          oddmyc(1:nmycsignal,nthr)%freq=tmpmycsig(1:nmycsignal)%freq
+          oddmyc(1:nmycsignal,nthr)%xdt=tmpmycsig(1:nmycsignal)%xdt
+          do ik=1,nmycsignal
+             oddmyc(ik,nthr)%cs=tmpmycsig(ik)%cs
+          enddo
+          if(.not.ft8_qso_hints_suppressed() .and. tmpqsosig(1)%freq.lt.5001.) then
+             oddqso(1,nthr)%freq=tmpqsosig(1)%freq
+             oddqso(1,nthr)%xdt=tmpqsosig(1)%xdt
+             oddqso(1,nthr)%cs=tmpqsosig(1)%cs
+          endif
+       endif
+    endif
+
+    ncandthr=nint(float(ncandthr)/npass)
+    ncandallthr(nthr)=ncandallthr(nthr)+ncandthr
+
+! IC8TEM-Claude (23/12, voce 690): le tabelle dei messaggi sentiti (AP storico) si riempiono in ordine di thread e non
+! d'arrivo; con schedule(static,1) ogni thread esegue il suo solo giro.
+    nteam=1
+!$  nteam=omp_get_num_threads()
+!$omp do ordered schedule(static,1)
+    do iteam=1,nteam
+!$omp ordered
+    if(nmsgloc.gt.0) then
+!$omp critical(update_structures)
+       call wsjt_tsan_acquire_ft8_update_structures()
+       if(levenint) then
+          nmsgcopy=min(nmsgloc,max(0,size(even)-nmsg))
+          if(nmsgcopy.gt.0) then
+             even(nmsg+1:nmsg+nmsgcopy)%msg=eventmp(1:nmsgcopy)%msg
+             even(nmsg+1:nmsg+nmsgcopy)%freq=eventmp(1:nmsgcopy)%freq
+             even(nmsg+1:nmsg+nmsgcopy)%dt=eventmp(1:nmsgcopy)%dt
+             even(nmsg+1:nmsg+nmsgcopy)%lstate=eventmp(1:nmsgcopy)%lstate
+             nmsg=nmsg+nmsgcopy
+          endif
+       else if(loddint) then
+          nmsgcopy=min(nmsgloc,max(0,size(odd)-nmsg))
+          if(nmsgcopy.gt.0) then
+             odd(nmsg+1:nmsg+nmsgcopy)%msg=oddtmp(1:nmsgcopy)%msg
+             odd(nmsg+1:nmsg+nmsgcopy)%freq=oddtmp(1:nmsgcopy)%freq
+             odd(nmsg+1:nmsg+nmsgcopy)%dt=oddtmp(1:nmsgcopy)%dt
+             odd(nmsg+1:nmsg+nmsgcopy)%lstate=oddtmp(1:nmsgcopy)%lstate
+             nmsg=nmsg+nmsgcopy
+          endif
+       endif
+       call wsjt_tsan_release_ft8_update_structures()
+!$omp end critical(update_structures)
+    endif
+!$omp end ordered
+    enddo
+!$omp end do
+
+!$omp single
+    call ft8_publish_call_dt(numthreads)
+!$omp end single
+
+    return
+
+  contains
+
+    logical function near_border(frequency) result(near)
+      real, intent(in) :: frequency
+
+      near=numthreads.gt.1 .and. nborder(nthr).lt.max_border .and.               &
+           ((nthr.gt.1 .and. frequency.lt.nfa+border_width) .or.                &
+           (nthr.lt.numthreads .and. frequency.gt.nfb-border_width))
+    end function near_border
+
+    subroutine queue_border_decode()
+      nborder(nthr)=nborder(nthr)+1
+      border(nborder(nthr),nthr)=border_decode(msg37,nsnr,xdt,f1,qual,iaptype2,i3,nspecial, &
+           lFreeText,logical(lft8sd),logical(lft8s),logical(lhidemsg),          &
+           logical(lhashmsg),nbm_last_sldpc,nbm_last_sens,evidence)
+    end subroutine queue_border_decode
+
+    subroutine merge_workers(transform)
+      logical, intent(in) :: transform
+
+      call flush_border_decodes()
+!$omp single
+      call mtd_merge_pass()
+      call ft8_publish_call_dt(numthreads)
+      if(transform) call mtd_transform_phase(ipass)
+!$omp end single
+    end subroutine merge_workers
+
+! Una sola copia per segnale: la piu' forte fra i thread, a parita' quella del thread piu' basso.
+    subroutine flush_border_decodes()
+      integer :: iborder,iteam,nteam
+
+      nteam=1
+!$    nteam=omp_get_num_threads()
+!$omp barrier
+!$omp do ordered schedule(static,1)
+      do iteam=1,nteam
+!$omp ordered
+         do iborder=1,nborder(nthr)
+            if(border_decode_beaten(iborder)) cycle
+            msg37=border(iborder,nthr)%msg
+            nsnr=border(iborder,nthr)%snr
+            xdt=border(iborder,nthr)%dt
+            f1=border(iborder,nthr)%freq
+            qual=border(iborder,nthr)%qual
+            iaptype2=border(iborder,nthr)%aptype
+            i3=border(iborder,nthr)%i3
+            nspecial=border(iborder,nthr)%nspecial
+            lFreeText=border(iborder,nthr)%free_text
+            lft8sd=border(iborder,nthr)%from_sd
+            lft8s=border(iborder,nthr)%from_s
+            lhidemsg=border(iborder,nthr)%hidden
+            lhashmsg=border(iborder,nthr)%hash
+            nbm_last_sldpc=border(iborder,nthr)%from_sldpc
+            nbm_last_sens=border(iborder,nthr)%from_sens
+            evidence=border(iborder,nthr)%evidence
+            call accept_decode()
+         enddo
+!$omp end ordered
+      enddo
+!$omp end do
+      nborder(nthr)=0
+    end subroutine flush_border_decodes
+
+    logical function border_decode_beaten(iborder) result(beaten)
+      integer, intent(in) :: iborder
+      integer :: other,k
+
+      beaten=.false.
+      do other=max(1,nthr-1),min(numthreads,nthr+1)
+         if(other.eq.nthr) cycle
+         do k=1,nborder(other)
+            if(border(k,other)%msg.ne.border(iborder,nthr)%msg) cycle
+            if(abs(border(k,other)%freq-border(iborder,nthr)%freq).ge.45.0) cycle
+            beaten=border(k,other)%snr.gt.border(iborder,nthr)%snr .or.         &
+                 (border(k,other)%snr.eq.border(iborder,nthr)%snr .and. other.lt.nthr)
+            if(beaten) return
+         enddo
+      enddo
+    end function border_decode_beaten
+
+    subroutine accept_decode()
 !$omp critical(find_dupes)
              call wsjt_tsan_acquire_ft8_find_dupes()
              do k=1,nspecial
@@ -295,7 +509,7 @@ contains
                    if(.not.ft8_store_decoded_message_locked(msg37,nsnr,f1)) cycle
                    if(.not.lhidemsg) then
                       if(k.eq.1) call ft8_store_call_dt_locked(msg37,logical(lFreeText), &
-                           logical(levenint),logical(loddint),xdt)   ! voce 730
+                           logical(levenint),logical(loddint),xdt,nthr,numthreads)   ! voci 690 e 730
                       msg26=msg37(1:37) !ft8md was 1:26
                       if(associated(this%callback)) then
                          if(lft8sd .or. lft8s) nbm_last_sens=.false.   ! voce 391: «?» solo per righe LDPC
@@ -392,82 +606,7 @@ contains
              enddo !do k
              call wsjt_tsan_release_ft8_find_dupes()
 !$omp end critical(find_dupes)
-          endif
-       enddo !icand
-       call write_decode_progress(progress_generation)
-       ncandthr=ncandthr+ncand
-    enddo !ipass
-            
-!a8 test code was here            
-
-    if(levenint) then
-       evencq(1:ncqsignal,nthr)%freq=tmpcqsig(1:ncqsignal)%freq
-       evencq(1:ncqsignal,nthr)%xdt=tmpcqsig(1:ncqsignal)%xdt
-       do ik=1,ncqsignal
-          evencq(ik,nthr)%cs=tmpcqsig(ik)%cs
-       enddo
-       if(lapmyc) then
-          evenmyc(1:nmycsignal,nthr)%freq=tmpmycsig(1:nmycsignal)%freq
-          evenmyc(1:nmycsignal,nthr)%xdt=tmpmycsig(1:nmycsignal)%xdt
-          do ik=1,nmycsignal
-             evenmyc(ik,nthr)%cs=tmpmycsig(ik)%cs
-          enddo
-          if(.not.ft8_qso_hints_suppressed() .and. tmpqsosig(1)%freq.lt.5001.) then
-             evenqso(1,nthr)%freq=tmpqsosig(1)%freq
-             evenqso(1,nthr)%xdt=tmpqsosig(1)%xdt
-             evenqso(1,nthr)%cs=tmpqsosig(1)%cs
-          endif
-       endif
-    else if(loddint) then
-       oddcq(1:ncqsignal,nthr)%freq=tmpcqsig(1:ncqsignal)%freq
-       oddcq(1:ncqsignal,nthr)%xdt=tmpcqsig(1:ncqsignal)%xdt
-       do ik=1,ncqsignal
-          oddcq(ik,nthr)%cs=tmpcqsig(ik)%cs
-       enddo
-       if(lapmyc) then
-          oddmyc(1:nmycsignal,nthr)%freq=tmpmycsig(1:nmycsignal)%freq
-          oddmyc(1:nmycsignal,nthr)%xdt=tmpmycsig(1:nmycsignal)%xdt
-          do ik=1,nmycsignal
-             oddmyc(ik,nthr)%cs=tmpmycsig(ik)%cs
-          enddo
-          if(.not.ft8_qso_hints_suppressed() .and. tmpqsosig(1)%freq.lt.5001.) then
-             oddqso(1,nthr)%freq=tmpqsosig(1)%freq
-             oddqso(1,nthr)%xdt=tmpqsosig(1)%xdt
-             oddqso(1,nthr)%cs=tmpqsosig(1)%cs
-          endif
-       endif
-    endif
-
-    ncandthr=nint(float(ncandthr)/npass)
-    ncandallthr(nthr)=ncandallthr(nthr)+ncandthr
-
-    if(nmsgloc.gt.0) then
-!$omp critical(update_structures)
-       call wsjt_tsan_acquire_ft8_update_structures()
-       if(levenint) then
-          nmsgcopy=min(nmsgloc,max(0,size(even)-nmsg))
-          if(nmsgcopy.gt.0) then
-             even(nmsg+1:nmsg+nmsgcopy)%msg=eventmp(1:nmsgcopy)%msg
-             even(nmsg+1:nmsg+nmsgcopy)%freq=eventmp(1:nmsgcopy)%freq
-             even(nmsg+1:nmsg+nmsgcopy)%dt=eventmp(1:nmsgcopy)%dt
-             even(nmsg+1:nmsg+nmsgcopy)%lstate=eventmp(1:nmsgcopy)%lstate
-             nmsg=nmsg+nmsgcopy
-          endif
-       else if(loddint) then
-          nmsgcopy=min(nmsgloc,max(0,size(odd)-nmsg))
-          if(nmsgcopy.gt.0) then
-             odd(nmsg+1:nmsg+nmsgcopy)%msg=oddtmp(1:nmsgcopy)%msg
-             odd(nmsg+1:nmsg+nmsgcopy)%freq=oddtmp(1:nmsgcopy)%freq
-             odd(nmsg+1:nmsg+nmsgcopy)%dt=oddtmp(1:nmsgcopy)%dt
-             odd(nmsg+1:nmsg+nmsgcopy)%lstate=oddtmp(1:nmsgcopy)%lstate
-             nmsg=nmsg+nmsgcopy
-          endif
-       endif
-       call wsjt_tsan_release_ft8_update_structures()
-!$omp end critical(update_structures)
-    endif
-
-    return
+    end subroutine accept_decode
 
   end subroutine decodevar
 
