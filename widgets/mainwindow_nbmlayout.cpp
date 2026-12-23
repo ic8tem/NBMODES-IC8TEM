@@ -15109,12 +15109,17 @@ void MainWindow::nbmApplyDefaults ()
   for (auto const& c : changed) LOG_INFO ("  " << c.toStdString ());
   if (!changed.isEmpty ())
     QTimer::singleShot (1500, this, [this, changed, rev = file.revision] {
-        QMessageBox box {QMessageBox::Information, tr ("Standard settings"),
+        if (m_closing) return;
+        // IC8TEM-Claude (23/12, voce 736): non modale, come la finestrella delle novità. Da modale, sul Mac Cmd+Q e «Esci» dal
+        // Dock non facevano niente finché non si premeva OK (prova di avvio su GitHub, Intel e Apple Silicon)
+        auto * box = new QMessageBox {QMessageBox::Information, tr ("Standard settings"),
                          tr ("Revision %1 of the standard settings has been applied: %2 items changed (colours and choices "
                              "of the Notifications tab). A copy of the previous settings file was kept next to it.")
                            .arg (rev).arg (changed.size ()), QMessageBox::Ok, this};
-        box.setDetailedText (changed.join (QLatin1Char ('\n')));
-        box.exec ();
+        box->setAttribute (Qt::WA_DeleteOnClose);
+        box->setWindowModality (Qt::NonModal);
+        box->setDetailedText (changed.join (QLatin1Char ('\n')));
+        box->show ();
       });
 }
 
