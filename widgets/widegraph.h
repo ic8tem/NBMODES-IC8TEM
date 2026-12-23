@@ -11,6 +11,7 @@
 #include "WFPalette.hpp"
 #include "JttySpectrum.hpp"
 #include "widgets/plotter.h"
+class DecodedText;
 #include "WaterfallCalls.hpp"   // IC8TEM-Claude (20/12, voce 544): da WSJT-X 95d42a3 (callsign labels sul Wide Graph)
 
 #define MAX_SCREENSIZE 2048
@@ -56,6 +57,10 @@ public:
   void   jttyCallUpdate (qint64 messageId, QString const& text, float frequency,
                          bool growing, QString const& myCall, bool fromFile = false);
   void   clearJttyCalls ();
+  // IC8TEM-Claude (23/12, voce 737): nominativi sopra i segnali in FT8 e FT4. Chi chiama guarda prima nbmDecodeCallsOn ():
+  // da spente non si prepara niente
+  bool   nbmDecodeCallsOn () const {return m_nbmDecodeCallsOn;}
+  void   nbmDecodeCall (DecodedText const& decode, double trPeriod, QString const& myCall, bool fromFile);
   void   setJttyCallsFromFile (bool fromFile);   // live and file labels do not mix
   void   setRxFreq(int n);
   int    rxFreq();
@@ -103,6 +108,7 @@ signals:
   void jttyDecodeAgainAtSample (quint64 reception, qint64 endSample);
   // IC8TEM-Claude (20/12, voce 544): da WSJT-X 0d7be09 (clic su un'etichetta; setTx = casella «Tx on call»)
   void jttyCallClicked (QString const& call, int frequency, bool setTx);
+  void nbmCallActivated (QString const& line, QString const& call, Qt::KeyboardModifiers modifiers);   // voce 737
 
 public slots:
   void wideFreezeDecode(int n);
@@ -202,6 +208,11 @@ private:
   JttyWaterfallRow m_jttyAverageRow;
   JttyWaterfallRow m_jttyLastRow;
   int m_jttySpectrumCount = 0;
+  WaterfallCalls::Board m_decodeCalls; // voce 737: FT8 e FT4
+  bool m_nbmDecodeCallsOn {false};
+  bool m_nbmDecodeCallsPending {false};
+  double m_nbmDecodeCallsDial {0.};    // MHz, delle etichette a video
+  double m_nbmDialMHz {0.};
   WaterfallCalls::Board m_jttyCalls;   // IC8TEM-Claude (20/12, voce 544): da WSJT-X 95d42a3
 };
 

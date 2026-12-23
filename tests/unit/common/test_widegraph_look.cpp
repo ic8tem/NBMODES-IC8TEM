@@ -18,6 +18,7 @@
 #include "L10nLoader.hpp"
 #include "Logger.hpp"
 #include "commons.h"
+#include "Decoder/decodedtext.h"
 #include "widgets/widegraph.h"
 
 namespace
@@ -126,6 +127,47 @@ private Q_SLOTS:
     QVERIFY2 (longest (plot (w), Qt::green) < 20 && longest (plot (w), Qt::red) < 20, "nessuna linea: restano i segni sulla scala");
     QVERIFY (choose (w, "nbmActWfLinesFull"));
     QCOMPARE (plot (w), before);
+  }
+
+  // IC8TEM-Claude (23/12, voce 737, IC8TEM: «Sì, spente di serie»): nominativi sopra i segnali in FT8 e FT4
+  void callsignsOffByDefaultAndSaved ()
+  {
+    auto const file = newFile ();
+    DecodedText const line {"120000 -10  0.1 1000 ~  CQ K1ABC FN42"};
+    {
+      QSettings settings {file, QSettings::IniFormat};
+      WideGraph w {&settings};
+      open (w, QStringLiteral ("FT8"));
+      QVERIFY (choice (w, "nbmActWfCalls") && !choice (w, "nbmActWfCalls")->isChecked ());
+      QVERIFY (w.nbmLookActions ().contains (choice (w, "nbmActWfCalls")));   // anche in ☰ › Vista
+      QVERIFY (!w.nbmDecodeCallsOn ());
+      QVERIFY (choose (w, "nbmActWfCalls"));
+      QCOMPARE (settings.value ("WideGraph/DecodeCalls").toBool (), true);
+    }
+    QSettings settings {file, QSettings::IniFormat};
+    WideGraph w {&settings};
+    open (w, QStringLiteral ("FT8"));
+    auto const shown = [&w] {return w.nbmPlotter ()->shownCallLabels ();};
+    QVERIFY (w.nbmDecodeCallsOn () && choice (w, "nbmActWfCalls")->isChecked ());
+    w.setDialFreq (14.074);
+    w.nbmDecodeCall (line, 15., "IC8TEM", false);
+    QTRY_COMPARE (shown (), (QStringList {"K1ABC"}));
+    w.setDialFreq (14.0755);                       // split «Fake It» in trasmissione: restano
+    QCOMPARE (shown ().size (), 1);
+    w.setDialFreq (14.090);                        // sintonia cambiata: via
+    QVERIFY (shown ().isEmpty ());
+    w.nbmDecodeCall (line, 15., "IC8TEM", false);
+    QTRY_COMPARE (shown ().size (), 1);
+    w.setMode ("FT4");                             // modo cambiato: via
+    QVERIFY (shown ().isEmpty ());
+    w.nbmDecodeCall (line, 7.5, "IC8TEM", false);
+    QTRY_COMPARE (shown ().size (), 1);
+    w.setRxBand ("40m");
+    QVERIFY (shown ().isEmpty ());
+    w.nbmDecodeCall (line, 7.5, "IC8TEM", false);
+    QTRY_COMPARE (shown ().size (), 1);
+    QVERIFY (choose (w, "nbmActWfCalls"));          // spente: via subito
+    QVERIFY (shown ().isEmpty ());
   }
 
   void oneChoiceSavedAtOnce ()

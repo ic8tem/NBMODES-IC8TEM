@@ -27817,6 +27817,10 @@ Esempio: radio a 144 MHz per mostrare 10368 MHz → offset −10224 MHz.</transl
         <source>Time: none</source>
         <translation>Ora: nessuna</translation>
     </message>
+    <message>
+        <source>Callsigns above the signals (FT8 and FT4)</source>
+        <translation>Nominativi sopra i segnali (FT8 e FT4)</translation>
+    </message>
 </context>
 <context>
     <name>WorkedBefore</name>

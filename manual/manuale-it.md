@@ -2416,6 +2416,13 @@ Dalla 1.11.0 la finestra **Spettro** (la cascata) si stringe molto di più:
 diventa «⋯»); lo stesso elenco si apre col **clic destro sulla testata** e da ogni vista con **☰ › Vista › Linee e ora del
 waterfall**. La scelta si salva subito.
 
+**Nominativi sopra i segnali in FT8 e FT4 (voce 737, dalla 1.14).** È l'ultima voce dello stesso elenco, spenta di serie. Da
+accesa, ogni riga mostrata in Attività di banda mette il nominativo di chi trasmette sul suo segnale, in fondo alla cascata:
+verde chi fa CQ, rosso chi chiama te, grigio gli altri. Il **doppio clic** sul nominativo vale come il doppio clic sulla sua
+riga; il clic semplice sceglie la frequenza, come sempre. Se due nominativi non ci stanno, resta quello più importante: prima
+chi ti chiama, poi i CQ. Le righe nascoste dai filtri e quelle con «?» non hanno il nominativo. Ognuno sparisce poco dopo che la
+stazione non si decodifica più, e tutti spariscono se cambi banda, modo o frequenza della radio.
+
 | Scelta | Che cosa vedi |
 |---|---|
 | **Linee RX e TX: intere** (di serie) | le linee verde (RX) e rossa (TX) lungo tutta la cascata |
