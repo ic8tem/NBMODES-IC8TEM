@@ -1045,10 +1045,21 @@ namespace
     return r;
   }
 
-  // il carattere a spaziatura fissa solo per le righe; il messaggio va a capo col carattere del titolo
-  void nbmHeardApply (QLabel * text, QLabel * title, NbmHeardShown const& s, int pointSize)
+  // IC8TEM-Claude (23/12, voce 715): nei temi scuri i collegamenti senza colore restavano nel blu di serie di Qt (#0000ff),
+  // illeggibile sul fondo scuro («recenti» in «Chi mi riceve», «Riconnetti» nella riga Rete). Li' prendono il colore del
+  // tema; nei temi chiari e in «WSJT-X classico» non cambia niente. Non per il riquadro rosso: ha sempre il fondo chiaro
+  QString nbmThemeLinks (QString html, QString const& theme)
   {
-    if (title->text () != s.title) title->setText (s.title);
+    if (nbm::isDarkTheme (theme))
+      html.replace (QStringLiteral ("<a href="), QStringLiteral ("<a style=\"color:%1\" href=").arg (nbm::themeColor (theme, "accent")));
+    return html;
+  }
+
+  // il carattere a spaziatura fissa solo per le righe; il messaggio va a capo col carattere del titolo
+  void nbmHeardApply (QLabel * text, QLabel * title, NbmHeardShown const& s, int pointSize, QString const& theme)
+  {
+    auto const head = nbmThemeLinks (s.title, theme);   // voce 715
+    if (title->text () != head) title->setText (head);
     if (text->wordWrap () != s.msg)
       {
         text->setWordWrap (s.msg);
@@ -4594,7 +4605,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         nbmHeardApply (x, m.heardCardTitle, nbmHeardShown (band, rows, whereW, m_settings->value ("NBM/Heard/FarFirst", false).toBool (),
                                                            m_settings->value ("NBM/PskUnderline", true).toBool (),
                                                            [this] (QString const& call, int km) {return nbmHeardWhere (call, km);}),
-                       font ().pointSize ());
+                       font ().pointSize (),
+                       m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ());
         // revisione: col messaggio il testo va a capo e QLabel chiederebbe la sua altezza alla colonna (la colonna
         // sforerebbe): l'altezza resta quella data dalla colonna, il minimo copre 2 righe di messaggio
         auto sp = x->sizePolicy ();
@@ -7643,7 +7655,8 @@ void MainWindow::nbmRefreshMockup ()
           if (ok.isValid ()) line += QStringLiteral (" (%1)").arg (tr ("last OK %1").arg (ok.toLocalTime ().toString ("HH:mm")).toHtmlEscaped ());
           text += line;
         }
-      if (!m_nbmNetIssues.isEmpty ()) text += QStringLiteral (" &nbsp;<a href=\"reconnect\">%1</a>").arg (tr ("Reconnect").toHtmlEscaped ());
+      if (!m_nbmNetIssues.isEmpty ()) text += nbmThemeLinks (QStringLiteral (" &nbsp;<a href=\"reconnect\">%1</a>").arg (tr ("Reconnect").toHtmlEscaped ()),   // voce 715
+                               m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ());
       if (mk.statusNet->text () != text) mk.statusNet->setText (text);
       mk.statusNet->setToolTip (tr ("PSK Reporter %1 · LoTW %2")
                                 .arg (m_config.spot_to_psk_reporter_setting () ? tr ("on") : tr ("off"))
@@ -12213,7 +12226,8 @@ void MainWindow::nbmRefreshCompactHeard (bool want, bool force)
                                     m_settings->value ("NBM/PskUnderline", true).toBool (),
                                     [this] (QString const& call, int km) {return nbmHeardWhere (call, km);});
   // (revisione 503: in Courier la riga in piu' non entrava nell'altezza data alla scheda nella colonna stretta)
-  nbmHeardApply (mk.heardText, mk.heardTitle, shown, font ().pointSize ());
+  nbmHeardApply (mk.heardText, mk.heardTitle, shown, font ().pointSize (),
+                 m_settings->value ("NBM/Theme", nbm::defaultThemeName ()).toString ());
   bool const msg = shown.msg;
   // il riquadro prende l'altezza dal sizeHint (NbmNoHfwBox): per il testo che va a capo la si chiede alla larghezza vera
   {

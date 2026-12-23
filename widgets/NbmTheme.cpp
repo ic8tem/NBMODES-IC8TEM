@@ -52,6 +52,7 @@ QMainWindow#MainWindow { background-color: @barborder@; }
 QMainWindow#MainWindow > QWidget#centralWidget { background-color: @back@; }
 QMainWindow > QWidget, QDialog > QWidget { color: @fore@; }
 QLabel, QCheckBox, QRadioButton, QGroupBox { color: @fore@; }
+SignalMeter QWidget { color: @fore@; }
 QGroupBox { border: 1px solid @border@; border-radius: 6px; margin-top: 8px; padding-top: 6px; }
 QGroupBox::title { subcontrol-origin: margin; left: 8px; padding: 0 4px; color: @fore2@; }
 QLineEdit, QSpinBox, QDoubleSpinBox, QComboBox, QDateTimeEdit, QTextEdit, QPlainTextEdit, QTextBrowser, QListView, QTreeView, QTableView {
