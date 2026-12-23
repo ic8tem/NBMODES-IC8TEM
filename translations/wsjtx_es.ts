@@ -10682,11 +10682,6 @@ predefinida. La lista se puede modificar en &quot;Ajustes&quot; (F2).</translati
         <translation>Opciones de Multi Answer…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4334"/>
-        <source>FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)</source>
-        <translation>Fase tardía FT8/FT4 (3.ª decodificación: beta8, MSHV, Decodium)</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
         <source>After the final decode, the same audio is decoded again during the next period by a separate decoder; new lines arrive marked L (late), only after the anti-false filter, and never start the auto-sequence. Skipped automatically when the PC has no spare time.</source>
         <translation>Tras la decodificación final, un decodificador aparte vuelve a decodificar el mismo audio durante el periodo siguiente; las líneas nuevas llegan marcadas con L (tardía), solo después del filtro antifalsos, y nunca inician la secuencia automática. Se omite automáticamente cuando el PC no tiene tiempo libre.</translation>

@@ -1242,13 +1242,12 @@ class="header-section-number">8.1</span> FT8 e FT4 em três tempos</h2>
 13,5 s, para ver logo os sinais fortes;</li>
 <li><strong>descodificação final</strong> por volta de 14,7 s, a que
 guia a sequência automática;</li>
-<li><strong>fase tardia</strong> (<em>Descodificar › Fase tardia FT8/FT4
-(3.ª descodificação: beta8, MSHV, Decodium)</em>): durante o período
-seguinte, num processo separado, o mesmo áudio é relido pelo
-descodificador beta8, pelo MSHV e pelo Decodium. As linhas encontradas
-assim têm <strong>(L)</strong> na coluna das anotações e passam por um
-filtro contra falsas descodificações (formato, ALLCALL7/CALL3,
-indicativos ouvidos na última hora).</li>
+<li><strong>fase tardia</strong> (<em>Descodificar › Fase tardia
+FT8/FT4</em>): durante o período seguinte, num processo separado, o
+mesmo áudio é relido pelo descodificador beta8 e pelo MSHV. As linhas
+encontradas assim têm <strong>(L)</strong> na coluna das anotações e
+passam por um filtro contra falsas descodificações (formato,
+ALLCALL7/CALL3, indicativos ouvidos na última hora).</li>
 </ol>
 <p>A fase tardia é <strong>automática</strong>: desliga-se se a
 descodificação final chegar atrasada ou o PC estiver no limite, e volta
@@ -1259,10 +1258,6 @@ cerca de 4 % mais linhas em FT8.</p>
 uma resposta para si e chegar <strong>dentro de 3 segundos</strong> do
 início do período (1,8 s em FT4), o Multi Answer responde logo neste
 período.</p>
-<blockquote>
-<p>No Windows 7 o Decodium não arranca (precisa de Qt6): a fase tardia
-continua com beta8 e MSHV.</p>
-</blockquote>
 <h2 id="pc-lentos-reducao-de-candidatos"><a name="pc-lentos-reducao-de-candidatos"></a><span
 class="header-section-number">8.2</span> PC lentos: redução de
 candidatos</h2>
@@ -2125,10 +2120,6 @@ para cada período FT8, de onde vem cada descodificação:</p>
 <td>o descodificador SD do descodificador multithread</td>
 </tr>
 <tr>
-<td>superldpc</td>
-<td>o LDPC do Decodium, quando BP e OSD não bastam</td>
-</tr>
-<tr>
 <td>BP+OSD</td>
 <td>o LDPC normal do descodificador multithread</td>
 </tr>
@@ -2143,8 +2134,8 @@ para cada período FT8, de onde vem cada descodificação:</p>
 </tbody>
 </table>
 <p>As passagens beta8 só existem com o descodificador de um fio; SD,
-superldpc, BP+OSD e FT8S só com o multithread. Os totais estão no fundo
-da janela. Os mesmos dados vão para o ficheiro
+BP+OSD e FT8S só com o multithread. Os totais estão no fundo da janela.
+Os mesmos dados vão para o ficheiro
 <strong>NBMODES-decoder-benchmark.csv</strong> (ao lado do ALL.TXT,
 abre-se com o Excel ou o LibreOffice) e para o registo detalhado (linhas
 <code>BENCHMARK DECODER</code>). As descodificações da fase tardia não
@@ -2280,8 +2271,6 @@ Agradecimentos</h1>
 traduções);</li>
 <li><strong>MSHV</strong> de LZ2HV (Multi Answer, modos meteor scatter,
 descodificadores FT8/FT4);</li>
-<li><strong>Decodium</strong> (terceiro descodificador da fase
-tardia);</li>
 <li><strong>WSJT-Z</strong> e os seus derivados (Hunt WP+);</li>
 <li><strong>VU2CPL</strong> (ideias para a base comum);</li>
 <li><strong>MadModem</strong> de IZ6NNH (recuperação da deriva).</li>

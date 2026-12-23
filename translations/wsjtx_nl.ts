@@ -12616,11 +12616,6 @@ Er wordt nooit gemiddeld tussen verschillende pings of periodes.</translation>
         <translation>Multi Answer-opties…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4334"/>
-        <source>FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)</source>
-        <translation>FT8/FT4 late phase (3e decode: beta8, MSHV, Decodium)</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
         <source>After the final decode, the same audio is decoded again during the next period by a separate decoder; new lines arrive marked L (late), only after the anti-false filter, and never start the auto-sequence. Skipped automatically when the PC has no spare time.</source>
         <translation>Na de laatste decode wordt dezelfde audio tijdens de volgende periode opnieuw gedecodeerd door een aparte decoder; nieuwe regels komen binnen gemarkeerd met L (laat), alleen na het filter tegen valse decodes, en starten nooit de automatische sequentie. Wordt automatisch overgeslagen als de pc geen tijd over heeft.</translation>
@@ -17550,6 +17545,10 @@ Dit kan niet ongedaan worden gemaakt.</translation>
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Zwakke onbevestigde AP-decodes vasthouden</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>FT8/FT4 late phase</translation>
     </message>
 </context>
 <context>

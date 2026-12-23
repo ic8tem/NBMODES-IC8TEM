@@ -12616,11 +12616,6 @@ There is never an average between different pings or periods.</source>
         <translation>Multi Answer विकल्प…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4334"/>
-        <source>FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)</source>
-        <translation>FT8/FT4 विलंबित चरण (तीसरा डिकोड: beta8, MSHV, Decodium)</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
         <source>After the final decode, the same audio is decoded again during the next period by a separate decoder; new lines arrive marked L (late), only after the anti-false filter, and never start the auto-sequence. Skipped automatically when the PC has no spare time.</source>
         <translation>अंतिम डिकोड के बाद, वही ऑडियो अगली अवधि के दौरान एक अलग डिकोडर द्वारा फिर से डिकोड किया जाता है; नई पंक्तियाँ L (देर से) चिह्न के साथ आती हैं, केवल झूठ-रोधी फ़िल्टर के बाद, और कभी auto-sequence शुरू नहीं करतीं। PC के पास खाली समय न होने पर स्वतः छोड़ दिया जाता है।</translation>
@@ -17550,6 +17545,10 @@ This cannot be undone.</source>
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>कमज़ोर अपुष्ट AP डिकोड रोकें</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>FT8/FT4 विलंबित चरण</translation>
     </message>
 </context>
 <context>

@@ -12617,11 +12617,6 @@ Nu se face niciodată o medie între pinguri sau perioade diferite.</translation
         <translation>Opțiuni Multi Answer…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4334"/>
-        <source>FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)</source>
-        <translation>Faza târzie FT8/FT4 (a 3-a decodare: beta8, MSHV, Decodium)</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
         <source>After the final decode, the same audio is decoded again during the next period by a separate decoder; new lines arrive marked L (late), only after the anti-false filter, and never start the auto-sequence. Skipped automatically when the PC has no spare time.</source>
         <translation>După decodarea finală, același audio este decodat din nou în perioada următoare de un decodor separat; liniile noi sosesc marcate cu L (târziu), doar după filtrul anti-fals, și nu pornesc niciodată auto-secvența. Se omite automat când PC-ul nu are timp liber.</translation>
@@ -17552,6 +17547,10 @@ Acțiunea nu poate fi anulată.</translation>
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Reține decodările AP slabe neconfirmate</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>Faza târzie FT8/FT4</translation>
     </message>
 </context>
 <context>

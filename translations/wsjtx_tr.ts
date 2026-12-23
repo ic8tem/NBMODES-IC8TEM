@@ -7248,11 +7248,6 @@ Tıklama: seç · sağ tık: hemen yanıtla, kaldır</translation>
         <translation>kuyruk %1 · %2</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4334"/>
-        <source>FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)</source>
-        <translation>FT8/FT4 geç aşama (3. kod çözme: beta8, MSHV, Decodium)</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
         <source>After the final decode, the same audio is decoded again during the next period by a separate decoder; new lines arrive marked L (late), only after the anti-false filter, and never start the auto-sequence. Skipped automatically when the PC has no spare time.</source>
         <translation>Son kod çözmeden sonra aynı ses, bir sonraki periyotta ayrı bir kod çözücü tarafından yeniden çözülür; yeni satırlar L (geç) işaretiyle, yalnızca yanlış çözme filtresinden sonra gelir ve otomatik sırayı asla başlatmaz. PC&apos;nin boş zamanı yoksa otomatik olarak atlanır.</translation>

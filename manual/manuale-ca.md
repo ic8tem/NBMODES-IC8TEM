@@ -342,13 +342,11 @@ NBMODES descodifica cada període FT8 en tres moments:
 
 1. **descodificacions anticipades** cap a 11,8 i 13,5 s, per veure de seguida els senyals forts;
 2. **descodificació final** cap a 14,7 s, la que guia la seqüència automàtica;
-3. **fase tardana** (*Descodificar › Fase tardana FT8/FT4 (3a descodificació: beta8, MSHV, Decodium)*): durant el període següent, en un procés a part, el mateix àudio el tornen a llegir el descodificador beta8, MSHV i Decodium. Les línies trobades així porten **(L)** a la columna d'anotacions i passen un filtre contra descodificacions falses (format, ALLCALL7/CALL3, indicatius sentits durant la darrera hora).
+3. **fase tardana** (*Descodificar › Fase tardana FT8/FT4*): durant el període següent, en un procés a part, el mateix àudio el tornen a llegir el descodificador beta8 i MSHV. Les línies trobades així porten **(L)** a la columna d'anotacions i passen un filtre contra descodificacions falses (format, ALLCALL7/CALL3, indicatius sentits durant la darrera hora).
 
 La fase tardana és **automàtica**: s'apaga si la descodificació final arriba tard o el PC és al límit, i es torna a encendre quan tot torna a temps. Les línies `FASE TARDIVA` del registre diuen què ha fet. A les proves va donar prop d'un 4 % més de línies en FT8.
 
 Les línies tardanes es poden clicar com les altres. Si una línia tardana és una resposta per a tu i arriba **dins de 3 segons** de l'inici del període (1,8 s en FT4), Multi Answer respon de seguida en aquest període.
-
-> A Windows 7 Decodium no s'engega (necessita Qt6): la fase tardana continua amb beta8 i MSHV.
 
 ## PC lents: reducció de candidats
 
@@ -703,12 +701,11 @@ Des de la 1.11.0 NBMODES vigila la seva pròpia finestra. Si es queda congelat *
 | Total | totes les línies del període |
 | b8 passada 1, 2, 3 i total b8 | les tres passades del descodificador FT8 de WSJT-X 3.3.0-beta8 |
 | SD | el descodificador SD del descodificador multifil |
-| superldpc | el LDPC de Decodium, quan BP i OSD no n'hi ha prou |
 | BP+OSD | el LDPC normal del descodificador multifil |
 | FT8S | el descodificador FT8S del descodificador multifil |
 | Altres | recuperació de la deriva, NB2, a7, a8 |
 
-Les passades beta8 només existeixen amb el descodificador d'un fil; SD, superldpc, BP+OSD i FT8S només amb el multifil. Els totals són al peu de la finestra. Les mateixes dades van al fitxer **NBMODES-decoder-benchmark.csv** (al costat d'ALL.TXT, s'obre amb Excel o LibreOffice) i al registre detallat (línies `BENCHMARK DECODER`). Les descodificacions de la fase tardana no es compten aquí: tenen les seves pròpies línies `FASE TARDIVA`.
+Les passades beta8 només existeixen amb el descodificador d'un fil; SD, BP+OSD i FT8S només amb el multifil. Els totals són al peu de la finestra. Les mateixes dades van al fitxer **NBMODES-decoder-benchmark.csv** (al costat d'ALL.TXT, s'obre amb Excel o LibreOffice) i al registre detallat (línies `BENCHMARK DECODER`). Les descodificacions de la fase tardana no es compten aquí: tenen les seves pròpies línies `FASE TARDIVA`.
 
 ## JTDX en paral·lel
 
@@ -751,7 +748,6 @@ NBMODES-IC8TEM és programari lliure (GPL-3.0) d'**IC8TEM**, basat en:
 - **WSJT-X** de K1JT, K9AN, G4WJS i l'equip WSJT;
 - **JTDX** (colors, filtres, seqüència automàtica, traduccions);
 - **MSHV** de LZ2HV (Multi Answer, modes meteor scatter, descodificadors FT8/FT4);
-- **Decodium** (tercer descodificador de la fase tardana);
 - **WSJT-Z** i els seus derivats (Caça WP+);
 - **VU2CPL** (idees per a la base comuna);
 - **MadModem** d'IZ6NNH (recuperació de la deriva).

@@ -342,13 +342,11 @@ NBMODES avkodar varje FT8-period vid tre tillfällen:
 
 1. **tidiga avkodningar** vid ungefär 11,8 och 13,5 s, för att se starka signaler direkt;
 2. **slutlig avkodning** vid ungefär 14,7 s, den som styr den automatiska sekvensen;
-3. **sen fas** (*Avkoda › Sen fas FT8/FT4 (3:e avkodningen: beta8, MSHV, Decodium)*): under nästa period, i en separat process, läses samma ljud igen av beta8-avkodaren, av MSHV och av Decodium. Rader som hittas så får **(L)** i anteckningskolumnen och passerar ett filter mot falska avkodningar (format, ALLCALL7/CALL3, signaler hörda den senaste timmen).
+3. **sen fas** (*Avkoda › Sen fas FT8/FT4*): under nästa period, i en separat process, läses samma ljud igen av beta8-avkodaren och av MSHV. Rader som hittas så får **(L)** i anteckningskolumnen och passerar ett filter mot falska avkodningar (format, ALLCALL7/CALL3, signaler hörda den senaste timmen).
 
 Den sena fasen är **automatisk**: den stängs av om den slutliga avkodningen kommer sent eller datorn är vid sin gräns, och slås på igen när allt är i tid. Raderna `FASE TARDIVA` i loggen berättar vad den gjort. I tester gav den omkring 4 % fler rader i FT8.
 
 Sena rader kan klickas som andra. Är en sen rad ett svar till dig och kommer **inom 3 sekunder** från periodens början (1,8 s i FT4), svarar Multi Answer direkt i denna period.
-
-> På Windows 7 startar inte Decodium (det kräver Qt6): den sena fasen fortsätter med beta8 och MSHV.
 
 ## Långsamma datorer: färre kandidater
 
@@ -707,12 +705,11 @@ Sedan 1.11.0 övervakar NBMODES sitt eget fönster. Om NBMODES står fryst i **6
 | Totalt | alla rader i perioden |
 | b8 pass 1, 2, 3 och b8 totalt | de tre passen i FT8-avkodaren i WSJT-X 3.3.0-beta8 |
 | SD | SD-avkodaren i den flertrådiga avkodaren |
-| superldpc | Decodiums LDPC, när BP och OSD inte räcker |
 | BP+OSD | den vanliga LDPC:n i den flertrådiga avkodaren |
 | FT8S | FT8S-avkodaren i den flertrådiga avkodaren |
 | Övriga | driftkorrigering, NB2, a7, a8 |
 
-Beta8-passen finns bara med den entrådiga avkodaren; SD, superldpc, BP+OSD och FT8S bara med den flertrådiga. Summorna står längst ner i fönstret. Samma data går till filen **NBMODES-decoder-benchmark.csv** (bredvid ALL.TXT, öppnas med Excel eller LibreOffice) och till den detaljerade loggen (rader `BENCHMARK DECODER`). Avkodningar från den sena fasen räknas inte här: de har egna rader `FASE TARDIVA`.
+Beta8-passen finns bara med den entrådiga avkodaren; SD, BP+OSD och FT8S bara med den flertrådiga. Summorna står längst ner i fönstret. Samma data går till filen **NBMODES-decoder-benchmark.csv** (bredvid ALL.TXT, öppnas med Excel eller LibreOffice) och till den detaljerade loggen (rader `BENCHMARK DECODER`). Avkodningar från den sena fasen räknas inte här: de har egna rader `FASE TARDIVA`.
 
 ## JTDX parallellt
 
@@ -755,7 +752,6 @@ NBMODES-IC8TEM är fri programvara (GPL-3.0) av **IC8TEM**, baserad på:
 - **WSJT-X** av K1JT, K9AN, G4WJS och WSJT-teamet;
 - **JTDX** (färger, filter, automatisk sekvens, översättningar);
 - **MSHV** av LZ2HV (Multi Answer, meteorscattersätt, FT8/FT4-avkodare);
-- **Decodium** (tredje avkodaren i den sena fasen);
 - **WSJT-Z** och dess varianter (Jakt WP+);
 - **VU2CPL** (idéer till den gemensamma basen);
 - **MadModem** av IZ6NNH (driftkorrigering).

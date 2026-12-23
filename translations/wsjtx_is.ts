@@ -12616,11 +12616,6 @@ Aldrei er tekið meðaltal milli ólíkra pinga eða tímabila.</translation>
         <translation>Multi Answer valkostir…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4334"/>
-        <source>FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)</source>
-        <translation>FT8/FT4 seint stig (3. afkóðun: beta8, MSHV, Decodium)</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
         <source>After the final decode, the same audio is decoded again during the next period by a separate decoder; new lines arrive marked L (late), only after the anti-false filter, and never start the auto-sequence. Skipped automatically when the PC has no spare time.</source>
         <translation>Eftir lokaafkóðun er sama hljóðið afkóðað aftur á næsta tímabili af sérstökum afkóðara; nýjar línur berast merktar L (seint), aðeins eftir síu gegn fölskum afkóðunum, og ræsa aldrei sjálfvirku röðina. Sleppt sjálfkrafa þegar tölvan hefur engan aukatíma.</translation>
@@ -17550,6 +17545,10 @@ This cannot be undone.</source>
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Halda veikum óstaðfestum AP-afkóðunum</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>FT8/FT4 seint stig</translation>
     </message>
 </context>
 <context>

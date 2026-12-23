@@ -1216,12 +1216,12 @@ class="header-section-number">8.1</span> Üç adımda FT8 ve FT4</h2>
 <strong>erken çözümler</strong>;</li>
 <li>oto sırayı yöneten, yaklaşık 14,7 s’de <strong>son
 çözüm</strong>;</li>
-<li><strong>geç aşama</strong> (<em>Kod Çöz › FT8/FT4 geç aşama (3. kod
-çözme: beta8, MSHV, Decodium)</em>): sonraki periyotta, ayrı bir
-süreçte, aynı ses beta8 kod çözücü, MSHV ve Decodium tarafından yeniden
-okunur. Böyle bulunan satırların açıklama sütununda <strong>(L)</strong>
-vardır ve yanlış çözümlere karşı bir filtreden geçerler (biçim,
-ALLCALL7/CALL3, son bir saatte duyulan çağrı işaretleri).</li>
+<li><strong>geç aşama</strong> (<em>Kod Çöz › FT8/FT4 geç aşama</em>):
+sonraki periyotta, ayrı bir süreçte, aynı ses beta8 kod çözücü ve MSHV
+tarafından yeniden okunur. Böyle bulunan satırların açıklama sütununda
+<strong>(L)</strong> vardır ve yanlış çözümlere karşı bir filtreden
+geçerler (biçim, ALLCALL7/CALL3, son bir saatte duyulan çağrı
+işaretleri).</li>
 </ol>
 <p>Geç aşama <strong>otomatiktir</strong>: son çözüm geç gelirse veya PC
 sınırdaysa kendini kapatır, zamanında olunca yeniden açılır. Logdaki
@@ -1230,10 +1230,6 @@ FT8’de yaklaşık %4 daha fazla satır verdi.</p>
 <p>Geç satırlara diğerleri gibi tıklanabilir. Geç bir satır size bir
 yanıtsa ve periyodun başından itibaren <strong>3 saniye içinde</strong>
 gelirse (FT4’te 1,8 s), Multi Answer bu periyotta hemen yanıt verir.</p>
-<blockquote>
-<p>Windows 7’de Decodium başlamaz (Qt6 gerekir): geç aşama beta8 ve MSHV
-ile devam eder.</p>
-</blockquote>
 <h2 id="yavas-pcler-aday-listesini-seyreltme"><a name="yavas-pcler-aday-listesini-seyreltme"></a><span
 class="header-section-number">8.2</span> Yavaş PC’ler: aday listesini
 seyreltme</h2>
@@ -2075,10 +2071,6 @@ parçacıklı</em></td>
 <td>çok iş parçacıklı kod çözücünün SD kod çözücüsü</td>
 </tr>
 <tr>
-<td>superldpc</td>
-<td>BP ve OSD yetmediğinde Decodium’un LDPC’si</td>
-</tr>
-<tr>
 <td>BP+OSD</td>
 <td>çok iş parçacıklı kod çözücünün normal LDPC’si</td>
 </tr>
@@ -2093,12 +2085,12 @@ parçacıklı</em></td>
 </tbody>
 </table>
 <p>beta8 geçişleri yalnızca tek iş parçacıklı kod çözücüde vardır; SD,
-superldpc, BP+OSD ve FT8S yalnızca çok iş parçacıklıda. Toplamlar
-pencerenin altındadır. Aynı veriler
-<strong>NBMODES-decoder-benchmark.csv</strong> dosyasına (ALL.TXT’nin
-yanında, Excel veya LibreOffice ile açılır) ve ayrıntılı loga
-(<code>BENCHMARK DECODER</code> satırları) gider. Geç aşama çözümleri
-burada sayılmaz: kendi <code>FASE TARDIVA</code> satırları vardır.</p>
+BP+OSD ve FT8S yalnızca çok iş parçacıklıda. Toplamlar pencerenin
+altındadır. Aynı veriler <strong>NBMODES-decoder-benchmark.csv</strong>
+dosyasına (ALL.TXT’nin yanında, Excel veya LibreOffice ile açılır) ve
+ayrıntılı loga (<code>BENCHMARK DECODER</code> satırları) gider. Geç
+aşama çözümleri burada sayılmaz: kendi <code>FASE TARDIVA</code>
+satırları vardır.</p>
 <h2 id="paralel-jtdx"><a name="paralel-jtdx"></a><span class="header-section-number">20.8</span>
 Paralel JTDX</h2>
 <p><strong>Araçlar › Testler ve karşılaştırmalar › Paralel JTDX
@@ -2229,7 +2221,6 @@ yazılımdır (GPL-3.0) ve şunlara dayanır:</p>
 çeviriler);</li>
 <li>LZ2HV’nin <strong>MSHV</strong>’si (Multi Answer, meteor scatter
 modları, FT8/FT4 kod çözücüleri);</li>
-<li><strong>Decodium</strong> (geç aşamanın üçüncü kod çözücüsü);</li>
 <li><strong>WSJT-Z</strong> ve çatalları (Av WP+);</li>
 <li><strong>VU2CPL</strong> (ortak taban için fikirler);</li>
 <li>IZ6NNH’nin <strong>MadModem</strong>’i (kayma kurtarma).</li>

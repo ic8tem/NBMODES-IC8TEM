@@ -342,13 +342,11 @@ NBMODES dekodē katru FT8 periodu trīs brīžos:
 
 1. **agrās dekodēšanas** ap 11,8 un 13,5 s, lai stipros signālus redzētu uzreiz;
 2. **galīgā dekodēšana** ap 14,7 s, kas vada automātisko secību;
-3. **vēlā fāze** (*Dekodēšana › FT8/FT4 vēlā fāze (3. dekodēšana: beta8, MSHV, Decodium)*): nākamā perioda laikā atsevišķā procesā to pašu audio vēlreiz nolasa beta8 dekoders, MSHV un Decodium. Tā atrastajām rindām piezīmju kolonnā ir **(L)**, un tās iziet caur filtru pret viltus dekodēšanām (formāts, ALLCALL7/CALL3, pēdējās stundas laikā dzirdētie izsaukuma signāli).
+3. **vēlā fāze** (*Dekodēšana › FT8/FT4 vēlā fāze*): nākamā perioda laikā atsevišķā procesā to pašu audio vēlreiz nolasa beta8 dekoders un MSHV. Tā atrastajām rindām piezīmju kolonnā ir **(L)**, un tās iziet caur filtru pret viltus dekodēšanām (formāts, ALLCALL7/CALL3, pēdējās stundas laikā dzirdētie izsaukuma signāli).
 
 Vēlā fāze ir **automātiska**: tā pati izslēdzas, ja galīgā dekodēšana nāk vēlu vai dators ir uz robežas, un atkal ieslēdzas, kad viss atkal ir laikā. Žurnāla rindas `FASE TARDIVA` stāsta, ko tā darīja. Testos tā deva FT8 režīmā apmēram par 4% vairāk rindu.
 
 Uz vēlajām rindām var klikšķināt tāpat kā uz citām. Ja vēlā rinda ir atbilde tev un pienāk **3 sekunžu laikā** no perioda sākuma (FT4 režīmā 1,8 s), Multi Answer atbild uzreiz šajā periodā.
-
-> Windows 7 vidē Decodium nestartē (tam vajag Qt6): vēlā fāze turpinās ar beta8 un MSHV.
 
 ## Lēni datori: kandidātu saraksta retināšana
 
@@ -703,12 +701,11 @@ Kopš versijas 1.11.0 NBMODES uzrauga savu logu. Ja tas **60 sekundes** paliek s
 | Kopā | visas perioda rindas |
 | b8 pāreja 1, 2, 3 un b8 kopā | WSJT-X 3.3.0-beta8 FT8 dekodera trīs pārejas |
 | SD | daudzpavedienu dekodera SD dekoders |
-| superldpc | Decodium LDPC, kad ar BP un OSD nepietiek |
 | BP+OSD | daudzpavedienu dekodera parastais LDPC |
 | FT8S | daudzpavedienu dekodera FT8S dekoders |
 | Citi | dreifa atgūšana, NB2, a7, a8 |
 
-beta8 pārejas ir tikai ar vienpavediena dekoderu; SD, superldpc, BP+OSD un FT8S tikai ar daudzpavedienu. Kopsummas ir loga apakšā. Tie paši dati nonāk failā **NBMODES-decoder-benchmark.csv** (blakus ALL.TXT, atveras ar Excel vai LibreOffice) un detalizētajā žurnālā (rindas `BENCHMARK DECODER`). Vēlās fāzes dekodēšanas šeit netiek skaitītas: tām ir savas rindas `FASE TARDIVA`.
+beta8 pārejas ir tikai ar vienpavediena dekoderu; SD, BP+OSD un FT8S tikai ar daudzpavedienu. Kopsummas ir loga apakšā. Tie paši dati nonāk failā **NBMODES-decoder-benchmark.csv** (blakus ALL.TXT, atveras ar Excel vai LibreOffice) un detalizētajā žurnālā (rindas `BENCHMARK DECODER`). Vēlās fāzes dekodēšanas šeit netiek skaitītas: tām ir savas rindas `FASE TARDIVA`.
 
 ## JTDX paralēli
 
@@ -751,7 +748,6 @@ NBMODES-IC8TEM ir **IC8TEM** brīvā programmatūra (GPL-3.0), kas balstās uz:
 - **WSJT-X** no K1JT, K9AN, G4WJS un WSJT komandas;
 - **JTDX** (krāsas, filtri, automātiskā secība, tulkojumi);
 - **MSHV** no LZ2HV (Multi Answer, meteoru izkliedes režīmi, FT8/FT4 dekoderi);
-- **Decodium** (vēlās fāzes trešais dekoders);
 - **WSJT-Z** un tā atzariem (Medības WP+);
 - **VU2CPL** (idejas kopējai bāzei);
 - **MadModem** no IZ6NNH (dreifa atgūšana).

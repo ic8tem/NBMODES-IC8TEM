@@ -7240,11 +7240,6 @@ Klick: välj · högerklick: svara nu, ta bort</translation>
         <translation>kö %1 · %2</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4334"/>
-        <source>FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)</source>
-        <translation>Sen fas FT8/FT4 (3:e avkodningen: beta8, MSHV, Decodium)</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
         <source>After the final decode, the same audio is decoded again during the next period by a separate decoder; new lines arrive marked L (late), only after the anti-false filter, and never start the auto-sequence. Skipped automatically when the PC has no spare time.</source>
         <translation>Efter den sista avkodningen avkodas samma ljud igen under nästa period av en separat avkodare; nya rader kommer märkta L (sen), först efter antifalskfiltret, och startar aldrig autosekvensen. Hoppas över automatiskt när datorn inte har tid över.</translation>

@@ -12615,11 +12615,6 @@ There is never an average between different pings or periods.</source>
         <translation>ตัวเลือก Multi Answer…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4334"/>
-        <source>FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)</source>
-        <translation>เฟสท้ายของ FT8/FT4 (ถอดรหัสครั้งที่ 3: beta8, MSHV, Decodium)</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
         <source>After the final decode, the same audio is decoded again during the next period by a separate decoder; new lines arrive marked L (late), only after the anti-false filter, and never start the auto-sequence. Skipped automatically when the PC has no spare time.</source>
         <translation>หลังการถอดรหัสครั้งสุดท้าย เสียงเดียวกันจะถูกถอดรหัสอีกครั้งในคาบถัดไปโดยตัวถอดรหัสแยกต่างหาก บรรทัดใหม่จะมาพร้อมเครื่องหมาย L (ล่าช้า) หลังผ่านตัวกรองกันถอดรหัสผิดแล้วเท่านั้น และจะไม่เริ่มลำดับอัตโนมัติ ข้ามโดยอัตโนมัติเมื่อพีซีไม่มีเวลาว่าง</translation>
@@ -17548,6 +17543,10 @@ This cannot be undone.</source>
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>กักการถอดรหัส AP ที่อ่อนและยังไม่ยืนยัน</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>เฟสท้ายของ FT8/FT4</translation>
     </message>
 </context>
 <context>

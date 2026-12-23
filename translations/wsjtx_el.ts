@@ -12616,11 +12616,6 @@ There is never an average between different pings or periods.</source>
         <translation>Επιλογές Multi Answer…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4334"/>
-        <source>FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)</source>
-        <translation>Όψιμη φάση FT8/FT4 (3η αποκωδικοποίηση: beta8, MSHV, Decodium)</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
         <source>After the final decode, the same audio is decoded again during the next period by a separate decoder; new lines arrive marked L (late), only after the anti-false filter, and never start the auto-sequence. Skipped automatically when the PC has no spare time.</source>
         <translation>Μετά την τελική αποκωδικοποίηση, ο ίδιος ήχος αποκωδικοποιείται ξανά κατά την επόμενη περίοδο από ξεχωριστό αποκωδικοποιητή· οι νέες γραμμές φτάνουν με την ένδειξη L (late), μόνο μετά το φίλτρο κατά των ψευδών, και δεν ξεκινούν ποτέ την αυτόματη ακολουθία. Παραλείπεται αυτόματα όταν ο υπολογιστής δεν έχει ελεύθερο χρόνο.</translation>
@@ -17550,6 +17545,10 @@ This cannot be undone.</source>
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Κράτημα των ασθενών μη επιβεβαιωμένων αποκωδικοποιήσεων AP</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>Όψιμη φάση FT8/FT4</translation>
     </message>
 </context>
 <context>

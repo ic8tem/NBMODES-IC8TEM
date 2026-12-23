@@ -12617,11 +12617,6 @@ Vidurkis tarp skirtingų pingų ar periodų niekada neskaičiuojamas.</translati
         <translation>Multi Answer parinktys…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4334"/>
-        <source>FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)</source>
-        <translation>FT8/FT4 vėlyvoji fazė (3-ias dekodavimas: beta8, MSHV, Decodium)</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
         <source>After the final decode, the same audio is decoded again during the next period by a separate decoder; new lines arrive marked L (late), only after the anti-false filter, and never start the auto-sequence. Skipped automatically when the PC has no spare time.</source>
         <translation>Po galutinio dekodavimo tas pats garsas kito periodo metu dekoduojamas dar kartą atskiru dekoderiu; naujos eilutės pažymimos L (vėlyvos), pateikiamos tik po klaidingų dekodavimų filtro ir niekada nepradeda automatinės sekos. Automatiškai praleidžiama, kai kompiuteris neturi laisvo laiko.</translation>
@@ -17552,6 +17547,10 @@ This cannot be undone.</source>
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Sulaikyti silpnus nepatvirtintus AP dekodavimus</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>FT8/FT4 vėlyvoji fazė</translation>
     </message>
 </context>
 <context>

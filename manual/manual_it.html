@@ -660,16 +660,20 @@ EME)</a></li>
 id="toc-q65-ftol-multiplo-finestre-strette"><span
 class="toc-section-number">23.4</span> Q65, FTOL multiplo (finestre
 strette)</a></li>
+<li><a href="#q65-metrica-di-bessel-segnali-stretti"
+id="toc-q65-metrica-di-bessel-segnali-stretti"><span
+class="toc-section-number">23.5</span> Q65, metrica di Bessel (segnali
+stretti)</a></li>
 <li><a href="#finestra-eme" id="toc-finestra-eme"><span
-class="toc-section-number">23.5</span> Finestra EME</a></li>
+class="toc-section-number">23.6</span> Finestra EME</a></li>
 <li><a href="#chat-eme" id="toc-chat-eme"><span
-class="toc-section-number">23.6</span> Chat EME</a></li>
+class="toc-section-number">23.7</span> Chat EME</a></li>
 <li><a href="#temperature-di-rumore"
 id="toc-temperature-di-rumore"><span
-class="toc-section-number">23.7</span> Temperature di rumore</a></li>
+class="toc-section-number">23.8</span> Temperature di rumore</a></li>
 <li><a href="#log-per-il-contest-arrl-eme"
 id="toc-log-per-il-contest-arrl-eme"><span
-class="toc-section-number">23.8</span> Log per il contest ARRL
+class="toc-section-number">23.9</span> Log per il contest ARRL
 EME</a></li>
 </ul></li>
 <li><a href="#vhf-tropo-aerei-chat-e-rotore"
@@ -1090,11 +1094,6 @@ quanta memoria resta:</p>
 <td>torna, un gradino alla volta, alle tue impostazioni</td>
 </tr>
 <tr>
-<td>Il motore Decodium trova meno del 3% di righe in più (scelta
-<strong>Automatico</strong>)</td>
-<td>lo spegne fino alla chiusura del programma</td>
-</tr>
-<tr>
 <td>La cascata disegnata dalla scheda grafica continua a prendere
 memoria</td>
 <td>la fa disegnare al processore</td>
@@ -1320,7 +1319,6 @@ Windows 7 e 4 GB non sono ancora state fatte.</li>
 <li><strong>Un costo in più.</strong> Dalla 1.11.0 si decodifica fino a
 4000 Hz, con circa l’11% di CPU in più in FT8. Se il PC non ce la fa,
 NBMODES torna da solo a 3000 Hz.</li>
-<li><strong>Decodium</strong> è solo nei pacchetti per Windows.</li>
 </ul>
 <h2 id="da-dove-viene-il-codice-chi-ha-fatto-cosa"><a name="da-dove-viene-il-codice-chi-ha-fatto-cosa"></a><span
 class="header-section-number">1.5</span> Da dove viene il codice (chi ha
@@ -1376,9 +1374,9 @@ dei canali SDR, display MS; idea e limiti del Multi Answer</td>
 <tr>
 <td>Decodium 4.0 Core Shannon</td>
 <td>Martino Merola IU8LMC e Salvatore Raccampo 9H1SR</td>
-<td>decoder <strong>superldpc</strong> e terza fonte della fase
-tardiva</td>
-<td>codice</td>
+<td>idee per l’interfaccia e l’uso (fino alla 1.13.0 anche il decoder
+superldpc e una fonte della fase tardiva)</td>
+<td>solo idee</td>
 </tr>
 <tr>
 <td>MadModem</td>
@@ -1413,8 +1411,7 @@ correzione ppm, uscite cluster/UDP, uscita I/Q)</td>
 GW4WND (FSK441-PLUS), IK2JUB (Club Log Universal Listener), wfview e
 kappanhang, YL3JG (ft8_lib)</td>
 <td>I/Q dell’IC-7610, noise blanker, Icom LAN, idee per FSK441 e Club
-Log; con ft8_lib sono state solo controllate le tabelle LDPC di
-superldpc</td>
+Log</td>
 <td>codice (blanker MSK144 portato da UHSDR) o solo idee, vedi
 <strong>Provenienza del codice: chi ha fatto cosa</strong></td>
 </tr>
@@ -1467,10 +1464,6 @@ prima di installare</td>
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p><strong>Su Windows 7 Decodium non parte</strong> (richiede Qt 6): la
-fase tardiva lavora lo stesso con le altre due fonti, beta8 e MSHV.</p>
-</blockquote>
 <h3 id="computer"><a name="computer"></a><span class="header-section-number">1.6.2</span>
 Computer</h3>
 <ul>
@@ -2504,6 +2497,10 @@ usa ci scriva com’è andata.</p>
 <h2 id="motore-decodium-automatico-sempre-o-mai"><a name="motore-decodium-automatico-sempre-o-mai"></a><span
 class="header-section-number">2.22</span> Motore Decodium: Automatico,
 Sempre o Mai</h2>
+<blockquote>
+<p><strong>Solo nella 1.13.0.</strong> Dalla 1.14 Decodium non c’è più
+in FT8 e FT4, e questo menu è stato tolto.</p>
+</blockquote>
 <p>Nuovo menu <strong>☰ › Decodifica › Motore Decodium
 (SuperLDPC)</strong> con tre scelte (voce 601, IC8TEM). Decodium è il
 motore della fase tardiva che consuma di più.</p>
@@ -6992,7 +6989,10 @@ periodi di fila. Valori: «mai», poi da 2 in su</td>
 decodificato</strong></td>
 <td>quando scatta lo stop di sopra, NBMODES si mette in attesa di quel
 DX (cornice arancione, come col tasto destro su Abilita TX) e lo
-richiama appena torna, al massimo 3 volte</td>
+richiama appena torna. La stessa regola vale a ogni richiamo: se
+sparisce di nuovo per tanti periodi, la TX si ferma e si torna in attesa
+(dalla 1.14; prima il richiamo durava quanto il Tx watchdog). Al massimo
+3 richiami lunghi quanto il watchdog, o le TX equivalenti</td>
 <td>spenta</td>
 </tr>
 <tr>
@@ -7345,13 +7345,9 @@ adatta)</strong> (di serie), <strong>Sempre con la GPU</strong>,
 scatti (vedi «Vista › Aspetto»).</li>
 <li><strong>FSK441: 2° decoder (N)</strong> (spento di serie): vedi
 «Secondo decoder FSK441 (N)» nel capitolo «Meteor scatter».</li>
-<li><strong>Fase tardiva: motore MSHV</strong> e <strong>Fase tardiva:
-motore Decodium</strong> (accese di serie): si usano solo con la fase
-tardiva accesa (vedi «FT8 e FT4 in tre tempi»). Il motore Decodium va
-solo da Windows 10 in poi; quando usarlo (Automatico, Sempre o Mai) si
-sceglie in <strong>☰ › Decodifica › Motore Decodium
-(SuperLDPC)</strong>, e «Mai» è come togliere questa spunta. Spegnerle
-fa risparmiare CPU sui PC vecchi.</li>
+<li><strong>Fase tardiva: motore MSHV</strong> (accesa di serie): si usa
+solo con la fase tardiva accesa (vedi «FT8 e FT4 in tre tempi»).
+Spegnerla fa risparmiare CPU sui PC vecchi.</li>
 </ul></li>
 <li><strong>Parametri di decodifica JT65 VHF/UHF/Microonde › JT65:
 massimo di decodifiche per periodo:</strong> <strong>Tutte</strong> (di
@@ -7366,7 +7362,7 @@ del menu DXpedition: vedi «Hound automatico e SuperFox».</li>
 </ul>
 <blockquote>
 <p><strong>PC vecchi:</strong> se le decodifiche arrivano tardi, prova a
-spegnere il motore Decodium della fase tardiva e <strong>Riconosci
+spegnere la <strong>Fase tardiva FT8/FT4</strong> e <strong>Riconosci
 SuperFox in FT8 normale</strong>. Tutte le opzioni pesanti sono anche
 nella scheda <strong>CPU LOAD</strong>.</p>
 </blockquote>
@@ -7551,7 +7547,7 @@ e <strong>Meteor scatter</strong>.</p>
 <p><strong>PC vecchio (Windows 7, 4 GB, 2 core)</strong>: motore
 sensibile, NB2, recupero drift e doppio ascolto pesano sulla CPU:
 accendili solo quando servono davvero (rumore impulsivo, VHF con drift,
-segnali al limite). superldpc e il decoder SD sono sempre accesi.</p>
+segnali al limite). Il decoder SD è sempre acceso.</p>
 </blockquote>
 <h2 id="ft8-e-ft4-in-tre-tempi"><a name="ft8-e-ft4-in-tre-tempi"></a><span
 class="header-section-number">15.2</span> FT8 e FT4 in tre tempi</h2>
@@ -7575,65 +7571,19 @@ secondi</strong> (fra 13,8 e 14,4 s, secondo <strong>Decodifica ›
 Parametri › Avvio del decoder</strong>) il decoder lavora su tutto il
 periodo. È questa la decodifica che guida l’auto-sequenza.</li>
 <li><strong>Fase tardiva</strong>: durante il periodo successivo, mentre
-tu trasmetti o ascolti, lo stesso audio viene riletto da altri tre
+tu trasmetti o ascolti, lo stesso audio viene riletto da altri due
 decoder: <strong>beta8</strong> (il decoder di WSJT-X 3.3.0-beta8, a una
-passata), <strong>MSHV</strong> (già dentro NBMODES) e
-<strong>Decodium</strong> (programma a parte). Le righe nuove trovate
-così arrivano qualche secondo dopo, con <strong>(L)</strong> nella
-colonna delle sigle AP (L = tardiva).</li>
+passata) e <strong>MSHV</strong> (già dentro NBMODES). Le righe nuove
+trovate così arrivano qualche secondo dopo, con <strong>(L)</strong>
+nella colonna delle sigle AP (L = tardiva).</li>
 </ol>
 <p>In FT4 (periodo di 7,5 s) la catena è la stessa: decodifica normale e
 poi fase tardiva sullo stesso audio.</p>
 <h3 id="dove-si-accende"><a name="dove-si-accende"></a><span
 class="header-section-number">15.2.3</span> Dove si accende</h3>
-<p><strong>Decodifica › Fase tardiva FT8/FT4 (3ª decodifica: beta8,
-MSHV, Decodium)</strong>. È <strong>accesa di serie</strong>. Non gira
-sui file WAV aperti con <strong>File › Apri</strong>.</p>
-<p>Subito sotto, <strong>Decodifica › Motore Decodium
-(SuperLDPC)</strong> decide quando usare Decodium, il motore che consuma
-di più:</p>
-<table>
-<colgroup>
-<col width="50%" />
-<col width="50%" />
-</colgroup>
-<thead>
-<tr>
-<th>Scelta</th>
-<th>Che cosa fa</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Automatico</strong> (di serie)</td>
-<td>dopo 10 periodi in FT8 o FT4 NBMODES guarda quante righe ha trovato
-<strong>solo</strong> Decodium; sotto il <strong>3%</strong> di tutte le
-righe di quei periodi lo spegne fino alla chiusura del programma, e il
-PC resta più libero</td>
-</tr>
-<tr>
-<td><strong>Sempre</strong></td>
-<td>resta acceso anche se trova poco</td>
-</tr>
-<tr>
-<td><strong>Mai</strong></td>
-<td>non parte; è lo stesso che togliere la spunta in
-<strong>Impostazioni › Avanzate</strong></td>
-</tr>
-</tbody>
-</table>
-<p>I periodi senza nessuna riga non contano. Quando si spegne, la voce
-<strong>Automatico</strong> del menu dice la percentuale trovata. Su
-banda affollata succede quasi sempre: nelle prove Decodium aggiungeva
-meno di una riga su cento. Per provarlo di nuovo, anche dopo gli errori,
-scegli <strong>Sempre</strong>, oppure chiudi e riapri il programma. In
-modo Fox il conto non si fa e Decodium resta acceso. Il menu è grigio se
-Windows è precedente al 10 o se il pacchetto non contiene Decodium (per
-esempio quelli per Mac e Linux).</p>
-<p>Sui PC lenti (2 core, 4 GB di RAM, o finestra apparsa dopo più di 15
-secondi) Decodium salta i primi <strong>4 periodi</strong> dopo l’avvio
-e parte dopo: il suo primo caricamento è il più lungo, e così NBMODES
-finisce di aprirsi senza averlo addosso.</p>
+<p><strong>Decodifica › Fase tardiva FT8/FT4</strong>. È <strong>accesa
+di serie</strong>. Non gira sui file WAV aperti con <strong>File ›
+Apri</strong>.</p>
 <h3 id="il-filtro-contro-i-falsi"><a name="il-filtro-contro-i-falsi"></a><span
 class="header-section-number">15.2.4</span> Il filtro contro i
 falsi</h3>
@@ -7716,18 +7666,6 @@ Si salta da sola, un periodo o più, quando:</p>
 <td>pausa di 4 periodi</td>
 </tr>
 <tr>
-<td>Decodium è troppo lento</td>
-<td>Decodium fa una pausa di 4 periodi</td>
-</tr>
-<tr>
-<td>Decodium esce più volte con errore</td>
-<td>Decodium si spegne fino alla chiusura del programma</td>
-</tr>
-<tr>
-<td>Decodium in Automatico trova meno del 3% di righe in più</td>
-<td>Decodium si spegne fino alla chiusura del programma</td>
-</tr>
-<tr>
 <td>il processore ha un solo thread</td>
 <td>la fase tardiva non parte mai</td>
 </tr>
@@ -7741,12 +7679,6 @@ nuove della sessione. Dalla 1.13 un periodo senza novità occupa una riga
 sola, quella di «avviata», che dice anche com’è finito il periodo prima:
 quali decoder non hanno trovato niente di nuovo e quanto ci hanno
 messo.</p>
-<blockquote>
-<p><strong>Windows 7 e 8</strong>: Decodium richiede Qt6 e quindi
-Windows 10 o successivo. Su Windows 7 non viene nemmeno lanciato (lo
-dice una riga del registro, una volta sola) e la fase tardiva continua
-con beta8 e MSHV.</p>
-</blockquote>
 <h3 id="un-aiuto-in-piu-per-i-pc-lenti"><a name="un-aiuto-in-piu-per-i-pc-lenti"></a><span
 class="header-section-number">15.2.7</span> Un aiuto in più per i PC
 lenti</h3>
@@ -7911,19 +7843,16 @@ serie</strong>.</p>
 <h3 id="come-funziona-2"><a name="come-funziona-2"></a><span
 class="header-section-number">15.5.3</span> Come funziona</h3>
 <ul>
-<li><strong>FT8</strong>: solo con il decoder multithread e solo nella
-decodifica finale. Dopo che BP, OSD e superldpc hanno fallito, riprova
-con superldpc a un’impostazione più sensibile e usa il risultato solo se
-nessun altro decoder ha trovato quel segnale. Con il decoder FT8 a un
-thread la voce non fa niente.</li>
+<li><strong>FT8</strong>: dalla 1.14 non fa niente (usava superldpc di
+Decodium, che è stato tolto).</li>
 <li><strong>FT4</strong>: fa un giro in più, con la terza passata OSD
 anche lontano dalla tua frequenza RX (vicino alla frequenza RX quella
 passata c’è già).</li>
 <li>Le sue righe escono con <strong>«?»</strong> e in grigio: sono
 decodifiche meno sicure, da controllare prima di rispondere.</li>
 </ul>
-<p>Nelle prove: FT8 3 righe in più su 50 periodi, nessuna persa, CPU
-circa +4%; FT4 qualche riga in più ogni mille, ma CPU circa +45%.</p>
+<p>Nelle prove: FT4 qualche riga in più ogni mille, ma CPU circa
++45%.</p>
 <h3 id="quando-si-sospende-da-solo"><a name="quando-si-sospende-da-solo"></a><span
 class="header-section-number">15.5.4</span> Quando si sospende da
 solo</h3>
@@ -11266,7 +11195,62 @@ media si cancella da sola dopo la decodifica, si cancella solo quella
 del segnale letto: gli altri chiamanti tengono la loro. - Come tutto il
 Q65 di NBMODES, è da provare in aria: scrivi com’è andata a
 ic8tem@gmail.com.</p>
-<h2 id="finestra-eme"><a name="finestra-eme"></a><span class="header-section-number">23.5</span>
+<h2 id="q65-metrica-di-bessel-segnali-stretti"><a name="q65-metrica-di-bessel-segnali-stretti"></a><span
+class="header-section-number">23.5</span> Q65, metrica di Bessel
+(segnali stretti)</h2>
+<p>È un secondo modo di leggere i toni del Q65 (voce 716), acceso di
+serie. Il decoder di solito parte dall’idea che il segnale sia un po’
+allargato dall’effetto Doppler. La metrica di Bessel suppone invece un
+tono stretto e fermo: la si prova per prima, e se non basta si continua
+come sempre.</p>
+<p><strong>Come si spegne.</strong> Togli la spunta a <strong>Decodifica
+› Q65, metrica di Bessel (segnali stretti)</strong>, in fondo al menu.
+Vale dalla decodifica dopo, solo in Q65, e la scelta resta salvata.</p>
+<p><strong>Cosa si vede.</strong> Le righe lette così portano
+<strong>(B)</strong> dopo la sigla, per esempio <code>q0 (B)</code>.
+Vuol dire «letta con la metrica di Bessel»: un segnale forte l’avrebbe
+letto anche il metodo normale.</p>
+<p><strong>Quando serve.</strong> Segnali deboli e stretti, di stazioni
+che non hai messo come DX. Prove con segnali simulati, 200 periodi per
+riga, senza nominativi:</p>
+<table>
+<thead>
+<tr>
+<th>Segnale</th>
+<th>Letti di solito</th>
+<th>Con la metrica di Bessel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>60A, −27 dB</td>
+<td>126</td>
+<td>188</td>
+</tr>
+<tr>
+<td>60A, −28 dB</td>
+<td>20</td>
+<td>87</td>
+</tr>
+<tr>
+<td>30A, −25 dB</td>
+<td>46</td>
+<td>85</td>
+</tr>
+<tr>
+<td>60B con 5 Hz di allargamento Doppler, −25 dB</td>
+<td>167</td>
+<td>169</td>
+</tr>
+</tbody>
+</table>
+<p>Con il DX già impostato non cambia quasi niente: lì lavora la ricerca
+con i nominativi (q3), che resta quella di prima. Le finestre strette di
+«Q65, FTOL multiplo» non usano questa metrica.</p>
+<p><strong>Quanto costa.</strong> Circa un secondo di calcolo in più per
+periodo quando non si decodifica niente, di più su un PC lento: se lì le
+decodifiche arrivano tardi, spegnila.</p>
+<h2 id="finestra-eme"><a name="finestra-eme"></a><span class="header-section-number">23.6</span>
 Finestra EME</h2>
 <p><strong>Accessori › EME › Finestra EME…</strong> (dai 50 MHz in su;
 in HF dice «L’EME è per i 50 MHz e oltre»). Il titolo è «EME – finestra
@@ -11290,7 +11274,7 @@ finestra <strong>Accessori › EME › Dati Astronomici</strong>.</li>
 </ul>
 <p>Gli spot arrivano dal DX cluster: collegalo prima (vedi «DX cluster»
 più avanti), altrimenti la tabella resta vuota.</p>
-<h2 id="chat-eme"><a name="chat-eme"></a><span class="header-section-number">23.6</span> Chat
+<h2 id="chat-eme"><a name="chat-eme"></a><span class="header-section-number">23.7</span> Chat
 EME</h2>
 <p><strong>Accessori › EME › Apri la chat EME (emechat.com)</strong>
 apre nel browser Edge la pagina di emechat.com della banda su cui sei
@@ -11301,14 +11285,14 @@ Ripara Edge / WebView2…</strong>: reinstalla il runtime WebView2 e
 controlla Edge. Chiede i diritti di amministratore e gira in una
 finestra a parte.</p>
 <h2 id="temperature-di-rumore"><a name="temperature-di-rumore"></a><span
-class="header-section-number">23.7</span> Temperature di rumore</h2>
+class="header-section-number">23.8</span> Temperature di rumore</h2>
 <p><strong>Accessori › EME › Temperature di rumore EME…</strong>: la
 temperatura di rumore del sistema (Trx, in kelvin) per banda. Di serie
 80 K, come in WSJT-X e MSHV (60 K sui 70 cm, 40 K sui 23 cm). Alzala
 sulle bande più alte per avere un Dgrd più preciso nella finestra Dati
 Astronomici.</p>
 <h2 id="log-per-il-contest-arrl-eme"><a name="log-per-il-contest-arrl-eme"></a><span
-class="header-section-number">23.8</span> Log per il contest ARRL
+class="header-section-number">23.9</span> Log per il contest ARRL
 EME</h2>
 <p><strong>File › Log ▸ Esporta il log Cabrillo ARRL EME …</strong>
 prepara il Cabrillo del contest: unisce più log ADIF (un QSO presente
@@ -14079,11 +14063,6 @@ class="header-section-number">28.10.3</span> Cosa si vede</h3>
 <td>il decoder SD (di MSHV)</td>
 </tr>
 <tr>
-<td>superldpc</td>
-<td>l’LDPC di Decodium, quando BP e OSD non bastano; qui sono contate
-anche le righe del Motore sensibile («?»)</td>
-</tr>
-<tr>
 <td>BP+OSD</td>
 <td>l’LDPC normale del multithread (di JTDX)</td>
 </tr>
@@ -14602,11 +14581,6 @@ superano il 30 % della RAM o della CPU del PC in media per un minuto,
 nel registro compare la riga <code>RISORSE ALLARME</code> (nella Vista
 JTDX anche un avviso nella barra di stato).</li>
 </ol>
-<blockquote>
-<p><strong>Windows 7.</strong> Il terzo decoder della fase tardiva
-(Decodium) richiede Windows 10 o successivi: su Windows 7 la fase
-tardiva lavora con beta8 e MSHV. Non è un guasto.</p>
-</blockquote>
 <h2 id="la-tx-non-parte-o-si-ferma-da-sola"><a name="la-tx-non-parte-o-si-ferma-da-sola"></a><span
 class="header-section-number">29.8</span> La TX non parte o si ferma da
 sola</h2>
@@ -15211,12 +15185,12 @@ finisce con «Metodo di MadModem di IZ6NNH»</td>
 </tr>
 <tr>
 <td><strong>«(L)»</strong> nella colonna delle annotazioni AP</td>
-<td>fase tardiva FT8/FT4 (tre fonti: beta8, MSHV, Decodium)</td>
+<td>fase tardiva FT8/FT4 (due fonti: beta8 e MSHV)</td>
 </tr>
 <tr>
 <td><strong>«?»</strong> in grigio</td>
-<td>Motore sensibile (sperimentale): in FT8 usa superldpc di Decodium
-con parametri più spinti, in FT4 fa un giro in più dell’OSD</td>
+<td>Motore sensibile (sperimentale), solo FT4: un giro in più
+dell’OSD</td>
 </tr>
 <tr>
 <td><strong>★</strong></td>
@@ -15248,8 +15222,8 @@ sorgente</h3>
 <code>IC8TEM-Claude (data, …)</code>);</li>
 <li>i file presi da altri hanno in testa una riga «Provenienza: …»,
 oppure c’è un file <code>ORIGINE.txt</code> o <code>LEGGIMI.md</code>
-nella loro cartella (<code>lib/superldpc/ORIGINE.txt</code>,
-<code>lib/ft8var/ORIGINE.txt</code>, <code>mshv/LEGGIMI.md</code>);</li>
+nella loro cartella (<code>lib/ft8var/ORIGINE.txt</code>,
+<code>mshv/LEGGIMI.md</code>);</li>
 <li>quello che non è segnato viene da WSJT-X 3.3.0-beta8 così
 com’era.</li>
 </ul>
@@ -15320,8 +15294,7 @@ nella finestra Informazioni.</p>
 <td>FT8 (2017), FT4 (2019)</td>
 <td>K9AN, G4WJS, K1JT</td>
 <td>LDPC(174,91) con CRC-14, progettato per FT8/FT4</td>
-<td>BP + OSD di WSJT-X (con la preelaborazione di Wu e Hadjicostis); in
-più superldpc di IU8LMC</td>
+<td>BP + OSD di WSJT-X (con la preelaborazione di Wu e Hadjicostis)</td>
 </tr>
 <tr>
 <td>JT65 (2003)</td>
@@ -15432,7 +15405,7 @@ aperti»).</p>
 <h2 id="decoder-e-ldpc"><a name="decoder-e-ldpc"></a><span class="header-section-number">31.4</span>
 Decoder e LDPC</h2>
 <p>Questa è la parte più delicata: qui lavorano insieme codice di
-WSJT-X, di JTDX, di MSHV, di Decodium e di MadModem.</p>
+WSJT-X, di JTDX, di MSHV e di MadModem.</p>
 <h3 id="il-codice-ldpc17491-di-ft8-e-ft4"><a name="il-codice-ldpc17491-di-ft8-e-ft4"></a><span
 class="header-section-number">31.4.1</span> Il codice LDPC(174,91) di
 FT8 e FT4</h3>
@@ -15471,80 +15444,18 @@ multithread</strong>, acceso di serie). Dentro c’è anche il decoder «SD»
 sempre acceso. Anche la voce <strong>«Filtro false decodifiche»</strong>
 dello stesso pulsante usa le regole di JTDX.</p>
 <p><strong>Aggiunte di IC8TEM:</strong> <code>nbm_apchk.f90</code>
-(controllo di coerenza delle decodifiche AP) e l’innesto di superldpc in
-<code>ft8bvar.f90</code> e <code>ft8_decodevar.f90</code>.</p>
-<h3 id="superldpc-decodium-4.0-core-shannon"><a name="superldpc-decodium-4.0-core-shannon"></a><span
-class="header-section-number">31.4.3</span> superldpc (Decodium 4.0 Core
-Shannon)</h3>
-<p><strong>Autori:</strong> il decoder è di <strong>Martino Merola
-IU8LMC</strong> (scritto da zero dal 28/08/2026 col nome «fastldpc»,
-rinominato superldpc il 17/09; versione SSE2 il 25/11). Le parti per la
-CPU sono di <strong>Salvatore Raccampo 9H1SR</strong>, che cura Decodium
-insieme a IU8LMC: l’unità AVX2 separata con ricaduta sul decoder
-generico e la versione NEON per ARM64 (Decodium 1.0.599), e la
-correzione del crash sulle CPU senza AVX2 (1.0.638 e 1.0.1009). La
-ricerca «a coppie» segue l’idea di <code>osd174_91</code> di WSJT-X
-(K9AN, G4WJS, K1JT). <strong>Licenza:</strong> GPL-3.0 (verificata sul
-repository il 10/12). <strong>Indirizzo:</strong> <a
-href="https://github.com/iu8lmc/Decodium-4.0-Core-Shannon"
-class="uri">https://github.com/iu8lmc/Decodium-4.0-Core-Shannon</a>
-(articolo «fastldpc» di IU8LMC su ft2.it).</p>
-<p><strong>Che cosa è stato preso:</strong> <strong>codice
-copiato</strong> dalla cartella <code>Detector/superldpc</code> (commit
-94c6f44), senza modifiche, con solo due righe di provenienza in testa
-(<code>lib/superldpc/</code>). <code>ldpc_tables.cpp</code> è estratto
-da Decodium. Le tabelle sono state controllate bit per bit su ft8_lib
-(vedi sotto).</p>
-<p><strong>Che cosa ha scritto IC8TEM:</strong>
-<code>nbm_sldpc.cpp</code>: sceglie da solo AVX2 o SSE2 secondo la CPU,
-innesta superldpc nel decoder multithread e controlla la coerenza delle
-decodifiche AP.</p>
-<p><strong>Dove si vede:</strong> pannello <strong>«Altro…»</strong> del
-blocco di ascolto, riga <strong>«superldpc + OSD (Decodium)»</strong>,
-sempre accesa. Non c’è niente da regolare.</p>
-<blockquote>
-<p><strong>PC vecchi.</strong> Sulle CPU senza AVX2 (per esempio un Core
-2, o un Core i3/i5/i7 fino alla terza generazione, come Ivy Bridge)
-NBMODES usa da solo la versione SSE2 di superldpc. La correzione di
-9H1SR evita il crash che queste CPU avevano con le prime versioni.
-superldpc c’è solo nelle versioni a 64 bit per PC x86: nella versione
-per Windows a 32 bit e sui Mac con processore ARM resta il decoder di
-WSJT-X (la versione NEON di 9H1SR è nei file copiati, ma NBMODES non la
-usa).</p>
-</blockquote>
-<blockquote>
-<p><strong>Nota sugli strumenti AI.</strong> Nel suo articolo IU8LMC
-dichiara di aver usato strumenti AI; nella storia di Decodium molti
-commit portano la firma di Claude (Anthropic). È uno strumento usato
-dall’autore, non un autore: il codice e le scelte sono di IU8LMC.</p>
-</blockquote>
-<h3 id="il-programma-jt9-di-decodium-nella-fase-tardiva"><a name="il-programma-jt9-di-decodium-nella-fase-tardiva"></a><span
-class="header-section-number">31.4.4</span> Il programma jt9 di Decodium
-nella fase tardiva</h3>
-<p><strong>Autori:</strong> Martino Merola IU8LMC e Salvatore Raccampo
-9H1SR. <strong>Licenza:</strong> GPL-3.0.</p>
-<p><strong>Che cosa è stato preso:</strong> il programma
-<code>jt9</code> di Decodium (commit 94c6f44), compilato a parte con Qt6
-dal sistema di compilazione di GitHub, con una piccola modifica per
-compilarlo (<code>tools/decodium-jt9-patch.py</code>). Non è nel
-sorgente: è installato nella cartella <code>decodium</code> come
-<code>nbmodes-decodium.exe</code> e gira come <strong>processo
-separato</strong>.</p>
-<p><strong>Dove si vede:</strong> <strong>Decodifica › Fase tardiva
-FT8/FT4 (3ª decodifica: beta8, MSHV, Decodium)</strong>. Le righe
-trovate così hanno «(L)».</p>
-<p><strong>Quando lavora:</strong> è la fonte che impegna di più il
-processore. Parte quando il decoder principale ha trovato almeno 10
-righe; con la banda tranquilla parte in un periodo su quattro. Con un
-QSO in corso, la trasmissione abilitata o un nominativo nella casella DX
-parte sempre.</p>
-<blockquote>
-<p><strong>Windows 7.</strong> Il <code>jt9</code> di Decodium è fatto
-con Qt6 e vuole <strong>Windows 10 o successivo</strong>. Su Windows 7
-la fase tardiva lavora con le altre due fonti (beta8 e MSHV).</p>
-</blockquote>
+(controllo di coerenza delle decodifiche AP).</p>
+<h3 id="decodium-tolto-da-ft8-e-ft4-dalla-1.14"><a name="decodium-tolto-da-ft8-e-ft4-dalla-1.14"></a><span
+class="header-section-number">31.4.3</span> Decodium: tolto da FT8 e FT4
+dalla 1.14</h3>
+<p>Fino alla 1.13.0 NBMODES usava due parti di Decodium 4.0 Core Shannon
+(Martino Merola IU8LMC e Salvatore Raccampo 9H1SR, GPL-3.0): il decoder
+superldpc dentro il decoder FT8 multithread e il programma
+<code>jt9</code> come terza fonte della fase tardiva. Dalla 1.14 non ci
+sono più, per scelta di IC8TEM. Di Decodium restano solo alcune idee,
+vedi «Decodium (idee per l’interfaccia)».</p>
 <h3 id="il-recupero-del-drift-madmodem"><a name="il-recupero-del-drift-madmodem"></a><span
-class="header-section-number">31.4.5</span> Il recupero del drift
+class="header-section-number">31.4.4</span> Il recupero del drift
 (MadModem)</h3>
 <p><strong>Autore:</strong> Lucian-Ioan Papadopol IZ6NNH.
 <strong>Licenza:</strong> GPL-3.0 (verificata il 10/12).
@@ -15569,15 +15480,15 @@ segna le righe recuperate con «d».</p>
 drift più veloci ma chiede un po’ più di tempo dopo ogni periodo. Se il
 PC è lento, scegli ±2 Hz/s (il limite di prima).</p>
 </blockquote>
-<h3 id="ft8_lib"><a name="ft8_lib"></a><span class="header-section-number">31.4.6</span>
+<h3 id="ft8_lib"><a name="ft8_lib"></a><span class="header-section-number">31.4.5</span>
 ft8_lib</h3>
 <p><strong>Autore:</strong> Karlis Goba YL3JG. <strong>Licenza:</strong>
 MIT.</p>
-<p><strong>Che cosa è stato preso:</strong> niente codice. Le tabelle
-LDPC di superldpc sono state <strong>verificate</strong> bit per bit su
-<code>constants.c</code> di ft8_lib.</p>
+<p><strong>Che cosa è stato preso:</strong> niente codice. Fino alla
+1.13.0 <code>constants.c</code> di ft8_lib era servito a controllare le
+tabelle LDPC di superldpc.</p>
 <h3 id="studi-sul-codice-ldpc-fatti-per-nbmodes"><a name="studi-sul-codice-ldpc-fatti-per-nbmodes"></a><span
-class="header-section-number">31.4.7</span> Studi sul codice LDPC fatti
+class="header-section-number">31.4.6</span> Studi sul codice LDPC fatti
 per NBMODES</h3>
 <p>Due studi, tutti e due su banco, senza cambiare niente in aria di
 nascosto:</p>
@@ -15596,18 +15507,17 @@ sono provati numeri diversi per FT8, FT4 e MSK144 su WAV sintetici e
 veri. Risultato: di serie <strong>niente cambia</strong>. Da qui è nato
 il <strong>Motore sensibile (sperimentale)</strong>, spento di serie,
 nel pannello <strong>«Altro…»</strong> del blocco di ascolto. Riprova
-solo ciò che gli altri decoder non hanno trovato: in FT8 con superldpc a
-preset sensibile, in FT4 con un giro in più dell’OSD. Le sue righe
-escono con «?». In FT8 gira solo col decoder multithread. Sui PC lenti
-si spegne da solo quando l’adattamento al PC deve alleggerire il
-decoder, e torna quando il PC ce la fa. Il codice del motore è di
-IC8TEM; superldpc resta di IU8LMC e 9H1SR. <strong>Non preso:</strong>
+solo ciò che gli altri decoder non hanno trovato: in FT4 con un giro in
+più dell’OSD (fino alla 1.13.0 anche in FT8, con superldpc). Le sue
+righe escono con «?». Sui PC lenti si spegne da solo quando
+l’adattamento al PC deve alleggerire il decoder, e torna quando il PC ce
+la fa. Il codice del motore è di IC8TEM. <strong>Non preso:</strong>
 l’OSD su MSK144 (dava righe false sui ping veri), più iterazioni BP
 (nessun guadagno), scale diverse degli LLR (più righe vere, ma anche
 righe false nuove).</li>
 </ol>
 <h3 id="nominativi-composti-studio-su-jtdx-e-mshv"><a name="nominativi-composti-studio-su-jtdx-e-mshv"></a><span
-class="header-section-number">31.4.8</span> Nominativi composti: studio
+class="header-section-number">31.4.7</span> Nominativi composti: studio
 su JTDX e MSHV</h3>
 <p>IC8TEM ha chiesto perché MSHV decodifica nominativi come 6W/IK2HKT,
 7O73T o DL50SANTA e JTDX no. Sono stati letti il sorgente di JTDX
@@ -16100,9 +16010,9 @@ di IC8TEM.</p>
 <h3 id="decodium-idee-per-linterfaccia"><a name="decodium-idee-per-linterfaccia"></a><span
 class="header-section-number">31.8.3</span> Decodium (idee per
 l’interfaccia)</h3>
-<p>Oltre a superldpc, dallo <strong>studio di Decodium</strong> (11/12)
-sono entrate alcune <strong>idee</strong>, riscritte da IC8TEM per Qt 5
-e Windows 7 (<code>widgets/mainwindow_decodium.cpp</code>,
+<p>Dallo <strong>studio di Decodium</strong> (11/12) sono entrate alcune
+<strong>idee</strong>, riscritte da IC8TEM per Qt 5 e Windows 7
+(<code>widgets/mainwindow_decodium.cpp</code>,
 <code>widgets/NbmDecodiumIdeas.hpp</code>):</p>
 <ul>
 <li><strong>Strumenti › Taratura dell’ALC col Tune…</strong> (voce
@@ -16122,13 +16032,12 @@ UDP)…»</strong>, casella della finestra <strong>Impostazioni</strong>
 (non va su Windows 7), la mappa animata su GPU, SSTV e HamDRM, i
 pannelli per FlexRadio, amplificatori e accordatori, l’Auto CQ (QSO
 senza operatore), «Neural Sync / Turbo Feedback» (sono OSD e più
-iterazioni LDPC: NBMODES li ha già con superldpc), la telemetria meteo,
-i comandi TX da remoto.</p>
+iterazioni LDPC: NBMODES ha già l’OSD), la telemetria meteo, i comandi
+TX da remoto.</p>
 <blockquote>
 <p><strong>PC vecchi.</strong> Decodium vuole Qt 6.11 e quindi almeno
-Windows 10. Per questo da Decodium si sono prese solo le idee e il
-decoder superldpc (che è C++ puro), riscrivendo il resto per Qt 5.15:
-così funziona anche su Windows 7 con 4 GB.</p>
+Windows 10. Per questo da Decodium si sono prese solo le idee, riscritte
+per Qt 5.15: così funziona anche su Windows 7 con 4 GB.</p>
 </blockquote>
 <h3 id="sbitx-di-vu3exh-cinque-idee"><a name="sbitx-di-vu3exh-cinque-idee"></a><span
 class="header-section-number">31.8.4</span> sBITX di VU3EXH (cinque
@@ -16386,20 +16295,6 @@ SDR</td>
 <td>GPLv3</td>
 <td>solo idee</td>
 <td>Multi Answer, display dei ping, registro, voci 220-229</td>
-</tr>
-<tr>
-<td>Decodium: superldpc</td>
-<td>IU8LMC (decoder), 9H1SR (parti CPU)</td>
-<td>GPL-3.0</td>
-<td>codice copiato</td>
-<td><code>lib/superldpc/</code></td>
-</tr>
-<tr>
-<td>Decodium: jt9</td>
-<td>IU8LMC, 9H1SR</td>
-<td>GPL-3.0</td>
-<td>programma a parte</td>
-<td>fase tardiva (Windows 10+)</td>
 </tr>
 <tr>
 <td>Decodium (idee)</td>

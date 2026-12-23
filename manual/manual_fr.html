@@ -1299,13 +1299,12 @@ class="header-section-number">8.1</span> FT8 et FT4 en trois temps</h2>
 tout de suite les signaux forts ;</li>
 <li><strong>décodage final</strong> vers 14,7 s, celui qui pilote la
 séquence automatique ;</li>
-<li><strong>phase tardive</strong> (<em>Décodage › Phase tardive FT8/FT4
-(3e décodage : beta8, MSHV, Decodium)</em>) : pendant la période
-suivante, dans un processus séparé, le même audio est relu par le
-décodeur beta8, par MSHV et par Decodium. Les lignes trouvées ainsi
-portent <strong>(L)</strong> dans la colonne des annotations et passent
-par un filtre contre les faux décodages (format, ALLCALL7/CALL3,
-indicatifs entendus dans la dernière heure).</li>
+<li><strong>phase tardive</strong> (<em>Décodage › Phase tardive
+FT8/FT4</em>) : pendant la période suivante, dans un processus séparé,
+le même audio est relu par le décodeur beta8 et par MSHV. Les lignes
+trouvées ainsi portent <strong>(L)</strong> dans la colonne des
+annotations et passent par un filtre contre les faux décodages (format,
+ALLCALL7/CALL3, indicatifs entendus dans la dernière heure).</li>
 </ol>
 <p>La phase tardive est <strong>automatique</strong> : elle se désactive
 si le décodage final arrive en retard ou si le PC est à sa limite, et se
@@ -1316,10 +1315,6 @@ elle a donné environ 4 % de lignes en plus en FT8.</p>
 tardive est une réponse pour vous et arrive <strong>dans les 3
 secondes</strong> du début de la période (1,8 s en FT4), Multi Answer
 répond tout de suite dans cette période.</p>
-<blockquote>
-<p>Sous Windows 7 Decodium ne démarre pas (il faut Qt6) : la phase
-tardive continue avec beta8 et MSHV.</p>
-</blockquote>
 <h2 id="pc-lents-reduction-des-candidats"><a name="pc-lents-reduction-des-candidats"></a><span
 class="header-section-number">8.2</span> PC lents : réduction des
 candidats</h2>
@@ -2207,10 +2202,6 @@ chaque période FT8, d’où vient chaque décodage :</p>
 <td>le décodeur SD du décodeur multithread</td>
 </tr>
 <tr>
-<td>superldpc</td>
-<td>le LDPC de Decodium, quand BP et OSD ne suffisent pas</td>
-</tr>
-<tr>
 <td>BP+OSD</td>
 <td>le LDPC normal du décodeur multithread</td>
 </tr>
@@ -2225,8 +2216,8 @@ chaque période FT8, d’où vient chaque décodage :</p>
 </tbody>
 </table>
 <p>Les passes beta8 n’existent qu’avec le décodeur à un thread ; SD,
-superldpc, BP+OSD et FT8S seulement avec le multithread. Les totaux sont
-en bas de la fenêtre. Les mêmes données vont dans le fichier
+BP+OSD et FT8S seulement avec le multithread. Les totaux sont en bas de
+la fenêtre. Les mêmes données vont dans le fichier
 <strong>NBMODES-decoder-benchmark.csv</strong> (à côté de ALL.TXT, il
 s’ouvre avec Excel ou LibreOffice) et dans le journal détaillé (lignes
 <code>BENCHMARK DECODER</code>). Les décodages de la phase tardive ne
@@ -2365,8 +2356,6 @@ d’<strong>IC8TEM</strong>, basé sur :</p>
 traductions) ;</li>
 <li><strong>MSHV</strong> de LZ2HV (Multi Answer, modes meteor scatter,
 décodeurs FT8/FT4) ;</li>
-<li><strong>Decodium</strong> (troisième décodeur de la phase tardive)
-;</li>
 <li><strong>WSJT-Z</strong> et ses dérivés (Chasse WP+) ;</li>
 <li><strong>VU2CPL</strong> (idées pour la base commune) ;</li>
 <li><strong>MadModem</strong> d’IZ6NNH (récupération de la dérive).</li>

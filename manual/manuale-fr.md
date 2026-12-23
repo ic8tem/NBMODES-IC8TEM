@@ -342,13 +342,11 @@ NBMODES décode chaque période FT8 à trois moments :
 
 1. **décodages anticipés** vers 11,8 et 13,5 s, pour voir tout de suite les signaux forts ;
 2. **décodage final** vers 14,7 s, celui qui pilote la séquence automatique ;
-3. **phase tardive** (*Décodage › Phase tardive FT8/FT4 (3e décodage : beta8, MSHV, Decodium)*) : pendant la période suivante, dans un processus séparé, le même audio est relu par le décodeur beta8, par MSHV et par Decodium. Les lignes trouvées ainsi portent **(L)** dans la colonne des annotations et passent par un filtre contre les faux décodages (format, ALLCALL7/CALL3, indicatifs entendus dans la dernière heure).
+3. **phase tardive** (*Décodage › Phase tardive FT8/FT4*) : pendant la période suivante, dans un processus séparé, le même audio est relu par le décodeur beta8 et par MSHV. Les lignes trouvées ainsi portent **(L)** dans la colonne des annotations et passent par un filtre contre les faux décodages (format, ALLCALL7/CALL3, indicatifs entendus dans la dernière heure).
 
 La phase tardive est **automatique** : elle se désactive si le décodage final arrive en retard ou si le PC est à sa limite, et se réactive quand tout revient à l'heure. Les lignes `FASE TARDIVA` du journal disent ce qu'elle a fait. En test elle a donné environ 4 % de lignes en plus en FT8.
 
 Les lignes tardives se cliquent comme les autres. Si une ligne tardive est une réponse pour vous et arrive **dans les 3 secondes** du début de la période (1,8 s en FT4), Multi Answer répond tout de suite dans cette période.
-
-> Sous Windows 7 Decodium ne démarre pas (il faut Qt6) : la phase tardive continue avec beta8 et MSHV.
 
 ## PC lents : réduction des candidats
 
@@ -703,12 +701,11 @@ Depuis la 1.11.0 NBMODES surveille sa propre fenêtre. S'il reste figé pendant 
 | Total | toutes les lignes de la période |
 | b8 passe 1, 2, 3 et total b8 | les trois passes du décodeur FT8 de WSJT-X 3.3.0-beta8 |
 | SD | le décodeur SD du décodeur multithread |
-| superldpc | le LDPC de Decodium, quand BP et OSD ne suffisent pas |
 | BP+OSD | le LDPC normal du décodeur multithread |
 | FT8S | le décodeur FT8S du décodeur multithread |
 | Autres | récupération de la dérive, NB2, a7, a8 |
 
-Les passes beta8 n'existent qu'avec le décodeur à un thread ; SD, superldpc, BP+OSD et FT8S seulement avec le multithread. Les totaux sont en bas de la fenêtre. Les mêmes données vont dans le fichier **NBMODES-decoder-benchmark.csv** (à côté de ALL.TXT, il s'ouvre avec Excel ou LibreOffice) et dans le journal détaillé (lignes `BENCHMARK DECODER`). Les décodages de la phase tardive ne sont pas comptés ici : ils ont leurs propres lignes `FASE TARDIVA`.
+Les passes beta8 n'existent qu'avec le décodeur à un thread ; SD, BP+OSD et FT8S seulement avec le multithread. Les totaux sont en bas de la fenêtre. Les mêmes données vont dans le fichier **NBMODES-decoder-benchmark.csv** (à côté de ALL.TXT, il s'ouvre avec Excel ou LibreOffice) et dans le journal détaillé (lignes `BENCHMARK DECODER`). Les décodages de la phase tardive ne sont pas comptés ici : ils ont leurs propres lignes `FASE TARDIVA`.
 
 ## JTDX en parallèle
 
@@ -751,7 +748,6 @@ NBMODES-IC8TEM est un logiciel libre (GPL-3.0) d'**IC8TEM**, basé sur :
 - **WSJT-X** de K1JT, K9AN, G4WJS et l'équipe WSJT ;
 - **JTDX** (couleurs, filtres, séquence automatique, traductions) ;
 - **MSHV** de LZ2HV (Multi Answer, modes meteor scatter, décodeurs FT8/FT4) ;
-- **Decodium** (troisième décodeur de la phase tardive) ;
 - **WSJT-Z** et ses dérivés (Chasse WP+) ;
 - **VU2CPL** (idées pour la base commune) ;
 - **MadModem** d'IZ6NNH (récupération de la dérive).

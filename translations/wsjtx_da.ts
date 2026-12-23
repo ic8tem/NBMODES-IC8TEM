@@ -10668,11 +10668,6 @@ RR73-meddelelser bør kun bruges, når du er rimeligt sikker på, at der ikke bl
         <translation>Indstillinger for Multi Answer…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4334"/>
-        <source>FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)</source>
-        <translation>FT8/FT4 sen fase (3. dekodning: beta8, MSHV, Decodium)</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
         <source>After the final decode, the same audio is decoded again during the next period by a separate decoder; new lines arrive marked L (late), only after the anti-false filter, and never start the auto-sequence. Skipped automatically when the PC has no spare time.</source>
         <translation>Efter den endelige dekodning dekodes den samme lyd igen i den næste periode af en separat dekoder; nye linjer kommer markeret med L (sen), først efter filteret mod falske dekodninger, og starter aldrig auto-sekvensen. Springes automatisk over, når pc&apos;en ikke har tid til overs.</translation>

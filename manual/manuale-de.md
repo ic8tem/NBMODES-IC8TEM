@@ -342,13 +342,11 @@ NBMODES dekodiert jede FT8-Periode zu drei Zeitpunkten:
 
 1. **frühe Dekodierungen** bei etwa 11,8 und 13,5 s, um starke Signale sofort zu sehen;
 2. **Enddekodierung** bei etwa 14,7 s, die die Auto-Sequenz steuert;
-3. **späte Phase** (*Dekodieren › Späte Phase FT8/FT4 (3. Dekodierung: beta8, MSHV, Decodium)*): Während der nächsten Periode liest ein getrennter Prozess dasselbe Audio erneut mit dem beta8-Decoder, mit MSHV und mit Decodium. So gefundene Zeilen haben **(L)** in der Anmerkungsspalte und laufen durch einen Filter gegen Falschdekodierungen (Format, ALLCALL7/CALL3, in der letzten Stunde gehörte Rufzeichen).
+3. **späte Phase** (*Dekodieren › Späte Phase FT8/FT4*): Während der nächsten Periode liest ein getrennter Prozess dasselbe Audio erneut mit dem beta8-Decoder und mit MSHV. So gefundene Zeilen haben **(L)** in der Anmerkungsspalte und laufen durch einen Filter gegen Falschdekodierungen (Format, ALLCALL7/CALL3, in der letzten Stunde gehörte Rufzeichen).
 
 Die späte Phase ist **automatisch**: Sie schaltet sich ab, wenn die Enddekodierung spät kommt oder der PC am Limit ist, und wieder ein, wenn alles rechtzeitig ist. Die Zeilen `FASE TARDIVA` im Protokoll zeigen, was sie getan hat. In Tests brachte sie in FT8 etwa 4 % mehr Zeilen.
 
 Späte Zeilen lassen sich wie die anderen anklicken. Ist eine späte Zeile eine Antwort an dich und kommt sie **innerhalb von 3 Sekunden** nach Periodenbeginn (1,8 s in FT4), antwortet Multi Answer sofort in dieser Periode.
-
-> Unter Windows 7 startet Decodium nicht (es braucht Qt6): Die späte Phase läuft mit beta8 und MSHV weiter.
 
 ## Langsame PCs: Ausdünnen der Kandidaten
 
@@ -707,12 +705,11 @@ Seit 1.11.0 überwacht NBMODES sein eigenes Fenster. Bleibt es **60 Sekunden** l
 | Gesamt | alle Zeilen der Periode |
 | b8 Durchlauf 1, 2, 3 und b8 gesamt | die drei Durchläufe des FT8-Decoders von WSJT-X 3.3.0-beta8 |
 | SD | der SD-Decoder des Multithread-Decoders |
-| superldpc | das LDPC von Decodium, wenn BP und OSD nicht reichen |
 | BP+OSD | das normale LDPC des Multithread-Decoders |
 | FT8S | der FT8S-Decoder des Multithread-Decoders |
 | Andere | Drift-Korrektur, NB2, a7, a8 |
 
-Die beta8-Durchläufe gibt es nur mit dem Decoder mit einem Thread; SD, superldpc, BP+OSD und FT8S nur mit dem Multithread-Decoder. Unten im Fenster stehen die Summen. Dieselben Daten gehen in die Datei **NBMODES-decoder-benchmark.csv** (neben ALL.TXT, mit Excel oder LibreOffice zu öffnen) und ins ausführliche Protokoll (Zeilen `BENCHMARK DECODER`). Dekodierungen der späten Phase werden hier nicht gezählt: Sie haben eigene Zeilen `FASE TARDIVA`.
+Die beta8-Durchläufe gibt es nur mit dem Decoder mit einem Thread; SD, BP+OSD und FT8S nur mit dem Multithread-Decoder. Unten im Fenster stehen die Summen. Dieselben Daten gehen in die Datei **NBMODES-decoder-benchmark.csv** (neben ALL.TXT, mit Excel oder LibreOffice zu öffnen) und ins ausführliche Protokoll (Zeilen `BENCHMARK DECODER`). Dekodierungen der späten Phase werden hier nicht gezählt: Sie haben eigene Zeilen `FASE TARDIVA`.
 
 ## JTDX parallel
 
@@ -755,7 +752,6 @@ NBMODES-IC8TEM ist freie Software (GPL-3.0) von **IC8TEM**, basierend auf:
 - **WSJT-X** von K1JT, K9AN, G4WJS und dem WSJT-Team;
 - **JTDX** (Farben, Filter, Auto-Sequenz, Übersetzungen);
 - **MSHV** von LZ2HV (Multi Answer, Meteorscatter-Modi, FT8/FT4-Decoder);
-- **Decodium** (dritter Decoder der späten Phase);
 - **WSJT-Z** und seinen Forks (Jagd W&P+);
 - **VU2CPL** (Ideen für die gemeinsame Basis);
 - **MadModem** von IZ6NNH (Drift-Korrektur).

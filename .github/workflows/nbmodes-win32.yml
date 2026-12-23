@@ -5,7 +5,7 @@
 #   - NBMODES-IC8TEM-<ver>-windows-x86-setup.exe   installatore NSIS (stesso modello del 64 bit)
 # Due lavori: «mxe» compila MXE solo se non e' gia' nella cache (la prima volta 3-5 ore), «win32» compila Hamlib e
 # NBMODES. OmniRig: dumpcpp e' un programma Windows e non gira qui, si usano i sorgenti gia' generati in
-# packaging/win32/omnirig (NBM_OMNIRIG_PREGEN_DIR). Superldpc (AVX2) resta solo a 64 bit; -msse2 -mfpmath=sse sono
+# packaging/win32/omnirig (NBM_OMNIRIG_PREGEN_DIR). -msse2 -mfpmath=sse sono
 # messi da CMakeLists.txt per MinGW a 32 bit. Parte col push sul ramo win32-pacchetti oppure a mano.
 # NON PROVATO: scritto l'11/12 senza poter lanciare la run.
 # IC8TEM-Claude (11/12, revisione della voce 290): MXE fissato a un commit (mxe_ref), compilato in due passi con

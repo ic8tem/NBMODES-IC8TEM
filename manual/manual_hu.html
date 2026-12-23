@@ -1263,13 +1263,12 @@ class="header-section-number">8.1</span> FT8 és FT4 három lépésben</h2>
 erős jelek azonnal látszódjanak;</li>
 <li><strong>végső dekódolás</strong> kb. 14,7 s-nál, ez vezérli az
 automatikus sorrendet;</li>
-<li><strong>késői fázis</strong> (<em>Dekódolás › FT8/FT4 késői fázis
-(3. dekódolás: beta8, MSHV, Decodium)</em>): a következő periódus alatt,
-külön folyamatban, ugyanazt a hangot újra beolvassa a beta8 dekóder, az
-MSHV és a Decodium. Az így talált sorok megjegyzés oszlopában
-<strong>(L)</strong> áll, és átmennek egy téves dekódolások elleni
-szűrőn (formátum, ALLCALL7/CALL3, az utolsó órában hallott
-hívójelek).</li>
+<li><strong>késői fázis</strong> (<em>Dekódolás › FT8/FT4 késői
+fázis</em>): a következő periódus alatt, külön folyamatban, ugyanazt a
+hangot újra beolvassa a beta8 dekóder és az MSHV. Az így talált sorok
+megjegyzés oszlopában <strong>(L)</strong> áll, és átmennek egy téves
+dekódolások elleni szűrőn (formátum, ALLCALL7/CALL3, az utolsó órában
+hallott hívójelek).</li>
 </ol>
 <p>A késői fázis <strong>automatikus</strong>: magától kikapcsol, ha a
 végső dekódolás késve érkezik, vagy a PC a határán van, és újra
@@ -1280,10 +1279,6 @@ FT8-ban kb. 4%-kal több sort adott.</p>
 késői sor neked szóló válasz, és a periódus kezdetétől számított
 <strong>3 másodpercen belül</strong> érkezik (FT4-ben 1,8 s), a Multi
 Answer azonnal válaszol ebben a periódusban.</p>
-<blockquote>
-<p>Windows 7-en a Decodium nem indul el (Qt6 kell neki): a késői fázis a
-beta8-cal és az MSHV-vel folytatódik.</p>
-</blockquote>
 <h2 id="lassu-pc-k-a-jeloltlista-ritkitasa"><a name="lassu-pc-k-a-jeloltlista-ritkitasa"></a><span
 class="header-section-number">8.2</span> Lassú PC-k: a jelöltlista
 ritkítása</h2>
@@ -2155,10 +2150,6 @@ FT8 periódusra megmutatja, honnan származik az egyes dekódolás:</p>
 <td>a többszálú dekóder SD dekódere</td>
 </tr>
 <tr>
-<td>superldpc</td>
-<td>a Decodium LDPC-je, amikor a BP és az OSD nem elég</td>
-</tr>
-<tr>
 <td>BP+OSD</td>
 <td>a többszálú dekóder szokásos LDPC-je</td>
 </tr>
@@ -2172,14 +2163,13 @@ FT8 periódusra megmutatja, honnan származik az egyes dekódolás:</p>
 </tr>
 </tbody>
 </table>
-<p>A beta8 menetek csak az egyszálú dekóderrel léteznek; az SD, a
-superldpc, a BP+OSD és az FT8S csak a többszálúval. Az összesítések az
-ablak alján vannak. Ugyanezek az adatok a
-<strong>NBMODES-decoder-benchmark.csv</strong> fájlba (az ALL.TXT
-mellett, Excellel vagy LibreOffice-szal nyitható) és a részletes naplóba
-(<code>BENCHMARK DECODER</code> sorok) is kerülnek. A késői fázis
-dekódolásait itt nem számolja: azoknak saját <code>FASE TARDIVA</code>
-soraik vannak.</p>
+<p>A beta8 menetek csak az egyszálú dekóderrel léteznek; az SD, a BP+OSD
+és az FT8S csak a többszálúval. Az összesítések az ablak alján vannak.
+Ugyanezek az adatok a <strong>NBMODES-decoder-benchmark.csv</strong>
+fájlba (az ALL.TXT mellett, Excellel vagy LibreOffice-szal nyitható) és
+a részletes naplóba (<code>BENCHMARK DECODER</code> sorok) is kerülnek.
+A késői fázis dekódolásait itt nem számolja: azoknak saját
+<code>FASE TARDIVA</code> soraik vannak.</p>
 <h2 id="jtdx-parhuzamosan"><a name="jtdx-parhuzamosan"></a><span
 class="header-section-number">20.8</span> JTDX párhuzamosan</h2>
 <p><strong>Eszközök › Tesztek és összehasonlítások › JTDX párhuzamosan
@@ -2312,7 +2302,6 @@ programja;</li>
 fordítások);</li>
 <li>LZ2HV <strong>MSHV</strong> programja (Multi Answer, meteorszórásos
 üzemmódok, FT8/FT4 dekóderek);</li>
-<li><strong>Decodium</strong> (a késői fázis harmadik dekódere);</li>
 <li><strong>WSJT-Z</strong> és elágazásai (Vadászat WP+);</li>
 <li><strong>VU2CPL</strong> (ötletek a közös alaphoz);</li>
 <li>IZ6NNH <strong>MadModem</strong> módszere

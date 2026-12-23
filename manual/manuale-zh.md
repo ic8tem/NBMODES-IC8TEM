@@ -340,13 +340,11 @@ NBMODES 在三个时刻解码每个 FT8 周期:
 
 1. 约 11.8 秒和 13.5 秒的**早期解码**,让强信号立即显示;
 2. 约 14.7 秒的**最终解码**,由它驱动自动序列;
-3. **迟到阶段**(*解码 › FT8/FT4 迟到阶段(第3次解码:beta8、MSHV、Decodium)*):在下一个周期内,在单独的进程中,由 beta8 解码器、MSHV 和 Decodium 重新读取同一段音频。这样找到的行在注释栏中带有 **(L)**,并要经过防误解码过滤器(格式、ALLCALL7/CALL3、最近一小时听到的呼号)。
+3. **迟到阶段**(*解码 › FT8/FT4 迟到阶段*):在下一个周期内,在单独的进程中,由 beta8 解码器和 MSHV 重新读取同一段音频。这样找到的行在注释栏中带有 **(L)**,并要经过防误解码过滤器(格式、ALLCALL7/CALL3、最近一小时听到的呼号)。
 
 迟到阶段是**自动的**:如果最终解码来得晚或电脑已到极限,它会自行关闭;恢复及时后再自动打开。日志中的 `FASE TARDIVA` 行说明它做了什么。测试中它在 FT8 中多得到约 4% 的行。
 
 迟到的行和其他行一样可以点击。如果迟到的行是给您的应答,并且在周期开始后 **3 秒内**到达(FT4 为 1.8 秒),Multi Answer 会在本周期立即应答。
-
-> 在 Windows 7 上 Decodium 无法启动(需要 Qt6):迟到阶段继续使用 beta8 和 MSHV。
 
 ## 慢速电脑:候选列表精简
 
@@ -701,12 +699,11 @@ NBMODES 可以从同一路 I/Q 数据流中**同时收听两个频率**(例如 1
 | 合计 | 本周期的全部行 |
 | b8 第 1、2、3 遍和 b8 合计 | WSJT-X 3.3.0-beta8 FT8 解码器的三遍解码 |
 | SD | 多线程解码器中的 SD 解码器 |
-| superldpc | BP 和 OSD 不够时使用的 Decodium LDPC |
 | BP+OSD | 多线程解码器的常规 LDPC |
 | FT8S | 多线程解码器中的 FT8S 解码器 |
 | 其他 | 漂移恢复、NB2、a7、a8 |
 
-beta8 的各遍只出现在单线程解码器中;SD、superldpc、BP+OSD 和 FT8S 只出现在多线程解码器中。合计显示在窗口底部。同样的数据会写入 **NBMODES-decoder-benchmark.csv** 文件(在 ALL.TXT 旁边,可用 Excel 或 LibreOffice 打开)和详细日志(`BENCHMARK DECODER` 行)。迟到阶段的解码不计入此处:它们有自己的 `FASE TARDIVA` 行。
+beta8 的各遍只出现在单线程解码器中;SD、BP+OSD 和 FT8S 只出现在多线程解码器中。合计显示在窗口底部。同样的数据会写入 **NBMODES-decoder-benchmark.csv** 文件(在 ALL.TXT 旁边,可用 Excel 或 LibreOffice 打开)和详细日志(`BENCHMARK DECODER` 行)。迟到阶段的解码不计入此处:它们有自己的 `FASE TARDIVA` 行。
 
 ## 并行运行 JTDX
 
@@ -749,7 +746,6 @@ NBMODES-IC8TEM 是 **IC8TEM** 编写的自由软件(GPL-3.0),基于:
 - K1JT、K9AN、G4WJS 和 WSJT 团队的 **WSJT-X**;
 - **JTDX**(颜色、过滤器、自动序列、翻译);
 - LZ2HV 的 **MSHV**(Multi Answer、流星散射模式、FT8/FT4 解码器);
-- **Decodium**(迟到阶段的第三个解码器);
 - **WSJT-Z** 及其分支(猎取 WP+);
 - **VU2CPL**(共同基础的构想);
 - IZ6NNH 的 **MadModem**(漂移恢复)。

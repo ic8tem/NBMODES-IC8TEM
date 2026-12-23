@@ -1201,13 +1201,12 @@ class="header-section-number">8.1</span> FT8 og FT4 i tre trin</h2>
 at se stærke signaler med det samme;</li>
 <li><strong>endelig dekodning</strong> ved cirka 14,7 s, den der styrer
 den automatiske sekvens;</li>
-<li><strong>sen fase</strong> (<em>Dekod › FT8/FT4 sen fase (3.
-dekodning: beta8, MSHV, Decodium)</em>): i den næste periode, i en
-separat proces, læses den samme lyd igen af beta8-dekoderen, af MSHV og
-af Decodium. Linjer fundet på denne måde har <strong>(L)</strong> i
-kolonnen med anmærkninger og går gennem et filter mod falske dekodninger
-(format, ALLCALL7/CALL3, kaldesignaler hørt inden for den seneste
-time).</li>
+<li><strong>sen fase</strong> (<em>Dekod › FT8/FT4 sen fase</em>): i den
+næste periode, i en separat proces, læses den samme lyd igen af
+beta8-dekoderen og af MSHV. Linjer fundet på denne måde har
+<strong>(L)</strong> i kolonnen med anmærkninger og går gennem et filter
+mod falske dekodninger (format, ALLCALL7/CALL3, kaldesignaler hørt inden
+for den seneste time).</li>
 </ol>
 <p>Den sene fase er <strong>automatisk</strong>: den slår sig fra, hvis
 den endelige dekodning kommer for sent, eller pc’en er ved sin grænse,
@@ -1217,10 +1216,6 @@ gav den omkring 4 % flere linjer i FT8.</p>
 <p>Sene linjer kan klikkes som de andre. Er en sen linje et svar til dig
 og kommer <strong>inden for 3 sekunder</strong> fra periodens start (1,8
 s i FT4), svarer Multi Answer med det samme i denne periode.</p>
-<blockquote>
-<p>På Windows 7 starter Decodium ikke (det kræver Qt6): den sene fase
-fortsætter med beta8 og MSHV.</p>
-</blockquote>
 <h2 id="langsomme-pcer-frre-kandidater"><a name="langsomme-pcer-frre-kandidater"></a><span
 class="header-section-number">8.2</span> Langsomme pc’er: færre
 kandidater</h2>
@@ -2060,10 +2055,6 @@ FT8-periode, hvor hver dekodning kom fra:</p>
 <td>SD-dekoderen i den flertrådede dekoder</td>
 </tr>
 <tr>
-<td>superldpc</td>
-<td>Decodiums LDPC, når BP og OSD ikke rækker</td>
-</tr>
-<tr>
 <td>BP+OSD</td>
 <td>den almindelige LDPC i den flertrådede dekoder</td>
 </tr>
@@ -2077,13 +2068,13 @@ FT8-periode, hvor hver dekodning kom fra:</p>
 </tr>
 </tbody>
 </table>
-<p>Beta8-gennemløbene findes kun med dekoderen med én tråd; SD,
-superldpc, BP+OSD og FT8S kun med den flertrådede. Summerne står nederst
-i vinduet. De samme data går til filen
-<strong>NBMODES-decoder-benchmark.csv</strong> (ved siden af ALL.TXT,
-åbnes med Excel eller LibreOffice) og til den detaljerede log (linjer
-<code>BENCHMARK DECODER</code>). Dekodninger fra den sene fase tælles
-ikke her: de har deres egne linjer <code>FASE TARDIVA</code>.</p>
+<p>Beta8-gennemløbene findes kun med dekoderen med én tråd; SD, BP+OSD
+og FT8S kun med den flertrådede. Summerne står nederst i vinduet. De
+samme data går til filen <strong>NBMODES-decoder-benchmark.csv</strong>
+(ved siden af ALL.TXT, åbnes med Excel eller LibreOffice) og til den
+detaljerede log (linjer <code>BENCHMARK DECODER</code>). Dekodninger fra
+den sene fase tælles ikke her: de har deres egne linjer
+<code>FASE TARDIVA</code>.</p>
 <h2 id="jtdx-parallelt"><a name="jtdx-parallelt"></a><span class="header-section-number">20.8</span>
 JTDX parallelt</h2>
 <p><strong>Værktøjer › Test og sammenligninger › JTDX parallelt
@@ -2213,7 +2204,6 @@ baseret på:</p>
 oversættelser);</li>
 <li><strong>MSHV</strong> af LZ2HV (Multi Answer, meteorscatter-modes,
 FT8/FT4-dekodere);</li>
-<li><strong>Decodium</strong> (tredje dekoder i den sene fase);</li>
 <li><strong>WSJT-Z</strong> og dets afledninger (Jagt WP+);</li>
 <li><strong>VU2CPL</strong> (idéer til den fælles base);</li>
 <li><strong>MadModem</strong> af IZ6NNH (driftkorrektion).</li>

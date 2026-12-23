@@ -2,8 +2,8 @@
 # IC8TEM-Claude (7/12, IC8TEM: «devi preparare la 1.4.1 anche per la distribuzione Arch Linux ARM (aarch64)»; 9/12 voce 58:
 # un PKGBUILD per architettura, questo per aarch64, packaging/archlinux/PKGBUILD per x86_64).
 # Per compilarlo a mano: copiare qui accanto i file comuni  cp ../archlinux/{qt5-build.sh,nbmodes.sh,LEGGIMI-portatile.txt} .
-# (la CI, .github/workflows/nbmodes-archlinux.yml, lo fa da sola). Differenze da x86_64: solo arch=; il decoder SuperLDPC
-# AVX2/SSE2 resta fuori da solo (CMakeLists lo accende solo su x86_64), Qt 5.15 e Hamlib sono le stesse.
+# (la CI, .github/workflows/nbmodes-archlinux.yml, lo fa da sola). Differenze da x86_64: solo arch=;
+# Qt 5.15 e Hamlib sono le stesse.
 # Tutto sotto /opt/nbmodes-ic8tem (cosi' non si scontra col pacchetto wsjtx), con Hamlib del ramo 4.7 compilata
 # accanto (stessa Hamlib della versione Windows), /usr/bin/nbmodes e la voce nel menu.
 # IC8TEM (7/12): «le distro linux le fai sia come installatore, sia come zip/archivio senza installare»: oltre al

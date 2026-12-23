@@ -10395,11 +10395,6 @@ RR73は、メッセージの再送が不要とかなり確信できる場合に�
         <translation>Multi Answerのオプション…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4334"/>
-        <source>FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)</source>
-        <translation>FT8/FT4 遅延フェーズ(3回目のデコード: beta8、MSHV、Decodium)</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
         <source>After the final decode, the same audio is decoded again during the next period by a separate decoder; new lines arrive marked L (late), only after the anti-false filter, and never start the auto-sequence. Skipped automatically when the PC has no spare time.</source>
         <translation>最終デコードの後、同じ音声を次のピリオド中に別のデコーダーで再度デコードします。新しい行はL(遅延)の印付きで、誤デコード対策フィルターを通った後にだけ表示され、自動シーケンスを開始することはありません。PCに余裕がないときは自動的にスキップされます。</translation>

@@ -13012,11 +13012,6 @@ znajduje się już w CALL3.TXT. Czy chcesz go zastąpić?</translation>
         <translation>Opcje Multi Answer…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4334"/>
-        <source>FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)</source>
-        <translation>Późna faza FT8/FT4 (3. dekodowanie: beta8, MSHV, Decodium)</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
         <source>After the final decode, the same audio is decoded again during the next period by a separate decoder; new lines arrive marked L (late), only after the anti-false filter, and never start the auto-sequence. Skipped automatically when the PC has no spare time.</source>
         <translation>Po końcowym dekodowaniu to samo audio jest dekodowane ponownie w następnym okresie przez osobny dekoder; nowe wiersze przychodzą oznaczone L (późne), dopiero po filtrze fałszywych dekodowań, i nigdy nie uruchamiają autosekwencji. Pomijane automatycznie, gdy PC nie ma wolnego czasu.</translation>

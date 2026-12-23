@@ -1008,8 +1008,7 @@ FT4 的三个步骤</h2>
 秒的<strong>早期解码</strong>,让强信号立即显示;</li>
 <li>约 14.7 秒的<strong>最终解码</strong>,由它驱动自动序列;</li>
 <li><strong>迟到阶段</strong>(<em>解码 › FT8/FT4
-迟到阶段(第3次解码:beta8、MSHV、Decodium)</em>):在下一个周期内,在单独的进程中,由
-beta8 解码器、MSHV 和 Decodium
+迟到阶段</em>):在下一个周期内,在单独的进程中,由 beta8 解码器和 MSHV
 重新读取同一段音频。这样找到的行在注释栏中带有
 <strong>(L)</strong>,并要经过防误解码过滤器(格式、ALLCALL7/CALL3、最近一小时听到的呼号)。</li>
 </ol>
@@ -1019,10 +1018,6 @@ beta8 解码器、MSHV 和 Decodium
 <p>迟到的行和其他行一样可以点击。如果迟到的行是给您的应答,并且在周期开始后
 <strong>3 秒内</strong>到达(FT4 为 1.8 秒),Multi Answer
 会在本周期立即应答。</p>
-<blockquote>
-<p>在 Windows 7 上 Decodium 无法启动(需要 Qt6):迟到阶段继续使用 beta8 和
-MSHV。</p>
-</blockquote>
 <h2 id="section-29"><a name="section-29"></a><span class="header-section-number">8.2</span>
 慢速电脑:候选列表精简</h2>
 <p>如果解码跟不上,NBMODES 会分步减轻负担(<strong>解码 ›
@@ -1733,10 +1728,6 @@ installing</strong>(自行检查、下载和校验,安装前先询问),默认开
 <td>多线程解码器中的 SD 解码器</td>
 </tr>
 <tr>
-<td>superldpc</td>
-<td>BP 和 OSD 不够时使用的 Decodium LDPC</td>
-</tr>
-<tr>
 <td>BP+OSD</td>
 <td>多线程解码器的常规 LDPC</td>
 </tr>
@@ -1750,7 +1741,7 @@ installing</strong>(自行检查、下载和校验,安装前先询问),默认开
 </tr>
 </tbody>
 </table>
-<p>beta8 的各遍只出现在单线程解码器中;SD、superldpc、BP+OSD 和 FT8S
+<p>beta8 的各遍只出现在单线程解码器中;SD、BP+OSD 和 FT8S
 只出现在多线程解码器中。合计显示在窗口底部。同样的数据会写入
 <strong>NBMODES-decoder-benchmark.csv</strong> 文件(在 ALL.TXT 旁边,可用
 Excel 或 LibreOffice 打开)和详细日志(<code>BENCHMARK DECODER</code>
@@ -1879,7 +1870,6 @@ JTDX,逐周期对比解码结果。关闭后一切恢复原样。</p>
 <li><strong>JTDX</strong>(颜色、过滤器、自动序列、翻译);</li>
 <li>LZ2HV 的 <strong>MSHV</strong>(Multi Answer、流星散射模式、FT8/FT4
 解码器);</li>
-<li><strong>Decodium</strong>(迟到阶段的第三个解码器);</li>
 <li><strong>WSJT-Z</strong> 及其分支(猎取 WP+);</li>
 <li><strong>VU2CPL</strong>(共同基础的构想);</li>
 <li>IZ6NNH 的 <strong>MadModem</strong>(漂移恢复)。</li>

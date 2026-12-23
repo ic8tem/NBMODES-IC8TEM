@@ -12617,11 +12617,6 @@ Nikdy sa nepriemerujú rôzne pingy ani periódy.</translation>
         <translation>Možnosti Multi Answer…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4334"/>
-        <source>FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)</source>
-        <translation>Neskorá fáza FT8/FT4 (3. dekódovanie: beta8, MSHV, Decodium)</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
         <source>After the final decode, the same audio is decoded again during the next period by a separate decoder; new lines arrive marked L (late), only after the anti-false filter, and never start the auto-sequence. Skipped automatically when the PC has no spare time.</source>
         <translation>Po poslednom dekódovaní sa ten istý zvuk počas nasledujúcej periódy dekóduje znova samostatným dekodérom; nové riadky prichádzajú označené L (neskoré), iba po filtri proti falošným dekódovaniam, a nikdy nespúšťajú auto-sekvenciu. Automaticky sa preskočí, keď PC nemá voľný čas.</translation>
@@ -17552,6 +17547,10 @@ Toto sa nedá vrátiť späť.</translation>
     <message>
         <source>Hold weak unconfirmed AP decodes</source>
         <translation>Pozdržať slabé nepotvrdené AP dekódovania</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 late phase</source>
+        <translation>Neskorá fáza FT8/FT4</translation>
     </message>
 </context>
 <context>

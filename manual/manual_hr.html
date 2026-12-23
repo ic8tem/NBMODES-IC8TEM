@@ -1205,12 +1205,12 @@ class="header-section-number">8.1</span> FT8 i FT4 u tri koraka</h2>
 signali vide odmah;</li>
 <li><strong>završno dekodiranje</strong> oko 14,7 s, koje upravlja
 automatskim slijedom;</li>
-<li><strong>kasna faza</strong> (<em>Dekodiranje › Kasna faza FT8/FT4
-(3. dekodiranje: beta8, MSHV, Decodium)</em>): tijekom sljedećeg
-razdoblja, u zasebnom procesu, isti zvuk ponovno čitaju dekoder beta8,
-MSHV i Decodium. Tako pronađeni redovi imaju <strong>(L)</strong> u
-stupcu napomena i prolaze kroz filtar protiv lažnih dekodiranja (format,
-ALLCALL7/CALL3, pozivni znakovi čuti u zadnjem satu).</li>
+<li><strong>kasna faza</strong> (<em>Dekodiranje › Kasna faza
+FT8/FT4</em>): tijekom sljedećeg razdoblja, u zasebnom procesu, isti
+zvuk ponovno čitaju dekoder beta8 i MSHV. Tako pronađeni redovi imaju
+<strong>(L)</strong> u stupcu napomena i prolaze kroz filtar protiv
+lažnih dekodiranja (format, ALLCALL7/CALL3, pozivni znakovi čuti u
+zadnjem satu).</li>
 </ol>
 <p>Kasna faza je <strong>automatska</strong>: sama se isključuje kad
 završno dekodiranje kasni ili je računalo na granici, a ponovno se
@@ -1221,10 +1221,6 @@ u FT8.</p>
 odgovor vama i stigne <strong>unutar 3 sekunde</strong> od početka
 razdoblja (1,8 s u FT4), Multi Answer odmah odgovara u tom
 razdoblju.</p>
-<blockquote>
-<p>Na Windows 7 Decodium se ne pokreće (treba Qt6): kasna faza nastavlja
-s beta8 i MSHV-om.</p>
-</blockquote>
 <h2 id="spora-racunala-prorjeivanje-popisa-kandidata"><a name="spora-racunala-prorjeivanje-popisa-kandidata"></a><span
 class="header-section-number">8.2</span> Spora računala: prorjeđivanje
 popisa kandidata</h2>
@@ -2055,10 +2051,6 @@ svako FT8 razdoblje, odakle dolazi svako dekodiranje:</p>
 <td>SD dekoder višedretvenog dekodera</td>
 </tr>
 <tr>
-<td>superldpc</td>
-<td>LDPC iz Decodiuma, kad BP i OSD nisu dovoljni</td>
-</tr>
-<tr>
 <td>BP+OSD</td>
 <td>uobičajeni LDPC višedretvenog dekodera</td>
 </tr>
@@ -2072,12 +2064,12 @@ svako FT8 razdoblje, odakle dolazi svako dekodiranje:</p>
 </tr>
 </tbody>
 </table>
-<p>Prolazi beta8 postoje samo s jednodretvenim dekoderom; SD, superldpc,
-BP+OSD i FT8S samo s višedretvenim. Zbrojevi su na dnu prozora. Isti
-podaci idu u datoteku <strong>NBMODES-decoder-benchmark.csv</strong>
-(pokraj ALL.TXT, otvara se Excelom ili LibreOfficeom) i u detaljan
-dnevnik (redovi <code>BENCHMARK DECODER</code>). Dekodiranja kasne faze
-ovdje se ne broje: imaju svoje redove <code>FASE TARDIVA</code>.</p>
+<p>Prolazi beta8 postoje samo s jednodretvenim dekoderom; SD, BP+OSD i
+FT8S samo s višedretvenim. Zbrojevi su na dnu prozora. Isti podaci idu u
+datoteku <strong>NBMODES-decoder-benchmark.csv</strong> (pokraj ALL.TXT,
+otvara se Excelom ili LibreOfficeom) i u detaljan dnevnik (redovi
+<code>BENCHMARK DECODER</code>). Dekodiranja kasne faze ovdje se ne
+broje: imaju svoje redove <code>FASE TARDIVA</code>.</p>
 <h2 id="jtdx-paralelno"><a name="jtdx-paralelno"></a><span class="header-section-number">20.8</span>
 JTDX paralelno</h2>
 <p><strong>Alati › Testovi i usporedbe › JTDX paralelno
@@ -2209,7 +2201,6 @@ Zahvale</h1>
 prijevodi);</li>
 <li><strong>MSHV</strong> autora LZ2HV (Multi Answer, meteor scatter
 vrste rada, FT8/FT4 dekoderi);</li>
-<li><strong>Decodium</strong> (treći dekoder kasne faze);</li>
 <li><strong>WSJT-Z</strong> i njegovim granama (Lov WP+);</li>
 <li><strong>VU2CPL</strong> (ideje za zajedničku osnovu);</li>
 <li><strong>MadModem</strong> autora IZ6NNH (vraćanje drifta).</li>

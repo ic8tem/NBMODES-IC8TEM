@@ -7877,11 +7877,6 @@ Clic: seleziona · tasto destro: rispondi subito, togli</translation>
         <translation>coda %1 · %2</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4334"/>
-        <source>FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)</source>
-        <translation>Fase tardiva FT8/FT4 (3ª decodifica: beta8, MSHV, Decodium)</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
         <source>After the final decode, the same audio is decoded again during the next period by a separate decoder; new lines arrive marked L (late), only after the anti-false filter, and never start the auto-sequence. Skipped automatically when the PC has no spare time.</source>
         <translation>Dopo la decodifica finale lo stesso audio viene decodificato di nuovo, durante il periodo successivo, da un decoder separato; le righe nuove arrivano marcate L (tardive), solo dopo il filtro anti-falsi, e non avviano mai l&apos;auto-sequenza. Si salta da sola quando il PC non ha tempo libero.</translation>

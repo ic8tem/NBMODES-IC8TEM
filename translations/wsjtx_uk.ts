@@ -12475,11 +12475,6 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <translation>Параметри Multi Answer…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4334"/>
-        <source>FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)</source>
-        <translation>Пізня фаза FT8/FT4 (3-тє декодування: beta8, MSHV, Decodium)</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
         <source>After the final decode, the same audio is decoded again during the next period by a separate decoder; new lines arrive marked L (late), only after the anti-false filter, and never start the auto-sequence. Skipped automatically when the PC has no spare time.</source>
         <translation>Після фінального декодування те саме аудіо декодується повторно протягом наступного періоду окремим декодером; нові рядки приходять із позначкою L (пізні), лише після фільтра хибних декодувань, і ніколи не запускають автопослідовність. Автоматично пропускається, коли ПК не має вільного часу.</translation>

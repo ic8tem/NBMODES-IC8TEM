@@ -13316,11 +13316,6 @@ is already in CALL3.TXT, do you wish to replace it?</source>
         <translation>Multi Answer 選項…</translation>
     </message>
     <message>
-        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4334"/>
-        <source>FT8/FT4 late phase (3rd decode: beta8, MSHV, Decodium)</source>
-        <translation>FT8/FT4 延遲階段（第三次解碼：beta8、MSHV、Decodium）</translation>
-    </message>
-    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4336"/>
         <source>After the final decode, the same audio is decoded again during the next period by a separate decoder; new lines arrive marked L (late), only after the anti-false filter, and never start the auto-sequence. Skipped automatically when the PC has no spare time.</source>
         <translation>最終解碼之後，同一段音訊會在下一週期由另一個解碼器再次解碼；新的行會標記為 L（延遲），只在通過防錯誤過濾後才出現，且絕不啟動自動序列。電腦沒有空閒時間時會自動略過。</translation>
