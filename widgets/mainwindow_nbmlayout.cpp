@@ -14,6 +14,7 @@
 #include "lib/nbm_qt_thread_stack.hpp"   // IC8TEM-Claude (20/12, voce 551)
 #include "NbmMenuTips.hpp"
 #include "NbmWaitPounce.hpp"
+#include "NbmSplitKeep.hpp"   // IC8TEM-Claude (23/12, voce 678)
 #include "NbmMainMenu.hpp"   // IC8TEM-Claude 16/12, voce 400: un solo menu ☰ in tutte le viste
 #include "NbmCfgWrite.hpp"   // IC8TEM-Claude 19/12, voce 542: file nbm_*.cfg riscritti solo se cambiano
 #include "NbmTciAudioNote.hpp"   // IC8TEM-Claude (22/12, voce 521): audio dal TCI con il TCI giu', un riquadro solo
@@ -812,8 +813,8 @@ struct MainWindow::NbmMockup
   QPointer<QAction> viewNormalAct;         // Vista › Disposizione finestra: Normale / Compatta / MSHV
   QPointer<QAction> viewCompactAct;
   QPointer<QAction> viewMshvAct;
-  QList<int> mshvSplit;                    // misure del divisore delle decodifiche prima della vista MSHV (si rimettono uscendo)
-  bool mshvSplitRight {false};             // voce 323: ... e la disposizione di allora (banda a tutta altezza = true)
+  bool splitForeign {false};               // uscendo dalla MSHV: sul divisore ci sono ancora le sue misure (voce 678)
+  nbm::splitkeep::Kept mshvSplit;          // misure del divisore delle decodifiche prima della vista MSHV (si rimettono uscendo)
   QList<int> mshvSizesLeft, mshvSizesRight; // voce 323 (verifica 13/12): misure delle due disposizioni all'entrata
   // IC8TEM-Claude (9/12, voce 95): vista MSHV nei modi MS, comandi a destra di Tx1-Tx6 (NbmMshvMsCard.hpp)
   nbm::MshvMsCard msCard;
@@ -890,8 +891,7 @@ struct MainWindow::NbmMockup
   int jtdxTabsMin {-1};                    // voce 98: minimo della scheda Tx prima della vista JTDX
   bool qsoWant {true};                     // scheda dei comandi da mostrare uscendo (vista SWL)
   QSize bandMin, bandMax;                  // misure del pannello Attivita' di banda prima della vista
-  QList<int> jtdxSplit;
-  bool jtdxSplitRight {false};             // 13/12: jtdxSplit presa con la banda a tutta altezza
+  nbm::splitkeep::Kept jtdxSplit;          // idem per la vista JTDX
   QList<QPointer<QWidget>> jtdxOwn;        // fasi 2-3: comandi nuovi della vista (si cancellano uscendo)
   QList<std::function<void ()>> jtdxSyncs; // li riallinea all'impostazione che comandano
   QPointer<QTimer> jtdxSyncTimer;
@@ -936,8 +936,7 @@ struct MainWindow::NbmMockup
   int g19UserW {0}, g19UserWNarrow {0};    // finestra larga / stretta (sotto 900 px): NBM/Layout/CompactRightWNarrow
   bool g19DragHooked {false};
   QPointer<QTimer> g19SaveTimer;           // scrive le due larghezze a trascinamento finito
-  QList<int> g19Split;                     // misure del divisore prima della vista compatta (si rimettono uscendo)
-  bool g19SplitRight {false};              // disposizione (mk.qsoRight) di quelle misure
+  nbm::splitkeep::Kept g19Split;           // idem per la vista compatta
   QPointer<QWidget> g19Buttons;
   int g19BtnCols {4};
   // scheda Multi Answer della vista compatta
@@ -9056,10 +9055,10 @@ void MainWindow::nbmBuildCompact ()
       // vista compatta non ci sono: uscendo decide la disposizione, come prima
       if (on && m_nbmMock && !m_nbmMock->g19)
         {
-          m_nbmMock->g19Split = ui->decodes_splitter->sizes ();
-          m_nbmMock->g19SplitRight = m_nbmMock->qsoRight;
-          LOG_INFO ("Vista compatta: divisore delle decodifiche della vista di prima " << m_nbmMock->g19Split.value (0)
-                    << "/" << m_nbmMock->g19Split.value (1));
+          auto& m = *m_nbmMock;
+          m.g19Split = nbm::splitkeep::entering (m.splitRestored, {ui->decodes_splitter->sizes (), m.qsoRight, false}, {&m.mshvSplit, &m.jtdxSplit, &m.g19Split});
+          LOG_INFO ("Vista compatta: divisore delle decodifiche della vista di prima " << m.g19Split.sizes.value (0)
+                    << "/" << m.g19Split.sizes.value (1) << (m.g19Split.viaView ? " (quelle salvate)" : ""));
         }
       // IC8TEM-Claude (7/12): carattere della vista compatta (MS Shell Dlg 2) acceso/spento con la vista
       applyApplicationStyle (m_config.text_font (), ui->actionUse_Dark_Style->isChecked ());
@@ -9179,6 +9178,11 @@ void MainWindow::nbmBuildCompact ()
       nbm1024Setup ();   // IC8TEM-Claude (19/12, voce 528): Vista 1024, sotto «Vista compatta» (mainwindow_v528.cpp)
     }
 
+  if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_V678_CHECK"))   // prova della voce 678
+    {
+      nbmSplitKeepSeed ();
+      mk.arrangement = m_settings->value ("NBM/Layout/Arrangement").toString ();
+    }
   if (m_settings->value ("NBM/Layout/Compact", false).toBool ())
     {
       LOG_INFO ("Vista compatta all'avvio (istanza " << (inst.isEmpty () ? std::string {"senza nome"} : inst.toStdString ()) << ")");
@@ -9290,8 +9294,15 @@ void MainWindow::nbmApplyMshvLayout (bool on)
       // disposizione della vista normale aveva perso le misure dell'operatore. Si salvano all'entrata e si rimettono all'uscita
       if (on)
         {
-          mk.mshvSplit = ui->decodes_splitter->sizes (); mk.mshvSplitRight = mk.qsoRight;
+          mk.mshvSplit = nbm::splitkeep::entering (mk.splitRestored, {ui->decodes_splitter->sizes (), mk.qsoRight, false}, {&mk.g19Split, &mk.jtdxSplit, &mk.mshvSplit});
           mk.mshvSizesLeft = mk.sizesLeft; mk.mshvSizesRight = mk.sizesRight;
+        }
+      mk.splitForeign = !on;
+      if (!on)
+        {
+          // subito (prima 300 ms dopo): il giro che rimette le misure salvate viene prima, e poi si perdevano (voce 678)
+          mk.sizesLeft = mk.mshvSizesLeft; mk.sizesRight = mk.mshvSizesRight;
+          mk.mshvSizesLeft.clear (); mk.mshvSizesRight.clear ();
         }
       mk.narrowPushW = -1;   // voce 323: la larghezza della banda si ricalcola anche se la finestra non cambia
       // voce 149 (revisione): con la vista compatta accesa le misure restano della vista (non si salvano)
@@ -9299,20 +9310,11 @@ void MainWindow::nbmApplyMshvLayout (bool on)
       QTimer::singleShot (300, this, [this, on] {
           if (!m_nbmMock || m_nbmMock->mshvView != on) return;
           auto& m = *m_nbmMock;
-          // compatta accesa uscendo dalla MSHV: le misure di prima si rimettono all'uscita dalla compatta
-          if (!on && m.g19)
-            {
-              if (m.mshvSplit.size () == 2) {m.g19Split = m.mshvSplit; m.g19SplitRight = m.qsoRight;}
-              m.mshvSplit.clear ();
-              return;
-            }
+          m.splitForeign = false;
+          // compatta o JTDX accesa uscendo dalla MSHV: le misure di prima le ha prese lei (nbm::splitkeep::entering)
+          if (!on && (m.g19 || m.jtdxView)) return;
           auto * sp = ui->decodes_splitter;
           if (!on) sp->setProperty ("nbmMshvAuto", false);   // IZ7NLJ (12/12): fuori dalla MSHV il divisore e' dell'operatore
-          if (!on && m.mshvSplit.size () == 2)   // voce 323 (verifica 13/12): misure delle due disposizioni come all'entrata
-            {
-              m.sizesLeft = m.mshvSizesLeft; m.sizesRight = m.mshvSizesRight;
-              m.mshvSizesLeft.clear (); m.mshvSizesRight.clear ();
-            }
           if (on)
             {
               // voce 323 (revisione): con la banda a tutta altezza all'entrata il 45/55 non si mette subito, ma il controllo resta
@@ -9345,15 +9347,16 @@ void MainWindow::nbmApplyMshvLayout (bool on)
                     }, sp});
                 }
             }
-          else if (m.mshvSplit.size () == 2 && m.mshvSplit[0] > 0 && m.mshvSplit[1] > 0)
+          else if (m.mshvSplit.valid ())
             {
               // voce 323 (revisione): nella MSHV ora c'e' anche la banda a tutta altezza; le misure valgono per la disposizione
               // che c'era all'entrata (prima finivano sempre nella classica)
-              if (m.qsoRight == m.mshvSplitRight) sp->setSizes (m.mshvSplit);
-              else (m.mshvSplitRight ? m.sizesRight : m.sizesLeft) = m.mshvSplit;
+              if (m.qsoRight == m.mshvSplit.right) sp->setSizes (m.mshvSplit.sizes);
+              else (m.mshvSplit.right ? m.sizesRight : m.sizesLeft) = m.mshvSplit.sizes;
               m.mshvSplit.clear ();
               if (!m.mshvView) {m.narrowPushW = -1; nbmFitMainArrangementSoon ();}   // 13/12: si rifa' il conto, come uscendo dalla JTDX
             }
+          else m.mshvSplit.clear ();   // partiti in MSHV: le misure salvate le rimette nbmFitMainArrangement (voce 678)
         });
     }
   if (changed)
@@ -10228,8 +10231,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
       statusBar ()->show ();
 
       // Attivita' di banda larga 49 caratteri (piu' cornice e barra di scorrimento)
-      mk.jtdxSplit = sp->sizes ();
-      mk.jtdxSplitRight = mk.qsoRight;
+      mk.jtdxSplit = nbm::splitkeep::entering (mk.splitRestored, {sp->sizes (), mk.qsoRight, false}, {&mk.g19Split, &mk.mshvSplit, &mk.jtdxSplit});
       if (band)
         {
           mk.bandMin = band->minimumSize ();
@@ -10368,21 +10370,23 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
           band->setMaximumSize (mk.bandMax);
         }
       sp->setProperty ("nbmMshv", mk.mshvView || mk.g19);
-      if (mk.jtdxSplit.size () == 2 && mk.jtdxSplit[0] > 0 && mk.jtdxSplit[1] > 0)
+      if (mk.jtdxSplit.valid ())
         {
-          auto const split = mk.jtdxSplit;
           // IC8TEM-Claude (13/12, revisione): partendo in JTDX le misure erano quelle provvisorie dell'avvio (classica) e qui
           // riportavano Attivita' di banda alla riga minima. Valgono solo per la stessa disposizione, e poi si rifa' il conto
-          QTimer::singleShot (300, this, [this, split, wasRight = mk.jtdxSplitRight] {
+          QTimer::singleShot (300, this, [this] {
               if (!m_nbmMock || m_nbmMock->jtdxView) return;
               auto& m = *m_nbmMock;
-              if (wasRight == m.qsoRight) ui->decodes_splitter->setSizes (split);   // la scheda era solo nascosta
-              else (wasRight ? m.sizesRight : m.sizesLeft) = split;
+              auto const st = m.jtdxSplit;
+              m.jtdxSplit.clear ();
+              if (!st.valid ()) return;   // nel frattempo un'altra vista: le ha prese lei (voce 678)
+              if (st.right == m.qsoRight) ui->decodes_splitter->setSizes (st.sizes);   // la scheda era solo nascosta
+              else (st.right ? m.sizesRight : m.sizesLeft) = st.sizes;
               m.narrowPushW = -1;
               nbmFitMainArrangementSoon ();
             });
         }
-      mk.jtdxSplit.clear ();
+      else mk.jtdxSplit.clear ();   // partiti in JTDX: le misure salvate le rimette nbmFitMainArrangement
       mk.fitKey.clear ();
       nbmApplyCompact (mk.compactView);
       LOG_INFO ("Disposizione JTDX tolta: " << returned << " widget tornati al loro posto");
@@ -11442,13 +11446,13 @@ void MainWindow::nbmApplyCompactSide (bool on)
           auto & m = *m_nbmMock;
           auto const st = m.g19Split;
           m.g19Split.clear ();
-          if (st.size () != 2 || st[0] <= 0 || st[1] <= 0) return;
-          if (m.qsoRight == m.g19SplitRight) ui->decodes_splitter->setSizes (st);
-          else (m.g19SplitRight ? m.sizesRight : m.sizesLeft) = st;   // valgono quando si torna a quella disposizione
+          if (!st.valid ()) return;
+          if (m.qsoRight == st.right) ui->decodes_splitter->setSizes (st.sizes);
+          else (st.right ? m.sizesRight : m.sizesLeft) = st.sizes;   // valgono quando si torna a quella disposizione
           m.narrowPushW = -1;   // 13/12: si rifa' il conto, come uscendo dalla JTDX
           nbmFitMainArrangementSoon ();
-          LOG_INFO ("Vista compatta G19: divisore delle decodifiche rimesso " << st.value (0) << "/" << st.value (1)
-                    << (m.qsoRight == m.g19SplitRight ? "" : " (per l'altra disposizione)") << ", ora "
+          LOG_INFO ("Vista compatta G19: divisore delle decodifiche rimesso " << st.sizes.value (0) << "/" << st.sizes.value (1)
+                    << (m.qsoRight == st.right ? "" : " (per l'altra disposizione)") << ", ora "
                     << ui->decodes_splitter->sizes ().value (0) << "/" << ui->decodes_splitter->sizes ().value (1));
         });
       if (auto * band = sp->widget (0))
@@ -13905,7 +13909,9 @@ void MainWindow::nbmFitMainArrangement ()
       int const want = right ? (narrow ? bandNarrowMin : bandMin) : W >= bandMin + handle + rhMin ? bandMin : 0;
       if (band->minimumWidth () != want) band->setMinimumWidth (want);
     }
-  if (!mk.splitRestored && !overflow)
+  // IC8TEM-Claude (23/12, voce 678): solo nella vista normale. Partendo dalla MSHV si leggevano qui e la vista ci scriveva
+  // sopra le sue: uscendo, la larghezza salvata di Attivita' di banda era persa
+  if (!mk.splitRestored && !overflow && !mk.mshvView && !mk.jtdxView && !mk.g19)
     {
       // misure del divisore salvate con la chiave nuova (V2); la vecchia Common/SplitterState
       // descriveva Attivita' di banda | Frequenza RX e vale solo per la disposizione classica
@@ -14487,7 +14493,7 @@ void MainWindow::nbmSetMainArrangement (bool right, bool column)
   if (right != mk.qsoRight)
     {
       auto const before = sp->sizes ();
-      if (before.size () == 2 && before[0] > 0 && before[1] > 0) (mk.qsoRight ? mk.sizesRight : mk.sizesLeft) = before;
+      if (!mk.splitForeign && before.size () == 2 && before[0] > 0 && before[1] > 0) (mk.qsoRight ? mk.sizesRight : mk.sizesLeft) = before;
       bool const hidden = box->isHidden ();
       if (right)
         {

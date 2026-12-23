@@ -1450,6 +1450,19 @@ if (WSJT_ENABLE_TESTS)
       set_property (TEST test_wsjtx_view1024_${_nbm_1024_name} APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
     endif ()
   endforeach ()
+  # IC8TEM-Claude (23/12, voce 678): la larghezza salvata di Attivita' di banda resta partendo da un'altra vista
+  foreach (_nbm_sk IN ITEMS normal mshv compact jtdx normal-alta mshv-alta)
+    add_test (NAME test_wsjtx_split_keep_${_nbm_sk}
+      COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-SPLIT-KEEP-${_nbm_sk})
+    set_tests_properties (test_wsjtx_split_keep_${_nbm_sk} PROPERTIES
+      ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=0;NBM_V678_START=${_nbm_sk};NBM_V678_CHECK=${CMAKE_BINARY_DIR}/split-keep-${_nbm_sk}.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_split_keep_${_nbm_sk}"
+      LABELS "gui;integration"
+      PROCESSORS 1
+      TIMEOUT 120)
+    if (WIN32)
+      set_property (TEST test_wsjtx_split_keep_${_nbm_sk} APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+    endif ()
+  endforeach ()
   # IC8TEM-Claude (22/12, voce 583): vista compatta con la finestra bassa, a 1024x705, 1024x768, 1280x720 e 1366x768, al 100% e
   # al 125% (stesse finestre divise per 1,25), in italiano e in tedesco
   foreach (_nbm_clow IN ITEMS "it;1;it" "de;1;de" "it125;1.25;it" "de125;1.25;de")
