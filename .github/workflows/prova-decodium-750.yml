@@ -1,0 +1,191 @@
+name: Prova Decodium ufficiali (voce 750)
+
+# IC8TEM-Claude (23/12, voce 750): compila «decodium-rx», il decoder da terminale di Decodium 4.0 Core Shannon (GPLv3),
+# dai tag esatti di iu8lmc e di elisir80, sorgenti non modificati. Serve solo al confronto sul PC: parte soltanto da
+# questo ramo e non pubblica niente. In coda unisce in un solo zip anche i due programmi della voce 734.
+#
+# Come nella loro CI (build-windows-x64.yml): Windows, MSYS2 UCRT64 aggiornato, Ninja, Release, Hamlib 4.7.0 con la loro
+# correzione. Differenze, nessuna nel decoder: Qt e' quella di MSYS2 (loro compilano la 6.11.0), RTL-SDR e HAMDRM spenti
+# (servono alla finestra, non al decoder).
+on:
+  push:
+    branches: [claude/v734-decodium-nuovo]
+    paths: ['.github/workflows/prova-decodium-750.yml', 'tools/decodium-rx-finestra.js']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prova-decodium-750
+  cancel-in-progress: true
+
+jobs:
+  rx:
+    name: decodium-rx ${{ matrix.nome }}
+    runs-on: windows-2022
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - nome: iu8lmc-1.0.1049
+            deposito: https://github.com/iu8lmc/Decodium-4.0-Core-Shannon
+            tag: v1.0.1049
+            commit: 5a1579e72e757438bd8b29f7c8b1094946974fb4
+          - nome: elisir80-1.0.1051
+            deposito: https://github.com/elisir80/Decodium-4.0-Core-Shannon
+            tag: v1.0.1051
+            commit: 3a7d77e047932f8a6a7e76b558f8240b19d1c796
+    defaults:
+      run:
+        shell: msys2 {0}
+    env:
+      NOME: ${{ matrix.nome }}
+      DEPOSITO: ${{ matrix.deposito }}
+      TAG: ${{ matrix.tag }}
+      COMMIT: ${{ matrix.commit }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            samples/FT8
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            git python make tar curl patch perl
+            mingw-w64-ucrt-x86_64-toolchain
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-pkgconf
+            mingw-w64-ucrt-x86_64-boost
+            mingw-w64-ucrt-x86_64-fftw
+            mingw-w64-ucrt-x86_64-libusb
+            mingw-w64-ucrt-x86_64-portaudio
+            mingw-w64-ucrt-x86_64-openjpeg2
+            mingw-w64-ucrt-x86_64-openssl
+            mingw-w64-ucrt-x86_64-qt6-base
+            mingw-w64-ucrt-x86_64-qt6-serialport
+            mingw-w64-ucrt-x86_64-qt6-multimedia
+            mingw-w64-ucrt-x86_64-qt6-tools
+            mingw-w64-ucrt-x86_64-qt6-websockets
+            mingw-w64-ucrt-x86_64-qt6-5compat
+            mingw-w64-ucrt-x86_64-qt6-declarative
+            mingw-w64-ucrt-x86_64-qt6-activeqt
+            mingw-w64-ucrt-x86_64-qt6-shadertools
+      - name: Sorgenti al tag esatto
+        run: |
+          git clone -q "$DEPOSITO" decodium-src
+          test "$(git -C decodium-src rev-parse "$TAG^{commit}")" = "$COMMIT"
+          git -C decodium-src checkout -q "$COMMIT"
+          test -z "$(git -C decodium-src status --porcelain)"
+      - name: Hamlib 4.7.0 come nella loro CI
+        run: |
+          curl -fsSL --retry 3 -o hamlib.tar.gz https://github.com/Hamlib/Hamlib/releases/download/4.7.0/hamlib-4.7.0.tar.gz
+          tar xzf hamlib.tar.gz
+          patch -d hamlib-4.7.0 -p1 < decodium-src/tests/sstv/fixtures/hamlib-4.7.0-windows-assert.patch
+          cd hamlib-4.7.0
+          ./configure --prefix="$PWD/../hamlib-prefix" --disable-static --enable-shared >/dev/null
+          make -j 4 > ../hamlib.txt 2>&1 || { tail -5 ../hamlib.txt | cut -c1-300 | while read -r r; do echo "::error::Hamlib: $r"; done; exit 1; }
+          make install >/dev/null
+          test -f ../hamlib-prefix/include/hamlib/rig.h
+      - name: Compilazione di decodium-rx, sorgenti non modificati
+        run: |
+          set -o pipefail
+          cmake -G Ninja -S decodium-src -B decodium-build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$PWD/hamlib-prefix" \
+            -DDECODIUM_ENABLE_HAMDRM=OFF -DDECODIUM_ENABLE_RTLSDR=OFF -DWSJT_BUILD_UTILS=OFF -DBUILD_TESTING=OFF \
+            -DWSJT_GENERATE_DOCS=OFF -DWSJT_SKIP_MANPAGES=ON -Wno-dev 2>&1 | tee registro.txt
+          cmake --build decodium-build --target decodium_rx_terminal -j 4 2>&1 | tee -a registro.txt
+          test -z "$(git -C decodium-src status --porcelain --untracked-files=no)"
+          mkdir -p "pronto/$NOME"
+          cp "$(find decodium-build -name decodium-rx.exe | head -1)" "pronto/$NOME/decodium-rx.exe"
+      - name: Programmino coi valori della finestra
+        shell: bash
+        run: node tools/decodium-rx-finestra.js decodium-src
+      - name: Compilazione di decodium-rx-finestra
+        run: |
+          set -o pipefail
+          test "$(git -C decodium-src status --porcelain --untracked-files=no | tr -d ' ')" = "Mutils/decodium_rx.cpp"
+          cmake --build decodium-build --target decodium_rx_terminal -j 4 2>&1 | tee -a registro.txt
+          cp "$(find decodium-build -name decodium-rx.exe | head -1)" "pronto/$NOME/decodium-rx-finestra.exe"
+          ! cmp -s "pronto/$NOME/decodium-rx.exe" "pronto/$NOME/decodium-rx-finestra.exe"
+      - name: Errori come annotazioni
+        if: failure()
+        run: |
+          grep -E "error|Error|undefined reference" registro.txt | head -8 | cut -c1-300 | while read -r r; do echo "::error::$NOME: $r"; done || true
+      - name: Cartella pronta, versioni e prova di fumo
+        run: |
+          d="pronto/$NOME"
+          export PATH="$PWD/hamlib-prefix/bin:$PATH"
+          for e in decodium-rx decodium-rx-finestra; do
+            ldd "$d/$e.exe" | awk '/\/ucrt64\/|hamlib-prefix/ {print $3}'
+            res=$(objdump -p "$d/$e.exe" | awk '/SizeOfStackReserve/ && !r {r=$2} END {print r}')
+            if [ "$((16#${res:-0}))" -ne 67108864 ]; then echo "::error::$NOME $e: riserva di stack $res, attesi 64 MB"; exit 1; fi
+          done | sort -u > dll.txt
+          xargs -r -I{} cp {} "$d/" < dll.txt
+          cp decodium-src/COPYING "$d/COPYING.txt"
+          cp decodium-src/utils/decodium_rx.cpp "$d/decodium-rx-finestra.cpp"
+          {
+            echo "Decodium 4.0 Core Shannon, GPLv3. Compilato da NBMODES-IC8TEM solo per la prova della voce 750."
+            echo "$DEPOSITO"; echo "tag $TAG, commit $COMMIT"
+            echo "decodium-rx.exe: sorgenti non modificati. decodium-rx-finestra.exe: cambia solo il .cpp qui accanto."
+            echo; gcc --version | head -1; gfortran --version | head -1; cmake --version | head -1
+            echo "opzioni C++ Release: $(grep -m1 '^CMAKE_CXX_FLAGS_RELEASE' decodium-build/CMakeCache.txt)"
+            pacman -Q | grep -E 'ucrt-x86_64-(gcc|fftw|boost|qt6-base|qt6-multimedia|portaudio|crt|openssl)'
+            echo "Hamlib 4.7.0 (compilata qui)"
+          } > "$d/VERSIONI.txt"
+          cat "$d/VERSIONI.txt"
+          mkdir -p prova && cp samples/FT8/210703_133430.wav prova/ && cd prova
+          export PATH="/usr/bin"
+          prova () {
+            local rc=0
+            timeout 180 "../$d/$1.exe" -m ft8 --no-log --no-color --wav 210703_133430.wav > out.txt 2> err.txt || rc=$?
+            cat out.txt
+            echo "::notice::$NOME $2: uscita $rc, $(grep -vc '^#' out.txt) righe sul campione FT8"
+            test "$rc" -eq 0 && test "$(grep -vc '^#' out.txt)" -gt 5
+          }
+          prova decodium-rx "decodium-rx"
+          DRX_PASSI="41:2:0:2200,47:2:0:2200,50:2:0:4500" prova decodium-rx-finestra "finestra di serie"
+          DRX_PASSI="41:3:0:2200,47:3:0:2200,50:2:0:4500,50:4:1:-6550" prova decodium-rx-finestra "finestra Deep Search"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: parte-${{ matrix.nome }}
+          path: pronto
+          retention-days: 7
+
+  insieme:
+    name: Un solo zip
+    needs: rx
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: parte-*
+          path: tutto
+          merge-multiple: true
+      # I due programmi della voce 734, dalla loro compilazione gia' riuscita
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: decodium-*-734
+          path: tutto
+          run-id: 51333760014
+          github-token: ${{ github.token }}
+      - name: Controllo e somme
+        run: |
+          cd tutto
+          ls -d */
+          test "$(find . -name '*.exe' | wc -l)" -eq 6
+          find . -type f | sort | xargs -d '\n' sha256sum > SHA256.txt
+          grep '\.exe$' SHA256.txt
+          echo "::notice::zip unico: $(find . -name '*.exe' | wc -l) programmi, $(du -sm . | cut -f1) MB"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: decodium-prova-750-734
+          path: tutto
+          retention-days: 14
