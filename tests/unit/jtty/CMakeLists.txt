@@ -261,7 +261,7 @@ set_tests_properties (test_nbm_jtty_guard PROPERTIES TIMEOUT 30)
 add_executable (test_jtty_recording
   test_jtty_recording.cpp
   ${CMAKE_SOURCE_DIR}/JttyRecording.cpp)
-target_link_libraries (test_jtty_recording wsjt_qt wsjt_qtmm Qt5::Test Qt5::Multimedia)
+target_link_libraries (test_jtty_recording wsjt_qtmm wsjt_qt Qt5::Test Qt5::Multimedia)
 add_test (NAME test_jtty_recording COMMAND test_jtty_recording)
 
 add_executable (test_jtty_receive_history test_jtty_receive_history.cpp)

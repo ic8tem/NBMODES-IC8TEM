@@ -21,6 +21,44 @@ class TestSoundInput : public QObject
   Q_OBJECT
 
 private Q_SLOTS:
+  // voce 731: conteggi della scheda che non tornano, prima un giro senza fine
+  void invalid_processed_time_breaks_the_dropped_sample_baseline ()
+  {
+    SoundInput input;
+    constexpr qint64 rollover = (1LL << 31) * 1000000 / 48000;
+    QCOMPARE (input.updateInputTiming (rollover, rollover - 10000), 0LL);
+    QCOMPARE (input.updateInputTiming (rollover + 10000, 0), 0LL);
+    QCOMPARE (input.updateInputTiming (rollover + 20000, 0), 0LL);
+    QCOMPARE (input.updateInputTiming (rollover + 30000, rollover), 0LL);
+    QCOMPARE (input.updateInputTiming (rollover * 2, 10000), 0LL);
+
+    auto const now = rollover * 2;
+    QCOMPARE (input.updateInputTiming (now, now - 500000), 0LL);
+    QCOMPARE (input.updateInputTiming (now + 1000000, now + 200000), 300000LL);
+    QCOMPARE (input.updateInputTiming (now + 2000000, now + 1500000), -300000LL);
+    input.stop ();
+    QCOMPARE (input.updateInputTiming (20000, 10000), 0LL);
+  }
+
+  void elapsed_time_wrap_preserves_the_latency_baseline ()
+  {
+    SoundInput input;
+    constexpr qint64 day = 86400000000LL;
+    QCOMPARE (input.updateInputTiming (day - 10000, day - 20000), 0LL);
+    QCOMPARE (input.updateInputTiming (500000, day + 190000), 300000LL);
+    QCOMPARE (input.updateInputTiming (500000, 2 * day + 490000), -300000LL);
+  }
+
+  void suspend_and_stop_discard_the_previous_latency ()
+  {
+    SoundInput input;
+    input.updateInputTiming (1000000, 950000);
+    input.suspend ();
+    QCOMPARE (input.updateInputTiming (1000000, 500000), 0LL);
+    input.handleStateChanged (QAudio::StoppedState);
+    QCOMPARE (input.updateInputTiming (1000000, 950000), 0LL);
+  }
+
   void sticky_underrun_does_not_interrupt_recovered_input ()
   {
     TestAudioSink sink;

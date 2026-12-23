@@ -4,8 +4,11 @@
 #include <QAudioFormat>
 #include <QByteArray>
 #include <QDateTime>
+#include <QIODevice>
 #include <QString>
 #include "Radio.hpp"
+
+class BWFFile;
 
 namespace Radio
 {
@@ -32,6 +35,9 @@ public:
                        QString const& mode, qint32 sub_mode,
                        Frequency frequency, QString const& his_call,
                        QString const& his_grid, QString const& dgrd);
+  // voce 731: crea la cartella che manca, scrive tutto e chiude; se non riesce toglie il pezzo di file e dice perche'
+  static QString writeRecording (BWFFile& wav, short const * data, qint64 samples,
+                                 QIODevice::OpenMode mode);
   static void killWaveFile (QString const& name, bool saveAll, bool saveDecoded,
                             bool bDecoded, QString const& mode);
 };

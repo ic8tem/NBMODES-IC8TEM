@@ -2146,6 +2146,11 @@ add_dependencies (wsjtx revisiontag)
 add_dependencies (jt9 revisiontag)
 add_dependencies (wsjt-codec revisiontag)
 add_dependencies (wsprd revisiontag)
+# IC8TEM-Claude (23/12, voce 731, da WSJT-X 5141891f1): anche questi leggono scs_version.h
+add_dependencies (udp_daemon revisiontag)
+if (TARGET ft8sim)
+  add_dependencies (ft8sim revisiontag)
+endif ()
 
 
 #

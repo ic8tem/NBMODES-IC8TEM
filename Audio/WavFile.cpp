@@ -3,6 +3,9 @@
 #include <limits>
 #include <QAudioFormat>
 #include <QDateTime>
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
 #include "Audio/BWFFile.hpp"
 #include "revision_utils.hpp"
 
@@ -130,15 +133,30 @@ QString WavFile::save (QString const& name, short const * data, int samples,
       {{{'I','C','M','T'}}, comment.toLocal8Bit ()},
       {{{'D','G','R','D'}}, dgrd.toLocal8Bit()},  //added for Bob KA1GT
         };
-  auto file_name = name + ".wav";
-  BWFFile wav {format, file_name, list_info};
-  if (!wav.open (BWFFile::WriteOnly)
-      || 0 > wav.write (reinterpret_cast<char const *> (data)
-                        , sizeof (short) * samples))
+  BWFFile wav {format, name + ".wav", list_info};
+  return writeRecording (wav, data, samples, QIODevice::WriteOnly);
+}
+
+// IC8TEM-Claude (23/12, voce 731, da WSJT-X a3d5bc094): la cartella dei WAV poteva mancare o sparire, e un disco pieno lasciava
+// un file a meta' senza dirlo
+QString WavFile::writeRecording (BWFFile& wav, short const * data, qint64 samples,
+                                 QIODevice::OpenMode mode)
+{
+  auto const path = wav.fileName ();
+  if (!QDir {}.mkpath (QFileInfo {path}.absolutePath ()))
     {
-      return file_name + ": " + wav.errorString ();
+      return path + ": " + QStringLiteral ("Cannot create the recording directory");
     }
-  return QString {};
+  if (!wav.open (mode)) return path + ": " + wav.errorString ();
+
+  qint64 const bytes = samples * qint64 (sizeof (short));
+  bool const written = wav.write (reinterpret_cast<char const *> (data), bytes) == bytes;
+  QString const write_error = written ? QString {} : wav.errorString ();
+  bool const finalized = wav.finalize ();
+  if (written && finalized) return QString {};
+
+  QFile::remove (path);
+  return path + ": " + (written ? wav.errorString () : write_error);
 }
 
 void WavFile::killWaveFile (QString const& name, bool saveAll, bool saveDecoded,
