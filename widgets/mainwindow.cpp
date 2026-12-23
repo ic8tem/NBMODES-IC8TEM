@@ -11356,7 +11356,7 @@ void MainWindow::guiUpdate()
       itone[0]=0;
       auto const generated_label = m_tune ? QByteArrayLiteral("TUNE") : QByteArrayLiteral("ECHO");
       std::copy(generated_label.cbegin(), generated_label.cend(), msgsent);
-      if(ui->rbEchoMessage->isChecked() or ui->rbEchoCW->isChecked()) {
+      if(!m_tune and (ui->rbEchoMessage->isChecked() or ui->rbEchoCW->isChecked())) {   // voce 727, da WSJT-X 5c2d9008b
         QString echoMsg=(ui->leEchoMessage->text()+"      ").left(6);
         gen_echocall_(const_cast <char *> (echoMsg.toLatin1().constData()),const_cast<int *>(itone),(FCL)6);
       }
@@ -17363,7 +17363,7 @@ void MainWindow::transmit (double snr)
     double freq=1500.0+m_fDither;
     double toneSpacing=0.0;
 
-    if(ui->rbEchoMessage->isChecked() or ui->rbEchoCW->isChecked()) {
+    if(!m_tune and (ui->rbEchoMessage->isChecked() or ui->rbEchoCW->isChecked())) {   // voce 727, da WSJT-X 5c2d9008b
 
       if(ui->rbEchoCW->isChecked()) {
         freq=1500.0;

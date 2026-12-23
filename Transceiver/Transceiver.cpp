@@ -83,7 +83,7 @@ ENUM_QDATASTREAM_OPS_IMPL (Transceiver, MODE);
 
 ENUM_CONVERSION_OPS_IMPL (Transceiver, MODE);
 
-bool operator != (Transceiver::TransceiverState const& lhs, Transceiver::TransceiverState const& rhs)
+bool differs_except_meters (Transceiver::TransceiverState const& lhs, Transceiver::TransceiverState const& rhs)
 {
   return lhs.online_ != rhs.online_
     || lhs.rx_frequency_ != rhs.rx_frequency_
@@ -106,14 +106,19 @@ bool operator != (Transceiver::TransceiverState const& lhs, Transceiver::Transce
     || lhs.nsym_ != rhs.nsym_
     || lhs.volume_ != rhs.volume_
     || lhs.txvolume_ != rhs.txvolume_
-    || lhs.level_ != rhs.level_
-    || lhs.power_ != rhs.power_
-    || lhs.swr_ != rhs.swr_
-    || lhs.alc_ != rhs.alc_
     || lhs.tuning_ranges_ != rhs.tuning_ranges_
     || lhs.satellite_ != rhs.satellite_
     || lhs.tx_mode_ != rhs.tx_mode_
     || lhs.duplex_ != rhs.duplex_;
+}
+
+bool operator != (Transceiver::TransceiverState const& lhs, Transceiver::TransceiverState const& rhs)
+{
+  return differs_except_meters (lhs, rhs)
+    || lhs.level_ != rhs.level_
+    || lhs.power_ != rhs.power_
+    || lhs.swr_ != rhs.swr_
+    || lhs.alc_ != rhs.alc_;
 }
 
 bool operator == (Transceiver::TransceiverState const& lhs, Transceiver::TransceiverState const& rhs)

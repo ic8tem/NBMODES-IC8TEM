@@ -549,6 +549,60 @@ private:
     QCOMPARE (fixture.state.swr (), 0u);
   }
 
+  // IC8TEM-Claude (23/12, voce 727, da WSJT-X 85c84d596): SWR e watt al primo giro col PTT gia' su, non al terzo
+  Q_SLOT void metersOnTheFirstSettledPoll ()
+  {
+    RigFixture fixture {RIG_VFO_A};
+    QVERIFY (fixture.registered);
+    fixture.caps.has_get_level = RIG_LEVEL_SWR | RIG_LEVEL_RFPOWER_METER_WATTS;
+    fixture.caps.get_level = [] (RIG * rig, vfo_t vfo, setting_t level, value_t * value) -> int
+      {
+        if (level == RIG_LEVEL_RFPOWER_METER_WATTS) {value->f = 12.5f; return RIG_OK;}
+        if (level == RIG_LEVEL_SWR) {value->f = 3.25f; return RIG_OK;}
+        return RigFixture::active->original.get_level (rig, vfo, level, value);
+      };
+    fixture.start (true);
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    fixture.establish_split ();
+    auto poll = [&] {return QMetaObject::invokeMethod (fixture.transceiver.get (), "handle_timeout", Qt::DirectConnection);};
+    for (int i = 0; i < 3; ++i) QVERIFY (poll ());
+    auto command = fixture.state;
+    command.ptt (true);
+    fixture.transceiver->set (command, 4);
+    QVERIFY (poll ());
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    QVERIFY (fixture.state.ptt ());
+    QCOMPARE (fixture.state.swr (), 325u);
+    QCOMPARE (fixture.state.power (), 12500u);
+  }
+
+  // la frequenza che non e' ancora quella chiesta si aspetta come prima
+  Q_SLOT void waitForUnsettledSplitFrequency ()
+  {
+    RigFixture fixture {RIG_VFO_A};
+    QVERIFY (fixture.registered);
+    fixture.start ();
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+    fixture.establish_split ();
+    auto poll = [&] {return QMetaObject::invokeMethod (fixture.transceiver.get (), "handle_timeout", Qt::DirectConnection);};
+    for (int i = 0; i < 3; ++i) QVERIFY (poll ());
+    auto const expected = fixture.state.tx_frequency ();
+    QCOMPARE (expected, Radio::Frequency {14075000});
+    auto command = fixture.state;
+    command.ptt (true);
+    fixture.transceiver->set (command, 4);
+    auto const observed = expected + 1000;
+    QCOMPARE (rig_set_freq (fixture.rig, fixture.tx_vfo, observed), RIG_OK);
+    for (int i = 0; i < 2; ++i)
+      {
+        QVERIFY (poll ());
+        QCOMPARE (fixture.state.tx_frequency (), expected);
+      }
+    QVERIFY (poll ());
+    QCOMPARE (fixture.state.tx_frequency (), observed);
+    QVERIFY2 (fixture.failure.isEmpty (), qPrintable (fixture.failure));
+  }
+
   // NBMODES (voce 47): potenza RF via CAT con la radio finta di Hamlib (nessuna radio vera, nessun PTT).
   // Si legge solo su richiesta, si scrive solo con set_rf_power; senza RIG_LEVEL_RFPOWER il cursore sparisce.
   Q_SLOT void rfPowerIsReadAndWrittenOnlyOnRequest_data ()
