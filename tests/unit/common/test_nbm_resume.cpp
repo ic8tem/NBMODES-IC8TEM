@@ -69,9 +69,18 @@ private Q_SLOTS:
     QSKIP ("solo macOS");
 #else
     auto const key = CFSTR ("ApplePersistenceIgnoreState");
+    // voce 733: QtTest accende la stessa chiave nei valori di riserva del processo, e CFPreferencesGetAppBooleanValue li
+    // vede: si guarda solo quello che e' scritto nelle preferenze dell'applicazione
+    auto const written = [key] {
+        auto const value = CFPreferencesCopyValue (key, kCFPreferencesCurrentApplication, kCFPreferencesCurrentUser, kCFPreferencesAnyHost);
+        bool const yes = value && CFGetTypeID (value) == CFBooleanGetTypeID () && CFBooleanGetValue (static_cast<CFBooleanRef> (value));
+        if (value) CFRelease (value);
+        return yes;
+      };
     CFPreferencesSetAppValue (key, nullptr, kCFPreferencesCurrentApplication);
-    QVERIFY (!CFPreferencesGetAppBooleanValue (key, kCFPreferencesCurrentApplication, nullptr));
+    QVERIFY (!written ());
     nbm::noReopenQuestion ();
+    QVERIFY (written ());
     QVERIFY (CFPreferencesGetAppBooleanValue (key, kCFPreferencesCurrentApplication, nullptr));
 #endif
   }

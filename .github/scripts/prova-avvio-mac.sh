@@ -333,7 +333,11 @@ interrompi 2
 ls -la "$HOME/Library/Saved Application State/it.ic8tem.nbmodes.savedState" > "$RISULTATI/2-finestre-salvate-da-macos.txt" 2>&1
 rm -rf "$PROVA"
 mkdir -p "$(dirname "$INI")" "$DATI"
-cat > "$INI" <<'EOF'
+# voce 733: i test di collaudo di ogni versione nuova finiscono qui con un avviso modale (nessuna radio, nessuna scheda
+# audio): macOS non lascia uscire un programma con un avviso aperto e la chiusura sembrava bloccata. Si danno per gia' fatti
+VERSIONE="$(basename "$DMG" | sed -n 's/.*-\([0-9][0-9.]*\)-macos-.*/\1/p')"
+[ -n "$VERSIONE" ] || avviso "versione non trovata nel nome del pacchetto: l'avviso dei test di collaudo puo' fermare la chiusura"
+cat > "$INI" <<EOF
 [Configuration]
 MyCall=K1ABC
 MyGrid=FN42
@@ -342,6 +346,7 @@ PSKReporter=false
 
 [NBM]
 FirstRunDone=true
+SelfTestVersion=$VERSIONE
 EOF
 prova 2 "senza registro, come dal Finder, dopo due chiusure di colpo a meta' avvio" "$LIMITE" "$ATTESA_VIVA" finder uscita "$RISULTATI/2-foto-di-nbmodes.png"
 if [ ! -s "$RISULTATI/2-foto-di-nbmodes.png" ]; then avviso "prova 2: NBMODES non ha salvato la foto della sua finestra"; fi
