@@ -4,6 +4,7 @@
 #include "Decoder/DecoderAnnotations.hpp"
 #include "WaitFeaturePolicy.hpp"
 #include "widgets/NbmTxOnDxFreq.hpp"
+#include "widgets/NbmWaitCallKeep.hpp"
 #include "qt_helpers.hpp"
 
 #include <QRegularExpression>
@@ -979,6 +980,10 @@ namespace DecodedMessageReaction
       if (nbm::txondx::keepCallingOnDxFrequency(snapshot.allowTxOnDxFrequency, snapshot.mode,
                                                 snapshot.specOp != SpecialOperatingActivity::NONE, stopTolerance)) {
         plan.txOnDxFrequencyKept = true;
+      } else if (nbm::waitcall::closesOtherQso(snapshot.waitAndCallControlChecked && snapshot.specOp == SpecOp::NONE,
+                                               parseDecodedMessage(message.message()).exchange)) {
+        // IC8TEM-Claude (24/12, voce 745): «Attendi e chiama» parte proprio su questa riga (RR73 del DX a un altro)
+        plan.waitCallKept = true;
       } else {
         appendEffect(plan, QsoReactionEffect::Kind::ClickStopTx);
         appendEffect(plan, QsoReactionEffect::Kind::LogStopped);

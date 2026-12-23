@@ -237,7 +237,7 @@ bool MainWindow::installAutoTxEnabled (bool checked)
   m_config.transceiver_tune (false);  // reset rig tuning
   if (checked) cancelWaitRetry (true);
   else invalidateWaitRetries ();
-  if (!checked && ui->DX_Call_Button->isChecked()) {
+  if (!checked && !m_nbmWaitCallKeep && ui->DX_Call_Button->isChecked()) {   // voce 745: non dopo uno stop per QRM
       ui->DX_Call_Button->click ();                         // disable Wait & Call
       no_wait_and_call = false;                             // reset Wait & Call
   }
@@ -590,6 +590,8 @@ void MainWindow::on_DX_Call_Button_clicked (bool checked)
 {
   cancelWaitRetry (false);
   no_wait_and_call = false;
+  m_nbmWaitCallKept.reset ();   // voce 745: acceso o spento, si riparte da capo
+  m_nbmWaitCallTx = 0;
   WaitFeatureContext const waitContext {
     m_mode,
     m_specOp,
@@ -740,7 +742,7 @@ void MainWindow::reset_transmit_controls_after_stop ()
   m_bCallingCQ = false;
   m_bAutoReply = false;         // ready for next
   m_maxPoints=-1;
-  if (ui->DX_Call_Button->isChecked()) ui->DX_Call_Button->click ();
+  if (!m_nbmWaitCallKeep && ui->DX_Call_Button->isChecked()) ui->DX_Call_Button->click ();   // voce 745
   invalidateWaitRetries ();
   tuneATU_Timer.stop ();        // stop tune watchdog when stopping Tune manually
   no_wait_and_call = false;

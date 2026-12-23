@@ -2955,8 +2955,8 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
         <translation>poi attendi il DX e richiamalo appena è decodificato</translation>
     </message>
     <message>
-        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
-        <translation>Spuntata: quando il DX non è decodificato per i periodi indicati sopra, la TX si ferma come sempre e poi NBMODES resta in attesa di quel DX (come col tasto destro su Abilita TX, cornice arancione): appena viene decodificato di nuovo lo richiama, al massimo per il tempo del watchdog TX, poi torna ad attendere, al massimo 3 volte. Un QSO a log, Halt TX, il tasto destro su Abilita TX, la chiamata a un&apos;altra stazione o il CQ chiudono l&apos;attesa. Non spuntata (di serie): la TX si ferma e basta.</translation>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>Spuntata: quando il DX non è decodificato per i periodi indicati sopra, la TX si ferma come sempre e poi NBMODES resta in attesa di quel DX (come col tasto destro su Abilita TX, cornice arancione): appena viene decodificato di nuovo lo richiama, finché non manca per gli stessi periodi o al massimo per il tempo del watchdog TX, poi torna ad attendere. Dopo 3 richiami interi senza QSO l&apos;attesa finisce; quelli interrotti perché il DX non si decodificava più non contano. Un QSO a log, Halt TX, il tasto destro su Abilita TX, la chiamata a un&apos;altra stazione o il CQ chiudono l&apos;attesa. Non spuntata (di serie): la TX si ferma e basta.</translation>
     </message>
     <message>
         <source>Allow TX on the same frequency as the DX</source>
@@ -22192,6 +22192,10 @@ A fine orario (o quando chiudi il programma) ti chiedo se vuoi l&apos;estratto A
     <message>
         <source>Waiting for %1</source>
         <translation>In attesa di %1</translation>
+    </message>
+    <message>
+        <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
+        <translation>Attendi e chiama spento: %1 chiamato per tutto il tempo del watchdog TX</translation>
     </message>
     <message>
         <source>Calling %1 (%2/%3)</source>

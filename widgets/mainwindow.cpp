@@ -11861,6 +11861,7 @@ void MainWindow::guiUpdate()
           nbmBackToCq = true;
         }
     }
+    if (wait_and_call && m_auto && !m_tune && m_ntx != 6) ++m_nbmWaitCallTx;   // voce 745
     // IC8TEM-Claude (11/12, voce 250, IC8TEM: «da 250 a 255», JTDX rc4 «Disable Tx if station not decoded N periods in
     // row»): se il DX non e' stato decodificato in N periodi di ricezione di fila (nessuna riga che parte da lui) la TX si
     // ferma come col watchdog. Spento di serie (NBM/DxNotDecodedPeriods = 0). Regola in widgets/NbmJtdxSeq.hpp.
@@ -13788,7 +13789,7 @@ bool MainWindow::applyQsoReactionEffect(DecodedMessageReaction::QsoReactionEffec
       bool const maTarget = m_nbmMaOn && !mapRun && !m_nbmMaTarget.isEmpty () && !dxBase.isEmpty ()
         && dxBase == Radio::base_callsign (m_nbmMaTarget);
       QScopedValueRollback<bool> keep {m_nbmHuntTxBlocked};
-      requestTxStop (TxEvidence::TxStopReason::DxQsoOnTxFrequency);
+      nbmWaitCallBusyStop ();   // voce 745: ferma la TX, ma «Attendi e chiama» resta armato
       if (huntTarget)
         {
           LOG_INFO ("CACCIA " << m_nbmHuntTarget.toStdString () << " e' in QSO con un altro: lo lascio, passo al prossimo");
@@ -21254,6 +21255,7 @@ void MainWindow::check_button_color()
       return attempt && (attempt->call != Radio::base_callsign(m_hisCall)
         || attempt->mode != m_mode || attempt->band != nominalRxBand () || attempt->period != m_TRperiod);
     };
+    nbmWaitCallCheck ();   // voce 745
     if (expiredContext(m_waitReplyAttempt)) cancelWaitRetry(true);
     if (expiredContext(m_waitCallAttempt)
         || (m_waitCallTimeoutOwner == WaitCallTimeoutOwner::WaitAndCall
@@ -21885,6 +21887,7 @@ DecodedMessageReaction::ReactionDisposition MainWindow::processWaitReplyCall(
     return attempt && (attempt->call != Radio::base_callsign(m_hisCall)
       || attempt->mode != m_mode || attempt->band != nominalRxBand () || attempt->period != m_TRperiod);
   };
+  nbmWaitCallCheck ();   // voce 745: cambiati banda, modo o periodo, l'attesa rimasta armata finisce prima di chiamare
   if (stale(m_waitReplyAttempt)) cancelWaitRetry(true);
   if (stale(m_waitCallAttempt)) cancelWaitRetry(false);
   acknowledgeWaitReply(message, receivedPeriod);

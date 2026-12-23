@@ -4770,7 +4770,7 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
       auto * waitRow = new QHBoxLayout;
       nbm_dx_not_decoded_wait_ = new QCheckBox {tr ("then wait for the DX and call again when decoded")};
       nbm_dx_not_decoded_wait_->setObjectName (QStringLiteral ("nbm_dx_not_decoded_wait_check_box"));
-      nbm_dx_not_decoded_wait_->setToolTip (tr ("Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops."));
+      nbm_dx_not_decoded_wait_->setToolTip (tr ("Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops."));
       waitRow->addSpacing (24);
       waitRow->addWidget (nbm_dx_not_decoded_wait_);
       waitRow->addStretch (1);

@@ -78,6 +78,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "Audio/WavLoadCoordinator.hpp"
 #include "commons.h"
 #include "widgets/NbmCallArm.hpp"   // IC8TEM-Claude (9/12, voce 90)
+#include "widgets/NbmWaitCallKeep.hpp"
 #include "lib/qra/q65/q65_limits.h"
 #include "FastDecode.hpp"
 #include "ReferenceSpectrum.hpp"
@@ -1986,6 +1987,13 @@ private:
   nbm::CallArm m_nbmCallArm;
   bool m_nbmCallArmAuto {false};   // IC8TEM-Claude (11/12, IK0NHT): aggancio armato dalla voce 250 («poi attendi il DX»)
   std::vector<DecodedText> m_nbmCallArmLines;
+  // IC8TEM-Claude (24/12, voce 745): «Attendi e chiama» resta armato dopo uno stop per QRM (NbmWaitCallKeep.hpp)
+  nbm::waitcall::Where nbmWaitCallWhere () const;
+  void nbmWaitCallBusyStop ();
+  void nbmWaitCallCheck ();
+  bool m_nbmWaitCallKeep {false};   // solo mentre si ferma la TX per QRM
+  int m_nbmWaitCallTx {0};          // TX fatte da quando il pulsante e' acceso
+  std::optional<nbm::waitcall::Where> m_nbmWaitCallKept;
   QLabel m_nbmCallArmLabel;
   QPointer<QFrame> m_nbmCallArmFrame;   // cornice arancione sopra Abilita TX
   nbm::CallArmTexts m_nbmCallArmTexts;   // voce 89: scritta e fumetto dell aggancio, rifatti solo se cambia lo stato
