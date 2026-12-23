@@ -262,6 +262,53 @@ private slots:
     QCOMPARE (placed[1].index, 2);
     QVERIFY (placed[1].xCentre + 30.0 <= 1000.0 + 1e-6);
   }
+
+  // IC8TEM-Claude (23/12, voce 737, IC8TEM: «Sì, spente di serie»): nominativi sopra i segnali in FT8 e FT4
+  void whoSendsAnFt8Message ()
+  {
+    QString const me {"IC8TEM"};
+    auto const cq = decodedCall ("CQ", "K1ABC", true, me);
+    QCOMPARE (cq.call, QString {"K1ABC"});
+    QVERIFY (cq.kind == Kind::Cq);
+    QVERIFY (decodedCall ("IC8TEM/P", "K1ABC", false, me).kind == Kind::Me);
+    QVERIFY (decodedCall ("W1AW", "EA8/DL3WDG", false, me).kind == Kind::Other);
+    QVERIFY (!decodedCall ("W1AW", "IC8TEM", false, me).valid ());        // sono io
+    QVERIFY (!decodedCall ("W1AW", "...", false, me).valid ());           // hash non risolto
+    QVERIFY (!decodedCall ("", "", false, me).valid ());                  // testo libero
+    QVERIFY (decodedCall ("W1AW", "K1ABC", false, "").kind == Kind::Other);
+  }
+
+  void oneFt8LabelPerStationUntilItGoes ()
+  {
+    Board board;
+    qint64 const hold = holdForPeriod (15.);
+    QVERIFY (hold > 30000 + 5000 && hold < 45000);                         // vive fino alla trasmissione dopo, non a quella ancora dopo
+    JttyCall const k1 {"K1ABC", Kind::Cq}, w1 {"W1AW", Kind::Other};
+    board.updateCall (k1, "riga 1", 500, ft8SignalWidth, 0, 1000, hold);
+    board.updateCall (w1, "riga 2", 900, ft8SignalWidth, 0, 1000, hold);
+    board.updateCall ({"K1ABC", Kind::Me}, "riga 3", 520, ft8SignalWidth, 30, 31000, hold);
+    auto const now = board.labels (31000);
+    QCOMPARE (now.size (), 2);
+    QCOMPARE (now[0].call, QString {"K1ABC"});
+    QCOMPARE (now[0].line, QString {"riga 3"});                            // il doppio clic usa la riga nuova
+    QCOMPARE (now[0].freq, 520.f);
+    QVERIFY (now[0].kind == Kind::Me);
+    QCOMPARE (board.labels (1000 + hold + 1).size (), 1);                 // W1AW non trasmette piu'
+    QVERIFY (board.labels (31000 + hold + 1).isEmpty ());
+  }
+
+  void anotherWavFileStartsClean ()
+  {
+    Board board;
+    board.setFromFile (true);
+    board.updateCall ({"K1ABC", Kind::Cq}, "a", 500, ft4SignalWidth, 15, 1000, 100);
+    board.updateCall ({"W1AW", Kind::Cq}, "b", 900, ft4SignalWidth, 15, 1000, 100);
+    QCOMPARE (board.labels (99999999).size (), 2);                        // da file non scadono
+    board.updateCall ({"N3GHI", Kind::Cq}, "c", 900, ft4SignalWidth, 30, 2000, 100);
+    QCOMPARE (board.labels (99999999).size (), 1);
+    board.setFromFile (false);
+    QVERIFY (board.isEmpty ());
+  }
 };
 
 QTEST_MAIN (TestJttyWaterfallCalls)

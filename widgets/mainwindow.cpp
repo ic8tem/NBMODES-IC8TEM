@@ -1237,6 +1237,14 @@ MainWindow::MainWindow(QDir const& temp_directory,
             ui->dxCallEntry->setText(call);
             if (setTx && ui->TxFreqSpinBox->isEnabled()) ui->TxFreqSpinBox->setValue(frequency);
           });
+  // IC8TEM-Claude (23/12, voce 737): doppio clic su un nominativo dello Spettro = doppio clic sulla sua riga in Attivita' di
+  // banda, con le stesse regole. In coda: prima finisce l'evento del mouse, perche' la scelta puo' aprire un avviso
+  connect(m_wideGraph.data(), &WideGraph::nbmCallActivated, this,
+          [this] (QString const& line, QString const& call, Qt::KeyboardModifiers modifiers) {
+            QTimer::singleShot (0, this, [this, line, call, modifiers] {
+                if ((m_mode == "FT8" || m_mode == "FT4") && SpecOp::FOX != m_specOp) doubleClickOnCall2 (line, call, modifiers, call);
+              });
+          });
   installJttyWideGraphKeyFilter ();
   m_wideGraph->setReferenceSpectrumAvailable(
         QFile::exists(m_config.writeable_data_dir ().absoluteFilePath ("refspec.dat")));
@@ -10388,6 +10396,9 @@ void MainWindow::readFromStdout()                             //readFromStdout
           QString distance = calculateDistanceAndBearing(decodedtext);
           displayDecodedTextLine(decodedtext1, line_read, distance, haveFSpread, fSpread, bDisplayPoints, classification, hiddenByWindow);
           if(m_position != 0) ui->decodedTextBrowser->horizontalScrollBar()->setValue(m_position);
+          // IC8TEM-Claude (23/12, voce 737): nominativo sopra il segnale nello Spettro, solo per le righe scritte davvero
+          if (writtenLeft && m_wideGraph->nbmDecodeCallsOn () && decodeContext.mode == m_mode && decodeContext.band == nominalRxBand ())
+            m_wideGraph->nbmDecodeCall (decodedtext0, decodeContext.trPeriod, m_config.my_callsign (), decodeContext.diskData);
         }
         if (m_mode=="FT8" && ((m_multithreadFT8 && m_ft8DecoderStart<2) or m_operatingFrequency.rx ()>45000000)) earlyDecodes.append(line_read); //ft8md
 
