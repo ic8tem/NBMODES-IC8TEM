@@ -15,6 +15,7 @@ class TestablePlotter final : public CPlotter
 {
 public:
   using CPlotter::mouseDoubleClickEvent;
+  using CPlotter::mousePressEvent;
   using CPlotter::mouseReleaseEvent;   // IC8TEM-Claude (20/12, voce 544): da WSJT-X 95d42a3 (clic sulle etichette)
 
   TestablePlotter ()
@@ -232,6 +233,115 @@ private slots:
     QVERIFY (!plotter.isOnCallLabel (plotter.callLabelRect ("DL3WDG").center ()));
     plotter.setMode ("JTTY");                       // and they are back in JTTY
     QCOMPARE (plotter.shownCallLabels ().size (), 1);
+  }
+
+  // IC8TEM-Claude (23/12, voce 737): in FT8 e FT4 solo se accese; clic semplice come sempre, doppio clic = la riga
+  static WaterfallCalls::Label decoded (QString const& call, float freq)
+  {
+    auto l = label (call, freq);
+    l.width = WaterfallCalls::ft8SignalWidth;
+    l.line = "120000 -10  0.1 " + QString::number (int (freq)) + " ~  CQ " + call + " FN42";
+    return l;
+  }
+
+  void ft8LabelsOnlyWhenTurnedOn ()
+  {
+    TestablePlotter plotter;
+    plotter.setMode ("FT8");
+    plotter.resize (1500, 400);
+    QCoreApplication::processEvents ();
+    plotter.setCallLabels ({decoded ("K1ABC", 1000)});
+    auto const picture = [&plotter] {
+        QImage img {plotter.size (), QImage::Format_RGB32};
+        plotter.render (&img);
+        return img;
+      };
+    auto const off = picture ();
+    QVERIFY (plotter.shownCallLabels ().isEmpty ());
+    plotter.setNbmDecodeCalls (true);
+    QCOMPARE (plotter.shownCallLabels (), (QStringList {"K1ABC"}));
+    QVERIFY (picture () != off);
+    plotter.setMode ("FT4");
+    QCOMPARE (plotter.shownCallLabels ().size (), 1);
+    plotter.setMode ("Q65");
+    QVERIFY (plotter.shownCallLabels ().isEmpty ());
+    plotter.setMode ("FT8");
+    plotter.setNbmDecodeCalls (false);
+    QCOMPARE (picture (), off);                     // spente: lo Spettro di prima, pixel per pixel
+  }
+
+  void aDoubleClickOnAnFt8LabelIsTheLine ()
+  {
+    TestablePlotter plotter;
+    plotter.setMode ("FT8");
+    plotter.setNbmDecodeCalls (true);
+    plotter.resize (1500, 400);
+    QCoreApplication::processEvents ();
+    auto const k1 = decoded ("K1ABC", 1000);
+    plotter.setCallLabels ({k1});
+    QSignalSpy freq (&plotter, &CPlotter::setFreq1), chosen (&plotter, &CPlotter::nbmCallActivated);
+    QSignalSpy again (&plotter, &CPlotter::freezeDecode1), jtty (&plotter, &CPlotter::jttyCallClicked);
+    auto const at = QPointF (plotter.callLabelRect ("K1ABC").center ());
+    auto const send = [&plotter, at] (QEvent::Type type) {
+        QMouseEvent e {type, at, Qt::LeftButton, Qt::LeftButton, Qt::NoModifier};
+        if (type == QEvent::MouseButtonPress) plotter.mousePressEvent (&e);
+        else if (type == QEvent::MouseButtonRelease) plotter.mouseReleaseEvent (&e);
+        else plotter.mouseDoubleClickEvent (&e);
+      };
+    send (QEvent::MouseButtonPress);
+    send (QEvent::MouseButtonRelease);
+    QCOMPARE (freq.size (), 1);                     // il clic semplice sceglie la frequenza, come sempre
+    QCOMPARE (jtty.size (), 0);
+    QCOMPARE (chosen.size (), 0);
+    again.clear ();
+    send (QEvent::MouseButtonDblClick);
+    send (QEvent::MouseButtonRelease);
+    QCOMPARE (chosen.size (), 1);
+    QCOMPARE (chosen[0][0].toString (), k1.line);
+    QCOMPARE (chosen[0][1].toString (), QString {"K1ABC"});
+    QCOMPARE (freq.size (), 1);                     // il secondo rilascio non sposta la frequenza del QSO
+    QCOMPARE (again.size (), 0);
+    send (QEvent::MouseButtonPress);
+    send (QEvent::MouseButtonRelease);
+    QCOMPARE (freq.size (), 2);                     // e il clic dopo funziona di nuovo
+    // fra i due clic li' e' arrivata un'altra stazione: non si chiama quella
+    plotter.setCallLabels ({decoded ("K2DEF", 1000)});
+    send (QEvent::MouseButtonDblClick);
+    QCOMPARE (chosen.size (), 1);
+    QCOMPARE (again.last ()[0].toInt (), 2);        // resta «decodifica qui», come altrove nella cascata
+  }
+
+  // PC vecchi: anche con la banda piena il disegno resta leggero
+  void aFullBandIsCheapToDraw ()
+  {
+    TestablePlotter plotter;
+    plotter.setMode ("FT8");
+    plotter.resize (1500, 400);
+    QCoreApplication::processEvents ();
+    QVector<WaterfallCalls::Label> many;
+    for (int i = 0; i < 80; ++i) many << decoded (QString {"K%1ABC"}.arg (i), 200 + 35 * i);
+    plotter.setCallLabels (many);
+    QImage img {plotter.size (), QImage::Format_RGB32};
+    auto const cost = [&] {
+        QPainter p {&img};
+        QElapsedTimer t;
+        t.start ();
+        for (int i = 0; i < 100; ++i) plotter.paintTo (p);
+        return t.nsecsElapsed () / 1e5;             // microsecondi per disegno
+      };
+    cost ();
+    double const off = cost ();
+    plotter.setNbmDecodeCalls (true);
+    cost ();
+    double const on = cost ();
+    qInfo ("disegno: spente %.0f us, accese %.0f us, %d scritte", off, on, plotter.shownCallLabels ().size ());
+    QVERIFY (on - off < 5000);
+    // la striscia pronta segue scala e scritte
+    auto const before = img;
+    plotter.setStartFreq (700);
+    cost ();
+    QVERIFY (img != before);
+    plotter.setStartFreq (0);
   }
 };
 

@@ -2024,6 +2024,13 @@ Since 1.11.0 the **Spectrum** window (the waterfall) can be made much narrower:
 «⋯» where there is little room); the same list opens with a **right-click on the header** and, from every view, with **☰ › View ›
 Waterfall lines and time**. The choice is saved at once.
 
+**Callsigns above the signals in FT8 and FT4 (item 737, from 1.14).** It is the last entry of the same list, off by default. When
+it is on, every line shown in Band Activity puts the callsign of the sending station on its signal, at the bottom of the
+waterfall: green for a CQ, red for a station calling you, grey for the others. A **double-click** on the callsign is the same as
+a double-click on its line; a single click chooses the frequency, as always. If two callsigns do not fit, the more important one
+stays: first who calls you, then the CQs. Lines hidden by the filters and lines with «?» have no callsign. Each one goes away
+shortly after the station is no longer decoded, and all of them go away if you change band, mode or radio frequency.
+
 | Choice | What you see |
 |---|---|
 | **RX and TX lines: full height** (default) | the green (RX) and red (TX) lines along the whole waterfall |
