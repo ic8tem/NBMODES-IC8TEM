@@ -651,6 +651,9 @@ int MainWindow::nbmLateIngest (QString const& utc, QStringList const& rawLines, 
           {
             ++hidden;
             LOG_INFO ("FASE TARDIVA " << utc.toStdString () << " (" << src.toStdString () << "): nuova ma nascosta dai filtri: " << l.toStdString ());
+            // IC8TEM-Claude (23/12, voce 723): i filtri tolgono solo la vista, in ALL.TXT la riga ci va, con «(L)», come quelle del
+            // decoder normale. Una volta sola: e' gia' in m_nbmLateSeen, e le altre fonti la saltano
+            write_all ("Rx", DecoderAnnotations::late_marked (l));
             continue;
           }
         if (view == nbm::LineView::RxFrequencyOnly)

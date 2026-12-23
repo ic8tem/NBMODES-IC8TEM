@@ -606,7 +606,11 @@ private Q_SLOTS:
     QVERIFY (main.contains ("filters_for_Wait_and_Pounce_only()) && !nbmFiltriHide && !nbmFoxQueueLeft ()) {"));
     QVERIFY (late.contains ("auto const view = nbmLineView (DecodedText {l}); if (view == nbm::LineView::Nowhere) { ++hidden; "
                             "LOG_INFO (\"FASE TARDIVA \" << utc.toStdString () << \" (\" << src.toStdString () << \"): nuova ma nascosta dai filtri: \" "
-                            "<< l.toStdString ()); continue; }"));
+                            "<< l.toStdString ()); write_all (\"Rx\", DecoderAnnotations::late_marked (l)); continue; }"));   // voce 723: resta in ALL.TXT
+    // una volta sola: segnata come vista prima dei filtri, e le fonti dopo la saltano
+    int const known = late.indexOf ("if (nbmLateAlreadySeen (msg)) {++known; continue;}");
+    int const noted = late.indexOf ("m_nbmLateSeen[msg] = QDateTime::currentMSecsSinceEpoch ();", known);
+    QVERIFY (known > 0 && noted > known && late.indexOf ("if (view == nbm::LineView::Nowhere)", noted) > noted);
     QVERIFY (late.contains ("m_nbmLateHideLeft = hideLeft;"));
     // voce 643, revisione: la riga doppia per me dal mio DX non passa dagli elenchi; il rapporto ricevuto passa sempre dalla regola
     // «per me e dal mio DX», mai da DecodedText::report
