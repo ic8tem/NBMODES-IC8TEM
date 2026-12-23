@@ -485,6 +485,10 @@ Descrizione completa nel capitolo **Decodifica**.
 - **TCI, split e messaggi** (voci 515 e 521, IW2DNI): con un SunSDR e lo split «Rig» il cambio di banda non dà più
   «Errore di controllo rig». Se il server TCI chiude il collegamento o il programma SDR è fermo, il riquadro rosso
   dice che cosa guardare.
+- **IC-9700, IC-9100 e IC-910H, cambio di banda** (voce 712, IC8TEM): col **CAT nativo** e con **Icom LAN**, se la banda
+  scelta era già sull'altro ricevitore la radio la rifiutava e il CAT dava errore. Ora NBMODES scambia Main e Sub e
+  riprova. Esempio: Main su 144,174 e Sub in FM su 433,500; un clic su 70 cm porta il Main su 432,174, sempre in USB-D,
+  e i 2 m passano sul Sub. Per ora provato solo con radio finte.
 - **Test CAT** (voce 556, IZ1KGY): se dura più di un secondo, sotto il pulsante si legge a che punto è e alla fine
   quanto è durato; il registro dice il tempo di ogni passaggio. Nessuna attesa è stata accorciata: NBMODES manda alla
   radio gli stessi comandi di WSJT-X.

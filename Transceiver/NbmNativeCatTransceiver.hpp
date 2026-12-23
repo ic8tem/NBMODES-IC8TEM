@@ -70,7 +70,6 @@ protected:
   void do_poll () override;
   bool frequency_readback_expected (RigFrequency::Path, Frequency) const override;
   // voce 660
-  void do_satellite (Satellite const& now, MODE back) override;
   bool sat_available () const override {return driver_ && driver_->satellite ();}
   bool sat_is_on () override;
   void sat_switch (bool on) override;

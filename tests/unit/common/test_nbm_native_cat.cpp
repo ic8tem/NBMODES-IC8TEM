@@ -264,7 +264,7 @@ namespace
           {
             if (r_->ptt) ++r_->forbidden;
             auto const hz = nc::icomFromBcd (b, 1, b.size () - 1);
-            if (band (hz) == band (r_->receiver[!r_->selected].freq)) return ok (false);
+            if (hz < 144000000 || band (hz) == band (r_->receiver[!r_->selected].freq)) return ok (false);
             now.freq = hz;
             return ok ();
           }
@@ -1063,7 +1063,99 @@ private slots:
     QVERIFY (sat.frequency (false, frequency));
     QCOMPARE (sent, (QList<QByteArray> {"07d0", frequency.toHex (), "07b0", "07d0", frequency.toHex ()}));
     refusals = 2;
+    sent.clear ();
     QVERIFY (!sat.frequency (false, frequency));
+    QCOMPARE (sent.count ("07b0"), 2);                       // voce 712: fuori banda, Main e Sub tornano com'erano
+  }
+
+  // IC8TEM-Claude (23/12, voce 712, IC8TEM): fuori dal satellite la radio rifiuta una banda che e' gia' sull'altro ricevitore.
+  // Prima la frequenza non cambiava e il CAT si chiudeva
+  void bandOnTheOtherReceiver_data ()
+  {
+    QTest::addColumn<int> ("civ");
+    QTest::addColumn<bool> ("hasData");
+    QTest::addColumn<bool> ("withMode");
+    QTest::newRow ("IC-9700") << 0xA2 << true << true;
+    QTest::newRow ("IC-9700, Modo su Nessuno") << 0xA2 << true << false;
+    QTest::newRow ("IC-9100") << 0x7C << true << true;
+    QTest::newRow ("IC-910H, senza modi dati") << 0x60 << false << false;
+  }
+
+  void bandOnTheOtherReceiver ()
+  {
+    QFETCH (int, civ);
+    QFETCH (bool, hasData);
+    QFETCH (bool, withMode);
+    auto r = std::make_shared<SatRadio> ();
+    r->civ = civ;
+    r->hasData = hasData;
+    r->receiver[0] = {144174000, 0x01, hasData ? 1 : 0};
+    auto const click = [withMode] (quint64 hz) {
+      auto st = terrestrial (hz);
+      if (!withMode) st.mode (Transceiver::UNK);
+      return st;
+    };
+    SatRig rig {r, ""};
+    rig.set (click (144170000));
+    QCOMPARE (r->count ("07b0"), 0);                        // accettata subito: nessun comando in piu'
+    for (quint64 hz : {432174000ull, 144174000ull, 432174000ull})
+      {
+        rig.set (click (hz));
+        QCOMPARE (rig.failures.count (), 0);
+        QCOMPARE (r->receiver[0].freq, hz);
+        QCOMPARE (r->receiver[0].mode, 0x01);               // il Sub era in FM: vale il modo di prima
+        QCOMPARE (r->receiver[0].data, hasData ? 1 : 0);
+        rig.poll (3);
+        QCOMPARE (rig.last ().frequency (), hz);
+      }
+    QCOMPARE (r->count ("07b0"), 3);
+    auto st = click (432174000);
+    st.ptt (true);
+    rig.set (st);
+    QCOMPARE (r->sent.freq, quint64 {432174000});
+    QCOMPARE (r->sent.mode, 0x01);
+    st.ptt (false);
+    rig.set (st);
+    QCOMPARE (r->count ("07b0"), 3);
+    QCOMPARE (r->forbidden, 0);
+    QVERIFY (!r->satmode);
+    rig.rig.stop ();
+  }
+
+  // una frequenza che la radio non ha resta un errore, con Main e Sub al loro posto; in trasmissione nessuno scambio
+  // un cambio di banda arrivato mentre si trasmette non scambia i ricevitori
+  void noExchangeWhileTransmitting ()
+  {
+    auto r = std::make_shared<SatRadio> ();
+    r->receiver[0] = {144174000, 0x01, 1};
+    SatRig rig {r, ""};
+    auto st = terrestrial (144174000);
+    rig.set (st);
+    st.ptt (true);
+    rig.set (st);
+    QVERIFY (r->ptt);
+    rig.set ([&st] {auto other = st; other.frequency (432174000); return other;} ());
+    QCOMPARE (r->count ("07b0"), 0);
+    QCOMPARE (r->receiver[0].freq, quint64 {144174000});
+    QCOMPARE (r->receiver[1].freq, quint64 {433500000});
+    rig.rig.stop ();
+  }
+  void refusedFrequencyLeavesTheReceivers ()
+  {
+    for (bool transmitting : {false, true})
+      {
+        auto r = std::make_shared<SatRadio> ();
+        FakeSatIcom link {r};
+        auto d = nc::Driver::make (nc::Family::IcomCiv, &link);
+        d->identify ();
+        QCOMPARE (d->exchangeBands, true);
+        d->exchangeBands = !transmitting;
+        QVERIFY_EXCEPTION_THROWN (d->setFrequency (transmitting ? 433000000 : 14074000), nc::Error);
+        QCOMPARE (r->receiver[0].freq, quint64 {145500000});
+        QCOMPARE (r->receiver[0].mode, 0x05);
+        QCOMPARE (r->receiver[1].freq, quint64 {433500000});
+        QCOMPARE (r->count ("07b0"), transmitting ? 0 : 2);
+      }
   }
 
   void satelliteUsesMainAndSub_data ()
@@ -1358,7 +1450,7 @@ private slots:
         r->receiver[0].freq = 144180000;                    // manopola
         r->receiver[0].mode = 0x00;
         poll ();
-        rig->set (terrestrial (433500000), ++n);            // banda sull'altro ricevitore: rifiutata come oggi
+        rig->set (terrestrial (433500000), ++n);            // banda sull'altro ricevitore: uno scambio (voce 712)
         rig->stop ();
         frames[wrapped] = r->frames;
       }
@@ -1366,6 +1458,7 @@ private slots:
     QCOMPARE (frames[1], frames[0]);
     QCOMPARE (signalled[1], signalled[0]);
     QCOMPARE (frames[0].removeAll (QByteArray::fromHex ("165A")), 1);   // all'apertura: la radio e' gia' in modalita' satellite?
+    QCOMPARE (frames[0].removeAll (QByteArray::fromHex ("07B0")), 1);
     for (auto const& f : frames[0])
       QVERIFY2 (0x07 != f.at (0) && 0x16 != f.at (0) && !f.startsWith (QByteArray::fromHex ("1A07")), f.toHex (' ').constData ());
   }

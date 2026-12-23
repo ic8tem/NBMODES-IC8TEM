@@ -389,12 +389,6 @@ nc::Driver& NbmNativeCatTransceiver::connected ()
   return *driver_;
 }
 
-void NbmNativeCatTransceiver::do_satellite (Satellite const& now, MODE back)
-{
-  connected ().exchangeBands = true;
-  IcomSatmodeTransceiver::do_satellite (now, back);
-}
-
 bool NbmNativeCatTransceiver::sat_is_on ()
 {
   return connected ().satelliteOn ();
@@ -431,6 +425,7 @@ void NbmNativeCatTransceiver::do_frequency (Frequency f, MODE m, bool no_ignore)
   CAT_TRACE (f << ' ' << state ());
   if (satmode ()) return satmode_frequency (f, m, no_ignore);   // voce 660
   if (!driver_) throw error {tr ("native CAT: the radio is not connected")};
+  driver_->exchangeBands = !keyed_ && !state ().ptt ();   // voce 712
   try
     {
       driver_->setFrequency (f);
