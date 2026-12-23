@@ -248,15 +248,16 @@ private:
   }
 
 private slots:
-  // IC8TEM-Claude (17/12, voce 481 A14, IC8TEM: «Sì, 2000 righe sui 4 GB»): 2000 righe sui PC con 4 GB o meno
+  // voce 481 A14, poi voce 738 (IC8TEM: «1000 sui PC da 4 GB»): 1000 righe sui PC con 4 GB o meno
   void panelLinesFollowRam ()
   {
-    QCOMPARE (nbm::panelMaxLines (3263, false), 2000);    // 4 GB, Windows 7 a 32 bit
-    QCOMPARE (nbm::panelMaxLines (4007, false), 2000);    // 4 GB con scheda integrata
+    QCOMPARE (nbm::panelMaxLines (3263, false), 1000);    // 4 GB, Windows 7 a 32 bit
+    QCOMPARE (nbm::panelMaxLines (4007, false), 1000);    // 4 GB con scheda integrata
     QCOMPARE (nbm::panelMaxLines (5978, false), 5000);    // 6 GB
     QCOMPARE (nbm::panelMaxLines (16310, false), 5000);
     QCOMPARE (nbm::panelMaxLines (0, false), 5000);       // RAM non nota
-    // IC8TEM (18/12): «Sì, sempre 2000 nella x86», qualunque sia la RAM
+    QCOMPARE (nbm::panelMaxLines (3263, true), 1000);     // voce 738: 4 GB, anche a 32 bit
+    // IC8TEM (18/12): «Sì, sempre 2000 nella x86», sopra i 4 GB
     QCOMPARE (nbm::panelMaxLines (16310, true), 2000);
     QCOMPARE (nbm::panelMaxLines (0, true), 2000);
     QCOMPARE (nbm::panelMaxLines (16310), sizeof (void *) == 4 ? 2000 : 5000);   // questa compilazione
@@ -264,10 +265,10 @@ private slots:
     DisplayText::setNbmMaxLines (nbm::panelMaxLines (4007, false));
     {
       DisplayText display;
-      QCOMPARE (display.document ()->maximumBlockCount (), 2000);
+      QCOMPARE (display.document ()->maximumBlockCount (), 1000);
       QTextCursor cursor {display.document ()};
       for (int i = 0; i < 2500; ++i) cursor.insertText (QStringLiteral ("riga %1\n").arg (i));
-      QCOMPARE (display.document ()->blockCount (), 2000);
+      QCOMPARE (display.document ()->blockCount (), 1000);
       QVERIFY (display.document ()->lastBlock ().previous ().text ().startsWith (QStringLiteral ("riga 2499")));
     }
     DisplayText::setNbmMaxLines (nbm::kPanelLinesDefault);

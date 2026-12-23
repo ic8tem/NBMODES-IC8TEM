@@ -12,8 +12,8 @@ Priorità di IC8TEM. GUI: schermi piccoli e viste JTDX, MSHV e compatta. FT8 e F
 - **[IN CORSO] 760**, studio del binario di JTDX 2.2.160 rc9 (IC8TEM, 23/12: «reverse engineering jtdx 2.2.160 rc9»). Solo studio, rapporto in `docs/STUDIO-JTDX-RC9-760.md`.
 - **[IN CORSO] 758**, documento sui Bessel e il Q65 in italiano, inglese e tedesco.
 - **[DA FARE] 737**, etichette coi nominativi sopra i segnali nello Spettro, anche in FT8 e FT4. Risposta: «Sì, spenta di serie». Da menu; spenta non deve costare CPU (riga 17 dello studio sulle beta).
-- **[DA FARE] 738**, riquadro delle decodifiche a 1000 righe sui PC da 4 GB, 2000 sugli altri. Risposta: «1000 sui PC da 4 GB». ALL.TXT resta intero (punto G8 dello studio 542).
-- **[DA FARE] 739**, copia giornaliera delle impostazioni e finestra per tornare a un giorno precedente. Risposta: «Sì, ultimi 7 giorni» (riga 114 dello studio sulle beta).
+- **[FATTA] 738**, riquadro delle decodifiche a 1000 righe sui PC da 4 GB; gli altri restano a 5000 (2000 nella 32 bit), com'erano. Risposta: «1000 sui PC da 4 GB». ALL.TXT resta intero (punto G8 dello studio 542).
+- **[FATTA, testi solo in inglese e italiano] 739**, copia giornaliera delle impostazioni e finestra per tornare a un giorno precedente. Risposta: «Sì, ultimi 7 giorni» (riga 114 dello studio sulle beta).
 - **[DA FARE] 740**, schermi piccoli: più righe di decodifica e meno spazio ai comandi a 1024x768 e 1366x768. Qui dentro anche 721, la vista normale a 1024x768 con Segoe UI 9 e la vista MSHV a 1366x728. Bozzetti da far vedere a IC8TEM; foto solo fra le 24:00 e le 8:00.
 - **[DA FARE] 741**, viste JTDX, MSHV e compatta: portarci i comandi che oggi si trovano solo nella vista normale. Prima l'elenco di ciò che manca, vista per vista, da mostrare a IC8TEM.
 - **[DA FARE] 742**, PC con 2 core e 4 GB: al primo avvio il programma riconosce il PC lento e chiede se partire col decoder FT8 leggero o con quello pieno. Risposta: «Chiedi al primo avvio», quindi NON leggero da solo. Banco 542, punto D1: 5,4 → 1,3 s di CPU a periodo, righe 1059 contro 1110. L'avviso non deve essere modale (lezione della 736).

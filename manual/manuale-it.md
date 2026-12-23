@@ -1092,8 +1092,8 @@ slot prima di lasciarlo». Se richiama, torna in coda. Vedi «Comandi sulla coda
   **☰ › Vista › Aspetto › Disegno di waterfall e spettro › Automatico (GPU se adatta)** riprova la GPU dopo 7 giorni (un driver
   nuovo può aver corretto il difetto); con **Sempre con la GPU** resta sulla GPU.
 - **Storico dei pannelli** (voce 481): sui PC con 4 GB di RAM o meno i pannelli delle decodifiche tengono le ultime
-  2000 righe, così la memoria non cresce nelle sessioni lunghe; nella versione a 32 bit sempre 2000. Sugli altri PC lo
-  storico resta com'era.
+  1000 righe (2000 fino alla 1.13), così la memoria non cresce nelle sessioni lunghe; nella versione a 32 bit con più di
+  4 GB sono 2000. Sugli altri PC lo storico resta com'era. ALL.TXT ha sempre tutte le righe.
 - **CALL3.TXT più veloce** (voce 486): si legge in una frazione di secondo, la fase tardiva non ne tiene una seconda
   copia in memoria e il file si salva al massimo una volta l'ora e alla chiusura.
 
@@ -2444,8 +2444,8 @@ partiranno da … Hz (WideGraph/StartFreq nel file): si cambia con «Inizio» ne
   **JTDX**.
 - Le schede della colonna di destra si possono chiudere con un clic sul titolo: chiuse occupano meno spazio e lasciano
   più righe alle altre.
-- Dalla 1.11.0, sui PC con 4 GB di RAM o meno (e sempre nella versione a 32 bit) i pannelli delle decodifiche tengono
-  le ultime **2000 righe** invece di 5000, così la memoria non cresce nelle sessioni lunghe. Il registro dettagliato
+- Dalla 1.14, sui PC con 4 GB di RAM o meno i pannelli delle decodifiche tengono le ultime **1000 righe** invece di 5000
+  (2000 nella versione a 32 bit con più memoria), così la memoria non cresce nelle sessioni lunghe. Il registro dettagliato
   scrive all'avvio quante righe tiene.
 - Con la finestra ridotta a icona NBMODES non aggiorna i comandi che non si vedono; quando la riapri si rimette in pari
   entro mezzo secondo.
@@ -6350,6 +6350,10 @@ l'elenco, con le voci dei lavori fra parentesi.
 - **Copia di sicurezza del .ini** (voce 499): NBMODES tiene una copia dell'ultimo file delle impostazioni sano
   (`.ini.lastgood`). Se all'avvio il file è vuoto, tagliato o rovinato, rimette la copia, tiene quello rovinato con un
   nome che finisce in `.rovinato-<data>` e avvisa.
+- **Impostazioni dei giorni scorsi** (voce 739, dalla 1.14): NBMODES tiene una copia delle impostazioni per ognuno degli
+  ultimi 7 giorni in cui l'hai usato. Con **☰ › File › Impostazioni dei giorni scorsi…** scegli il giorno e premi **Torna a
+  questo giorno…**: NBMODES si chiude, e quando lo riapri trovi radio, audio, profili e opzioni di quel giorno. Il log e
+  ALL.TXT non si toccano. Quelle che avevi prima restano nello stesso elenco, così puoi tornare anche a quelle.
 
 ### Memoria, radio e log
 

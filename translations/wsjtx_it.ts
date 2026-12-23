@@ -42241,6 +42241,10 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
         <source>The last 20 short notices with their time: QSOs logged, refusals, errors.</source>
         <translation>Gli ultimi 20 avvisi brevi con l&apos;ora: QSO registrati, rifiuti, errori.</translation>
     </message>
+    <message>
+        <source>Goes back to the settings of one of the last 7 days.</source>
+        <translation>Torna alle impostazioni di uno degli ultimi 7 giorni.</translation>
+    </message>
 </context>
 <context>
     <name>NbmNews</name>
@@ -42306,6 +42310,10 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
     <message>
         <source>DX</source>
         <translation>DX</translation>
+    </message>
+    <message>
+        <source>Settings of the past days…</source>
+        <translation>Impostazioni dei giorni scorsi…</translation>
     </message>
 </context>
 <context>
@@ -43468,6 +43476,73 @@ Importalo: i suoi QSO si copiano una volta nel log di NBMODES, senza doppioni.</
     <message>
         <source>No notices yet.</source>
         <translation>Ancora nessun avviso.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::IniCopiesDialog</name>
+    <message>
+        <source>Settings of the past days</source>
+        <translation>Impostazioni dei giorni scorsi</translation>
+    </message>
+    <message>
+        <source>NBMODES keeps a copy of the settings for each of the last 7 days it was used. Going back changes radio, audio, profiles and all the options; the log and ALL.TXT are not touched.</source>
+        <translation>NBMODES tiene una copia delle impostazioni per ognuno degli ultimi 7 giorni in cui l&apos;hai usato. Tornando indietro cambiano radio, audio, profili e tutte le opzioni; il log e ALL.TXT non si toccano.</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>Giorno</translation>
+    </message>
+    <message>
+        <source>Callsign</source>
+        <translation>Nominativo</translation>
+    </message>
+    <message>
+        <source>Radio</source>
+        <translation>Radio</translation>
+    </message>
+    <message>
+        <source>Audio input</source>
+        <translation>Ingresso audio</translation>
+    </message>
+    <message>
+        <source>The chosen settings will be back at the next start of NBMODES.</source>
+        <translation>Le impostazioni scelte tornano al prossimo avvio di NBMODES.</translation>
+    </message>
+    <message>
+        <source>Go back to this day…</source>
+        <translation>Torna a questo giorno…</translation>
+    </message>
+    <message>
+        <source>Keep the current settings</source>
+        <translation>Tieni quelle di adesso</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Chiudi</translation>
+    </message>
+    <message>
+        <source>Before the last time you went back</source>
+        <translation>Prima dell&apos;ultimo ritorno indietro</translation>
+    </message>
+    <message>
+        <source>Today, first start (%1)</source>
+        <translation>Oggi, primo avvio (%1)</translation>
+    </message>
+    <message>
+        <source>Go back to these settings: %1?
+
+NBMODES closes now: open it again and you will find them. The current settings are kept and stay in this list.</source>
+        <translation>Tornare a queste impostazioni: %1?
+
+NBMODES adesso si chiude: riaprilo e le ritrovi. Quelle di adesso si conservano e restano in questo elenco.</translation>
+    </message>
+    <message>
+        <source>Close NBMODES and go back</source>
+        <translation>Chiudi NBMODES e torna indietro</translation>
+    </message>
+    <message>
+        <source>The settings file cannot be written: nothing was changed.</source>
+        <translation>Il file delle impostazioni non si può scrivere: non è cambiato niente.</translation>
     </message>
 </context>
 </TS>

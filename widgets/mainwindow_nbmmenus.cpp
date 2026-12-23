@@ -20,6 +20,7 @@
 #include <QUrl>
 #include "NbmVerboseRest.hpp"
 #include "NbmMenuTips.hpp"
+#include "NbmIniCopiesDialog.hpp"   // voce 739: impostazioni dei giorni scorsi
 #include <QCoreApplication>
 #include <QFile>
 #include <QKeyEvent>
@@ -319,10 +320,18 @@ void MainWindow::nbmMenuTree ()
     note->setObjectName (QStringLiteral ("nbmActVerboseNote"));   // voce 412
     note->setEnabled (false);
   }
+  // IC8TEM-Claude (23/12, voce 739, IC8TEM: «Sì, ultimi 7 giorni»): copie giornaliere delle impostazioni
+  auto * iniDays = new QAction {tr ("Settings of the past days…"), this};
+  iniDays->setObjectName (QStringLiteral ("nbmActIniCopies"));
+  connect (iniDays, &QAction::triggered, this, [this] {
+      nbm::IniCopiesDialog d {m_settings->fileName (), this};
+      // la copia si rimette al prossimo avvio: si chiude per la strada di sempre, con le sue domande
+      if (QDialog::Accepted == d.exec ()) QTimer::singleShot (0, this, [this] {close ();});
+    });
   place (ui->menuFile, {ui->actionOpen, ui->actionOpen_next_in_directory, ui->actionDecode_remaining_files_in_directory,
                         ui->menuSave->menuAction (), act ("nbmActSdrSource"), SEP,
                         fileLog->menuAction (), fileLists->menuAction (), fileVerbose->menuAction (), SEP,
-                        act ("nbmActImportSettings"), act ("nbmActGuidedReconfig"), ui->actionSettings, SEP,
+                        act ("nbmActImportSettings"), iniDays, act ("nbmActGuidedReconfig"), ui->actionSettings, SEP,
                         ui->actionExit});
 
   // ---- Vista ----
