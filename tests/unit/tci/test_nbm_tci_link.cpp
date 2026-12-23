@@ -2,6 +2,7 @@
 // comandi spezzati in piu' messaggi, tempi della riconnessione ogni 5 s, TX ferma dopo una caduta in TX.
 
 #include <QtTest>
+#include <QFile>
 #include "Transceiver/NbmTciLink.hpp"
 
 namespace
@@ -401,6 +402,22 @@ private:
     QVERIFY (!s.blocksTx ());
     QVERIFY (!s.up (5000));               // niente «tornato» per un collegamento che non si stava piu' riprovando
     QVERIFY (s.down (6000, false));       // una nuova caduta si dice di nuovo
+  }
+
+  // IC8TEM-Claude (23/12, voce 728, da WSJT-X 326666b3d): fuori dalle bande l'audio TCI, il periodo e il tono partono
+  // lo stesso, senza il guasto «frequency is OOB». MainWindow non si costruisce qui: si legge il sorgente
+  Q_SLOT void no_out_of_band_refusals ()
+  {
+    for (auto name : {"widgets/mainwindow.cpp", "widgets/mainwindow_band.cpp"})
+      {
+        QFile f {QStringLiteral (NBM_SOURCE_DIR "/") + QLatin1String (name)};
+        QVERIFY2 (f.open (QIODevice::ReadOnly), name);
+        QString const text = QString::fromUtf8 (f.readAll ()).remove (QLatin1Char ('\r'));
+        QVERIFY2 (!text.contains ("frequency is OOB"), name);
+        for (auto const& line : text.split (QLatin1Char ('\n')))
+          if (line.contains ("transceiver_audio") || line.contains ("transceiver_trfrequency") || line.contains ("tci"))
+            QVERIFY2 (!line.contains ("!operatingBand ().isEmpty ()"), qPrintable (line.trimmed ()));
+      }
   }
 };
 
