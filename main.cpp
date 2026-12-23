@@ -304,8 +304,13 @@ namespace
     QString error;
   };
 
+  nbm::instance::LockOwner probe_lock_owner (QLockFile const& lock, QString const& lockPath, qint64& pid);
+
   LockFileRemovalResult remove_stale_lock_file (QLockFile& lock, QString const& path)
   {
+    // voce 681: si guarda adesso, non quando si e' aperto il messaggio: intanto il blocco puo' averlo preso un'altra copia
+    qint64 pid = 0;
+    if (!nbm::instance::mayRemoveLock (probe_lock_owner (lock, path, pid))) return {false, QString {}};
     if (lock.removeStaleLockFile ())
       {
         return {true, QString {}};
@@ -324,7 +329,6 @@ namespace
   }
 
   QString no_window_hint (nbm::instance::LockOwner const& owner, qint64 pid);
-  nbm::instance::LockOwner probe_lock_owner (QLockFile const& lock, QString const& lockPath, qint64& pid);
 
   // voce 651: i testi di WSJT-X dicono il nome di questo programma. Il testo da tradurre resta quello, tradotto in 37 lingue
   QString our_name (QString text) {return text.replace (QStringLiteral ("WSJT-X"), QStringLiteral (NBM_APP_LABEL));}
@@ -441,6 +445,12 @@ namespace
     if (!lock.getLockInfo (&pid, &host, &app) || pid <= 0) return o;
     o.infoKnown = true;
     o.sameHost = nbm::instance::sameComputer (host, QSysInfo::machineHostName ());
+#ifndef Q_OS_WIN
+    // voce 681: su Linux il nome del computer puo' cambiare con la rete, come sul Mac: se quel processo e' vivo qui ed e' questo
+    // programma, il blocco e' di qui
+    if (!o.sameHost && nbm_process_alive (pid))
+      o.sameHost = nbm::instance::sameProgramName (nbm_process_path (pid), QCoreApplication::applicationFilePath ());
+#endif
     if (!o.sameHost) return o;
     o.saidClosing = nbm::instance::saidClosing (lockPath, pid);   // voce 652
 #ifdef Q_OS_WIN
@@ -480,6 +490,7 @@ namespace
     // puo' morire mentre lo si aspetta)
     o.alive = nbm_process_alive (pid);
     auto const path = nbm_process_path (pid);
+    o.surelyOurs = nbm::instance::sameProgramName (path, QCoreApplication::applicationFilePath ());   // voce 681
     o.sameProgram = path.isEmpty () || nbm::instance::sameProgramName (path, QCoreApplication::applicationFilePath ());
 #endif
     return o;
@@ -685,7 +696,8 @@ namespace
         {
           auto const removal = remove_stale_lock_file (lock, path);
           notes << QStringLiteral ("Avvio: blocco dell'istanza orfano (PID %1 non piu' attivo): %2").arg (pid)
-            .arg (removal.removed ? QStringLiteral ("tolto, configurazione normale") : QStringLiteral ("non tolto: ") + removal.error);
+            .arg (removal.removed ? QStringLiteral ("tolto, configurazione normale") : QStringLiteral ("non tolto: ")
+                  + (removal.error.isEmpty () ? QStringLiteral ("l'ha preso un'altra copia") : removal.error));
           return removal.removed ? BusyLock::Retry : BusyLock::Ask;
         }
       case nbm::instance::LockVerdict::Hung:
@@ -1743,9 +1755,12 @@ int main(int argc, char *argv[])
                           details += '\n';
                           details += removal.error;
                         }
+                      qint64 owner_pid = 0;   // voce 681: copia viva, magari senza finestre: si dice come chiuderla
+                      auto const owner = probe_lock_owner (instance_lock, instance_lock_path, owner_pid);
                       MessageBox::warning_message (nullptr
                                                    , a.translate ("main", "Unable to remove stale lock file")
                                                    , our_name (a.translate ("main", "Close any running WSJT-X instance or remove the lock file manually after confirming WSJT-X is not running."))
+                                                     + no_window_hint (owner, owner_pid)
                                                    , details);
                     }
                   }

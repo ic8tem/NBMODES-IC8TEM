@@ -2262,6 +2262,7 @@ set_tests_properties (test_nbm_tx_on_dx_freq PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (17/12, voce 479, IK0LYL): blocco dell'istanza all'avvio (copia appesa, orfana, aperta) e seconda istanza
 add_executable (test_nbm_instance_lock test_nbm_instance_lock.cpp)
 target_include_directories (test_nbm_instance_lock PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_instance_lock PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
 target_link_libraries (test_nbm_instance_lock Qt5::Core Qt5::Test)
 add_test (NAME test_nbm_instance_lock COMMAND test_nbm_instance_lock)
 set_tests_properties (test_nbm_instance_lock PROPERTIES TIMEOUT 30)
@@ -2576,6 +2577,12 @@ target_include_directories (test_nbm_report_log PRIVATE ${CMAKE_SOURCE_DIR})
 target_link_libraries (test_nbm_report_log Qt5::Test)
 add_test (NAME test_nbm_report_log COMMAND test_nbm_report_log)
 set_tests_properties (test_nbm_report_log PROPERTIES TIMEOUT 30)
+# IC8TEM-Claude (23/12, voce 681): «Segnala problema» con un registro grande, uguale a prima e piu' veloce
+add_executable (test_nbm_report_log_big test_nbm_report_log_big.cpp)
+target_include_directories (test_nbm_report_log_big PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_report_log_big Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_report_log_big COMMAND test_nbm_report_log_big)
+set_tests_properties (test_nbm_report_log_big PROPERTIES TIMEOUT 60)
 # IC8TEM-Claude (22/12, voce 565, IC8TEM: «sdrplay, le extio, ic7610 per uso di map65 e qmap»): finestra MAP65 e QMAP e
 # controllo di quello che serve al ricevitore (Audio/NbmIqNeeds.hpp). Niente ricevitori e nessun programma avviato
 add_executable (test_nbm_map65_window test_nbm_map65_window.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmMap65Window.cpp

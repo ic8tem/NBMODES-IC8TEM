@@ -608,6 +608,9 @@ Sul Mac la causa di alcune chiusure improvvise non è ancora certa: chi le vede 
   Quasi tutti spariscono da soli quando il file torna a scriversi. Se `wsjtx.log` dà errore il QSO va lo stesso nel log
   ADIF e nei log esterni. Se non si scrive neanche il log ADIF, la riga del QSO resta nel registro verboso. La domanda sui
   certificati di rete non ferma più il programma: quella richiesta non viene fatta e, dopo **Ignora**, passano le prossime.
+- **Segnala problema più svelto** (voce 681): la lettura di un registro grande non tiene più ferma la finestra per secondi.
+- **Mac e Linux, «Rimuovi file di blocco»** (voce 681): il pulsante non toglie più il blocco a un NBMODES ancora aperto,
+  che faceva partire una seconda copia sulle stesse impostazioni e sulla stessa radio. Un messaggio lo dice.
 - **Decoder MSHV e lavori in sottofondo** (voce 551): due decoder MSHV insieme non fanno più cadere il programma al
   cambio di modo, e un errore del decoder MSHV fa perdere solo quel periodo. Un errore nei lavori in sottofondo (log,
   WAV, CALL3, locatori…) o un disco pieno non chiudono più NBMODES.
