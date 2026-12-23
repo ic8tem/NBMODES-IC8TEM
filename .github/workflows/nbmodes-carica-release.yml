@@ -5,6 +5,7 @@
 #   TAG=v1.10.0              release da creare (il tag deve esistere) o da completare
 #   TITOLO="..."             titolo, solo quando la crea
 #   NOTE=percorso            note di rilascio (in coda ci va da sola la tabella SHA-256 degli allegati)
+#   COMMIT=impronta          commit compilato: se il tag manca lo crea li' (facoltativo)
 #   FILE_RAMO=ramo           ramo provvisorio con i file compilati sul PC di IC8TEM, a pezzi (<file>.parte-*) e SHA256.txt
 #   RUNS="id1 id2 ..."       run da cui prendere gli artefatti «nbmodes-ic8tem-*» e «wsjtx-<v>-windows-x86_64-update»
 #                            (il pacchetto di aggiornamento x64 di build-windows.yml; puo' essere vuoto)
@@ -72,7 +73,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          TITOLO= NOTE= FILE_RAMO= RUNS=
+          TITOLO= NOTE= FILE_RAMO= RUNS= COMMIT=
           . .github/carica-release.env
           echo "release: $TAG  run: $RUNS  ramo dei file: $FILE_RAMO"
           mkdir -p out
@@ -116,6 +117,21 @@ jobs:
             cp -v "out/NBMODES-IC8TEM-$V-windows-x64-update.nbmpkg2" "out/NBMODES-IC8TEM-$V-windows-x64-update.nbmpkg"
           fi
           [ -n "$(ls out)" ] || { echo "::error::niente da allegare"; exit 1; }
+          # Claude (23/12, IC8TEM: «Crea il tag dal flusso»): con COMMIT nel .env il tag che manca si crea qui, su quel
+          # commit; se il tag c'e' gia' deve indicare lo stesso commit, altrimenti ci si ferma. Mai spostato.
+          if [ -n "$COMMIT" ]; then
+            [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::COMMIT deve essere l'impronta intera di un commit"; exit 1; }
+            for run in $RUNS; do
+              sha=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" -q .head_sha)
+              [ "$sha" = "$COMMIT" ] || { echo "::error::run $run compilata da $sha, non da $COMMIT"; exit 1; }
+            done
+            ora=$(git ls-remote "https://github.com/$GITHUB_REPOSITORY.git" "refs/tags/$TAG" "refs/tags/$TAG^{}" | tail -n 1 | cut -f1)
+            if [ -z "$ora" ]; then
+              gh api -X POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$TAG" -f sha="$COMMIT" -q .ref
+            elif [ "$ora" != "$COMMIT" ]; then
+              echo "::error::il tag $TAG indica $ora, non $COMMIT"; exit 1
+            fi
+          fi
           if ! gh release view "$TAG" --json tagName -q .tagName; then
             gh release create "$TAG" --verify-tag --draft --title "$TITOLO" --notes-file "$NOTE"
           fi
