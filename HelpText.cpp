@@ -1,6 +1,47 @@
 #include "HelpText.hpp"
 #include <QCoreApplication>
 #include <QRegularExpression>
+#include <QMap>
+
+namespace
+{
+  // IC8TEM-Claude (23/12, voce 687): le lettere Alt+ dei pulsanti cambiano con la lingua («&Erase» e' «&Cancella», «&Lookup» e'
+  // «&Ricerca») e passano davanti ai tasti fissi. L'aiuto le legge dai pulsanti: prima in italiano diceva che Alt+C cambia la
+  // risposta ai CQ, invece cancella
+  void useButtonLetters (QString& table)
+  {
+    struct {char const * text; char row;} const buttons[] {{"&Erase", 'E'}, {"&Stop", 'S'}, {"Log &QSO", 'Q'}, {"&Lookup", 0}};
+    QMap<QChar, int> taken;
+    QMap<char, QChar> letterOf;
+    for (auto const& b : buttons)
+      {
+        auto const text = QCoreApplication::translate ("MainWindow", b.text);
+        int const at = text.indexOf ('&');
+        if (at < 0 || at + 1 >= text.size ()) continue;
+        auto const letter = text[at + 1].toUpper ();
+        ++taken[letter];
+        if (b.row) letterOf[b.row] = letter;
+      }
+    auto const row = [] (QChar letter) {
+        return QRegularExpression {QStringLiteral (R"(\s*<tr><td><b>Alt\+%1\s*</b></td>.*?</tr>)").arg (letter)};
+      };
+    // prima si tolgono tutte, poi si rimettono: la lettera nuova di un pulsante puo' essere quella vecchia di un altro
+    QString again;
+    for (auto const& b : buttons)
+      {
+        if (!b.row) continue;
+        auto const m = row (b.row).match (table);
+        if (!m.hasMatch ()) continue;
+        auto line = m.captured ();
+        table.remove (m.capturedStart (), m.capturedLength ());
+        auto const letter = letterOf.value (b.row);
+        if (letter.isNull () || taken.value (letter) > 1) continue;   // due pulsanti con la stessa lettera: Qt non ne preme nessuno
+        again += line.replace (QStringLiteral ("Alt+") + b.row, QStringLiteral ("Alt+") + letter);
+      }
+    for (auto it = taken.cbegin (); it != taken.cend (); ++it) table.remove (row (it.key ()));
+    table.insert (table.lastIndexOf (QStringLiteral ("</tr>")) + 5, again);
+  }
+}
 
 namespace Radio
 {
@@ -61,6 +102,7 @@ QString HelpText::keyboardShortcuts()
     // IC8TEM-Claude (22/12, voce 578): in NBMODES i pulsanti Decode, Monitor, Enable TX e Tune non hanno la lettera Alt+.
     // Le quattro righe si tolgono qui, non dal testo: cosi' restano buone le traduzioni della tabella
     table.remove (QRegularExpression {R"(\s*<tr><td><b>Alt\+[DMNT]\s*</b></td>.*?</tr>)"});
+    useButtonLetters (table);
     // IC8TEM-Claude (22/12, voce 708): F1 apre il manuale NBMODES, non la guida di WSJT-X. Anche questa riga si cambia qui
     auto const f1 = QRegularExpression {R"(<tr><td><b>F1\s*</b></td><td>.*?</td></tr>)"}.match (table);
     if (f1.hasMatch ())
