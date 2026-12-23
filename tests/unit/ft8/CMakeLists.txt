@@ -33,6 +33,14 @@ wsjt_link_common_fortran (test_ft8_mtd_residual)
 
 add_test (NAME test_ft8_mtd_residual COMMAND test_ft8_mtd_residual)
 
+# IC8TEM-Claude (23/12, voce 690): il residuo comune non dipende dall'ordine di arrivo dei thread
+add_executable (test_ft8_mtd_order
+  test_ft8_mtd_order.f90)
+target_include_directories (test_ft8_mtd_order PRIVATE ${CMAKE_BINARY_DIR})
+wsjt_link_common_fortran (test_ft8_mtd_order)
+
+add_test (NAME test_ft8_mtd_order COMMAND test_ft8_mtd_order)
+
 add_executable (test_ft8_symbol_spectrum
   test_ft8_symbol_spectrum.f90)
 wsjt_link_common_fortran (test_ft8_symbol_spectrum)
