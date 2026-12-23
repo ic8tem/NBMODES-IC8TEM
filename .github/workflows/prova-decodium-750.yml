@@ -116,14 +116,15 @@ jobs:
         if: failure()
         run: |
           grep -E "error|Error|undefined reference" registro.txt | head -8 | cut -c1-300 | while read -r r; do echo "::error::$NOME: $r"; done || true
-      - name: Cartella pronta, versioni e prova di fumo
+      - name: Cartella pronta e versioni
         run: |
+          trap 'r=$?; echo "::error::$NOME: uscita $r alla riga $LINENO: $BASH_COMMAND" >&2' ERR
           d="pronto/$NOME"
           export PATH="$PWD/hamlib-prefix/bin:$PATH"
           for e in decodium-rx decodium-rx-finestra; do
             ldd "$d/$e.exe" | awk '/\/ucrt64\/|hamlib-prefix/ {print $3}'
             res=$(objdump -p "$d/$e.exe" | awk '/SizeOfStackReserve/ && !r {r=$2} END {print r}')
-            if [ "$((16#${res:-0}))" -ne 67108864 ]; then echo "::error::$NOME $e: riserva di stack $res, attesi 64 MB"; exit 1; fi
+            if [ "$((16#${res:-0}))" -ne 67108864 ]; then echo "::error::$NOME $e: riserva di stack $res, attesi 64 MB" >&2; exit 1; fi
           done | sort -u > dll.txt
           xargs -r -I{} cp {} "$d/" < dll.txt
           cp decodium-src/COPYING "$d/COPYING.txt"
@@ -132,12 +133,21 @@ jobs:
             echo "Decodium 4.0 Core Shannon, GPLv3. Compilato da NBMODES-IC8TEM solo per la prova della voce 750."
             echo "$DEPOSITO"; echo "tag $TAG, commit $COMMIT"
             echo "decodium-rx.exe: sorgenti non modificati. decodium-rx-finestra.exe: cambia solo il .cpp qui accanto."
-            echo; gcc --version | head -1; gfortran --version | head -1; cmake --version | head -1
+            echo; for c in gcc gfortran cmake; do $c --version 2>/dev/null | head -1 || echo "$c: assente"; done
             echo "opzioni C++ Release: $(grep -m1 '^CMAKE_CXX_FLAGS_RELEASE' decodium-build/CMakeCache.txt)"
             pacman -Q | grep -E 'ucrt-x86_64-(gcc|fftw|boost|qt6-base|qt6-multimedia|portaudio|crt|openssl)'
             echo "Hamlib 4.7.0 (compilata qui)"
           } > "$d/VERSIONI.txt"
           cat "$d/VERSIONI.txt"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: parte-${{ matrix.nome }}
+          path: pronto
+          retention-days: 7
+      - name: Prova di fumo
+        run: |
+          trap 'r=$?; echo "::error::$NOME: uscita $r alla riga $LINENO: $BASH_COMMAND" >&2' ERR
+          d="pronto/$NOME"
           mkdir -p prova && cp samples/FT8/210703_133430.wav prova/ && cd prova
           export PATH="/usr/bin"
           prova () {
@@ -150,15 +160,11 @@ jobs:
           prova decodium-rx "decodium-rx"
           DRX_PASSI="41:2:0:2200,47:2:0:2200,50:2:0:4500" prova decodium-rx-finestra "finestra di serie"
           DRX_PASSI="41:3:0:2200,47:3:0:2200,50:2:0:4500,50:4:1:-6550" prova decodium-rx-finestra "finestra Deep Search"
-      - uses: actions/upload-artifact@v7
-        with:
-          name: parte-${{ matrix.nome }}
-          path: pronto
-          retention-days: 7
 
   insieme:
     name: Un solo zip
     needs: rx
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     permissions:
       actions: read
