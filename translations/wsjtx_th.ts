@@ -366,6 +366,241 @@
         <source>OK</source>
         <translation>ตกลง</translation>
     </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Narrow-band digital mode program for radio amateurs.</source>
+        <translation>โปรแกรมโหมดดิจิทัลแถบแคบสำหรับนักวิทยุสมัครเล่น</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Build: commit %1, branch %2, %3, build %4</source>
+        <translation>Build: commit %1, branch %2, %3, build %4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Based on WSJT-X 3.3.0-beta8</source>
+        <translation>พัฒนาจาก WSJT-X 3.3.0-beta8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>version modified by IC8TEM since 26/11/2026.</source>
+        <translation>เวอร์ชันที่ IC8TEM ดัดแปลงตั้งแต่ 26/11/2026</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>It is not the official WSJT-X: report problems to IC8TEM, not to the WSJT Development Team.</source>
+        <translation>นี่ไม่ใช่ WSJT-X อย่างเป็นทางการ: โปรดรายงานปัญหาไปที่ IC8TEM ไม่ใช่ทีมพัฒนา WSJT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>WSJT-X&amp;trade; is a trademark of the WSJT Development Team.</source>
+        <translation>WSJT-X&amp;trade; เป็นเครื่องหมายการค้าของ WSJT Development Team</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>FT8 and FT4 protocols, with the LDPC(174,91) code, the CRC-14 and the BP+OSD decoder: Steve Franke, K9AN, Bill Somerville, G4WJS, and Joe Taylor, K1JT (QEX, July/August 2020).</source>
+        <translation>โปรโตคอล FT8 และ FT4 พร้อมรหัส LDPC(174,91), CRC-14 และตัวถอดรหัส BP+OSD: Steve Franke, K9AN, Bill Somerville, G4WJS และ Joe Taylor, K1JT (QEX, กรกฎาคม/สิงหาคม 2020)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>JT65 (2003): Joe Taylor, K1JT (QEX, September/October 2005), Reed-Solomon (63,12) code; Franke-Taylor soft-decision decoder by Steve Franke, K9AN, and K1JT (QEX, May/June 2016), built on the Berlekamp-Massey decoder of Phil Karn, KA9Q.</source>
+        <translation>JT65 (2003): Joe Taylor, K1JT (QEX, กันยายน/ตุลาคม 2005), รหัส Reed-Solomon (63,12); ตัวถอดรหัส soft-decision แบบ Franke-Taylor โดย Steve Franke, K9AN และ K1JT (QEX, พฤษภาคม/มิถุนายน 2016) สร้างบนตัวถอดรหัส Berlekamp-Massey ของ Phil Karn, KA9Q</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>JT4 (2007), WSPR (2008) and JT9 (2012): K1JT; convolutional code K=32, r=1/2 and Fano sequential decoder of Phil Karn, KA9Q; WSPR decoder (wsprd) largely by K9AN.</source>
+        <translation>JT4 (2007), WSPR (2008) และ JT9 (2012): K1JT; รหัส convolutional K=32, r=1/2 และตัวถอดรหัส Fano แบบลำดับของ Phil Karn, KA9Q; ตัวถอดรหัส WSPR (wsprd) ส่วนใหญ่โดย K9AN</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Q65 (2021, after QRA64 of 2016): K1JT, G4WJS, K9AN and Nico Palermo, IV3NWV; Q-ary repeat-accumulate (QRA) codes and their decoder by IV3NWV.</source>
+        <translation>Q65 (2021 ต่อจาก QRA64 ปี 2016): K1JT, G4WJS, K9AN และ Nico Palermo, IV3NWV; รหัส Q-ary repeat-accumulate (QRA) และตัวถอดรหัสโดย IV3NWV</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>FST4 and FST4W (2020): K9AN, G4WJS and K1JT; LDPC (240,101) and (240,74) codes and BP+OSD decoder by K9AN.</source>
+        <translation>FST4 และ FST4W (2020): K9AN, G4WJS และ K1JT; รหัส LDPC (240,101) และ (240,74) และตัวถอดรหัส BP+OSD โดย K9AN</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSK144 (2016): K9AN and K1JT (QEX, September/October 2017); LDPC (128,90) code by K9AN, LDPC (32,16) code of the short messages (MSK40) by K9AN and K1JT, belief-propagation decoder by K9AN.</source>
+        <translation>MSK144 (2016): K9AN และ K1JT (QEX, กันยายน/ตุลาคม 2017); รหัส LDPC (128,90) โดย K9AN, รหัส LDPC (32,16) ของข้อความสั้น (MSK40) โดย K9AN และ K1JT, ตัวถอดรหัส belief-propagation โดย K9AN</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>SuperFox (2024): K1JT and K9AN; Q-ary polar code (127,50) and its decoder by Nico Palermo, IV3NWV.</source>
+        <translation>SuperFox (2024): K1JT และ K9AN; รหัส Q-ary polar (127,50) และตัวถอดรหัสโดย Nico Palermo, IV3NWV</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Echo (measurement of your own lunar echoes): K1JT (QEX, September/October 2016); extended in WSJT-X 2.6 by KA1GT, DL3WDG and K1JT.</source>
+        <translation>Echo (การวัดเสียงสะท้อนจากดวงจันทร์ของคุณเอง): K1JT (QEX, กันยายน/ตุลาคม 2016); ขยายใน WSJT-X 2.6 โดย KA1GT, DL3WDG และ K1JT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Meteor scatter: FSK441 (2001), JT6M (2003), JTMS and ISCAT (2010) by K1JT (WSJT), without FEC; FSK315 (2015), FSK441 at 315 baud for 10 m, by ND0B; MSKMS: first version of MSK144 (LDPC (128,80) code of K9AN and K1JT) with meteor-scatter reports in dB, from MSHV. Decoders of these modes rewritten in C++ by Hrisimir Hristov, LZ2HV (MSHV).</source>
+        <translation>Meteor scatter: FSK441 (2001), JT6M (2003), JTMS และ ISCAT (2010) โดย K1JT (WSJT) ไม่มี FEC; FSK315 (2015), FSK441 ที่ 315 baud สำหรับ 10 m โดย ND0B; MSKMS: MSK144 รุ่นแรก (รหัส LDPC (128,80) ของ K9AN และ K1JT) พร้อมรายงาน meteor scatter เป็น dB จาก MSHV ตัวถอดรหัสของโหมดเหล่านี้เขียนใหม่ด้วย C++ โดย Hrisimir Hristov, LZ2HV (MSHV)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>PI4 (beacons): Bo Hansen, OZ2M (Next Generation Beacons), sync vector by Klaus, DJ5HG; convolutional code of JT4 with the Fano decoder of KA9Q; decoder rewritten in C++ by LZ2HV (MSHV).</source>
+        <translation>PI4 (บีคอน): Bo Hansen, OZ2M (Next Generation Beacons), sync vector โดย Klaus, DJ5HG; รหัส convolutional ของ JT4 กับตัวถอดรหัส Fano ของ KA9Q; ตัวถอดรหัสเขียนใหม่ด้วย C++ โดย LZ2HV (MSHV)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>FT2 (2026): Martino Merola, IU8LMC (ARI Caserta), with the LDPC(174,91) code of FT8/FT4; decoder rewritten in C++ by LZ2HV (MSHV).</source>
+        <translation>FT2 (2026): Martino Merola, IU8LMC (ARI Caserta) พร้อมรหัส LDPC(174,91) ของ FT8/FT4; ตัวถอดรหัสเขียนใหม่ด้วย C++ โดย LZ2HV (MSHV)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Code and ideas from other programs, with their authors and licences</source>
+        <translation>โค้ดและแนวคิดจากโปรแกรมอื่น พร้อมผู้เขียนและสัญญาอนุญาต</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>JTDX &amp;mdash; UA3DJY, ES1JA and the JTDX team, GPLv3: multithreaded FT8 decoder (ft8var), colours, filters and auto-sequencing rules.</source>
+        <translation>JTDX &amp;mdash; UA3DJY, ES1JA และทีม JTDX, GPLv3: ตัวถอดรหัส FT8 แบบหลายเธรด (ft8var), สี, ตัวกรอง และกฎการลำดับอัตโนมัติ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Interface translations (fr, pt, pt-BR, sv, tr, et, hr, lv and part of the others) by the JTDX 2.2.160-rc9 translators, GPLv3.</source>
+        <translation>คำแปลส่วนติดต่อ (fr, pt, pt-BR, sv, tr, et, hr, lv และบางส่วนของภาษาอื่น) โดยผู้แปล JTDX 2.2.160-rc9, GPLv3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSHV &amp;mdash; Hrisimir Hristov, LZ2HV, GPLv3 (folder mshv/): meteor scatter modes JTMS, FSK441, FSK315, ISCAT, JT6M, MS display, noise blanker, FT8/FT4 decoder for the SDR channels, Multi Answer idea and limits.</source>
+        <translation>MSHV &amp;mdash; Hrisimir Hristov, LZ2HV, GPLv3 (โฟลเดอร์ mshv/): โหมด meteor scatter JTMS, FSK441, FSK315, ISCAT, JT6M, จอ MS, noise blanker, ตัวถอดรหัส FT8/FT4 สำหรับช่อง SDR, แนวคิดและขีดจำกัดของ Multi Answer</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSHV-IC8TEM &amp;mdash; IC8TEM, GPLv3.</source>
+        <translation>MSHV-IC8TEM &amp;mdash; IC8TEM, GPLv3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: ideas, rewritten for NBMODES.</source>
+        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC และ Salvatore Raccampo, 9H1SR, GPLv3: แนวคิด เขียนใหม่สำหรับ NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MadModem &amp;mdash; Lucian-Ioan Papadopol, IZ6NNH, GPLv3: algorithm and DSP routines of the FT8/FT4 drift recovery; thanks to IZ6NNH also for sharing ideas.</source>
+        <translation>MadModem &amp;mdash; Lucian-Ioan Papadopol, IZ6NNH, GPLv3: อัลกอริทึมและรูทีน DSP ของการกู้ drift ใน FT8/FT4; ขอบคุณ IZ6NNH ที่แบ่งปันแนวคิดด้วย</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>WSJT-Z &amp;mdash; SQ9FVE and contributors, GPLv3: ideas of the W&amp;amp;P+ Hunt (Pounce, priority queue, Auto CQ, Auto Answer, Auto Call Next), rewritten for NBMODES.</source>
+        <translation>WSJT-Z &amp;mdash; SQ9FVE และผู้ร่วมพัฒนา, GPLv3: แนวคิดของ W&amp;amp;P+ Hunt (Pounce, คิวลำดับความสำคัญ, Auto CQ, Auto Answer, Auto Call Next) เขียนใหม่สำหรับ NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Ports by Manoj Kumar R, VU2CPL (mshv-macos-port and jtdx-vu, GPLv3): basic functions and ideas.</source>
+        <translation>งานพอร์ตโดย Manoj Kumar R, VU2CPL (mshv-macos-port และ jtdx-vu, GPLv3): ฟังก์ชันพื้นฐานและแนวคิด</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>ic7610ftdi (IC-7610 I/Q) &amp;mdash; Christoph Berg, DF7CB, MIT: protocol.</source>
+        <translation>ic7610ftdi (I/Q ของ IC-7610) &amp;mdash; Christoph Berg, DF7CB, MIT: โปรโตคอล</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Icom network protocol as documented by wfview (W6EL, M0VSE and contributors, GPLv3) and kappanhang (HA2NON, MIT); no code copied.</source>
+        <translation>โปรโตคอลเครือข่าย Icom ตามเอกสารของ wfview (W6EL, M0VSE และผู้ร่วมพัฒนา, GPLv3) และ kappanhang (HA2NON, MIT); ไม่ได้คัดลอกโค้ด</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSK144 noise tools (MSHV-IC8TEM): linear prediction blanker ported from alt_noise_blanking() of the UHSDR firmware by Michael Wild, DL2FW (GPLv3); impulse blanker after NB2 of WDSP (Warren Pratt, NR0V, GPLv2 or later).</source>
+        <translation>เครื่องมือลดสัญญาณรบกวน MSK144 (MSHV-IC8TEM): blanker แบบ linear prediction พอร์ตจาก alt_noise_blanking() ของเฟิร์มแวร์ UHSDR โดย Michael Wild, DL2FW (GPLv3); impulse blanker ตาม NB2 ของ WDSP (Warren Pratt, NR0V, GPLv2 หรือใหม่กว่า)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Signal filters (Signal row), code written for NBMODES: NB2 follows the NB2 noise blanker of WDSP (Warren Pratt, NR0V, GPLv2 or later), with the &quot;with and without&quot; second pass from MSHV-IC8TEM (IC8TEM, on MSHV by LZ2HV) and the optional linear prediction repair as in the UHSDR blanker (Michael Wild, DL2FW, GPLv3); ZAP follows the ZAP of the old WSJT (Joe Taylor, K1JT, and the WSJT Development Group).</source>
+        <translation>ตัวกรองสัญญาณ (แถว Signal) โค้ดเขียนสำหรับ NBMODES: NB2 ตาม noise blanker NB2 ของ WDSP (Warren Pratt, NR0V, GPLv2 หรือใหม่กว่า) พร้อมรอบที่สอง &quot;ทั้งมีและไม่มี&quot; จาก MSHV-IC8TEM (IC8TEM บน MSHV ของ LZ2HV) และการซ่อมด้วย linear prediction ที่เลือกได้เหมือนใน blanker ของ UHSDR (Michael Wild, DL2FW, GPLv3); ZAP ตาม ZAP ของ WSJT รุ่นเก่า (Joe Taylor, K1JT และ WSJT Development Group)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Ideas from JTSkimmer (Alex Shovkoplyas, VE3NEA, GPLv3) rewritten in C++ without copying code: pause of the SDR decodes during TX, ppm correction, blanker threshold, colours and alerts of the wide band, DX cluster/UDP outputs, I/Q output for QMAP/MAP65.</source>
+        <translation>แนวคิดจาก JTSkimmer (Alex Shovkoplyas, VE3NEA, GPLv3) เขียนใหม่ด้วย C++ โดยไม่คัดลอกโค้ด: พักการถอดรหัส SDR ระหว่าง TX, การแก้ ppm, เกณฑ์ blanker, สีและการเตือนของย่านกว้าง, เอาต์พุต DX cluster/UDP, เอาต์พุต I/Q สำหรับ QMAP/MAP65</translation>
+    </message>
+    <message>
+        <source>Ideas rewritten without copying code: SDR noise blanker in the spirit of Linrad (Leif Asbrink, SM5BSZ); FSK441 weak-ping summing from FSK441-PLUS (GW4WND, MIT); Club Log sending rules from Club Log Universal Listener (IK2JUB, MIT).</source>
+        <translation>แนวคิดที่เขียนใหม่โดยไม่คัดลอกโค้ด: SDR noise blanker ในแนวทาง Linrad (Leif Asbrink, SM5BSZ); การรวม ping อ่อนของ FSK441 จาก FSK441-PLUS (GW4WND, MIT); กฎการส่งไป Club Log จาก Club Log Universal Listener (IK2JUB, MIT)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Libraries, data and services</source>
+        <translation>ไลบรารี ข้อมูล และบริการ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Qt &amp;mdash; The Qt Company, LGPLv3; Hamlib &amp;mdash; The Hamlib Group, LGPL 2.1 or later; FFTW &amp;mdash; M. Frigo and S. G. Johnson, GPLv2 or later; Boost &amp;mdash; Boost Software License 1.0; QCustomPlot &amp;mdash; Emanuel Eichhammer, GPLv3; QDarkStyleSheet &amp;mdash; Colin Duquesnoy, MIT (images CC BY 4.0); Inter fonts &amp;mdash; The Inter Project Authors (Rasmus Andersson), SIL Open Font License 1.1; Qt translations (qtbase), LGPLv3.</source>
+        <translation>Qt &amp;mdash; The Qt Company, LGPLv3; Hamlib &amp;mdash; The Hamlib Group, LGPL 2.1 หรือใหม่กว่า; FFTW &amp;mdash; M. Frigo และ S. G. Johnson, GPLv2 หรือใหม่กว่า; Boost &amp;mdash; Boost Software License 1.0; QCustomPlot &amp;mdash; Emanuel Eichhammer, GPLv3; QDarkStyleSheet &amp;mdash; Colin Duquesnoy, MIT (รูปภาพ CC BY 4.0); ฟอนต์ Inter &amp;mdash; The Inter Project Authors (Rasmus Andersson), SIL Open Font License 1.1; คำแปล Qt (qtbase), LGPLv3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>SDR: SDRplay, IC-7610, TCI I/Q and ExtIO (32 or 64-bit DLLs) controlled by NBMODES-IC8TEM; the other SDRs through SDRangel (F4EXB, GPLv3), a separate program not included. SDRplay API, FTDI D3XX driver and ExtIO DLLs are not included: they are installed from their makers.</source>
+        <translation>SDR: SDRplay, IC-7610, TCI I/Q และ ExtIO (DLL 32 หรือ 64 บิต) ควบคุมโดย NBMODES-IC8TEM; SDR อื่นผ่าน SDRangel (F4EXB, GPLv3) ซึ่งเป็นโปรแกรมแยกที่ไม่ได้รวมมา ไม่ได้รวม SDRplay API, ไดรเวอร์ FTDI D3XX และ DLL ExtIO: ติดตั้งจากผู้ผลิต</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Data: cty.dat &amp;mdash; AD1C; CALL3.TXT &amp;mdash; WSJT-X Improved (DG2YCB), W7GJ, JTDX; ALLCALL7.TXT and state_data.bin &amp;mdash; JTDX; grid locators &amp;mdash; G7VRD; LoTW users &amp;mdash; ARRL.</source>
+        <translation>ข้อมูล: cty.dat &amp;mdash; AD1C; CALL3.TXT &amp;mdash; WSJT-X Improved (DG2YCB), W7GJ, JTDX; ALLCALL7.TXT และ state_data.bin &amp;mdash; JTDX; โลเคเตอร์กริด &amp;mdash; G7VRD; ผู้ใช้ LoTW &amp;mdash; ARRL</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.</source>
+        <translation>บริการออนไลน์ (ใช้งาน ไม่ได้รวมมา): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, คลัสเตอร์ DM4X และ DX cluster อื่น, แชต ON4KST, LoTW (ARRL), eQSL, ข้อมูลเครื่องบินจาก airplanes.live และ OpenSky</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Work of IC8TEM</source>
+        <translation>ผลงานของ IC8TEM</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Everything else is by IC8TEM (code written with the help of Claude, Anthropic): among others Multi Answer with simultaneous slots, late phase, W&amp;amp;P+ Hunt, views and layouts, filters, TCI, themes, SDR reception, FT8 Activity, automatic Hound, call arming. In the source, IC8TEM&apos;s parts are marked NBMODES-IC8TEM or IC8TEM; the file-by-file list is in docs/PROVENIENZA.md.</source>
+        <translation>ส่วนที่เหลือทั้งหมดเป็นของ IC8TEM (โค้ดเขียนด้วยความช่วยเหลือของ Claude, Anthropic): เช่น Multi Answer แบบหลายสล็อตพร้อมกัน, late phase, W&amp;amp;P+ Hunt, มุมมองและเลย์เอาต์, ตัวกรอง, TCI, ธีม, การรับ SDR, กิจกรรม FT8, Hound อัตโนมัติ, การเตรียมการเรียก ในซอร์สโค้ด ส่วนของ IC8TEM ระบุว่า NBMODES-IC8TEM หรือ IC8TEM; รายการแยกตามไฟล์อยู่ใน docs/PROVENIENZA.md</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Thanks to the beta testers</source>
+        <translation>ขอบคุณผู้ทดสอบรุ่นเบต้า</translation>
+    </message>
+    <message>
+        <source>Special thanks to:</source>
+        <translation>ขอบคุณเป็นพิเศษ:</translation>
+    </message>
+    <message>
+        <source>Testers:</source>
+        <translation>ผู้ทดสอบ:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Ideas for QO-100 (RX frequency in the log, TX frequency in the Log QSO window):</source>
+        <translation>แนวคิดสำหรับ QO-100 (ความถี่ RX ในบันทึก, ความถี่ TX ในหน้าต่าง Log QSO):</translation>
+    </message>
+    <message>
+        <source>W&amp;amp;P+ Hunt: ideas also from</source>
+        <translation>W&amp;amp;P+ Hunt: มีแนวคิดจาก</translation>
+    </message>
+    <message>
+        <source>Multi Answer with simultaneous slots: the same idea as</source>
+        <translation>Multi Answer แบบหลายสล็อตพร้อมกัน: แนวคิดเดียวกับ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>and to all the radio amateurs who try the test versions and send their logs.</source>
+        <translation>และขอบคุณนักวิทยุสมัครเล่นทุกท่านที่ลองรุ่นทดสอบและส่งบันทึกมา</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>NBMODES-IC8TEM and WSJT-X are distributed under the</source>
+        <translation>NBMODES-IC8TEM และ WSJT-X เผยแพร่ภายใต้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>GNU General Public License version 3 (GPL)</source>
+        <translation>GNU General Public License version 3 (GPL)</translation>
+    </message>
 </context>
 <context>
     <name>CPlotter</name>
@@ -917,6 +1152,22 @@
     <message>
         <source>Filter logbook starting from date/time (YYYYMMDDHHMMSS)</source>
         <translation>กรองสมุดบันทึกตั้งแต่วันที่/เวลา (YYYYMMDDHHMMSS)</translation>
+    </message>
+    <message>
+        <source>native CAT</source>
+        <translation>CAT แบบเนทีฟ</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
+        <translation>การเปลี่ยนแปลงมีผลหลังรีสตาร์ท WSJT-X ใช้ร่วมกันในการกำหนดค่าสถานีของอินสแตนซ์นี้</translation>
+    </message>
+    <message>
+        <source>Worked before counts only the contacts made with My Call (ADIF STATION_CALLSIGN or OPERATOR); contacts without these fields still count</source>
+        <translation>&quot;เคยติดต่อแล้ว&quot; นับเฉพาะการติดต่อที่ทำด้วย My Call (ADIF STATION_CALLSIGN หรือ OPERATOR) การติดต่อที่ไม่มีช่องเหล่านี้ยังนับ</translation>
+    </message>
+    <message>
+        <source>Calls whose last LoTW upload is older than this date are not counted as LoTW users (the days field is ignored)</source>
+        <translation>คอลล์ที่อัปโหลด LoTW ครั้งล่าสุดเก่ากว่าวันที่นี้ไม่นับเป็นผู้ใช้ LoTW (ไม่สนใจช่องจำนวนวัน)</translation>
     </message>
 </context>
 <context>
@@ -2368,6 +2619,788 @@ Reverted Hamlib will be used after restart</source>
         <source>FSK441: 2nd decoder (N)</source>
         <translation>FSK441: ตัวถอดรหัสที่ 2 (N)</translation>
     </message>
+    <message>
+        <source>closing the previous connection</source>
+        <translation>กำลังปิดการเชื่อมต่อเดิม</translation>
+    </message>
+    <message>
+        <source>opening the port</source>
+        <translation>กำลังเปิดพอร์ต</translation>
+    </message>
+    <message>
+        <source>connecting to the program or network</source>
+        <translation>กำลังเชื่อมต่อโปรแกรมหรือเครือข่าย</translation>
+    </message>
+    <message>
+        <source>waiting for the answer</source>
+        <translation>กำลังรอคำตอบ</translation>
+    </message>
+    <message>
+        <source>reading the VFOs</source>
+        <translation>กำลังอ่าน VFO</translation>
+    </message>
+    <message>
+        <source>checking the frequency step</source>
+        <translation>กำลังตรวจสอบขั้นความถี่</translation>
+    </message>
+    <message>
+        <source>starting the audio</source>
+        <translation>กำลังเริ่มเสียง</translation>
+    </message>
+    <message>
+        <source>reading the radio</source>
+        <translation>กำลังอ่านวิทยุ</translation>
+    </message>
+    <message>
+        <source>Connecting to the radio: %1 (%2 s)</source>
+        <translation>กำลังเชื่อมต่อวิทยุ: %1 (%2 วิ)</translation>
+    </message>
+    <message>
+        <source>Radio connected in %1 s (longest step: %2, %3 s)</source>
+        <translation>เชื่อมต่อวิทยุใน %1 วิ (ขั้นตอนที่นานสุด: %2, %3 วิ)</translation>
+    </message>
+    <message>
+        <source>Switching off the radio at closing is not enabled.</source>
+        <translation>ไม่ได้เปิดการปิดเครื่องวิทยุเมื่อปิดโปรแกรม</translation>
+    </message>
+    <message>
+        <source>The CAT is not connected.</source>
+        <translation>ยังไม่ได้เชื่อมต่อ CAT</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or TX is enabled: stop the TX first.</source>
+        <translation>NBMODES กำลังส่งหรือเปิดใช้ TX อยู่: หยุด TX ก่อน</translation>
+    </message>
+    <message>
+        <source>NBMODES shares the radio with other programs (Rigctl or TCI server).</source>
+        <translation>NBMODES ใช้วิทยุร่วมกับโปรแกรมอื่น (Rigctl หรือเซิร์ฟเวอร์ TCI)</translation>
+    </message>
+    <message>
+        <source>This radio or CAT connection cannot be switched off from NBMODES.</source>
+        <translation>วิทยุหรือการเชื่อมต่อ CAT นี้ปิดเครื่องจาก NBMODES ไม่ได้</translation>
+    </message>
+    <message>
+        <source>Switch off the radio when NBMODES closes?</source>
+        <translation>ปิดวิทยุเมื่อ NBMODES ปิดหรือไม่?</translation>
+    </message>
+    <message>
+        <source>When you confirm the exit from NBMODES, it will switch off the radio via CAT.
+
+Never during a transmission, after a CAT error or a crash, or while NBMODES shares the radio (Rigctl or TCI server). Do not use it if other programs reach the radio through a virtual COM port or a network bridge (ser2net). Some radios cannot be switched on again via CAT: check yours before relying on it.</source>
+        <translation>เมื่อคุณยืนยันออกจาก NBMODES จะปิดวิทยุผ่าน CAT
+
+ไม่เคยทำระหว่างส่ง หลังข้อผิดพลาด CAT หรือการแครช หรือขณะ NBMODES ใช้วิทยุร่วม (Rigctl หรือเซิร์ฟเวอร์ TCI) อย่าใช้ถ้าโปรแกรมอื่นเข้าถึงวิทยุผ่านพอร์ต COM เสมือนหรือบริดจ์เครือข่าย (ser2net) วิทยุบางรุ่นเปิดเครื่องผ่าน CAT อีกครั้งไม่ได้: ตรวจสอบรุ่นของคุณก่อนพึ่งพา</translation>
+    </message>
+    <message>
+        <source>Modes not yet tested on the air</source>
+        <translation>โหมดที่ยังไม่ได้ทดสอบบนอากาศ</translation>
+    </message>
+    <message>
+        <source>Not yet tested on the air with NBMODES: off by default. Ticked = the mode can be chosen (experimental). Reports to ic8tem@gmail.com are welcome.</source>
+        <translation>ยังไม่ได้ทดสอบบนอากาศกับ NBMODES: ปิดตามค่าเริ่มต้น ติ๊ก = เลือกโหมดได้ (ทดลอง) ยินดีรับรายงานที่ ic8tem@gmail.com</translation>
+    </message>
+    <message>
+        <source>Enable Q65 (experimental)</source>
+        <translation>เปิดใช้ Q65 (ทดลอง)</translation>
+    </message>
+    <message>
+        <source>Enable JT65 (experimental)</source>
+        <translation>เปิดใช้ JT65 (ทดลอง)</translation>
+    </message>
+    <message>
+        <source>Enable JTTY (experimental)</source>
+        <translation>เปิดใช้ JTTY (ทดลอง)</translation>
+    </message>
+    <message>
+        <source>Use DAX</source>
+        <translation>ใช้ DAX</translation>
+    </message>
+    <message>
+        <source>Engine: %1</source>
+        <translation>เอนจิน: %1</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
+        <translation>การเปลี่ยนแปลงมีผลหลังรีสตาร์ท WSJT-X ใช้ร่วมกันในการกำหนดค่าสถานีของอินสแตนซ์นี้</translation>
+    </message>
+    <message>
+        <source>Radio already in use</source>
+        <translation>วิทยุถูกใช้งานอยู่</translation>
+    </message>
+    <message>
+        <source>Another NBMODES is controlling this radio: the CAT test is not possible from this copy, which only receives the audio. To control the radio from here, close the other NBMODES and restart this one, or choose another radio or port.</source>
+        <translation>NBMODES อีกตัวกำลังควบคุมวิทยุนี้: ทดสอบ CAT จากสำเนานี้ไม่ได้ ซึ่งรับแต่เสียง หากต้องการควบคุมวิทยุจากที่นี่ ให้ปิด NBMODES ตัวอื่นแล้วรีสตาร์ทตัวนี้ หรือเลือกวิทยุหรือพอร์ตอื่น</translation>
+    </message>
+    <message>
+        <source>The radio has not given its frequency yet: wait for Test CAT to turn green, or choose a band in the main window, then press Test PTT again.</source>
+        <translation>วิทยุยังไม่ได้ส่งความถี่: รอให้ Test CAT เป็นสีเขียว หรือเลือกย่านในหน้าต่างหลัก แล้วกด Test PTT อีกครั้ง</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3865"/>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Second FSK441 decoder (N), optional</source>
+        <translation>ตัวถอดรหัส FSK441 ตัวที่สอง (N) เลือกได้</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>ตัวถอดรหัส FSK441 ตัวที่สอง (N) เลือกได้ ปิดตามค่าเริ่มต้น ทำงานหลัง MSHV บนเสียงเดียวกันและหา ping บน 4 โทนเท่านั้น โดยใช้สัญญาณรบกวนของวินาทีที่เงียบที่สุดในคาบ คลิกแบบ wideband ถูกทิ้ง CPU: ประมาณ 20 ms ต่อคาบ 30 วิบน PC รุ่นใหม่ บนรุ่นเก่ามากกว่าหลายเท่า บรรทัดที่พบเฉพาะจากตัวนี้มีเครื่องหมาย (N): แสดงและบันทึก แต่ไม่เลื่อนลำดับอัตโนมัติและไม่นับว่าได้ยิน DX</translation>
+    </message>
+    <message>
+        <source>Halt Tx when SWR stays above</source>
+        <translation>หยุด TX เมื่อ SWR สูงกว่า</translation>
+    </message>
+    <message>
+        <source>Needs «Read and display PWR and SWR» (Hamlib) or a TCI radio. During a transmission, if the SWR stays above the threshold for the given seconds, NBMODES stops the TX, shows a warning and writes the reason in the verbose log. Off on bands with a transverter. Off by default.</source>
+        <translation>ต้องใช้ «Read and display PWR and SWR» (Hamlib) หรือวิทยุ TCI ระหว่างส่ง ถ้า SWR สูงกว่าเกณฑ์นานตามจำนวนวินาทีที่กำหนด NBMODES จะหยุด TX แสดงคำเตือน และเขียนเหตุผลลงใน verbose log ปิดบนย่านที่ใช้ transverter ปิดตามค่าเริ่มต้น</translation>
+    </message>
+    <message>
+        <source>SWR threshold (the same value as Tools › TX power and SWR › Stop TX above SWR)</source>
+        <translation>เกณฑ์ SWR (ค่าเดียวกับ เครื่องมือ › กำลังส่ง TX และ SWR › หยุด TX เมื่อ SWR สูงกว่า)</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> วิ</translation>
+    </message>
+    <message>
+        <source>2 readings</source>
+        <translation>อ่าน 2 ครั้ง</translation>
+    </message>
+    <message>
+        <source>How long the SWR must stay above the threshold (0 = two high readings in a row, as before)</source>
+        <translation>SWR ต้องสูงกว่าเกณฑ์นานเท่าใด (0 = ค่าสูงติดต่อกัน 2 ครั้ง เหมือนเดิม)</translation>
+    </message>
+    <message>
+        <source>for</source>
+        <translation>นาน</translation>
+    </message>
+    <message>
+        <source> ms</source>
+        <translation> ms</translation>
+    </message>
+    <message>
+        <source>SDR default</source>
+        <translation>ค่าเริ่มต้นของ SDR</translation>
+    </message>
+    <message>
+        <source>TCI TX audio buffering time sent to the SDR program (tx_stream_audio_buffering). 0 = do not send it, the SDR program keeps its own value. Do not use it to correct the RX delay: the DT of your TX signal would get wrong.</source>
+        <translation>เวลาบัฟเฟอร์เสียง TX ของ TCI ที่ส่งไปยังโปรแกรม SDR (tx_stream_audio_buffering) 0 = ไม่ส่ง โปรแกรม SDR ใช้ค่าของตัวเอง อย่าใช้แก้ความล่าช้า RX: DT ของสัญญาณ TX ของคุณจะผิด</translation>
+    </message>
+    <message>
+        <source>TX audio buffer:</source>
+        <translation>บัฟเฟอร์เสียง TX:</translation>
+    </message>
+    <message>
+        <source>FT8/FT4/FT2 auto-sequence: stop transmitting (Enable TX off, the DX call stays) when the station you are calling has not been decoded at all, not even towards other stations, for this many receive periods in a row (0 = never). Different from &quot;Repeats without answer&quot;: this one notices a DX that faded out or went QRT.</source>
+        <translation>ลำดับอัตโนมัติ FT8/FT4/FT2: หยุดส่ง (ปิดใช้ TX, คอลล์ DX ยังอยู่) เมื่อไม่ได้ถอดรหัสสถานีที่คุณเรียกเลย แม้แต่ที่เรียกสถานีอื่น ติดต่อกันกี่คาบรับ (0 = ไม่เลย) ต่างจาก &quot;เรียกซ้ำโดยไม่มีคำตอบ&quot;: อันนี้สังเกต DX ที่สัญญาณจางหายหรือ QRT</translation>
+    </message>
+    <message>
+        <source>Stop TX if the DX is not decoded for:</source>
+        <translation>หยุด TX ถ้าไม่ได้ถอดรหัส DX นาน:</translation>
+    </message>
+    <message>
+        <source>then wait for the DX and call again when decoded</source>
+        <translation>แล้วรอ DX และเรียกอีกครั้งเมื่อถอดรหัสได้</translation>
+    </message>
+    <message>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>ติ๊ก: เมื่อไม่ได้ถอดรหัส DX ตามจำนวนคาบข้างต้น Tx หยุดตามปกติ แล้ว NBMODES รอ DX นั้น (เหมือนคลิกขวาที่ «เปิดใช้ TX», กรอบสีส้ม): ทันทีที่ถอดรหัสได้อีก จะเรียกซ้ำได้นานตามเวลา Tx watchdog แล้ว NBMODES รออีก สูงสุด 3 ครั้ง การบันทึก QSO, หยุด TX, คลิกขวาที่ «เปิดใช้ TX», การเรียกสถานีอื่นหรือ CQ จะจบการรอ ไม่ติ๊ก (ค่าเริ่มต้น): Tx หยุดเฉย ๆ</translation>
+    </message>
+    <message>
+        <source>Allow TX on the same frequency as the DX</source>
+        <translation>อนุญาต TX บนความถี่เดียวกับ DX</translation>
+    </message>
+    <message>
+        <source>FT8/FT4: when you call the DX on his own frequency and he answers another station, Tx is not stopped (default). Not ticked: Tx stops, as in WSJT-X and JTDX, so as not to cover that QSO. Fox/Hound, contests, Hunt and Multi Answer keep the stop.</source>
+        <translation>FT8/FT4: เมื่อคุณเรียก DX บนความถี่ของเขาและเขาตอบสถานีอื่น Tx ไม่หยุด (ค่าเริ่มต้น) ไม่ติ๊ก: Tx หยุด เหมือน WSJT-X และ JTDX เพื่อไม่ให้ทับ QSO นั้น Fox/Hound, การแข่งขัน, Hunt และ Multi Answer ยังคงหยุด</translation>
+    </message>
+    <message>
+        <source>Pause while the DX works another station</source>
+        <translation>พักขณะ DX ติดต่อสถานีอื่น</translation>
+    </message>
+    <message>
+        <source>While you call the DX (Tx1/Tx2) and he is working another station, NBMODES does not transmit (Enable TX stays on) and resumes by itself when that QSO ends (RR73/73/CQ), or after 4 periods without hearing it.</source>
+        <translation>ขณะคุณเรียก DX (Tx1/Tx2) และเขากำลังติดต่อสถานีอื่น NBMODES ไม่ส่ง (เปิดใช้ TX ยังอยู่) และกลับมาเองเมื่อ QSO นั้นจบ (RR73/73/CQ) หรือหลัง 4 คาบที่ไม่ได้ยิน</translation>
+    </message>
+    <message>
+        <source>Directed CQ only if for me</source>
+        <translation>CQ แบบระบุเป้าหมายเฉพาะเมื่อเป็นของฉัน</translation>
+    </message>
+    <message>
+        <source>Automatic answers to CQ (Wait and Pounce, CQ: First/Max Dist...) skip directed CQs that are not for you: another continent (CQ NA from Europe), CQ DX from your own continent, CQ with a frequency (CQ 145). A double click is always free.</source>
+        <translation>คำตอบอัตโนมัติต่อ CQ (Wait and Pounce, CQ: First/Max Dist...) ข้าม CQ ที่ระบุเป้าหมายซึ่งไม่ใช่ของคุณ: ทวีปอื่น (CQ NA จากยุโรป), CQ DX จากทวีปเดียวกัน, CQ ที่ระบุความถี่ (CQ 145) การดับเบิลคลิกทำได้เสมอ</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3999"/>
+        <source>Extras</source>
+        <translation>เพิ่มเติม</translation>
+    </message>
+    <message>
+        <source>Audio at 12 kHz</source>
+        <translation>เสียง 12 kHz</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ask the SDR program for TCI audio at 12000 Hz instead of 48000 Hz: four times less data and no down-sampling filter, useful on slow PCs. If the SDR program does not accept it, NBMODES keeps working at 48000 Hz. Applies the next time the TCI audio starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ขอเสียง TCI จากโปรแกรม SDR ที่ 12000 Hz แทน 48000 Hz: ข้อมูลน้อยลงสี่เท่าและไม่ต้องใช้ตัวกรอง down-sampling มีประโยชน์บน PC ช้า ถ้าโปรแกรม SDR ไม่รับ NBMODES จะทำงานที่ 48000 Hz ต่อไป มีผลเมื่อเสียง TCI เริ่มครั้งถัดไป&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>เซิร์ฟเวอร์ TCI สำหรับโปรแกรมอื่น</translation>
+    </message>
+    <message>
+        <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on here or in Tools.</source>
+        <translation>โปรแกรมที่พูด TCI (logger, แผงควบคุม, skimmer) เชื่อมต่อที่นี่: รับเสียง RX และสถานะ CAT (ความถี่, โหมด, สปลิต, TX) และถ้าอนุญาต ตั้งความถี่ได้ การส่งและโหมดยังอยู่กับ NBMODES เปิดเซิร์ฟเวอร์ที่นี่หรือใน Tools</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Lower Vol TX when the radio&apos;s ALC works</source>
+        <translation>ลด Vol TX เมื่อ ALC ของวิทยุทำงาน</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>If the radio reports the ALC (CAT or TCI) and it works during TX, NBMODES lowers Vol TX by itself: cleaner signal. Same choice as Tools › TX power and SWR.</source>
+        <translation>ถ้าวิทยุรายงาน ALC (CAT หรือ TCI) และทำงานระหว่าง TX NBMODES จะลด Vol TX เอง: สัญญาณสะอาดขึ้น ตัวเลือกเดียวกับ เครื่องมือ › กำลังส่ง TX และ SWR</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Warn if ALC stays over half scale</source>
+        <translation>เตือนถ้า ALC เกินครึ่งสเกล</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
+        <translation>ระหว่าง TX ถ้า ALC ของวิทยุเกิน 50% นาน 3 วินาที แถบสถานะจะเตือนหนึ่งครั้งต่อการส่ง: ลด Vol TX (โหมดดิจิทัลไม่ควรใช้ ALC) ต้องอ่านกำลังและ SWR จาก CAT</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Warn if power drops under half</source>
+        <translation>เตือนถ้ากำลังตกต่ำกว่าครึ่ง</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
+        <translation>ระหว่าง TX ถ้ากำลังที่อ่านจากวิทยุต่ำกว่าครึ่งของการส่งครั้งก่อนบนย่านนี้นาน 3 วินาที แถบสถานะจะเตือนหนึ่งครั้ง: ตรวจสายอากาศ แอมป์ และสาย</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>TX limits per band</source>
+        <translation>ขีดจำกัด TX ต่อย่าน</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>NBMODES warns before transmitting outside these limits. Default: the whole band (ADIF). Narrow them to your licence; «Band default» goes back to the whole band.</source>
+        <translation>NBMODES เตือนก่อนส่งนอกขีดจำกัดเหล่านี้ ค่าเริ่มต้น: ทั้งย่าน (ADIF) ปรับให้แคบตามใบอนุญาตของคุณ «ค่าเริ่มต้นย่าน» กลับเป็นทั้งย่าน</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Band default</source>
+        <translation>ค่าเริ่มต้นย่าน</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Band:</source>
+        <translation>ย่าน:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>from</source>
+        <translation>จาก</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>to</source>
+        <translation>ถึง</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>FSK441 and JT6M: CW ID with the 73, even with «CW ID after 73» off</source>
+        <translation>FSK441 และ JT6M: CW ID พร้อม 73 แม้ปิด «CW ID after 73»</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>In FSK441 and JT6M the 73 message carries your call in CW in the last seconds of the period. On by default; off = only if «CW ID after 73» is ticked</source>
+        <translation>ใน FSK441 และ JT6M ข้อความ 73 ส่งคอลล์ของคุณเป็น CW ในวินาทีท้ายของคาบ เปิดตามค่าเริ่มต้น; ปิด = เฉพาะเมื่อติ๊ก «CW ID after 73»</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>RX frequency follows the DX if it moves (FT8, FT4, Q65)</source>
+        <translation>ความถี่ RX ตาม DX ถ้า DX ย้าย (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>If the station in DX Call transmits far from the RX frequency, the RX frequency moves to it and its line goes to the right window. The TX frequency does not change</source>
+        <translation>ถ้าสถานีใน DX Call ส่งห่างจากความถี่ RX ความถี่ RX จะย้ายไปหาและบรรทัดของเขาไปหน้าต่างขวา ความถี่ TX ไม่เปลี่ยน</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>FSK441 random: QSY between 144.360 and 144.370</source>
+        <translation>FSK441 random: QSY ระหว่าง 144.360 และ 144.370</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Entering FSK441 from MSK144 on 144.360 the radio goes to 144.370, and back to 144.360 when you return to MSK144. A different frequency (a sked) is never touched</source>
+        <translation>เมื่อเข้า FSK441 จาก MSK144 ที่ 144.360 วิทยุไป 144.370 และกลับ 144.360 เมื่อคุณกลับไป MSK144 ความถี่อื่น (นัดหมาย) ไม่ถูกแตะต้อง</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Block TX if another instance is transmitting</source>
+        <translation>บล็อก TX ถ้าอินสแตนซ์อื่นกำลังส่ง</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Same choice as Tools › Lock TX between instances</source>
+        <translation>สำหรับ NBMODES สองอินสแตนซ์ขึ้นไป (เริ่มด้วย --rig-name) ที่ใช้สายอากาศ แอมป์ หรือย่านร่วมกัน: อินสแตนซ์จะไม่เริ่มส่งขณะอีกอินสแตนซ์ในกลุ่มล็อกเดียวกันกำลังส่ง ตัวเลือกเดียวกับ เครื่องมือ › ล็อก TX ระหว่างอินสแตนซ์</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Only the instances with the same group block each other (capitals and spaces at the ends do not count)</source>
+        <translation>เฉพาะอินสแตนซ์ในกลุ่มเดียวกันเท่านั้นที่บล็อกกัน (ตัวพิมพ์ใหญ่และช่องว่างหัวท้ายไม่นับ)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Lock group:</source>
+        <translation>กลุ่มล็อก:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Send 73 after RR73</source>
+        <translation>ส่ง 73 หลัง RR73</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>FT8/FT4/FT2 auto-sequence: after your RR73 send also a 73 (as WSJT-X). Off: the QSO ends with RR73. Same choice as Accessories › FT8/FT4 in the menu</source>
+        <translation>ลำดับอัตโนมัติ FT8/FT4/FT2: หลัง RR73 ของคุณส่ง 73 ด้วย (เหมือน WSJT-X) ปิด: QSO จบที่ RR73 ตัวเลือกเดียวกับ อุปกรณ์เสริม › FT8/FT4 ในเมนู</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>End of the QSO (FT8, FT4, FT2)</source>
+        <translation>จบ QSO (FT8, FT4, FT2)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>TCI server on</source>
+        <translation>เซิร์ฟเวอร์ TCI เปิด</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>The same switch as Tools › Servers for other programs. If the port is busy the server stays off and the main window says so</source>
+        <translation>สวิตช์เดียวกับ เครื่องมือ › เซิร์ฟเวอร์สำหรับโปรแกรมอื่น ถ้าพอร์ตถูกใช้ เซิร์ฟเวอร์จะปิดอยู่และหน้าต่างหลักแจ้ง</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Other servers for other programs</source>
+        <translation>เซิร์ฟเวอร์อื่นสำหรับโปรแกรมอื่น</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>rigctld server (Hamlib NET rigctl), port</source>
+        <translation>เซิร์ฟเวอร์ rigctld (Hamlib NET rigctl), พอร์ต</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Loggers and other programs use Hamlib model 2 (NET rigctl) on 127.0.0.1: they read and set NBMODES&apos; frequency without opening the radio&apos;s CAT port. PTT stays with NBMODES.</source>
+        <translation>logger และโปรแกรมอื่นใช้ Hamlib รุ่น 2 (NET rigctl) บน 127.0.0.1: อ่านและตั้งความถี่ของ NBMODES โดยไม่เปิดพอร์ต CAT ของวิทยุ PTT ยังอยู่กับ NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>A new port takes effect at the next start of NBMODES</source>
+        <translation>พอร์ตใหม่มีผลเมื่อเริ่ม NBMODES ครั้งถัดไป</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>(new port: at the next start)</source>
+        <translation>(พอร์ตใหม่: เมื่อเริ่มครั้งถัดไป)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>DX cluster server (telnet), port</source>
+        <translation>เซิร์ฟเวอร์ DX cluster (telnet), พอร์ต</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Telnet DX cluster server: «DX de» spots of the stations decoded here and by the radio, for N1MM+, DXLog, Log4OM… (connect the logger to 127.0.0.1 and this port). The same station on the same band is spotted at most every 5 minutes</source>
+        <translation>เซิร์ฟเวอร์ DX cluster แบบ telnet: สปอต «DX de» ของสถานีที่ถอดรหัสที่นี่และของวิทยุ สำหรับ N1MM+, DXLog, Log4OM… (ต่อ logger ไปที่ 127.0.0.1 และพอร์ตนี้) สถานีเดียวกันบนย่านเดียวกันถูกสปอตอย่างมากทุก 5 นาที</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>also from the network</source>
+        <translation>จากเครือข่ายด้วย</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Also other computers of the local network can connect (Windows may ask to allow it in the firewall)</source>
+        <translation>คอมพิวเตอร์อื่นในเครือข่ายภายในเชื่อมต่อได้ด้วย (Windows อาจถามให้อนุญาตในไฟร์วอลล์)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Warn when calling a station already worked (band and mode)</source>
+        <translation>เตือนเมื่อเรียกสถานีที่ติดต่อแล้ว (ย่านและโหมด)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual</source>
+        <translation>หลังดับเบิลคลิกบรรทัดถอดรหัส แถบสถานะบอกว่าคอลล์นี้อยู่ในบันทึกบนย่านและโหมดนี้แล้วหรือไม่ เป็นแค่คำเตือน: การเรียกดำเนินตามปกติ</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>สำเนาบันทึกรายวัน (14 วันล่าสุด)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)</source>
+        <translation>ทุกวัน และทุกชั่วโมง บันทึก ADIF และ wsjtx.log ถูกคัดลอกไปโฟลเดอร์ log-copies (วันละโฟลเดอร์ เก็บ 14 วันล่าสุด)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Log upload (QRZ, Club Log)</source>
+        <translation>อัปโหลดบันทึก (QRZ, Club Log)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Upload each QSO to QRZ Logbook</source>
+        <translation>อัปโหลดทุก QSO ไป QRZ Logbook</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>As soon as you save a QSO it is sent to QRZ.com. Needs the key of your Logbook: the first time NBMODES asks for it and keeps it in the system keychain</source>
+        <translation>ทันทีที่บันทึก QSO จะส่งไป QRZ.com ต้องใช้คีย์ Logbook ของคุณ: ครั้งแรก NBMODES จะขอและเก็บไว้ใน keychain ของระบบ</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Upload each QSO to Club Log</source>
+        <translation>อัปโหลดทุก QSO ไป Club Log</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>As soon as you save a QSO it is sent to Club Log. Needs your Club Log login: the first time NBMODES asks for it and keeps it in the system keychain</source>
+        <translation>ทันทีที่บันทึก QSO จะส่งไป Club Log ต้องใช้การเข้าสู่ระบบ Club Log: ครั้งแรก NBMODES จะขอและเก็บไว้ใน keychain ของระบบ</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>TQSL and daily downloads</source>
+        <translation>TQSL และการดาวน์โหลดรายวัน</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>found by itself</source>
+        <translation>พบเอง</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>tqsl.exe used to send the log to LoTW. Empty: NBMODES looks for it by itself</source>
+        <translation>tqsl.exe ที่ใช้ส่งบันทึกไป LoTW ว่าง: NBMODES หาเอง</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Where is TQSL (TrustedQSL)?</source>
+        <translation>TQSL (TrustedQSL) อยู่ที่ไหน?</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>TQSL program:</source>
+        <translation>โปรแกรม TQSL:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>TQSL station location:</source>
+        <translation>ตำแหน่งสถานี TQSL:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>asked at the first upload</source>
+        <translation>ถามเมื่ออัปโหลดครั้งแรก</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Name of the Station Location in TQSL used to sign the QSOs sent to LoTW</source>
+        <translation>ชื่อ Station Location ใน TQSL ที่ใช้เซ็น QSO ที่ส่งไป LoTW</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Update CALL3.TXT and LoTW every day</source>
+        <translation>อัปเดต CALL3.TXT และ LoTW ทุกวัน</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Once a day downloads the locators and the list of LoTW users by itself.</source>
+        <translation>ดาวน์โหลดโลเคเตอร์และรายชื่อผู้ใช้ LoTW เองวันละครั้ง</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Fill in missing locators from G7VRD</source>
+        <translation>เติมโลเคเตอร์ที่ขาดจาก G7VRD</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>For decoded callsigns that are missing from CALL3.TXT or have only a 4-character locator, asks the public G7VRD API for the 6-character locator (at most 40 per minute, once a day per callsign) and writes it to CALL3.TXT.</source>
+        <translation>สำหรับคอลล์ที่ถอดรหัสได้ซึ่งไม่มีใน CALL3.TXT หรือมีโลเคเตอร์แค่ 4 ตัว จะถาม API สาธารณะของ G7VRD หาโลเคเตอร์ 6 ตัว (ไม่เกิน 40 ต่อนาที, คอลล์ละครั้งต่อวัน) แล้วเขียนลง CALL3.TXT</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Rotator</source>
+        <translation>โรเตเตอร์</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Turn the antenna on a double click on a decode</source>
+        <translation>หมุนสายอากาศเมื่อดับเบิลคลิกบรรทัดถอดรหัส</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Double click on a decode: the rotator turns the antenna to the azimuth of the station</source>
+        <translation>ดับเบิลคลิกบรรทัดถอดรหัส: โรเตเตอร์หมุนสายอากาศไป azimuth ของสถานี</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>PstRotator (UDP)</source>
+        <translation>PstRotator (UDP)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Hamlib rotctld (TCP)</source>
+        <translation>Hamlib rotctld (TCP)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Protocol:</source>
+        <translation>โปรโตคอล:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Host:</source>
+        <translation>โฮสต์:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Port:</source>
+        <translation>พอร์ต:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Antenna lobe (half width):</source>
+        <translation>บีมสายอากาศ (ครึ่งความกว้าง):</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>After turning, the status bar warns if the station is outside the antenna lobe</source>
+        <translation>หลังหมุน แถบสถานะจะเตือนถ้าสถานีอยู่นอกบีมสายอากาศ</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Meteor scatter: send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>Meteor scatter: ส่งโรเตเตอร์ไป HOT A หรือ HOT B แทนทิศตรง</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>In MSK144, FSK441, JT6M, JTMS and ISCAT send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>ใน MSK144, FSK441, JT6M, JTMS และ ISCAT ส่งโรเตเตอร์ไป HOT A หรือ HOT B แทนทิศตรง</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Hot spot:</source>
+        <translation>จุดร้อน:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Automatic (best side for sporadic meteors now)</source>
+        <translation>อัตโนมัติ (ด้านที่ดีที่สุดสำหรับ sporadic meteors ตอนนี้)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>HOT A (left of the path)</source>
+        <translation>HOT A (ซ้ายของเส้นทาง)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>HOT B (right of the path)</source>
+        <translation>HOT B (ขวาของเส้นทาง)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>AMS Bulletin 203 table (as WSJT-X)</source>
+        <translation>ตาราง AMS Bulletin 203 (เหมือน WSJT-X)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Geometric: distance from the path line</source>
+        <translation>เรขาคณิต: ระยะจากเส้นทาง</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Method:</source>
+        <translation>วิธี:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source> km</source>
+        <translation> km</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Distance of the hot spots from the middle of the path, at right angles (W8WN: 50–150 km)</source>
+        <translation>ระยะของจุดร้อนจากกลางเส้นทาง ตั้งฉาก (W8WN: 50–150 km)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Distance from the path:</source>
+        <translation>ระยะจากเส้นทาง:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Trail height:</source>
+        <translation>ความสูงรอยดาวตก:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Mean height of the meteor trails (E layer): it changes only the elevation shown, not the azimuth</source>
+        <translation>ความสูงเฉลี่ยของรอยดาวตก (ชั้น E): เปลี่ยนเฉพาะมุมเงยที่แสดง ไม่เปลี่ยน azimuth</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Theme:</source>
+        <translation>ธีม:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Colours of the whole program. Changes at once, without restart. Same choice as View › Appearance › Theme</source>
+        <translation>สีของทั้งโปรแกรม เปลี่ยนทันทีโดยไม่ต้องรีสตาร์ท ตัวเลือกเดียวกับ มุมมอง › รูปลักษณ์ › ธีม</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Country prefix beside the name</source>
+        <translation>คำนำหน้าประเทศข้างชื่อ</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Writes the country prefix before the country name on the decoded lines (IT9 Sicily).</source>
+        <translation>เขียนคำนำหน้าประเทศก่อนชื่อประเทศในบรรทัดถอดรหัส (IT9 Sicily)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Menu tooltips</source>
+        <translation>คำแนะนำเครื่องมือในเมนู</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Shows these explanations when the pointer rests on a menu entry.</source>
+        <translation>แสดงคำอธิบายเหล่านี้เมื่อชี้ค้างที่รายการเมนู</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Automatic Hound when a Fox is heard</source>
+        <translation>Hound อัตโนมัติเมื่อได้ยิน Fox</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>In normal FT8, when a DXpedition Fox is decoded switch to Hound without changing the radio frequency, and go back to normal FT8 when the QSO with the Fox is over. TX is never enabled automatically.</source>
+        <translation>ใน FT8 ปกติ เมื่อถอดรหัส Fox ของ DXpedition ได้ จะสลับเป็น Hound โดยไม่เปลี่ยนความถี่วิทยุ และกลับ FT8 ปกติเมื่อ QSO กับ Fox จบ ไม่มีการเปิดใช้ TX อัตโนมัติ</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Recognize SuperFox in normal FT8</source>
+        <translation>รู้จำ SuperFox ใน FT8 ปกติ</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>In normal FT8 also try the SuperFox decoder in the first (even) periods. Uses some more CPU every 30 seconds.</source>
+        <translation>ใน FT8 ปกติ ลองตัวถอดรหัส SuperFox ในคาบแรก (คู่) ด้วย ใช้ CPU เพิ่มบ้างทุก 30 วินาที</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>NTP server:</source>
+        <translation>เซิร์ฟเวอร์ NTP:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Server to compare the PC clock with (right click on the clock offers the same choice)</source>
+        <translation>เซิร์ฟเวอร์สำหรับเทียบนาฬิกา PC (คลิกขวาที่นาฬิกามีตัวเลือกเดียวกัน)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Correct the clock used by NBMODES automatically</source>
+        <translation>แก้นาฬิกาที่ NBMODES ใช้โดยอัตโนมัติ</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Corrects the time used by NBMODES by itself: from NTP, or from the DT of the decodes when no NTP server answers. The Windows clock does not change.</source>
+        <translation>แก้เวลาที่ NBMODES ใช้เอง: จาก NTP หรือจาก DT ของการถอดรหัสเมื่อไม่มีเซิร์ฟเวอร์ NTP ตอบ นาฬิกา Windows ไม่เปลี่ยน</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Waterfall drawing:</source>
+        <translation>การวาดวอเตอร์ฟอลล์:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Automatic (GPU if suitable)</source>
+        <translation>อัตโนมัติ (GPU ถ้าเหมาะ)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Always with the GPU</source>
+        <translation>ใช้ GPU เสมอ</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Always with the CPU</source>
+        <translation>ใช้ CPU เสมอ</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Who draws the waterfall: graphics card or processor. Change it only if the waterfall stutters.</source>
+        <translation>ใครวาดวอเตอร์ฟอลล์: การ์ดจอหรือโปรเซสเซอร์ เปลี่ยนเฉพาะเมื่อวอเตอร์ฟอลล์กระตุก</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Late phase: MSHV engine</source>
+        <translation>Late phase: เอนจิน MSHV</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Used only with the late phase on (Decode menu). Off saves CPU on old PCs</source>
+        <translation>ใช้เฉพาะเมื่อเปิด late phase (เมนู Decode) ปิดช่วยประหยัด CPU บน PC เก่า</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>JT65: maximum decodes per period:</source>
+        <translation>JT65: ถอดรหัสสูงสุดต่อคาบ:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
+        <translation>JT65 หยุดหลังถอดรหัสได้จำนวนนี้ในหนึ่งคาบ (เหมือน «Max decoded signals» ของ MSHV): บนคอมพิวเตอร์ช้าตัวถอดรหัสเสร็จทันเวลา ทั้งหมด = ไม่จำกัด</translation>
+    </message>
+    <message>
+        <source>Also use the ADIF of another program (read only)</source>
+        <translation>ใช้ ADIF ของโปรแกรมอื่นด้วย (อ่านอย่างเดียว)</translation>
+    </message>
+    <message>
+        <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
+        <translation>QSO ของ WSJT-X, JTDX, MSHV หรือบันทึกสถานีของคุณนับเป็น &quot;เคยติดต่อแล้ว&quot; ด้วย ทุกย่านและโหมด ตามกฎที่คุณเลือก อ่านไฟล์เท่านั้น: QSO ใหม่ลงเฉพาะบันทึก NBMODES และ QSO ในไฟล์นี้ไม่ถูกส่งไปบริการออนไลน์</translation>
+    </message>
+    <message>
+        <source>ADIF file of the other program</source>
+        <translation>ไฟล์ ADIF ของโปรแกรมอื่น</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>เลือกไฟล์…</translation>
+    </message>
+    <message>
+        <source>This is the NBMODES log: it is already used.</source>
+        <translation>นี่คือบันทึก NBMODES: ใช้อยู่แล้ว</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>AGC off via CAT in MS modes</source>
+        <translation>ปิด AGC ผ่าน CAT ในโหมด MS</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
+        <translation>เมื่อเข้า MSK144, FSK441, JT6M, JTMS หรือ ISCAT NBMODES ส่งคำสั่งปิด AGC ไปวิทยุ (Hamlib: IC-7300, IC-9700, IC-7610 และวิทยุอื่นที่รับ) ไม่ติ๊ก: แสดงข้อความเตือนแทน เว้นแต่ติ๊ก «ไม่ต้องแสดงอีก» ตัวเลือกเดียวกับปุ่ม «ปิด AGC ผ่าน CAT» ของข้อความนั้น</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -2819,6 +3852,16 @@ Error: %2 - %3</source>
     <message>
         <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
         <translation>บรรทัดนี้มาจากโปรไฟล์ที่ใช้ก่อนหน้า: ใช้เฉพาะคอลล์ไซน์ ไม่มีการส่งออกอากาศ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/displaytext.cpp" line="645"/>
+        <source>⚠ Doubtful decode: the false-decode check (N2) thinks this line is probably false (signal, time offset, callsign, country or locator do not add up). It is only marked, never removed: check it before answering. If the station is heard again, the check learns it was real.</source>
+        <translation>⚠ การถอดรหัสน่าสงสัย: ตัวตรวจถอดรหัสปลอม (N2) คิดว่าบรรทัดนี้น่าจะปลอม (สัญญาณ เวลาคลาดเคลื่อน คอลล์ ประเทศ หรือโลเคเตอร์ไม่สอดคล้อง) เพียงทำเครื่องหมาย ไม่ลบ: ตรวจก่อนตอบ ถ้าได้ยินสถานีอีก ตัวตรวจเรียนรู้ว่าเป็นของจริง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/displaytext.cpp" line="649"/>
+        <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
+        <translation>⚠ บรรทัดน่าสงสัย: ในโหมดข้อความ meteor scatter (ไม่มีการตรวจข้อผิดพลาด) บรรทัดที่มีคอลล์น้อยกว่าสองมักเป็นสัญญาณรบกวน เพียงทำเครื่องหมาย ไม่ลบ: ตรวจก่อนตอบ</translation>
     </message>
 </context>
 <context>
@@ -4538,6 +5581,15 @@ Error: %2 - %3</source>
         <source>setting PTT off</source>
         <translation>ตั้ง PTT เป็นปิด</translation>
     </message>
+    <message>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1"/>
+        <source>. The radio&apos;s port is held by another program, or by a copy of NBMODES that did not close: unplug the radio&apos;s USB cable for a few seconds (or restart Windows).</source>
+        <translation>. พอร์ตของวิทยุถูกโปรแกรมอื่น หรือสำเนา NBMODES ที่ไม่ได้ปิด ใช้อยู่: ถอดสาย USB ของวิทยุสักครู่ (หรือรีสตาร์ท Windows)</translation>
+    </message>
+    <message>
+        <source>setting satellite mode</source>
+        <translation>กำลังตั้งโหมดดาวเทียม</translation>
+    </message>
 </context>
 <context>
     <name>IARURegions</name>
@@ -4728,6 +5780,14 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="283"/>
         <source>Icom LAN: the radio refused to transmit</source>
         <translation>Icom LAN: วิทยุปฏิเสธการส่ง</translation>
+    </message>
+    <message>
+        <source>Icom LAN: the radio refused the satellite mode</source>
+        <translation>Icom LAN: วิทยุปฏิเสธโหมดดาวเทียม</translation>
+    </message>
+    <message>
+        <source>Icom LAN: split is on at the radio and it refuses to switch it off</source>
+        <translation>Icom LAN: สปลิตเปิดอยู่ที่วิทยุและวิทยุไม่ยอมปิด</translation>
     </message>
 </context>
 <context>
@@ -5186,6 +6246,10 @@ Error: %2 - %3</source>
         <source>Unexpected modal window: %1</source>
         <translation>หน้าต่างโมดัลที่ไม่คาดคิด: %1</translation>
     </message>
+    <message>
+        <source>Timed out after 60 seconds.</source>
+        <translation>หมดเวลาหลัง 60 วินาที</translation>
+    </message>
 </context>
 <context>
     <name>LiveAudioTestController</name>
@@ -5621,6 +6685,10 @@ Error: %2 - %3</source>
         <source>Unexpected modal window: %1</source>
         <translation>หน้าต่างโมดัลที่ไม่คาดคิด: %1</translation>
     </message>
+    <message>
+        <source>The window did not notice that JTTY receive audio was arriving.</source>
+        <translation>หน้าต่างไม่รู้ว่าเสียงรับ JTTY กำลังเข้ามา</translation>
+    </message>
 </context>
 <context>
     <name>LogQSO</name>
@@ -5956,6 +7024,16 @@ Error: %2 - %3</source>
         <location filename="../widgets/logqso.cpp" line="515"/>
         <source>Error: %1</source>
         <translation>ข้อผิดพลาด: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/logqso.ui" line="597"/>
+        <source>TX Frequency</source>
+        <translation>ความถี่ TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/logqso.ui" line="607"/>
+        <source>Frequency where you transmitted (MHz): the FREQ field of the log. For satellites it is the uplink. Read only.</source>
+        <translation>ความถี่ที่คุณส่ง (MHz): ช่อง FREQ ของบันทึก สำหรับดาวเทียมคือ uplink อ่านอย่างเดียว</translation>
     </message>
 </context>
 <context>
@@ -17560,6 +18638,3723 @@ This cannot be undone.</source>
         <source>Light or full FT8 decoder…</source>
         <translation>ตัวถอดรหัส FT8 แบบเบาหรือแบบเต็ม…</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8406"/>
+        <source>The audio also comes from TCI: it will be back by itself.</source>
+        <translation>เสียงมาจาก TCI ด้วย: จะกลับมาเอง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="361"/>
+        <source>TX in %1 s</source>
+        <translation>TX ใน %1 วิ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1880"/>
+        <source>The radio is transmitting but NBMODES is not</source>
+        <translation>วิทยุกำลังส่ง แต่ NBMODES ไม่ได้ส่ง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1882"/>
+        <source>MOX left on, or another program? If it goes on, NBMODES stops the transmission after 20 seconds.</source>
+        <translation>MOX ค้าง หรือโปรแกรมอื่น? ถ้ายังเป็นต่อ NBMODES จะหยุดการส่งหลัง 20 วินาที</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1884"/>
+        <source>NBMODES has sent the stop to the radio.</source>
+        <translation>NBMODES ส่งคำสั่งหยุดไปวิทยุแล้ว</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1885"/>
+        <source>The radio does not obey the stop: put it back to receive by hand.</source>
+        <translation>วิทยุไม่เชื่อฟังคำสั่งหยุด: สลับกลับเป็นรับด้วยมือ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Transmission not started: the radio is not connected.</source>
+        <translation>การส่งไม่เริ่ม: วิทยุไม่ได้เชื่อมต่อ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Other active alerts: %1</source>
+        <translation>การเตือนที่ใช้งานอื่น: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Transmission not started</source>
+        <translation>การส่งไม่เริ่ม</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>the radio is not connected. Check that it is switched on and the settings in Settings › Radio.</source>
+        <translation>วิทยุไม่ได้เชื่อมต่อ ตรวจว่าเปิดเครื่องอยู่และการตั้งค่าใน การตั้งค่า › วิทยุ</translation>
+    </message>
+    <message>
+        <source>the radio is connected but does not give its frequency: choose the band.</source>
+        <translation>วิทยุเชื่อมต่อแล้วแต่ไม่ให้ความถี่: เลือกย่าน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>the radio is not connected</source>
+        <translation>วิทยุไม่ได้เชื่อมต่อ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>The radio is not answering: this is the last frequency used. Check it before sending.</source>
+        <translation>วิทยุไม่ตอบ: นี่คือความถี่ล่าสุดที่ใช้ ตรวจก่อนส่ง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
+        <translation>ซ้ำ: %1 อยู่ในบันทึกแล้วเมื่อ %2 %3 (%4 นาทีก่อน) บันทึก QSO แล้วอยู่ดี</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, then press Enable Tx.</source>
+        <translation>วิทยุยังอยู่ใน %1 และไม่รับ %2: หยุดการส่ง ตรวจโหมดบนวิทยุ แล้วกด «เปิดใช้ TX»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>The radio stays in USB and does not accept DATA: transmission stopped. If your radio has no DATA mode, choose USB in Settings, Radio, then press Enable Tx.</source>
+        <translation>วิทยุยังอยู่ใน USB และไม่รับ DATA: หยุดการส่ง ถ้าวิทยุไม่มีโหมด DATA เลือก USB ใน การตั้งค่า, วิทยุ แล้วกด «เปิดใช้ TX»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>The radio was in %1: NBMODES put it back in %2.</source>
+        <translation>วิทยุอยู่ใน %1: NBMODES ตั้งกลับเป็น %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>radio outside every band</source>
+        <translation>วิทยุอยู่นอกทุกย่าน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio is on %1 MHz, outside every amateur band: transmission, Multi Answer and Hunt stopped. Go back to a band and turn them on again.</source>
+        <translation>วิทยุอยู่ที่ %1 MHz นอกย่านวิทยุสมัครเล่นทุกย่าน: หยุดการส่ง Multi Answer และ Hunt กลับไปย่านแล้วเปิดใหม่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>FreqCal outside the amateur bands: transmission stopped. Multi Answer and Hunt stay as they are: choose a band, then press Enable Tx to go on.</source>
+        <translation>FreqCal นอกย่านวิทยุสมัครเล่น: หยุดการส่ง Multi Answer และ Hunt คงเดิม: เลือกย่าน แล้วกด «เปิดใช้ TX» เพื่อดำเนินต่อ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>The radio was in a mode not suited to digital modes: transmission stopped and the radio put back in its digital mode. Press Enable Tx to go on.</source>
+        <translation>วิทยุอยู่ในโหมดที่ไม่เหมาะกับโหมดดิจิทัล: หยุดการส่งและตั้งวิทยุกลับเป็นโหมดดิจิทัล กด «เปิดใช้ TX» เพื่อดำเนินต่อ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding cache were cleared. Everything keeps working.</source>
+        <translation>NBMODES ใช้หน่วยความจำมาก (%1 MB): ล้างบรรทัดเก่าในแผงถอดรหัสและแคชการถอดรหัสช้าแล้ว ทุกอย่างยังทำงาน</translation>
+    </message>
+    <message>
+        <source>Preparing the callsign list…</source>
+        <translation>กำลังเตรียมรายชื่อคอลล์…</translation>
+    </message>
+    <message>
+        <source>Telnet cluster…</source>
+        <translation>คลัสเตอร์ Telnet…</translation>
+    </message>
+    <message>
+        <source>Telnet / commands…</source>
+        <translation>Telnet / คำสั่ง…</translation>
+    </message>
+    <message>
+        <source>Aircraft data (exchange with the services)…</source>
+        <translation>ข้อมูลเครื่องบิน (แลกเปลี่ยนกับบริการ)…</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori source (.feed file)…</source>
+        <translation>แหล่ง VHF e Superiori (ไฟล์ .feed)…</translation>
+    </message>
+    <message>
+        <source>Radio power</source>
+        <translation>กำลังของวิทยุ</translation>
+    </message>
+    <message>
+        <source>Switch on the radio</source>
+        <translation>เปิดเครื่องวิทยุ</translation>
+    </message>
+    <message>
+        <source>Reconnects the CAT and asks the radio to switch on (Hamlib, native Kenwood/Yaesu CAT, TCI). Many radios lose the USB port when switched off: then it cannot work.</source>
+        <translation>เชื่อมต่อ CAT ใหม่และสั่งวิทยุให้เปิดเครื่อง (Hamlib, CAT เนทีฟ Kenwood/Yaesu, TCI) วิทยุหลายรุ่นเสียพอร์ต USB เมื่อปิดเครื่อง: กรณีนั้นทำไม่ได้</translation>
+    </message>
+    <message>
+        <source>Switch off the radio…</source>
+        <translation>ปิดเครื่องวิทยุ…</translation>
+    </message>
+    <message>
+        <source>Switches off the radio via CAT and closes the CAT. Never during TX or with TX enabled, never while NBMODES shares the radio. Hamlib and native CAT on a serial or USB port.</source>
+        <translation>ปิดวิทยุผ่าน CAT และปิด CAT ไม่เคยทำระหว่าง TX หรือขณะเปิดใช้ TX และขณะ NBMODES ใช้วิทยุร่วม Hamlib และ CAT เนทีฟบนพอร์ต serial หรือ USB</translation>
+    </message>
+    <message>
+        <source>This CAT connection cannot switch on the radio from NBMODES.</source>
+        <translation>การเชื่อมต่อ CAT นี้เปิดเครื่องวิทยุจาก NBMODES ไม่ได้</translation>
+    </message>
+    <message>
+        <source>Switching on the radio: the CAT reconnects…</source>
+        <translation>กำลังเปิดวิทยุ: CAT เชื่อมต่อใหม่…</translation>
+    </message>
+    <message>
+        <source>Switch off the radio now?</source>
+        <translation>ปิดวิทยุตอนนี้หรือไม่?</translation>
+    </message>
+    <message>
+        <source>The CAT will be closed. To use the radio again: Tools › Radio power › Switch on the radio, or switch it on by hand and press OK in the Settings or the frequency button.</source>
+        <translation>CAT จะถูกปิด หากต้องการใช้วิทยุอีก: เครื่องมือ › กำลังของวิทยุ › เปิดเครื่องวิทยุ หรือเปิดด้วยมือแล้วกด OK ในการตั้งค่า หรือกดปุ่มความถี่</translation>
+    </message>
+    <message>
+        <source>Switch-off command sent to the radio, CAT closed</source>
+        <translation>ส่งคำสั่งปิดเครื่องไปวิทยุ ปิด CAT แล้ว</translation>
+    </message>
+    <message>
+        <source>The radio is already connected, transmitting or shared with other programs.</source>
+        <translation>วิทยุเชื่อมต่ออยู่แล้ว กำลังส่ง หรือใช้ร่วมกับโปรแกรมอื่น</translation>
+    </message>
+    <message>
+        <source>The CAT could not be reopened</source>
+        <translation>เปิด CAT ใหม่ไม่ได้</translation>
+    </message>
+    <message>
+        <source>The radio was not switched off</source>
+        <translation>ไม่ได้ปิดวิทยุ</translation>
+    </message>
+    <message>
+        <source>%1: not yet tested on the air with NBMODES, so it is off for now. Click to read more and enable it anyway (experimental).</source>
+        <translation>%1: ยังไม่ได้ทดสอบบนอากาศกับ NBMODES จึงปิดไว้ คลิกเพื่ออ่านเพิ่มและเปิดใช้อยู่ดี (ทดลอง)</translation>
+    </message>
+    <message>
+        <source>%1 is not yet tested on the air and is off: you can enable it from the Mode menu or in Settings &gt; General</source>
+        <translation>%1 ยังไม่ได้ทดสอบบนอากาศและปิดอยู่: เปิดได้จากเมนู Mode หรือใน การตั้งค่า &gt; ทั่วไป</translation>
+    </message>
+    <message>
+        <source>EME view off: Q65 and JT65 are not yet tested on the air and are off. You can enable them from the Mode menu or in Settings &gt; General.</source>
+        <translation>ปิดมุมมอง EME: Q65 และ JT65 ยังไม่ได้ทดสอบบนอากาศและปิดอยู่ เปิดได้จากเมนู Mode หรือใน การตั้งค่า &gt; ทั่วไป</translation>
+    </message>
+    <message>
+        <source>%1 not yet tested on the air</source>
+        <translation>%1 ยังไม่ได้ทดสอบบนอากาศ</translation>
+    </message>
+    <message>
+        <source>&lt;p&gt;&lt;b&gt;%1&lt;/b&gt; has not been tested on the air with NBMODES yet, so for now it stays off.&lt;/p&gt;&lt;p&gt;Please be patient: it will be enabled as soon as it has been tested on the air. If you would like to help, try it and send your reports (what works, what does not, the verbose log) to &lt;a href=&quot;mailto:ic8tem@gmail.com&quot;&gt;ic8tem@gmail.com&lt;/a&gt;, and support the project on &lt;a href=&quot;https://ko-fi.com/ic8tem&quot;&gt;Ko-fi&lt;/a&gt;. Thank you!&lt;/p&gt;&lt;p&gt;You can enable it anyway as an experimental mode. It stays enabled; you can switch it off again in Settings &amp;gt; General.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;&lt;b&gt;%1&lt;/b&gt; ยังไม่ได้ทดสอบบนอากาศกับ NBMODES จึงปิดไว้ก่อน&lt;/p&gt;&lt;p&gt;โปรดอดใจรอ: จะเปิดใช้ทันทีที่ทดสอบบนอากาศแล้ว หากอยากช่วย ลองใช้และส่งรายงาน (อะไรใช้ได้ อะไรไม่ได้ พร้อม verbose log) ไปที่ &lt;a href=&quot;mailto:ic8tem@gmail.com&quot;&gt;ic8tem@gmail.com&lt;/a&gt; และสนับสนุนโครงการที่ &lt;a href=&quot;https://ko-fi.com/ic8tem&quot;&gt;Ko-fi&lt;/a&gt; ขอบคุณ!&lt;/p&gt;&lt;p&gt;คุณเปิดใช้เป็นโหมดทดลองได้อยู่ดี จะเปิดค้างไว้ ปิดได้อีกใน การตั้งค่า &amp;gt; ทั่วไป&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <source>Enable anyway (experimental)</source>
+        <translation>เปิดใช้อยู่ดี (ทดลอง)</translation>
+    </message>
+    <message>
+        <source>%1 is off again (Settings &gt; General): switched to FT8</source>
+        <translation>%1 ปิดอีกครั้ง (การตั้งค่า &gt; ทั่วไป): สลับเป็น FT8</translation>
+    </message>
+    <message>
+        <source>%1 is not yet tested on the air and is off: started in %2. You can enable it from the Mode menu or in Settings &gt; General.</source>
+        <translation>%1 ยังไม่ได้ทดสอบบนอากาศและปิดอยู่: เริ่มใน %2 เปิดได้จากเมนู Mode หรือใน การตั้งค่า &gt; ทั่วไป</translation>
+    </message>
+    <message>
+        <source>FSK441: QSY to %1 MHz (%2)</source>
+        <translation>FSK441: QSY ไป %1 MHz (%2)</translation>
+    </message>
+    <message>
+        <source>FSK441 DF ±%1 Hz</source>
+        <translation>FSK441 DF ±%1 Hz</translation>
+    </message>
+    <message>
+        <source>Sked ended after %1 min: Tx disabled</source>
+        <translation>นัดหมายจบหลัง %1 นาที: ปิดใช้ Tx</translation>
+    </message>
+    <message>
+        <source>Sked: the Tx period stays %1 until the sked ends (Sked button in the MS display)</source>
+        <translation>นัดหมาย: คาบ Tx คง %1 จนนัดหมายจบ (ปุ่ม Sked ในจอ MS)</translation>
+    </message>
+    <message>
+        <source>%1 ms %2</source>
+        <translation>%1 ms %2</translation>
+    </message>
+    <message>
+        <source>long</source>
+        <translation>ยาว</translation>
+    </message>
+    <message>
+        <source>short</source>
+        <translation>สั้น</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10986"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MS macros (as MSHV)…</source>
+        <translation>แมโคร MS (เหมือน MSHV)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Macros</source>
+        <translation>แมโคร</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Macros of the MS modes, as in MSHV (JTMS, FSK441, ISCAT, JT6M, MSKMS)</source>
+        <translation>แมโครของโหมด MS เหมือนใน MSHV (JTMS, FSK441, ISCAT, JT6M, MSKMS)</translation>
+    </message>
+    <message>
+        <source>%H</source>
+        <translation>%H</translation>
+    </message>
+    <message>
+        <source>Contest</source>
+        <translation>การแข่งขัน</translation>
+    </message>
+    <message>
+        <source>Switch to JTTY mode: free typing from the keyboard, as in RTTY</source>
+        <translation>สลับเป็นโหมด JTTY: พิมพ์อิสระจากคีย์บอร์ด เหมือน RTTY</translation>
+    </message>
+    <message>
+        <source>About WSJT-X™</source>
+        <translation>เกี่ยวกับ WSJT-X™</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="11990"/>
+        <source>Q65 EME (Decode after EME delay): Tx4 stays RRR, RR73 is not used on EME</source>
+        <translation>Q65 EME (ถอดรหัสหลังความล่าช้า EME): Tx4 คงเป็น RRR, ไม่ใช้ RR73 บน EME</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_modes.cpp" line="792"/>
+        <source>Q65 EME: RRR and Tx until 73 is received are on. &quot;Disable Tx after sending 73&quot; is on: on EME the 73 may need to be sent more than once</source>
+        <translation>Q65 EME: เปิด RRR และ Tx จนกว่าจะรับ 73 &quot;ปิดใช้ Tx หลังส่ง 73&quot; เปิดอยู่: บน EME อาจต้องส่ง 73 มากกว่าหนึ่งครั้ง</translation>
+    </message>
+    <message>
+        <source>Network Error</source>
+        <translation>ข้อผิดพลาดเครือข่าย</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to CQ</source>
+        <translation>กลับไป CQ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the CQ frequency</source>
+        <translation>กลับไปความถี่ CQ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>%1 MHz, %2, TX %3 Hz / RX %4 Hz</source>
+        <translation>%1 MHz, %2, TX %3 Hz / RX %4 Hz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the frequency where you called CQ: %1</source>
+        <translation>กลับไปความถี่ที่คุณเรียก CQ: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>CQ frequency: %1. Not while transmitting, tuning or with Enable Tx on</source>
+        <translation>ความถี่ CQ: %1 ไม่ใช่ขณะส่ง จูน หรือเปิด «เปิดใช้ TX»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>CQ frequency: %1. You called CQ on another band: change band first</source>
+        <translation>ความถี่ CQ: %1 คุณเรียก CQ บนย่านอื่น: เปลี่ยนย่านก่อน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>CQ frequency: %1. You called CQ in another mode: change mode first</source>
+        <translation>ความถี่ CQ: %1 คุณเรียก CQ ในโหมดอื่น: เปลี่ยนโหมดก่อน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Already on the CQ frequency: %1</source>
+        <translation>อยู่บนความถี่ CQ แล้ว: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the frequency where you called CQ. It is remembered when a CQ is transmitted: none yet</source>
+        <translation>กลับไปความถี่ที่คุณเรียก CQ จำเมื่อส่ง CQ: ยังไม่มี</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the CQ frequency %1 MHz</source>
+        <translation>กลับไปความถี่ CQ %1 MHz</translation>
+    </message>
+    <message>
+        <source>Hide partially transmitted messages</source>
+        <translation>ซ่อนข้อความที่ส่งได้บางส่วน</translation>
+    </message>
+    <message>
+        <source>Country prefix beside the name</source>
+        <translation>คำนำหน้าประเทศข้างชื่อ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3400"/>
+        <source>Status and receive options cards in a separate window</source>
+        <translation>การ์ดสถานะและตัวเลือกการรับในหน้าต่างแยก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3400"/>
+        <source>Show the Status, Queues and lists and Receive options cards in a window of their own, which you can move anywhere (also in the compact, MSHV and JTDX views)</source>
+        <translation>แสดงการ์ดสถานะ คิวและรายการ และตัวเลือกการรับในหน้าต่างของตัวเอง ย้ายไปที่ใดก็ได้ (รวมในมุมมอง compact, MSHV และ JTDX)</translation>
+    </message>
+    <message>
+        <source> · F Tol %1 Hz: 100 Hz decodes faster</source>
+        <translation> · F Tol %1 Hz: 100 Hz ถอดรหัสเร็วกว่า</translation>
+    </message>
+    <message>
+        <source> · Max Drift %1: use 0 unless the signal drifts (aircraft scatter)</source>
+        <translation> · Max Drift %1: ใช้ 0 เว้นแต่สัญญาณ drift (aircraft scatter)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The Mac is short of memory: %1</source>
+        <translation>Mac หน่วยความจำไม่พอ: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The decoder did not start after %1 attempts.</source>
+        <translation>ตัวถอดรหัสไม่เริ่มหลังพยายาม %1 ครั้ง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp"/>
+        <source>drawn by the CPU: with the GPU the memory kept growing (until the program is closed)</source>
+        <translation>วาดด้วย CPU: เมื่อใช้ GPU หน่วยความจำเพิ่มขึ้นเรื่อย ๆ (จนปิดโปรแกรม)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp"/>
+        <source>With the GPU the waterfall kept taking memory (%1 MB more): now drawn by the CPU</source>
+        <translation>เมื่อใช้ GPU วอเตอร์ฟอลล์กินหน่วยความจำเรื่อย ๆ (เพิ่ม %1 MB): ตอนนี้วาดด้วย CPU</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="0"/>
+        <source>No frequency for the %1 band in %2: add one in File › Settings › Frequencies.</source>
+        <translation>ไม่มีความถี่สำหรับย่าน %1 ใน %2: เพิ่มใน ไฟล์ › การตั้งค่า › ความถี่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>The radio has not confirmed %1 MHz (%2).</source>
+        <translation>วิทยุไม่ยืนยัน %1 MHz (%2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>The radio did not go to %1 MHz (%2): it is still on %3 MHz.</source>
+        <translation>วิทยุไม่ไป %1 MHz (%2): ยังอยู่ที่ %3 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>%1: MAIN and SUB cannot be on the same band. If %2 is on the SUB receiver, swap MAIN/SUB on the radio (or move SUB to another band) and click again.</source>
+        <translation>%1: MAIN และ SUB อยู่ย่านเดียวกันไม่ได้ ถ้า %2 อยู่ที่ตัวรับ SUB สลับ MAIN/SUB บนวิทยุ (หรือย้าย SUB ไปย่านอื่น) แล้วคลิกอีกครั้ง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>%1: 23 cm needs the optional 23 cm unit; MAIN and SUB cannot be on the same band either (swap MAIN/SUB on the radio and click again).</source>
+        <translation>%1: 23 cm ต้องใช้ชุด 23 cm เสริม; MAIN และ SUB ก็อยู่ย่านเดียวกันไม่ได้ (สลับ MAIN/SUB บนวิทยุแล้วคลิกอีกครั้ง)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>Check that the radio has this band and accepts it via CAT.</source>
+        <translation>ตรวจว่าวิทยุมีย่านนี้และรับผ่าน CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="15413"/>
+        <source>Tx not started: the Tx dial %1 MHz is %2 kHz away from the Rx dial %3 MHz (limit %4 kHz). The Tx frequency has been sent again; check Split Operation (Settings › Radio) and VFO B on the rig</source>
+        <translation>Tx ไม่เริ่ม: หน้าปัด Tx %1 MHz ห่างจากหน้าปัด Rx %3 MHz %2 kHz (ขีดจำกัด %4 kHz) ส่งความถี่ Tx อีกครั้งแล้ว; ตรวจ การทำงานแบบสปลิต (การตั้งค่า › วิทยุ) และ VFO B บนวิทยุ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="15415"/>
+        <source>Tx not started: the Tx dial %1 MHz is %2 kHz away from the Rx dial %3 MHz (limit %4 kHz). Check Split Operation (Settings › Radio) and VFO B on the rig</source>
+        <translation>Tx ไม่เริ่ม: หน้าปัด Tx %1 MHz ห่างจากหน้าปัด Rx %3 MHz %2 kHz (ขีดจำกัด %4 kHz) ตรวจ การทำงานแบบสปลิต (การตั้งค่า › วิทยุ) และ VFO B บนวิทยุ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16127"/>
+        <source>Spot %1 not taken: Tune is on</source>
+        <translation>ไม่รับสปอต %1: จูนเปิดอยู่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16135"/>
+        <source>Spot %1: Enable Tx turned off before the QSY</source>
+        <translation>สปอต %1: ปิด «เปิดใช้ TX» ก่อน QSY</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16147"/>
+        <source>Spot %1: Enable Tx turned off; the message on air ends its period, then QSY</source>
+        <translation>สปอต %1: ปิด «เปิดใช้ TX»; ข้อความบนอากาศจบคาบแล้วจึง QSY</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10672"/>
+        <source>Tx not started: at %1 s there is no time left in this period; the whole message goes out in the next Tx period</source>
+        <translation>Tx ไม่เริ่ม: ที่ %1 วิ ไม่เหลือเวลาในคาบนี้; ข้อความเต็มจะส่งในคาบ Tx ถัดไป</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10712"/>
+        <source>Tx started late, %1 s into the period: this round will hardly be decoded, the whole message goes out in the next Tx period</source>
+        <translation>Tx เริ่มช้า %1 วิ ในคาบ: รอบนี้แทบจะถอดรหัสไม่ได้ ข้อความเต็มจะส่งในคาบ Tx ถัดไป</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="225"/>
+        <source>The station chosen transmits in this same period: Tx stops now, &quot;%1&quot; goes out in the next Tx period</source>
+        <translation>สถานีที่เลือกส่งในคาบเดียวกันนี้: Tx หยุดตอนนี้ &quot;%1&quot; จะส่งในคาบ Tx ถัดไป</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="209"/>
+        <source>Tx changed on air: now sending &quot;%1&quot;. Too late in this period to be decoded: the whole message goes out in the next Tx period</source>
+        <translation>เปลี่ยน Tx บนอากาศ: กำลังส่ง &quot;%1&quot; สายเกินไปที่จะถอดรหัสในคาบนี้: ข้อความเต็มจะส่งในคาบ Tx ถัดไป</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="212"/>
+        <source>Tx changed on air: now sending &quot;%1&quot;</source>
+        <translation>เปลี่ยน Tx บนอากาศ: กำลังส่ง &quot;%1&quot;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="22"/>
+        <source>Transmission stopped: enable it again when the audio is back.</source>
+        <translation>การส่งหยุด: เปิดใช้อีกครั้งเมื่อเสียงกลับมา</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>N1MM Logger+ broadcast</source>
+        <translation>การกระจาย N1MM Logger+</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>UDP server, for JTAlert, GridTracker and the logging programs</source>
+        <translation>เซิร์ฟเวอร์ UDP สำหรับ JTAlert, GridTracker และโปรแกรมบันทึก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>UDP port already in use</source>
+        <translation>พอร์ต UDP ถูกใช้แล้ว</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Port %1 (%2) is already used by another NBMODES open on this PC: «%3».
+
+Two copies on the same port mix their data in the program that receives them. NBMODES proposes port %4, which no other NBMODES is using. If you change it, set the same port in the program that receives the data.</source>
+        <translation>พอร์ต %1 (%2) ถูก NBMODES อีกตัวบน PC นี้ใช้อยู่: «%3»
+
+สองสำเนาบนพอร์ตเดียวกันจะปนข้อมูลในโปรแกรมที่รับ NBMODES เสนอพอร์ต %4 ซึ่งไม่มี NBMODES อื่นใช้ ถ้าเปลี่ยน ให้ตั้งพอร์ตเดียวกันในโปรแกรมที่รับข้อมูล</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Use port %1</source>
+        <translation>ใช้พอร์ต %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Another port...</source>
+        <translation>พอร์ตอื่น...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Keep port %1</source>
+        <translation>คงพอร์ต %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>New port for: %1</source>
+        <translation>พอร์ตใหม่สำหรับ: %1</translation>
+    </message>
+    <message>
+        <source>Audio lost: the last %1 s of the period arrived late and were not decoded. Causes: PC too busy, sound card or USB</source>
+        <translation>เสียงหาย: %1 วิท้ายของคาบมาช้าและไม่ได้ถอดรหัส สาเหตุ: PC ยุ่งเกินไป การ์ดเสียง หรือ USB</translation>
+    </message>
+    <message>
+        <source>The radio does not answer: is it switched on? Are the cable and the port right? Is another program (Ham Radio Deluxe, Log4OM, N1MM...) using the radio&apos;s port?</source>
+        <translation>วิทยุไม่ตอบ: เปิดเครื่องอยู่ไหม? สายและพอร์ตถูกไหม? โปรแกรมอื่น (Ham Radio Deluxe, Log4OM, N1MM...) ใช้พอร์ตวิทยุอยู่ไหม?</translation>
+    </message>
+    <message>
+        <source>After the first minute it tries every 30 s.</source>
+        <translation>หลังนาทีแรกจะลองทุก 30 วิ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5418"/>
+        <source>The receive audio comes from the radio&apos;s TCI audio (Settings › Audio, «TCI audio RX»), so «Receive from the SDR» has no effect. To decode the SDR I/Q choose «Enable dual listening», or open Tools › HF wide listening (SDR), or untick «TCI audio RX».</source>
+        <translation>เสียงรับมาจากเสียง TCI ของวิทยุ (การตั้งค่า › เสียง «TCI audio RX») «รับจาก SDR» จึงไม่มีผล หากต้องการถอดรหัส I/Q ของ SDR เลือก «เปิดใช้การฟังคู่» หรือเปิด เครื่องมือ › ฟังแถบกว้าง HF (SDR) หรือเอาติ๊ก «TCI audio RX» ออก</translation>
+    </message>
+    <message>
+        <source>Receive audio is silent</source>
+        <translation>เสียงรับเงียบ</translation>
+    </message>
+    <message>
+        <source>Audio arrives from %1, but it has been silent for %2 s and nothing can be decoded. Check the radio (on, squelch open), the cable, the input (the right one, not muted), and that Vol RX and AGC are not at minimum.</source>
+        <translation>เสียงมาจาก %1 แต่เงียบมา %2 วิ และถอดรหัสไม่ได้ ตรวจวิทยุ (เปิดอยู่, squelch เปิด) สาย อินพุต (ถูกตัว ไม่ปิดเสียง) และ Vol RX กับ AGC ไม่อยู่ต่ำสุด</translation>
+    </message>
+    <message>
+        <source>Also check the system settings, Privacy › Microphone: programs must be allowed to use it.</source>
+        <translation>ตรวจการตั้งค่าระบบด้วย Privacy › Microphone: ต้องอนุญาตให้โปรแกรมใช้</translation>
+    </message>
+    <message>
+        <source>Std msgs</source>
+        <translation>ข้อความมาตรฐาน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>A QSO import is already running: wait for it to finish</source>
+        <translation>กำลังนำเข้า QSO อยู่: รอให้เสร็จ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>A QSO is in progress or TX is enabled.
+
+The import runs in the background and does not stop decoding or TX, but on a slow PC it can take a while. Import now?</source>
+        <translation>กำลังมี QSO หรือเปิดใช้ TX อยู่
+
+การนำเข้าทำงานเบื้องหลังและไม่หยุดการถอดรหัสหรือ TX แต่บน PC ช้าอาจใช้เวลา นำเข้าตอนนี้ไหม?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Importing QSOs from %1…</source>
+        <translation>กำลังนำเข้า QSO จาก %1…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4116"/>
+        <source>Run: macros for calling CQ and working the stations that answer (F1-F8, Shift+F1-F8).</source>
+        <translation>Run: แมโครสำหรับเรียก CQ และติดต่อสถานีที่ตอบ (F1-F8, Shift+F1-F8)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4122"/>
+        <source>Run</source>
+        <translation>Run</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4147"/>
+        <source>Search and Pounce: macros for answering a station that is calling CQ.</source>
+        <translation>Search and Pounce: แมโครสำหรับตอบสถานีที่กำลังเรียก CQ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4153"/>
+        <source>S&amp;&amp;P</source>
+        <translation>S&amp;&amp;P</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4178"/>
+        <source>Chat: macros for an ordinary conversation. Optionally puts your call in front of a message that does not contain it.</source>
+        <translation>Chat: แมโครสำหรับสนทนาทั่วไป เลือกใส่คอลล์ของคุณหน้าข้อความที่ไม่มีคอลล์ได้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4184"/>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4231"/>
+        <source>Chat style only: a message that does not contain your call gets &quot;YOURCALL: &quot; put in front of it, so whoever reads it knows who is sending.</source>
+        <translation>เฉพาะสไตล์ chat: ข้อความที่ไม่มีคอลล์ของคุณจะเติม &quot;YOURCALL: &quot; ข้างหน้า ผู้อ่านจะรู้ว่าใครส่ง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4234"/>
+        <source>MyCall: prefix</source>
+        <translation>MyCall: คำนำหน้า</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="97"/>
+        <source>Installed with the .deb package: updates arrive from your distribution&apos;s update manager (Update Manager, Software Updater or «sudo apt update &amp;&amp; sudo apt upgrade») once the NBMODES repository has been added, see the manual</source>
+        <translation>ติดตั้งจากแพ็กเกจ .deb: อัปเดตมาจากตัวจัดการอัปเดตของ distribution (Update Manager, Software Updater หรือ «sudo apt update &amp;&amp; sudo apt upgrade») เมื่อเพิ่ม repository ของ NBMODES แล้ว ดูคู่มือ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="101"/>
+        <source>Installed with the Arch package: updates arrive with «sudo pacman -Syu» (or Pamac) once the NBMODES repository has been added, see the manual</source>
+        <translation>ติดตั้งจากแพ็กเกจ Arch: อัปเดตมาด้วย «sudo pacman -Syu» (หรือ Pamac) เมื่อเพิ่ม repository ของ NBMODES แล้ว ดูคู่มือ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="104"/>
+        <source>AppImage: update it with AppImageUpdate or Gear Lever</source>
+        <translation>AppImage: อัปเดตด้วย AppImageUpdate หรือ Gear Lever</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="306"/>
+        <source>Checking %1…</source>
+        <translation>กำลังตรวจ %1…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="404"/>
+        <source>Version %1 downloaded and verified: waiting for your OK</source>
+        <translation>ดาวน์โหลดและตรวจสอบเวอร์ชัน %1 แล้ว: รอคุณตกลง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="436"/>
+        <source>Version %1 downloaded and verified: turn on automatic updates to install it</source>
+        <translation>ดาวน์โหลดและตรวจสอบเวอร์ชัน %1 แล้ว: เปิดอัปเดตอัตโนมัติเพื่อติดตั้ง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="483"/>
+        <source>Version %1 ready: you will be asked again at the next start</source>
+        <translation>เวอร์ชัน %1 พร้อม: จะถามอีกครั้งเมื่อเริ่มครั้งถัดไป</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="432"/>
+        <source>NBMODES update</source>
+        <translation>อัปเดต NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="434"/>
+        <source>NBMODES %1 is downloaded and verified (SHA-256).
+
+Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+
+Later: you will be asked again at the next start.</source>
+        <translation>ดาวน์โหลดและตรวจสอบ NBMODES %1 แล้ว (SHA-256)
+
+ติดตั้งตอนนี้ไหม? NBMODES รีสตาร์ทด้วยวิทยุเดิมทันทีที่คุณไม่ได้ส่งและ «เปิดใช้ TX» ปิดมา 2 นาที
+
+ภายหลัง: จะถามอีกครั้งเมื่อเริ่มครั้งถัดไป</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1159"/>
+        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
+        <translation>เมาส์และคีย์บอร์ดต้องนิ่งด้วย: NBMODES เตือนหนึ่งนาทีก่อนรีสตาร์ท</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="22391"/>
+        <source>In one minute NBMODES closes and restarts by itself with version %1. Move the mouse to postpone.</source>
+        <translation>ในหนึ่งนาที NBMODES จะปิดและรีสตาร์ทเองด้วยเวอร์ชัน %1 ขยับเมาส์เพื่อเลื่อน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="441"/>
+        <source>Install now</source>
+        <translation>ติดตั้งตอนนี้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>address not allowed</source>
+        <translation>ที่อยู่ไม่อนุญาต</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>a web page arrived instead of the package</source>
+        <translation>ได้หน้าเว็บแทนแพ็กเกจ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>size different from GitHub</source>
+        <translation>ขนาดต่างจาก GitHub</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>not enough memory for %1</source>
+        <translation>หน่วยความจำไม่พอสำหรับ %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>Version %1 not prepared: %2 (retrying later)</source>
+        <translation>เตรียมเวอร์ชัน %1 ไม่ได้: %2 (ลองใหม่ภายหลัง)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>Not enough disk space on %1 to update safely: %2 MB free, %3 MB needed</source>
+        <translation>พื้นที่ดิสก์บน %1 ไม่พอสำหรับอัปเดตอย่างปลอดภัย: ว่าง %2 MB ต้องการ %3 MB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>cannot read %1</source>
+        <translation>อ่าน %1 ไม่ได้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>file too large</source>
+        <translation>ไฟล์ใหญ่เกินไป</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>too many redirects</source>
+        <translation>เปลี่ยนเส้นทางมากเกินไป</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>incomplete download</source>
+        <translation>ดาวน์โหลดไม่ครบ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>no data for 60 s</source>
+        <translation>ไม่มีข้อมูลมา 60 วิ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>interrupted</source>
+        <translation>ถูกขัดจังหวะ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>Another NBMODES window is preparing version %1</source>
+        <translation>หน้าต่าง NBMODES อีกอันกำลังเตรียมเวอร์ชัน %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>The prepared files of version %1 are incomplete: downloading them again</source>
+        <translation>ไฟล์ที่เตรียมของเวอร์ชัน %1 ไม่ครบ: กำลังดาวน์โหลดใหม่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18947"/>
+        <source>Check, download and verify by itself, then ask before installing</source>
+        <translation>ตรวจ ดาวน์โหลด และยืนยันเอง แล้วถามก่อนติดตั้ง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18950"/>
+        <source>NBMODES looks only at the official releases on GitHub, at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>NBMODES ดูเฉพาะ release อย่างเป็นทางการบน GitHub เมื่อเริ่มและทุก 24 ชั่วโมง โดยไม่ใช้ token แพ็กเกจตรวจด้วยลายนิ้วมือ SHA-256; แล้ว NBMODES ถาม «ติดตั้งตอนนี้?» (ไม่เคยขณะส่ง) และรีสตาร์ทเมื่อสถานีว่าง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="19591"/>
+        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>บิลด์พัฒนา: NBMODES ดูเฉพาะ release สำหรับพัฒนาบน GitHub (แท็ก -dev) เมื่อเริ่มและทุก 24 ชั่วโมง โดยไม่ใช้ token แพ็กเกจตรวจด้วยลายนิ้วมือ SHA-256; แล้ว NBMODES ถาม «ติดตั้งตอนนี้?» (ไม่เคยขณะส่ง) และรีสตาร์ทเมื่อสถานีว่าง</translation>
+    </message>
+    <message>
+        <source>Version %1 ready: waiting until MAP65 and QMAP are closed</source>
+        <translation>เวอร์ชัน %1 พร้อม: รอจนปิด MAP65 และ QMAP</translation>
+    </message>
+    <message>
+        <source>The QSO import from %1 was interrupted because NBMODES closed.
+
+Nothing was written to the log: please run the import again.</source>
+        <translation>การนำเข้า QSO จาก %1 ถูกขัดเพราะ NBMODES ปิด
+
+ไม่มีอะไรเขียนลงบันทึก: โปรดนำเข้าอีกครั้ง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SpyServer (Airspy, HF+, RTL-SDR via network, receive only; address in File or DLL, e.g. 192.168.1.20:5555 rate=48000 gain=10, empty = 127.0.0.1:5555)</source>
+        <translation>SpyServer (Airspy, HF+, RTL-SDR ผ่านเครือข่าย, รับอย่างเดียว; ที่อยู่ใน File หรือ DLL เช่น 192.168.1.20:5555 rate=48000 gain=10, ว่าง = 127.0.0.1:5555)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>KiwiSDR I/Q (HF receiver via network, 0-30 MHz, receive only, follows the radio; address in File or DLL, e.g. kiwi.example.org:8073 pwd=secret ritardo=0.8)</source>
+        <translation>KiwiSDR I/Q (ตัวรับ HF ผ่านเครือข่าย 0-30 MHz รับอย่างเดียว ตามวิทยุ; ที่อยู่ใน File หรือ DLL เช่น kiwi.example.org:8073 pwd=secret ritardo=0.8)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With KiwiSDR the correction is not used: the receiver keeps its clock right with GPS.</source>
+        <translation>กับ KiwiSDR ไม่ใช้การแก้: ตัวรับรักษานาฬิกาให้ถูกด้วย GPS</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>KiwiSDR audio (USB demodulated by the receiver, lightest on the network, 0-30 MHz, receive only, follows the radio; address in File or DLL, e.g. kiwi.example.org:8073 pwd=secret ritardo=1 comp=0)</source>
+        <translation>เสียง KiwiSDR (USB ที่ตัวรับถอดมอดูเลตแล้ว เบาที่สุดบนเครือข่าย 0-30 MHz รับอย่างเดียว ตามวิทยุ; ที่อยู่ใน File หรือ DLL เช่น kiwi.example.org:8073 pwd=secret ritardo=1 comp=0)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="846"/>
+        <source>Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Click on the upper half of a digit to raise it by one, on the lower half to lower it (right click raises it). Click beside the digits to type the frequency.</source>
+        <translation>ความถี่หน้าปัด — หมุนล้อเมาส์ตรงนี้เพื่อเปลี่ยน: เหนือตัวเลขจะเปลี่ยนตัวเลขนั้น ที่อื่น ±1 kHz คลิกครึ่งบนของตัวเลขเพิ่มหนึ่ง ครึ่งล่างลดหนึ่ง (คลิกขวาเพิ่ม) คลิกข้างตัวเลขเพื่อพิมพ์ความถี่</translation>
+    </message>
+    <message>
+        <source>Dial frequency</source>
+        <translation>ความถี่หน้าปัด</translation>
+    </message>
+    <message>
+        <source>Frequency in MHz (e.g. 14.074 or 14,074):</source>
+        <translation>ความถี่เป็น MHz (เช่น 14.074 หรือ 14,074):</translation>
+    </message>
+    <message>
+        <source>Frequency not understood: %1</source>
+        <translation>ไม่เข้าใจความถี่: %1</translation>
+    </message>
+    <message>
+        <source>the option «Double-click on call sets Tx enable» is off (Settings › General)</source>
+        <translation>ตัวเลือก «ดับเบิลคลิกคอลล์เปิดใช้ Tx» ปิดอยู่ (การตั้งค่า › ทั่วไป)</translation>
+    </message>
+    <message>
+        <source>not requested for this message</source>
+        <translation>ไม่ได้ขอสำหรับข้อความนี้</translation>
+    </message>
+    <message>
+        <source>Tune is on</source>
+        <translation>จูนเปิดอยู่</translation>
+    </message>
+    <message>
+        <source>the rig mode is not ready yet</source>
+        <translation>โหมดวิทยุยังไม่พร้อม</translation>
+    </message>
+    <message>
+        <source>refused (band limits or rig)</source>
+        <translation>ถูกปฏิเสธ (ขีดจำกัดย่านหรือวิทยุ)</translation>
+    </message>
+    <message>
+        <source>Double click on %1: Enable TX not switched on, %2</source>
+        <translation>ดับเบิลคลิก %1: ไม่ได้เปิดใช้ TX, %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="21784"/>
+        <source>On 70 cm the default is 60 K, on 23 cm 40 K.</source>
+        <translation>บน 70 cm ค่าเริ่มต้นคือ 60 K, บน 23 cm 40 K</translation>
+    </message>
+    <message>
+        <source>
+Full duplex: reception and decoding go on while transmitting</source>
+        <translation>
+Full duplex: การรับและถอดรหัสดำเนินต่อขณะส่ง</translation>
+    </message>
+    <message>
+        <source>Next pass %1-%2 UTC, up to %3°.</source>
+        <translation>การผ่านครั้งถัดไป %1-%2 UTC สูงสุด %3°</translation>
+    </message>
+    <message>
+        <source>No pass in the next two days.</source>
+        <translation>ไม่มีการผ่านในสองวันข้างหน้า</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon</source>
+        <translation>RS-44 อยู่ใต้ขอบฟ้า</translation>
+    </message>
+    <message>
+        <source>Nobody would receive you: CQ, Multi Answer and Hunt are stopped. Turn them on again when the satellite rises. %1</source>
+        <translation>ไม่มีใครรับคุณได้: หยุด CQ, Multi Answer และ Hunt เปิดใหม่เมื่อดาวเทียมขึ้น %1</translation>
+    </message>
+    <message>
+        <source>You are transmitting, but nobody will receive you through the satellite. %1</source>
+        <translation>คุณกำลังส่ง แต่ไม่มีใครรับคุณผ่านดาวเทียมได้ %1</translation>
+    </message>
+    <message>
+        <source>RS-44: transmission refused</source>
+        <translation>RS-44: ปฏิเสธการส่ง</translation>
+    </message>
+    <message>
+        <source>With the Doppler correction your signal would leave the uplink of the satellite (145.935-145.995 MHz). Use a TX audio frequency between %1 and %2 Hz, or move the RX dial.</source>
+        <translation>เมื่อแก้ Doppler สัญญาณของคุณจะออกนอก uplink ของดาวเทียม (145.935-145.995 MHz) ใช้ความถี่เสียง TX ระหว่าง %1 ถึง %2 Hz หรือหมุนหน้าปัด RX</translation>
+    </message>
+    <message>
+        <source>no orbital data</source>
+        <translation>ไม่มีข้อมูลวงโคจร</translation>
+    </message>
+    <message>
+        <source>orbital data of today</source>
+        <translation>ข้อมูลวงโคจรของวันนี้</translation>
+    </message>
+    <message>
+        <source>orbital data 1 day old</source>
+        <translation>ข้อมูลวงโคจรเก่า 1 วัน</translation>
+    </message>
+    <message>
+        <source>orbital data %1 days old</source>
+        <translation>ข้อมูลวงโคจรเก่า %1 วัน</translation>
+    </message>
+    <message>
+        <source>Click for the passes and the orbital data</source>
+        <translation>คลิกดูการผ่านและข้อมูลวงโคจร</translation>
+    </message>
+    <message>
+        <source>RS-44 · no Doppler</source>
+        <translation>RS-44 · ไม่มี Doppler</translation>
+    </message>
+    <message>
+        <source>write your locator in Settings › General</source>
+        <translation>เขียนโลเคเตอร์ของคุณใน การตั้งค่า › ทั่วไป</translation>
+    </message>
+    <message>
+        <source>asking for the orbital data…</source>
+        <translation>กำลังขอข้อมูลวงโคจร…</translation>
+    </message>
+    <message>
+        <source>orbital data missing, click here</source>
+        <translation>ไม่มีข้อมูลวงโคจร คลิกที่นี่</translation>
+    </message>
+    <message>
+        <source>RS-44: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>RS-44: มุมเงย %1°, azimuth %2°, ระยะ %3 km</translation>
+    </message>
+    <message>
+        <source>Doppler applied: RX %1 Hz, TX %2 Hz</source>
+        <translation>แก้ Doppler แล้ว: RX %1 Hz, TX %2 Hz</translation>
+    </message>
+    <message>
+        <source>This pass ends at %1 UTC, up to %2° at %3</source>
+        <translation>การผ่านนี้จบ %1 UTC สูงสุด %2° ที่ %3</translation>
+    </message>
+    <message>
+        <source>Your locator has only 4 characters: with 6 the Doppler is more accurate</source>
+        <translation>โลเคเตอร์ของคุณมีแค่ 4 ตัว: 6 ตัวจะได้ Doppler แม่นกว่า</translation>
+    </message>
+    <message>
+        <source>Full duplex: reception and decoding go on while transmitting</source>
+        <translation>Full duplex: การรับและถอดรหัสดำเนินต่อขณะส่ง</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon, no pass in the next two days</source>
+        <translation>RS-44 อยู่ใต้ขอบฟ้า ไม่มีการผ่านในสองวันข้างหน้า</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · next pass %1-%2 UTC, up to %3°, from azimuth %4°</source>
+        <translation>RS-44 อยู่ใต้ขอบฟ้า · การผ่านถัดไป %1-%2 UTC สูงสุด %3° จาก azimuth %4°</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · next pass %1-%2 UTC, up to %3°</source>
+        <translation>RS-44 อยู่ใต้ขอบฟ้า · การผ่านถัดไป %1-%2 UTC สูงสุด %3°</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · %1-%2 UTC, %3°</source>
+        <translation>RS-44 อยู่ใต้ขอบฟ้า · %1-%2 UTC, %3°</translation>
+    </message>
+    <message>
+        <source>RS-44 at %1 UTC, %2°</source>
+        <translation>RS-44 ที่ %1 UTC, %2°</translation>
+    </message>
+    <message>
+        <source>until %1 UTC</source>
+        <translation>ถึง %1 UTC</translation>
+    </message>
+    <message>
+        <source>up to %1°</source>
+        <translation>สูงสุด %1°</translation>
+    </message>
+    <message>
+        <source>set TX %1</source>
+        <translation>ตั้ง TX %1</translation>
+    </message>
+    <message>
+        <source>set RX %1</source>
+        <translation>ตั้ง RX %1</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite</source>
+        <translation>ดาวเทียม RS-44</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite…</source>
+        <translation>ดาวเทียม RS-44…</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite in FT4: receive on 435.612 MHz in USB, transmit on 145.993 MHz in LSB, with the Doppler correction</source>
+        <translation>ดาวเทียม RS-44 ใน FT4: รับที่ 435.612 MHz เป็น USB ส่งที่ 145.993 MHz เป็น LSB พร้อมแก้ Doppler</translation>
+    </message>
+    <message>
+        <source>Max elevation</source>
+        <translation>มุมเงยสูงสุด</translation>
+    </message>
+    <message>
+        <source>Paste…</source>
+        <translation>วาง…</translation>
+    </message>
+    <message>
+        <source>The SDR if it covers 435 MHz, otherwise the radio</source>
+        <translation>SDR ถ้าครอบคลุม 435 MHz ไม่เช่นนั้นใช้วิทยุ</translation>
+    </message>
+    <message>
+        <source>The SDR, with the 70 cm antenna straight on it (no converter)</source>
+        <translation>SDR โดยต่อสายอากาศ 70 cm ตรง (ไม่มี converter)</translation>
+    </message>
+    <message>
+        <source>The radio</source>
+        <translation>วิทยุ</translation>
+    </message>
+    <message>
+        <source>RS-44 is received by</source>
+        <translation>RS-44 รับโดย</translation>
+    </message>
+    <message>
+        <source>Leave RS-44</source>
+        <translation>ออกจาก RS-44</translation>
+    </message>
+    <message>
+        <source>435.610-435.670 MHz goes back to being an ordinary 70 cm frequency. The RS-44 band button turns it on again</source>
+        <translation>435.610-435.670 MHz กลับเป็นความถี่ 70 cm ปกติ ปุ่มย่าน RS-44 เปิดใหม่ได้</translation>
+    </message>
+    <message>
+        <source>Without orbital data there is no Doppler correction and no pass list.</source>
+        <translation>ถ้าไม่มีข้อมูลวงโคจรจะไม่มีการแก้ Doppler และไม่มีรายการการผ่าน</translation>
+    </message>
+    <message>
+        <source>Write your locator in Settings › General: without it there is no Doppler correction.</source>
+        <translation>เขียนโลเคเตอร์ใน การตั้งค่า › ทั่วไป: ถ้าไม่มีจะไม่มีการแก้ Doppler</translation>
+    </message>
+    <message>
+        <source>Above the horizon: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>เหนือขอบฟ้า: มุมเงย %1°, azimuth %2°, ระยะ %3 km</translation>
+    </message>
+    <message>
+        <source>Below the horizon: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>ใต้ขอบฟ้า: มุมเงย %1°, azimuth %2°, ระยะ %3 km</translation>
+    </message>
+    <message>
+        <source>The CAT of this radio cannot set the mode of the transmit VFO: put it in LSB by hand and choose Settings › Radio › Mode “None”</source>
+        <translation>CAT ของวิทยุนี้ตั้งโหมดของ VFO ส่งไม่ได้: ตั้ง LSB ด้วยมือ แล้วเลือก การตั้งค่า › วิทยุ › โหมด «ไม่มี»</translation>
+    </message>
+    <message>
+        <source>pasted by hand</source>
+        <translation>วางด้วยมือ</translation>
+    </message>
+    <message>
+        <source>The last update did not succeed</source>
+        <translation>การอัปเดตครั้งล่าสุดไม่สำเร็จ</translation>
+    </message>
+    <message>
+        <source>They come from CelesTrak (or AMSAT), at most once a day and only with RS-44 chosen. Without the Internet the last ones are used.</source>
+        <translation>มาจาก CelesTrak (หรือ AMSAT) อย่างมากวันละครั้ง และเฉพาะเมื่อเลือก RS-44 ไม่มีอินเทอร์เน็ตจะใช้ชุดล่าสุด</translation>
+    </message>
+    <message>
+        <source>Paste the orbital data</source>
+        <translation>วางข้อมูลวงโคจร</translation>
+    </message>
+    <message>
+        <source>The two lines of RS-44 (satellite 44909), with or without the name above:</source>
+        <translation>สองบรรทัดของ RS-44 (ดาวเทียม 44909) มีหรือไม่มีชื่อด้านบน:</translation>
+    </message>
+    <message>
+        <source>Orbital data not accepted</source>
+        <translation>ไม่รับข้อมูลวงโคจร</translation>
+    </message>
+    <message>
+        <source>The text pasted does not hold the two lines of RS-44 (satellite 44909).</source>
+        <translation>ข้อความที่วางไม่มีสองบรรทัดของ RS-44 (ดาวเทียม 44909)</translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation>จบ</translation>
+    </message>
+    <message>
+        <source>full duplex</source>
+        <translation>full duplex</translation>
+    </message>
+    <message>
+        <source>my echo %1 Hz</source>
+        <translation>เสียงสะท้อนของฉัน %1 Hz</translation>
+    </message>
+    <message>
+        <source>my echo</source>
+        <translation>เสียงสะท้อนของฉัน</translation>
+    </message>
+    <message>
+        <source>Receiving from the SDR</source>
+        <translation>กำลังรับจาก SDR</translation>
+    </message>
+    <message>
+        <source>The SDR does not cover this band: receiving from the radio</source>
+        <translation>SDR ไม่ครอบคลุมย่านนี้: รับจากวิทยุ</translation>
+    </message>
+    <message>
+        <source>
+The SDR receives: the radio stays on the uplink</source>
+        <translation>
+SDR รับ: วิทยุคงอยู่ที่ uplink</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>Free split: the uplink %1 MHz is outside the transponder. Move the TX audio frequency or the RX dial.</source>
+        <translation>สปลิตอิสระ: uplink %1 MHz อยู่นอก transponder ขยับความถี่เสียง TX หรือหน้าปัด RX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source> · free split</source>
+        <translation> · สปลิตอิสระ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>Free split: set Settings › Radio › Rig to “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), otherwise transmission is refused (with CAT the program would switch the rig&apos;s split off and transmit on the RX frequency).</source>
+        <translation>สปลิตอิสระ: ตั้ง การตั้งค่า › วิทยุ › วิทยุ เป็น «ไม่มี» พร้อม PTT DTR หรือ RTS บนพอร์ต COM ของวิทยุ (หรือ VOX) ไม่เช่นนั้นจะปฏิเสธการส่ง (ด้วย CAT โปรแกรมจะปิดสปลิตของวิทยุและส่งบนความถี่ RX)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>Free split: set Settings › Radio › Split operation to “None”, otherwise transmission is refused (the program would still move the TX frequency).</source>
+        <translation>สปลิตอิสระ: ตั้ง การตั้งค่า › วิทยุ › การทำงานแบบสปลิต เป็น «ไม่มี» ไม่เช่นนั้นจะปฏิเสธการส่ง (โปรแกรมยังจะขยับความถี่ TX)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>
+Free split: no TX frequency is sent to the rig, tune it by hand (rig dial = TX dial minus the up-converter oscillator)</source>
+        <translation>
+สปลิตอิสระ: ไม่ส่งความถี่ TX ไปวิทยุ จูนด้วยมือ (หน้าปัดวิทยุ = หน้าปัด TX ลบออสซิลเลเตอร์ up-converter)</translation>
+    </message>
+    <message>
+        <source>Waterfall lines and time</source>
+        <translation>เส้นวอเตอร์ฟอลล์และเวลา</translation>
+    </message>
+    <message>
+        <source>multiple FTOL: narrow windows on Pile-up and RX</source>
+        <translation>FTOL หลายช่อง: หน้าต่างแคบบน Pile-up และ RX</translation>
+    </message>
+    <message>
+        <source>Q65 multiple FTOL (narrow windows)</source>
+        <translation>Q65 FTOL หลายช่อง (หน้าต่างแคบ)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3352"/>
+        <source>Also FT4 and Q65 (not with Q65 averaging or manual repeat).</source>
+        <translation>FT4 และ Q65 ด้วย (ไม่ใช้กับการเฉลี่ย Q65 หรือ repeat แบบมือ)</translation>
+    </message>
+    <message>
+        <source>Programs that only speak TCI connect here: they read the CAT state and the RX audio and, if allowed, set NBMODES&apos; frequency. Transmission stays with NBMODES. Parameters: Tools › Servers for other programs.</source>
+        <translation>โปรแกรมที่พูดแต่ TCI เชื่อมต่อที่นี่: อ่านสถานะ CAT และเสียง RX และถ้าอนุญาต ตั้งความถี่ของ NBMODES การส่งยังอยู่กับ NBMODES พารามิเตอร์: เครื่องมือ › เซิร์ฟเวอร์สำหรับโปรแกรมอื่น</translation>
+    </message>
+    <message>
+        <source>TCI server parameters…</source>
+        <translation>พารามิเตอร์เซิร์ฟเวอร์ TCI…</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>เซิร์ฟเวอร์ TCI สำหรับโปรแกรมอื่น</translation>
+    </message>
+    <message>
+        <source>The server is turned on and off in Tools › Servers for other programs. The same parameters are in Settings › Reporting.</source>
+        <translation>เปิดปิดเซิร์ฟเวอร์ใน เครื่องมือ › เซิร์ฟเวอร์สำหรับโปรแกรมอื่น พารามิเตอร์เดียวกันอยู่ใน การตั้งค่า › การรายงาน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1652"/>
+        <source>Decoders</source>
+        <translation>ตัวถอดรหัส</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2844"/>
+        <source>Receive options</source>
+        <translation>ตัวเลือกการรับ</translation>
+    </message>
+    <message>
+        <source>Volumes and TX</source>
+        <translation>ระดับเสียงและ TX</translation>
+    </message>
+    <message>
+        <source> · sensitive engine paused</source>
+        <translation> · เอนจินความไวสูงพัก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
+        <source>Sensitive engine (experimental)</source>
+        <translation>เอนจินความไวสูง (ทดลอง)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>JTDX rc9 front end (experimental)</source>
+        <translation>front end JTDX rc9 (ทดลอง)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>FT8 multithread · JTDX 2.2.160-rc9 baseline and carrier removal</source>
+        <translation>FT8 หลายเธรด · baseline และการลบ carrier ของ JTDX 2.2.160-rc9</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>WSJT-X b8 in addition (experimental)</source>
+        <translation>เพิ่ม WSJT-X b8 (ทดลอง)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>FT8 multithread · extra lines when decoding files; on air the late phase already runs b8</source>
+        <translation>FT8 หลายเธรด · บรรทัดเพิ่มเมื่อถอดรหัสไฟล์; บนอากาศ late phase ใช้ b8 อยู่แล้ว</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
+        <source>FT4 · retries what the others missed, lines with «?»</source>
+        <translation>FT4 · ลองซ้ำสิ่งที่ตัวอื่นพลาด บรรทัดที่มี «?»</translation>
+    </message>
+    <message>
+        <source>Rx Frequency too</source>
+        <translation>ความถี่ Rx ด้วย</translation>
+    </message>
+    <message>
+        <source>The lines hidden in Band Activity by these filters, by CQ/73 or by the Hide choices disappear from Rx Frequency too. Lines for you and for the current DX stay.
+Off: Rx Frequency also shows stations hidden in Band Activity, so you can see who is calling on top of the DX.
+Keywords work in both windows even when this is off, except for the lines for you and for the current DX.</source>
+        <translation>บรรทัดที่ซ่อนในกิจกรรมย่านด้วยตัวกรองเหล่านี้ CQ/73 หรือตัวเลือกซ่อน จะหายจากความถี่ Rx ด้วย บรรทัดสำหรับคุณและ DX ปัจจุบันยังอยู่
+ปิด: ความถี่ Rx แสดงสถานีที่ซ่อนในกิจกรรมย่านด้วย จะเห็นว่าใครเรียกทับ DX
+คีย์เวิร์ดทำงานทั้งสองหน้าต่างแม้ปิด ยกเว้นบรรทัดสำหรับคุณและ DX ปัจจุบัน</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce, Best S+P and Hunt W&amp;P+ do not call the stations hidden by these filters (countries, grids, continents, only new).
+Off: they can also call stations you do not see in Band Activity.
+Stations calling you, the current DX, the hunt queue, the automatic call of the Wanted, the call lock and the «always pass» words do not change.</source>
+        <translation>Wait and Pounce, Best S+P และ Hunt W&amp;P+ ไม่เรียกสถานีที่ซ่อนด้วยตัวกรองเหล่านี้ (ประเทศ กริด ทวีป เฉพาะใหม่)
+ปิด: เรียกสถานีที่ไม่เห็นในกิจกรรมย่านได้ด้วย
+สถานีที่เรียกคุณ DX ปัจจุบัน คิว hunt การเรียก Wanted อัตโนมัติ การล็อกคอลล์ และคำ «ผ่านเสมอ» ไม่เปลี่ยน</translation>
+    </message>
+    <message>
+        <source>%1; yellow underlines only from PSK Reporter</source>
+        <translation>%1; ขีดเส้นใต้สีเหลืองเฉพาะจาก PSK Reporter</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>หลังเซิร์ฟเวอร์แรกล้มเหลวสองครั้งจะใช้ตัวสำรอง ลองตัวแรกอีกทุก 15 นาที ไม่เคยขณะส่ง</translation>
+    </message>
+    <message>
+        <source>paused below 144 MHz</source>
+        <translation>พักต่ำกว่า 144 MHz</translation>
+    </message>
+    <message>
+        <source>paused on QO-100</source>
+        <translation>พักบน QO-100</translation>
+    </message>
+    <message>
+        <source>Paused: on this band the aircraft calculation is not needed. It starts again by itself from 144 MHz up.</source>
+        <translation>พัก: ย่านนี้ไม่ต้องคำนวณเครื่องบิน เริ่มเองอีกตั้งแต่ 144 MHz ขึ้นไป</translation>
+    </message>
+    <message>
+        <source>Paused: on QO-100 the aircraft calculation is not needed. It starts again by itself on the other bands from 144 MHz up.</source>
+        <translation>พัก: บน QO-100 ไม่ต้องคำนวณเครื่องบิน เริ่มเองบนย่านอื่นตั้งแต่ 144 MHz ขึ้นไป</translation>
+    </message>
+    <message>
+        <source>The aircraft calculation works from 144 MHz up and not on QO-100: on this band there are no windows to send.</source>
+        <translation>การคำนวณเครื่องบินทำงานตั้งแต่ 144 MHz ขึ้นไป และไม่ใช่บน QO-100: ย่านนี้ไม่มีหน้าต่างให้ส่ง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>Reset what the neural networks have learned…</source>
+        <translation>รีเซ็ตสิ่งที่โครงข่ายประสาทเรียนรู้…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>The networks (N1 meteor pings, N2 doubtful FT8/FT4 decodes, N6 wide listening channels, C15 changed locators, MS a priori) learn from this station while you operate. This deletes what they learned and starts again from the built-in weights</source>
+        <translation>โครงข่าย (N1 ping ดาวตก, N2 การถอดรหัส FT8/FT4 น่าสงสัย, N6 ช่องฟังแถบกว้าง, C15 โลเคเตอร์ที่เปลี่ยน, MS a priori) เรียนรู้จากสถานีนี้ขณะคุณใช้งาน การนี้ลบสิ่งที่เรียนและเริ่มใหม่จาก weight ที่มากับโปรแกรม</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>Neural networks</source>
+        <translation>โครงข่ายประสาท</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>Delete what the neural networks have learned at this station and start again from the built-in weights?</source>
+        <translation>ลบสิ่งที่โครงข่ายประสาทเรียนที่สถานีนี้และเริ่มใหม่จาก weight ที่มากับโปรแกรมหรือไม่?</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>MAP65 / QMAP จาก SDR…</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP…</source>
+        <translation>MAP65 / QMAP…</translation>
+    </message>
+    <message>
+        <source>Confirms this window and opens the one that sends the I/Q to MAP65 and QMAP</source>
+        <translation>ยืนยันหน้าต่างนี้และเปิดตัวที่ส่ง I/Q ไป MAP65 และ QMAP</translation>
+    </message>
+    <message>
+        <source>I/Q output</source>
+        <translation>เอาต์พุต I/Q</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16008"/>
+        <source>UDP reply: call selected, TX stays off (stopped for high SWR), press Enable Tx to resume</source>
+        <translation>ตอบกลับ UDP: เลือกคอลล์แล้ว TX ยังปิด (หยุดเพราะ SWR สูง) กด «เปิดใช้ TX» เพื่อดำเนินต่อ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="216"/>
+        <source>TX stays off until you press Enable Tx: a fault or standby had stopped it</source>
+        <translation>TX ปิดจนกว่าคุณกด «เปิดใช้ TX»: ความผิดปกติหรือ standby หยุดไว้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR</source>
+        <translation>SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR source error</source>
+        <translation>ข้อผิดพลาดแหล่ง SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Check File › SDR receive source. The sound card is not involved.</source>
+        <translation>ตรวจ ไฟล์ › แหล่งรับ SDR การ์ดเสียงไม่เกี่ยว</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR I/Q stream, updated every 2 s. Green: samples arriving at the right rate, from the right centre. Yellow: starting, waiting for the centre (dds) from the server, or irregular stream. Red: the SDR is not being received.</source>
+        <translation>สตรีม I/Q ของ SDR อัปเดตทุก 2 วิ เขียว: แซมเปิลมาถูกอัตรา จากศูนย์ที่ถูก เหลือง: กำลังเริ่ม รอศูนย์ (dds) จากเซิร์ฟเวอร์ หรือสตรีมไม่สม่ำเสมอ แดง: ไม่ได้รับจาก SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>not open: %1</source>
+        <translation>ไม่เปิด: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>receive audio</source>
+        <translation>เสียงรับ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>dual listening</source>
+        <translation>การฟังคู่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>second channel %1 MHz</source>
+        <translation>ช่องที่สอง %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>wide listening or I/Q output</source>
+        <translation>ฟังแถบกว้างหรือเอาต์พุต I/Q</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>%1 kS/s, centre %2 MHz</source>
+        <translation>%1 kS/s, ศูนย์ %2 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>(window centre, waiting for the dds from the server)</source>
+        <translation>(ศูนย์หน้าต่าง รอ dds จากเซิร์ฟเวอร์)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>not connected, reconnecting by itself</source>
+        <translation>ไม่ได้เชื่อมต่อ กำลังเชื่อมใหม่เอง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>connected but no I/Q samples, restarting the stream</source>
+        <translation>เชื่อมต่อแล้วแต่ไม่มีแซมเปิล I/Q กำลังเริ่มสตรีมใหม่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>the server sends receiver %1, not the chosen one</source>
+        <translation>เซิร์ฟเวอร์ส่งตัวรับ %1 ไม่ใช่ตัวที่เลือก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>all samples are zero (is the SDR receiver on?)</source>
+        <translation>แซมเปิลทั้งหมดเป็นศูนย์ (ตัวรับ SDR เปิดอยู่ไหม?)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>stopped after several attempts: reopen File › SDR receive source</source>
+        <translation>หยุดหลังพยายามหลายครั้ง: เปิด ไฟล์ › แหล่งรับ SDR ใหม่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>starting…</source>
+        <translation>กำลังเริ่ม…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>no I/Q samples are arriving</source>
+        <translation>ไม่มีแซมเปิล I/Q เข้ามา</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>receiving %1 kS/s</source>
+        <translation>รับ %1 kS/s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>(irregular stream)</source>
+        <translation>(สตรีมไม่สม่ำเสมอ)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>transmitting: the stream is not checked</source>
+        <translation>กำลังส่ง: ไม่ตรวจสตรีม</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>dual listening paused: the second channel is decoded only in MSK144, FT8 and FT4</source>
+        <translation>การฟังคู่พัก: ช่องที่สองถอดรหัสเฉพาะใน MSK144, FT8 และ FT4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>S+R %1 · S only %2</source>
+        <translation>S+R %1 · เฉพาะ S %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S+R %1 · S only %2 · R only %3 (%4, from %5 UTC)</source>
+        <translation>S+R %1 · เฉพาะ S %2 · เฉพาะ R %3 (%4, ตั้งแต่ %5 UTC)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>การฟังคู่ (S = SDR, R = วิทยุ): บรรทัดที่ได้ยินทั้งคู่ (S+R) เฉพาะ SDR (มี « S») และเฉพาะวิทยุ ในบล็อก 15 นาที (00, 15, 30, 45) นับเมื่อคาบจบ verbose log มีหนึ่งบรรทัดต่อคาบและสรุปทุก 15 นาที</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S+R %1 · S only %2 · R only %3</source>
+        <translation>S+R %1 · เฉพาะ S %2 · เฉพาะ R %3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S-R %1 dB</source>
+        <translation>S-R %1 dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Previous 15 minutes (%1 UTC)</source>
+        <translation>15 นาทีก่อน (%1 UTC)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Since the program started</source>
+        <translation>ตั้งแต่เริ่มโปรแกรม</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Remote receiver: the lines heard only by the SDR do not start automatic answers.</source>
+        <translation>ตัวรับระยะไกล: บรรทัดที่ได้ยินเฉพาะ SDR ไม่เริ่มการตอบอัตโนมัติ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Mark the radio lines «S+R» (with «S +n dB» when the SDR heard better) and «R»</source>
+        <translation>ทำเครื่องหมายบรรทัดวิทยุ «S+R» (พร้อม «S +n dB» เมื่อ SDR ได้ยินดีกว่า) และ «R»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Save the SDR audio of each period next to the radio WAV (…_S.wav)</source>
+        <translation>บันทึกเสียง SDR ของแต่ละคาบข้าง WAV ของวิทยุ (…_S.wav)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>For comparing the two receivers later. Only with File › Save › Save all, like the radio WAV. About 360 kB every 15 s.</source>
+        <translation>สำหรับเทียบตัวรับสองตัวภายหลัง เฉพาะเมื่อ ไฟล์ › บันทึก › บันทึกทั้งหมด เหมือน WAV วิทยุ ประมาณ 360 kB ทุก 15 วิ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP reply refused: the line was heard only by the remote SDR</source>
+        <translation>ปฏิเสธการตอบกลับ UDP: บรรทัดได้ยินเฉพาะจาก SDR ระยะไกล</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>QSO with %1 logged (%2 %3)</source>
+        <translation>บันทึก QSO กับ %1 แล้ว (%2 %3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>QSO with %1 logged in the Multi Answer file (%2 %3)</source>
+        <translation>บันทึก QSO กับ %1 ในไฟล์ Multi Answer แล้ว (%2 %3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Multi Answer log</source>
+        <translation>บันทึก Multi Answer</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Multi Answer session ended: %1 QSOs are in the separate ADIF file
+%2
+
+They are not in the main log: import the file into your logging program when you want.</source>
+        <translation>เซสชัน Multi Answer จบ: QSO %1 รายการอยู่ในไฟล์ ADIF แยก
+%2
+
+ไม่อยู่ในบันทึกหลัก: นำเข้าไฟล์ลงโปรแกรมบันทึกของคุณเมื่อต้องการ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoder restarted</source>
+        <translation>เริ่มตัวถอดรหัสใหม่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>The decoder closed by itself %1 times in the last 10 minutes. NBMODES restarted it each time and decoding goes on.
+
+If it keeps happening, create the support package (Help menu) and send it to IC8TEM together with the WAV files &quot;NBMODES-decoder-...wav&quot; saved in the same folder.</source>
+        <translation>ตัวถอดรหัสปิดเอง %1 ครั้งใน 10 นาทีล่าสุด NBMODES เริ่มใหม่ทุกครั้งและการถอดรหัสดำเนินต่อ
+
+ถ้าเกิดเรื่อย ๆ ให้สร้างแพ็กเกจสนับสนุน (เมนู ช่วยเหลือ) แล้วส่งให้ IC8TEM พร้อมไฟล์ WAV &quot;NBMODES-decoder-...wav&quot; ที่บันทึกในโฟลเดอร์เดียวกัน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoder closed by itself: restarted</source>
+        <translation>ตัวถอดรหัสปิดเอง: เริ่มใหม่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>The decoder did not start: new attempt in %1 s</source>
+        <translation>ตัวถอดรหัสไม่เริ่ม: ลองใหม่ใน %1 วิ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>ALLCALL7.TXT not found or damaged: FT8 decodes without the callsign filter. Reinstall NBMODES.</source>
+        <translation>ไม่พบ ALLCALL7.TXT หรือเสียหาย: FT8 ถอดรหัสโดยไม่มีตัวกรองคอลล์ ติดตั้ง NBMODES ใหม่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The decoder could not be restarted (its shared memory could not be prepared). NBMODES will close: start it again and use Report a problem.</source>
+        <translation>เริ่มตัวถอดรหัสใหม่ไม่ได้ (เตรียมหน่วยความจำร่วมไม่ได้) NBMODES จะปิด: เริ่มใหม่และใช้ «รายงานปัญหา»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Log file locked: QSO with %1 kept in the reserve file, it goes into the log as soon as the file is free</source>
+        <translation>ไฟล์บันทึกถูกล็อก: เก็บ QSO กับ %1 ในไฟล์สำรอง จะลงบันทึกเมื่อไฟล์ว่าง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>QSOs from the reserve file added to the log: %1</source>
+        <translation>QSO จากไฟล์สำรองที่เพิ่มในบันทึก: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 (Universal C Runtime) may be missing.</source>
+        <translation>DLL ที่ %1 ต้องใช้ (รหัส Windows %2) บน Windows 7 อาจขาดอัปเดต Windows KB2999226 (Universal C Runtime)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoder file missing</source>
+        <translation>ไฟล์ตัวถอดรหัสหาย</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine (or protection history), restore the file and allow it, for example by adding the NBMODES folder to the exclusions. Otherwise reinstall NBMODES.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES เริ่มตัวถอดรหัสไม่ได้เพราะไฟล์นี้หายหรือถูกบล็อก:
+
+%1
+
+บ่อยครั้งแอนติไวรัสย้ายไปกักกัน เปิดแอนติไวรัส ดูในส่วนกักกัน (หรือประวัติการป้องกัน) กู้ไฟล์และอนุญาต เช่น เพิ่มโฟลเดอร์ NBMODES ในข้อยกเว้น ไม่เช่นนั้นติดตั้ง NBMODES ใหม่
+
+จนกว่าไฟล์จะกลับมา การถอดรหัสจะไม่เริ่ม</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Retry</source>
+        <translation>ลองอีกครั้ง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>NBMODES will now close.</source>
+        <translation>NBMODES จะปิดตอนนี้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoder missing: decoding stopped. Click here for what to do</source>
+        <translation>ตัวถอดรหัสหาย: หยุดถอดรหัส คลิกที่นี่ดูวิธีแก้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>A decoder file is missing or blocked, often by the antivirus. Click to see which file and how to restore it.</source>
+        <translation>ไฟล์ตัวถอดรหัสหายหรือถูกบล็อก บ่อยครั้งโดยแอนติไวรัส คลิกดูว่าไฟล์ใดและกู้อย่างไร</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderMissing.hpp" line="1"/>
+        <source>A decoder file is missing or blocked. Click to see which file and what to do.</source>
+        <translation>ไฟล์ตัวถอดรหัสหายหรือถูกบล็อก คลิกดูว่าไฟล์ใดและต้องทำอะไร</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderMissing.hpp" line="1"/>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Quit NBMODES and install it again: open the downloaded .dmg, drag NBMODES to the Applications folder and choose Replace, then start it from there. Your settings and your log stay.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES เริ่มตัวถอดรหัสไม่ได้เพราะไฟล์นี้หายหรือถูกบล็อก:
+
+%1
+
+ออกจาก NBMODES แล้วติดตั้งใหม่: เปิด .dmg ที่ดาวน์โหลด ลาก NBMODES ไปโฟลเดอร์ Applications เลือก Replace แล้วเริ่มจากที่นั่น การตั้งค่าและบันทึกยังอยู่
+
+จนกว่าไฟล์จะกลับมา การถอดรหัสจะไม่เริ่ม</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderMissing.hpp" line="1"/>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Install NBMODES again: download the package, or use the reinstall command of your package manager (with apt: sudo apt install --reinstall nbmodes-ic8tem). Your settings and your log stay.
+
+Until the file is back, decoding does not start.</source>
+        <translation>NBMODES เริ่มตัวถอดรหัสไม่ได้เพราะไฟล์นี้หายหรือถูกบล็อก:
+
+%1
+
+ติดตั้ง NBMODES ใหม่: ดาวน์โหลดแพ็กเกจ หรือใช้คำสั่งติดตั้งใหม่ของตัวจัดการแพ็กเกจ (apt: sudo apt install --reinstall nbmodes-ic8tem) การตั้งค่าและบันทึกยังอยู่
+
+จนกว่าไฟล์จะกลับมา การถอดรหัสจะไม่เริ่ม</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
+        <translation>หยุดถอดรหัสจนกว่าไฟล์จะกลับมา หน้าต่างข้อความบอกว่าไฟล์ใดหายและต้องทำอะไร</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>sound card input saturated: lower the radio or Windows recording level, not Vol RX</source>
+        <translation>อินพุตการ์ดเสียงอิ่มตัว: ลดระดับวิทยุหรือระดับบันทึกของ Windows ไม่ใช่ Vol RX</translation>
+    </message>
+    <message>
+        <source>silent: radio off, wrong or muted input?</source>
+        <translation>เงียบ: วิทยุปิด อินพุตผิดหรือปิดเสียง?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Receive volume: raises or lowers the audio after the sound card. If the sound card input is saturated, lower the radio or Windows recording level: Vol RX cannot undo it</source>
+        <translation>ระดับเสียงรับ: เพิ่มหรือลดเสียงหลังการ์ดเสียง ถ้าอินพุตการ์ดเสียงอิ่มตัว ให้ลดระดับวิทยุหรือระดับบันทึกของ Windows: Vol RX แก้ไม่ได้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP free text refused: the station was heard only by the remote SDR</source>
+        <translation>ปฏิเสธข้อความอิสระ UDP: สถานีได้ยินเฉพาะจาก SDR ระยะไกล</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP DX call refused: the station was heard only by the remote SDR</source>
+        <translation>ปฏิเสธคอลล์ DX จาก UDP: สถานีได้ยินเฉพาะจาก SDR ระยะไกล</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MS display, second channel</source>
+        <translation>จอ MS ช่องที่สอง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Reopens the meteor scatter display of the SDR second channel (File › SDR receive source)</source>
+        <translation>เปิดจอ meteor scatter ของช่องที่สอง SDR ใหม่ (ไฟล์ › แหล่งรับ SDR)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
+        <translation>เมื่อฟังคู่บนความถี่เดียวกัน บรรทัด SDR ไปที่กิจกรรมย่านพร้อม « S»: ไม่มีจอ MS ที่สอง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>The second channel is off: turn it on in File › SDR receive source.</source>
+        <translation>ช่องที่สองปิด: เปิดใน ไฟล์ › แหล่งรับ SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Dual listening: the lines heard only by the SDR are marked « S» in Band Activity; the lines heard by both the radio and the SDR (S+R) keep the radio line and are only counted here (since the program started).</source>
+        <translation>การฟังคู่: บรรทัดที่ได้ยินเฉพาะ SDR มี « S» ในกิจกรรมย่าน; บรรทัดที่ได้ยินทั้งวิทยุและ SDR (S+R) คงบรรทัดวิทยุและนับเฉพาะที่นี่ (ตั้งแต่เริ่มโปรแกรม)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>ExtIO DLL (32 or 64 bit)</source>
+        <translation>DLL ExtIO (32 หรือ 64 บิต)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18506"/>
+        <source>IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver: FTD3XX.dll with the same bits as the program; its file or folder in File or DLL, empty = automatic search)</source>
+        <translation>IC-7610 ตรง พอร์ต I/Q [USB 2] (ไดรเวอร์ FTDI D3XX: FTD3XX.dll บิตเดียวกับโปรแกรม; ไฟล์หรือโฟลเดอร์ใน File หรือ DLL, ว่าง = หาอัตโนมัติ)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7301"/>
+        <source>Hide the callsigns, grids and countries rows above RX Frequency to give more room to the decodes. The filters keep working; untick to edit them again</source>
+        <translation>ซ่อนแถวคอลล์ กริด และประเทศเหนือความถี่ Rx เพื่อให้มีที่สำหรับการถอดรหัสมากขึ้น ตัวกรองยังทำงาน; เอาติ๊กออกเพื่อแก้ไขอีก</translation>
+    </message>
+    <message>
+        <source>Whitelist</source>
+        <translation>Whitelist</translation>
+    </message>
+    <message>
+        <source>Skip Tx1: QSOs start with the report</source>
+        <translation>ข้าม Tx1: QSO เริ่มด้วยรายงาน</translation>
+    </message>
+    <message>
+        <source>skipped</source>
+        <translation>ข้ามแล้ว</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3275"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5311"/>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="262"/>
+        <source>Lists: Q65 Pile-up (Decode menu), Multi Answer (☰ › Automation) · Hound queue when you are Fox</source>
+        <translation>รายการ: Q65 Pile-up (เมนู Decode), Multi Answer (☰ › อัตโนมัติ) · คิว Hound เมื่อคุณเป็น Fox</translation>
+    </message>
+    <message>
+        <source>Hamlib rotctld (TCP)</source>
+        <translation>Hamlib rotctld (TCP)</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>โปรโตคอล:</translation>
+    </message>
+    <message>
+        <source>Rotator address (host:port), empty to turn the rotator off:</source>
+        <translation>ที่อยู่โรเตเตอร์ (host:port) ว่างเพื่อปิดโรเตเตอร์:</translation>
+    </message>
+    <message>
+        <source>Station (rotator, power, SWR)…</source>
+        <translation>สถานี (โรเตเตอร์ กำลัง SWR)…</translation>
+    </message>
+    <message>
+        <source>One window for the rotator and the power, SWR and ALC read from the radio.</source>
+        <translation>หน้าต่างเดียวสำหรับโรเตเตอร์และกำลัง SWR และ ALC ที่อ่านจากวิทยุ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="131"/>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when the credentials change (turn the upload option off and on again to enter them) or at the next start.</source>
+        <translation>หยุดอัปโหลดอัตโนมัติไป %1: %2
+
+QSO ยังอยู่ในคิวและส่งเมื่อข้อมูลรับรองเปลี่ยน (ปิดแล้วเปิดตัวเลือกอัปโหลดเพื่อป้อน) หรือเมื่อเริ่มครั้งถัดไป</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="135"/>
+        <source>Log upload %1 stopped: %2</source>
+        <translation>หยุดอัปโหลดบันทึก %1: %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="136"/>
+        <source>Log upload</source>
+        <translation>อัปโหลดบันทึก</translation>
+    </message>
+    <message>
+        <source>NBMODES manual (Alt: transmit Tx6)</source>
+        <translation>คู่มือ NBMODES (Alt: ส่ง Tx6)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4570"/>
+        <source>Text with FreeType (less CPU, after restart)</source>
+        <translation>ข้อความด้วย FreeType (CPU น้อยลง หลังรีสตาร์ท)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4570"/>
+        <source>On: text drawn with FreeType, much less CPU on old PCs (letters a little lighter and wider). Off: Windows GDI as in the past. Takes effect at the next start of the program</source>
+        <translation>เปิด: วาดข้อความด้วย FreeType ใช้ CPU น้อยลงมากบน PC เก่า (ตัวอักษรบางและกว้างกว่าเล็กน้อย) ปิด: Windows GDI เหมือนเดิม มีผลเมื่อเริ่มโปรแกรมครั้งถัดไป</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4570"/>
+        <source>The change of the text drawing takes effect at the next start of the program.</source>
+        <translation>การเปลี่ยนการวาดข้อความมีผลเมื่อเริ่มโปรแกรมครั้งถัดไป</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6247"/>
+        <source>Off. When on, it answers in turn whoever calls you after your CQ. Options: ☰ › Automation › Multi Answer options….</source>
+        <translation>ปิด เมื่อเปิด จะตอบทีละรายที่เรียกคุณหลัง CQ ตัวเลือก: ☰ › อัตโนมัติ › ตัวเลือก Multi Answer…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6260"/>
+        <source>One command row instead of the top bar and pills, Band Activity full height and a narrow right column: two NBMODES side by side on one screen</source>
+        <translation>แถวคำสั่งเดียวแทนแถบบนและปุ่ม กิจกรรมย่านเต็มความสูงและคอลัมน์ขวาแคบ: NBMODES สองตัวเคียงกันบนจอเดียว</translation>
+    </message>
+    <message>
+        <source>Automation</source>
+        <translation>อัตโนมัติ</translation>
+    </message>
+    <message>
+        <source>☰ Menu</source>
+        <translation>☰ เมนู</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="20926"/>
+        <source>These files cannot be read: their QSOs are missing from the ADIF extract.
+%1</source>
+        <translation>อ่านไฟล์เหล่านี้ไม่ได้: QSO ของมันหายไปจากการสกัด ADIF
+%1</translation>
+    </message>
+    <message>
+        <source>JTDX view, two columns</source>
+        <translation>มุมมอง JTDX สองคอลัมน์</translation>
+    </message>
+    <message>
+        <source>Layout as in JTDX: Band Activity and RX frequency side by side at full width, the commands in a strip below. If the window is too small the usual JTDX view is used</source>
+        <translation>เลย์เอาต์เหมือน JTDX: กิจกรรมย่านและความถี่ RX เคียงกันเต็มความกว้าง คำสั่งอยู่แถบด้านล่าง ถ้าหน้าต่างเล็กเกินไปจะใช้มุมมอง JTDX ปกติ</translation>
+    </message>
+    <message>
+        <source>Highlight the decodes with these callsigns (italic capitals, in the colour chosen with Colour). Separate with commas or spaces; * = any characters, e.g. 3Y*, */P</source>
+        <translation>เน้นการถอดรหัสที่มีคอลล์เหล่านี้ (ตัวใหญ่เอียง สีตามที่เลือกด้วย «สี») คั่นด้วยจุลภาคหรือเว้นวรรค; * = อักขระใดก็ได้ เช่น 3Y*, */P</translation>
+    </message>
+    <message>
+        <source>Highlight the decodes with these grids in the message (italic capitals, in the colour chosen with Colour), e.g. JN*, KN05</source>
+        <translation>เน้นการถอดรหัสที่มีกริดเหล่านี้ในข้อความ (ตัวใหญ่เอียง สีตามที่เลือกด้วย «สี») เช่น JN*, KN05</translation>
+    </message>
+    <message>
+        <source>Highlight the decodes from these countries (italic capitals, in the colour chosen with Colour). Names as in the DXCC list or prefixes, separated by commas, e.g. Italy, OH, HB9</source>
+        <translation>เน้นการถอดรหัสจากประเทศเหล่านี้ (ตัวใหญ่เอียง สีตามที่เลือกด้วย «สี») ชื่อตามรายการ DXCC หรือคำนำหน้า คั่นด้วยจุลภาค เช่น Italy, OH, HB9</translation>
+    </message>
+    <message>
+        <source>Hide the callsigns, grids and countries rows above RX Frequency to give more room to the decodes. The highlighting keeps working; untick to edit them again</source>
+        <translation>ซ่อนแถวคอลล์ กริด และประเทศเหนือความถี่ RX เพื่อให้มีที่สำหรับการถอดรหัสมากขึ้น การเน้นยังทำงาน; เอาติ๊กออกเพื่อแก้ไขอีก</translation>
+    </message>
+    <message>
+        <source>Colour</source>
+        <translation>สี</translation>
+    </message>
+    <message>
+        <source>Colour of the decodes highlighted by the callsigns, grids and countries rows</source>
+        <translation>สีของการถอดรหัสที่เน้นจากแถวคอลล์ กริด และประเทศ</translation>
+    </message>
+    <message>
+        <source>Colour of the highlighted decodes</source>
+        <translation>สีของการถอดรหัสที่เน้น</translation>
+    </message>
+    <message>
+        <source>Highlight callsigns, grids, countries…</source>
+        <translation>เน้นคอลล์ กริด ประเทศ…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2295"/>
+        <source>Bypass: the display filters no longer hide anything. Turning it on switches off Filters and CQ/73; turning one of them on switches Bypass off.</source>
+        <translation>Bypass: ตัวกรองการแสดงผลไม่ซ่อนอะไรอีก เปิดแล้วปิดตัวกรองและ CQ/73; เปิดอันใดอันหนึ่งจะปิด Bypass</translation>
+    </message>
+    <message>
+        <source>Remove correction</source>
+        <translation>ลบการแก้</translation>
+    </message>
+    <message>
+        <source>The correction goes on in small steps, one per period, up to %1 s.</source>
+        <translation>การแก้ค่อย ๆ ทำทีละขั้น คาบละหนึ่ง สูงสุด %1 วิ</translation>
+    </message>
+    <message>
+        <source>Clock correction removed</source>
+        <translation>ลบการแก้นาฬิกาแล้ว</translation>
+    </message>
+    <message>
+        <source>NBMODES uses the PC time as it is. Automatic correction is off: turn it on again below or with a right click on the NTP offset.</source>
+        <translation>NBMODES ใช้เวลา PC ตามที่เป็น การแก้อัตโนมัติปิด: เปิดใหม่ด้านล่างหรือคลิกขวาที่ NTP offset</translation>
+    </message>
+    <message>
+        <source>NBMODES uses the PC time as it is.</source>
+        <translation>NBMODES ใช้เวลา PC ตามที่เป็น</translation>
+    </message>
+    <message>
+        <source>Clock correction %1 s</source>
+        <translation>การแก้นาฬิกา %1 วิ</translation>
+    </message>
+    <message>
+        <source>It starts at the beginning of the next period (never while transmitting).</source>
+        <translation>เริ่มที่ต้นคาบถัดไป (ไม่เคยขณะส่ง)</translation>
+    </message>
+    <message>
+        <source>Clock correction removed at the beginning of the next period</source>
+        <translation>ลบการแก้นาฬิกาที่ต้นคาบถัดไป</translation>
+    </message>
+    <message>
+        <source>Automatic correction is off: turn it on again below or with a right click on the NTP offset.</source>
+        <translation>การแก้อัตโนมัติปิด: เปิดใหม่ด้านล่างหรือคลิกขวาที่ NTP offset</translation>
+    </message>
+    <message>
+        <source>⚠ PC clock ahead %1 s: NBMODES corrects 3 s, the most it can</source>
+        <translation>⚠ นาฬิกา PC เร็ว %1 วิ: NBMODES แก้ 3 วิ ซึ่งเป็นค่าสูงสุด</translation>
+    </message>
+    <message>
+        <source>⚠ PC clock behind %1 s: NBMODES corrects 3 s, the most it can</source>
+        <translation>⚠ นาฬิกา PC ช้า %1 วิ: NBMODES แก้ 3 วิ ซึ่งเป็นค่าสูงสุด</translation>
+    </message>
+    <message>
+        <source>NBMODES corrects at most ±3 s.</source>
+        <translation>NBMODES แก้ได้สูงสุด ±3 วิ</translation>
+    </message>
+    <message>
+        <source>Fix the Windows time: Settings › Date &amp; time › Sync now (on Windows 7: Date and Time › Internet Time › Update now).</source>
+        <translation>แก้เวลา Windows: การตั้งค่า › วันที่และเวลา › ซิงค์ตอนนี้ (Windows 7: Date and Time › Internet Time › Update now)</translation>
+    </message>
+    <message>
+        <source>PC clock ahead %1 s: corrected %2 s</source>
+        <translation>นาฬิกา PC เร็ว %1 วิ: แก้แล้ว %2 วิ</translation>
+    </message>
+    <message>
+        <source>PC clock behind %1 s: corrected %2 s</source>
+        <translation>นาฬิกา PC ช้า %1 วิ: แก้แล้ว %2 วิ</translation>
+    </message>
+    <message>
+        <source>Close: it comes back only if the measure changes</source>
+        <translation>ปิด: กลับมาเมื่อค่าที่วัดเปลี่ยนเท่านั้น</translation>
+    </message>
+    <message>
+        <source>Apply the correction by itself: from NTP when a server answers, otherwise from the average DT of the FT8/FT4 decodes</source>
+        <translation>แก้ให้เอง: จาก NTP เมื่อมีเซิร์ฟเวอร์ตอบ ไม่เช่นนั้นจาก DT เฉลี่ยของการถอดรหัส FT8/FT4</translation>
+    </message>
+    <message>
+        <source>Measured with the NTP server %1.</source>
+        <translation>วัดด้วยเซิร์ฟเวอร์ NTP %1</translation>
+    </message>
+    <message>
+        <source>Measured with the average DT of the FT8/FT4 decodes (the NTP server says the PC clock is right).</source>
+        <translation>วัดด้วย DT เฉลี่ยของการถอดรหัส FT8/FT4 (เซิร์ฟเวอร์ NTP บอกว่านาฬิกา PC ถูก)</translation>
+    </message>
+    <message>
+        <source>No NTP server answers: measured with the average DT of the FT8/FT4 decodes.</source>
+        <translation>ไม่มีเซิร์ฟเวอร์ NTP ตอบ: วัดด้วย DT เฉลี่ยของการถอดรหัส FT8/FT4</translation>
+    </message>
+    <message>
+        <source>The NTP server says the PC clock is right: the delay is probably in the audio (sound card or radio). Correcting from the decodes also moves your transmissions.</source>
+        <translation>เซิร์ฟเวอร์ NTP บอกว่านาฬิกา PC ถูก: ความล่าช้าน่าจะอยู่ในเสียง (การ์ดเสียงหรือวิทยุ) การแก้จากการถอดรหัสจะเลื่อนการส่งของคุณด้วย</translation>
+    </message>
+    <message>
+        <source>FT8 and FT4 need the clock within ±0.5 s.</source>
+        <translation>FT8 และ FT4 ต้องการนาฬิกาคลาดไม่เกิน ±0.5 วิ</translation>
+    </message>
+    <message>
+        <source>From now on NBMODES uses PC time %1 s to receive, transmit and timestamp the decodes; the Windows clock is not changed.</source>
+        <translation>ต่อจากนี้ NBMODES ใช้เวลา PC %1 วิ สำหรับรับ ส่ง และประทับเวลาการถอดรหัส; นาฬิกา Windows ไม่เปลี่ยน</translation>
+    </message>
+    <message>
+        <source>Remove correction (%1 s)</source>
+        <translation>ลบการแก้ (%1 วิ)</translation>
+    </message>
+    <message>
+        <source>NTP server...</source>
+        <translation>เซิร์ฟเวอร์ NTP...</translation>
+    </message>
+    <message>
+        <source>UTC time of this PC and its offset from the NTP server (right click: clock correction and server)</source>
+        <translation>เวลา UTC ของ PC นี้และ offset จากเซิร์ฟเวอร์ NTP (คลิกขวา: การแก้นาฬิกาและเซิร์ฟเวอร์)</translation>
+    </message>
+    <message>
+        <source>The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP).</source>
+        <translation>การแก้เลื่อนเฉพาะคาบของ NBMODES (รับ ส่ง เวลา UTC ของการถอดรหัส); นาฬิกา Windows ไม่เปลี่ยน ดีกว่า: ให้ Windows ซิงค์เสมอ (เช่น Meinberg NTP)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7481"/>
+        <source>Off. Turn it on here or from ☰ › Automation › Multi Answer: this card then shows the transmit slots and the queue of who calls you.</source>
+        <translation>ปิด เปิดที่นี่หรือจาก ☰ › อัตโนมัติ › Multi Answer: การ์ดนี้จะแสดงสล็อตส่งและคิวของผู้ที่เรียกคุณ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1879"/>
+        <source>These choices are for the replies to &lt;b&gt;your&lt;/b&gt; CQ. To call one station as soon as it is decoded (even unattended): write its call in &lt;b&gt;DX Call&lt;/b&gt; and &lt;b&gt;right-click Enable Tx&lt;/b&gt;. To keep waiting for the DX when it is not decoded: Settings › General, «then wait for the DX and call again when decoded».</source>
+        <translation>ตัวเลือกเหล่านี้สำหรับการตอบ CQ &lt;b&gt;ของคุณ&lt;/b&gt; หากจะเรียกสถานีหนึ่งทันทีที่ถอดรหัสได้ (แม้ไม่มีคนดูแล): เขียนคอลล์ใน &lt;b&gt;DX Call&lt;/b&gt; แล้ว &lt;b&gt;คลิกขวาที่ «เปิดใช้ TX»&lt;/b&gt; หากจะรอ DX ต่อเมื่อถอดรหัสไม่ได้: การตั้งค่า › ทั่วไป «แล้วรอ DX และเรียกอีกครั้งเมื่อถอดรหัสได้»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallinfo.cpp" line="1"/>
+        <source>DXCC, zones, distance and QSOs in the log of the DX call (new in bold), and QRZ.com or HamQTH data</source>
+        <translation>DXCC โซน ระยะ และ QSO ในบันทึกของคอลล์ DX (ใหม่เป็นตัวหนา) และข้อมูล QRZ.com หรือ HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp" line="72"/>
+        <source>Choose it in ☰ › Automation › Answer to CQ (CQ:).</source>
+        <translation>เลือกใน ☰ › อัตโนมัติ › ตอบ CQ (CQ:)</translation>
+    </message>
+    <message>
+        <source>%1 not decoded: Tx off, waiting for %1 (Tx starts again as soon as it is decoded)</source>
+        <translation>ไม่ได้ถอดรหัส %1: Tx ปิด รอ %1 (Tx เริ่มอีกทันทีที่ถอดรหัสได้)</translation>
+    </message>
+    <message>
+        <source>No QSO with %1 after %2 calls: no longer waiting</source>
+        <translation>ไม่มี QSO กับ %1 หลังเรียก %2 ครั้ง: เลิกรอ</translation>
+    </message>
+    <message>
+        <source>Call lock: %1. As soon as %2 is decoded (even if hidden by the Band Activity filters) the call is prepared as with a double-click and Tx is enabled, for at most the Tx watchdog time; with no answer Tx stops and it waits again. Logging the QSO, Halt Tx or another right-click turns it off.</source>
+        <translation>ล็อกคอลล์: %1 ทันทีที่ถอดรหัส %2 ได้ (แม้ซ่อนด้วยตัวกรองกิจกรรมย่าน) จะเตรียมการเรียกเหมือนดับเบิลคลิกและเปิดใช้ Tx นานสุดตามเวลา Tx watchdog; ไม่มีคำตอบ Tx หยุดแล้วรออีก การบันทึก QSO, หยุด TX หรือคลิกขวาอีกครั้งจะปิด</translation>
+    </message>
+    <message>
+        <source>Right-click: wait for the callsign in the DX Call field and call it as soon as it is decoded.</source>
+        <translation>คลิกขวา: รอคอลล์ในช่อง DX Call และเรียกทันทีที่ถอดรหัสได้</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)</source>
+        <translation>ฟังหมุนย่าน (RX อย่างเดียว)</translation>
+    </message>
+    <message>
+        <source>Changes band every N periods, by night, day and grey line at your locator. Transmission stays blocked while it is on.</source>
+        <translation>เปลี่ยนย่านทุก N คาบ ตามกลางคืน กลางวัน และ grey line ที่โลเคเตอร์ของคุณ การส่งถูกบล็อกขณะเปิด</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)…</source>
+        <translation>ฟังหมุนย่าน (RX อย่างเดียว)…</translation>
+    </message>
+    <message>
+        <source>Band rotation listening</source>
+        <translation>ฟังหมุนย่าน</translation>
+    </message>
+    <message>
+        <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
+        <translation>ตั้งโลเคเตอร์ใน การตั้งค่า › ทั่วไป: ต้องใช้สำหรับพระอาทิตย์ขึ้นและตก</translation>
+    </message>
+    <message>
+        <source>Band rotation listening on: transmission blocked</source>
+        <translation>ฟังหมุนย่านเปิด: บล็อกการส่ง</translation>
+    </message>
+    <message>
+        <source>Band rotation listening off</source>
+        <translation>ฟังหมุนย่านปิด</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only): transmission blocked</source>
+        <translation>ฟังหมุนย่าน (RX อย่างเดียว): บล็อกการส่ง</translation>
+    </message>
+    <message>
+        <source>Band rotation listening: %1</source>
+        <translation>ฟังหมุนย่าน: %1</translation>
+    </message>
+    <message>
+        <source>not confirmed on LoTW</source>
+        <translation>ยังไม่ยืนยันบน LoTW</translation>
+    </message>
+    <message>
+        <source>Wavelog: QSO sent, %1 still queued</source>
+        <translation>Wavelog: ส่ง QSO แล้ว เหลือในคิว %1</translation>
+    </message>
+    <message>
+        <source>Wavelog: upload failed, %1 QSO queued — %2</source>
+        <translation>Wavelog: อัปโหลดไม่สำเร็จ QSO %1 รายการในคิว — %2</translation>
+    </message>
+    <message>
+        <source>blocked: band rotation listening (RX only)</source>
+        <translation>บล็อก: ฟังหมุนย่าน (RX อย่างเดียว)</translation>
+    </message>
+    <message>
+        <source>Q65 presets by use</source>
+        <translation>ค่าตั้งล่วงหน้า Q65 ตามการใช้งาน</translation>
+    </message>
+    <message>
+        <source>Q65 %1 s, submode %2, F Tol %3 Hz, Max Drift %4, Tx %5 Hz%6. The radio frequency is not changed.</source>
+        <translation>Q65 %1 วิ, submode %2, F Tol %3 Hz, Max Drift %4, Tx %5 Hz%6 ความถี่วิทยุไม่เปลี่ยน</translation>
+    </message>
+    <message>
+        <source>, Decode after EME delay</source>
+        <translation>, ถอดรหัสหลังความล่าช้า EME</translation>
+    </message>
+    <message>
+        <source>Q65 preset: %1</source>
+        <translation>ค่าตั้ง Q65: %1</translation>
+    </message>
+    <message>
+        <source> · averaging needs &quot;Enable VHF and submode features&quot; in Settings &gt; General</source>
+        <translation> · การเฉลี่ยต้องเปิด &quot;Enable VHF and submode features&quot; ใน การตั้งค่า &gt; ทั่วไป</translation>
+    </message>
+    <message>
+        <source>Q65 preset not applied: mode locked or transmitting</source>
+        <translation>ไม่ได้ใช้ค่าตั้ง Q65: โหมดถูกล็อกหรือกำลังส่ง</translation>
+    </message>
+    <message>
+        <source>Q65 for aircraft scatter (15B, Max Drift 50)</source>
+        <translation>Q65 สำหรับ aircraft scatter (15B, Max Drift 50)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_station.cpp" line="1"/>
+        <source>Station check…</source>
+        <translation>ตรวจสถานี…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Read-only check: COM ports, sound cards, other radio programs, Windows clock, UDP to the log, and what changed since a session that worked</source>
+        <translation>การตรวจแบบอ่านอย่างเดียว: พอร์ต COM การ์ดเสียง โปรแกรมวิทยุอื่น นาฬิกา Windows UDP ไปบันทึก และสิ่งที่เปลี่ยนจากครั้งที่ใช้งานได้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx blocked: the instance “%1” of the lock group “%2” is transmitting. Tx starts when it ends, if still in time, otherwise in the next Tx period.</source>
+        <translation>บล็อก Tx: อินสแตนซ์ “%1” ของกลุ่มล็อก “%2” กำลังส่ง Tx เริ่มเมื่อมันจบ ถ้ายังทัน ไม่เช่นนั้นคาบ Tx ถัดไป</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx stopped: another instance of the lock group “%1” took over while this one was stuck.</source>
+        <translation>หยุด Tx: อินสแตนซ์อื่นของกลุ่มล็อก “%1” เข้าแทนขณะอันนี้ค้าง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances</source>
+        <translation>ล็อก TX ระหว่างอินสแตนซ์</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Turn it on in every instance that must take part. If an instance closes badly the lock is released at once; if it hangs, after %1 s. Only on this PC, no network.</source>
+        <translation>สำหรับ NBMODES สองอินสแตนซ์ขึ้นไป (เริ่มด้วย --rig-name) ที่ใช้สายอากาศ แอมป์ หรือย่านร่วมกัน: อินสแตนซ์จะไม่เริ่มส่งขณะอีกอินสแตนซ์ในกลุ่มล็อกเดียวกันกำลังส่ง เปิดในทุกอินสแตนซ์ที่ต้องเข้าร่วม ถ้าอินสแตนซ์ปิดไม่เรียบร้อย ล็อกปล่อยทันที; ถ้าค้าง ปล่อยหลัง %1 วิ เฉพาะบน PC นี้ ไม่ใช้เครือข่าย</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Block TX if another instance is transmitting</source>
+        <translation>บล็อก TX ถ้าอินสแตนซ์อื่นกำลังส่ง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Only the instances with the same group block each other (capitals and spaces at the ends do not count)</source>
+        <translation>เฉพาะอินสแตนซ์ในกลุ่มเดียวกันเท่านั้นที่บล็อกกัน (ตัวพิมพ์ใหญ่และช่องว่างหัวท้ายไม่นับ)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock group:</source>
+        <translation>กลุ่มล็อก:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: the lock is not available on this PC.</source>
+        <translation>ตอนนี้: ใช้ล็อกบน PC นี้ไม่ได้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: no instance of the group “%1” is transmitting.</source>
+        <translation>ตอนนี้: ไม่มีอินสแตนซ์ของกลุ่ม “%1” กำลังส่ง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: this instance is transmitting (group “%1”).</source>
+        <translation>ตอนนี้: อินสแตนซ์นี้กำลังส่ง (กลุ่ม “%1”)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: “%1” is transmitting (group “%2”).</source>
+        <translation>ตอนนี้: “%1” กำลังส่ง (กลุ่ม “%2”)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances…</source>
+        <translation>ล็อก TX ระหว่างอินสแตนซ์…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Instances of NBMODES of the same lock group never transmit at the same time</source>
+        <translation>อินสแตนซ์ของ NBMODES ในกลุ่มล็อกเดียวกันไม่ส่งพร้อมกันเด็ดขาด</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Warning: the Tx lock between instances is not available on this PC: this instance does not check the others.</source>
+        <translation>คำเตือน: ล็อก Tx ระหว่างอินสแตนซ์ใช้บน PC นี้ไม่ได้: อินสแตนซ์นี้ไม่ตรวจอันอื่น</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx waits: it is the turn of the instance %1 of the lock group “%2”, this one transmitted last.</source>
+        <translation>Tx รอ: ถึงคิวอินสแตนซ์ %1 ของกลุ่มล็อก “%2” อันนี้ส่งครั้งล่าสุด</translation>
+    </message>
+    <message>
+        <source>Hide messages with unknown callsign &lt;...&gt;</source>
+        <translation>ซ่อนข้อความที่มีคอลล์ไม่รู้จัก &lt;...&gt;</translation>
+    </message>
+    <message>
+        <source>Hides messages with a callsign that could not be resolved (&lt;...&gt;): you cannot answer them. Messages with your callsign always stay visible.</source>
+        <translation>ซ่อนข้อความที่แก้คอลล์ไม่ได้ (&lt;...&gt;): ตอบไม่ได้ ข้อความที่มีคอลล์ของคุณยังแสดงเสมอ</translation>
+    </message>
+    <message>
+        <source>Hide unknown DXCC</source>
+        <translation>ซ่อน DXCC ไม่รู้จัก</translation>
+    </message>
+    <message>
+        <source>Hides messages from a callsign that is in no DXCC entity of cty.dat (often a false decode). Messages with your callsign and the DX in progress always stay visible.</source>
+        <translation>ซ่อนข้อความจากคอลล์ที่ไม่อยู่ใน DXCC ใดของ cty.dat (มักเป็นการถอดรหัสผิด) ข้อความที่มีคอลล์ของคุณและ DX ที่กำลังติดต่อยังแสดงเสมอ</translation>
+    </message>
+    <message>
+        <source>Show only CQ, RR73 and 73</source>
+        <translation>แสดงเฉพาะ CQ, RR73 และ 73</translation>
+    </message>
+    <message>
+        <source>Shows only CQ/QRZ and the messages that end a QSO (RR73, 73): who is free now or in a moment. Messages with your callsign and the DX in progress always stay visible; «Bypass» shows everything.</source>
+        <translation>แสดงเฉพาะ CQ/QRZ และข้อความที่จบ QSO (RR73, 73): ใครว่างตอนนี้หรืออีกสักครู่ ข้อความที่มีคอลล์ของคุณและ DX ที่กำลังติดต่อยังแสดงเสมอ; «Bypass» แสดงทั้งหมด</translation>
+    </message>
+    <message>
+        <source>QSY message...</source>
+        <translation>ข้อความ QSY...</translation>
+    </message>
+    <message>
+        <source>Compose a free text QSY message (for example QSY 14080 FT4) and put it in Tx5.</source>
+        <translation>เขียนข้อความ QSY อิสระ (เช่น QSY 14080 FT4) ใส่ใน Tx5</translation>
+    </message>
+    <message>
+        <source>QSY message</source>
+        <translation>ข้อความ QSY</translation>
+    </message>
+    <message>
+        <source> kHz</source>
+        <translation> kHz</translation>
+    </message>
+    <message>
+        <source>(too long)</source>
+        <translation>(ยาวเกินไป)</translation>
+    </message>
+    <message>
+        <source>New frequency:</source>
+        <translation>ความถี่ใหม่:</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>โหมด:</translation>
+    </message>
+    <message>
+        <source>FT8/FT4: decode only inside the radio RX filter</source>
+        <translation>FT8/FT4: ถอดรหัสเฉพาะในตัวกรอง RX ของวิทยุ</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 look for signals only inside the RX filter the radio reports (TCI radios: SunSDR, ExpertSDR...): no candidates where the radio lets nothing through, less CPU on slow PCs. Off by default: with a narrow filter the stations outside it are not decoded. Without a filter from the radio (Hamlib CAT gives only the width, not where it sits) it decodes as before.</source>
+        <translation>FT8/FT4 หาสัญญาณเฉพาะในตัวกรอง RX ที่วิทยุรายงาน (วิทยุ TCI: SunSDR, ExpertSDR...): ไม่มี candidate ที่วิทยุไม่ปล่อยผ่าน CPU น้อยลงบน PC ช้า ปิดตามค่าเริ่มต้น: ตัวกรองแคบ สถานีนอกจะไม่ถอดรหัส ถ้าไม่มีตัวกรองจากวิทยุ (Hamlib CAT ให้แต่ความกว้าง ไม่บอกตำแหน่ง) จะถอดรหัสเหมือนเดิม</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; calls</source>
+        <translation>คอลล์ &lt;...&gt;</translation>
+    </message>
+    <message>
+        <source>unknown DXCC</source>
+        <translation>DXCC ไม่รู้จัก</translation>
+    </message>
+    <message>
+        <source>only CQ/RR73/73</source>
+        <translation>เฉพาะ CQ/RR73/73</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="45"/>
+        <source>Calibrate ALC with Tune…</source>
+        <translation>สอบเทียบ ALC ด้วยจูน…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
+        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Radio. Needs a radio that reports the ALC via CAT.</source>
+        <translation>ส่ง carrier (จูน) นานสุด 25 วิ และขยับ Vol TX จนกว่า ALC ของวิทยุอ่านได้ตามเป้าใน การตั้งค่า › วิทยุ ต้องใช้วิทยุที่รายงาน ALC ผ่าน CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
+        <source>Decode history (ALL.TXT)…</source>
+        <translation>ประวัติการถอดรหัส (ALL.TXT)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="65"/>
+        <source>Search the decodes saved in ALL.TXT by callsign, band, mode and UTC dates</source>
+        <translation>ค้นการถอดรหัสที่บันทึกใน ALL.TXT ตามคอลล์ ย่าน โหมด และวันที่ UTC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="177"/>
+        <source>Sound card input saturated (%1 samples at full scale): lower the USB/AF level of the radio or the Windows recording level</source>
+        <translation>อินพุตการ์ดเสียงอิ่มตัว (%1 แซมเปิลเต็มสเกล): ลดระดับ USB/AF ของวิทยุหรือระดับบันทึกของ Windows</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="203"/>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="215"/>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="281"/>
+        <source>ALC calibration</source>
+        <translation>การสอบเทียบ ALC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="204"/>
+        <source>The radio is not connected via CAT.</source>
+        <translation>วิทยุไม่ได้เชื่อมต่อผ่าน CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="207"/>
+        <source>Stop the transmission and turn off Enable Tx first.</source>
+        <translation>หยุดการส่งและปิด «เปิดใช้ TX» ก่อน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="212"/>
+        <source>Not in WSPR, FST4W or Echo: choose FT8 (or another mode) first.</source>
+        <translation>ใช้ใน WSPR, FST4W หรือ Echo ไม่ได้: เลือก FT8 (หรือโหมดอื่น) ก่อน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="216"/>
+        <source>NBMODES will transmit a carrier (Tune) on %1 Hz for at most 25 seconds and move Vol TX until the radio&apos;s ALC reads %2 %.
+
+The antenna or a dummy load must be connected. You can stop at any time with Tune or Halt Tx.
+
+The ALC is read only with Settings › Radio › Read and display PWR and SWR.
+
+Start?</source>
+        <translation>NBMODES จะส่ง carrier (จูน) ที่ %1 Hz นานสุด 25 วินาที และขยับ Vol TX จนกว่า ALC ของวิทยุอ่านได้ %2 %
+
+ต้องต่อสายอากาศหรือ dummy load หยุดได้ทุกเมื่อด้วย จูน หรือ หยุด TX
+
+อ่าน ALC ได้เมื่อเปิด การตั้งค่า › วิทยุ › อ่านและแสดง PWR และ SWR เท่านั้น
+
+เริ่มไหม?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="226"/>
+        <source>Tune did not start.</source>
+        <translation>จูนไม่เริ่ม</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="235"/>
+        <source>ALC calibration running: Tune on, Vol TX moves by itself</source>
+        <translation>กำลังสอบเทียบ ALC: จูนเปิด Vol TX ขยับเอง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="269"/>
+        <source>Done: ALC %1 % with Vol TX %2 dB.</source>
+        <translation>เสร็จ: ALC %1 % ที่ Vol TX %2 dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="270"/>
+        <source>Vol TX is at maximum but the ALC is still below the target: raise the USB/ACC input level of the radio, or lower the target.</source>
+        <translation>Vol TX สูงสุดแล้วแต่ ALC ยังต่ำกว่าเป้า: เพิ่มระดับอินพุต USB/ACC ของวิทยุ หรือลดเป้า</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="272"/>
+        <source>Vol TX is at minimum but the ALC is still above the target: lower the USB/ACC input level of the radio, or raise the target.</source>
+        <translation>Vol TX ต่ำสุดแล้วแต่ ALC ยังสูงกว่าเป้า: ลดระดับอินพุต USB/ACC ของวิทยุ หรือเพิ่มเป้า</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="274"/>
+        <source>Not finished within 25 seconds: Vol TX restored.</source>
+        <translation>ไม่เสร็จใน 25 วินาที: คืนค่า Vol TX แล้ว</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="275"/>
+        <source>No ALC reading from the radio: check Settings › Radio › Read and display PWR and SWR and that the radio reports the ALC via CAT. Vol TX restored.</source>
+        <translation>ไม่มีค่า ALC จากวิทยุ: ตรวจ การตั้งค่า › วิทยุ › อ่านและแสดง PWR และ SWR และว่าวิทยุรายงาน ALC ผ่าน CAT คืนค่า Vol TX แล้ว</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="277"/>
+        <source>Stopped: Vol TX restored.</source>
+        <translation>หยุดแล้ว: คืนค่า Vol TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="270"/>
+        <source>ALC calibration is disabled with --test-mode: it would key the real radio.</source>
+        <translation>ปิดการสอบเทียบ ALC เมื่อใช้ --test-mode: มันจะกดส่งวิทยุจริง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="280"/>
+        <source>ALC calibration: %1</source>
+        <translation>การสอบเทียบ ALC: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="380"/>
+        <source>DXpedition calendar not updated: %1</source>
+        <translation>ไม่ได้อัปเดตปฏิทิน DXpedition: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="380"/>
+        <source>no events in the file</source>
+        <translation>ไม่มีกิจกรรมในไฟล์</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="531"/>
+        <source>file larger than 2 MB</source>
+        <translation>ไฟล์ใหญ่กว่า 2 MB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="388"/>
+        <source>DXpedition calendar: %1 operations, %2 callsigns active today</source>
+        <translation>ปฏิทิน DXpedition: %1 ปฏิบัติการ, คอลล์ที่ใช้งานวันนี้ %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4526"/>
+        <source>DXpeditions active today (NG3K calendar, DXCAL)</source>
+        <translation>DXpedition ที่ใช้งานวันนี้ (ปฏิทิน NG3K, DXCAL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4528"/>
+        <source>Add them to the DXpedition list</source>
+        <translation>เพิ่มในรายการ DXpedition</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4530"/>
+        <source>Download the calendar once a day (about 12 KB)</source>
+        <translation>ดาวน์โหลดปฏิทินวันละครั้ง (ประมาณ 12 KB)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4533"/>
+        <source>Update now</source>
+        <translation>อัปเดตตอนนี้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4543"/>
+        <source>Never downloaded.</source>
+        <translation>ยังไม่เคยดาวน์โหลด</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4544"/>
+        <source>Updated %1 UTC. Active today: %2</source>
+        <translation>อัปเดต %1 UTC ใช้งานวันนี้: %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4550"/>
+        <source>Downloading…</source>
+        <translation>กำลังดาวน์โหลด…</translation>
+    </message>
+    <message>
+        <source>PSK Reporter map</source>
+        <translation>แผนที่ PSK Reporter</translation>
+    </message>
+    <message>
+        <source>Open the PSK Reporter map in the browser: who heard my callsign in the last 15 minutes, on the current band and mode.</source>
+        <translation>เปิดแผนที่ PSK Reporter ในเบราว์เซอร์: ใครได้ยินคอลล์ของฉันใน 15 นาทีล่าสุด บนย่านและโหมดปัจจุบัน</translation>
+    </message>
+    <message>
+        <source>Enter your callsign in Settings first.</source>
+        <translation>ใส่คอลล์ของคุณในการตั้งค่าก่อน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>How far above the noise floor a pulse must be to be removed. Lower = more pulses removed, but also the peaks of strong signals; 14 dB is the default.</source>
+        <translation>พัลส์ต้องสูงกว่าพื้นสัญญาณรบกวนเท่าใดจึงถูกลบ ต่ำ = ลบพัลส์มากขึ้น แต่ยอดของสัญญาณแรงก็โดนด้วย; ค่าเริ่มต้น 14 dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>threshold</source>
+        <translation>เกณฑ์</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Frequency error of the SDR crystal. Not used with QO-100 (the beacon corrects it), with IC-7610 and TCI (calibrate the radio) and with rtl_tcp when the address already has ppm=.</source>
+        <translation>ความคลาดเคลื่อนความถี่ของคริสตัล SDR ไม่ใช้กับ QO-100 (บีคอนแก้ให้), IC-7610 และ TCI (สอบเทียบวิทยุ) และ rtl_tcp เมื่อที่อยู่มี ppm= อยู่แล้ว</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Calibrate…</source>
+        <translation>สอบเทียบ…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Computes the correction from a signal whose true audio frequency you know</source>
+        <translation>คำนวณค่าแก้จากสัญญาณที่คุณรู้ความถี่เสียงจริง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Frequency correction</source>
+        <translation>การแก้ความถี่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR frequency calibration</source>
+        <translation>สอบเทียบความถี่ SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Tune a signal whose frequency you know (a beacon, a carrier, a station heard on the radio at the same time).</source>
+        <translation>จูนสัญญาณที่คุณรู้ความถี่ (บีคอน carrier สถานีที่ได้ยินบนวิทยุพร้อมกัน)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Audio frequency shown by the SDR</source>
+        <translation>ความถี่เสียงที่ SDR แสดง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>True audio frequency</source>
+        <translation>ความถี่เสียงจริง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Pause the SDR channels on the radio band while transmitting</source>
+        <translation>พักช่อง SDR บนย่านของวิทยุขณะส่ง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With the antenna shared with the radio, during your own TX the SDR hears only your signal: those periods are not decoded (less CPU, no false lines). Only the wide channels and the second channel on the band of the radio pause; not with QO-100.</source>
+        <translation>เมื่อใช้สายอากาศร่วมกับวิทยุ ระหว่าง TX ของคุณ SDR ได้ยินแต่สัญญาณของคุณ: คาบเหล่านั้นไม่ถูกถอดรหัส (CPU น้อยลง ไม่มีบรรทัดปลอม) เฉพาะช่องกว้างและช่องที่สองบนย่านของวิทยุที่พัก; ไม่ใช้กับ QO-100</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Wanted %1 heard on %2 MHz %3 (HF wide listening)</source>
+        <translation>Wanted %1 ได้ยินที่ %2 MHz %3 (ฟังแถบกว้าง HF)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With this source the correction is not used: calibrate the radio, or change ppm= in the rtl_tcp address.</source>
+        <translation>กับแหล่งนี้ไม่ใช้การแก้: สอบเทียบวิทยุ หรือเปลี่ยน ppm= ในที่อยู่ rtl_tcp</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>The result is %1 ppm, a lot for an SDR (%2 Hz at this frequency). Are «shown» and «true» perhaps swapped? Use it anyway?</source>
+        <translation>ผลได้ %1 ppm มากสำหรับ SDR (%2 Hz ที่ความถี่นี้) «ที่แสดง» กับ «จริง» อาจสลับกันหรือเปล่า? ใช้อยู่ดีไหม?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>DX cluster server not started on port %1: %2</source>
+        <translation>เซิร์ฟเวอร์ DX cluster ไม่เริ่มบนพอร์ต %1: %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Wide listening to UDP: set the UDP server in Settings › Reporting</source>
+        <translation>ฟังแถบกว้างไป UDP: ตั้งเซิร์ฟเวอร์ UDP ใน การตั้งค่า › การรายงาน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>I/Q output for QMAP/MAP65, centre (MHz)</source>
+        <translation>เอาต์พุต I/Q สำหรับ QMAP/MAP65, ศูนย์ (MHz)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Sends 96 kHz of I/Q around this frequency in the Linrad network format: in QMAP or MAP65 choose the network input (port 50004). For Q65 and JT65 in EME without Linrad. The SDR must cover the frequency (with a transverter set its offset in the field above, and leave the frequency offset of QMAP/MAP65 at 0; QMAP at 96000 Hz). At 192 kS/s the centre line of the SDR falls inside the output. CPU: a few percent at 2.4 MS/s, much more at 10 MS/s.</source>
+        <translation>ส่ง I/Q 96 kHz รอบความถี่นี้ในรูปแบบเครือข่าย Linrad: ใน QMAP หรือ MAP65 เลือกอินพุตเครือข่าย (พอร์ต 50004) สำหรับ Q65 และ JT65 ใน EME โดยไม่ใช้ Linrad SDR ต้องครอบคลุมความถี่ (ถ้าใช้ transverter ตั้ง offset ในช่องด้านบน และให้ offset ความถี่ของ QMAP/MAP65 เป็น 0; QMAP ที่ 96000 Hz) ที่ 192 kS/s เส้นศูนย์ของ SDR อยู่ในเอาต์พุต CPU: ไม่กี่เปอร์เซ็นต์ที่ 2.4 MS/s มากกว่ามากที่ 10 MS/s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>IP address of the computer running QMAP/MAP65 (127.0.0.1 = this one)</source>
+        <translation>ที่อยู่ IP ของคอมพิวเตอร์ที่รัน QMAP/MAP65 (127.0.0.1 = เครื่องนี้)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Centre of the 96 kHz sent to QMAP/MAP65 (e.g. 144.125, or 1296.065 with a transverter)</source>
+        <translation>ศูนย์ของ 96 kHz ที่ส่งไป QMAP/MAP65 (เช่น 144.125 หรือ 1296.065 เมื่อใช้ transverter)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Edit…</source>
+        <translation>แก้ไข…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Profile (callsign and grid locator); the decodes stay</source>
+        <translation>โปรไฟล์ (คอลล์และโลเคเตอร์กริด); การถอดรหัสยังอยู่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Text size</source>
+        <translation>ขนาดข้อความ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>This is how the decodes will look in Band Activity and Rx Frequency</source>
+        <translation>การถอดรหัสจะดูแบบนี้ในกิจกรรมย่านและความถี่ Rx</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Decodes: %1, %2 pt</source>
+        <translation>การถอดรหัส: %1, %2 pt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Windows and buttons: %1, %2 pt</source>
+        <translation>หน้าต่างและปุ่ม: %1, %2 pt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Decoded text font</source>
+        <translation>ฟอนต์ข้อความถอดรหัส</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Font of windows and buttons</source>
+        <translation>ฟอนต์หน้าต่างและปุ่ม</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Choose…</source>
+        <translation>เลือก…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Smaller</source>
+        <translation>เล็กลง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Larger</source>
+        <translation>ใหญ่ขึ้น</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>You can change them again later in Settings › General › Font.</source>
+        <translation>เปลี่ยนภายหลังได้ใน การตั้งค่า › ทั่วไป › ฟอนต์</translation>
+    </message>
+    <message>
+        <source>Create support package…</source>
+        <translation>สร้างแพ็กเกจสนับสนุน…</translation>
+    </message>
+    <message>
+        <source>Show the start screen again</source>
+        <translation>แสดงหน้าจอเริ่มต้นอีกครั้ง</translation>
+    </message>
+    <message>
+        <source>The start screen will appear again at the next start of the program.</source>
+        <translation>หน้าจอเริ่มต้นจะปรากฏอีกเมื่อเริ่มโปรแกรมครั้งถัดไป</translation>
+    </message>
+    <message>
+        <source>The start screen is already on: it appears at every start of the program.</source>
+        <translation>หน้าจอเริ่มต้นเปิดอยู่แล้ว: ปรากฏทุกครั้งที่เริ่มโปรแกรม</translation>
+    </message>
+    <message>
+        <source>What&apos;s new in NBMODES-IC8TEM %1</source>
+        <translation>มีอะไรใหม่ใน NBMODES-IC8TEM %1</translation>
+    </message>
+    <message>
+        <source>The 10 news of version %1:</source>
+        <translation>ข่าว 10 ข้อของเวอร์ชัน %1:</translation>
+    </message>
+    <message>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>อธิบายครบในคู่มือ: ☰ › ช่วยเหลือ › คู่มือ NBMODES</translation>
+    </message>
+    <message>
+        <source>Open the manual</source>
+        <translation>เปิดคู่มือ</translation>
+    </message>
+    <message>
+        <source>A .zip for IC8TEM with the verbose log, the settings without passwords and a description of the PC. Nothing is sent.</source>
+        <translation>.zip สำหรับ IC8TEM ที่มี verbose log การตั้งค่าที่ไม่มีรหัสผ่าน และรายละเอียด PC ไม่มีการส่งอะไร</translation>
+    </message>
+    <message>
+        <source>Parks on the Air activators (api.pota.app), read every 90 s while this window is open</source>
+        <translation>ผู้ปฏิบัติ Parks on the Air (api.pota.app) อ่านทุก 90 วิ ขณะหน้าต่างนี้เปิด</translation>
+    </message>
+    <message>
+        <source>POTA: %1 spots, %2 UTC</source>
+        <translation>POTA: %1 สปอต, %2 UTC</translation>
+    </message>
+    <message>
+        <source>POTA: %1</source>
+        <translation>POTA: %1</translation>
+    </message>
+    <message>
+        <source>green rows = POTA</source>
+        <translation>แถวสีเขียว = POTA</translation>
+    </message>
+    <message>
+        <source>POTA spot by %1</source>
+        <translation>สปอต POTA โดย %1</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard in %1, now the mode is %2</source>
+        <translation>CQ ที่พลาด: CQ นั้นได้ยินในโหมด %1 ตอนนี้โหมดคือ %2</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard on %1, now the band is %2</source>
+        <translation>CQ ที่พลาด: CQ นั้นได้ยินบน %1 ตอนนี้ย่านคือ %2</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: not while transmitting</source>
+        <translation>TX ในช่องว่าง: ไม่ใช่ขณะส่ง</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: only in FT8 and FT4 (not as Fox)</source>
+        <translation>TX ในช่องว่าง: เฉพาะใน FT8 และ FT4 (ไม่ใช่ในฐานะ Fox)</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no decodes yet on this band</source>
+        <translation>TX ในช่องว่าง: ยังไม่มีการถอดรหัสบนย่านนี้</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no free gap of at least %1 Hz, Tx stays at %2 Hz</source>
+        <translation>TX ในช่องว่าง: ไม่มีช่องว่างอย่างน้อย %1 Hz, Tx คงที่ %2 Hz</translation>
+    </message>
+    <message>
+        <source>Tx %1 Hz: middle of the free gap %2-%3 Hz (decodes of the last %4 periods)</source>
+        <translation>Tx %1 Hz: กลางช่องว่าง %2-%3 Hz (การถอดรหัสของ %4 คาบล่าสุด)</translation>
+    </message>
+    <message>
+        <source>TX in the widest free gap</source>
+        <translation>TX ในช่องว่างกว้างสุด</translation>
+    </message>
+    <message>
+        <source>Moves the Tx frequency to the middle of the widest free stretch between 250 and 2950 Hz, looking at the decodes of the last 4 periods (FT8, FT4). Only when you ask: never by itself.</source>
+        <translation>ย้ายความถี่ Tx ไปกลางช่วงว่างกว้างสุดระหว่าง 250 ถึง 2950 Hz โดยดูการถอดรหัสของ 4 คาบล่าสุด (FT8, FT4) เฉพาะเมื่อคุณสั่ง: ไม่ทำเอง</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap (Ctrl+Shift+T)</source>
+        <translation>Tx ในช่องว่างกว้างสุด (Ctrl+Shift+T)</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap</source>
+        <translation>Tx ในช่องว่างกว้างสุด</translation>
+    </message>
+    <message>
+        <source>Missed CQs…</source>
+        <translation>CQ ที่พลาด…</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band: call, band, last SNR, times heard, how long ago. Collects only while the window is open.</source>
+        <translation>ใครเรียก CQ และยังไม่อยู่ในบันทึกบนย่านนั้น: คอลล์ ย่าน SNR ล่าสุด จำนวนครั้งที่ได้ยิน เมื่อไร เก็บเฉพาะขณะหน้าต่างเปิด</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>ซ่อน carrier คงที่ (mask ที่เรียนรู้)</translation>
+    </message>
+    <message>
+        <source>Learns the audio frequencies with a fixed carrier (it stays when you change the radio frequency) and draws them at the noise level in the waterfall. Only the drawing: the decoders get the audio unchanged. The mask turns off by itself when the carrier goes away and is kept between starts.</source>
+        <translation>เรียนรู้ความถี่เสียงที่มี carrier คงที่ (ยังอยู่เมื่อเปลี่ยนความถี่วิทยุ) และวาดที่ระดับสัญญาณรบกวนในวอเตอร์ฟอลล์ เฉพาะการวาด: ตัวถอดรหัสได้เสียงไม่เปลี่ยน mask ปิดเองเมื่อ carrier หายไป และเก็บข้ามการเปิดโปรแกรม</translation>
+    </message>
+    <message>
+        <source>JT65: maximum decodes per period</source>
+        <translation>JT65: ถอดรหัสสูงสุดต่อคาบ</translation>
+    </message>
+    <message>
+        <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
+        <translation>JT65 หยุดหลังถอดรหัสได้จำนวนนี้ในหนึ่งคาบ (เหมือน «Max decoded signals» ของ MSHV): บนคอมพิวเตอร์ช้าตัวถอดรหัสเสร็จทันเวลา ทั้งหมด = ไม่จำกัด</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: line for periods without decodes</source>
+        <translation>Meteor scatter: บรรทัดสำหรับคาบที่ไม่มีการถอดรหัส</translation>
+    </message>
+    <message>
+        <source>In Band Activity a dashed line «no decodes» marks each receive period with nothing decoded (as MSHV). Not for transmit periods or periods excluded from receive</source>
+        <translation>ในกิจกรรมย่าน เส้นประ «ไม่มีการถอดรหัส» ทำเครื่องหมายคาบรับที่ไม่ถอดรหัสอะไร (เหมือน MSHV) ไม่ใช่คาบส่งหรือคาบที่ไม่รับ</translation>
+    </message>
+    <message>
+        <source>Warn when calling a station already worked (band and mode)</source>
+        <translation>เตือนเมื่อเรียกสถานีที่ติดต่อแล้ว (ย่านและโหมด)</translation>
+    </message>
+    <message>
+        <source>After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual</source>
+        <translation>หลังดับเบิลคลิกบรรทัดถอดรหัส แถบสถานะบอกว่าคอลล์นี้อยู่ในบันทึกบนย่านและโหมดนี้แล้วหรือไม่ เป็นแค่คำเตือน: การเรียกดำเนินตามปกติ</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>สำเนาบันทึกรายวัน (14 วันล่าสุด)</translation>
+    </message>
+    <message>
+        <source>Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)</source>
+        <translation>ทุกวัน และทุกชั่วโมง บันทึก ADIF และ wsjtx.log ถูกคัดลอกไปโฟลเดอร์ log-copies (วันละโฟลเดอร์ เก็บ 14 วันล่าสุด)</translation>
+    </message>
+    <message>
+        <source>Open the log copies folder</source>
+        <translation>เปิดโฟลเดอร์สำเนาบันทึก</translation>
+    </message>
+    <message>
+        <source>Open the crash reports folder</source>
+        <translation>เปิดโฟลเดอร์รายงานการแครช</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings to a file…</source>
+        <translation>ส่งออกการตั้งค่า NBMODES เป็นไฟล์…</translation>
+    </message>
+    <message>
+        <source>Writes all settings to an .ini file, without passwords and service keys</source>
+        <translation>เขียนการตั้งค่าทั้งหมดลงไฟล์ .ini ไม่มีรหัสผ่านและคีย์บริการ</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings from a file…</source>
+        <translation>นำเข้าการตั้งค่า NBMODES จากไฟล์…</translation>
+    </message>
+    <message>
+        <source>Reads a file made with «Export NBMODES settings»: the values apply at the next start</source>
+        <translation>อ่านไฟล์ที่สร้างด้วย «ส่งออกการตั้งค่า NBMODES»: ค่ามีผลเมื่อเริ่มครั้งถัดไป</translation>
+    </message>
+    <message>
+        <source>Warn if ALC stays over half scale</source>
+        <translation>เตือนถ้า ALC เกินครึ่งสเกล</translation>
+    </message>
+    <message>
+        <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
+        <translation>ระหว่าง TX ถ้า ALC ของวิทยุเกิน 50% นาน 3 วินาที แถบสถานะจะเตือนหนึ่งครั้งต่อการส่ง: ลด Vol TX (โหมดดิจิทัลไม่ควรใช้ ALC) ต้องอ่านกำลังและ SWR จาก CAT</translation>
+    </message>
+    <message>
+        <source>Warn if power drops under half</source>
+        <translation>เตือนถ้ากำลังตกต่ำกว่าครึ่ง</translation>
+    </message>
+    <message>
+        <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
+        <translation>ระหว่าง TX ถ้ากำลังที่อ่านจากวิทยุต่ำกว่าครึ่งของการส่งครั้งก่อนบนย่านนี้นาน 3 วินาที แถบสถานะจะเตือนหนึ่งครั้ง: ตรวจสายอากาศ แอมป์ และสาย</translation>
+    </message>
+    <message>
+        <source>Send 73 after RR73</source>
+        <translation>ส่ง 73 หลัง RR73</translation>
+    </message>
+    <message>
+        <source>On (usual): after my R+report and the DX&apos;s RR73, one 73 is sent. Off (as MSHV): the QSO is logged at the RR73 and the transmission stops without the 73. FT8, FT4, FT2 and Q65; not with special activities or Multi Answer</source>
+        <translation>เปิด (ปกติ): หลัง R+รายงานของฉันและ RR73 ของ DX ส่ง 73 หนึ่งครั้ง ปิด (เหมือน MSHV): บันทึก QSO ที่ RR73 และการส่งหยุดโดยไม่ส่ง 73 FT8, FT4, FT2 และ Q65; ไม่ใช้กับกิจกรรมพิเศษหรือ Multi Answer</translation>
+    </message>
+    <message>
+        <source>NBMODES closed by a crash last time: report saved (File › Log › Open the crash reports folder)</source>
+        <translation>ครั้งก่อน NBMODES ปิดเพราะแครช: บันทึกรายงานแล้ว (ไฟล์ › บันทึก › เปิดโฟลเดอร์รายงานการแครช)</translation>
+    </message>
+    <message>
+        <source>no decodes</source>
+        <translation>ไม่มีการถอดรหัส</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings</source>
+        <translation>ส่งออกการตั้งค่า NBMODES</translation>
+    </message>
+    <message>
+        <source>Settings (*.ini)</source>
+        <translation>การตั้งค่า (*.ini)</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>เขียน %1 ไม่ได้</translation>
+    </message>
+    <message>
+        <source>Settings exported: %1 values (passwords and keys left out)</source>
+        <translation>ส่งออกการตั้งค่า: %1 ค่า (ไม่รวมรหัสผ่านและคีย์)</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings</source>
+        <translation>นำเข้าการตั้งค่า NBMODES</translation>
+    </message>
+    <message>
+        <source>No settings found in %1</source>
+        <translation>ไม่พบการตั้งค่าใน %1</translation>
+    </message>
+    <message>
+        <source>Close and restart NBMODES to apply the settings.</source>
+        <translation>ปิดแล้วเริ่ม NBMODES ใหม่เพื่อใช้การตั้งค่า</translation>
+    </message>
+    <message>
+        <source>The spectrum and the decoding will start from %1 Hz (WideGraph/StartFreq in the file): change it with «Start» in the Spectrum window.</source>
+        <translation>สเปกตรัมและการถอดรหัสจะเริ่มจาก %1 Hz (WideGraph/StartFreq ในไฟล์): เปลี่ยนด้วย «Start» ในหน้าต่างสเปกตรัม</translation>
+    </message>
+    <message>
+        <source>ALC at %1%: lower Vol TX</source>
+        <translation>ALC ที่ %1%: ลด Vol TX</translation>
+    </message>
+    <message>
+        <source>Power %1 W, under half of the last transmission (%2 W): check antenna and cables</source>
+        <translation>กำลัง %1 W ต่ำกว่าครึ่งของการส่งครั้งก่อน (%2 W): ตรวจสายอากาศและสาย</translation>
+    </message>
+    <message>
+        <source>%1 is already in the log on %2 %3</source>
+        <translation>%1 อยู่ในบันทึกแล้วเมื่อ %2 %3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is used only for PTT</source>
+        <translation>สปลิตอิสระ: ใช้วิทยุเฉพาะ PTT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>The program sends no TX frequency to the rig: choose Settings › Radio › Rig “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”, and tune the rig by hand. The frequency shown and logged is the one of the pair, e.g. QO-100: RX 10489.540, TX 2400.040 MHz (rig at 432.040 MHz with a 1968 MHz up-converter).</source>
+        <translation>โปรแกรมไม่ส่งความถี่ TX ไปวิทยุ: เลือก การตั้งค่า › วิทยุ › วิทยุ «ไม่มี» พร้อม PTT DTR หรือ RTS บนพอร์ต COM ของวิทยุ (หรือ VOX), การทำงานแบบสปลิต «ไม่มี» และจูนวิทยุด้วยมือ ความถี่ที่แสดงและบันทึกคือของคู่ เช่น QO-100: RX 10489.540, TX 2400.040 MHz (วิทยุที่ 432.040 MHz กับ up-converter 1968 MHz)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is only the PTT. Settings › Radio: Rig “None” and PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”. The program sends no TX frequency: tune the rig by hand so that it transmits on the uplink %1 MHz at the dial (rig dial = uplink minus the up-converter oscillator, e.g. 2400.040 − 1968 = 432.040 MHz). The frequency shown is the downlink: “OK and go to RX frequency” puts it on %2 MHz. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; transmission is refused only if the uplink falls outside the transponder.</source>
+        <translation>สปลิตอิสระ: วิทยุเป็น PTT เท่านั้น การตั้งค่า › วิทยุ: วิทยุ «ไม่มี» และ PTT DTR หรือ RTS บนพอร์ต COM ของวิทยุ (หรือ VOX), การทำงานแบบสปลิต «ไม่มี» โปรแกรมไม่ส่งความถี่ TX: จูนวิทยุด้วยมือให้ส่งบน uplink %1 MHz ที่หน้าปัด (หน้าปัดวิทยุ = uplink ลบออสซิลเลเตอร์ up-converter เช่น 2400.040 − 1968 = 432.040 MHz) ความถี่ที่แสดงคือ downlink: “OK แล้วไปความถี่ RX” ตั้งที่ %2 MHz QSO บันทึกที่ uplink (FREQ/BAND) โดยมี downlink ใน FREQ_RX/BAND_RX; จะปฏิเสธการส่งเฉพาะเมื่อ uplink อยู่นอก transponder</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="230"/>
+        <source>Callsign sub-profiles</source>
+        <translation>โปรไฟล์ย่อยของคอลล์</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="230"/>
+        <source>Configurations (radio, audio, everything)</source>
+        <translation>การกำหนดค่า (วิทยุ เสียง ทุกอย่าง)</translation>
+    </message>
+    <message>
+        <source>Hold Tx Freq  %1 Hz</source>
+        <translation>ตรึงความถี่ Tx  %1 Hz</translation>
+    </message>
+    <message>
+        <source>ALC at work: Vol TX lowered to %1 dB</source>
+        <translation>ALC ทำงาน: ลด Vol TX เป็น %1 dB</translation>
+    </message>
+    <message>
+        <source>ALC still at work with Vol TX 6 dB lower: reduce the drive or the power on the radio</source>
+        <translation>ALC ยังทำงานแม้ลด Vol TX 6 dB: ลด drive หรือกำลังบนวิทยุ</translation>
+    </message>
+    <message>
+        <source>Log QSO: first confirm or cancel the open Log QSO window of %1</source>
+        <translation>บันทึก QSO: ยืนยันหรือยกเลิกหน้าต่าง Log QSO ที่เปิดอยู่ของ %1 ก่อน</translation>
+    </message>
+    <message>
+        <source>Log QSO: this QSO is already being logged</source>
+        <translation>บันทึก QSO: กำลังบันทึก QSO นี้อยู่แล้ว</translation>
+    </message>
+    <message>
+        <source>Log QSO: the confirmed QSO with %1 is already in the log. Press again to log it anyway</source>
+        <translation>บันทึก QSO: QSO ที่ยืนยันกับ %1 อยู่ในบันทึกแล้ว กดอีกครั้งเพื่อบันทึกอยู่ดี</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 is empty.</source>
+        <translation>Tx%1 ว่าง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 «%2» comes from your macros and is out of format: it is sent as free text and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 «%2» มาจากแมโครของคุณและผิดรูปแบบ: ส่งเป็นข้อความอิสระและ Auto Seq ไม่รู้จัก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 «%2» comes from your macros and is out of format: as free text only «%3» is sent and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 «%2» มาจากแมโครของคุณและผิดรูปแบบ: ส่งเป็นข้อความอิสระเฉพาะ «%3» และ Auto Seq ไม่รู้จัก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 «%2» comes from your macros and is not the kind of message this line needs: Auto Seq does not recognize it here.</source>
+        <translation>Tx%1 «%2» มาจากแมโครของคุณและไม่ใช่ชนิดข้อความที่บรรทัดนี้ต้องการ: Auto Seq ไม่รู้จักที่นี่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Message out of format</source>
+        <translation>ข้อความผิดรูปแบบ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Settings › Macro shows how to fix the macro.</source>
+        <translation>การตั้งค่า › แมโคร แสดงวิธีแก้แมโคร</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 from your macros is out of format: the standard message «%2» was sent (press Enable Tx to confirm yours)</source>
+        <translation>Tx%1 จากแมโครของคุณผิดรูปแบบ: ส่งข้อความมาตรฐาน «%2» (กด «เปิดใช้ TX» เพื่อยืนยันของคุณ)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>north</source>
+        <translation>เหนือ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>east</source>
+        <translation>ตะวันออก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>south</source>
+        <translation>ใต้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>west</source>
+        <translation>ตะวันตก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Rotator: HOT %1 %2° (direct %3°, %4 side; the DX points to HOT %5)</source>
+        <translation>โรเตเตอร์: HOT %1 %2° (ตรง %3°, ด้าน %4; DX หันไป HOT %5)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Meteor scatter HOT A/B for the rotator…</source>
+        <translation>Meteor scatter HOT A/B สำหรับโรเตเตอร์…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>In MSK144, FSK441, JT6M, JTMS and ISCAT send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>ใน MSK144, FSK441, JT6M, JTMS และ ISCAT ส่งโรเตเตอร์ไป HOT A หรือ HOT B แทนทิศตรง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Meteor scatter HOT A/B</source>
+        <translation>Meteor scatter HOT A/B</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>ส่งโรเตเตอร์ไป HOT A หรือ HOT B แทนทิศตรง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Only in MSK144, FSK441, JT6M, JTMS and ISCAT; other modes and aircraft scatter use the direct bearing.</source>
+        <translation>เฉพาะใน MSK144, FSK441, JT6M, JTMS และ ISCAT; โหมดอื่นและ aircraft scatter ใช้ทิศตรง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Automatic (best side for sporadic meteors now)</source>
+        <translation>อัตโนมัติ (ด้านที่ดีที่สุดสำหรับ sporadic meteors ตอนนี้)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>HOT A (left of the path)</source>
+        <translation>HOT A (ซ้ายของเส้นทาง)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>HOT B (right of the path)</source>
+        <translation>HOT B (ขวาของเส้นทาง)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Hot spot</source>
+        <translation>จุดร้อน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>AMS Bulletin 203 table (as WSJT-X)</source>
+        <translation>ตาราง AMS Bulletin 203 (เหมือน WSJT-X)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Geometric: distance from the path line</source>
+        <translation>เรขาคณิต: ระยะจากเส้นทาง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Distance of the hot spots from the middle of the path, at right angles (W8WN: 50–150 km)</source>
+        <translation>ระยะของจุดร้อนจากกลางเส้นทาง ตั้งฉาก (W8WN: 50–150 km)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Mean height of the meteor trails (E layer): it changes only the elevation shown, not the azimuth</source>
+        <translation>ความสูงเฉลี่ยของรอยดาวตก (ชั้น E): เปลี่ยนเฉพาะมุมเงยที่แสดง ไม่เปลี่ยน azimuth</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Method</source>
+        <translation>วิธี</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Distance from the path</source>
+        <translation>ระยะจากเส้นทาง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Trail height</source>
+        <translation>ความสูงรอย</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Table: AMS Bulletin 203 (W8WN page). Side by local time: OZ1RH. To look at the same point your correspondent uses the other letter: your A is their B.</source>
+        <translation>ตาราง: AMS Bulletin 203 (หน้า W8WN) ด้านตามเวลาท้องถิ่น: OZ1RH หากจะมองจุดเดียวกัน คู่สถานีใช้อีกตัวอักษร: A ของคุณคือ B ของเขา</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Enter the DX call and locator to see the azimuth.</source>
+        <translation>ใส่คอลล์ DX และโลเคเตอร์เพื่อดู azimuth</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>%1 %2: %3 km, direct %4°
+HOT A %5° · HOT B %6° · offset %7° · elevation %8°
+Best now for sporadic meteors: %9 side = HOT %10. Sent to the rotator: %11°.</source>
+        <translation>%1 %2: %3 km, ตรง %4°
+HOT A %5° · HOT B %6° · offset %7° · มุมเงย %8°
+ดีที่สุดตอนนี้สำหรับ sporadic meteors: ด้าน %9 = HOT %10 ส่งไปโรเตเตอร์: %11°</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Side fixed at the start of the sked: HOT %1 until the DX changes.</source>
+        <translation>ด้านตรึงตอนเริ่มนัดหมาย: HOT %1 จนกว่า DX จะเปลี่ยน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>outside the antenna lobe (antenna %1°)</source>
+        <translation>นอกบีมสายอากาศ (สายอากาศ %1°)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Valid for the rotator driven by NBMODES (Tools › Rotator: rotctld or PstRotator UDP, also towards YA-ROT). YA-ROT 1.0.4 reads the HOT azimuth from nbmodes_status.txt; older versions get only the locator and compute HOT by themselves.</source>
+        <translation>ใช้กับโรเตเตอร์ที่ NBMODES ควบคุม (เครื่องมือ › โรเตเตอร์: rotctld หรือ PstRotator UDP รวมไป YA-ROT) YA-ROT 1.0.4 อ่าน azimuth ของ HOT จาก nbmodes_status.txt; รุ่นเก่าได้เฉพาะโลเคเตอร์และคำนวณ HOT เอง</translation>
+    </message>
+    <message>
+        <source>%1 is in %2: the radio does not move in Fox/Hound mode</source>
+        <translation>%1 อยู่ใน %2: วิทยุไม่ขยับในโหมด Fox/Hound</translation>
+    </message>
+    <message>
+        <source>%1 is in %2: only the frequency was set</source>
+        <translation>%1 อยู่ใน %2: ตั้งเฉพาะความถี่</translation>
+    </message>
+    <message>
+        <source>Commands</source>
+        <translation>คำสั่ง</translation>
+    </message>
+    <message>
+        <source>Tx ← Rx</source>
+        <translation>Tx ← Rx</translation>
+    </message>
+    <message>
+        <source>Rx ← Tx</source>
+        <translation>Rx ← Tx</translation>
+    </message>
+    <message>
+        <source>Generate messages</source>
+        <translation>สร้างข้อความ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio is not connected (NBMODES is reconnecting): %1 is selected and the radio will be moved there as soon as it answers.</source>
+        <translation>วิทยุไม่ได้เชื่อมต่อ (NBMODES กำลังเชื่อมใหม่): เลือก %1 แล้ว จะย้ายวิทยุไปทันทีที่ตอบ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio does not answer (its port is blocked): %1 is selected and the radio will be moved there as soon as it answers.</source>
+        <translation>วิทยุไม่ตอบ (พอร์ตติดขัด): เลือก %1 แล้ว จะย้ายวิทยุไปทันทีที่ตอบ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio does not answer: the connection has been blocked inside the driver of its port for %1 s, so band and frequency changes cannot reach it. Unplug the radio&apos;s USB cable for a few seconds (or switch the radio off and on): NBMODES reconnects by itself.</source>
+        <translation>วิทยุไม่ตอบ: การเชื่อมต่อติดอยู่ในไดรเวอร์ของพอร์ตมา %1 วิ การเปลี่ยนย่านและความถี่จึงไปไม่ถึง ถอดสาย USB ของวิทยุสักครู่ (หรือปิดเปิดวิทยุ): NBMODES เชื่อมใหม่เอง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio answers again.</source>
+        <translation>วิทยุตอบอีกครั้งแล้ว</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Transmission has been stopped: check that the radio is back in receive, then press Enable Tx when it answers.</source>
+        <translation>หยุดการส่งแล้ว: ตรวจว่าวิทยุกลับมาเป็นรับ แล้วกด «เปิดใช้ TX» เมื่อวิทยุตอบ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Transmission stopped: no output sound card is chosen. Choose it in Settings › Audio, then press Enable Tx.</source>
+        <translation>หยุดการส่ง: ไม่ได้เลือกการ์ดเสียงเอาต์พุต เลือกใน การตั้งค่า › เสียง แล้วกด «เปิดใช้ TX»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Transmission stopped: the output sound card &quot;%1&quot; is not there. Connect it again, then press Enable Tx.</source>
+        <translation>หยุดการส่ง: ไม่มีการ์ดเสียงเอาต์พุต &quot;%1&quot; ต่ออีกครั้ง แล้วกด «เปิดใช้ TX»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>TX not started: the radio does not answer.</source>
+        <translation>TX ไม่เริ่ม: วิทยุไม่ตอบ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;. Its ADIF line is in the verbose log, to add it by hand.</source>
+        <translation>QSO กับ %1 ไม่อยู่ในบันทึก: เขียนไป &quot;%2&quot; ไม่ได้ บรรทัด ADIF อยู่ใน verbose log ให้เพิ่มด้วยมือ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>The output sound card stopped during the transmission: transmission stopped. Check its cable, then press Enable Tx.</source>
+        <translation>การ์ดเสียงเอาต์พุตหยุดระหว่างส่ง: หยุดการส่ง ตรวจสาย แล้วกด «เปิดใช้ TX»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>พอร์ตวิทยุ %1 หายไป (ถอดสาย USB หรือปิดวิทยุ?) NBMODES ตรวจทุก 5 วิ และเชื่อมใหม่เองเมื่อพอร์ตกลับมา; การส่งปิดจนกว่าคุณเปิดใหม่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>พอร์ตวิทยุ %1 หายไป</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>พอร์ตวิทยุ %1 กลับมาแล้ว: กำลังเชื่อมใหม่ การส่งปิดจนกว่าคุณเปิดใหม่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>band changed on the radio</source>
+        <translation>เปลี่ยนย่านบนวิทยุ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>วิทยุย้ายจาก %1 ไป %2: หยุดการส่ง Multi Answer และ Hunt ล้างคอลล์ของย่านเก่า เปิดใหม่บนย่านใหม่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TCI connection lost</source>
+        <translation>การเชื่อมต่อ TCI ขาด</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Another NBMODES is already controlling the radio «%1» (%2). This copy starts without CAT for this session: it only receives the audio, does not control the radio and does not transmit. Your settings are not changed: to control the radio from here, close the other NBMODES and restart this one.</source>
+        <translation>NBMODES อีกตัวควบคุมวิทยุ «%1» (%2) อยู่แล้ว สำเนานี้เริ่มโดยไม่มี CAT ในเซสชันนี้: รับแต่เสียง ไม่ควบคุมวิทยุและไม่ส่ง การตั้งค่าของคุณไม่เปลี่ยน: หากต้องการควบคุมวิทยุจากที่นี่ ให้ปิด NBMODES ตัวอื่นแล้วรีสตาร์ทตัวนี้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>With the audio via TCI this copy receives no audio either.</source>
+        <translation>เมื่อเสียงผ่าน TCI สำเนานี้ก็ไม่ได้รับเสียงด้วย</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Radio already in use</source>
+        <translation>วิทยุถูกใช้งานอยู่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>blocked: the radio is controlled by another NBMODES (listen only)</source>
+        <translation>บล็อก: วิทยุถูก NBMODES อื่นควบคุม (ฟังอย่างเดียว)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Listen only: the radio is controlled by another NBMODES, no transmission.</source>
+        <translation>ฟังอย่างเดียว: วิทยุถูก NBMODES อื่นควบคุม ไม่มีการส่ง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>This NBMODES controls the radio again.</source>
+        <translation>NBMODES นี้ควบคุมวิทยุอีกครั้ง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The SDR program (ExpertSDR, Thetis...) stopped answering with the TCI connection still open.</source>
+        <translation>โปรแกรม SDR (ExpertSDR, Thetis...) หยุดตอบโดยที่การเชื่อมต่อ TCI ยังเปิดอยู่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The SDR program (ExpertSDR, Thetis...) closed the TCI connection.</source>
+        <translation>โปรแกรม SDR (ExpertSDR, Thetis...) ปิดการเชื่อมต่อ TCI</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>NBMODES reconnects by itself every 5 s; nothing is transmitted until the connection is back.</source>
+        <translation>NBMODES เชื่อมใหม่เองทุก 5 วิ; ไม่ส่งอะไรจนกว่าการเชื่อมต่อจะกลับมา</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TCI: connected again to the SDR program after %1 s.</source>
+        <translation>TCI: เชื่อมต่อโปรแกรม SDR อีกครั้งหลัง %1 วิ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TCI: no connection with the SDR program for %1 s. NBMODES reconnects by itself every 5 s; no transmission until it is back.</source>
+        <translation>TCI: ไม่มีการเชื่อมต่อกับโปรแกรม SDR มา %1 วิ NBMODES เชื่อมใหม่เองทุก 5 วิ; ไม่ส่งจนกว่าจะกลับมา</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TX not started: the band you chose has not reached the radio yet. Wait for the radio to answer, or choose the band again.</source>
+        <translation>TX ไม่เริ่ม: ย่านที่คุณเลือกยังไปไม่ถึงวิทยุ รอวิทยุตอบ หรือเลือกย่านอีกครั้ง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Details</source>
+        <translation>รายละเอียด</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hamlib gave no further details.</source>
+        <translation>Hamlib ไม่ให้รายละเอียดเพิ่ม</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Last messages from Hamlib (also in the verbose log):</source>
+        <translation>ข้อความล่าสุดจาก Hamlib (อยู่ใน verbose log ด้วย):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>farthest first</source>
+        <translation>ไกลสุดก่อน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>latest first</source>
+        <translation>ล่าสุดก่อน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>No recent data: PSK Reporter last answered at %1 UTC.</source>
+        <translation>ไม่มีข้อมูลล่าสุด: PSK Reporter ตอบครั้งสุดท้าย %1 UTC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Who receives me</source>
+        <translation>ใครรับฉันได้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Order: latest first or farthest first (click to change)</source>
+        <translation>ลำดับ: ล่าสุดก่อนหรือไกลสุดก่อน (คลิกเพื่อเปลี่ยน)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Open the full list in a separate window</source>
+        <translation>เปิดรายการเต็มในหน้าต่างแยก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Who receives me · %1</source>
+        <translation>ใครรับฉันได้ · %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
+Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+        <translation>สถานีที่รับคุณได้บน %1 ใน %2 นาทีล่าสุด ตาม PSK Reporter (อัปเดต %3 UTC)
+คอลล์ SNR เป็น dB ระยะหรือประเทศ กี่นาทีก่อน ⧉ เปิดรายการเต็ม</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>
+        <translation>ไม่อ่าน PSK Reporter: ขีดเส้นใต้สีเหลือง «ได้ยินฉัน» ปิด</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>No PSK Reporter data in test mode.</source>
+        <translation>ไม่มีข้อมูล PSK Reporter ในโหมดทดสอบ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Waiting for PSK Reporter (read every 10 minutes)…</source>
+        <translation>กำลังรอ PSK Reporter (อ่านทุก 10 นาที)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>No station has received you yet on %1 in the last %2 minutes.</source>
+        <translation>ยังไม่มีสถานีรับคุณบน %1 ใน %2 นาทีล่าสุด</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Stations receiving me (PSK Reporter)</source>
+        <translation>สถานีที่รับฉันได้ (PSK Reporter)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Stations receiving me (PSK Reporter)…</source>
+        <translation>สถานีที่รับฉันได้ (PSK Reporter)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
+        <translation>ทุกสถานีที่รับคุณใน 30 นาทีล่าสุด: คอลล์ ย่าน dB ระยะ ประเทศ กี่นาทีก่อน อ่าน PSK Reporter</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Band</source>
+        <translation>ย่าน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Minutes ago</source>
+        <translation>นาทีก่อน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>No station has received you in the last %1 minutes.</source>
+        <translation>ไม่มีสถานีรับคุณใน %1 นาทีล่าสุด</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>%n station(s) in the last 30 minutes · updated %1 UTC</source>
+        <translation>
+            <numerusform>%n สถานีใน 30 นาทีล่าสุด · อัปเดต %1 UTC</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>The yellow underline «has copied me» is off: the list is read from PSK Reporter only while this window is open, every 5 minutes.</source>
+        <translation>ขีดเส้นใต้สีเหลือง «ได้ยินฉัน» ปิด: อ่านรายการจาก PSK Reporter เฉพาะขณะหน้าต่างนี้เปิด ทุก 5 นาที</translation>
+    </message>
+    <message>
+        <source>Directed CQ</source>
+        <translation>CQ แบบระบุเป้าหมาย</translation>
+    </message>
+    <message>
+        <source>Directed CQ in FT8 and FT4 (CQ DX, CQ NA, CQ POTA...): it goes into Tx6</source>
+        <translation>CQ แบบระบุเป้าหมายใน FT8 และ FT4 (CQ DX, CQ NA, CQ POTA...): ใส่ใน Tx6</translation>
+    </message>
+    <message>
+        <source>Multi Answer card</source>
+        <translation>การ์ด Multi Answer</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card in every view. Hiding it does not turn Multi Answer off: when it is on, the green «MA on» pill appears at the top</source>
+        <translation>แสดงหรือซ่อนการ์ด Multi Answer ในทุกมุมมอง การซ่อนไม่ได้ปิด Multi Answer: เมื่อเปิดอยู่ ปุ่มสีเขียว «MA on» จะปรากฏด้านบน</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>แสดง</translation>
+    </message>
+    <message>
+        <source>Untick to hide the Multi Answer card: Multi Answer stays on or off as it is. To show the card again: View › Multi Answer card, or the green «MA on» pill at the top</source>
+        <translation>เอาติ๊กออกเพื่อซ่อนการ์ด Multi Answer: Multi Answer ยังเปิดหรือปิดตามเดิม แสดงการ์ดอีก: มุมมอง › การ์ด Multi Answer หรือปุ่มสีเขียว «MA on» ด้านบน</translation>
+    </message>
+    <message>
+        <source>MA on</source>
+        <translation>MA on</translation>
+    </message>
+    <message>
+        <source>Multi Answer is on and its card is hidden. Click to show the card again</source>
+        <translation>Multi Answer เปิดและการ์ดซ่อนอยู่ คลิกเพื่อแสดงการ์ดอีก</translation>
+    </message>
+    <message>
+        <source>ADIF of another program…</source>
+        <translation>ADIF ของโปรแกรมอื่น…</translation>
+    </message>
+    <message>
+        <source>ADIF of another program</source>
+        <translation>ADIF ของโปรแกรมอื่น</translation>
+    </message>
+    <message>
+        <source>%1 is no longer there. The QSOs already read still count.</source>
+        <translation>%1 ไม่อยู่แล้ว QSO ที่อ่านแล้วยังนับ</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read. NBMODES goes on with its own log and tries again by itself.</source>
+        <translation>อ่าน %1 ไม่ได้ NBMODES ใช้บันทึกของตัวเองต่อและลองใหม่เอง</translation>
+    </message>
+    <message>
+        <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
+        <translation>%1 ไม่มีบันทึกที่อ่านได้ NBMODES ใช้ของตัวเองต่อ</translation>
+    </message>
+    <message>
+        <source>Use the ADIF of another program without copying it…</source>
+        <translation>ใช้ ADIF ของโปรแกรมอื่นโดยไม่คัดลอก…</translation>
+    </message>
+    <message>
+        <source>WSJT-X, JTDX, MSHV or your station log: the file is only read</source>
+        <translation>WSJT-X, JTDX, MSHV หรือบันทึกสถานีของคุณ: อ่านไฟล์เท่านั้น</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v526.cpp" line="1"/>
+        <source>rigctld server: the new port takes effect at the next start</source>
+        <translation>เซิร์ฟเวอร์ rigctld: พอร์ตใหม่มีผลเมื่อเริ่มครั้งถัดไป</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v526.cpp" line="1"/>
+        <source>Now %1, set in Settings › Radio (off on bands with a transverter)</source>
+        <translation>ตอนนี้ %1 ตั้งใน การตั้งค่า › วิทยุ (ปิดบนย่านที่ใช้ transverter)</translation>
+    </message>
+    <message>
+        <source>Always</source>
+        <translation>เสมอ</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>ไม่เคย</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Double click a decode to turn the antenna to its azimuth. Opens Settings › Extras › Rotator.</source>
+        <translation>ดับเบิลคลิกการถอดรหัสเพื่อหมุนสายอากาศไป azimuth ของเขา เปิด การตั้งค่า › เพิ่มเติม › โรเตเตอร์</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>The rotator (protocol, address, port, HOT A/B) is set in Settings › Extras › Rotator.</source>
+        <translation>ตั้งโรเตเตอร์ (โปรโตคอล ที่อยู่ พอร์ต HOT A/B) ใน การตั้งค่า › เพิ่มเติม › โรเตเตอร์</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Rotator settings…</source>
+        <translation>การตั้งค่าโรเตเตอร์…</translation>
+    </message>
+    <message>
+        <source>DXpedition (Fox/Hound)</source>
+        <translation>DXpedition (Fox/Hound)</translation>
+    </message>
+    <message>
+        <source>Off (normal FT8)</source>
+        <translation>ปิด (FT8 ปกติ)</translation>
+    </message>
+    <message>
+        <source>Normal FT8: no Fox and no Hound</source>
+        <translation>FT8 ปกติ: ไม่มี Fox และ Hound</translation>
+    </message>
+    <message>
+        <source>I call a DXpedition that uses Fox mode</source>
+        <translation>ฉันเรียก DXpedition ที่ใช้โหมด Fox</translation>
+    </message>
+    <message>
+        <source>I call a DXpedition that uses the SuperFox waveform</source>
+        <translation>ฉันเรียก DXpedition ที่ใช้รูปคลื่น SuperFox</translation>
+    </message>
+    <message>
+        <source>I am the DXpedition: I answer several Hounds at once</source>
+        <translation>ฉันคือ DXpedition: ตอบ Hound หลายรายพร้อมกัน</translation>
+    </message>
+    <message>
+        <source>I am the DXpedition and transmit the SuperFox waveform</source>
+        <translation>ฉันคือ DXpedition และส่งรูปคลื่น SuperFox</translation>
+    </message>
+    <message>
+        <source>Only in FT8 (switches to FT8). Turns Enable Tx off.</source>
+        <translation>เฉพาะใน FT8 (สลับเป็น FT8) ปิด «เปิดใช้ TX»</translation>
+    </message>
+    <message>
+        <source>Fox and Hound: what is on now; click to choose</source>
+        <translation>Fox และ Hound: อะไรเปิดอยู่; คลิกเพื่อเลือก</translation>
+    </message>
+    <message>
+        <source>Fox and Hound cannot be changed while transmitting. Stop the transmission first.</source>
+        <translation>เปลี่ยน Fox และ Hound ขณะส่งไม่ได้ หยุดการส่งก่อน</translation>
+    </message>
+    <message>
+        <source>Enable Tx is on or a QSO is in progress.</source>
+        <translation>«เปิดใช้ TX» เปิดอยู่หรือมี QSO กำลังดำเนิน</translation>
+    </message>
+    <message>
+        <source>A QSO with %1 is in progress.</source>
+        <translation>QSO กับ %1 กำลังดำเนิน</translation>
+    </message>
+    <message>
+        <source>Fox is the DXpedition station: you answer several Hounds at once, away from the normal FT8 frequency. Use it only if you are the DXpedition.</source>
+        <translation>Fox คือสถานี DXpedition: ตอบ Hound หลายรายพร้อมกัน ห่างจากความถี่ FT8 ปกติ ใช้เฉพาะเมื่อคุณคือ DXpedition</translation>
+    </message>
+    <message>
+        <source>SuperFox is the DXpedition station with the SuperFox waveform: Hounds must use SuperHound. Use it only if you are the DXpedition, away from the normal FT8 frequency.</source>
+        <translation>SuperFox คือสถานี DXpedition ด้วยรูปคลื่น SuperFox: Hound ต้องใช้ SuperHound ใช้เฉพาะเมื่อคุณคือ DXpedition ห่างจากความถี่ FT8 ปกติ</translation>
+    </message>
+    <message>
+        <source>No verification key (OTP) is set in the settings: Hounds cannot verify your signal.</source>
+        <translation>ไม่ได้ตั้งคีย์ตรวจสอบ (OTP) ในการตั้งค่า: Hound ตรวจสอบสัญญาณของคุณไม่ได้</translation>
+    </message>
+    <message>
+        <source>Enable Tx will be turned off. Continue?</source>
+        <translation>«เปิดใช้ TX» จะถูกปิด ดำเนินต่อไหม?</translation>
+    </message>
+    <message>
+        <source>Fox and Hound off. Enable Tx is off.</source>
+        <translation>ปิด Fox และ Hound «เปิดใช้ TX» ปิด</translation>
+    </message>
+    <message>
+        <source>%1 is only for FT8: off in %2. Enable Tx is off.</source>
+        <translation>%1 ใช้เฉพาะ FT8: ปิดใน %2 «เปิดใช้ TX» ปิด</translation>
+    </message>
+    <message>
+        <source>%1 on. Enable Tx is off.</source>
+        <translation>เปิด %1 «เปิดใช้ TX» ปิด</translation>
+    </message>
+    <message>
+        <source>Multi Answer does not work with Fox or SuperFox: it comes back on with normal FT8.</source>
+        <translation>Multi Answer ใช้กับ Fox หรือ SuperFox ไม่ได้: กลับมาเปิดเมื่อ FT8 ปกติ</translation>
+    </message>
+    <message>
+        <source>Multi Answer off while Fox is on: it comes back on with normal FT8.</source>
+        <translation>Multi Answer ปิดขณะ Fox เปิด: กลับมาเปิดเมื่อ FT8 ปกติ</translation>
+    </message>
+    <message>
+        <source>Multi Answer back on (Fox off). Enable Tx is off.</source>
+        <translation>Multi Answer กลับมาเปิด (Fox ปิด) «เปิดใช้ TX» ปิด</translation>
+    </message>
+    <message>
+        <source>Active, not shown here: %1</source>
+        <translation>ทำงานอยู่ แต่ไม่แสดงที่นี่: %1</translation>
+    </message>
+    <message>
+        <source>F Tol %1</source>
+        <translation>F Tol %1</translation>
+    </message>
+    <message>
+        <source>T/R %1 s</source>
+        <translation>T/R %1 วิ</translation>
+    </message>
+    <message>
+        <source>Submode %1</source>
+        <translation>Submode %1</translation>
+    </message>
+    <message>
+        <source>These commands of the normal view are hidden in this view but still work with these values. Change them in the normal or MSHV view. Click to hide this note.</source>
+        <translation>คำสั่งของมุมมองปกติเหล่านี้ซ่อนในมุมมองนี้แต่ยังทำงานด้วยค่าเหล่านี้ เปลี่ยนในมุมมองปกติหรือ MSHV คลิกเพื่อซ่อนหมายเหตุนี้</translation>
+    </message>
+    <message>
+        <source>Multi Answer will be turned off while Fox is on; it comes back on with normal FT8.</source>
+        <translation>Multi Answer จะถูกปิดขณะ Fox เปิด; กลับมาเปิดเมื่อ FT8 ปกติ</translation>
+    </message>
+    <message>
+        <source>Disk almost full (%1 MB free): %2 saved WAV files older than one day were deleted (%3 MB). The WAV files of the last day are kept.</source>
+        <translation>ดิสก์เกือบเต็ม (เหลือ %1 MB): ลบไฟล์ WAV ที่บันทึกเก่ากว่าหนึ่งวัน %2 ไฟล์ (%3 MB) เก็บ WAV ของวันล่าสุดไว้</translation>
+    </message>
+    <message>
+        <source>Disk almost full (%1 MB free). There are no saved WAV files older than one day to delete: free some space on the disk.</source>
+        <translation>ดิสก์เกือบเต็ม (เหลือ %1 MB) ไม่มีไฟล์ WAV ที่บันทึกเก่ากว่าหนึ่งวันให้ลบ: ล้างพื้นที่บนดิสก์</translation>
+    </message>
+    <message>
+        <source>Transmission stopped</source>
+        <translation>หยุดการส่งแล้ว</translation>
+    </message>
+    <message>
+        <source>NBMODES did not respond for more than 15 s during the transmission: PTT and audio were released and Enable TX was switched off. Check the radio, then enable TX again by hand.</source>
+        <translation>NBMODES ไม่ตอบสนองเกิน 15 วิ ระหว่างส่ง: ปล่อย PTT และเสียง และปิด «เปิดใช้ TX» ตรวจวิทยุ แล้วเปิดใช้ TX อีกครั้งด้วยมือ</translation>
+    </message>
+    <message>
+        <source>Show the Mode and Band rows</source>
+        <translation>แสดงแถวโหมดและย่าน</translation>
+    </message>
+    <message>
+        <source>ZAP carriers (MSK144)</source>
+        <translation>ZAP carrier (MSK144)</translation>
+    </message>
+    <message>
+        <source>Fixed carriers (birdies, spurs) inside the audio band are found from the average spectrum and removed with narrow notches before the decoder (MSK144).</source>
+        <translation>carrier คงที่ (birdie, spur) ในแถบเสียงหาจากสเปกตรัมเฉลี่ยและลบด้วย notch แคบก่อนตัวถอดรหัส (MSK144)</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings (MSK144)</source>
+        <translation>NB2 ที่ไม่แตะ ping (MSK144)</translation>
+    </message>
+    <message>
+        <source>Only short impulses (up to about 8 ms) far above the noise are blanked; a longer rise like a ping is left untouched (MSK144).</source>
+        <translation>ลบเฉพาะพัลส์สั้น (สูงสุดประมาณ 8 ms) ที่สูงกว่าสัญญาณรบกวนมาก การเพิ่มขึ้นที่ยาวกว่าเช่น ping ไม่ถูกแตะ (MSK144)</translation>
+    </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: ตัวถอดรหัสที่ 2 (N)</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), optional, off by default</source>
+        <translation>ตัวถอดรหัส FSK441 ที่สอง (N) ไม่บังคับ ปิดตามค่าเริ่มต้น</translation>
+    </message>
+    <message>
+        <source>No clicks (FSK441)</source>
+        <translation>ไม่เอา click (FSK441)</translation>
+    </message>
+    <message>
+        <source>FSK441: pings shorter than about 25 ms with the same energy over the whole band and without the 4 FSK441 tones (wideband clicks, e.g. a thermostat) are discarded before decoding, in MSHV and in «N». A click with the mouse always decodes. Each one is written in the verbose log as IMPULSO SCARTATO</source>
+        <translation>FSK441: ping สั้นกว่าประมาณ 25 ms ที่พลังงานเท่ากันทั้งแถบและไม่มีโทน FSK441 4 โทน (click แถบกว้าง เช่น เทอร์โมสตัต) ถูกทิ้งก่อนถอดรหัส ใน MSHV และ «N» การคลิกเมาส์ถอดรหัสเสมอ แต่ละอันเขียนใน verbose log ว่า IMPULSO SCARTATO</translation>
+    </message>
+    <message>
+        <source>The a-priori filter; statistics and held lines are in Tools › A-priori benchmark</source>
+        <translation>ตัวกรอง a priori; สถิติและบรรทัดที่พักไว้อยู่ใน เครื่องมือ › วัดสมรรถนะ a priori</translation>
+    </message>
+    <message>
+        <source>CQ/73 (CQ only)</source>
+        <translation>CQ/73 (CQ เท่านั้น)</translation>
+    </message>
+    <message>
+        <source>MSK144: short messages of others (SWL)</source>
+        <translation>MSK144: ข้อความสั้นของคนอื่น (SWL)</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>ความลึกการถอดรหัส</translation>
+    </message>
+    <message>
+        <source>AP lines</source>
+        <translation>บรรทัด AP</translation>
+    </message>
+    <message>
+        <source>Only a-priori decodes weaker than this are held</source>
+        <translation>พักเฉพาะการถอดรหัส a priori ที่อ่อนกว่านี้</translation>
+    </message>
+    <message>
+        <source>Drift recovery</source>
+        <translation>กู้ drift</translation>
+    </message>
+    <message>
+        <source>FT8, from 144 MHz</source>
+        <translation>FT8 ตั้งแต่ 144 MHz</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC</source>
+        <translation>ปรับตัวถอดรหัสตาม PC</translation>
+    </message>
+    <message>
+        <source>live</source>
+        <translation>สด</translation>
+    </message>
+    <message>
+        <source>Candidate thinning (CL)</source>
+        <translation>ลด candidate (CL)</translation>
+    </message>
+    <message>
+        <source>2nd decoder (N)</source>
+        <translation>ตัวถอดรหัสที่ 2 (N)</translation>
+    </message>
+    <message>
+        <source>Which MSK144 decoders run</source>
+        <translation>ตัวถอดรหัส MSK144 ใดที่รัน</translation>
+    </message>
+    <message>
+        <source>SWL: short messages of others</source>
+        <translation>SWL: ข้อความสั้นของคนอื่น</translation>
+    </message>
+    <message>
+        <source>with SDR</source>
+        <translation>กับ SDR</translation>
+    </message>
+    <message>
+        <source>Only inside the radio RX filter</source>
+        <translation>เฉพาะในตัวกรอง RX ของวิทยุ</translation>
+    </message>
+    <message>
+        <source>FT8, FT4, TCI</source>
+        <translation>FT8, FT4, TCI</translation>
+    </message>
+    <message>
+        <source>NB2 with and without</source>
+        <translation>NB2 มีและไม่มี</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation</source>
+        <translation>AGCc ชดเชย AGC</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings</source>
+        <translation>NB2 ที่ไม่แตะ ping</translation>
+    </message>
+    <message>
+        <source>ZAP carriers</source>
+        <translation>ZAP carrier</translation>
+    </message>
+    <message>
+        <source>No clicks</source>
+        <translation>ไม่เอา click</translation>
+    </message>
+    <message>
+        <source>DXCC, grids, continents</source>
+        <translation>DXCC กริด ทวีป</translation>
+    </message>
+    <message>
+        <source>Only new</source>
+        <translation>เฉพาะใหม่</translation>
+    </message>
+    <message>
+        <source>with Filters on</source>
+        <translation>เมื่อ ตัวกรอง เปิด</translation>
+    </message>
+    <message>
+        <source>switches Filters off</source>
+        <translation>ปิด ตัวกรอง</translation>
+    </message>
+    <message>
+        <source>CQ/73</source>
+        <translation>CQ/73</translation>
+    </message>
+    <message>
+        <source>on this band</source>
+        <translation>บนย่านนี้</translation>
+    </message>
+    <message>
+        <source>Worked = whole band group</source>
+        <translation>ติดต่อแล้ว = กลุ่มย่านทั้งหมด</translation>
+    </message>
+    <message>
+        <source>HF, VHF-up</source>
+        <translation>HF, VHF ขึ้นไป</translation>
+    </message>
+    <message>
+        <source>Meteor scatter</source>
+        <translation>Meteor scatter</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>การทำความสะอาดสัญญาณ</translation>
+    </message>
+    <message>
+        <source>Lines to show</source>
+        <translation>บรรทัดที่แสดง</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>มุมมอง 1024 (FT8 จำเป็น)</translation>
+    </message>
+    <message>
+        <source>For 1024x768 screens: Band Activity at full height with at least 39 lines, on the right RX frequency, DX call and locator, Tx1-Tx6 and the essential buttons. Spectrum, Multi Answer and the other commands are in the ☰ menu or in their own windows</source>
+        <translation>สำหรับจอ 1024x768: กิจกรรมย่านเต็มความสูงอย่างน้อย 39 บรรทัด ด้านขวาเป็นความถี่ RX คอลล์ DX และโลเคเตอร์ Tx1-Tx6 และปุ่มจำเป็น สเปกตรัม Multi Answer และคำสั่งอื่นอยู่ในเมนู ☰ หรือในหน้าต่างของตัวเอง</translation>
+    </message>
+    <message>
+        <source>Tune, Decode, Erase, Hold Tx Freq and Generate standard messages</source>
+        <translation>จูน, ถอดรหัส, ลบ, ตรึงความถี่ Tx และสร้างข้อความมาตรฐาน</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>เพิ่มเติม…</translation>
+    </message>
+    <message>
+        <source>DX</source>
+        <translation>DX</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -17806,6 +22601,449 @@ This cannot be undone.</source>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>ทรานสพอนเดอร์แบบกลับเฟส: ต้องส่ง uplink ใน LSB (ตั้ง การตั้งค่า › วิทยุ › โหมด เป็น “ไม่มี” และตั้ง VFO ส่งของวิทยุเป็น LSB/LSB-D) มิฉะนั้นโทน FT8 จะมาถึงกลับหัว</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="243"/>
+        <source>QO-100 wide view</source>
+        <translation>มุมมองกว้าง QO-100</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="244"/>
+        <source>The wide view needs the reception from the SDR: tick «Use QO-100» and «Receive from the SDR» in Settings › QO-100.</source>
+        <translation>มุมมองกว้างต้องรับจาก SDR: ติ๊ก «ใช้ QO-100» และ «รับจาก SDR» ใน การตั้งค่า › QO-100</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="261"/>
+        <source>split</source>
+        <translation>สปลิต</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="261"/>
+        <source>split off</source>
+        <translation>สปลิตปิด</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="289"/>
+        <source>Decoding:</source>
+        <translation>กำลังถอดรหัส:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="292"/>
+        <source>FT8 + FT4</source>
+        <translation>FT8 + FT4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="292"/>
+        <source>FT8 only</source>
+        <translation>FT8 อย่างเดียว</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="292"/>
+        <source>FT4 only</source>
+        <translation>FT4 อย่างเดียว</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="316"/>
+        <source>TX engine:</source>
+        <translation>เอนจิน TX:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="439"/>
+        <source>15 s</source>
+        <translation>15 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="439"/>
+        <source>7,5 s</source>
+        <translation>7,5 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="441"/>
+        <source>TX here</source>
+        <translation>TX ที่นี่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="442"/>
+        <source>listen only · double-click to transmit in %1</source>
+        <translation>ฟังอย่างเดียว · ดับเบิลคลิกเพื่อส่งใน %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="545"/>
+        <source>TX %1 · radio %2</source>
+        <translation>TX %1 · วิทยุ %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="547"/>
+        <source> · beacon %1</source>
+        <translation> · บีคอน %1</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)</source>
+        <translation>ฟังหมุนย่าน (RX อย่างเดียว)</translation>
+    </message>
+    <message>
+        <source>Changes band every N periods, by night, day and grey line at your locator. Transmission stays blocked while it is on.</source>
+        <translation>เปลี่ยนย่านทุก N คาบ ตามกลางคืน กลางวัน และ grey line ที่โลเคเตอร์ของคุณ การส่งถูกบล็อกขณะเปิด</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)…</source>
+        <translation>ฟังหมุนย่าน (RX อย่างเดียว)…</translation>
+    </message>
+    <message>
+        <source>Band rotation listening</source>
+        <translation>ฟังหมุนย่าน</translation>
+    </message>
+    <message>
+        <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
+        <translation>ตั้งโลเคเตอร์ใน การตั้งค่า › ทั่วไป: ต้องใช้สำหรับพระอาทิตย์ขึ้นและตก</translation>
+    </message>
+    <message>
+        <source>Band rotation listening on: transmission blocked</source>
+        <translation>ฟังหมุนย่านเปิด: บล็อกการส่ง</translation>
+    </message>
+    <message>
+        <source>Band rotation listening off</source>
+        <translation>ฟังหมุนย่านปิด</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only): transmission blocked</source>
+        <translation>ฟังหมุนย่าน (RX อย่างเดียว): บล็อกการส่ง</translation>
+    </message>
+    <message>
+        <source>Band rotation listening: %1</source>
+        <translation>ฟังหมุนย่าน: %1</translation>
+    </message>
+    <message>
+        <source>not confirmed on LoTW</source>
+        <translation>ยังไม่ยืนยันบน LoTW</translation>
+    </message>
+    <message>
+        <source>Wavelog: QSO sent, %1 still queued</source>
+        <translation>Wavelog: ส่ง QSO แล้ว เหลือในคิว %1</translation>
+    </message>
+    <message>
+        <source>Wavelog: upload failed, %1 QSO queued — %2</source>
+        <translation>Wavelog: อัปโหลดไม่สำเร็จ QSO %1 รายการในคิว — %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_station.cpp" line="1"/>
+        <source>Station check…</source>
+        <translation>ตรวจสถานี…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Read-only check: COM ports, sound cards, other radio programs, Windows clock, UDP to the log, and what changed since a session that worked</source>
+        <translation>การตรวจแบบอ่านอย่างเดียว: พอร์ต COM การ์ดเสียง โปรแกรมวิทยุอื่น นาฬิกา Windows UDP ไปบันทึก และสิ่งที่เปลี่ยนจากครั้งที่ใช้งานได้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx blocked: the instance “%1” of the lock group “%2” is transmitting. Tx starts when it ends, if still in time, otherwise in the next Tx period.</source>
+        <translation>บล็อก Tx: อินสแตนซ์ “%1” ของกลุ่มล็อก “%2” กำลังส่ง Tx เริ่มเมื่อมันจบ ถ้ายังทัน ไม่เช่นนั้นคาบ Tx ถัดไป</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx stopped: another instance of the lock group “%1” took over while this one was stuck.</source>
+        <translation>หยุด Tx: อินสแตนซ์อื่นของกลุ่มล็อก “%1” เข้าแทนขณะอันนี้ค้าง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances</source>
+        <translation>ล็อก TX ระหว่างอินสแตนซ์</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Turn it on in every instance that must take part. If an instance closes badly the lock is released at once; if it hangs, after %1 s. Only on this PC, no network.</source>
+        <translation>สำหรับ NBMODES สองอินสแตนซ์ขึ้นไป (เริ่มด้วย --rig-name) ที่ใช้สายอากาศ แอมป์ หรือย่านร่วมกัน: อินสแตนซ์จะไม่เริ่มส่งขณะอีกอินสแตนซ์ในกลุ่มล็อกเดียวกันกำลังส่ง เปิดในทุกอินสแตนซ์ที่ต้องเข้าร่วม ถ้าอินสแตนซ์ปิดไม่เรียบร้อย ล็อกปล่อยทันที; ถ้าค้าง ปล่อยหลัง %1 วิ เฉพาะบน PC นี้ ไม่ใช้เครือข่าย</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Block TX if another instance is transmitting</source>
+        <translation>บล็อก TX ถ้าอินสแตนซ์อื่นกำลังส่ง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Only the instances with the same group block each other (capitals and spaces at the ends do not count)</source>
+        <translation>เฉพาะอินสแตนซ์ในกลุ่มเดียวกันเท่านั้นที่บล็อกกัน (ตัวพิมพ์ใหญ่และช่องว่างหัวท้ายไม่นับ)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock group:</source>
+        <translation>กลุ่มล็อก:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: the lock is not available on this PC.</source>
+        <translation>ตอนนี้: ใช้ล็อกบน PC นี้ไม่ได้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: no instance of the group “%1” is transmitting.</source>
+        <translation>ตอนนี้: ไม่มีอินสแตนซ์ของกลุ่ม “%1” กำลังส่ง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: this instance is transmitting (group “%1”).</source>
+        <translation>ตอนนี้: อินสแตนซ์นี้กำลังส่ง (กลุ่ม “%1”)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: “%1” is transmitting (group “%2”).</source>
+        <translation>ตอนนี้: “%1” กำลังส่ง (กลุ่ม “%2”)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances…</source>
+        <translation>ล็อก TX ระหว่างอินสแตนซ์…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Instances of NBMODES of the same lock group never transmit at the same time</source>
+        <translation>อินสแตนซ์ของ NBMODES ในกลุ่มล็อกเดียวกันไม่ส่งพร้อมกันเด็ดขาด</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Warning: the Tx lock between instances is not available on this PC: this instance does not check the others.</source>
+        <translation>คำเตือน: ล็อก Tx ระหว่างอินสแตนซ์ใช้บน PC นี้ไม่ได้: อินสแตนซ์นี้ไม่ตรวจอันอื่น</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx waits: it is the turn of the instance %1 of the lock group “%2”, this one transmitted last.</source>
+        <translation>Tx รอ: ถึงคิวอินสแตนซ์ %1 ของกลุ่มล็อก “%2” อันนี้ส่งครั้งล่าสุด</translation>
+    </message>
+    <message>
+        <source>Create support package…</source>
+        <translation>สร้างแพ็กเกจสนับสนุน…</translation>
+    </message>
+    <message>
+        <source>A .zip for IC8TEM with the verbose log, the settings without passwords and a description of the PC. Nothing is sent.</source>
+        <translation>.zip สำหรับ IC8TEM ที่มี verbose log การตั้งค่าที่ไม่มีรหัสผ่าน และรายละเอียด PC ไม่มีการส่งอะไร</translation>
+    </message>
+    <message>
+        <source>Parks on the Air activators (api.pota.app), read every 90 s while this window is open</source>
+        <translation>ผู้ปฏิบัติ Parks on the Air (api.pota.app) อ่านทุก 90 วิ ขณะหน้าต่างนี้เปิด</translation>
+    </message>
+    <message>
+        <source>POTA: %1 spots, %2 UTC</source>
+        <translation>POTA: %1 สปอต, %2 UTC</translation>
+    </message>
+    <message>
+        <source>POTA: %1</source>
+        <translation>POTA: %1</translation>
+    </message>
+    <message>
+        <source>green rows = POTA</source>
+        <translation>แถวสีเขียว = POTA</translation>
+    </message>
+    <message>
+        <source>POTA spot by %1</source>
+        <translation>สปอต POTA โดย %1</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard in %1, now the mode is %2</source>
+        <translation>CQ ที่พลาด: CQ นั้นได้ยินในโหมด %1 ตอนนี้โหมดคือ %2</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard on %1, now the band is %2</source>
+        <translation>CQ ที่พลาด: CQ นั้นได้ยินบน %1 ตอนนี้ย่านคือ %2</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: not while transmitting</source>
+        <translation>TX ในช่องว่าง: ไม่ใช่ขณะส่ง</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: only in FT8 and FT4 (not as Fox)</source>
+        <translation>TX ในช่องว่าง: เฉพาะใน FT8 และ FT4 (ไม่ใช่ในฐานะ Fox)</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no decodes yet on this band</source>
+        <translation>TX ในช่องว่าง: ยังไม่มีการถอดรหัสบนย่านนี้</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no free gap of at least %1 Hz, Tx stays at %2 Hz</source>
+        <translation>TX ในช่องว่าง: ไม่มีช่องว่างอย่างน้อย %1 Hz, Tx คงที่ %2 Hz</translation>
+    </message>
+    <message>
+        <source>Tx %1 Hz: middle of the free gap %2-%3 Hz (decodes of the last %4 periods)</source>
+        <translation>Tx %1 Hz: กลางช่องว่าง %2-%3 Hz (การถอดรหัสของ %4 คาบล่าสุด)</translation>
+    </message>
+    <message>
+        <source>TX in the widest free gap</source>
+        <translation>TX ในช่องว่างกว้างสุด</translation>
+    </message>
+    <message>
+        <source>Moves the Tx frequency to the middle of the widest free stretch between 250 and 2950 Hz, looking at the decodes of the last 4 periods (FT8, FT4). Only when you ask: never by itself.</source>
+        <translation>ย้ายความถี่ Tx ไปกลางช่วงว่างกว้างสุดระหว่าง 250 ถึง 2950 Hz โดยดูการถอดรหัสของ 4 คาบล่าสุด (FT8, FT4) เฉพาะเมื่อคุณสั่ง: ไม่ทำเอง</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap (Ctrl+Shift+T)</source>
+        <translation>Tx ในช่องว่างกว้างสุด (Ctrl+Shift+T)</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap</source>
+        <translation>Tx ในช่องว่างกว้างสุด</translation>
+    </message>
+    <message>
+        <source>Missed CQs…</source>
+        <translation>CQ ที่พลาด…</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band: call, band, last SNR, times heard, how long ago. Collects only while the window is open.</source>
+        <translation>ใครเรียก CQ และยังไม่อยู่ในบันทึกบนย่านนั้น: คอลล์ ย่าน SNR ล่าสุด จำนวนครั้งที่ได้ยิน เมื่อไร เก็บเฉพาะขณะหน้าต่างเปิด</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>ซ่อน carrier คงที่ (mask ที่เรียนรู้)</translation>
+    </message>
+    <message>
+        <source>Learns the audio frequencies with a fixed carrier (it stays when you change the radio frequency) and draws them at the noise level in the waterfall. Only the drawing: the decoders get the audio unchanged. The mask turns off by itself when the carrier goes away and is kept between starts.</source>
+        <translation>เรียนรู้ความถี่เสียงที่มี carrier คงที่ (ยังอยู่เมื่อเปลี่ยนความถี่วิทยุ) และวาดที่ระดับสัญญาณรบกวนในวอเตอร์ฟอลล์ เฉพาะการวาด: ตัวถอดรหัสได้เสียงไม่เปลี่ยน mask ปิดเองเมื่อ carrier หายไป และเก็บข้ามการเปิดโปรแกรม</translation>
+    </message>
+    <message>
+        <source>JT65: maximum decodes per period</source>
+        <translation>JT65: ถอดรหัสสูงสุดต่อคาบ</translation>
+    </message>
+    <message>
+        <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
+        <translation>JT65 หยุดหลังถอดรหัสได้จำนวนนี้ในหนึ่งคาบ (เหมือน «Max decoded signals» ของ MSHV): บนคอมพิวเตอร์ช้าตัวถอดรหัสเสร็จทันเวลา ทั้งหมด = ไม่จำกัด</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: line for periods without decodes</source>
+        <translation>Meteor scatter: บรรทัดสำหรับคาบที่ไม่มีการถอดรหัส</translation>
+    </message>
+    <message>
+        <source>In Band Activity a dashed line «no decodes» marks each receive period with nothing decoded (as MSHV). Not for transmit periods or periods excluded from receive</source>
+        <translation>ในกิจกรรมย่าน เส้นประ «ไม่มีการถอดรหัส» ทำเครื่องหมายคาบรับที่ไม่ถอดรหัสอะไร (เหมือน MSHV) ไม่ใช่คาบส่งหรือคาบที่ไม่รับ</translation>
+    </message>
+    <message>
+        <source>Warn when calling a station already worked (band and mode)</source>
+        <translation>เตือนเมื่อเรียกสถานีที่ติดต่อแล้ว (ย่านและโหมด)</translation>
+    </message>
+    <message>
+        <source>After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual</source>
+        <translation>หลังดับเบิลคลิกบรรทัดถอดรหัส แถบสถานะบอกว่าคอลล์นี้อยู่ในบันทึกบนย่านและโหมดนี้แล้วหรือไม่ เป็นแค่คำเตือน: การเรียกดำเนินตามปกติ</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>สำเนาบันทึกรายวัน (14 วันล่าสุด)</translation>
+    </message>
+    <message>
+        <source>Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)</source>
+        <translation>ทุกวัน และทุกชั่วโมง บันทึก ADIF และ wsjtx.log ถูกคัดลอกไปโฟลเดอร์ log-copies (วันละโฟลเดอร์ เก็บ 14 วันล่าสุด)</translation>
+    </message>
+    <message>
+        <source>Open the log copies folder</source>
+        <translation>เปิดโฟลเดอร์สำเนาบันทึก</translation>
+    </message>
+    <message>
+        <source>Open the crash reports folder</source>
+        <translation>เปิดโฟลเดอร์รายงานการแครช</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings to a file…</source>
+        <translation>ส่งออกการตั้งค่า NBMODES เป็นไฟล์…</translation>
+    </message>
+    <message>
+        <source>Writes all settings to an .ini file, without passwords and service keys</source>
+        <translation>เขียนการตั้งค่าทั้งหมดลงไฟล์ .ini ไม่มีรหัสผ่านและคีย์บริการ</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings from a file…</source>
+        <translation>นำเข้าการตั้งค่า NBMODES จากไฟล์…</translation>
+    </message>
+    <message>
+        <source>Reads a file made with «Export NBMODES settings»: the values apply at the next start</source>
+        <translation>อ่านไฟล์ที่สร้างด้วย «ส่งออกการตั้งค่า NBMODES»: ค่ามีผลเมื่อเริ่มครั้งถัดไป</translation>
+    </message>
+    <message>
+        <source>Warn if ALC stays over half scale</source>
+        <translation>เตือนถ้า ALC เกินครึ่งสเกล</translation>
+    </message>
+    <message>
+        <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
+        <translation>ระหว่าง TX ถ้า ALC ของวิทยุเกิน 50% นาน 3 วินาที แถบสถานะจะเตือนหนึ่งครั้งต่อการส่ง: ลด Vol TX (โหมดดิจิทัลไม่ควรใช้ ALC) ต้องอ่านกำลังและ SWR จาก CAT</translation>
+    </message>
+    <message>
+        <source>Warn if power drops under half</source>
+        <translation>เตือนถ้ากำลังตกต่ำกว่าครึ่ง</translation>
+    </message>
+    <message>
+        <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
+        <translation>ระหว่าง TX ถ้ากำลังที่อ่านจากวิทยุต่ำกว่าครึ่งของการส่งครั้งก่อนบนย่านนี้นาน 3 วินาที แถบสถานะจะเตือนหนึ่งครั้ง: ตรวจสายอากาศ แอมป์ และสาย</translation>
+    </message>
+    <message>
+        <source>Send 73 after RR73</source>
+        <translation>ส่ง 73 หลัง RR73</translation>
+    </message>
+    <message>
+        <source>On (usual): after my R+report and the DX&apos;s RR73, one 73 is sent. Off (as MSHV): the QSO is logged at the RR73 and the transmission stops without the 73. FT8, FT4, FT2 and Q65; not with special activities or Multi Answer</source>
+        <translation>เปิด (ปกติ): หลัง R+รายงานของฉันและ RR73 ของ DX ส่ง 73 หนึ่งครั้ง ปิด (เหมือน MSHV): บันทึก QSO ที่ RR73 และการส่งหยุดโดยไม่ส่ง 73 FT8, FT4, FT2 และ Q65; ไม่ใช้กับกิจกรรมพิเศษหรือ Multi Answer</translation>
+    </message>
+    <message>
+        <source>NBMODES closed by a crash last time: report saved (File › Log › Open the crash reports folder)</source>
+        <translation>ครั้งก่อน NBMODES ปิดเพราะแครช: บันทึกรายงานแล้ว (ไฟล์ › บันทึก › เปิดโฟลเดอร์รายงานการแครช)</translation>
+    </message>
+    <message>
+        <source>no decodes</source>
+        <translation>ไม่มีการถอดรหัส</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings</source>
+        <translation>ส่งออกการตั้งค่า NBMODES</translation>
+    </message>
+    <message>
+        <source>Settings (*.ini)</source>
+        <translation>การตั้งค่า (*.ini)</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>เขียน %1 ไม่ได้</translation>
+    </message>
+    <message>
+        <source>Settings exported: %1 values (passwords and keys left out)</source>
+        <translation>ส่งออกการตั้งค่า: %1 ค่า (ไม่รวมรหัสผ่านและคีย์)</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings</source>
+        <translation>นำเข้าการตั้งค่า NBMODES</translation>
+    </message>
+    <message>
+        <source>No settings found in %1</source>
+        <translation>ไม่พบการตั้งค่าใน %1</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other configurations, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>จะใช้ %1 ค่าเมื่อเริ่ม NBMODES ครั้งถัดไป (ไม่แตะรหัสผ่าน ตำแหน่งหน้าต่าง การกำหนดค่าอื่น โฟลเดอร์ พอร์ตวิทยุ การ์ดเสียง คอลล์ และโลเคเตอร์) ดำเนินต่อไหม?</translation>
+    </message>
+    <message>
+        <source>Close and restart NBMODES to apply the settings.</source>
+        <translation>ปิดแล้วเริ่ม NBMODES ใหม่เพื่อใช้การตั้งค่า</translation>
+    </message>
+    <message>
+        <source>ALC at %1%: lower Vol TX</source>
+        <translation>ALC ที่ %1%: ลด Vol TX</translation>
+    </message>
+    <message>
+        <source>Power %1 W, under half of the last transmission (%2 W): check antenna and cables</source>
+        <translation>กำลัง %1 W ต่ำกว่าครึ่งของการส่งครั้งก่อน (%2 W): ตรวจสายอากาศและสาย</translation>
+    </message>
+    <message>
+        <source>%1 is already in the log on %2 %3</source>
+        <translation>%1 อยู่ในบันทึกแล้วเมื่อ %2 %3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is used only for PTT</source>
+        <translation>สปลิตอิสระ: ใช้วิทยุเฉพาะ PTT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>The program sends no TX frequency to the rig: choose Settings › Radio › Rig “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”, and tune the rig by hand. The frequency shown and logged is the one of the pair, e.g. QO-100: RX 10489.540, TX 2400.040 MHz (rig at 432.040 MHz with a 1968 MHz up-converter).</source>
+        <translation>โปรแกรมไม่ส่งความถี่ TX ไปวิทยุ: เลือก การตั้งค่า › วิทยุ › วิทยุ «ไม่มี» พร้อม PTT DTR หรือ RTS บนพอร์ต COM ของวิทยุ (หรือ VOX), การทำงานแบบสปลิต «ไม่มี» และจูนวิทยุด้วยมือ ความถี่ที่แสดงและบันทึกคือของคู่ เช่น QO-100: RX 10489.540, TX 2400.040 MHz (วิทยุที่ 432.040 MHz กับ up-converter 1968 MHz)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is only the PTT. Settings › Radio: Rig “None” and PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”. The program sends no TX frequency: tune the rig by hand so that it transmits on the uplink %1 MHz at the dial (rig dial = uplink minus the up-converter oscillator, e.g. 2400.040 − 1968 = 432.040 MHz). The frequency shown is the downlink: “OK and go to RX frequency” puts it on %2 MHz. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; transmission is refused only if the uplink falls outside the transponder.</source>
+        <translation>สปลิตอิสระ: วิทยุเป็น PTT เท่านั้น การตั้งค่า › วิทยุ: วิทยุ «ไม่มี» และ PTT DTR หรือ RTS บนพอร์ต COM ของวิทยุ (หรือ VOX), การทำงานแบบสปลิต «ไม่มี» โปรแกรมไม่ส่งความถี่ TX: จูนวิทยุด้วยมือให้ส่งบน uplink %1 MHz ที่หน้าปัด (หน้าปัดวิทยุ = uplink ลบออสซิลเลเตอร์ up-converter เช่น 2400.040 − 1968 = 432.040 MHz) ความถี่ที่แสดงคือ downlink: “OK แล้วไปความถี่ RX” ตั้งที่ %2 MHz QSO บันทึกที่ uplink (FREQ/BAND) โดยมี downlink ใน FREQ_RX/BAND_RX; จะปฏิเสธการส่งเฉพาะเมื่อ uplink อยู่นอก transponder</translation>
+    </message>
 </context>
 <context>
     <name>NbmIc7300Checkup</name>
@@ -17813,6 +23051,326 @@ This cannot be undone.</source>
         <location filename="../widgets/NbmIc7300CheckupDialog.cpp" line="299"/>
         <source>Guided test of the IC-7300 (HF)…</source>
         <translation>ทดสอบ IC-7300 (HF) แบบมีขั้นตอนนำทาง…</translation>
+    </message>
+    <message>
+        <source>CAT over USB</source>
+        <translation>CAT ผ่าน USB</translation>
+    </message>
+    <message>
+        <source>Connect the IC-7300 with the USB cable. Settings › Radio: rig «Icom IC-7300» (Hamlib 3073), the COM port of the radio, 115200 baud; on the radio: Menu › Set › Connectors › CI-V USB Baud Rate 115200, CI-V USB Echo Back OFF. Press «Test CAT».</source>
+        <translation>ต่อ IC-7300 ด้วยสาย USB การตั้งค่า › วิทยุ: วิทยุ «Icom IC-7300» (Hamlib 3073), พอร์ต COM ของวิทยุ, 115200 baud; บนวิทยุ: Menu › Set › Connectors › CI-V USB Baud Rate 115200, CI-V USB Echo Back OFF กด «Test CAT»</translation>
+    </message>
+    <message>
+        <source>The «Test CAT» button turns green and the main window shows the frequency of the radio.</source>
+        <translation>ปุ่ม «Test CAT» เป็นสีเขียวและหน้าต่างหลักแสดงความถี่ของวิทยุ</translation>
+    </message>
+    <message>
+        <source>Frequency read (20 m)</source>
+        <translation>อ่านความถี่ (20 m)</translation>
+    </message>
+    <message>
+        <source>Turn the main dial of the radio to 14.074 MHz.</source>
+        <translation>หมุนหน้าปัดหลักของวิทยุไป 14.074 MHz</translation>
+    </message>
+    <message>
+        <source>The frequency in the main window follows the dial within about one second.</source>
+        <translation>ความถี่ในหน้าต่างหลักตามหน้าปัดภายในประมาณหนึ่งวินาที</translation>
+    </message>
+    <message>
+        <source>Frequency write (40 m and 20 m)</source>
+        <translation>เขียนความถี่ (40 m และ 20 m)</translation>
+    </message>
+    <message>
+        <source>Choose 40 m in the band list of the main window, then 20 m.</source>
+        <translation>เลือก 40 m ในรายการย่านของหน้าต่างหลัก แล้ว 20 m</translation>
+    </message>
+    <message>
+        <source>The radio moves to 7.074.00 and then to 14.074.00, with no error message.</source>
+        <translation>วิทยุย้ายไป 7.074.00 แล้ว 14.074.00 โดยไม่มีข้อความผิดพลาด</translation>
+    </message>
+    <message>
+        <source>Mode USB-D (DATA)</source>
+        <translation>โหมด USB-D (DATA)</translation>
+    </message>
+    <message>
+        <source>Settings › Radio › Mode: «Data/Pkt». Change band once so the mode is sent.</source>
+        <translation>การตั้งค่า › วิทยุ › โหมด: «Data/Pkt» เปลี่ยนย่านหนึ่งครั้งเพื่อส่งโหมด</translation>
+    </message>
+    <message>
+        <source>The display of the radio shows USB-D (USB with the D of DATA), not plain USB.</source>
+        <translation>จอของวิทยุแสดง USB-D (USB ที่มี D ของ DATA) ไม่ใช่ USB ธรรมดา</translation>
+    </message>
+    <message>
+        <source>PTT over CAT</source>
+        <translation>PTT ผ่าน CAT</translation>
+    </message>
+    <message>
+        <source>Connect a dummy load or a tuned antenna and set the RF power of the radio low (10 %). Settings › Radio › PTT method: CAT. Press «Test PTT» yourself, then press it again to stop.</source>
+        <translation>ต่อ dummy load หรือสายอากาศที่จูนแล้ว ตั้งกำลัง RF ของวิทยุต่ำ (10 %) การตั้งค่า › วิทยุ › วิธี PTT: CAT กด «Test PTT» ด้วยตัวเอง แล้วกดอีกครั้งเพื่อหยุด</translation>
+    </message>
+    <message>
+        <source>The radio goes to TX (red TX light) and comes back to RX when you press the button again.</source>
+        <translation>วิทยุเข้า TX (ไฟ TX แดง) และกลับ RX เมื่อกดปุ่มอีกครั้ง</translation>
+    </message>
+    <message>
+        <source>Test PTT</source>
+        <translation>ทดสอบ PTT</translation>
+    </message>
+    <message>
+        <source>RF power read and set</source>
+        <translation>อ่านและตั้งกำลัง RF</translation>
+    </message>
+    <message>
+        <source>Look at the «Power» slider next to Vol TX (it appears only when the radio offers its RF power). Move it to 10 %.</source>
+        <translation>ดูแถบเลื่อน «กำลัง» ข้าง Vol TX (ปรากฏเมื่อวิทยุให้กำลัง RF เท่านั้น) เลื่อนไป 10 %</translation>
+    </message>
+    <message>
+        <source>The slider starts at the RF POWER value of the radio; after moving it the radio shows 10 % (no transmission is needed).</source>
+        <translation>แถบเลื่อนเริ่มที่ค่า RF POWER ของวิทยุ; หลังเลื่อน วิทยุแสดง 10 % (ไม่ต้องส่ง)</translation>
+    </message>
+    <message>
+        <source>RX audio level</source>
+        <translation>ระดับเสียง RX</translation>
+    </message>
+    <message>
+        <source>Settings › Audio › Input: «USB Audio CODEC» of the radio. Listen to 14.074 MHz with the band open.</source>
+        <translation>การตั้งค่า › เสียง › อินพุต: «USB Audio CODEC» ของวิทยุ ฟัง 14.074 MHz ขณะย่านเปิด</translation>
+    </message>
+    <message>
+        <source>The level meter at the bottom left stays between 30 and 60 dB (green); the waterfall shows the FT8 signals.</source>
+        <translation>มิเตอร์ระดับล่างซ้ายอยู่ระหว่าง 30 ถึง 60 dB (เขียว); วอเตอร์ฟอลล์แสดงสัญญาณ FT8</translation>
+    </message>
+    <message>
+        <source>Tune at low power into a dummy load</source>
+        <translation>จูนกำลังต่ำเข้า dummy load</translation>
+    </message>
+    <message>
+        <source>Dummy load connected, RF power 10 %. Press «Tune» yourself; press it again to stop.</source>
+        <translation>ต่อ dummy load แล้ว กำลัง RF 10 % กด «จูน» ด้วยตัวเอง; กดอีกครั้งเพื่อหยุด</translation>
+    </message>
+    <message>
+        <source>The radio sends a carrier of about 10 W for the time chosen and then stops; SWR close to 1.</source>
+        <translation>วิทยุส่ง carrier ประมาณ 10 W ตามเวลาที่เลือกแล้วหยุด; SWR ใกล้ 1</translation>
+    </message>
+    <message>
+        <source>Tune</source>
+        <translation>จูน</translation>
+    </message>
+    <message>
+        <source>ALC at zero</source>
+        <translation>ALC เป็นศูนย์</translation>
+    </message>
+    <message>
+        <source>During Tune, show the ALC meter on the radio (METER key). Lower Vol TX (or USB MOD Level of the radio) until the ALC bar disappears.</source>
+        <translation>ระหว่างจูน แสดงมิเตอร์ ALC บนวิทยุ (ปุ่ม METER) ลด Vol TX (หรือ USB MOD Level ของวิทยุ) จนแถบ ALC หายไป</translation>
+    </message>
+    <message>
+        <source>ALC at zero with the power still steady: the transmitted signal is clean.</source>
+        <translation>ALC เป็นศูนย์โดยกำลังยังคงที่: สัญญาณที่ส่งสะอาด</translation>
+    </message>
+    <message>
+        <source>FT8 decodes on 14.074</source>
+        <translation>ถอดรหัส FT8 บน 14.074</translation>
+    </message>
+    <message>
+        <source>Mode FT8, band 20 m (14.074 MHz), F Tol at the maximum. Wait two periods.</source>
+        <translation>โหมด FT8 ย่าน 20 m (14.074 MHz) F Tol สูงสุด รอสองคาบ</translation>
+    </message>
+    <message>
+        <source>Lines appear in Band Activity within 30 seconds.</source>
+        <translation>บรรทัดปรากฏในกิจกรรมย่านภายใน 30 วินาที</translation>
+    </message>
+    <message>
+        <source>DT of the decodes</source>
+        <translation>DT ของการถอดรหัส</translation>
+    </message>
+    <message>
+        <source>Look at the DT column of the decoded lines.</source>
+        <translation>ดูคอลัมน์ DT ของบรรทัดที่ถอดรหัส</translation>
+    </message>
+    <message>
+        <source>Most stations are between -0.5 and +0.5 s; if not, synchronize the PC clock.</source>
+        <translation>สถานีส่วนใหญ่อยู่ระหว่าง -0.5 ถึง +0.5 วิ; ถ้าไม่ใช่ ซิงค์นาฬิกา PC</translation>
+    </message>
+    <message>
+        <source>Complete FT8 QSO with Auto Seq</source>
+        <translation>QSO FT8 ครบด้วย Auto Seq</translation>
+    </message>
+    <message>
+        <source>Auto Seq on. Double-click a CQ and press «Enable Tx» yourself; answer as usual.</source>
+        <translation>เปิด Auto Seq ดับเบิลคลิก CQ แล้วกด «เปิดใช้ TX» ด้วยตัวเอง; ตอบตามปกติ</translation>
+    </message>
+    <message>
+        <source>The sequence reaches RR73/73 by itself and the Log QSO window opens.</source>
+        <translation>ลำดับไปถึง RR73/73 เองและหน้าต่าง Log QSO เปิด</translation>
+    </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>เปิดใช้ TX</translation>
+    </message>
+    <message>
+        <source>TX watchdog</source>
+        <translation>TX watchdog</translation>
+    </message>
+    <message>
+        <source>Settings › General › Tx watchdog: a short time for the test (e.g. 2 min). Call CQ with «Enable Tx» yourself and wait without touching anything.</source>
+        <translation>การตั้งค่า › ทั่วไป › Tx watchdog: เวลาสั้นสำหรับทดสอบ (เช่น 2 นาที) เรียก CQ ด้วย «เปิดใช้ TX» ด้วยตัวเองแล้วรอโดยไม่แตะอะไร</translation>
+    </message>
+    <message>
+        <source>When the time is over, TX stops by itself and the watchdog message is shown.</source>
+        <translation>เมื่อหมดเวลา TX หยุดเองและแสดงข้อความ watchdog</translation>
+    </message>
+    <message>
+        <source>Right click on Enable Tx (hold the call)</source>
+        <translation>คลิกขวา «เปิดใช้ TX» (ตรึงการเรียก)</translation>
+    </message>
+    <message>
+        <source>With a callsign in the DX Call box, right-click «Enable Tx».</source>
+        <translation>เมื่อมีคอลล์ในช่อง DX Call คลิกขวา «เปิดใช้ TX»</translation>
+    </message>
+    <message>
+        <source>The callsign is held: you call it for the watchdog time, then the program waits again without calling.</source>
+        <translation>ตรึงคอลล์: คุณเรียกตามเวลา watchdog แล้วโปรแกรมรออีกโดยไม่เรียก</translation>
+    </message>
+    <message>
+        <source>Split / Fake It</source>
+        <translation>Split / Fake It</translation>
+    </message>
+    <message>
+        <source>Settings › Radio › Split operation: «Rig», then «Fake It». Each time, transmit yourself with «Tune» with the TX frequency above 2000 Hz.</source>
+        <translation>การตั้งค่า › วิทยุ › การทำงานแบบสปลิต: «Rig» แล้ว «Fake It» แต่ละครั้งส่งเองด้วย «จูน» โดยความถี่ TX สูงกว่า 2000 Hz</translation>
+    </message>
+    <message>
+        <source>«Rig»: the radio uses VFO B for TX. «Fake It»: the radio frequency moves during TX. In both cases the audio tone stays between 1500 and 2000 Hz.</source>
+        <translation>«Rig»: วิทยุใช้ VFO B สำหรับ TX «Fake It»: ความถี่วิทยุขยับระหว่าง TX ทั้งสองกรณีโทนเสียงอยู่ระหว่าง 1500 ถึง 2000 Hz</translation>
+    </message>
+    <message>
+        <source>Frequency after a band change</source>
+        <translation>ความถี่หลังเปลี่ยนย่าน</translation>
+    </message>
+    <message>
+        <source>Go to 40 m, then 20 m, then back to 40 m with the band list.</source>
+        <translation>ไป 40 m แล้ว 20 m แล้วกลับ 40 m ด้วยรายการย่าน</translation>
+    </message>
+    <message>
+        <source>The radio comes back to 7.074.00 in USB-D every time; no wrong band, no wrong mode.</source>
+        <translation>วิทยุกลับ 7.074.00 เป็น USB-D ทุกครั้ง; ไม่ผิดย่าน ไม่ผิดโหมด</translation>
+    </message>
+    <message>
+        <source>PASSED</source>
+        <translation>ผ่าน</translation>
+    </message>
+    <message>
+        <source>FAILED</source>
+        <translation>ไม่ผ่าน</translation>
+    </message>
+    <message>
+        <source>SKIPPED</source>
+        <translation>ข้าม</translation>
+    </message>
+    <message>
+        <source>NOT DONE</source>
+        <translation>ยังไม่ทำ</translation>
+    </message>
+    <message>
+        <source>NBMODES-IC8TEM guided test of the IC-7300 (HF)</source>
+        <translation>การทดสอบแบบมีคำแนะนำของ NBMODES-IC8TEM สำหรับ IC-7300 (HF)</translation>
+    </message>
+    <message>
+        <source>Version: %1</source>
+        <translation>เวอร์ชัน: %1</translation>
+    </message>
+    <message>
+        <source>Date: %1 UTC</source>
+        <translation>วันที่: %1 UTC</translation>
+    </message>
+    <message>
+        <source>Passed %1, failed %2, skipped %3, not done %4 (of %5)</source>
+        <translation>ผ่าน %1, ไม่ผ่าน %2, ข้าม %3, ยังไม่ทำ %4 (จาก %5)</translation>
+    </message>
+    <message>
+        <source>The test never transmits by itself: every transmission was started by the operator.</source>
+        <translation>การทดสอบไม่เคยส่งเอง: การส่งทุกครั้งผู้ปฏิบัติเป็นคนเริ่ม</translation>
+    </message>
+    <message>
+        <source>Expected: %1</source>
+        <translation>ที่คาดหวัง: %1</translation>
+    </message>
+    <message>
+        <source>Note: %1</source>
+        <translation>หมายเหตุ: %1</translation>
+    </message>
+    <message>
+        <source>Guided test of the IC-7300 (HF)</source>
+        <translation>การทดสอบแบบมีคำแนะนำของ IC-7300 (HF)</translation>
+    </message>
+    <message>
+        <source>The test does not control the radio and never transmits: every transmission is started by you with the button named in the step. Use a dummy load or a tuned antenna and low power.</source>
+        <translation>การทดสอบไม่ควบคุมวิทยุและไม่เคยส่ง: การส่งทุกครั้งคุณเริ่มเองด้วยปุ่มที่ระบุในขั้นตอน ใช้ dummy load หรือสายอากาศจูนแล้วและกำลังต่ำ</translation>
+    </message>
+    <message>
+        <source>What to do</source>
+        <translation>สิ่งที่ต้องทำ</translation>
+    </message>
+    <message>
+        <source>Expected result</source>
+        <translation>ผลที่คาดหวัง</translation>
+    </message>
+    <message>
+        <source>Note (optional)</source>
+        <translation>หมายเหตุ (ไม่บังคับ)</translation>
+    </message>
+    <message>
+        <source>What you saw: COM port, values read, messages…</source>
+        <translation>สิ่งที่เห็น: พอร์ต COM ค่าที่อ่าน ข้อความ…</translation>
+    </message>
+    <message>
+        <source>Passed</source>
+        <translation>ผ่าน</translation>
+    </message>
+    <message>
+        <source>Failed</source>
+        <translation>ไม่ผ่าน</translation>
+    </message>
+    <message>
+        <source>Skip</source>
+        <translation>ข้าม</translation>
+    </message>
+    <message>
+        <source>Save report</source>
+        <translation>บันทึกรายงาน</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>ปิด</translation>
+    </message>
+    <message>
+        <source>The report could not be saved in %1</source>
+        <translation>บันทึกรายงานใน %1 ไม่ได้</translation>
+    </message>
+    <message>
+        <source>Report saved: %1</source>
+        <translation>บันทึกรายงานแล้ว: %1</translation>
+    </message>
+    <message>
+        <source>Step %1 of %2</source>
+        <translation>ขั้นที่ %1 จาก %2</translation>
+    </message>
+    <message>
+        <source>This step needs a transmission. Start it yourself with «%1» in the main window and stop it yourself: the test never transmits.</source>
+        <translation>ขั้นนี้ต้องส่ง เริ่มเองด้วย «%1» ในหน้าต่างหลักและหยุดเอง: การทดสอบไม่เคยส่ง</translation>
+    </message>
+    <message>
+        <source>Depends on a step that did not pass: %1. You can do it anyway or skip it.</source>
+        <translation>ขึ้นอยู่กับขั้นที่ไม่ผ่าน: %1 จะทำอยู่ดีหรือข้ามก็ได้</translation>
+    </message>
+    <message>
+        <source>Passed %1 · failed %2 · skipped %3 · to do %4</source>
+        <translation>ผ่าน %1 · ไม่ผ่าน %2 · ข้าม %3 · เหลือ %4</translation>
+    </message>
+    <message>
+        <source>test complete</source>
+        <translation>ทดสอบเสร็จ</translation>
     </message>
 </context>
 <context>
@@ -17831,6 +23389,16 @@ This cannot be undone.</source>
         <location filename="../widgets/NbmImport.cpp" line="243"/>
         <source>(CQRLOG must be open, or export to ADIF and import the .adi instead.)</source>
         <translation>(ต้องเปิด CQRLOG ไว้ หรือส่งออกเป็น ADIF แล้วนำเข้า .adi แทน)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmImport.cpp" line="1"/>
+        <source>Import stopped because NBMODES is closing: nothing was written.</source>
+        <translation>หยุดนำเข้าเพราะ NBMODES กำลังปิด: ไม่ได้เขียนอะไร</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmImport.cpp" line="1"/>
+        <source>The NBMODES log is in use by another program: nothing was written, try again.</source>
+        <translation>บันทึก NBMODES ถูกโปรแกรมอื่นใช้อยู่: ไม่ได้เขียนอะไร ลองอีกครั้ง</translation>
     </message>
 </context>
 <context>
@@ -17877,6 +23445,11 @@ This cannot be undone.</source>
         <location filename="../Network/NetworkAccessManager.cpp" line="38"/>
         <source>Network SSL/TLS Errors</source>
         <translation>ข้อผิดพลาด SSL/TLS ของเครือข่าย</translation>
+    </message>
+    <message>
+        <location filename="../Network/NetworkAccessManager.cpp" line="1"/>
+        <source>This request was not made. After &quot;Ignore&quot; the next ones go through: if you asked for it yourself, repeat it.</source>
+        <translation>ไม่ได้ส่งคำขอนี้ หลัง &quot;ละเว้น&quot; คำขอถัดไปจะผ่าน: ถ้าคุณขอเอง ให้ทำซ้ำ</translation>
     </message>
 </context>
 <context>
@@ -18290,6 +23863,120 @@ This cannot be undone.</source>
         <location filename="../widgets/NbmPingDisplay.cpp" line="224"/>
         <source>click to decode anyway</source>
         <translation>คลิกเพื่อถอดรหัสอยู่ดี</translation>
+    </message>
+    <message>
+        <source>cannot write to %1: %2</source>
+        <translation>เขียน %1 ไม่ได้: %2</translation>
+    </message>
+    <message>
+        <source>choose the serial port of the radio in Settings &gt; Radio</source>
+        <translation>เลือกพอร์ต serial ของวิทยุใน การตั้งค่า &gt; วิทยุ</translation>
+    </message>
+    <message>
+        <source>cannot open %1: %2</source>
+        <translation>เปิด %1 ไม่ได้: %2</translation>
+    </message>
+    <message>
+        <source>the serial port is closed</source>
+        <translation>พอร์ต serial ปิดอยู่</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSpyServer.cpp" line="1"/>
+        <source>SpyServer: cannot read «%1» (example: 192.168.1.20:5555 rate=48000 gain=10 fmt=int16)</source>
+        <translation>SpyServer: อ่าน «%1» ไม่ได้ (ตัวอย่าง: 192.168.1.20:5555 rate=48000 gain=10 fmt=int16)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSpyServer.cpp" line="1"/>
+        <source>SpyServer (Airspy, network)</source>
+        <translation>SpyServer (Airspy, เครือข่าย)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: cannot read «%1» (example: kiwi.example.org:8073 pwd=secret ritardo=0.8)</source>
+        <translation>KiwiSDR: อ่าน «%1» ไม่ได้ (ตัวอย่าง: kiwi.example.org:8073 pwd=secret ritardo=0.8)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: write the address of the receiver in File or DLL (example: kiwi.example.org:8073)</source>
+        <translation>KiwiSDR: เขียนที่อยู่ตัวรับใน File หรือ DLL (ตัวอย่าง: kiwi.example.org:8073)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR I/Q</source>
+        <translation>KiwiSDR I/Q</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR audio</source>
+        <translation>เสียง KiwiSDR</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
+        <translation>KiwiSDR: ผู้ใช้มากเกิน ทุกช่องเต็ม; ลองใหม่ใน 30 วิ</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
+        <translation>KiwiSDR: รหัสผ่านถูกปฏิเสธ หรือไม่มีช่องว่างที่ไม่ใช้รหัสผ่าน (pwd= ใน File หรือ DLL); ลองใหม่ใน 30 วิ</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
+        <translation>KiwiSDR: ตัวรับล่มหรือกำลังอัปเดต; ลองใหม่ใน 30 วิ</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver sends to another address (%1): write it in File or DLL</source>
+        <translation>KiwiSDR: ตัวรับส่งไปที่อยู่อื่น (%1): เขียนใน File หรือ DLL</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
+        <translation>KiwiSDR: ถึงเวลาจำกัดของตัวรับ (%1); ลองใหม่ใน 30 วิ</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: delay %1 s is too much for FT8 (above 2 s)</source>
+        <translation>KiwiSDR: ความล่าช้า %1 วิ มากเกินไปสำหรับ FT8 (เกิน 2 วิ)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver sends no GPS time, DT not corrected (write ritardo= in File or DLL)</source>
+        <translation>KiwiSDR: ตัวรับไม่ส่งเวลา GPS, DT ไม่ได้แก้ (เขียน ritardo= ใน File หรือ DLL)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: network delay %1 s is too much for FT8 (above 2 s)</source>
+        <translation>KiwiSDR: ความล่าช้าเครือข่าย %1 วิ มากเกินไปสำหรับ FT8 (เกิน 2 วิ)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: %1 MHz is outside the range of the receiver (0-30 MHz)</source>
+        <translation>KiwiSDR: %1 MHz อยู่นอกช่วงของตัวรับ (0-30 MHz)</translation>
+    </message>
+    <message>
+        <source>OOB</source>
+        <translation>OOB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmGpu.cpp" line="237"/>
+        <source>drawn by the CPU: less than 3 GB of RAM</source>
+        <translation>วาดด้วย CPU: RAM น้อยกว่า 3 GB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmGpu.cpp" line="1"/>
+        <source>drawn by the CPU (Auto on macOS)</source>
+        <translation>วาดด้วย CPU (Auto บน macOS)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmGpu.cpp"/>
+        <source>drawn by the CPU: with this graphics card the GPU waterfall kept taking more memory</source>
+        <translation>วาดด้วย CPU: กับการ์ดจอนี้ วอเตอร์ฟอลล์ GPU กินหน่วยความจำเพิ่มขึ้นเรื่อย ๆ</translation>
+    </message>
+    <message>
+        <source>DXCC not confirmed on LoTW</source>
+        <translation>DXCC ยังไม่ยืนยันบน LoTW</translation>
     </message>
 </context>
 <context>
@@ -19099,6 +24786,11 @@ Error(%2): %3</source>
         <source>NBMODES-IC8TEM startup information. Esc to close.</source>
         <translation>ข้อมูลเริ่มต้นของ NBMODES-IC8TEM กด Esc เพื่อปิด</translation>
     </message>
+    <message>
+        <location filename="../widgets/SplashScreen.cpp" line="20"/>
+        <source>Do not show this again</source>
+        <translation>ไม่ต้องแสดงอีก</translation>
+    </message>
 </context>
 <context>
     <name>StationDialog</name>
@@ -19559,6 +25251,16 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <source>TCI connection lost during transmission: transmission stopped</source>
         <translation>การเชื่อมต่อ TCI ขาดระหว่างการส่ง: หยุดการส่ง</translation>
     </message>
+    <message>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="392"/>
+        <source>The TCI server at %1 accepts the connection and closes it at once: check the TCI port in ExpertSDR/Thetis, or whether another program is using it</source>
+        <translation>เซิร์ฟเวอร์ TCI ที่ %1 รับการเชื่อมต่อแล้วปิดทันที: ตรวจพอร์ต TCI ใน ExpertSDR/Thetis หรือดูว่าโปรแกรมอื่นใช้อยู่หรือไม่</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="566"/>
+        <source>TCI: the SDR program could not be started (press Start/Power in ExpertSDR/Thetis)</source>
+        <translation>TCI: เริ่มโปรแกรม SDR ไม่ได้ (กด Start/Power ใน ExpertSDR/Thetis)</translation>
+    </message>
 </context>
 <context>
     <name>TransceiverBase</name>
@@ -19566,6 +25268,10 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <location filename="../Transceiver/TransceiverBase.cpp" line="14"/>
         <source>Unexpected rig error</source>
         <translation>ข้อผิดพลาดของวิทยุที่ไม่คาดคิด</translation>
+    </message>
+    <message>
+        <source>satellite mode is on but there is no transmit frequency</source>
+        <translation>โหมดดาวเทียมเปิดแต่ไม่มีความถี่ส่ง</translation>
     </message>
 </context>
 <context>
@@ -20008,6 +25714,60 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <source>Callsigns above the signals (FT8 and FT4)</source>
         <translation>คอลล์ไซน์เหนือสัญญาณ (FT8 และ FT4)</translation>
     </message>
+    <message>
+        <source>Controls</source>
+        <translation>ตัวควบคุม</translation>
+    </message>
+    <message>
+        <location filename="../widgets/widegraph.ui" line="393"/>
+        <source>JTTY: a click on a callsign label also sets the Tx frequency to that signal</source>
+        <translation>JTTY: คลิกป้ายคอลล์จะตั้งความถี่ Tx ไปสัญญาณนั้นด้วย</translation>
+    </message>
+    <message>
+        <location filename="../widgets/widegraph.ui" line="396"/>
+        <source>Tx on call</source>
+        <translation>Tx เมื่อเรียก</translation>
+    </message>
+    <message>
+        <source>Scale</source>
+        <translation>สเกล</translation>
+    </message>
+    <message>
+        <source>Scale spectrum by median value.</source>
+        <translation>ปรับสเกลสเปกตรัมด้วยค่ามัธยฐาน</translation>
+    </message>
+    <message>
+        <source>Lines and time</source>
+        <translation>เส้นและเวลา</translation>
+    </message>
+    <message>
+        <source>RX and TX lines on the waterfall, and where to write the time. Also with a right-click on this bar and in ☰ › View.</source>
+        <translation>เส้น RX และ TX บนวอเตอร์ฟอลล์ และตำแหน่งเขียนเวลา ใช้คลิกขวาที่แถบนี้หรือ ☰ › มุมมอง ก็ได้</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: full height</source>
+        <translation>เส้น RX และ TX: เต็มความสูง</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: only at the top</source>
+        <translation>เส้น RX และ TX: เฉพาะด้านบน</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: none, no labels either</source>
+        <translation>เส้น RX และ TX: ไม่มี ป้ายก็ไม่มี</translation>
+    </message>
+    <message>
+        <source>Time: on the left</source>
+        <translation>เวลา: ด้านซ้าย</translation>
+    </message>
+    <message>
+        <source>Time: on the right</source>
+        <translation>เวลา: ด้านขวา</translation>
+    </message>
+    <message>
+        <source>Time: none</source>
+        <translation>เวลา: ไม่มี</translation>
+    </message>
 </context>
 <context>
     <name>WorkedBefore</name>
@@ -20191,6 +25951,16 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <location filename="../logbook/WorkedBefore.cpp" line="1583"/>
         <source>Loading history… Previous results remain in use until loading completes.</source>
         <translation>กำลังโหลดประวัติ… ผลก่อนหน้ายังใช้อยู่จนกว่าโหลดเสร็จ</translation>
+    </message>
+    <message>
+        <location filename="../logbook/WorkedBefore.cpp" line="1"/>
+        <source>Not enough memory to read the log: the contacts already loaded stay in use, new attempt in %1 min.</source>
+        <translation>หน่วยความจำไม่พออ่านบันทึก: รายการติดต่อที่โหลดแล้วยังใช้ต่อ ลองใหม่ใน %1 นาที</translation>
+    </message>
+    <message>
+        <location filename="../logbook/WorkedBefore.cpp" line="1"/>
+        <source>Not enough memory to read the log: new attempt in %1 min.</source>
+        <translation>หน่วยความจำไม่พออ่านบันทึก: ลองใหม่ใน %1 นาที</translation>
     </message>
 </context>
 <context>
@@ -23051,6 +28821,43 @@ Right click for insert and delete options.</source>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;เมื่อคุณปิด NBMODES และยืนยันการออก จะปิดวิทยุผ่าน CAT จะไม่ปิดเลยระหว่างการส่งหรือขณะเปิดใช้ TX หลังเกิดข้อผิดพลาด CAT หรือโปรแกรมล่ม เมื่อ CAT เริ่มใหม่ เมื่อเปลี่ยนโปรไฟล์หรืออัปเดต หรือขณะที่ NBMODES แชร์วิทยุ (เซิร์ฟเวอร์ Rigctl หรือ TCI) ใช้ได้กับ Hamlib และ CAT ในตัวบนพอร์ตอนุกรมหรือ USB ไม่ใช้กับ TCI หรือวิทยุเครือข่าย ปิดเป็นค่าเริ่มต้น&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
+    <message>
+        <source>Switch on the radio at startup</source>
+        <translation>เปิดวิทยุเมื่อเริ่มโปรแกรม</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;At the first CAT connection after NBMODES starts, switch on the radio via CAT. Hamlib (radios that support it), native Kenwood/Yaesu CAT and TCI. Many radios lose the USB port when switched off: then only a serial port or a network connection can switch them on. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;เมื่อเชื่อม CAT ครั้งแรกหลัง NBMODES เริ่ม เปิดวิทยุผ่าน CAT Hamlib (วิทยุที่รองรับ) CAT ของ Kenwood/Yaesu และ TCI วิทยุหลายรุ่นสูญพอร์ต USB เมื่อปิด: ตอนนั้นเปิดได้แค่ทางพอร์ต serial หรือเครือข่าย ปิดตามค่าเริ่มต้น&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Switch off the radio when closing</source>
+        <translation>ปิดวิทยุเมื่อปิดโปรแกรม</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="1"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Log the receive dial frequency (for example 144.174 MHz) instead of dial + TX audio frequency (144.176 MHz). The same value goes to the ADIF log, UDP and the online logs. Satellite and crossband QSOs keep their uplink and downlink frequencies.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;บันทึกความถี่หน้าปัดรับ (เช่น 144.174 MHz) แทน หน้าปัด + ความถี่เสียง TX (144.176 MHz) ค่าเดียวกันไปที่บันทึก ADIF, UDP และบันทึกออนไลน์ QSO ดาวเทียมและ crossband คงความถี่ uplink และ downlink&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="1"/>
+        <source>Log the dial frequency (without audio)</source>
+        <translation>บันทึกความถี่หน้าปัด (ไม่รวมเสียง)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="2860"/>
+        <source>Identify as WSJT-X over UDP</source>
+        <translation>ระบุตัวเป็น WSJT-X ผ่าน UDP</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="2857"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send UDP messages with the client name WSJT-X instead of NBMODES-IC8TEM, for logging programs that accept messages only from WSJT-X (try it if the logging program receives nothing from this program). Do not use it while WSJT-X is sending to the same server: the two programs would look like one.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ส่งข้อความ UDP ด้วยชื่อไคลเอนต์ WSJT-X แทน NBMODES-IC8TEM สำหรับโปรแกรมบันทึกที่รับเฉพาะจาก WSJT-X (ลองถ้าโปรแกรมบันทึกไม่ได้อะไรจากโปรแกรมนี้) อย่าใช้ขณะ WSJT-X ส่งไปเซิร์ฟเวอร์เดียวกัน: สองโปรแกรมจะดูเป็นตัวเดียว&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="1"/>
+        <source>Free text phrases (as today, menu of the Tx lines)</source>
+        <translation>ประโยคข้อความอิสระ (เหมือนปัจจุบัน เมนูของบรรทัด Tx)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -23165,6 +28972,115 @@ Choose Retry after closing the other instance.</source>
         <location filename="../main.cpp" line="1209"/>
         <source>Shared memory error</source>
         <translation>ข้อผิดพลาดหน่วยความจำที่ใช้ร่วมกัน</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1804"/>
+        <source>The decoder of the previous session is still running</source>
+        <translation>ตัวถอดรหัสของครั้งก่อนยังทำงานอยู่</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1805"/>
+        <source>NBMODES closed without stopping it. Wait a minute and start NBMODES again. If it happens again, restart the computer.</source>
+        <translation>NBMODES ปิดโดยไม่หยุดมัน รอหนึ่งนาทีแล้วเริ่ม NBMODES อีกครั้ง ถ้าเกิดอีก รีสตาร์ทคอมพิวเตอร์</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>The previous %1 is still closing: waiting for it to finish...</source>
+        <translation>%1 ตัวก่อนยังปิดอยู่: รอให้เสร็จ...</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Don&apos;t wait</source>
+        <translation>ไม่ต้องรอ</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>%1 is already running, but that copy does not respond (it may have got stuck while closing).</source>
+        <translation>%1 ทำงานอยู่แล้ว แต่สำเนานั้นไม่ตอบ (อาจค้างขณะปิด)</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>%1 is still closing: it may be saving its files or finishing a QSO import.</source>
+        <translation>%1 ยังปิดอยู่: อาจกำลังบันทึกไฟล์หรือจบการนำเข้า QSO</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Wait a minute, then start it again. Closing it by force now could leave the log half written.</source>
+        <translation>รอหนึ่งนาทีแล้วเริ่มอีกครั้ง การบังคับปิดตอนนี้อาจทำให้บันทึกเขียนครึ่งเดียว</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>«Close the stuck copy and start normally» closes it as Task Manager would and starts with your usual settings.</source>
+        <translation>«ปิดสำเนาที่ค้างและเริ่มตามปกติ» ปิดมันเหมือน Task Manager และเริ่มด้วยการตั้งค่าปกติของคุณ</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>«Close the stuck copy and start normally» closes it and starts with your usual settings.</source>
+        <translation>«ปิดสำเนาที่ค้างและเริ่มตามปกติ» ปิดมันและเริ่มด้วยการตั้งค่าปกติของคุณ</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>The stuck copy could not be closed. Restart the computer, then start %1 again.</source>
+        <translation>ปิดสำเนาที่ค้างไม่ได้ รีสตาร์ทคอมพิวเตอร์ แล้วเริ่ม %1 อีกครั้ง</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, end %1 (process %2) in Task Manager and start %3 again.</source>
+        <translation>ถ้าไม่เห็นหน้าต่างของสำเนาที่เปิดอยู่ รอหนึ่งนาที: อาจยังเริ่มอยู่ ถ้าไม่ปรากฏ ปิดข้อความนี้ ปิด %1 (โปรเซส %2) ใน Task Manager แล้วเริ่ม %3 อีกครั้ง</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, press Option-Command-Esc, choose %1 in the list, click Force Quit and start it again.</source>
+        <translation>ถ้าไม่เห็นหน้าต่างของสำเนาที่เปิดอยู่ รอหนึ่งนาที: อาจยังเริ่มอยู่ ถ้าไม่ปรากฏ ปิดข้อความนี้ กด Option-Command-Esc เลือก %1 ในรายการ คลิก Force Quit แล้วเริ่มใหม่</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, close process %1 (system monitor, or kill -9 %1) and start %2 again.</source>
+        <translation>ถ้าไม่เห็นหน้าต่างของสำเนาที่เปิดอยู่ รอหนึ่งนาที: อาจยังเริ่มอยู่ ถ้าไม่ปรากฏ ปิดข้อความนี้ ปิดโปรเซส %1 (system monitor หรือ kill -9 %1) แล้วเริ่ม %2 อีกครั้ง</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Close the stuck copy and start normally</source>
+        <translation>ปิดสำเนาที่ค้างและเริ่มตามปกติ</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Second instance for another radio...</source>
+        <translation>อินสแตนซ์ที่สองสำหรับวิทยุอีกเครื่อง...</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Windows cannot close the stuck copy (%1): it is held inside the driver of the radio&apos;s port.
+
+Unplug the radio&apos;s USB cable for a few seconds (or switch the radio off), plug it in again and start %2 again. If it is still stuck, restart Windows.</source>
+        <translation>Windows ปิดสำเนาที่ค้างไม่ได้ (%1): มันติดอยู่ในไดรเวอร์ของพอร์ตวิทยุ
+
+ถอดสาย USB ของวิทยุสักครู่ (หรือปิดวิทยุ) เสียบใหม่แล้วเริ่ม %2 อีกครั้ง ถ้ายังค้าง รีสตาร์ท Windows</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>%1 is already open.
+
+To use another radio at the same time, give this instance a name (e.g. IC9700). It starts with a copy of your settings, without the radio: choose its radio in Settings › Radio. Next time you can start it directly with  -r &lt;name&gt;.</source>
+        <translation>%1 เปิดอยู่แล้ว
+
+หากจะใช้วิทยุอีกเครื่องพร้อมกัน ตั้งชื่อให้อินสแตนซ์นี้ (เช่น IC9700) มันเริ่มด้วยสำเนาการตั้งค่าของคุณโดยไม่มีวิทยุ: เลือกวิทยุใน การตั้งค่า › วิทยุ ครั้งหน้าเริ่มได้ตรง ๆ ด้วย  -r &lt;name&gt;</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>ไฟล์การตั้งค่าเสียหาย (อาจปิด PC ขณะกำลังบันทึก)</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>NBMODES คืนสำเนาดีล่าสุดของการตั้งค่าให้เองแล้ว ตรวจการตั้งค่าวิทยุและเสียง; การเปลี่ยนหลังสำเนานั้นอาจหายไป
+
+ไฟล์ที่เสียเก็บไว้เป็น:
+%1</translation>
     </message>
 </context>
 <context>
@@ -23507,6 +29423,11 @@ Choose Retry after closing the other instance.</source>
         <source>%1 callsigns — %2. The previous one is in CALL3.bak.</source>
         <translation>%1 สัญญาณเรียกขาน — %2 อันก่อนหน้าอยู่ใน CALL3.bak</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="660"/>
+        <source>%1 cannot be read now, perhaps another program is using it. Nothing was changed: it will be tried again later.</source>
+        <translation>อ่าน %1 ตอนนี้ไม่ได้ อาจมีโปรแกรมอื่นใช้อยู่ ไม่ได้เปลี่ยนอะไร: จะลองใหม่ภายหลัง</translation>
+    </message>
 </context>
 <context>
     <name>nbm::CallInfo</name>
@@ -23696,6 +29617,11 @@ Choose Retry after closing the other instance.</source>
         <source>Name</source>
         <translation>ชื่อ</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Not found on QRZ.com</source>
+        <translation>ไม่พบบน QRZ.com</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ClusterClient</name>
@@ -23746,6 +29672,42 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmCluster.cpp" line="250"/>
         <source>the server blocks logins for %1 s: retrying later</source>
         <translation>เซิร์ฟเวอร์บล็อกการเข้าสู่ระบบ %1 วิ: ลองใหม่ภายหลัง</translation>
+    </message>
+    <message>
+        <source>closed by the server</source>
+        <translation>เซิร์ฟเวอร์ปิด</translation>
+    </message>
+    <message>
+        <source>not answering</source>
+        <translation>ไม่ตอบ</translation>
+    </message>
+    <message>
+        <source>not answering (connected, but the server stays silent)</source>
+        <translation>ไม่ตอบ (เชื่อมต่อแล้ว แต่เซิร์ฟเวอร์เงียบ)</translation>
+    </message>
+    <message>
+        <source>the server refuses the connection: try another cluster</source>
+        <translation>เซิร์ฟเวอร์ปฏิเสธการเชื่อมต่อ: ลอง cluster อื่น</translation>
+    </message>
+    <message>
+        <source>connection lost: no data from the server</source>
+        <translation>การเชื่อมต่อขาด: ไม่มีข้อมูลจากเซิร์ฟเวอร์</translation>
+    </message>
+    <message>
+        <source>%1 is not answering: using the backup server %2</source>
+        <translation>%1 ไม่ตอบ: ใช้เซิร์ฟเวอร์สำรอง %2</translation>
+    </message>
+    <message>
+        <source>(hidden)</source>
+        <translation>(ซ่อน)</translation>
+    </message>
+    <message>
+        <source>(not sent: not connected)</source>
+        <translation>(ไม่ได้ส่ง: ไม่ได้เชื่อมต่อ)</translation>
+    </message>
+    <message>
+        <source>(not sent: not logged in)</source>
+        <translation>(ไม่ได้ส่ง: ไม่ได้ล็อกอิน)</translation>
     </message>
 </context>
 <context>
@@ -23902,6 +29864,21 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmDxccAlert.cpp" line="150"/>
         <source>NBMODES: new DXCC</source>
         <translation>NBMODES: DXCC ใหม่</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
+        <source>%1: new on %2 (worked on %3, confirmed on Club Log)</source>
+        <translation>%1: ใหม่บน %2 (ติดต่อแล้วบน %3, ยืนยันบน Club Log)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="114"/>
+        <source>%1: confirmed on %2 (Club Log)</source>
+        <translation>%1: ยืนยันบน %2 (Club Log)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="184"/>
+        <source>NBMODES — DXCC worked %1, confirmed %2 (Club Log)</source>
+        <translation>NBMODES — DXCC ติดต่อแล้ว %1, ยืนยัน %2 (Club Log)</translation>
     </message>
 </context>
 <context>
@@ -24203,6 +30180,18 @@ Choose Retry after closing the other instance.</source>
         <source>new on the band</source>
         <translation>ใหม่บนย่าน</translation>
     </message>
+    <message>
+        <source>Same score: first the path most open now (UTC time, band, distance, day/night at both ends)</source>
+        <translation>คะแนนเท่ากัน: ก่อนเส้นทางที่เปิดที่สุดตอนนี้ (เวลา UTC ย่าน ระยะ กลางวัน/กลางคืนของสองฝั่ง)</translation>
+    </message>
+    <message>
+        <source>Only DXCC not confirmed on LoTW (confirmations read from the log or the LoTW report)</source>
+        <translation>เฉพาะ DXCC ที่ยังไม่ยืนยันบน LoTW (อ่านการยืนยันจากบันทึกหรือรายงาน LoTW)</translation>
+    </message>
+    <message>
+        <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
+        <translation>โบนัสเล็กน้อยให้ผู้ที่แรงขึ้น หักผู้ที่จางลง (แนวโน้ม SNR)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanAudioInput</name>
@@ -24316,6 +30305,10 @@ PTT ผ่าน CAT</translation>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="143"/>
         <source>(saved in the system keychain)</source>
         <translation>(บันทึกใน keychain ของระบบ)</translation>
+    </message>
+    <message>
+        <source>On the radio set the modulation input of the DATA mode in use to LAN (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD, factory setting ACC), otherwise it transmits without audio.</source>
+        <translation>บนวิทยุ ตั้ง modulation input ของโหมด DATA ที่ใช้เป็น LAN (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD ค่าโรงงาน ACC) ไม่เช่นนั้นจะส่งโดยไม่มีเสียง</translation>
     </message>
 </context>
 <context>
@@ -24829,6 +30822,30 @@ PTT ผ่าน CAT</translation>
         <source>Users</source>
         <translation type="vanished">ผู้ใช้</translation>
     </message>
+    <message>
+        <source>Sked request found in the last message of this station: one click sets DX call, frequency, mode, Tx period and starts the sked in NBMODES (nothing is sent in the chat)</source>
+        <translation>พบคำขอนัดหมายในข้อความล่าสุดของสถานีนี้: คลิกเดียวตั้งคอลล์ DX ความถี่ โหมด คาบ Tx และเริ่มนัดหมายใน NBMODES (ไม่ส่งอะไรในแชต)</translation>
+    </message>
+    <message>
+        <source>me 1st</source>
+        <translation>ฉัน 1st</translation>
+    </message>
+    <message>
+        <source>me 2nd</source>
+        <translation>ฉัน 2nd</translation>
+    </message>
+    <message>
+        <source>Sked: %1</source>
+        <translation>นัดหมาย: %1</translation>
+    </message>
+    <message>
+        <source>Ready to send: press Send (or Enter) to send it, or clear it</source>
+        <translation>พร้อมส่ง: กด Send (หรือ Enter) เพื่อส่ง หรือล้างออก</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>เรียก</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogBatchUpload</name>
@@ -24950,6 +30967,41 @@ PTT ผ่าน CAT</translation>
         <location filename="../widgets/NbmLogUpload.cpp" line="79"/>
         <source>credentials missing</source>
         <translation>ไม่มีข้อมูลรับรอง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="280"/>
+        <source>%1 QSOs accepted (Club Log processes them within a minute)</source>
+        <translation>รับ %1 QSO (Club Log ประมวลผลภายในหนึ่งนาที)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="291"/>
+        <source>QSO refused, set aside in uploads-rifiutati.adi: %1</source>
+        <translation>QSO ถูกปฏิเสธ แยกไว้ใน uploads-rifiutati.adi: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="297"/>
+        <source>no answer (%1), the queue retries by itself</source>
+        <translation>ไม่มีคำตอบ (%1) คิวจะลองใหม่เอง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="300"/>
+        <source>credentials refused (HTTP %1: %2)</source>
+        <translation>ข้อมูลรับรองถูกปฏิเสธ (HTTP %1: %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="303"/>
+        <source>the service asked to stop (HTTP %1: %2)</source>
+        <translation>บริการขอให้หยุด (HTTP %1: %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="308"/>
+        <source>%1 QSOs refused in a row, check callsign and settings (last answer: %2)</source>
+        <translation>%1 QSO ถูกปฏิเสธติดต่อกัน ตรวจคอลล์และการตั้งค่า (คำตอบล่าสุด: %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
+        <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
+        <translation>Club Log ปฏิเสธ QSO ของ %1: ตรวจว่าคอลล์อยู่ในบัญชีของคุณ หรือข้อมูลรับรอง (HTTP %2: %3)</translation>
     </message>
 </context>
 <context>
@@ -25319,6 +31371,81 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <translation>วันที่ UTC แบบ YYYYMMDD ตามด้วย hhmmss ได้; ตัวคั่นจะถูกเพิกเฉย
 แสดงเป็นสีแดงเมื่อไม่ใช่วันที่ที่ถูกต้อง: เมื่อนั้นจะไม่มีการกรองใด ๆ</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Extract for one station (OQRS)…</source>
+        <translation>สกัดของสถานีเดียว (OQRS)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Extract for OQRS</source>
+        <translation>สกัดสำหรับ OQRS</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Callsign of the station (/P, /M and /QRP included; with another prefix or suffix only that callsign):</source>
+        <translation>คอลล์ของสถานี (รวม /P, /M และ /QRP; มีคำนำหน้าหรือต่อท้ายอื่น เฉพาะคอลล์นั้น):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>No QSO with %1 in the log.</source>
+        <translation>ไม่มี QSO กับ %1 ในบันทึก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>QSOs with %1 (for OQRS)</source>
+        <translation>QSO กับ %1 (สำหรับ OQRS)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>%1 QSOs with %2. Copy the lines into the OQRS form of the station (or of its QSL manager), or save them in ADIF or CSV to upload them.</source>
+        <translation>%1 QSO กับ %2 คัดลอกบรรทัดลงแบบ OQRS ของสถานี (หรือ QSL manager) หรือบันทึกเป็น ADIF หรือ CSV เพื่ออัปโหลด</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Copy</source>
+        <translation>คัดลอก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save ADIF…</source>
+        <translation>บันทึก ADIF…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save CSV…</source>
+        <translation>บันทึก CSV…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save ADIF</source>
+        <translation>บันทึก ADIF</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save CSV</source>
+        <translation>บันทึก CSV</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>CSV (*.csv)</source>
+        <translation>CSV (*.csv)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>This is the log file itself: choose another file name.</source>
+        <translation>นี่คือไฟล์บันทึกเอง: เลือกชื่อไฟล์อื่น</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>The log is in use by another program: nothing has been changed, try again.</source>
+        <translation>บันทึกถูกโปรแกรมอื่นใช้อยู่: ไม่ได้เปลี่ยนอะไร ลองอีกครั้ง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
+        <translation>เขียนสำเนาสำรองของบันทึกไม่ได้ (ดิสก์เต็ม?): บันทึกไม่เปลี่ยน</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -25371,6 +31498,52 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmManualWindow.cpp" line="136"/>
         <source>The PDF manual could not be opened: %1</source>
         <translation>เปิดคู่มือ PDF ไม่ได้: %1</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>คู่มือ</translation>
+    </message>
+    <message>
+        <source>Search the manual (Ctrl+F)…</source>
+        <translation>ค้นในคู่มือ (Ctrl+F)…</translation>
+    </message>
+    <message>
+        <source>Type one or more words, in any order. The results open under this line: Enter opens the first, the arrow keys choose, Esc closes. It also finds the menu entries (☰ › …).</source>
+        <translation>พิมพ์คำหนึ่งหรือหลายคำ ลำดับใดก็ได้ ผลเปิดใต้บรรทัดนี้: Enter เปิดอันแรก ปุ่มลูกศรเลือก Esc ปิด ค้นรายการเมนู (☰ › …) ได้ด้วย</translation>
+    </message>
+    <message>
+        <source>Previous place in this page where the words you searched appear</source>
+        <translation>ตำแหน่งก่อนหน้าในหน้านี้ที่มีคำค้น</translation>
+    </message>
+    <message>
+        <source>Next place in this page where the words you searched appear</source>
+        <translation>ตำแหน่งถัดไปในหน้านี้ที่มีคำค้น</translation>
+    </message>
+    <message>
+        <source>Preparing the search index…</source>
+        <translation>กำลังเตรียมดัชนีค้นหา…</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>เมนู</translation>
+    </message>
+    <message>
+        <source>Nothing found for “%1”. Try fewer or different words.</source>
+        <translation>ไม่พบ “%1” ลองใช้คำน้อยลงหรือคำอื่น</translation>
+    </message>
+    <message>
+        <source>No results · %1 ms</source>
+        <translation>ไม่มีผล · %1 ms</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n result(s) for “%1” · Enter opens, arrows choose, Esc closes · %2 ms</source>
+        <translation>
+            <numerusform>%n ผลสำหรับ “%1” · Enter เปิด ลูกศรเลือก Esc ปิด · %2 ms</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Where it is: ☰ › %1</source>
+        <translation>อยู่ที่: ☰ › %1</translation>
     </message>
 </context>
 <context>
@@ -25493,6 +31666,54 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="116"/>
         <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
         <translation>ถ้าไม่ปลดล็อก จะใช้ขีดจำกัดของ LZ2HV: เพียง 1 สล็อตในย่านย่อย HF ใน Q65 และใน VHF ยุโรป และเฉพาะโปรโตคอลมาตรฐาน เมื่อเปิด «FT8 Activity»: 1 สล็อตและไม่มี SMSG เมื่อมีหลายสล็อต (FT8) กำลังจะถูกแบ่งระหว่างสล็อต เหมือน Fox</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>Log Multi Answer QSOs automatically, without the Log QSO window</source>
+        <translation>บันทึก QSO ของ Multi Answer อัตโนมัติ โดยไม่มีหน้าต่าง Log QSO</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>Each QSO goes into the log when it ends (RR73/73), even with «Prompt me to log QSO» on. A QSO already logged in the last 10 minutes (same call, band and mode) is not logged twice.</source>
+        <translation>QSO แต่ละรายการลงบันทึกเมื่อจบ (RR73/73) แม้เปิด «ถามก่อนบันทึก QSO» QSO ที่บันทึกใน 10 นาทีล่าสุด (คอลล์ ย่าน โหมดเดียวกัน) ไม่บันทึกซ้ำ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>together with the main log</source>
+        <translation>รวมกับบันทึกหลัก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>separate ADIF file</source>
+        <translation>ไฟล์ ADIF แยก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>Together: Multi Answer QSOs go into the main log, UDP and the online logs as usual.
+Separate: they go only into an ADIF file of their own, one per Multi Answer session (folder MultiAnswer next to the log); not into the main log, UDP, N1MM, Club Log, QRZ, Cloudlog or eQSL. They still count as worked. When you switch Multi Answer off the program shows where the file is.</source>
+        <translation>รวม: QSO ของ Multi Answer ลงบันทึกหลัก UDP และบันทึกออนไลน์ตามปกติ
+แยก: ลงเฉพาะไฟล์ ADIF ของตัวเอง หนึ่งไฟล์ต่อเซสชัน Multi Answer (โฟลเดอร์ MultiAnswer ข้างบันทึก); ไม่ลงบันทึกหลัก UDP, N1MM, Club Log, QRZ, Cloudlog หรือ eQSL ยังนับว่าติดต่อแล้ว เมื่อปิด Multi Answer โปรแกรมจะบอกว่าไฟล์อยู่ที่ไหน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>Multi Answer log</source>
+        <translation>บันทึก Multi Answer</translation>
+    </message>
+    <message>
+        <source>Same score: first the path most open now (UTC time, band, distance, day/night at both ends)</source>
+        <translation>คะแนนเท่ากัน: ก่อนเส้นทางที่เปิดที่สุดตอนนี้ (เวลา UTC ย่าน ระยะ กลางวัน/กลางคืนของสองฝั่ง)</translation>
+    </message>
+    <message>
+        <source>DXCC not confirmed on LoTW first (confirmations read from the log or the LoTW report)</source>
+        <translation>DXCC ที่ยังไม่ยืนยันบน LoTW ก่อน (อ่านการยืนยันจากบันทึกหรือรายงาน LoTW)</translation>
+    </message>
+    <message>
+        <source>In the queue, a small bonus to who is getting stronger and a malus to who is fading (SNR trend)</source>
+        <translation>ในคิว โบนัสเล็กน้อยให้ผู้ที่แรงขึ้น และหักผู้ที่จางลง (แนวโน้ม SNR)</translation>
+    </message>
+    <message>
+        <source>Last 4 passes of each station: +3 dB or more is rising, -3 dB or less is fading. Only inside the same group: «answer now» and QSOs half done still come first. Not with «order of arrival».</source>
+        <translation>4 รอบล่าสุดของแต่ละสถานี: +3 dB ขึ้นไป คือแรงขึ้น, -3 dB ลงไปคือจางลง ใช้ภายในกลุ่มเดียวกันเท่านั้น: «ตอบทันที» และ QSO ที่ค้างครึ่งทางยังมาก่อน ไม่ใช้กับ «ลำดับที่มา»</translation>
     </message>
 </context>
 <context>
@@ -25836,6 +32057,10 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>server not found</source>
         <translation>ไม่พบเซิร์ฟเวอร์</translation>
     </message>
+    <message>
+        <source>network error</source>
+        <translation>ข้อผิดพลาดเครือข่าย</translation>
+    </message>
 </context>
 <context>
     <name>nbm::PingDisplay</name>
@@ -26164,6 +32389,97 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1127"/>
         <source>RX excluded</source>
         <translation>ยกเว้น RX</translation>
+    </message>
+    <message>
+        <source>Sked</source>
+        <translation>นัดหมาย</translation>
+    </message>
+    <message>
+        <source>Sked %1&apos;</source>
+        <translation>นัดหมาย %1&apos;</translation>
+    </message>
+    <message>
+        <source>Sked: the Tx period (1st/2nd) stays the one chosen now for the whole sked, and after the minutes on the right the sked ends by itself with Tx disabled. The give-up of random QSOs does not apply during a sked</source>
+        <translation>นัดหมาย: คาบ Tx (1st/2nd) คงตามที่เลือกตอนนี้ตลอดการนัดหมาย และหลังจำนวนนาทีทางขวาการนัดหมายจบเองพร้อมปิด Tx การเลิกของ QSO สุ่มไม่ใช้ระหว่างนัดหมาย</translation>
+    </message>
+    <message>
+        <source>Length of the sked: Tx is disabled when it ends</source>
+        <translation>ความยาวนัดหมาย: Tx ปิดเมื่อจบ</translation>
+    </message>
+    <message>
+        <source>L</source>
+        <comment>long ping (burst, 1 s or more)</comment>
+        <translation>L</translation>
+    </message>
+    <message>
+        <source>S</source>
+        <comment>short ping (under 1 s)</comment>
+        <translation>S</translation>
+    </message>
+    <message>
+        <source>the Dec number matches the red line on the spectrum; the ms column is the ping length, S = short ping, L = long ping (1 s or more); — = ping not decoded</source>
+        <translation>หมายเลข Dec ตรงกับเส้นแดงบนสเปกตรัม; คอลัมน์ ms คือความยาว ping, S = ping สั้น, L = ping ยาว (1 วิ ขึ้นไป); — = ping ที่ไม่ถอดรหัส</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="628"/>
+        <source>Also MSK144</source>
+        <translation>MSK144 ด้วย</translation>
+    </message>
+    <message>
+        <source>Also run the WSJT-X MSK144 decoder on the same audio while receiving this mode (MSK144 lines in Band Activity). Off: less CPU, only this mode is decoded. Saved for each mode; in JT6M it never runs</source>
+        <translation>รันตัวถอดรหัส MSK144 ของ WSJT-X บนเสียงเดียวกันขณะรับโหมดนี้ (บรรทัด MSK144 ในกิจกรรมย่าน) ปิด: CPU น้อยลง ถอดเฉพาะโหมดนี้ บันทึกแยกตามโหมด; ใน JT6M ไม่รัน</translation>
+    </message>
+    <message>
+        <source>2nd decoder (N)</source>
+        <translation>ตัวถอดรหัสที่ 2 (N)</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>ตัวถอดรหัส FSK441 ตัวที่สอง (N) เลือกได้ ปิดตามค่าเริ่มต้น ทำงานหลัง MSHV บนเสียงเดียวกันและหา ping บน 4 โทนเท่านั้น โดยใช้สัญญาณรบกวนของวินาทีที่เงียบที่สุดในคาบ คลิกแบบ wideband ถูกทิ้ง CPU: ประมาณ 20 ms ต่อคาบ 30 วิบน PC รุ่นใหม่ บนรุ่นเก่ามากกว่าหลายเท่า บรรทัดที่พบเฉพาะจากตัวนี้มีเครื่องหมาย (N): แสดงและบันทึก แต่ไม่เลื่อนลำดับอัตโนมัติและไม่นับว่าได้ยิน DX</translation>
+    </message>
+    <message>
+        <source>No clicks</source>
+        <translation>ไม่เอา click</translation>
+    </message>
+    <message>
+        <source>FSK441: pings shorter than about 25 ms with the same energy over the whole band and without the 4 FSK441 tones (wideband clicks, e.g. a thermostat) are discarded before decoding, in MSHV and in «N». A click with the mouse always decodes. Each one is written in the verbose log as IMPULSO SCARTATO</source>
+        <translation>FSK441: ping สั้นกว่าประมาณ 25 ms ที่พลังงานเท่ากันทั้งแถบและไม่มีโทน FSK441 4 โทน (click แถบกว้าง เช่น เทอร์โมสตัต) ถูกทิ้งก่อนถอดรหัส ใน MSHV และ «N» การคลิกเมาส์ถอดรหัสเสมอ แต่ละอันเขียนใน verbose log ว่า IMPULSO SCARTATO</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>น้ำเงิน</translation>
+    </message>
+    <message>
+        <source>Grey</source>
+        <translation>เทา</translation>
+    </message>
+    <message>
+        <source>Classic</source>
+        <translation>คลาสสิก</translation>
+    </message>
+    <message>
+        <source>Colours of the meteor scatter display (drawing only, decoding does not change)</source>
+        <translation>สีของจอ meteor scatter (เฉพาะการวาด การถอดรหัสไม่เปลี่ยน)</translation>
+    </message>
+    <message>
+        <source>Rx</source>
+        <translation>Rx</translation>
+    </message>
+    <message>
+        <source>Green line of the Rx audio frequency (centre of the F Tol window) on the display</source>
+        <translation>เส้นสีเขียวของความถี่เสียง Rx (กลางหน้าต่าง F Tol) บนจอ</translation>
+    </message>
+    <message>
+        <source>Minimum ping strength for decoding in this mode (MSHV «S Limit»; ISCAT: «Sync»). Lower it for weak pings (more decodes and more false lines), raise it if noise gives too many lines. Saved separately for JTMS, ISCAT and JT6M</source>
+        <translation>ความแรง ping ต่ำสุดสำหรับถอดรหัสในโหมดนี้ (MSHV «S Limit»; ISCAT: «Sync») ลดสำหรับ ping อ่อน (ถอดได้มากขึ้นและบรรทัดปลอมมากขึ้น) เพิ่มถ้าสัญญาณรบกวนให้บรรทัดมากเกิน บันทึกแยกสำหรับ JTMS, ISCAT และ JT6M</translation>
+    </message>
+    <message>
+        <source>Sync</source>
+        <translation>Sync</translation>
+    </message>
+    <message>
+        <source>S Limit</source>
+        <translation>S Limit</translation>
     </message>
 </context>
 <context>
@@ -26641,6 +32957,14 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>Radio RF power</source>
         <translation>กำลัง RF ของวิทยุ</translation>
     </message>
+    <message>
+        <source>Power: set on the radio</source>
+        <translation>กำลัง: ตั้งบนวิทยุ</translation>
+    </message>
+    <message>
+        <source>This radio does not accept the RF power via CAT: set it on the radio. With &quot;Read and display PWR and SWR&quot; ticked in Settings &gt; Radio, NBMODES shows the output power while transmitting, if the radio sends it.</source>
+        <translation>วิทยุนี้ไม่รับกำลัง RF ผ่าน CAT: ตั้งบนวิทยุ เมื่อติ๊ก &quot;อ่านและแสดง PWR และ SWR&quot; ใน การตั้งค่า &gt; วิทยุ NBMODES แสดงกำลังเอาต์พุตขณะส่ง ถ้าวิทยุส่งมา</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>
@@ -26663,6 +32987,253 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../Audio/NbmSdrInput.cpp" line="430"/>
         <source>SDR source &quot;%1&quot;: %2</source>
         <translation>แหล่ง SDR &quot;%1&quot;: %2</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>I/Q file not found: %1</source>
+        <translation>ไม่พบไฟล์ I/Q: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>the I/Q file is not a WAV file</source>
+        <translation>ไฟล์ I/Q ไม่ใช่ไฟล์ WAV</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>the I/Q file must be a 16-bit stereo WAV (I left, Q right)</source>
+        <translation>ไฟล์ I/Q ต้องเป็น WAV สเตอริโอ 16 บิต (I ซ้าย Q ขวา)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>the I/Q file is empty</source>
+        <translation>ไฟล์ I/Q ว่างเปล่า</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrSoundIq.cpp" line="1"/>
+        <source>I/Q sound card &quot;%1&quot; not found</source>
+        <translation>ไม่พบการ์ดเสียง I/Q &quot;%1&quot;</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrSoundIq.cpp" line="1"/>
+        <source>the sound card &quot;%1&quot; does not accept 16-bit stereo at %2 Hz</source>
+        <translation>การ์ดเสียง &quot;%1&quot; ไม่รับ 16 บิตสเตอริโอที่ %2 Hz</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrSoundIq.cpp" line="1"/>
+        <source>the I/Q sound card did not start</source>
+        <translation>การ์ดเสียง I/Q ไม่เริ่ม</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrTci.cpp" line="1"/>
+        <source>invalid TCI address (e.g. localhost:40001 or localhost:40001#2)</source>
+        <translation>ที่อยู่ TCI ไม่ถูกต้อง (เช่น localhost:40001 หรือ localhost:40001#2)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the ExtIO DLL is still busy: close the other source that uses it, or restart NBMODES</source>
+        <translation>ExtIO DLL ยังไม่ว่าง: ปิดแหล่งอื่นที่ใช้อยู่ หรือรีสตาร์ท NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrWorker.hpp" line="1"/>
+        <source>the receiver does not answer: close the other programs that use it, or restart NBMODES</source>
+        <translation>ตัวรับไม่ตอบ: ปิดโปรแกรมอื่นที่ใช้อยู่ หรือรีสตาร์ท NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the ExtIO DLL does not answer (%1)</source>
+        <translation>ExtIO DLL ไม่ตอบ (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the 32-bit bridge for ExtIO DLLs is from another NBMODES version: install NBMODES again</source>
+        <translation>ตัวเชื่อม 32 บิตสำหรับ ExtIO DLL เป็นของ NBMODES เวอร์ชันอื่น: ติดตั้ง NBMODES ใหม่</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>another DLL that it needs is missing (often the Visual C++ runtime)</source>
+        <translation>DLL อื่นที่ต้องใช้หายไป (มักเป็น Visual C++ runtime)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the ExtIO DLL stopped the I/Q stream: start it again from its window, or reopen the SDR source</source>
+        <translation>ExtIO DLL หยุดสตรีม I/Q: เริ่มใหม่จากหน้าต่างของมัน หรือเปิดแหล่ง SDR ใหม่</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>the SDRplay receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>ตัวรับ SDRplay ถูกถอดหรือหยุด: ตรวจสาย USB แล้วเปิดแหล่ง SDR ใหม่เพื่อลองอีก</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the 32-bit bridge for ExtIO DLLs is missing (%1): install NBMODES again</source>
+        <translation>ตัวเชื่อม 32 บิตสำหรับ ExtIO DLL หาย (%1): ติดตั้ง NBMODES ใหม่</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the 32-bit bridge for ExtIO DLLs did not start: %1</source>
+        <translation>ตัวเชื่อม 32 บิตสำหรับ ExtIO DLL ไม่เริ่ม: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the ExtIO DLL stopped working (error 0x%1): reopen the SDR source to try again</source>
+        <translation>ExtIO DLL หยุดทำงาน (ข้อผิดพลาด 0x%1): เปิดแหล่ง SDR ใหม่เพื่อลองอีก</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>this ExtIO DLL is 64-bit and this NBMODES is 32-bit: it cannot be loaded (use the 64-bit NBMODES)</source>
+        <translation>ExtIO DLL นี้เป็น 64 บิตแต่ NBMODES นี้เป็น 32 บิต: โหลดไม่ได้ (ใช้ NBMODES 64 บิต)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>this ExtIO DLL is for another processor (PE machine 0x%1): it cannot be loaded</source>
+        <translation>ExtIO DLL นี้สำหรับโปรเซสเซอร์อื่น (PE machine 0x%1): โหลดไม่ได้</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>ExtIO DLL not loaded: %1</source>
+        <translation>ไม่ได้โหลด ExtIO DLL: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the DLL is not a complete ExtIO (InitHW/OpenHW/StartHW/StopHW/CloseHW/SetCallback)</source>
+        <translation>DLL นี้ไม่ใช่ ExtIO ที่ครบ (InitHW/OpenHW/StartHW/StopHW/CloseHW/SetCallback)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>InitHW: device not found</source>
+        <translation>InitHW: ไม่พบอุปกรณ์</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>ExtIO I/Q format %1 not supported</source>
+        <translation>ไม่รองรับรูปแบบ I/Q ของ ExtIO %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>OpenHW: opening failed</source>
+        <translation>OpenHW: เปิดไม่สำเร็จ</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>StartHW: stream not started</source>
+        <translation>StartHW: สตรีมไม่เริ่ม</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>FTDI D3XX driver not found (FTD3XX.dll / libftd3xx): install the Icom USB I/Q package</source>
+        <translation>ไม่พบไดรเวอร์ FTDI D3XX (FTD3XX.dll / libftd3xx): ติดตั้งแพ็กเกจ Icom USB I/Q</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="153"/>
+        <source>FTD3XX.dll in %1 does not contain the D3XX functions (old or different version): install the current FTD3XX.dll from the FTDI site (D3XX Drivers page) in %2, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>FTD3XX.dll ใน %1 ไม่มีฟังก์ชัน D3XX (รุ่นเก่าหรือต่างรุ่น): ติดตั้ง FTD3XX.dll ปัจจุบันจากเว็บ FTDI (หน้า D3XX Drivers) ใน %2 หรือเลือกพาธใน File หรือ DLL ของแหล่งรับ SDR</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="158"/>
+        <source>FTD3XX.dll (%1-bit) in %2 could not be loaded: copy the %1-bit FTD3XX.dll from the FTDI site (D3XX Drivers page) into %3, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>โหลด FTD3XX.dll (%1 บิต) ใน %2 ไม่ได้: คัดลอก FTD3XX.dll %1 บิตจากเว็บ FTDI (หน้า D3XX Drivers) ลง %3 หรือเลือกพาธใน File หรือ DLL ของแหล่งรับ SDR</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="163"/>
+        <source>Found FTD3XX.dll (%1-bit) in %2: this NBMODES is %3-bit and needs the %3-bit FTD3XX.dll (FTDI site, D3XX Drivers page). Copy it into %4, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>พบ FTD3XX.dll (%1 บิต) ใน %2: NBMODES นี้เป็น %3 บิตและต้องใช้ FTD3XX.dll %3 บิต (เว็บ FTDI หน้า D3XX Drivers) คัดลอกลง %4 หรือเลือกพาธใน File หรือ DLL ของแหล่งรับ SDR</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="166"/>
+        <source>FTDI D3XX driver not found (FTD3XX.dll). 1) Install the FTDI D3XX driver (Icom USB I/Q package or FTDI site, D3XX Drivers page); 2) copy the %1-bit FTD3XX.dll into %2, or choose its path in File or DLL of the SDR receive source; 3) connect the IC-7610 [USB 2] port with a USB 3 cable.</source>
+        <translation>ไม่พบไดรเวอร์ FTDI D3XX (FTD3XX.dll) 1) ติดตั้งไดรเวอร์ FTDI D3XX (แพ็กเกจ Icom USB I/Q หรือเว็บ FTDI หน้า D3XX Drivers); 2) คัดลอก FTD3XX.dll %1 บิตลง %2 หรือเลือกพาธใน File หรือ DLL ของแหล่งรับ SDR; 3) ต่อพอร์ต [USB 2] ของ IC-7610 ด้วยสาย USB 3</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>no D3XX device: is the IC-7610 connected to the [USB 2] port with a USB 3 cable?</source>
+        <translation>ไม่มีอุปกรณ์ D3XX: ต่อ IC-7610 ที่พอร์ต [USB 2] ด้วยสาย USB 3 หรือยัง?</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="94"/>
+        <source>The FTD3XXWU.dll included with NBMODES (FTDI WinUSB driver) does not see the radio either: with the driver of the Icom package FTD3XX.dll is needed.</source>
+        <translation>FTD3XXWU.dll ที่มากับ NBMODES (ไดรเวอร์ FTDI WinUSB) ก็ไม่เห็นวิทยุ: กับไดรเวอร์ของแพ็กเกจ Icom ต้องใช้ FTD3XX.dll</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="107"/>
+        <source>On Linux a normal user also needs the udev rule for USB 0c26:0029 (file 99-icom-ic7610-d3xx.rules, see the manual, «IC-7610 direct»).</source>
+        <translation>บน Linux ผู้ใช้ปกติต้องมีกฎ udev สำหรับ USB 0c26:0029 ด้วย (ไฟล์ 99-icom-ic7610-d3xx.rules ดูคู่มือ «IC-7610 ต่อตรง»)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>the [USB 2] port could not be opened</source>
+        <translation>เปิดพอร์ต [USB 2] ไม่ได้</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>the radio did not accept switching the I/Q on (1A 0B 01)</source>
+        <translation>วิทยุไม่รับการเปิด I/Q (1A 0B 01)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>SDRplay API not found: install it from https://www.sdrplay.com/api/ (it is not included in NBMODES)</source>
+        <translation>ไม่พบ SDRplay API: ติดตั้งจาก https://www.sdrplay.com/api/ (ไม่รวมใน NBMODES)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>sdrplay_api_Open: the SDRplay service is not running</source>
+        <translation>sdrplay_api_Open: บริการ SDRplay ไม่ทำงาน</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>SDRplay API version %1 is too old (3.x needed)</source>
+        <translation>SDRplay API เวอร์ชัน %1 เก่าเกินไป (ต้อง 3.x)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>no RSP connected</source>
+        <translation>ไม่มี RSP เชื่อมต่อ</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>RSP busy with another program</source>
+        <translation>RSP ถูกโปรแกรมอื่นใช้อยู่</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>sdrplay_api_GetDeviceParams failed</source>
+        <translation>sdrplay_api_GetDeviceParams ล้มเหลว</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>sdrplay_api_Init: stream not started</source>
+        <translation>sdrplay_api_Init: สตรีมไม่เริ่ม</translation>
+    </message>
+    <message>
+        <source>Windows does not see the IC-7610 on the [USB 2] port: turn the radio on and connect its [USB 2] port directly to a USB 3 port of the PC, without a hub.</source>
+        <translation>Windows ไม่เห็น IC-7610 ที่พอร์ต [USB 2]: เปิดวิทยุและต่อพอร์ต [USB 2] ตรงเข้าพอร์ต USB 3 ของ PC ไม่ผ่านฮับ</translation>
+    </message>
+    <message>
+        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
+        <translation>Windows เห็น IC-7610 ที่พอร์ต [USB 2] แต่ไม่มีไดรเวอร์ ปิดวิทยุ ถอดสาย [USB 2] ติดตั้งแพ็กเกจ Icom USB I/Q (setup64.exe หรือ setup32.exe บน Windows 32 บิต ในโฟลเดอร์ drivers\icom-ic7610-usb-iq ของ NBMODES) เสียบสายใหม่แล้วเปิดวิทยุ</translation>
+    </message>
+    <message>
+        <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>ไม่พบไลบรารี FTDI D3XX: ดาวน์โหลดสำหรับระบบนี้จากเว็บ FTDI (หน้า D3XX Drivers) แล้วคัดลอก %1 ลง /usr/local/lib หรือเลือกพาธใน File หรือ DLL ของแหล่งรับ SDR</translation>
+    </message>
+    <message>
+        <source>close HDSDR or any other program that uses the I/Q of the IC-7610.</source>
+        <translation>ปิด HDSDR หรือโปรแกรมอื่นที่ใช้ I/Q ของ IC-7610</translation>
+    </message>
+    <message>
+        <source>the radio answered NG.</source>
+        <translation>วิทยุตอบ NG</translation>
+    </message>
+    <message>
+        <source>no answer; the IC-7610 needs firmware 1.20 or later.</source>
+        <translation>ไม่มีคำตอบ; IC-7610 ต้องใช้ firmware 1.20 ขึ้นไป</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q has stopped (radio off or USB cable unplugged?). NBMODES tries again every 5 seconds.</source>
+        <translation>IC-7610: I/Q หยุด (ปิดวิทยุหรือถอดสาย USB?) NBMODES ลองใหม่ทุก 5 วินาที</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q is back.</source>
+        <translation>IC-7610: I/Q กลับมาแล้ว</translation>
     </message>
 </context>
 <context>
@@ -27347,6 +33918,24 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
         <translation>%1 (NBMODES เริ่ม MSK144 ที่ %2 Hz เสมอ)</translation>
     </message>
+    <message>
+        <source>the spectrum and the decoding will start from %1 Hz: change it with «Start» in the Spectrum window</source>
+        <translation>สเปกตรัมและการถอดรหัสจะเริ่มจาก %1 Hz: เปลี่ยนด้วย «Start» ในหน้าต่างสเปกตรัม</translation>
+    </message>
+    <message>
+        <source>same radio under another name in NBMODES: check the model, then tick it</source>
+        <translation>วิทยุเดียวกันแต่ชื่ออื่นใน NBMODES: ตรวจรุ่นแล้วติ๊ก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="698"/>
+        <source>%1 colours of the other theme</source>
+        <translation>%1 สีของธีมอีกแบบ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="722"/>
+        <source>Message filters</source>
+        <translation>ตัวกรองข้อความ</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -27433,6 +34022,22 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../widgets/NbmStrips.cpp" line="333"/>
         <source>Modes: View › Mode buttons</source>
         <translation>โหมด: มุมมอง › ปุ่มโหมด</translation>
+    </message>
+    <message>
+        <source>Mode: choose it from the list (the Mode row is hidden; show it again in View › Show the Mode and Band rows)</source>
+        <translation>โหมด: เลือกจากรายการ (แถวโหมดซ่อนอยู่; แสดงอีกใน มุมมอง › แสดงแถวโหมดและย่าน)</translation>
+    </message>
+    <message>
+        <source>Band: choose it from the list (the Band row is hidden; show it again in View › Show the Mode and Band rows)</source>
+        <translation>ย่าน: เลือกจากรายการ (แถวย่านซ่อนอยู่; แสดงอีกใน มุมมอง › แสดงแถวโหมดและย่าน)</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>สถานะ</translation>
+    </message>
+    <message>
+        <source>On a small window the Status, Queues and lists and Receive options cards are folded to leave room to the decodes: this button shows them again.</source>
+        <translation>บนหน้าต่างเล็ก การ์ดสถานะ คิวและรายการ และตัวเลือกรับ พับไว้ให้มีที่สำหรับการถอดรหัส: ปุ่มนี้แสดงอีกครั้ง</translation>
     </message>
 </context>
 <context>
@@ -27616,6 +34221,207 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band</source>
         <translation type="vanished">ความถี่ไดอัลคั่นด้วยจุลภาคเป็น MHz; ต้องอยู่ในย่าน SDR ทั้งหมด</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="364"/>
+        <source>I/Q stream: not connected, reconnecting by itself…</source>
+        <translation>สตรีม I/Q: ไม่ได้เชื่อมต่อ กำลังเชื่อมใหม่เอง…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="365"/>
+        <source>I/Q stream: connected but no samples, restarting the stream…</source>
+        <translation>สตรีม I/Q: เชื่อมต่อแล้วแต่ไม่มีแซมเปิล กำลังเริ่มสตรีมใหม่…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="366"/>
+        <source>I/Q stream: the server sends receiver %1, not the chosen one</source>
+        <translation>สตรีม I/Q: เซิร์ฟเวอร์ส่งตัวรับ %1 ไม่ใช่ตัวที่เลือก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="367"/>
+        <source>I/Q stream: all samples are zero (is the SDR receiver on?)</source>
+        <translation>สตรีม I/Q: แซมเปิลทั้งหมดเป็นศูนย์ (ตัวรับ SDR เปิดอยู่ไหม?)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="368"/>
+        <source>I/Q stream stopped after several attempts: close and reopen this window, or the SDR receive source, to try again</source>
+        <translation>สตรีม I/Q หยุดหลังพยายามหลายครั้ง: ปิดแล้วเปิดหน้าต่างนี้ใหม่ หรือแหล่งรับ SDR เพื่อลองอีก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideModes.hpp" line="184"/>
+        <source>channel %1 (%2 MHz)</source>
+        <translation>ช่อง %1 (%2 MHz)</translation>
+    </message>
+    <message>
+        <source>and %1 more</source>
+        <translation>และอีก %1</translation>
+    </message>
+    <message>
+        <source>Outside the SDR band (%1-%2 MHz), not decoded: %3.</source>
+        <translation>นอกแถบ SDR (%1-%2 MHz) ไม่ถอดรหัส: %3</translation>
+    </message>
+    <message>
+        <source>Move the SDR centre or raise its sample rate, or remove them from the list.</source>
+        <translation>ย้ายศูนย์ SDR หรือเพิ่มอัตราสุ่ม หรือลบออกจากรายการ</translation>
+    </message>
+    <message>
+        <source>With TCI the centre is the radio&apos;s DDS and NBMODES cannot move it: move the DDS on the radio or raise the TCI I/Q sample rate, or remove them from the list.</source>
+        <translation>กับ TCI ศูนย์คือ DDS ของวิทยุและ NBMODES ขยับไม่ได้: ขยับ DDS บนวิทยุหรือเพิ่มอัตราสุ่ม I/Q ของ TCI หรือลบออกจากรายการ</translation>
+    </message>
+    <message>
+        <source>TCI I/Q only offers 48000, 96000, 192000 and 384000 S/s: %1 S/s will be requested.</source>
+        <translation>I/Q ของ TCI ให้เฉพาะ 48000, 96000, 192000 และ 384000 S/s: จะขอ %1 S/s</translation>
+    </message>
+    <message>
+        <source>With TCI the centre is the radio&apos;s DDS (NBMODES cannot move it): at %1 S/s only the channels with a dial frequency from %2 kHz below to %3 kHz above the DDS are received.</source>
+        <translation>กับ TCI ศูนย์คือ DDS ของวิทยุ (NBMODES ขยับไม่ได้): ที่ %1 S/s รับเฉพาะช่องที่ความถี่หน้าปัดตั้งแต่ %2 kHz ต่ำกว่าถึง %3 kHz สูงกว่า DDS</translation>
+    </message>
+    <message>
+        <source>With TCI the centre is the radio&apos;s DDS and NBMODES cannot move it: move the DDS on the radio, or remove them from the list.</source>
+        <translation>กับ TCI ศูนย์คือ DDS ของวิทยุและ NBMODES ขยับไม่ได้: ขยับ DDS บนวิทยุ หรือลบออกจากรายการ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="111"/>
+        <source>Source: %1</source>
+        <translation>แหล่ง: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="114"/>
+        <source>FT2 calling frequencies (dial, USB). No IARU band plan lists them yet: they are the defaults of Decodium (IU8LMC) and MSHV (LZ2HV). 40 m has two in use, 7.052 and 7.062</source>
+        <translation>ความถี่เรียก FT2 (หน้าปัด, USB) ยังไม่มีแผนย่าน IARU ระบุ: เป็นค่าเริ่มต้นของ Decodium (IU8LMC) และ MSHV (LZ2HV) 40 m ใช้สองค่า 7.052 และ 7.062</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="117"/>
+        <source>Add</source>
+        <translation>เพิ่ม</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="118"/>
+        <source>Adds the chosen FT2 frequency to the list, with the FT2 mode; then press Apply</source>
+        <translation>เพิ่มความถี่ FT2 ที่เลือกลงรายการพร้อมโหมด FT2; แล้วกด ใช้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="56"/>
+        <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band. A frequency can be followed by its modes, e.g. 14.074, 14.080 FT4, 14.090 FT8+FT4, 50.260 MSK144; without a mode it uses the mode chosen on the right</source>
+        <translation>ความถี่หน้าปัดเป็น MHz คั่นด้วยจุลภาค; ทั้งหมดต้องอยู่ในแถบ SDR หลังความถี่ใส่โหมดได้ เช่น 14.074, 14.080 FT4, 14.090 FT8+FT4, 50.260 MSK144; ไม่ใส่โหมดใช้โหมดที่เลือกทางขวา</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster · red: a call to me, orange: Wanted, violet: new DXCC</source>
+        <translation>ดับเบิลคลิก: จูนวิทยุไปที่นั่นและใส่คอลล์ใน DX Call · คลิกขวา: สปอตไป DX cluster · แดง: เรียกฉัน, ส้ม: Wanted, ม่วง: DXCC ใหม่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Alerts</source>
+        <translation>การเตือน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Clear</source>
+        <translation>ล้าง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Empties both lists</source>
+        <translation>ล้างทั้งสองรายการ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>New DXCC (desktop and Telegram notifications, with the rules of Settings › Notifications: at most once every 10 minutes per country and band, together with Band Activity) and Wanted stations (status bar: once every 10 minutes per station and band) also from these channels</source>
+        <translation>DXCC ใหม่ (แจ้งเตือนเดสก์ท็อปและ Telegram ตามกฎของ การตั้งค่า › การแจ้งเตือน: ไม่เกินหนึ่งครั้งทุก 10 นาทีต่อประเทศและย่าน ร่วมกับกิจกรรมย่าน) และสถานี Wanted (แถบสถานะ: ครั้งเดียวทุก 10 นาทีต่อสถานีและย่าน) จากช่องเหล่านี้ด้วย</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Send to other programs:</source>
+        <translation>ส่งไปโปรแกรมอื่น:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>UDP</source>
+        <translation>UDP</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Sends these decodes to the UDP server of Settings › Reporting (WSJT-X format, for GridTracker and loggers), as a separate client «… - WIDE» with the channel frequency, so the radio frequency does not seem to change. The client appears with the first wide decode; the extra UDP destinations do not get these lines</source>
+        <translation>ส่งการถอดรหัสเหล่านี้ไปเซิร์ฟเวอร์ UDP ของ การตั้งค่า › การรายงาน (รูปแบบ WSJT-X สำหรับ GridTracker และ logger) เป็นไคลเอนต์แยก «… - WIDE» พร้อมความถี่ช่อง เพื่อไม่ให้ความถี่วิทยุดูเปลี่ยน ไคลเอนต์ปรากฏเมื่อถอดรหัสแถบกว้างครั้งแรก; ปลายทาง UDP เพิ่มเติมไม่ได้บรรทัดเหล่านี้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>ALL_WIDE file</source>
+        <translation>ไฟล์ ALL_WIDE</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Writes these decodes to ALL_WIDE_yyyymmdd.TXT (one file per day) next to ALL.TXT. With many channels up to 100 MB a day: files older than 30 days are deleted</source>
+        <translation>เขียนการถอดรหัสเหล่านี้ลง ALL_WIDE_yyyymmdd.TXT (วันละไฟล์) ข้าง ALL.TXT ช่องมากอาจถึง 100 MB ต่อวัน: ไฟล์เก่ากว่า 30 วันถูกลบ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>DX cluster server, port</source>
+        <translation>เซิร์ฟเวอร์ DX cluster, พอร์ต</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Telnet DX cluster server: «DX de» spots of the stations decoded here and by the radio, for N1MM+, DXLog, Log4OM… (connect the logger to 127.0.0.1 and this port). The same station on the same band is spotted at most every 5 minutes</source>
+        <translation>เซิร์ฟเวอร์ DX cluster แบบ telnet: สปอต «DX de» ของสถานีที่ถอดรหัสที่นี่และของวิทยุ สำหรับ N1MM+, DXLog, Log4OM… (ต่อ logger ไปที่ 127.0.0.1 และพอร์ตนี้) สถานีเดียวกันบนย่านเดียวกันถูกสปอตอย่างมากทุก 5 นาที</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>also from the network</source>
+        <translation>จากเครือข่ายด้วย</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Also other computers of the local network can connect (Windows may ask to allow it in the firewall)</source>
+        <translation>คอมพิวเตอร์อื่นในเครือข่ายภายในเชื่อมต่อได้ด้วย (Windows อาจถามให้อนุญาตในไฟร์วอลล์)</translation>
+    </message>
+    <message>
+        <source>Why</source>
+        <translation>เหตุผล</translation>
+    </message>
+    <message>
+        <source>Heard on</source>
+        <translation>ได้ยินบน</translation>
+    </message>
+    <message>
+        <source>CQ</source>
+        <translation>CQ</translation>
+    </message>
+    <message>
+        <source>DX alerts</source>
+        <translation>การเตือน DX</translation>
+    </message>
+    <message>
+        <source>Only the DX worth a QSO, one row per station with every band and mode it is heard on, the most important first: new DXCC, new band, new mode, DXpedition, Wanted. A row leaves after 15 minutes without hearing the station or when the QSO is logged · double click: tune the radio there, in its mode (FT8/FT4) · right click: spot it (always with the confirmation window)</source>
+        <translation>เฉพาะ DX ที่ควร QSO แถวละสถานีพร้อมทุกย่านและโหมดที่ได้ยิน สำคัญสุดก่อน: DXCC ใหม่ ย่านใหม่ โหมดใหม่ DXpedition Wanted แถวหายเมื่อไม่ได้ยินสถานี 15 นาทีหรือบันทึก QSO แล้ว · ดับเบิลคลิก: จูนวิทยุไปที่นั่นในโหมดของมัน (FT8/FT4) · คลิกขวา: สปอต (มีหน้าต่างยืนยันเสมอ)</translation>
+    </message>
+    <message>
+        <source>new DXCC</source>
+        <translation>DXCC ใหม่</translation>
+    </message>
+    <message>
+        <source>new band</source>
+        <translation>ย่านใหม่</translation>
+    </message>
+    <message>
+        <source>new mode</source>
+        <translation>โหมดใหม่</translation>
+    </message>
+    <message>
+        <source>DXpedition</source>
+        <translation>DXpedition</translation>
+    </message>
+    <message>
+        <source>Wanted</source>
+        <translation>Wanted</translation>
+    </message>
+    <message>
+        <source>mode</source>
+        <translation>โหมด</translation>
+    </message>
+    <message>
+        <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
+        <translation>กับ IC-7610 ศูนย์คือย่าน Main ของวิทยุและอัตราสุ่มคงที่: จูนวิทยุใกล้พวกมัน หรือลบออกจากรายการ</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>
@@ -27700,6 +34506,1691 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
         <translation>พีซีช้า: แบบเบาใช้งานประมาณหนึ่งในสี่และถอดรหัสได้น้อยลงประมาณ 5%</translation>
     </message>
+    <message>
+        <source>Shows or hides the Mode and Band rows; hidden, the blue bar has the Mode and Band lists.</source>
+        <translation>แสดงหรือซ่อนแถวโหมดและย่าน; เมื่อซ่อน แถบน้ำเงินมีรายการโหมดและย่าน</translation>
+    </message>
+    <message>
+        <source>Corrects the time used by NBMODES by itself: from NTP, or from the DT of the decodes when no NTP server answers. The Windows clock does not change.</source>
+        <translation>แก้เวลาที่ NBMODES ใช้เอง: จาก NTP หรือจาก DT ของการถอดรหัสเมื่อไม่มีเซิร์ฟเวอร์ NTP ตอบ นาฬิกา Windows ไม่เปลี่ยน</translation>
+    </message>
+    <message>
+        <source>Goes back to the PC time as it is and turns off the automatic correction.</source>
+        <translation>กลับไปใช้เวลา PC ตามที่เป็นและปิดการแก้อัตโนมัติ</translation>
+    </message>
+    <message>
+        <source>The NTP server the PC clock is compared with. If it does not answer, public spare servers are tried.</source>
+        <translation>เซิร์ฟเวอร์ NTP ที่ใช้เทียบนาฬิกา PC ถ้าไม่ตอบ ลองเซิร์ฟเวอร์สำรองสาธารณะ</translation>
+    </message>
+    <message>
+        <source>Recordings, logs, lists, import and Settings.</source>
+        <translation>การบันทึกเสียง บันทึก รายการ นำเข้า และการตั้งค่า</translation>
+    </message>
+    <message>
+        <source>What you see on screen: windows, arrangement, colours.</source>
+        <translation>สิ่งที่เห็นบนจอ: หน้าต่าง การจัดวาง สี</translation>
+    </message>
+    <message>
+        <source>Mode and receive: how deep to decode and which lines to show.</source>
+        <translation>โหมดและการรับ: ถอดรหัสลึกแค่ไหนและแสดงบรรทัดใด</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 helpers, EME, aircraft scatter, chat, cluster and separate windows.</source>
+        <translation>ตัวช่วย FT8/FT4, EME, aircraft scatter, แชต, cluster และหน้าต่างแยก</translation>
+    </message>
+    <message>
+        <source>Crossband, station control, transmit protections, servers, calibration and tests.</source>
+        <translation>crossband ควบคุมสถานี การป้องกันการส่ง เซิร์ฟเวอร์ สอบเทียบและทดสอบ</translation>
+    </message>
+    <message>
+        <source>Manuals, shortcuts, updates and problem reports.</source>
+        <translation>คู่มือ ทางลัด อัปเดต และรายงานปัญหา</translation>
+    </message>
+    <message>
+        <source>Switch between saved sets of callsign, radio and settings.</source>
+        <translation>สลับชุดคอลล์ วิทยุ และการตั้งค่าที่บันทึกไว้</translation>
+    </message>
+    <message>
+        <source>What the program may do by itself: answer, call and queue stations. Automatic sequences can transmit.</source>
+        <translation>สิ่งที่โปรแกรมทำเองได้: ตอบ เรียก และจัดคิวสถานี ลำดับอัตโนมัติส่งได้</translation>
+    </message>
+    <message>
+        <source>Answers several stations calling you, one after another. Transmits.</source>
+        <translation>ตอบหลายสถานีที่เรียกคุณ ทีละราย (จะส่งสัญญาณ)</translation>
+    </message>
+    <message>
+        <source>How many stations to follow together and how many times to repeat.</source>
+        <translation>ติดตามกี่สถานีพร้อมกันและทำซ้ำกี่ครั้ง</translation>
+    </message>
+    <message>
+        <source>Looks for the wanted stations and calls them by itself. Transmits.</source>
+        <translation>หาสถานีที่ต้องการและเรียกเอง (จะส่งสัญญาณ)</translation>
+    </message>
+    <message>
+        <source>What to hunt and how long to insist.</source>
+        <translation>หาอะไรและพยายามนานแค่ไหน</translation>
+    </message>
+    <message>
+        <source>Waits for a chosen station and calls it as soon as it is heard. Transmits.</source>
+        <translation>รอสถานีที่เลือกและเรียกทันทีที่ได้ยิน (จะส่งสัญญาณ)</translation>
+    </message>
+    <message>
+        <source>Which station to answer after your CQ, and which one Wait and Pounce calls. Transmits.</source>
+        <translation>หลัง CQ ของคุณตอบสถานีใด และ Wait and Pounce เรียกสถานีใด (จะส่งสัญญาณ)</translation>
+    </message>
+    <message>
+        <source>After your CQ answers also stations already in the log. Transmits.</source>
+        <translation>หลัง CQ ของคุณตอบสถานีที่อยู่ในบันทึกแล้วด้วย (จะส่งสัญญาณ)</translation>
+    </message>
+    <message>
+        <source>Window with worked and missing locators and DXCC.</source>
+        <translation>หน้าต่างแสดงโลเคเตอร์และ DXCC ที่ติดต่อแล้วและที่ขาด</translation>
+    </message>
+    <message>
+        <source>Work a DXpedition (Hound) or be the DXpedition (Fox).</source>
+        <translation>ทำงานกับ DXpedition (Hound) หรือเป็น DXpedition (Fox)</translation>
+    </message>
+    <message>
+        <source>Normal FT8, without DXpedition mode.</source>
+        <translation>FT8 ปกติ ไม่มีโหมด DXpedition</translation>
+    </message>
+    <message>
+        <source>You call the Fox of a DXpedition.</source>
+        <translation>คุณเรียก Fox ของ DXpedition</translation>
+    </message>
+    <message>
+        <source>You call a Fox that uses SuperFox.</source>
+        <translation>คุณเรียก Fox ที่ใช้ SuperFox</translation>
+    </message>
+    <message>
+        <source>You are the DXpedition and answer several stations together. Transmits.</source>
+        <translation>คุณคือ DXpedition และตอบหลายสถานีพร้อมกัน (จะส่งสัญญาณ)</translation>
+    </message>
+    <message>
+        <source>You are the DXpedition with the SuperFox signal. Transmits.</source>
+        <translation>คุณคือ DXpedition ด้วยสัญญาณ SuperFox (จะส่งสัญญาณ)</translation>
+    </message>
+    <message>
+        <source>Turns Hound on by itself when a Fox is heard.</source>
+        <translation>เปิด Hound เองเมื่อได้ยิน Fox</translation>
+    </message>
+    <message>
+        <source>Also looks for a SuperFox signal while you are in normal FT8.</source>
+        <translation>หาสัญญาณ SuperFox ด้วยขณะอยู่ใน FT8 ปกติ</translation>
+    </message>
+    <message>
+        <source>Opens a recorded WAV file and decodes it in the current mode.</source>
+        <translation>เปิดไฟล์ WAV ที่บันทึกและถอดรหัสในโหมดปัจจุบัน</translation>
+    </message>
+    <message>
+        <source>Opens and decodes the WAV that follows the last one, in the same folder.</source>
+        <translation>เปิดและถอดรหัส WAV ถัดจากอันล่าสุด ในโฟลเดอร์เดียวกัน</translation>
+    </message>
+    <message>
+        <source>Decodes one after another all the WAV files left in the folder.</source>
+        <translation>ถอดรหัส WAV ที่เหลือทั้งหมดในโฟลเดอร์ทีละไฟล์</translation>
+    </message>
+    <message>
+        <source>Which audio recordings and text files to keep on disk.</source>
+        <translation>เก็บการบันทึกเสียงและไฟล์ข้อความใดบนดิสก์</translation>
+    </message>
+    <message>
+        <source>No recordings: less disk space. Decodes stay in ALL.TXT.</source>
+        <translation>ไม่บันทึกเสียง: ใช้พื้นที่น้อยลง การถอดรหัสยังอยู่ใน ALL.TXT</translation>
+    </message>
+    <message>
+        <source>Keeps the WAV only of periods where something was decoded.</source>
+        <translation>เก็บ WAV เฉพาะคาบที่ถอดรหัสได้บางอย่าง</translation>
+    </message>
+    <message>
+        <source>Keeps the WAV of every period: good to study signals, but fills the disk quickly.</source>
+        <translation>เก็บ WAV ทุกคาบ: ดีสำหรับศึกษาสัญญาณ แต่ดิสก์เต็มเร็ว</translation>
+    </message>
+    <message>
+        <source>At start deletes ALL files older than 30 days in the save folder, not only recordings.</source>
+        <translation>ตอนเริ่มจะลบไฟล์ทั้งหมดที่เก่ากว่า 30 วันในโฟลเดอร์บันทึก ไม่เฉพาะการบันทึกเสียง</translation>
+    </message>
+    <message>
+        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
+        <translation>ลบไฟล์ WAV ที่บันทึกหลังกี่วัน ตลอดไป = เก็บไว้ เว้นแต่ติ๊กข้อ 30 วัน</translation>
+    </message>
+    <message>
+        <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
+        <translation>ลบการบันทึกเสียงทั้งหมดในโฟลเดอร์บันทึก กู้คืนไม่ได้</translation>
+    </message>
+    <message>
+        <source>How to keep ALL.TXT, the file with all decodes: one file, one per year or one per month.</source>
+        <translation>จะเก็บ ALL.TXT (ไฟล์การถอดรหัสทั้งหมด) อย่างไร: ไฟล์เดียว ปีละไฟล์ หรือเดือนละไฟล์</translation>
+    </message>
+    <message>
+        <source>A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted.</source>
+        <translation>ALL.TXT ไฟล์เดียว: ต้นทุกเดือน (UTC) ไฟล์เก่ากลายเป็น ALL-yyyy-mm.TXT และเริ่มไฟล์ใหม่ ไม่ลบอะไร</translation>
+    </message>
+    <message>
+        <source>A new file starts every year.</source>
+        <translation>เริ่มไฟล์ใหม่ทุกปี</translation>
+    </message>
+    <message>
+        <source>A new file starts every month: advised if you decode a lot.</source>
+        <translation>เริ่มไฟล์ใหม่ทุกเดือน: แนะนำถ้าถอดรหัสมาก</translation>
+    </message>
+    <message>
+        <source>Stops writing decodes to disk: new ones do not enter the decode history.</source>
+        <translation>หยุดเขียนการถอดรหัสลงดิสก์: อันใหม่จะไม่เข้าประวัติการถอดรหัส</translation>
+    </message>
+    <message>
+        <source>Deletes the ALL.TXT file in use. Files of earlier months or years stay.</source>
+        <translation>ลบไฟล์ ALL.TXT ที่ใช้อยู่ ไฟล์ของเดือนหรือปีก่อนยังอยู่</translation>
+    </message>
+    <message>
+        <source>How much to write in the program&apos;s internal log.</source>
+        <translation>เขียนลงบันทึกภายในของโปรแกรมมากแค่ไหน</translation>
+    </message>
+    <message>
+        <source>Writes only the important events.</source>
+        <translation>เขียนเฉพาะเหตุการณ์สำคัญ</translation>
+    </message>
+    <message>
+        <source>Writes many more details: only to study a problem.</source>
+        <translation>เขียนรายละเอียดมากขึ้นมาก: เฉพาะเพื่อศึกษาปัญหา</translation>
+    </message>
+    <message>
+        <source>Does not write the program events.</source>
+        <translation>ไม่เขียนเหตุการณ์ของโปรแกรม</translation>
+    </message>
+    <message>
+        <source>Receive from an SDR (also over the network) instead of the sound card.</source>
+        <translation>รับจาก SDR (ผ่านเครือข่ายก็ได้) แทนการ์ดเสียง</translation>
+    </message>
+    <message>
+        <source>Everything about the log: window, copies, import, upload, Cabrillo.</source>
+        <translation>ทุกอย่างเกี่ยวกับบันทึก: หน้าต่าง สำเนา นำเข้า อัปโหลด Cabrillo</translation>
+    </message>
+    <message>
+        <source>Window with the QSOs in the log: search, correct, send.</source>
+        <translation>หน้าต่างแสดง QSO ในบันทึก: ค้นหา แก้ไข ส่ง</translation>
+    </message>
+    <message>
+        <source>A warning when you call a station already worked on this band and mode.</source>
+        <translation>เตือนเมื่อคุณเรียกสถานีที่ติดต่อแล้วบนย่านและโหมดนี้</translation>
+    </message>
+    <message>
+        <source>Once a day keeps a copy of the log, for the last 14 days.</source>
+        <translation>เก็บสำเนาบันทึกวันละครั้ง ย้อนหลัง 14 วัน</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the daily copies of the log.</source>
+        <translation>เปิดโฟลเดอร์ที่มีสำเนาบันทึกรายวัน</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the reports written when the program closes by itself: useful to report the fault.</source>
+        <translation>เปิดโฟลเดอร์รายงานที่เขียนเมื่อโปรแกรมปิดเอง: มีประโยชน์สำหรับรายงานความผิดพลาด</translation>
+    </message>
+    <message>
+        <source>Opens the NBMODES data folder: wsjtx.log, ALL.TXT and the other files.</source>
+        <translation>เปิดโฟลเดอร์ข้อมูล NBMODES: wsjtx.log, ALL.TXT และไฟล์อื่น</translation>
+    </message>
+    <message>
+        <source>Opens the folder that contains the ADIF log.</source>
+        <translation>เปิดโฟลเดอร์ที่มีบันทึก ADIF</translation>
+    </message>
+    <message>
+        <source>Copies into the NBMODES log the QSOs made with another program.</source>
+        <translation>คัดลอก QSO ที่ทำด้วยโปรแกรมอื่นเข้าบันทึก NBMODES</translation>
+    </message>
+    <message>
+        <source>Sends each QSO to the online logs by itself. Needs the Internet.</source>
+        <translation>ส่ง QSO แต่ละรายการไปบันทึกออนไลน์เอง ต้องใช้อินเทอร์เน็ต</translation>
+    </message>
+    <message>
+        <source>As soon as you save a QSO it is sent to QRZ.com. Needs the key of your Logbook.</source>
+        <translation>ทันทีที่บันทึก QSO จะส่งไป QRZ.com ต้องใช้คีย์ Logbook ของคุณ</translation>
+    </message>
+    <message>
+        <source>As soon as you save a QSO it is sent to Club Log. Needs your Club Log login.</source>
+        <translation>ทันทีที่บันทึก QSO จะส่งไป Club Log ต้องล็อกอิน Club Log ของคุณ</translation>
+    </message>
+    <message>
+        <source>Countries worked and confirmed according to Club Log, and Telegram alerts for the missing ones.</source>
+        <translation>ประเทศที่ติดต่อและยืนยันตาม Club Log และการเตือน Telegram สำหรับที่ขาด</translation>
+    </message>
+    <message>
+        <source>Writes the log of the current contest in Cabrillo format, to send to the organisers.</source>
+        <translation>เขียนบันทึกการแข่งขันปัจจุบันในรูปแบบ Cabrillo เพื่อส่งให้ผู้จัด</translation>
+    </message>
+    <message>
+        <source>Writes the Cabrillo log for the ARRL EME contest.</source>
+        <translation>เขียนบันทึก Cabrillo สำหรับการแข่งขัน ARRL EME</translation>
+    </message>
+    <message>
+        <source>Empties the contest log and starts over. Export the Cabrillo first if you need it.</source>
+        <translation>ล้างบันทึกการแข่งขันและเริ่มใหม่ ส่งออก Cabrillo ก่อนถ้าต้องการ</translation>
+    </message>
+    <message>
+        <source>Deletes the ADIF log: QSOs and worked-before colours disappear. Only the daily copies can bring it back.</source>
+        <translation>ลบบันทึก ADIF: QSO และสีสถานีที่เคยติดต่อจะหายไป กู้ได้จากสำเนารายวันเท่านั้น</translation>
+    </message>
+    <message>
+        <source>Deletes wsjtx.log, the plain list of QSOs. The ADIF log does not change.</source>
+        <translation>ลบ wsjtx.log รายการ QSO แบบธรรมดา บันทึก ADIF ไม่เปลี่ยน</translation>
+    </message>
+    <message>
+        <source>Lists used by the program: ignored stations, locators, callers.</source>
+        <translation>รายการที่โปรแกรมใช้: สถานีที่ละเว้น โลเคเตอร์ ผู้เรียก</translation>
+    </message>
+    <message>
+        <source>Add or remove the callsigns you do not want to see or call.</source>
+        <translation>เพิ่มหรือลบคอลล์ที่ไม่ต้องการเห็นหรือเรียก</translation>
+    </message>
+    <message>
+        <source>Empties the list: ignored stations become visible again.</source>
+        <translation>ล้างรายการ: สถานีที่ละเว้นจะเห็นได้อีก</translation>
+    </message>
+    <message>
+        <source>Downloads now the list of callsigns and locators used for distance and bearing. Needs the Internet.</source>
+        <translation>ดาวน์โหลดรายการคอลล์และโลเคเตอร์สำหรับระยะและทิศตอนนี้ ต้องใช้อินเทอร์เน็ต</translation>
+    </message>
+    <message>
+        <source>Once a day downloads the locators and the list of LoTW users by itself.</source>
+        <translation>ดาวน์โหลดโลเคเตอร์และรายชื่อผู้ใช้ LoTW เองวันละครั้ง</translation>
+    </message>
+    <message>
+        <source>Looks up with G7VRD the locators of the stations that do not send it.</source>
+        <translation>ค้นโลเคเตอร์ของสถานีที่ไม่ส่งมาด้วย G7VRD</translation>
+    </message>
+    <message>
+        <source>Deletes the stored compound callsigns: useful if WSPR or FST4W show a wrong callsign.</source>
+        <translation>ลบคอลล์ผสมที่เก็บไว้: มีประโยชน์ถ้า WSPR หรือ FST4W แสดงคอลล์ผิด</translation>
+    </message>
+    <message>
+        <source>Empties the list of recently heard Q65 stations.</source>
+        <translation>ล้างรายการสถานี Q65 ที่ได้ยินล่าสุด</translation>
+    </message>
+    <message>
+        <source>How much of the detailed log to keep, used to understand problems.</source>
+        <translation>เก็บบันทึกละเอียดแค่ไหน ใช้เพื่อเข้าใจปัญหา</translation>
+    </message>
+    <message>
+        <source>Days kept in the file in use: fewer days, lighter file.</source>
+        <translation>จำนวนวันที่เก็บในไฟล์ที่ใช้อยู่: น้อยวันกว่า ไฟล์เบากว่า</translation>
+    </message>
+    <message>
+        <source>After how many days archived logs are deleted.</source>
+        <translation>บันทึกที่เก็บถาวรถูกลบหลังกี่วัน</translation>
+    </message>
+    <message>
+        <source>Opens the folder where NBMODES-verbose.log is.</source>
+        <translation>เปิดโฟลเดอร์ที่มี NBMODES-verbose.log</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the logs of past days.</source>
+        <translation>เปิดโฟลเดอร์บันทึกของวันก่อน ๆ</translation>
+    </message>
+    <message>
+        <source>Copies callsign, locator, radio and audio from a program already installed on this PC.</source>
+        <translation>คัดลอกคอลล์ โลเคเตอร์ วิทยุ และเสียงจากโปรแกรมที่ติดตั้งบน PC นี้แล้ว</translation>
+    </message>
+    <message>
+        <source>Saves your NBMODES settings to a file, as a copy or for another PC.</source>
+        <translation>บันทึกการตั้งค่า NBMODES เป็นไฟล์ สำหรับสำรองหรือ PC อื่น</translation>
+    </message>
+    <message>
+        <source>Loads NBMODES settings saved before to a file.</source>
+        <translation>โหลดการตั้งค่า NBMODES ที่บันทึกเป็นไฟล์</translation>
+    </message>
+    <message>
+        <source>Guides you step by step through callsign, radio and audio again.</source>
+        <translation>นำคุณตั้งคอลล์ วิทยุ และเสียงทีละขั้นอีกครั้ง</translation>
+    </message>
+    <message>
+        <source>Callsign, radio, audio, frequencies, colours and everything else.</source>
+        <translation>คอลล์ วิทยุ เสียง ความถี่ สี และอื่น ๆ ทั้งหมด</translation>
+    </message>
+    <message>
+        <source>Closes NBMODES. A transmission in progress stops.</source>
+        <translation>ปิด NBMODES การส่งที่กำลังดำเนินจะหยุด</translation>
+    </message>
+    <message>
+        <source>Search past decodes in ALL.TXT.</source>
+        <translation>ค้นการถอดรหัสเก่าใน ALL.TXT</translation>
+    </message>
+    <message>
+        <source>Opens the large window with waterfall and spectrum.</source>
+        <translation>เปิดหน้าต่างใหญ่พร้อมวอเตอร์ฟอลล์และสเปกตรัม</translation>
+    </message>
+    <message>
+        <source>Shows the pings of the meteor scatter modes (MSK144, FSK441…).</source>
+        <translation>แสดง ping ของโหมด meteor scatter (MSK144, FSK441…)</translation>
+    </message>
+    <message>
+        <source>A second meteor scatter display, for the second receive channel.</source>
+        <translation>จอ meteor scatter ที่สอง สำหรับช่องรับที่สอง</translation>
+    </message>
+    <message>
+        <source>Shows or hides the gain, zero and speed controls of the spectrum.</source>
+        <translation>แสดงหรือซ่อนตัวควบคุม gain, zero และความเร็วของสเปกตรัม</translation>
+    </message>
+    <message>
+        <source>Green RX and red TX lines along the whole waterfall or only a mark at the top. Time on the left or on the right, from the next period.</source>
+        <translation>เส้น RX เขียวและ TX แดงตลอดวอเตอร์ฟอลล์หรือเพียงเครื่องหมายด้านบน เวลาซ้ายหรือขวา เริ่มคาบถัดไป</translation>
+    </message>
+    <message>
+        <source>Panel with what is known about the chosen callsign.</source>
+        <translation>แผงแสดงสิ่งที่รู้เกี่ยวกับคอลล์ที่เลือก</translation>
+    </message>
+    <message>
+        <source>Messages to agree with the DX on another frequency.</source>
+        <translation>ข้อความสำหรับตกลงกับ DX บนความถี่อื่น</translation>
+    </message>
+    <message>
+        <source>Prepares a message asking the DX to move to another frequency or mode.</source>
+        <translation>เตรียมข้อความขอให้ DX ย้ายไปความถี่หรือโหมดอื่น</translation>
+    </message>
+    <message>
+        <source>List of the QSY requests received.</source>
+        <translation>รายการคำขอ QSY ที่ได้รับ</translation>
+    </message>
+    <message>
+        <source>Opens a notice when someone asks you to change frequency.</source>
+        <translation>เปิดการแจ้งเมื่อมีคนขอให้คุณเปลี่ยนความถี่</translation>
+    </message>
+    <message>
+        <source>How the panels of the main window are laid out.</source>
+        <translation>การจัดวางแผงของหน้าต่างหลัก</translation>
+    </message>
+    <message>
+        <source>Chooses by itself the layout that fits the window best.</source>
+        <translation>เลือกการจัดวางที่พอดีกับหน้าต่างที่สุดเอง</translation>
+    </message>
+    <message>
+        <source>The decode list takes the whole height: more lines are visible.</source>
+        <translation>รายการถอดรหัสใช้ความสูงทั้งหมด: เห็นบรรทัดมากขึ้น</translation>
+    </message>
+    <message>
+        <source>The two lists above and the controls below, as in WSJT-X.</source>
+        <translation>สองรายการด้านบนและตัวควบคุมด้านล่าง เหมือน WSJT-X</translation>
+    </message>
+    <message>
+        <source>All panels, for a large window.</source>
+        <translation>ทุกแผง สำหรับหน้าต่างใหญ่</translation>
+    </message>
+    <message>
+        <source>Small window with the essentials.</source>
+        <translation>หน้าต่างเล็กมีเฉพาะสิ่งจำเป็น</translation>
+    </message>
+    <message>
+        <source>Layout like MSHV, for meteor scatter.</source>
+        <translation>การจัดวางเหมือน MSHV สำหรับ meteor scatter</translation>
+    </message>
+    <message>
+        <source>Layout like JTDX.</source>
+        <translation>การจัดวางเหมือน JTDX</translation>
+    </message>
+    <message>
+        <source>Layout like JTDX, with the two decode lists side by side.</source>
+        <translation>การจัดวางเหมือน JTDX โดยมีรายการถอดรหัสสองรายการเคียงกัน</translation>
+    </message>
+    <message>
+        <source>Moves band and mode buttons to the right side.</source>
+        <translation>ย้ายปุ่มย่านและโหมดไปด้านขวา</translation>
+    </message>
+    <message>
+        <source>Moves the Status and receive options cards to a separate window.</source>
+        <translation>ย้ายการ์ดสถานะและตัวเลือกรับไปหน้าต่างแยก</translation>
+    </message>
+    <message>
+        <source>A colour to tell this copy of the program from the others.</source>
+        <translation>สีสำหรับแยกสำเนาโปรแกรมนี้จากอันอื่น</translation>
+    </message>
+    <message>
+        <source>Shows the buttons to change HF band with one click.</source>
+        <translation>แสดงปุ่มเปลี่ยนย่าน HF ด้วยคลิกเดียว</translation>
+    </message>
+    <message>
+        <source>Shows the buttons of the bands from 50 MHz up.</source>
+        <translation>แสดงปุ่มของย่านตั้งแต่ 50 MHz ขึ้นไป</translation>
+    </message>
+    <message>
+        <source>Choose which modes and bands to have as buttons.</source>
+        <translation>เลือกโหมดและย่านที่จะมีปุ่ม</translation>
+    </message>
+    <message>
+        <source>Shows under the TX box the stations that are calling you.</source>
+        <translation>แสดงสถานีที่กำลังเรียกคุณใต้กล่อง TX</translation>
+    </message>
+    <message>
+        <source>Themes, colours and waterfall drawing. Decoding does not change.</source>
+        <translation>ธีม สี และการวาดวอเตอร์ฟอลล์ การถอดรหัสไม่เปลี่ยน</translation>
+    </message>
+    <message>
+        <source>Colours of the whole program. Changes at once, without restart.</source>
+        <translation>สีของทั้งโปรแกรม เปลี่ยนทันทีไม่ต้องรีสตาร์ท</translation>
+    </message>
+    <message>
+        <source>Dark background: easier on the eyes at night.</source>
+        <translation>พื้นหลังมืด: สบายตากว่าตอนกลางคืน</translation>
+    </message>
+    <message>
+        <source>Colours of the decoded lines: CQ, new country, new grid, my callsign.</source>
+        <translation>สีของบรรทัดถอดรหัส: CQ ประเทศใหม่ กริดใหม่ คอลล์ของฉัน</translation>
+    </message>
+    <message>
+        <source>Who draws the waterfall: graphics card or processor. Change it only if the waterfall stutters.</source>
+        <translation>ใครวาดวอเตอร์ฟอลล์: การ์ดจอหรือโปรเซสเซอร์ เปลี่ยนเฉพาะเมื่อวอเตอร์ฟอลล์กระตุก</translation>
+    </message>
+    <message>
+        <source>Hides the steady carriers that the program has learned.</source>
+        <translation>ซ่อน carrier คงที่ที่โปรแกรมเรียนรู้</translation>
+    </message>
+    <message>
+        <source>How to mark stations already in the log and those that received you.</source>
+        <translation>วิธีทำเครื่องหมายสถานีที่อยู่ในบันทึกแล้วและที่ได้ยินคุณ</translation>
+    </message>
+    <message>
+        <source>Colours also reports and greetings, not only CQ.</source>
+        <translation>ระบายสีรายงานและคำทักทายด้วย ไม่เฉพาะ CQ</translation>
+    </message>
+    <message>
+        <source>Green background on stations already worked.</source>
+        <translation>พื้นหลังสีเขียวบนสถานีที่เคยติดต่อแล้ว</translation>
+    </message>
+    <message>
+        <source>Struck-through line on stations already worked, as in JTDX. Excludes Underline.</source>
+        <translation>เส้นขีดฆ่าบนสถานีที่เคยติดต่อ เหมือน JTDX ใช้ร่วมกับ ขีดเส้นใต้ ไม่ได้</translation>
+    </message>
+    <message>
+        <source>Underlined line on stations already worked. Excludes Strikethrough.</source>
+        <translation>เส้นใต้บนสถานีที่เคยติดต่อ ใช้ร่วมกับ ขีดฆ่า ไม่ได้</translation>
+    </message>
+    <message>
+        <source>Marks in yellow who received your signal according to PSK Reporter. Needs the Internet.</source>
+        <translation>ทำเครื่องหมายสีเหลืองผู้ที่รับสัญญาณคุณตาม PSK Reporter ต้องใช้อินเทอร์เน็ต</translation>
+    </message>
+    <message>
+        <source>Shape of the “has copied me” mark: the least visible.</source>
+        <translation>รูปทรงเครื่องหมาย “has copied me”: เห็นน้อยที่สุด</translation>
+    </message>
+    <message>
+        <source>Shape of the “has copied me” mark: visible from far away.</source>
+        <translation>รูปทรงเครื่องหมาย “has copied me”: เห็นได้จากไกล</translation>
+    </message>
+    <message>
+        <source>Shape of the “has copied me” mark: a diamond instead of the line.</source>
+        <translation>รูปทรงเครื่องหมาย “has copied me”: รูปเพชรแทนเส้น</translation>
+    </message>
+    <message>
+        <source>A mark at the end of the line for LoTW users: the QSO is more likely to be confirmed.</source>
+        <translation>เครื่องหมายท้ายบรรทัดสำหรับผู้ใช้ LoTW: QSO มีโอกาสยืนยันมากกว่า</translation>
+    </message>
+    <message>
+        <source>Listening only: hides the lower controls to enlarge the decode windows.</source>
+        <translation>ฟังอย่างเดียว: ซ่อนตัวควบคุมด้านล่างเพื่อขยายหน้าต่างถอดรหัส</translation>
+    </message>
+    <message>
+        <source>Draws text with less processor load. Applies from the next start.</source>
+        <translation>วาดข้อความโดยโหลดโปรเซสเซอร์น้อยลง มีผลครั้งเริ่มถัดไป</translation>
+    </message>
+    <message>
+        <source>Changes the mode. The radio goes to the frequency of the new mode.</source>
+        <translation>เปลี่ยนโหมด วิทยุไปความถี่ของโหมดใหม่</translation>
+    </message>
+    <message>
+        <source>Very weak signals on long and medium waves: slow periods, from 15 seconds to half an hour.</source>
+        <translation>สัญญาณอ่อนมากบนคลื่นยาวและกลาง: คาบช้า ตั้งแต่ 15 วิ ถึงครึ่งชั่วโมง</translation>
+    </message>
+    <message>
+        <source>Contests and quick QSOs: 7.5 second periods. Less sensitive than FT8.</source>
+        <translation>การแข่งขันและ QSO เร็ว: คาบ 7.5 วิ ไวน้อยกว่า FT8</translation>
+    </message>
+    <message>
+        <source>The most used: 15 second periods, a QSO in about a minute.</source>
+        <translation>ใช้มากที่สุด: คาบ 15 วิ หนึ่ง QSO ประมาณหนึ่งนาที</translation>
+    </message>
+    <message>
+        <source>Weak signals on microwaves and EME: 60 second periods.</source>
+        <translation>สัญญาณอ่อนบนไมโครเวฟและ EME: คาบ 60 วิ</translation>
+    </message>
+    <message>
+        <source>Weak signals on HF with very narrow bandwidth: 60 second periods.</source>
+        <translation>สัญญาณอ่อนบน HF ด้วยแบนด์วิดท์แคบมาก: คาบ 60 วิ</translation>
+    </message>
+    <message>
+        <source>EME and weak signals on VHF: 60 second periods. If locked, unlock it in Settings › General.</source>
+        <translation>EME และสัญญาณอ่อนบน VHF: คาบ 60 วิ ถ้าล็อก ปลดใน การตั้งค่า › ทั่วไป</translation>
+    </message>
+    <message>
+        <source>EME, tropo, ionoscatter and aircraft scatter: copes with weak unstable signals. If locked, unlock it in Settings › General.</source>
+        <translation>EME, tropo, ionoscatter และ aircraft scatter: รับสัญญาณอ่อนไม่นิ่งได้ ถ้าล็อก ปลดใน การตั้งค่า › ทั่วไป</translation>
+    </message>
+    <message>
+        <source>Free typing from the keyboard, as in RTTY: you transmit whenever you want, no timed periods. If locked, unlock it in Settings › General.</source>
+        <translation>พิมพ์อิสระจากคีย์บอร์ดแบบ RTTY: ส่งเมื่อไรก็ได้ ไม่มีคาบเวลา ถ้าล็อก ปลดใน การตั้งค่า › ทั่วไป</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: catches pings lasting fractions of a second. From 28 MHz up.</source>
+        <translation>Meteor scatter: จับ ping ยาวเสี้ยววินาที ตั้งแต่ 28 MHz ขึ้นไป</translation>
+    </message>
+    <message>
+        <source>Like WSPR but for long and medium waves: measures propagation, no QSOs. Can transmit by itself.</source>
+        <translation>เหมือน WSPR แต่สำหรับคลื่นยาวและกลาง: วัดการแพร่คลื่น ไม่มี QSO ส่งเองได้</translation>
+    </message>
+    <message>
+        <source>Measures propagation with low power, no QSOs. Can transmit by itself.</source>
+        <translation>วัดการแพร่คลื่นด้วยกำลังต่ำ ไม่มี QSO ส่งเองได้</translation>
+    </message>
+    <message>
+        <source>Listens to your echo from the Moon. Transmits at intervals when TX is enabled.</source>
+        <translation>ฟังเสียงสะท้อนจากดวงจันทร์ของคุณ ส่งเป็นช่วงเมื่อเปิด TX</translation>
+    </message>
+    <message>
+        <source>Only Q65 and JT65, aircraft scatter off; click again to go back.</source>
+        <translation>เฉพาะ Q65 และ JT65 ปิด aircraft scatter; คลิกอีกครั้งเพื่อกลับ</translation>
+    </message>
+    <message>
+        <source>Measures the frequency error of the radio with reference stations. Does not transmit.</source>
+        <translation>วัดความคลาดเคลื่อนความถี่ของวิทยุด้วยสถานีอ้างอิง ไม่ส่ง</translation>
+    </message>
+    <message>
+        <source>The lightest: for slow PCs. Misses the weakest signals.</source>
+        <translation>เบาที่สุด: สำหรับ PC ช้า พลาดสัญญาณอ่อนที่สุด</translation>
+    </message>
+    <message>
+        <source>A compromise between speed and weak signals.</source>
+        <translation>กลางระหว่างความเร็วและสัญญาณอ่อน</translation>
+    </message>
+    <message>
+        <source>Finds more weak signals, but keeps the processor busier.</source>
+        <translation>หาสัญญาณอ่อนได้มากขึ้น แต่โปรเซสเซอร์ทำงานมากขึ้น</translation>
+    </message>
+    <message>
+        <source>Trial decoder that looks for weaker signals: more work for the PC.</source>
+        <translation>ตัวถอดรหัสทดลองที่หาสัญญาณอ่อนกว่า: PC ทำงานมากขึ้น</translation>
+    </message>
+    <message>
+        <source>Trial signal preparation taken from JTDX rc9.</source>
+        <translation>การเตรียมสัญญาณทดลองจาก JTDX rc9</translation>
+    </message>
+    <message>
+        <source>Also runs the WSJT-X b8 decoder: a few more stations, more work for the PC.</source>
+        <translation>รันตัวถอดรหัส WSJT-X b8 ด้วย: ได้สถานีเพิ่มนิดหน่อย PC ทำงานมากขึ้น</translation>
+    </message>
+    <message>
+        <source>A third, later decoding pass: finds some more stations, uses the processor more.</source>
+        <translation>รอบถอดรหัสที่สามที่ช้ากว่า: พบสถานีเพิ่ม ใช้โปรเซสเซอร์มากขึ้น</translation>
+    </message>
+    <message>
+        <source>Drops unlikely FT8 decodes: fewer invented lines, some weak signals lost.</source>
+        <translation>ทิ้งการถอดรหัส FT8 ที่ไม่น่าเป็นไปได้: บรรทัดปลอมน้อยลง สัญญาณอ่อนบางส่วนหายไป</translation>
+    </message>
+    <message>
+        <source>Recovers signals that slide in frequency, from 144 MHz up.</source>
+        <translation>กู้สัญญาณที่เลื่อนความถี่ ตั้งแต่ 144 MHz ขึ้นไป</translation>
+    </message>
+    <message>
+        <source>How far in frequency a signal may slide while it is searched.</source>
+        <translation>สัญญาณเลื่อนความถี่ได้แค่ไหนขณะค้นหา</translation>
+    </message>
+    <message>
+        <source>Turn on Drift recovery first.</source>
+        <translation>เปิด กู้ drift ก่อน</translation>
+    </message>
+    <message>
+        <source>Listens with the SDR and with the radio together: doubles the load on the PC.</source>
+        <translation>ฟังด้วย SDR และวิทยุพร้อมกัน: ภาระ PC เพิ่มสองเท่า</translation>
+    </message>
+    <message>
+        <source>Decodes only what passes through the radio&apos;s receive filter.</source>
+        <translation>ถอดรหัสเฉพาะสิ่งที่ผ่านตัวกรองรับของวิทยุ</translation>
+    </message>
+    <message>
+        <source>Fine settings of the FT8 decoder. On a slow PC, PC power is enough.</source>
+        <translation>ค่าละเอียดของตัวถอดรหัส FT8 บน PC ช้า พลัง PC ก็เพียงพอ</translation>
+    </message>
+    <message>
+        <source>Uses several processor cores together: decodes sooner. Advised with 2 cores or more.</source>
+        <translation>ใช้หลายคอร์พร้อมกัน: ถอดรหัสเร็วขึ้น แนะนำเมื่อมี 2 คอร์ขึ้นไป</translation>
+    </message>
+    <message>
+        <source>How many cores to use for FT8. Auto is almost always fine.</source>
+        <translation>ใช้กี่คอร์สำหรับ FT8 อัตโนมัติเกือบใช้ได้เสมอ</translation>
+    </message>
+    <message>
+        <source>How many times to go over the same period: more cycles, more signals and more work for the PC.</source>
+        <translation>วนบนคาบเดียวกันกี่ครั้ง: รอบมากขึ้น สัญญาณมากขึ้น และ PC ทำงานมากขึ้น</translation>
+    </message>
+    <message>
+        <source>Cycles used with TX off: when only listening there is more time to decode.</source>
+        <translation>รอบที่ใช้เมื่อ TX ปิด: ฟังอย่างเดียวมีเวลาถอดรหัสมากขึ้น</translation>
+    </message>
+    <message>
+        <source>How much to insist near your RX frequency, where the DX answers.</source>
+        <translation>ใส่ความพยายามใกล้ความถี่ RX ที่ DX ตอบมากแค่ไหน</translation>
+    </message>
+    <message>
+        <source>How weak the signals to look for: more sensitive finds more, but may err more.</source>
+        <translation>หาสัญญาณอ่อนแค่ไหน: ไวกว่าพบมากกว่า แต่อาจผิดมากกว่า</translation>
+    </message>
+    <message>
+        <source>Looks only for safe signals: the fastest.</source>
+        <translation>หาเฉพาะสัญญาณที่ชัด: เร็วที่สุด</translation>
+    </message>
+    <message>
+        <source>Accepts weaker signals.</source>
+        <translation>รับสัญญาณที่อ่อนกว่า</translation>
+    </message>
+    <message>
+        <source>Low thresholds and one more pass: the most sensitive and the slowest.</source>
+        <translation>เกณฑ์ต่ำและหนึ่งรอบเพิ่ม: ไวที่สุดและช้าที่สุด</translation>
+    </message>
+    <message>
+        <source>When to start decoding. Early: more time to answer. Late: more signals.</source>
+        <translation>เริ่มถอดรหัสเมื่อไร เร็ว: มีเวลาตอบมาก ช้า: ได้สัญญาณมาก</translation>
+    </message>
+    <message>
+        <source>Decodes twice: once early, once when the period is over.</source>
+        <translation>ถอดรหัสสองครั้ง: ครั้งหนึ่งช่วงแรก ครั้งหนึ่งเมื่อคาบจบ</translation>
+    </message>
+    <message>
+        <source>Decodes three times while the period ends: first lines sooner, more work for the PC.</source>
+        <translation>ถอดรหัสสามครั้งขณะคาบจะจบ: บรรทัดแรกเร็วขึ้น PC ทำงานมากขึ้น</translation>
+    </message>
+    <message>
+        <source>Starts before the end of the period: for slow PCs. May miss late stations.</source>
+        <translation>เริ่มก่อนคาบจบ: สำหรับ PC ช้า อาจพลาดสถานีที่มาช้า</translation>
+    </message>
+    <message>
+        <source>Starts at the usual moment.</source>
+        <translation>เริ่มตามเวลาปกติ</translation>
+    </message>
+    <message>
+        <source>Waits longer: hears also stations whose clock is late.</source>
+        <translation>รอนานกว่า: ได้ยินสถานีที่นาฬิกาช้าด้วย</translation>
+    </message>
+    <message>
+        <source>Looks for the callsign in DX Call over the whole audio band, not only at the RX frequency.</source>
+        <translation>หาคอลล์ใน DX Call ทั้งแถบเสียง ไม่เฉพาะที่ความถี่ RX</translation>
+    </message>
+    <message>
+        <source>Help for weak signals: information already known (AP) and summing of several periods.</source>
+        <translation>ช่วยสัญญาณอ่อน: ข้อมูลที่รู้อยู่ (AP) และการรวมหลายคาบ</translation>
+    </message>
+    <message>
+        <source>Uses the stations heard before to decode them again when weaker.</source>
+        <translation>ใช้สถานีที่ได้ยินก่อนหน้าเพื่อถอดรหัสอีกเมื่ออ่อนลง</translation>
+    </message>
+    <message>
+        <source>Shows a weak AP decode only when a second one confirms it: fewer false lines.</source>
+        <translation>แสดงการถอดรหัส AP อ่อนเมื่ออันที่สองยืนยันเท่านั้น: บรรทัดปลอมน้อยลง</translation>
+    </message>
+    <message>
+        <source>Uses what is already known (your callsign, the DX) to decode weaker signals.</source>
+        <translation>ใช้สิ่งที่รู้อยู่ (คอลล์ของคุณ, DX) เพื่อถอดรหัสสัญญาณอ่อนกว่า</translation>
+    </message>
+    <message>
+        <source>Uses what is already known (your callsign, the DX) to decode weaker JT65 signals.</source>
+        <translation>ใช้สิ่งที่รู้อยู่ (คอลล์ของคุณ, DX) เพื่อถอดรหัสสัญญาณ JT65 อ่อนกว่า</translation>
+    </message>
+    <message>
+        <source>Looks on purpose for the callsign written in DX Call.</source>
+        <translation>หาคอลล์ที่เขียนใน DX Call โดยเฉพาะ</translation>
+    </message>
+    <message>
+        <source>Removes the a1, a2… marks at the end of lines decoded with AP help.</source>
+        <translation>ลบเครื่องหมาย a1, a2… ท้ายบรรทัดที่ถอดรหัสด้วยความช่วยเหลือ AP</translation>
+    </message>
+    <message>
+        <source>Sums several periods of the same message to bring out very weak signals.</source>
+        <translation>รวมหลายคาบของข้อความเดียวกันเพื่อดึงสัญญาณอ่อนมาก</translation>
+    </message>
+    <message>
+        <source>Compares the signal with known callsigns: helps in EME.</source>
+        <translation>เปรียบเทียบสัญญาณกับคอลล์ที่รู้จัก: ช่วยใน EME</translation>
+    </message>
+    <message>
+        <source>After a successful decode the sum of periods starts again from zero.</source>
+        <translation>หลังถอดรหัสสำเร็จ การรวมคาบเริ่มจากศูนย์อีก</translation>
+    </message>
+    <message>
+        <source>Meteor scatter decoders and helps.</source>
+        <translation>ตัวถอดรหัสและตัวช่วย meteor scatter</translation>
+    </message>
+    <message>
+        <source>Which decoder to use for MSK144 pings.</source>
+        <translation>ใช้ตัวถอดรหัสใดสำหรับ ping MSK144</translation>
+    </message>
+    <message>
+        <source>Sums the frames of one ping: helps with weak pings.</source>
+        <translation>รวมเฟรมของ ping เดียว: ช่วยกับ ping อ่อน</translation>
+    </message>
+    <message>
+        <source>Writes a line also for periods with no decodes, to see that reception goes on.</source>
+        <translation>เขียนบรรทัดสำหรับคาบที่ไม่มีการถอดรหัสด้วย เพื่อให้เห็นว่าการรับยังดำเนินอยู่</translation>
+    </message>
+    <message>
+        <source>A second FSK441 decoder next to the first one.</source>
+        <translation>ตัวถอดรหัส FSK441 ที่สองถัดจากตัวแรก</translation>
+    </message>
+    <message>
+        <source>Also shows the short MSK144 messages between other stations.</source>
+        <translation>แสดงข้อความ MSK144 สั้นระหว่างสถานีอื่นด้วย</translation>
+    </message>
+    <message>
+        <source>For slow PCs: how to lighten the decoder.</source>
+        <translation>สำหรับ PC ช้า: วิธีทำให้ตัวถอดรหัสเบาลง</translation>
+    </message>
+    <message>
+        <source>If the PC cannot finish in time it lowers the decoder effort by itself, and raises it again later.</source>
+        <translation>ถ้า PC ทำไม่ทัน จะลดความพยายามของตัวถอดรหัสเอง แล้วเพิ่มอีกภายหลัง</translation>
+    </message>
+    <message>
+        <source>Examines fewer FT8 candidates, so a slow PC finishes in time.</source>
+        <translation>ตรวจ candidate FT8 น้อยลง PC ช้าจึงเสร็จทัน</translation>
+    </message>
+    <message>
+        <source>Noise blanker and other cleaning of the received signal.</source>
+        <translation>Noise blanker และการทำความสะอาดอื่นของสัญญาณรับ</translation>
+    </message>
+    <message>
+        <source>Removes impulse noise, decoding both with and without it.</source>
+        <translation>ลบสัญญาณรบกวนแบบอิมพัลส์ โดยถอดรหัสทั้งแบบมีและไม่มี</translation>
+    </message>
+    <message>
+        <source>Removes impulse noise without cutting meteor pings.</source>
+        <translation>ลบสัญญาณรบกวนแบบอิมพัลส์โดยไม่ตัด ping ดาวตก</translation>
+    </message>
+    <message>
+        <source>Removes steady carriers before decoding MSK144.</source>
+        <translation>ลบ carrier คงที่ก่อนถอดรหัส MSK144</translation>
+    </message>
+    <message>
+        <source>Compensates the gain changes caused by the radio&apos;s AGC.</source>
+        <translation>ชดเชยการเปลี่ยน gain จาก AGC ของวิทยุ</translation>
+    </message>
+    <message>
+        <source>Removes clicks before decoding FSK441.</source>
+        <translation>ลบ click ก่อนถอดรหัส FSK441</translation>
+    </message>
+    <message>
+        <source>Filters on the decoded lines: they hide, they do not change decoding.</source>
+        <translation>ตัวกรองบนบรรทัดที่ถอดรหัส: ซ่อนเท่านั้น ไม่เปลี่ยนการถอดรหัส</translation>
+    </message>
+    <message>
+        <source>Turns the chosen filters on or off.</source>
+        <translation>เปิดหรือปิดตัวกรองที่เลือก</translation>
+    </message>
+    <message>
+        <source>Choose which countries, grids and continents to see. They work with Filters on.</source>
+        <translation>เลือกประเทศ กริด และทวีปที่จะเห็น ทำงานเมื่อ ตัวกรอง เปิด</translation>
+    </message>
+    <message>
+        <source>Callsigns, grids and countries to show in italic capitals, in a colour you choose. They hide nothing.</source>
+        <translation>คอลล์ กริด และประเทศที่จะแสดงเป็นตัวใหญ่เอียง สีที่เลือก ไม่ซ่อนอะไร</translation>
+    </message>
+    <message>
+        <source>Shows everything for a moment, without losing the filter choices.</source>
+        <translation>แสดงทุกอย่างชั่วครู่ โดยไม่เสียตัวเลือกตัวกรอง</translation>
+    </message>
+    <message>
+        <source>Shows only CQ and 73 lines.</source>
+        <translation>แสดงเฉพาะบรรทัด CQ และ 73</translation>
+    </message>
+    <message>
+        <source>Shows only countries or grids new on this band.</source>
+        <translation>แสดงเฉพาะประเทศหรือกริดใหม่บนย่านนี้</translation>
+    </message>
+    <message>
+        <source>Hides the stations already in the log.</source>
+        <translation>ซ่อนสถานีที่อยู่ในบันทึกแล้ว</translation>
+    </message>
+    <message>
+        <source>Shows only the stations that use LoTW.</source>
+        <translation>แสดงเฉพาะสถานีที่ใช้ LoTW</translation>
+    </message>
+    <message>
+        <source>A station worked on one band counts as worked on the whole group (HF or VHF and up).</source>
+        <translation>สถานีที่ติดต่อบนย่านหนึ่งนับว่าติดต่อแล้วทั้งกลุ่ม (HF หรือ VHF ขึ้นไป)</translation>
+    </message>
+    <message>
+        <source>If the same message is decoded twice in a period, shows it only once.</source>
+        <translation>ถ้าข้อความเดียวกันถอดรหัสสองครั้งในคาบเดียว แสดงครั้งเดียว</translation>
+    </message>
+    <message>
+        <source>Message changed within 2 s of the start of a transmission: the line of the dropped message is replaced, as in JTDX.</source>
+        <translation>ข้อความเปลี่ยนภายใน 2 วิ หลังเริ่มส่ง: บรรทัดของข้อความที่ทิ้งถูกแทน เหมือน JTDX</translation>
+    </message>
+    <message>
+        <source>Writes the country prefix before the country name on the decoded lines (IT9 Sicily).</source>
+        <translation>เขียนคำนำหน้าประเทศก่อนชื่อประเทศในบรรทัดถอดรหัส (IT9 Sicily)</translation>
+    </message>
+    <message>
+        <source>A click on the waterfall no longer moves the RX and TX frequencies.</source>
+        <translation>คลิกบนวอเตอร์ฟอลล์ไม่ย้ายความถี่ RX และ TX อีก</translation>
+    </message>
+    <message>
+        <source>Keeps receiving while you transmit: for satellites or two antennas.</source>
+        <translation>รับต่อขณะส่ง: สำหรับดาวเทียมหรือสองสายอากาศ</translation>
+    </message>
+    <message>
+        <source>For an EME DXpedition: queues the Q65 stations that call.</source>
+        <translation>สำหรับ EME DXpedition: จัดคิวสถานี Q65 ที่เรียก</translation>
+    </message>
+    <message>
+        <source>Q65 only: searches the band in many narrow windows, to hear more weak callers in the Pile-up. It stops in time for your answer.</source>
+        <translation>Q65 เท่านั้น: ค้นย่านในหน้าต่างแคบหลายอัน เพื่อได้ยินผู้เรียกอ่อนใน Pile-up มากขึ้น หยุดทันเวลาให้คุณตอบ</translation>
+    </message>
+    <message>
+        <source>Sets Q65 with one click for each use: EME, ionoscatter, tropo, aircraft. The radio frequency does not change.</source>
+        <translation>ตั้ง Q65 ด้วยคลิกเดียวสำหรับแต่ละการใช้: EME, ionoscatter, tropo, เครื่องบิน ความถี่วิทยุไม่เปลี่ยน</translation>
+    </message>
+    <message>
+        <source>Largest number of JT65 stations per period: on slow PCs the decoder finishes in time.</source>
+        <translation>จำนวนสถานี JT65 สูงสุดต่อคาบ: บน PC ช้าตัวถอดรหัสจะเสร็จทัน</translation>
+    </message>
+    <message>
+        <source>Activity, several answers, wanted stations and band schedule for FT8 and FT4.</source>
+        <translation>กิจกรรม คำตอบหลายอัน สถานีที่ต้องการ และตารางย่านสำหรับ FT8 และ FT4</translation>
+    </message>
+    <message>
+        <source>Worked before only since the start of the evening, for the FT8 Activity.</source>
+        <translation>นับว่าติดต่อแล้วเฉพาะตั้งแต่เริ่มช่วงเย็น สำหรับ FT8 Activity</translation>
+    </message>
+    <message>
+        <source>Times, bands and rules of the score.</source>
+        <translation>เวลา ย่าน และกฎของคะแนน</translation>
+    </message>
+    <message>
+        <source>The callsigns you are looking for: the program warns you when it hears them.</source>
+        <translation>คอลล์ที่คุณกำลังหา: โปรแกรมเตือนเมื่อได้ยิน</translation>
+    </message>
+    <message>
+        <source>At each UTC hour moves to the FT8 band chosen for it, never during a QSO.</source>
+        <translation>ทุกชั่วโมง UTC ย้ายไปย่าน FT8 ที่เลือกไว้ ไม่เคยระหว่าง QSO</translation>
+    </message>
+    <message>
+        <source>Choose the FT8 band for each hour of the day (UTC).</source>
+        <translation>เลือกย่าน FT8 สำหรับแต่ละชั่วโมงของวัน (UTC)</translation>
+    </message>
+    <message>
+        <source>Changes band every few periods, listening only. Transmission stays blocked.</source>
+        <translation>เปลี่ยนย่านทุกสองสามคาบ ฟังอย่างเดียว การส่งยังถูกบล็อก</translation>
+    </message>
+    <message>
+        <source>Choose the bands and how many periods to stay on each.</source>
+        <translation>เลือกย่านและจำนวนคาบที่อยู่ในแต่ละย่าน</translation>
+    </message>
+    <message>
+        <source>After receiving RR73 sends a last 73. Transmits.</source>
+        <translation>หลังรับ RR73 ส่ง 73 สุดท้าย (จะส่งสัญญาณ)</translation>
+    </message>
+    <message>
+        <source>Tools for contacts via the Moon.</source>
+        <translation>เครื่องมือสำหรับติดต่อผ่านดวงจันทร์</translation>
+    </message>
+    <message>
+        <source>Moon position, Doppler and signal degradation.</source>
+        <translation>ตำแหน่งดวงจันทร์ Doppler และการเสื่อมของสัญญาณ</translation>
+    </message>
+    <message>
+        <source>Graph of the echo from the Moon in Echo mode.</source>
+        <translation>กราฟเสียงสะท้อนจากดวงจันทร์ในโหมด Echo</translation>
+    </message>
+    <message>
+        <source>When the Moon is visible both to you and to the DX.</source>
+        <translation>เมื่อดวงจันทร์มองเห็นได้ทั้งคุณและ DX</translation>
+    </message>
+    <message>
+        <source>Opens the EME operators&apos; chat. Needs the Internet.</source>
+        <translation>เปิดแชตของผู้ปฏิบัติ EME ต้องใช้อินเทอร์เน็ต</translation>
+    </message>
+    <message>
+        <source>Noise temperature of your receive system, band by band: used to compute Dgrd.</source>
+        <translation>อุณหภูมิสัญญาณรบกวนของระบบรับ แยกตามย่าน: ใช้คำนวณ Dgrd</translation>
+    </message>
+    <message>
+        <source>Reinstalls the Microsoft component needed by the EME chat.</source>
+        <translation>ติดตั้งคอมโพเนนต์ Microsoft ที่แชต EME ต้องใช้อีกครั้ง</translation>
+    </message>
+    <message>
+        <source>VHF and higher contacts by reflection on aircraft.</source>
+        <translation>การติดต่อ VHF ขึ้นไปด้วยการสะท้อนจากเครื่องบิน</translation>
+    </message>
+    <message>
+        <source>Shows when an aircraft will be halfway between you and the DX.</source>
+        <translation>แสดงเมื่อเครื่องบินจะอยู่กึ่งกลางระหว่างคุณและ DX</translation>
+    </message>
+    <message>
+        <source>Sets Q65-15B with Max Drift 50, suited to the fast reflections from aircraft.</source>
+        <translation>ตั้ง Q65-15B ด้วย Max Drift 50 เหมาะกับการสะท้อนเร็วจากเครื่องบิน</translation>
+    </message>
+    <message>
+        <source>Writes for the KST chat the times when an aircraft will be halfway: you paste and send it.</source>
+        <translation>เขียนเวลาที่เครื่องบินจะอยู่กึ่งกลางสำหรับแชต KST: วางแล้วส่ง</translation>
+    </message>
+    <message>
+        <source>Distance, altitude and alerts for aircraft.</source>
+        <translation>ระยะ ความสูง และการเตือนสำหรับเครื่องบิน</translation>
+    </message>
+    <message>
+        <source>Which services to get aircraft data from, and what to send them.</source>
+        <translation>ใช้บริการใดดึงข้อมูลเครื่องบิน และส่งอะไรให้</translation>
+    </message>
+    <message>
+        <source>Loads a file that says where to read aircraft positions.</source>
+        <translation>โหลดไฟล์ที่บอกว่าอ่านตำแหน่งเครื่องบินจากที่ไหน</translation>
+    </message>
+    <message>
+        <source>DX cluster and operators&apos; chat. Needs the Internet.</source>
+        <translation>DX cluster และแชตผู้ปฏิบัติ ต้องใช้อินเทอร์เน็ต</translation>
+    </message>
+    <message>
+        <source>DX spots in real time. Double click: the radio goes to the frequency.</source>
+        <translation>สปอต DX แบบเรียลไทม์ ดับเบิลคลิก: วิทยุไปความถี่นั้น</translation>
+    </message>
+    <message>
+        <source>Cluster address, login and filters.</source>
+        <translation>ที่อยู่ cluster ล็อกอิน และตัวกรอง</translation>
+    </message>
+    <message>
+        <source>The cluster as plain text, where you can type commands.</source>
+        <translation>cluster เป็นข้อความธรรมดา พิมพ์คำสั่งได้</translation>
+    </message>
+    <message>
+        <source>ON4KST chat to arrange contacts on VHF, UHF, microwaves, 6 m and low bands.</source>
+        <translation>แชต ON4KST นัดหมายการติดต่อบน VHF, UHF, ไมโครเวฟ, 6 m และย่านต่ำ</translation>
+    </message>
+    <message>
+        <source>Callsign, password and room of the KST chat.</source>
+        <translation>คอลล์ รหัสผ่าน และห้องของแชต KST</translation>
+    </message>
+    <message>
+        <source>Separate windows with lists and graphs.</source>
+        <translation>หน้าต่างแยกพร้อมรายการและกราฟ</translation>
+    </message>
+    <message>
+        <source>List of the stations active now, with points and priority.</source>
+        <translation>รายการสถานีที่ใช้งานตอนนี้ พร้อมคะแนนและลำดับความสำคัญ</translation>
+    </message>
+    <message>
+        <source>Which periods are being summed.</source>
+        <translation>คาบใดกำลังถูกรวม</translation>
+    </message>
+    <message>
+        <source>Needs JT4 or JT65 mode with VHF features.</source>
+        <translation>ต้องใช้โหมด JT4 หรือ JT65 พร้อมคุณสมบัติ VHF</translation>
+    </message>
+    <message>
+        <source>The QSOs made in the current contest.</source>
+        <translation>QSO ที่ทำในการแข่งขันปัจจุบัน</translation>
+    </message>
+    <message>
+        <source>The QSOs made when you are the Fox.</source>
+        <translation>QSO ที่ทำเมื่อคุณเป็น Fox</translation>
+    </message>
+    <message>
+        <source>Who received your WSPR transmission, with distance and dB. Needs the Internet.</source>
+        <translation>ใครรับการส่ง WSPR ของคุณ พร้อมระยะและ dB ต้องใช้อินเทอร์เน็ต</translation>
+    </message>
+    <message>
+        <source>Map and list of who is receiving you according to PSK Reporter. Needs the Internet.</source>
+        <translation>แผนที่และรายการผู้ที่รับคุณตาม PSK Reporter ต้องใช้อินเทอร์เน็ต</translation>
+    </message>
+    <message>
+        <source>CQs heard while you were busy, to call them back.</source>
+        <translation>CQ ที่ได้ยินขณะคุณไม่ว่าง สำหรับเรียกกลับ</translation>
+    </message>
+    <message>
+        <source>Transmit on one band and receive on another: satellites and split.</source>
+        <translation>ส่งบนย่านหนึ่งและรับอีกย่าน: ดาวเทียมและสปลิต</translation>
+    </message>
+    <message>
+        <source>With an SDR listens to FT8 and FT4 on several HF bands together. Receive only.</source>
+        <translation>ด้วย SDR ฟัง FT8 และ FT4 บนย่าน HF หลายย่านพร้อมกัน รับอย่างเดียว</translation>
+    </message>
+    <message>
+        <source>Next passes of the RS-44 satellite, orbital data for the Doppler correction, and who receives: SDR or radio.</source>
+        <translation>การผ่านถัดไปของดาวเทียม RS-44 ข้อมูลวงโคจรสำหรับแก้ Doppler และใครรับ: SDR หรือวิทยุ</translation>
+    </message>
+    <message>
+        <source>Rotator, power and SWR of your station in one window.</source>
+        <translation>โรเตเตอร์ กำลัง และ SWR ของสถานีในหน้าต่างเดียว</translation>
+    </message>
+    <message>
+        <source>Decodes the whole moonbounce segment at once: choose the SDR and the band, then MAP65 or QMAP opens already set.</source>
+        <translation>ถอดรหัสช่วง moonbounce ทั้งหมดพร้อมกัน: เลือก SDR และย่าน แล้ว MAP65 หรือ QMAP เปิดตั้งค่าเรียบร้อย</translation>
+    </message>
+    <message>
+        <source>Turns the antenna with PstRotator or rotctld: click a decode to point it there.</source>
+        <translation>หมุนสายอากาศด้วย PstRotator หรือ rotctld: คลิกการถอดรหัสเพื่อชี้ไป</translation>
+    </message>
+    <message>
+        <source>Shows where to point the antenna for meteor scatter at this hour.</source>
+        <translation>แสดงว่าจะชี้สายอากาศไปไหนสำหรับ meteor scatter ในชั่วโมงนี้</translation>
+    </message>
+    <message>
+        <source>The ready messages for FSK441, JTMS, ISCAT and JT6M.</source>
+        <translation>ข้อความพร้อมใช้สำหรับ FSK441, JTMS, ISCAT และ JT6M</translation>
+    </message>
+    <message>
+        <source>Protections and warnings while you transmit.</source>
+        <translation>การป้องกันและคำเตือนขณะส่ง</translation>
+    </message>
+    <message>
+        <source>Stops TX if the SWR stays above this value for a few seconds. Needs check SWR in Settings › Radio.</source>
+        <translation>หยุด TX ถ้า SWR เกินค่านี้ต่อเนื่องสองสามวินาที ต้องเปิดตรวจ SWR ใน การตั้งค่า › วิทยุ</translation>
+    </message>
+    <message>
+        <source>If the radio&apos;s ALC works, lowers the TX volume by itself: cleaner signal.</source>
+        <translation>ถ้า ALC ของวิทยุทำงาน จะลดระดับ TX เอง: สัญญาณสะอาดขึ้น</translation>
+    </message>
+    <message>
+        <source>A warning if the ALC stays over half scale while transmitting.</source>
+        <translation>เตือนถ้า ALC เกินครึ่งสเกลขณะส่ง</translation>
+    </message>
+    <message>
+        <source>A warning if the transmitted power drops under half.</source>
+        <translation>เตือนถ้ากำลังส่งลดต่ำกว่าครึ่ง</translation>
+    </message>
+    <message>
+        <source>How long Tune stays on. Tune transmits a carrier.</source>
+        <translation>จูนเปิดนานเท่าไร จูนส่ง carrier</translation>
+    </message>
+    <message>
+        <source>Lets the log and other programs use the radio together with NBMODES.</source>
+        <translation>ให้บันทึกและโปรแกรมอื่นใช้วิทยุร่วมกับ NBMODES</translation>
+    </message>
+    <message>
+        <source>Lets other programs on this PC control the radio through NBMODES.</source>
+        <translation>ให้โปรแกรมอื่นบน PC นี้ควบคุมวิทยุผ่าน NBMODES</translation>
+    </message>
+    <message>
+        <source>Lets programs that use TCI connect to NBMODES.</source>
+        <translation>ให้โปรแกรมที่ใช้ TCI เชื่อมต่อ NBMODES</translation>
+    </message>
+    <message>
+        <source>Port, address, audio and CAT of the TCI server. If the server is on, it restarts by itself.</source>
+        <translation>พอร์ต ที่อยู่ เสียง และ CAT ของเซิร์ฟเวอร์ TCI ถ้าเซิร์ฟเวอร์เปิด จะเริ่มใหม่เอง</translation>
+    </message>
+    <message>
+        <source>Switch the radio on and off from the PC, if the model allows it.</source>
+        <translation>เปิดและปิดวิทยุจาก PC ถ้ารุ่นนั้นอนุญาต</translation>
+    </message>
+    <message>
+        <source>Switches on the radio through the control cable.</source>
+        <translation>เปิดวิทยุผ่านสายควบคุม</translation>
+    </message>
+    <message>
+        <source>Switches off the radio, after a confirmation.</source>
+        <translation>ปิดวิทยุ หลังยืนยัน</translation>
+    </message>
+    <message>
+        <source>Precision adjustments of reception: rarely needed.</source>
+        <translation>การปรับความแม่นยำของการรับ: ต้องใช้น้อยครั้ง</translation>
+    </message>
+    <message>
+        <source>Deletes the measurement and goes back to the uncorrected spectrum.</source>
+        <translation>ลบค่าที่วัดและกลับไปสเปกตรัมที่ไม่แก้</translation>
+    </message>
+    <message>
+        <source>Measures the radio&apos;s filter on noise only: then the spectrum looks flat.</source>
+        <translation>วัดตัวกรองของวิทยุบนสัญญาณรบกวนอย่างเดียว: แล้วสเปกตรัมจะดูเรียบ</translation>
+    </message>
+    <message>
+        <source>Measures the phase of the radio&apos;s filter: improves MSK144.</source>
+        <translation>วัดเฟสของตัวกรองวิทยุ: ช่วย MSK144</translation>
+    </message>
+    <message>
+        <source>Shows and applies the measured phase correction.</source>
+        <translation>แสดงและใช้การแก้เฟสที่วัด</translation>
+    </message>
+    <message>
+        <source>In FreqCal mode listens to the reference stations in turn and measures the radio error. Does not transmit.</source>
+        <translation>ในโหมด FreqCal ฟังสถานีอ้างอิงทีละสถานีและวัดความคลาดของวิทยุ ไม่ส่ง</translation>
+    </message>
+    <message>
+        <source>Computes the correction from the measurements and, if you confirm, applies it.</source>
+        <translation>คำนวณค่าแก้จากการวัด และถ้าคุณยืนยันจึงใช้</translation>
+    </message>
+    <message>
+        <source>Checks of the program and comparisons with other decoders.</source>
+        <translation>ตรวจโปรแกรมและเปรียบเทียบกับตัวถอดรหัสอื่น</translation>
+    </message>
+    <message>
+        <source>Checks the program and the PC by itself and shows a summary. Changes nothing.</source>
+        <translation>ตรวจโปรแกรมและ PC เองแล้วแสดงสรุป ไม่เปลี่ยนอะไร</translation>
+    </message>
+    <message>
+        <source>Runs JTDX on the same audio to compare the decodes.</source>
+        <translation>รัน JTDX บนเสียงเดียวกันเพื่อเทียบการถอดรหัส</translation>
+    </message>
+    <message>
+        <source>Runs MSHV on the same audio to compare the decodes.</source>
+        <translation>รัน MSHV บนเสียงเดียวกันเพื่อเทียบการถอดรหัส</translation>
+    </message>
+    <message>
+        <source>Runs a series of checks by itself and writes a report.</source>
+        <translation>รันชุดการตรวจเองและเขียนรายงาน</translation>
+    </message>
+    <message>
+        <source>Measures what the a-priori information adds on sample signals.</source>
+        <translation>วัดว่าข้อมูล a priori เพิ่มอะไรบนสัญญาณตัวอย่าง</translation>
+    </message>
+    <message>
+        <source>Guided test with an IC-7300 on HF, step by step. Some steps transmit.</source>
+        <translation>ทดสอบแบบมีคำแนะนำกับ IC-7300 บน HF ทีละขั้น บางขั้นส่ง</translation>
+    </message>
+    <message>
+        <source>Map of who receives you and whom you receive according to PSK Reporter.</source>
+        <translation>แผนที่ผู้ที่รับคุณและผู้ที่คุณรับ ตาม PSK Reporter</translation>
+    </message>
+    <message>
+        <source>Prepares a message to agree on another frequency.</source>
+        <translation>เตรียมข้อความตกลงความถี่อื่น</translation>
+    </message>
+    <message>
+        <source>With several copies open, prevents them from transmitting together.</source>
+        <translation>เมื่อเปิดหลายสำเนา ป้องกันไม่ให้ส่งพร้อมกัน</translation>
+    </message>
+    <message>
+        <source>Sets the audio level using Tune and the ALC of the radio. Transmits.</source>
+        <translation>ตั้งระดับเสียงด้วย จูน และ ALC ของวิทยุ (จะส่งสัญญาณ)</translation>
+    </message>
+    <message>
+        <source>Complete configurations are created in the Configurations menu.</source>
+        <translation>การกำหนดค่าเต็มสร้างในเมนู การกำหนดค่า</translation>
+    </message>
+    <message>
+        <source>The NBMODES manual.</source>
+        <translation>คู่มือ NBMODES</translation>
+    </message>
+    <message>
+        <source>The WSJT-X guide on the official site, in English. Needs the Internet.</source>
+        <translation>คู่มือ WSJT-X บนเว็บทางการ ภาษาอังกฤษ ต้องใช้อินเทอร์เน็ต</translation>
+    </message>
+    <message>
+        <source>The WSJT-X guide installed on the PC: works without the Internet.</source>
+        <translation>คู่มือ WSJT-X ที่ติดตั้งบน PC: ใช้ได้โดยไม่มีอินเทอร์เน็ต</translation>
+    </message>
+    <message>
+        <source>The WSJT-X release notes on the official site, in English. Needs the Internet.</source>
+        <translation>บันทึกรุ่น WSJT-X บนเว็บทางการ ภาษาอังกฤษ ต้องใช้อินเทอร์เน็ต</translation>
+    </message>
+    <message>
+        <source>Short guides to single modes, in English.</source>
+        <translation>คู่มือสั้นของโหมดต่าง ๆ ภาษาอังกฤษ</translation>
+    </message>
+    <message>
+        <source>How to work a DXpedition: Fox and Hound.</source>
+        <translation>วิธีทำงานกับ DXpedition: Fox และ Hound</translation>
+    </message>
+    <message>
+        <source>How to work a DXpedition that uses SuperFox.</source>
+        <translation>วิธีทำงานกับ DXpedition ที่ใช้ SuperFox</translation>
+    </message>
+    <message>
+        <source>Getting started with FST4 and FST4W.</source>
+        <translation>เริ่มต้นกับ FST4 และ FST4W</translation>
+    </message>
+    <message>
+        <source>Getting started with Q65.</source>
+        <translation>เริ่มต้นกับ Q65</translation>
+    </message>
+    <message>
+        <source>For those who use MAP65 in EME with a wideband receiver.</source>
+        <translation>สำหรับผู้ใช้ MAP65 ใน EME กับตัวรับแถบกว้าง</translation>
+    </message>
+    <message>
+        <source>For those who use QMAP to see the whole EME band.</source>
+        <translation>สำหรับผู้ใช้ QMAP ดูย่าน EME ทั้งหมด</translation>
+    </message>
+    <message>
+        <source>Useful files from the Internet.</source>
+        <translation>ไฟล์มีประโยชน์จากอินเทอร์เน็ต</translation>
+    </message>
+    <message>
+        <source>Sample recordings to try the decoders without a radio.</source>
+        <translation>การบันทึกเสียงตัวอย่างเพื่อลองตัวถอดรหัสโดยไม่มีวิทยุ</translation>
+    </message>
+    <message>
+        <source>Good and bad days for EME during the year.</source>
+        <translation>วันดีและวันไม่ดีสำหรับ EME ตลอดปี</translation>
+    </message>
+    <message>
+        <source>All the key combinations.</source>
+        <translation>ปุ่มผสมทั้งหมด</translation>
+    </message>
+    <message>
+        <source>What click, double click and right click do with Ctrl, Shift and Alt.</source>
+        <translation>คลิก ดับเบิลคลิก และคลิกขวาทำอะไรเมื่อกด Ctrl, Shift และ Alt</translation>
+    </message>
+    <message>
+        <source>Prefixes and suffixes that fit in a normal JT65 message.</source>
+        <translation>คำนำหน้าและคำต่อท้ายที่ใส่ในข้อความ JT65 ปกติได้</translation>
+    </message>
+    <message>
+        <source>Suggests the best settings for processor, memory and screen of this PC.</source>
+        <translation>แนะนำค่าตั้งที่ดีที่สุดสำหรับโปรเซสเซอร์ หน่วยความจำ และจอของ PC นี้</translation>
+    </message>
+    <message>
+        <source>How much memory and processor NBMODES is using now.</source>
+        <translation>NBMODES ใช้หน่วยความจำและโปรเซสเซอร์เท่าไรตอนนี้</translation>
+    </message>
+    <message>
+        <source>Checks for a new version and lets you choose when to install it. Needs the Internet.</source>
+        <translation>ตรวจเวอร์ชันใหม่และให้เลือกว่าจะติดตั้งเมื่อไร ต้องใช้อินเทอร์เน็ต</translation>
+    </message>
+    <message>
+        <source>Writes to IC8TEM a fault or an idea.</source>
+        <translation>เขียนถึง IC8TEM เรื่องข้อผิดพลาดหรือความคิด</translation>
+    </message>
+    <message>
+        <source>Collects logs and settings in one file to send for help, without passwords.</source>
+        <translation>รวบรวมบันทึกและการตั้งค่าในไฟล์เดียวเพื่อส่งขอความช่วยเหลือ ไม่มีรหัสผ่าน</translation>
+    </message>
+    <message>
+        <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
+        <translation>หน้าจอเริ่มต้นที่ปิดด้วย &quot;ไม่ต้องแสดงอีก&quot; จะปรากฏอีกเมื่อเริ่มครั้งถัดไป</translation>
+    </message>
+    <message>
+        <source>Authors and licence of the program.</source>
+        <translation>ผู้เขียนและสัญญาอนุญาตของโปรแกรม</translation>
+    </message>
+    <message>
+        <source>Rules for using the WSJT-X name.</source>
+        <translation>กฎการใช้ชื่อ WSJT-X</translation>
+    </message>
+    <message>
+        <source>Version, authors and thanks.</source>
+        <translation>เวอร์ชัน ผู้เขียน และคำขอบคุณ</translation>
+    </message>
+    <message>
+        <source>Deletes what the neural networks have learned from your signals.</source>
+        <translation>ลบสิ่งที่โครงข่ายประสาทเรียนรู้จากสัญญาณของคุณ</translation>
+    </message>
+    <message>
+        <source>Checks audio, radio, clock and settings and says what to fix.</source>
+        <translation>ตรวจเสียง วิทยุ นาฬิกา และการตั้งค่า แล้วบอกว่าต้องแก้อะไร</translation>
+    </message>
+    <message>
+        <source>Shows these explanations when the pointer rests on a menu entry.</source>
+        <translation>แสดงคำอธิบายเหล่านี้เมื่อชี้ค้างที่รายการเมนู</translation>
+    </message>
+    <message>
+        <source>Recommended: today it uses both decoders.</source>
+        <translation>แนะนำ: ปัจจุบันใช้ตัวถอดรหัสทั้งสอง</translation>
+    </message>
+    <message>
+        <source>Always uses both: more pings caught.</source>
+        <translation>ใช้ทั้งสองเสมอ: จับ ping ได้มากกว่า</translation>
+    </message>
+    <message>
+        <source>One decoder only: less work for the PC, a few pings fewer.</source>
+        <translation>ตัวถอดรหัสเดียว: PC ทำงานน้อยลง ได้ ping น้อยลงนิดหน่อย</translation>
+    </message>
+    <message>
+        <source>MSHV decoder only: less work for the PC, a few pings fewer.</source>
+        <translation>เฉพาะตัวถอดรหัส MSHV: PC ทำงานน้อยลง ได้ ping น้อยลงนิดหน่อย</translation>
+    </message>
+    <message>
+        <source>The choices apply from the next start of the program.</source>
+        <translation>ตัวเลือกมีผลตั้งแต่เริ่มโปรแกรมครั้งถัดไป</translation>
+    </message>
+    <message>
+        <source>The SWR stop does not work on bands with a transverter.</source>
+        <translation>การหยุดด้วย SWR ไม่ทำงานบนย่านที่ใช้ transverter</translation>
+    </message>
+    <message>
+        <source>Does not answer by itself: you choose with a double click.</source>
+        <translation>ไม่ตอบเอง: คุณเลือกด้วยดับเบิลคลิก</translation>
+    </message>
+    <message>
+        <source>Answers the first station decoded. Transmits.</source>
+        <translation>ตอบสถานีแรกที่ถอดรหัส (จะส่งสัญญาณ)</translation>
+    </message>
+    <message>
+        <source>Answers the farthest station. Transmits.</source>
+        <translation>ตอบสถานีไกลสุด (จะส่งสัญญาณ)</translation>
+    </message>
+    <message>
+        <source>Answers the strongest signal: a safer QSO. Transmits.</source>
+        <translation>ตอบสัญญาณแรงสุด: QSO ปลอดภัยกว่า (จะส่งสัญญาณ)</translation>
+    </message>
+    <message>
+        <source>Answers the weakest signal. Transmits.</source>
+        <translation>ตอบสัญญาณอ่อนสุด (จะส่งสัญญาณ)</translation>
+    </message>
+    <message>
+        <source>Callers in random order.</source>
+        <translation>ผู้เรียกเรียงสุ่ม</translation>
+    </message>
+    <message>
+        <source>Callers in callsign order.</source>
+        <translation>ผู้เรียกเรียงตามคอลล์</translation>
+    </message>
+    <message>
+        <source>Callers in locator order.</source>
+        <translation>ผู้เรียกเรียงตามโลเคเตอร์</translation>
+    </message>
+    <message>
+        <source>Strongest signals first.</source>
+        <translation>สัญญาณแรงก่อน</translation>
+    </message>
+    <message>
+        <source>Farthest stations first.</source>
+        <translation>สถานีไกลก่อน</translation>
+    </message>
+    <message>
+        <source>Most recently heard stations first.</source>
+        <translation>สถานีที่ได้ยินล่าสุดก่อน</translation>
+    </message>
+    <message>
+        <source>Callers grouped by continent.</source>
+        <translation>ผู้เรียกจัดกลุ่มตามทวีป</translation>
+    </message>
+    <message>
+        <source>Highest score first.</source>
+        <translation>คะแนนสูงก่อน</translation>
+    </message>
+    <message>
+        <source>With a compound callsign, the full call goes in the first message.</source>
+        <translation>กับคอลล์ผสม คอลล์เต็มอยู่ในข้อความแรก</translation>
+    </message>
+    <message>
+        <source>The full call goes in the report message.</source>
+        <translation>คอลล์เต็มอยู่ในข้อความรายงาน</translation>
+    </message>
+    <message>
+        <source>The full call goes only in the final 73.</source>
+        <translation>คอลล์เต็มอยู่เฉพาะใน 73 สุดท้าย</translation>
+    </message>
+    <message>
+        <source>Keeps the DTR line high: some interfaces need it to be powered.</source>
+        <translation>ให้สาย DTR อยู่สูง: อินเทอร์เฟซบางตัวต้องใช้เป็นไฟเลี้ยง</translation>
+    </message>
+    <message>
+        <source>Keeps the DTR line low.</source>
+        <translation>ให้สาย DTR อยู่ต่ำ</translation>
+    </message>
+    <message>
+        <source>Keeps the RTS line high: some interfaces need it to be powered.</source>
+        <translation>ให้สาย RTS อยู่สูง: อินเทอร์เฟซบางตัวต้องใช้เป็นไฟเลี้ยง</translation>
+    </message>
+    <message>
+        <source>Keeps the RTS line low.</source>
+        <translation>ให้สาย RTS อยู่ต่ำ</translation>
+    </message>
+    <message>
+        <source>Switches to this profile: callsign, locator and radio settings saved with it.</source>
+        <translation>สลับไปโปรไฟล์นี้: คอลล์ โลเคเตอร์ และการตั้งค่าวิทยุที่บันทึกไว้</translation>
+    </message>
+    <message>
+        <source>Opens the Configurations: create, copy, rename and delete them.</source>
+        <translation>เปิดการกำหนดค่า: สร้าง คัดลอก เปลี่ยนชื่อ และลบ</translation>
+    </message>
+    <message>
+        <source>Restarts the program with this configuration: radio, audio and everything else.</source>
+        <translation>เริ่มโปรแกรมใหม่ด้วยการกำหนดค่านี้: วิทยุ เสียง และทุกอย่าง</translation>
+    </message>
+    <message>
+        <source>This is the one in use.</source>
+        <translation>นี่คืออันที่ใช้อยู่</translation>
+    </message>
+    <message>
+        <source>Changes name, callsign and locator of this profile.</source>
+        <translation>เปลี่ยนชื่อ คอลล์ และโลเคเตอร์ของโปรไฟล์นี้</translation>
+    </message>
+    <message>
+        <source>Deletes this profile, after a confirmation.</source>
+        <translation>ลบโปรไฟล์นี้ หลังยืนยัน</translation>
+    </message>
+    <message>
+        <source>What you can do with this configuration.</source>
+        <translation>สิ่งที่ทำได้กับการกำหนดค่านี้</translation>
+    </message>
+    <message>
+        <source>Restarts the program with this configuration.</source>
+        <translation>เริ่มโปรแกรมใหม่ด้วยการกำหนดค่านี้</translation>
+    </message>
+    <message>
+        <source>Creates a copy of this configuration.</source>
+        <translation>สร้างสำเนาของการกำหนดค่านี้</translation>
+    </message>
+    <message>
+        <source>Copies the settings of this configuration over another one.</source>
+        <translation>คัดลอกการตั้งค่าของการกำหนดค่านี้ทับอันอื่น</translation>
+    </message>
+    <message>
+        <source>Brings this configuration back to the factory settings.</source>
+        <translation>คืนการกำหนดค่านี้เป็นค่าโรงงาน</translation>
+    </message>
+    <message>
+        <source>Changes the name of this configuration.</source>
+        <translation>เปลี่ยนชื่อการกำหนดค่านี้</translation>
+    </message>
+    <message>
+        <source>Deletes this configuration.</source>
+        <translation>ลบการกำหนดค่านี้</translation>
+    </message>
+    <message>
+        <source>Shows the raw text sent by the KST server.</source>
+        <translation>แสดงข้อความดิบที่เซิร์ฟเวอร์ KST ส่งมา</translation>
+    </message>
+    <message>
+        <source>Asks the server again for the list of users.</source>
+        <translation>ขอรายการผู้ใช้จากเซิร์ฟเวอร์อีกครั้ง</translation>
+    </message>
+    <message>
+        <source>Starts an empty log, keeping a copy of the old one.</source>
+        <translation>เริ่มบันทึกว่าง โดยเก็บสำเนาของอันเก่า</translation>
+    </message>
+    <message>
+        <source>Saves a copy of the log next to it, with date and time.</source>
+        <translation>บันทึกสำเนาของบันทึกไว้ข้าง ๆ พร้อมวันและเวลา</translation>
+    </message>
+    <message>
+        <source>Adds the QSOs of an ADIF file, skipping those already there.</source>
+        <translation>เพิ่ม QSO ของไฟล์ ADIF โดยข้ามที่มีแล้ว</translation>
+    </message>
+    <message>
+        <source>Adds the QSOs from the database of another logbook program.</source>
+        <translation>เพิ่ม QSO จากฐานข้อมูลของโปรแกรมบันทึกอื่น</translation>
+    </message>
+    <message>
+        <source>Writes only the selected QSOs to an ADIF file.</source>
+        <translation>เขียนเฉพาะ QSO ที่เลือกลงไฟล์ ADIF</translation>
+    </message>
+    <message>
+        <source>Writes the whole log to an ADIF file.</source>
+        <translation>เขียนบันทึกทั้งหมดลงไฟล์ ADIF</translation>
+    </message>
+    <message>
+        <source>Writes the log in Cabrillo format for a contest.</source>
+        <translation>เขียนบันทึกในรูปแบบ Cabrillo สำหรับการแข่งขัน</translation>
+    </message>
+    <message>
+        <source>Writes the log in EDI format for VHF and UHF contests.</source>
+        <translation>เขียนบันทึกในรูปแบบ EDI สำหรับการแข่งขัน VHF และ UHF</translation>
+    </message>
+    <message>
+        <source>Extracts the QSOs with one station, to answer a QSL request.</source>
+        <translation>สกัด QSO กับสถานีเดียว เพื่อตอบคำขอ QSL</translation>
+    </message>
+    <message>
+        <source>Sends the selected QSOs (or all, after a confirmation) to this service. Needs the Internet.</source>
+        <translation>ส่ง QSO ที่เลือก (หรือทั้งหมด หลังยืนยัน) ไปบริการนี้ ต้องใช้อินเทอร์เน็ต</translation>
+    </message>
+    <message>
+        <source>Decodes again only this ping, with a narrow window.</source>
+        <translation>ถอดรหัสเฉพาะ ping นี้อีกครั้ง ด้วยหน้าต่างแคบ</translation>
+    </message>
+    <message>
+        <source>Decodes again this ping with a window twice as long.</source>
+        <translation>ถอดรหัส ping นี้อีกครั้งด้วยหน้าต่างยาวสองเท่า</translation>
+    </message>
+    <message>
+        <source>Sends a spot of this station to the DX cluster: everybody sees it.</source>
+        <translation>ส่งสปอตของสถานีนี้ไป DX cluster: ทุกคนเห็น</translation>
+    </message>
+    <message>
+        <source>Sends a spot of this station to DXSummit: everybody sees it.</source>
+        <translation>ส่งสปอตของสถานีนี้ไป DXSummit: ทุกคนเห็น</translation>
+    </message>
+    <message>
+        <source>Moves the radio to the frequency of this signal.</source>
+        <translation>ย้ายวิทยุไปความถี่ของสัญญาณนี้</translation>
+    </message>
+    <message>
+        <source>Empties this list of decodes. The saved log does not change.</source>
+        <translation>ล้างรายการถอดรหัสนี้ บันทึกที่เก็บไว้ไม่เปลี่ยน</translation>
+    </message>
+    <message>
+        <source>Stops following this station.</source>
+        <translation>เลิกติดตามสถานีนี้</translation>
+    </message>
+    <message>
+        <source>Calls this station again, starting the tries from zero. Transmits.</source>
+        <translation>เรียกสถานีนี้อีกครั้ง เริ่มนับการพยายามจากศูนย์ (จะส่งสัญญาณ)</translation>
+    </message>
+    <message>
+        <source>Puts this station back in the queue.</source>
+        <translation>ใส่สถานีนี้กลับในคิว</translation>
+    </message>
+    <message>
+        <source>Lets the program correct this value by itself.</source>
+        <translation>ให้โปรแกรมแก้ค่านี้เอง</translation>
+    </message>
+    <message>
+        <source>To lower the Tune power move the Vol TX slider.</source>
+        <translation>หากจะลดกำลัง จูน เลื่อนแถบ Vol TX</translation>
+    </message>
+    <message>
+        <source>Opens the window with all the filters on the decoded lines.</source>
+        <translation>เปิดหน้าต่างที่มีตัวกรองทั้งหมดของบรรทัดที่ถอดรหัส</translation>
+    </message>
+    <message>
+        <source>Adds a frequency to the table.</source>
+        <translation>เพิ่มความถี่ลงตาราง</translation>
+    </message>
+    <message>
+        <source>Removes the selected rows from the table.</source>
+        <translation>ลบแถวที่เลือกจากตาราง</translation>
+    </message>
+    <message>
+        <source>Adds the suggested frequencies that are missing.</source>
+        <translation>เพิ่มความถี่แนะนำที่ขาด</translation>
+    </message>
+    <message>
+        <source>Replaces the table with the one of a file.</source>
+        <translation>แทนตารางด้วยตารางจากไฟล์</translation>
+    </message>
+    <message>
+        <source>Saves the table to a file.</source>
+        <translation>บันทึกตารางเป็นไฟล์</translation>
+    </message>
+    <message>
+        <source>Adds to the table the frequencies of a file.</source>
+        <translation>เพิ่มความถี่จากไฟล์ลงตาราง</translation>
+    </message>
+    <message>
+        <source>Brings the table back to the factory frequencies.</source>
+        <translation>คืนตารางเป็นความถี่โรงงาน</translation>
+    </message>
+    <message>
+        <source>Adds a band to the station table.</source>
+        <translation>เพิ่มย่านลงตารางสถานี</translation>
+    </message>
+    <message>
+        <source>Removes the selected rows.</source>
+        <translation>ลบแถวที่เลือก</translation>
+    </message>
+    <message>
+        <source>Removes the selected messages.</source>
+        <translation>ลบข้อความที่เลือก</translation>
+    </message>
+    <message>
+        <source>Choose the text colour of this kind of line.</source>
+        <translation>เลือกสีข้อความของบรรทัดชนิดนี้</translation>
+    </message>
+    <message>
+        <source>Leaves the normal text colour.</source>
+        <translation>คงสีข้อความปกติ</translation>
+    </message>
+    <message>
+        <source>Choose the background colour of this kind of line.</source>
+        <translation>เลือกสีพื้นหลังของบรรทัดชนิดนี้</translation>
+    </message>
+    <message>
+        <source>Removes the background colour.</source>
+        <translation>ลบสีพื้นหลัง</translation>
+    </message>
+    <message>
+        <source>Brings this item back to the Default 1 colours.</source>
+        <translation>คืนรายการนี้เป็นสีของ Default 1</translation>
+    </message>
+    <message>
+        <source>The original colours of WSJT-X.</source>
+        <translation>สีดั้งเดิมของ WSJT-X</translation>
+    </message>
+    <message>
+        <source>The second set of colours of WSJT-X.</source>
+        <translation>สีชุดที่สองของ WSJT-X</translation>
+    </message>
+    <message>
+        <source>NBMODES colours suited to light themes.</source>
+        <translation>สี NBMODES ที่เหมาะกับธีมสว่าง</translation>
+    </message>
+    <message>
+        <source>NBMODES colours suited to dark themes.</source>
+        <translation>สี NBMODES ที่เหมาะกับธีมมืด</translation>
+    </message>
+    <message>
+        <source>For those who confuse red and green.</source>
+        <translation>สำหรับผู้ที่สับสนแดงกับเขียว</translation>
+    </message>
+    <message>
+        <source>For those who confuse blue and yellow.</source>
+        <translation>สำหรับผู้ที่สับสนน้ำเงินกับเหลือง</translation>
+    </message>
+    <message>
+        <source>Very strong colours, readable from far away.</source>
+        <translation>สีเข้มมาก อ่านได้จากระยะไกล</translation>
+    </message>
+    <message>
+        <source>Soft colours for a dim room.</source>
+        <translation>สีนุ่มสำหรับห้องสลัว</translation>
+    </message>
+    <message>
+        <source>The Solarized palette.</source>
+        <translation>ชุดสี Solarized</translation>
+    </message>
+    <message>
+        <source>No colours, only shades of grey.</source>
+        <translation>ไม่มีสี มีแต่เฉดเทา</translation>
+    </message>
+    <message>
+        <source>Goes back to the Default 1 colours. Your choices are lost.</source>
+        <translation>กลับไปใช้สี Default 1 ตัวเลือกของคุณจะหายไป</translation>
+    </message>
+    <message>
+        <source>Goes back to the Default 2 colours. Your choices are lost.</source>
+        <translation>กลับไปใช้สี Default 2 ตัวเลือกของคุณจะหายไป</translation>
+    </message>
+    <message>
+        <source>Menu tooltips</source>
+        <translation>คำแนะนำเครื่องมือในเมนู</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMenuTipTexts.cpp" line="1"/>
+        <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
+        <translation>ทุกสถานีที่รับคุณใน 30 นาทีล่าสุด พร้อม dB และระยะ ตาม PSK Reporter ต้องใช้อินเทอร์เน็ต</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card. Multi Answer stays on or off as it is.</source>
+        <translation>แสดงหรือซ่อนการ์ด Multi Answer Multi Answer ยังเปิดหรือปิดตามเดิม</translation>
+    </message>
+    <message>
+        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
+        <translation>ใช้บันทึกของโปรแกรมอื่นสำหรับสถานีที่เคยติดต่อ: อ่านไฟล์เท่านั้น ไม่คัดลอกอะไร</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27711,12 +36202,767 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
         <translation>โปรไฟล์ที่ขอด้วย --config: %1 (--view-cfg ไม่นำไปใช้)</translation>
     </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Configuration paths</source>
+        <translation>พาธการกำหนดค่า</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>(not created yet)</source>
+        <translation>(ยังไม่ได้สร้าง)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Instance: %1</source>
+        <translation>อินสแตนซ์: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Program folder: %1</source>
+        <translation>โฟลเดอร์โปรแกรม: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Settings file (.ini): %1</source>
+        <translation>ไฟล์การตั้งค่า (.ini): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Data folder (ALL.TXT, cty.dat, database): %1</source>
+        <translation>โฟลเดอร์ข้อมูล (ALL.TXT, cty.dat, ฐานข้อมูล): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>ADIF log: %1</source>
+        <translation>บันทึก ADIF: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Verbose log: %1</source>
+        <translation>Verbose log: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Daily copies of the verbose log: %1</source>
+        <translation>สำเนารายวันของ verbose log: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Older copies of the verbose log: %1</source>
+        <translation>สำเนาเก่าของ verbose log: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Error reports (crashes): %1</source>
+        <translation>รายงานข้อผิดพลาด (แครช): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>CALL3.TXT: %1</source>
+        <translation>CALL3.TXT: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>WAV save folder: %1</source>
+        <translation>โฟลเดอร์บันทึก WAV: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Temporary folder (while running): %1</source>
+        <translation>โฟลเดอร์ชั่วคราว (ขณะรัน): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Callsign: %1</source>
+        <translation>คอลล์: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Locator: %1</source>
+        <translation>โลเคเตอร์: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>not set</source>
+        <translation>ยังไม่ตั้ง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Radio (CAT): none, no CAT control</source>
+        <translation>วิทยุ (CAT): ไม่มี ไม่ควบคุมด้วย CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Radio (CAT): %1</source>
+        <translation>วิทยุ (CAT): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>TCI address: %1</source>
+        <translation>ที่อยู่ TCI: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>CAT serial port: %1</source>
+        <translation>พอร์ต serial CAT: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>CAT network address: %1</source>
+        <translation>ที่อยู่เครือข่าย CAT: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>First-run setup done: %1</source>
+        <translation>ตั้งค่าครั้งแรกเสร็จ: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>yes</source>
+        <translation>ใช่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>no</source>
+        <translation>ไม่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Serial ports found: %1</source>
+        <translation>พอร์ต serial ที่พบ: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>none</source>
+        <translation>ไม่มี</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>This instance has never been started: nothing has been created.</source>
+        <translation>อินสแตนซ์นี้ไม่เคยเริ่ม: ยังไม่ได้สร้างอะไร</translation>
+    </message>
 </context>
 <context>
     <name>NbmStationCheck</name>
     <message>
         <source>Profile in use</source>
         <translation>โปรไฟล์ที่ใช้งานอยู่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio</source>
+        <translation>วิทยุ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT serial port</source>
+        <translation>พอร์ต serial CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT speed (baud)</source>
+        <translation>ความเร็ว CAT (baud)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT data bits</source>
+        <translation>data bits ของ CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT stop bits</source>
+        <translation>stop bits ของ CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT handshake</source>
+        <translation>handshake ของ CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT force DTR</source>
+        <translation>CAT บังคับ DTR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT force RTS</source>
+        <translation>CAT บังคับ RTS</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT network address</source>
+        <translation>ที่อยู่เครือข่าย CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT USB device</source>
+        <translation>อุปกรณ์ USB ของ CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TCI address</source>
+        <translation>ที่อยู่ TCI</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT method</source>
+        <translation>วิธี PTT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port</source>
+        <translation>พอร์ต PTT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Split operation</source>
+        <translation>การทำงานแบบสปลิต</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TX audio source</source>
+        <translation>แหล่งเสียง TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT polling interval</source>
+        <translation>ช่วงเวลา polling CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio input</source>
+        <translation>อินพุตเสียง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio input channel</source>
+        <translation>ช่องอินพุตเสียง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio output</source>
+        <translation>เอาต์พุตเสียง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio output channel</source>
+        <translation>ช่องเอาต์พุตเสียง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TCI audio (RX)</source>
+        <translation>เสียง TCI (RX)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TCI audio (TX)</source>
+        <translation>เสียง TCI (TX)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP server</source>
+        <translation>เซิร์ฟเวอร์ UDP</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP server port</source>
+        <translation>พอร์ตเซิร์ฟเวอร์ UDP</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP interfaces (multicast)</source>
+        <translation>อินเทอร์เฟซ UDP (multicast)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP TTL (multicast)</source>
+        <translation>UDP TTL (multicast)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Accept UDP requests</source>
+        <translation>รับคำขอ UDP</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>N1MM server</source>
+        <translation>เซิร์ฟเวอร์ N1MM</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>N1MM server port</source>
+        <translation>พอร์ตเซิร์ฟเวอร์ N1MM</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Send to N1MM</source>
+        <translation>ส่งไป N1MM</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>none</source>
+        <translation>ไม่มี</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No radio set (CAT: None): frequency and PTT are not controlled.</source>
+        <translation>ไม่ได้ตั้งวิทยุ (CAT: ไม่มี): ความถี่และ PTT ไม่ถูกควบคุม</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>If you want CAT control: Settings › Radio.</source>
+        <translation>ถ้าต้องการควบคุมด้วย CAT: การตั้งค่า › วิทยุ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through OmniRig (%1): the COM port is opened by OmniRig.</source>
+        <translation>วิทยุผ่าน OmniRig (%1): พอร์ต COM เปิดโดย OmniRig</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Check the COM port in the OmniRig settings.</source>
+        <translation>ตรวจพอร์ต COM ในการตั้งค่า OmniRig</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through TCI (%1): no COM port is used.</source>
+        <translation>วิทยุผ่าน TCI (%1): ไม่ใช้พอร์ต COM</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through the network (%1, %2): no COM port is used.</source>
+        <translation>วิทยุผ่านเครือข่าย (%1, %2): ไม่ใช้พอร์ต COM</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through USB (%1): no COM port is used.</source>
+        <translation>วิทยุผ่าน USB (%1): ไม่ใช้พอร์ต COM</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio %1: no COM port chosen for CAT.</source>
+        <translation>วิทยุ %1: ยังไม่เลือกพอร์ต COM สำหรับ CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the serial port in Settings › Radio.</source>
+        <translation>เลือกพอร์ต serial ใน การตั้งค่า › วิทยุ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT port %1: the list of COM ports could not be read.</source>
+        <translation>พอร์ต CAT %1: อ่านรายการพอร์ต COM ไม่ได้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT port %1 is present (radio %2).</source>
+        <translation>พอร์ต CAT %1 มีอยู่ (วิทยุ %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT port %1 does not exist (ports present: %2).</source>
+        <translation>ไม่มีพอร์ต CAT %1 (พอร์ตที่มี: %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Reconnect the USB cable and switch the radio on, or choose the right port in Settings › Radio: on another USB socket Windows may give a different number.</source>
+        <translation>ต่อสาย USB ใหม่และเปิดวิทยุ หรือเลือกพอร์ตที่ถูกใน การตั้งค่า › วิทยุ: เมื่อเสียบช่อง USB อื่น Windows อาจให้หมายเลขต่างออกไป</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with VOX.</source>
+        <translation>PTT ด้วย VOX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT via CAT but no radio is set.</source>
+        <translation>PTT ผ่าน CAT แต่ไม่ได้ตั้งวิทยุ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the radio in Settings › Radio, or another PTT method.</source>
+        <translation>เลือกวิทยุใน การตั้งค่า › วิทยุ หรือวิธี PTT อื่น</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT via CAT.</source>
+        <translation>PTT ผ่าน CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1 on the CAT port.</source>
+        <translation>PTT ด้วย %1 บนพอร์ต CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port %1: the list of COM ports could not be read.</source>
+        <translation>พอร์ต PTT %1: อ่านรายการพอร์ต COM ไม่ได้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port %1 (%2) is present.</source>
+        <translation>พอร์ต PTT %1 (%2) มีอยู่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port %1 (%2) does not exist (ports present: %3).</source>
+        <translation>ไม่มีพอร์ต PTT %1 (%2) (พอร์ตที่มี: %3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Reconnect the PTT interface or choose the right port in Settings › Radio.</source>
+        <translation>ต่ออินเทอร์เฟซ PTT ใหม่ หรือเลือกพอร์ตที่ถูกใน การตั้งค่า › วิทยุ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1: TCI audio (through the network).</source>
+        <translation>%1: เสียง TCI (ผ่านเครือข่าย)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1: no sound card chosen.</source>
+        <translation>%1: ยังไม่เลือกการ์ดเสียง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the sound card of the radio in Settings › Audio.</source>
+        <translation>เลือกการ์ดเสียงของวิทยุใน การตั้งค่า › เสียง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 «%2»: the list of sound cards could not be read.</source>
+        <translation>%1 «%2»: อ่านรายการการ์ดเสียงไม่ได้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 «%2» is present.</source>
+        <translation>%1 «%2» มีอยู่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 «%2» is not there.</source>
+        <translation>ไม่มี %1 «%2»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Reconnect the USB sound card (or switch the radio on), or choose it again in Settings › Audio. Present: %1.</source>
+        <translation>ต่อการ์ดเสียง USB ใหม่ (หรือเปิดวิทยุ) หรือเลือกใหม่ใน การตั้งค่า › เสียง ที่มี: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>This instance is already open: the check reads its saved settings.</source>
+        <translation>อินสแตนซ์นี้เปิดอยู่แล้ว: การตรวจอ่านการตั้งค่าที่บันทึกไว้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The NBMODES instance «%1» is open and uses the same port %2.</source>
+        <translation>อินสแตนซ์ NBMODES «%1» เปิดอยู่และใช้พอร์ตเดียวกัน %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>A COM port can be opened by one program only: give each instance its own radio and port, or close one.</source>
+        <translation>พอร์ต COM เปิดได้โดยโปรแกรมเดียว: ให้แต่ละอินสแตนซ์มีวิทยุและพอร์ตของตัวเอง หรือปิดอันหนึ่ง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The NBMODES instance «%1» is open, with other ports.</source>
+        <translation>อินสแตนซ์ NBMODES «%1» เปิดอยู่ ใช้พอร์ตอื่น</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 is open: it is the CAT link chosen for the radio.</source>
+        <translation>%1 เปิดอยู่: เป็นลิงก์ CAT ที่เลือกสำหรับวิทยุ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 is open: if it uses the same radio it keeps the COM port busy.</source>
+        <translation>%1 เปิดอยู่: ถ้าใช้วิทยุเดียวกันจะทำให้พอร์ต COM ไม่ว่าง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Close it, or give it another radio/port (nothing is closed by this check).</source>
+        <translation>ปิดมัน หรือให้วิทยุ/พอร์ตอื่น (การตรวจนี้ไม่ปิดอะไร)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The list of running programs could not be read.</source>
+        <translation>อ่านรายการโปรแกรมที่ทำงานอยู่ไม่ได้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No other known radio program is open.</source>
+        <translation>ไม่มีโปรแกรมวิทยุอื่นที่รู้จักเปิดอยู่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PC clock offset measured with NTP: %1 s.</source>
+        <translation>ค่าคลาดของนาฬิกา PC ที่วัดด้วย NTP: %1 วิ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Synchronize the clock (Windows: Date and time › Internet time) or use a time synchronization program; FT8 wants it within half a second.</source>
+        <translation>ซิงค์นาฬิกา (Windows: วันที่และเวลา › เวลาอินเทอร์เน็ต) หรือใช้โปรแกรมซิงค์เวลา; FT8 ต้องคลาดไม่เกินครึ่งวินาที</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Windows time synchronization is switched off (NoSync).</source>
+        <translation>การซิงค์เวลาของ Windows ปิดอยู่ (NoSync)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Switch on Internet time in Date and time, or use a time synchronization program.</source>
+        <translation>เปิดเวลาอินเทอร์เน็ตใน วันที่และเวลา หรือใช้โปรแกรมซิงค์เวลา</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Windows Time service is running.</source>
+        <translation>บริการ Windows Time ทำงานอยู่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Windows Time service is stopped (on Windows 7 it starts by itself about once a week).</source>
+        <translation>บริการ Windows Time หยุดอยู่ (บน Windows 7 เริ่มเองประมาณสัปดาห์ละครั้ง)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>For FT8 better a program that synchronizes often, or set the service «Windows Time» to automatic (services.msc).</source>
+        <translation>สำหรับ FT8 ควรใช้โปรแกรมที่ซิงค์บ่อย หรือตั้งบริการ «Windows Time» เป็นอัตโนมัติ (services.msc)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The state of the Windows Time service could not be read.</source>
+        <translation>อ่านสถานะบริการ Windows Time ไม่ได้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Last synchronization: Windows 7 does not show it without administrator rights; the clock offset is measured by NBMODES while it is open.</source>
+        <translation>ซิงค์ล่าสุด: Windows 7 ไม่แสดงถ้าไม่มีสิทธิ์ผู้ดูแล; NBMODES วัดค่าคลาดนาฬิกาขณะเปิดอยู่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Sending to log programs by UDP is off.</source>
+        <translation>การส่งไปโปรแกรมบันทึกด้วย UDP ปิดอยู่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>To use JTAlert, GridTracker or Log4OM: Settings › Reporting › UDP server (usually 127.0.0.1, port 2237).</source>
+        <translation>หากจะใช้ JTAlert, GridTracker หรือ Log4OM: การตั้งค่า › การรายงาน › เซิร์ฟเวอร์ UDP (ปกติ 127.0.0.1 พอร์ต 2237)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP port «%1» is not valid.</source>
+        <translation>พอร์ต UDP «%1» ไม่ถูกต้อง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Use a number between 1024 and 65535 (usually 2237).</source>
+        <translation>ใช้ตัวเลขระหว่าง 1024 ถึง 65535 (ปกติ 2237)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP server «%1» is not a valid address.</source>
+        <translation>เซิร์ฟเวอร์ UDP «%1» ไม่ใช่ที่อยู่ที่ถูกต้อง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Write an address like 127.0.0.1 (this PC) or 224.0.0.1 (multicast).</source>
+        <translation>เขียนที่อยู่เช่น 127.0.0.1 (PC นี้) หรือ 224.0.0.1 (multicast)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP port %1 is a system port (below 1024).</source>
+        <translation>พอร์ต UDP %1 เป็นพอร์ตระบบ (ต่ำกว่า 1024)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Use the port of the log program, usually 2237.</source>
+        <translation>ใช้พอร์ตของโปรแกรมบันทึก ปกติ 2237</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP to %1 (this PC).</source>
+        <translation>UDP ไป %1 (PC นี้)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP multicast to %1 without a network interface.</source>
+        <translation>UDP multicast ไป %1 โดยไม่มีอินเทอร์เฟซเครือข่าย</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the interfaces (at least loopback) in Settings › Reporting.</source>
+        <translation>เลือกอินเทอร์เฟซ (อย่างน้อย loopback) ใน การตั้งค่า › การรายงาน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP multicast to %1: more programs can listen together.</source>
+        <translation>UDP multicast ไป %1: หลายโปรแกรมฟังพร้อมกันได้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP to another PC (%1).</source>
+        <translation>UDP ไป PC อื่น (%1)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Check that the firewall of that PC lets the port in.</source>
+        <translation>ตรวจว่าไฟร์วอลล์ของ PC นั้นเปิดรับพอร์ต</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>N1MM and the UDP server use the same address and port %1.</source>
+        <translation>N1MM และเซิร์ฟเวอร์ UDP ใช้ที่อยู่และพอร์ตเดียวกัน %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Give N1MM its own port (usually 2333).</source>
+        <translation>ให้ N1MM มีพอร์ตของตัวเอง (ปกติ 2333)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Settings not found: this instance has never been started.</source>
+        <translation>ไม่พบการตั้งค่า: อินสแตนซ์นี้ไม่เคยเริ่ม</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Start NBMODES once with the same --rig-name and fill in Settings.</source>
+        <translation>เริ่ม NBMODES หนึ่งครั้งด้วย --rig-name เดียวกันแล้วกรอกการตั้งค่า</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No reference saved yet: it is saved when NBMODES is closed normally the first time.</source>
+        <translation>ยังไม่มีค่าอ้างอิงที่บันทึก: จะบันทึกเมื่อปิด NBMODES ตามปกติครั้งแรก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Or press «Use the current settings as reference» when everything works.</source>
+        <translation>หรือกด «ใช้การตั้งค่าปัจจุบันเป็นค่าอ้างอิง» เมื่อทุกอย่างใช้งานได้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No difference from the reference of %1.</source>
+        <translation>ไม่ต่างจากค่าอ้างอิงของ %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1: was «%2», now «%3» (reference of %4).</source>
+        <translation>%1: เคยเป็น «%2» ตอนนี้ «%3» (ค่าอ้างอิงของ %4)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>empty</source>
+        <translation>ว่าง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>If the station worked before, this change is the first suspect.</source>
+        <translation>ถ้าสถานีเคยใช้งานได้ การเปลี่ยนนี้คือผู้ต้องสงสัยอันดับแรก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio and ports</source>
+        <translation>วิทยุและพอร์ต</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Sound cards</source>
+        <translation>การ์ดเสียง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Other radio programs</source>
+        <translation>โปรแกรมวิทยุอื่น</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Clock</source>
+        <translation>นาฬิกา</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP to the log programs</source>
+        <translation>UDP ไปโปรแกรมบันทึก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>What changed?</source>
+        <translation>อะไรเปลี่ยน?</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Station check</source>
+        <translation>ตรวจสถานี</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Station check — %1</source>
+        <translation>ตรวจสถานี — %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>This check only reads: it changes no setting, opens no port, closes no program.</source>
+        <translation>การตรวจนี้อ่านอย่างเดียว: ไม่เปลี่ยนการตั้งค่า ไม่เปิดพอร์ต ไม่ปิดโปรแกรม</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Check again</source>
+        <translation>ตรวจอีกครั้ง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Use the current settings as reference</source>
+        <translation>ใช้การตั้งค่าปัจจุบันเป็นค่าอ้างอิง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Saves radio, ports, audio and UDP settings (never passwords) as the reference for «What changed?»</source>
+        <translation>บันทึกการตั้งค่าวิทยุ พอร์ต เสียง และ UDP (ไม่เคยรวมรหัสผ่าน) เป็นค่าอ้างอิงสำหรับ «อะไรเปลี่ยน?»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Copy the report</source>
+        <translation>คัดลอกรายงาน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 green, %2 yellow, %3 red.</source>
+        <translation>เขียว %1, เหลือง %2, แดง %3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio %1: the kind of connection (COM port or network) cannot be told from here.</source>
+        <translation>วิทยุ %1: บอกชนิดการเชื่อมต่อ (พอร์ต COM หรือเครือข่าย) จากที่นี่ไม่ได้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Open the check from the program (Help menu) for the full check of the radio.</source>
+        <translation>เปิดการตรวจจากโปรแกรม (เมนู ช่วยเหลือ) เพื่อตรวจวิทยุครบถ้วน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1 through the radio program.</source>
+        <translation>PTT ด้วย %1 ผ่านโปรแกรมวิทยุ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1: the port cannot be told from here.</source>
+        <translation>PTT ด้วย %1: บอกพอร์ตจากที่นี่ไม่ได้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1 but there is no COM port for it.</source>
+        <translation>PTT ด้วย %1 แต่ไม่มีพอร์ต COM สำหรับมัน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the PTT port in Settings › Radio, or another PTT method.</source>
+        <translation>เลือกพอร์ต PTT ใน การตั้งค่า › วิทยุ หรือวิธี PTT อื่น</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Transmitting: the check waits for the end of the transmission. Press «Check again» then.</source>
+        <translation>กำลังส่ง: การตรวจรอจนจบการส่ง แล้วกด «ตรวจอีกครั้ง»</translation>
     </message>
 </context>
 <context>
@@ -27744,6 +36990,14 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>%1 has no AP switch.</source>
         <translation>%1 ไม่มีสวิตช์ AP</translation>
+    </message>
+    <message>
+        <source>No effect in %1: it works in %2.</source>
+        <translation>ไม่มีผลใน %1: ทำงานใน %2</translation>
+    </message>
+    <message>
+        <source>No effect in %1.</source>
+        <translation>ไม่มีผลใน %1</translation>
     </message>
 </context>
 <context>
@@ -27796,6 +37050,1018 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
         <translation>เฉพาะ Q65 ทุกคาบ: เพิ่มขึ้นประมาณ 1 วินาทีเมื่อถอดรหัสไม่ได้เลย (3 วินาทีบนพีซีที่ช้า)</translation>
     </message>
+    <message>
+        <source>light</source>
+        <translation>เบา</translation>
+    </message>
+    <message>
+        <source>medium</source>
+        <translation>ปานกลาง</translation>
+    </message>
+    <message>
+        <source>heavy</source>
+        <translation>หนัก</translation>
+    </message>
+    <message>
+        <source>very heavy</source>
+        <translation>หนักมาก</translation>
+    </message>
+    <message>
+        <source>fine</source>
+        <translation>ดี</translation>
+    </message>
+    <message>
+        <source>with care</source>
+        <translation>ระวัง</translation>
+    </message>
+    <message>
+        <source>not recommended</source>
+        <translation>ไม่แนะนำ</translation>
+    </message>
+    <message>
+        <source>All the options that weigh on the CPU and on the memory (RAM), in one place. Each box is the same as the one in its usual place: what you change here goes there when you press OK. Load = average share of ONE core of an old PC (a core of an old PC is worth about a third of a core of a modern i7) and MB of RAM, added when the option is on.</source>
+        <translation>ตัวเลือกทั้งหมดที่กิน CPU และหน่วยความจำ (RAM) ในที่เดียว แต่ละช่องตรงกับช่องในตำแหน่งปกติ: ที่เปลี่ยนที่นี่จะไปที่นั่นเมื่อกด OK ภาระ = สัดส่วนเฉลี่ยของคอร์เดียวของ PC เก่า (คอร์ของ PC เก่าประมาณหนึ่งในสามของคอร์ i7 ปัจจุบัน) และ RAM เป็น MB ที่เพิ่มเมื่อเปิด</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Measured now, every 3 seconds while this tab is open: NBMODES and its decoders together, the same numbers as Help › Resources (RAM and CPU).&lt;/p&gt;&lt;p&gt;RAM in use = physical memory; committed = memory reserved by the program (also what Windows keeps on disk).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;วัดตอนนี้ ทุก 3 วินาทีขณะแท็บนี้เปิด: NBMODES กับตัวถอดรหัสรวมกัน ตัวเลขเดียวกับ ช่วยเหลือ › ทรัพยากร (RAM และ CPU)&lt;/p&gt;&lt;p&gt;RAM ที่ใช้ = หน่วยความจำกายภาพ; committed = หน่วยความจำที่โปรแกรมจอง (รวมส่วนที่ Windows เก็บบนดิสก์)&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs…</source>
+        <translation>โปรไฟล์เบาสำหรับ PC เก่า…</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Turns off the heavy options that are not needed to make QSOs (after a confirmation that lists them). The choices go to their usual places when you press OK; Cancel leaves everything as it was.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ปิดตัวเลือกหนักที่ไม่จำเป็นสำหรับทำ QSO (หลังยืนยันที่แสดงรายการ) ตัวเลือกไปตำแหน่งปกติเมื่อกด OK; ยกเลิก = ทุกอย่างเหมือนเดิม&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Option</source>
+        <translation>ตัวเลือก</translation>
+    </message>
+    <message>
+        <source>Load</source>
+        <translation>ภาระ</translation>
+    </message>
+    <message>
+        <source>light: under 3% of an old core and under 20 MB; medium: 3-15% or 20-60 MB; heavy: 15-40% or 60-150 MB; very heavy: over 40%, over 150 MB, or one more decoder process at every period</source>
+        <translation>เบา: ต่ำกว่า 3% ของคอร์เก่าและต่ำกว่า 20 MB; ปานกลาง: 3-15% หรือ 20-60 MB; หนัก: 15-40% หรือ 60-150 MB; หนักมาก: เกิน 40%, เกิน 150 MB หรือโปรเซสถอดรหัสเพิ่มหนึ่งตัวทุกคาบ</translation>
+    </message>
+    <message>
+        <source>CPU %</source>
+        <translation>CPU %</translation>
+    </message>
+    <message>
+        <source>Average percentage of ONE core of an old PC, added when the option is on</source>
+        <translation>เปอร์เซ็นต์เฉลี่ยของคอร์เดียวของ PC เก่า เพิ่มเมื่อเปิดตัวเลือก</translation>
+    </message>
+    <message>
+        <source>MB</source>
+        <translation>MB</translation>
+    </message>
+    <message>
+        <source>MB of RAM added when the option is on</source>
+        <translation>RAM เป็น MB ที่เพิ่มเมื่อเปิดตัวเลือก</translation>
+    </message>
+    <message>
+        <source>Old PC</source>
+        <translation>PC เก่า</translation>
+    </message>
+    <message>
+        <source>Judgement for an old PC: 2 cores, 4 GB of RAM, Windows 7</source>
+        <translation>การประเมินสำหรับ PC เก่า: 2 คอร์ RAM 4 GB Windows 7</translation>
+    </message>
+    <message>
+        <source>This PC</source>
+        <translation>PC นี้</translation>
+    </message>
+    <message>
+        <source>Judgement for the PC NBMODES is running on now</source>
+        <translation>การประเมินสำหรับ PC ที่ NBMODES กำลังรันตอนนี้</translation>
+    </message>
+    <message>
+        <source>Usual place: %1</source>
+        <translation>ตำแหน่งปกติ: %1</translation>
+    </message>
+    <message>
+        <source>When it weighs: %1</source>
+        <translation>หนักเมื่อ: %1</translation>
+    </message>
+    <message>
+        <source>Numbers measured (studies 390-490, on an i7, brought to an old core).</source>
+        <translation>ตัวเลขวัดจริง (การศึกษา 390-490 บน i7 เทียบเป็นคอร์เก่า)</translation>
+    </message>
+    <message>
+        <source>Numbers estimated from the code.</source>
+        <translation>ตัวเลขประมาณจากโค้ด</translation>
+    </message>
+    <message>
+        <source>This PC: %1 cores, %2 GB of RAM: %3.</source>
+        <translation>PC นี้: %1 คอร์, RAM %2 GB: %3</translation>
+    </message>
+    <message>
+        <source>an old or small PC, keep the heavy options off</source>
+        <translation>PC เก่าหรือเล็ก ให้ปิดตัวเลือกหนัก</translation>
+    </message>
+    <message>
+        <source>strong enough for most options</source>
+        <translation>แรงพอสำหรับตัวเลือกส่วนใหญ่</translation>
+    </message>
+    <message>
+        <source>This PC: not known.</source>
+        <translation>PC นี้: ไม่ทราบ</translation>
+    </message>
+    <message>
+        <source>Estimate with these choices on an old PC with 2 cores: about %1% of the whole PC (%2% of one core) and %3 MB of RAM, in FT8 while decoding.</source>
+        <translation>ประมาณด้วยตัวเลือกเหล่านี้บน PC เก่า 2 คอร์: ประมาณ %1% ของ PC ทั้งเครื่อง (%2% ของหนึ่งคอร์) และ RAM %3 MB ใน FT8 ขณะถอดรหัส</translation>
+    </message>
+    <message>
+        <source>Too much: the decodes will arrive late. Use the light profile.</source>
+        <translation>มากเกินไป: การถอดรหัสจะมาช้า ใช้โปรไฟล์เบา</translation>
+    </message>
+    <message>
+        <source>High: turn off some heavy option.</source>
+        <translation>สูง: ปิดตัวเลือกหนักบางอัน</translation>
+    </message>
+    <message>
+        <source>Options not counted (state not known): %1.</source>
+        <translation>ตัวเลือกที่ไม่นับ (ไม่ทราบสถานะ): %1</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): not available yet.</source>
+        <translation>วัดตอนนี้ (เหมือน ช่วยเหลือ › ทรัพยากร): ยังไม่มี</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): RAM in use %1 MB (%2% of the PC), committed %3 MB, CPU %4.</source>
+        <translation>วัดตอนนี้ (เหมือน ช่วยเหลือ › ทรัพยากร): RAM ที่ใช้ %1 MB (%2% ของ PC), committed %3 MB, CPU %4</translation>
+    </message>
+    <message>
+        <source>%1% of the PC</source>
+        <translation>%1% ของ PC</translation>
+    </message>
+    <message>
+        <source>The light profile is already in use: no heavy option to turn off.</source>
+        <translation>โปรไฟล์เบาใช้อยู่แล้ว: ไม่มีตัวเลือกหนักให้ปิด</translation>
+    </message>
+    <message>
+        <source>%1: %2</source>
+        <translation>%1: %2</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs</source>
+        <translation>โปรไฟล์เบาสำหรับ PC เก่า</translation>
+    </message>
+    <message>
+        <source>These options will change:
+
+• %1
+
+The change is saved when you press OK in the Settings; Cancel leaves everything as it was.</source>
+        <translation>ตัวเลือกเหล่านี้จะเปลี่ยน:
+
+• %1
+
+การเปลี่ยนจะบันทึกเมื่อกด OK ในการตั้งค่า; ยกเลิก = ทุกอย่างเหมือนเดิม</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>การทำความสะอาดสัญญาณ</translation>
+    </message>
+    <message>
+        <source>Decoder</source>
+        <translation>ตัวถอดรหัส</translation>
+    </message>
+    <message>
+        <source>Extra decoders and late phase</source>
+        <translation>ตัวถอดรหัสเพิ่มและ late phase</translation>
+    </message>
+    <message>
+        <source>Receivers and servers</source>
+        <translation>ตัวรับและเซิร์ฟเวอร์</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>การแสดงผล</translation>
+    </message>
+    <message>
+        <source>Network, log and files</source>
+        <translation>เครือข่าย บันทึก และไฟล์</translation>
+    </message>
+    <message>
+        <source>Noise blanker NB2</source>
+        <translation>Noise blanker NB2</translation>
+    </message>
+    <message>
+        <source>Signal row › NB2; ☰ › Decoding › Signal cleaning</source>
+        <translation>แถวสัญญาณ › NB2; ☰ › การถอดรหัส › การทำความสะอาดสัญญาณ</translation>
+    </message>
+    <message>
+        <source>every period, but only when the audio has impulses; in FT4 and Q65 a second full decode</source>
+        <translation>ทุกคาบ แต่เฉพาะเมื่อเสียงมีอิมพัลส์; ใน FT4 และ Q65 ถอดรหัสเต็มครั้งที่สอง</translation>
+    </message>
+    <message>
+        <source>Turn it on only with real impulse noise. In Q65 on a 2-core PC it can double the decoder work.</source>
+        <translation>เปิดเฉพาะเมื่อมีสัญญาณรบกวนอิมพัลส์จริง ใน Q65 บน PC 2 คอร์อาจทำให้งานตัวถอดรหัสเพิ่มสองเท่า</translation>
+    </message>
+    <message>
+        <source>FT8 AGC compensation (AGCc)</source>
+        <translation>การชดเชย AGC ของ FT8 (AGCc)</translation>
+    </message>
+    <message>
+        <source>Signal row › AGCc</source>
+        <translation>แถวสัญญาณ › AGCc</translation>
+    </message>
+    <message>
+        <source>FT8 only, final decode, only when the level changes by 2 dB or more</source>
+        <translation>FT8 เท่านั้น การถอดรหัสสุดท้าย เมื่อระดับเปลี่ยน 2 dB ขึ้นไปเท่านั้น</translation>
+    </message>
+    <message>
+        <source>ZAP carriers (MSK144)</source>
+        <translation>ZAP carrier (MSK144)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Signal cleaning</source>
+        <translation>☰ › การถอดรหัส › การทำความสะอาดสัญญาณ</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every audio block</source>
+        <translation>MSK144 เท่านั้น ทุกบล็อกเสียง</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings (MSK144)</source>
+        <translation>NB2 ที่ไม่แตะ ping (MSK144)</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>ซ่อน carrier คงที่ (mask ที่เรียนรู้)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Waterfall and spectrum drawing</source>
+        <translation>☰ › มุมมอง › ลักษณะ › การวาดวอเตอร์ฟอลล์และสเปกตรัม</translation>
+    </message>
+    <message>
+        <source>at every waterfall line</source>
+        <translation>ทุกบรรทัดของวอเตอร์ฟอลล์</translation>
+    </message>
+    <message>
+        <source>NB-smart on the SDR I/Q</source>
+        <translation>NB-smart บน I/Q ของ SDR</translation>
+    </message>
+    <message>
+        <source>☰ › File › SDR receive source…</source>
+        <translation>☰ › ไฟล์ › แหล่งรับ SDR…</translation>
+    </message>
+    <message>
+        <source>always while the SDR receives; more at high sample rates</source>
+        <translation>เสมอขณะ SDR รับ; มากขึ้นที่อัตราสุ่มสูง</translation>
+    </message>
+    <message>
+        <source>Sensitive engine (experimental)</source>
+        <translation>เอนจินความไวสูง (ทดลอง)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding</source>
+        <translation>☰ › การถอดรหัส</translation>
+    </message>
+    <message>
+        <source>FT4; it pauses by itself when the PC is at its limit</source>
+        <translation>FT4; พักเองเมื่อ PC ถึงขีดจำกัด</translation>
+    </message>
+    <message>
+        <source>FT4: about 45% more.</source>
+        <translation>FT4: เพิ่มประมาณ 45%</translation>
+    </message>
+    <message>
+        <source>JTDX rc9 front end (experimental)</source>
+        <translation>front end JTDX rc9 (ทดลอง)</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; it pauses by itself when the PC is at its limit</source>
+        <translation>ทุกการถอดรหัส FT8 multithread; พักเองเมื่อ PC ถึงขีดจำกัด</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>ความลึกการถอดรหัส</translation>
+    </message>
+    <message>
+        <source>Signal row › Depth; ☰ › Decoding</source>
+        <translation>แถวสัญญาณ › ความลึก; ☰ › การถอดรหัส</translation>
+    </message>
+    <message>
+        <source>every decode: in FT8 multithread almost nothing, more in FT4, Q65, JT65 and MSK144</source>
+        <translation>ทุกการถอดรหัส: ใน FT8 multithread แทบไม่มี มากขึ้นใน FT4, Q65, JT65 และ MSK144</translation>
+    </message>
+    <message>
+        <source>Fast</source>
+        <translation>เร็ว</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>ปกติ</translation>
+    </message>
+    <message>
+        <source>Deep</source>
+        <translation>ลึก</translation>
+    </message>
+    <message>
+        <source>In FT8 leave Deep: there it costs almost nothing.</source>
+        <translation>ใน FT8 ปล่อยเป็น ลึก: ที่นั่นแทบไม่กินอะไร</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles</source>
+        <translation>รอบถอดรหัส FT8</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles</source>
+        <translation>☰ › การถอดรหัส › พารามิเตอร์ › รอบถอดรหัส</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode (1, 2, 3 cycles = 3, 6, 9 passes); the load regulator removes one when the PC is late</source>
+        <translation>ทุกการถอดรหัส FT8 multithread (1, 2, 3 รอบ = 3, 6, 9 passes); ตัวควบคุมภาระตัดออกหนึ่งเมื่อ PC ช้า</translation>
+    </message>
+    <message>
+        <source>1 cycle</source>
+        <translation>1 รอบ</translation>
+    </message>
+    <message>
+        <source>2 cycles</source>
+        <translation>2 รอบ</translation>
+    </message>
+    <message>
+        <source>3 cycles</source>
+        <translation>3 รอบ</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles when only listening</source>
+        <translation>รอบถอดรหัส FT8 เมื่อฟังอย่างเดียว</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles › When only listening (TX off)</source>
+        <translation>☰ › การถอดรหัส › พารามิเตอร์ › รอบถอดรหัส › เมื่อฟังอย่างเดียว (TX ปิด)</translation>
+    </message>
+    <message>
+        <source>only with the TX off: it replaces the row above</source>
+        <translation>เฉพาะเมื่อ TX ปิด: แทนแถวด้านบน</translation>
+    </message>
+    <message>
+        <source>Same as above</source>
+        <translation>เหมือนด้านบน</translation>
+    </message>
+    <message>
+        <source>FT8 decoder sensitivity</source>
+        <translation>ความไวตัวถอดรหัส FT8</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder sensitivity</source>
+        <translation>☰ › การถอดรหัส › พารามิเตอร์ › ความไวตัวถอดรหัส</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; the load regulator lowers it first</source>
+        <translation>ทุกการถอดรหัส FT8 multithread; ตัวควบคุมภาระลดอันนี้ก่อน</translation>
+    </message>
+    <message>
+        <source>Minimum</source>
+        <translation>ต่ำสุด</translation>
+    </message>
+    <message>
+        <source>Low thresholds</source>
+        <translation>เกณฑ์ต่ำ</translation>
+    </message>
+    <message>
+        <source>Low thresholds + subpass</source>
+        <translation>เกณฑ์ต่ำ + subpass</translation>
+    </message>
+    <message>
+        <source>FT8 decoder start</source>
+        <translation>การเริ่มตัวถอดรหัส FT8</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder start</source>
+        <translation>☰ › การถอดรหัส › พารามิเตอร์ › การเริ่มตัวถอดรหัส</translation>
+    </message>
+    <message>
+        <source>every FT8 period: 2-Stage and 3-Stage add one or two early decodes</source>
+        <translation>ทุกคาบ FT8: 2-Stage และ 3-Stage เพิ่มการถอดรหัสช่วงต้นหนึ่งหรือสองครั้ง</translation>
+    </message>
+    <message>
+        <source>2-Stage</source>
+        <translation>2-Stage</translation>
+    </message>
+    <message>
+        <source>3-Stage</source>
+        <translation>3-Stage</translation>
+    </message>
+    <message>
+        <source>Early</source>
+        <translation>เร็ว</translation>
+    </message>
+    <message>
+        <source>Late</source>
+        <translation>ช้า</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning</source>
+        <translation>การลด candidate FT8</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning</source>
+        <translation>☰ › การถอดรหัส › พลัง PC › การลด candidate FT8</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode</source>
+        <translation>ทุกการถอดรหัส FT8 multithread</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>อัตโนมัติ</translation>
+    </message>
+    <message>
+        <source>Off: all candidates</source>
+        <translation>ปิด: candidate ทั้งหมด</translation>
+    </message>
+    <message>
+        <source>On 40 test periods: 40% = 13% less time for 0.2% fewer decodes.</source>
+        <translation>จาก 40 คาบทดสอบ: 40% = เวลาลดลง 13% โดยถอดรหัสน้อยลง 0.2%</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC</source>
+        <translation>ปรับตัวถอดรหัสตาม PC</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power</source>
+        <translation>☰ › การถอดรหัส › พลัง PC</translation>
+    </message>
+    <message>
+        <source>always: when the PC is late it removes candidates, sensitivity and cycles, and decodes up to 3000 Hz</source>
+        <translation>เสมอ: เมื่อ PC ช้าจะลด candidate ความไว และรอบ และถอดรหัสถึง 3000 Hz</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>เปิด</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>ปิด</translation>
+    </message>
+    <message>
+        <source>Keep it on: on a slow PC it is the one that lightens the work.</source>
+        <translation>เปิดไว้: บน PC ช้าคือตัวที่ช่วยเบางาน</translation>
+    </message>
+    <message>
+        <source>AP history</source>
+        <translation>ประวัติ AP</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging</source>
+        <translation>☰ › การถอดรหัส › AP และการเฉลี่ย</translation>
+    </message>
+    <message>
+        <source>Useful and cheap: fine also on an old PC.</source>
+        <translation>มีประโยชน์และเบา: ใช้ได้บน PC เก่า</translation>
+    </message>
+    <message>
+        <source>for every weak AP line; a few requests to PSK Reporter</source>
+        <translation>สำหรับทุกบรรทัด AP อ่อน; คำขอไป PSK Reporter สองสามครั้ง</translation>
+    </message>
+    <message>
+        <source>Enable AP (FT8)</source>
+        <translation>เปิดใช้ AP (FT8)</translation>
+    </message>
+    <message>
+        <source>every FT8 decode</source>
+        <translation>ทุกการถอดรหัส FT8</translation>
+    </message>
+    <message>
+        <source>Wideband DX Call search</source>
+        <translation>ค้น DX Call แถบกว้าง</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters</source>
+        <translation>☰ › การถอดรหัส › พารามิเตอร์</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode with a DX call written</source>
+        <translation>ทุกการถอดรหัส FT8 multithread ที่เขียน DX call ไว้</translation>
+    </message>
+    <message>
+        <source>Drift recovery (from 144 MHz)</source>
+        <translation>กู้ drift (ตั้งแต่ 144 MHz)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery</source>
+        <translation>☰ › การถอดรหัส › กู้ drift</translation>
+    </message>
+    <message>
+        <source>FT8 from 144 MHz up, only in the periods when the DX is not decoded</source>
+        <translation>FT8 ตั้งแต่ 144 MHz ขึ้นไป เฉพาะคาบที่ไม่ได้ถอดรหัส DX</translation>
+    </message>
+    <message>
+        <source>Recognize SuperFox in normal FT8</source>
+        <translation>รู้จำ SuperFox ใน FT8 ปกติ</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Mode</source>
+        <translation>☰ › การถอดรหัส › โหมด</translation>
+    </message>
+    <message>
+        <source>one more SuperFox decode every 30 s</source>
+        <translation>ถอดรหัส SuperFox เพิ่มหนึ่งครั้งทุก 30 วิ</translation>
+    </message>
+    <message>
+        <source>Already off by default on PCs with fewer than 4 threads.</source>
+        <translation>ปิดตามค่าเริ่มต้นแล้วบน PC ที่มีน้อยกว่า 4 เธรด</translation>
+    </message>
+    <message>
+        <source>Averaging (Q65, JT65)</source>
+        <translation>การเฉลี่ย (Q65, JT65)</translation>
+    </message>
+    <message>
+        <source>Q65 and JT65 only, every period</source>
+        <translation>Q65 และ JT65 เท่านั้น ทุกคาบ</translation>
+    </message>
+    <message>
+        <source>Q65 multiple FTOL (narrow windows)</source>
+        <translation>Q65 FTOL หลายช่อง (หน้าต่างแคบ)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: it stops after 1-3 s when you may transmit, after 4-12 s when only listening</source>
+        <translation>Q65 เท่านั้น ทุกคาบ: หยุดหลัง 1-3 วิ เมื่อคุณอาจส่ง หลัง 4-12 วิ เมื่อฟังอย่างเดียว</translation>
+    </message>
+    <message>
+        <source>On a slow PC the last windows are skipped: they never delay your answer.</source>
+        <translation>บน PC ช้าจะข้ามหน้าต่างท้าย ๆ: ไม่เคยทำให้คำตอบของคุณช้า</translation>
+    </message>
+    <message>
+        <source>Late phase (3rd decode)</source>
+        <translation>Late phase (ถอดรหัสครั้งที่ 3)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › FT8/FT4 late phase</source>
+        <translation>☰ › การถอดรหัส › FT8/FT4 late phase</translation>
+    </message>
+    <message>
+        <source>every FT8/FT4 period after the final decode; it skips by itself when the final decode is late</source>
+        <translation>ทุกคาบ FT8/FT4 หลังถอดรหัสสุดท้าย; ข้ามเองเมื่อถอดรหัสสุดท้ายช้า</translation>
+    </message>
+    <message>
+        <source>Less than 1% more lines on a busy band (6 hours of the operator's log).</source>
+        <translation>บรรทัดเพิ่มน้อยกว่า 1% บนย่านพลุกพล่าน (6 ชั่วโมงของบันทึกผู้ปฏิบัติ)</translation>
+    </message>
+    <message>
+        <source>Late phase: MSHV engine</source>
+        <translation>Late phase: เอนจิน MSHV</translation>
+    </message>
+    <message>
+        <source>Settings › Advanced</source>
+        <translation>การตั้งค่า › ขั้นสูง</translation>
+    </message>
+    <message>
+        <source>every period, only with the late phase on</source>
+        <translation>ทุกคาบ เฉพาะเมื่อ late phase เปิด</translation>
+    </message>
+    <message>
+        <source>Turned off, the engine already loaded stays in memory until the restart.</source>
+        <translation>เมื่อปิด เอนจินที่โหลดแล้วยังอยู่ในหน่วยความจำจนกว่าจะรีสตาร์ท</translation>
+    </message>
+    <message>
+        <source>JTDX in parallel (comparison)</source>
+        <translation>JTDX แบบขนาน (เทียบ)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Tests and comparisons</source>
+        <translation>☰ › เครื่องมือ › ทดสอบและเปรียบเทียบ</translation>
+    </message>
+    <message>
+        <source>always while JTDX is open: a whole program that decodes every period</source>
+        <translation>เสมอขณะ JTDX เปิด: โปรแกรมเต็มที่ถอดรหัสทุกคาบ</translation>
+    </message>
+    <message>
+        <source>Only for tests.</source>
+        <translation>สำหรับทดสอบเท่านั้น</translation>
+    </message>
+    <message>
+        <source>MSHV in parallel (comparison)</source>
+        <translation>MSHV แบบขนาน (เทียบ)</translation>
+    </message>
+    <message>
+        <source>always while MSHV is open: a whole program that decodes every period</source>
+        <translation>เสมอขณะ MSHV เปิด: โปรแกรมเต็มที่ถอดรหัสทุกคาบ</translation>
+    </message>
+    <message>
+        <source>MSK144 decoders</source>
+        <translation>ตัวถอดรหัส MSK144</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Meteor scatter › MSK144 decoders</source>
+        <translation>☰ › การถอดรหัส › Meteor scatter › ตัวถอดรหัส MSK144</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every ping; much more with dense pings</source>
+        <translation>MSK144 เท่านั้น ทุก ping; มากขึ้นมากเมื่อ ping หนาแน่น</translation>
+    </message>
+    <message>
+        <source>Automatic (WSJT-X + MSHV)</source>
+        <translation>อัตโนมัติ (WSJT-X + MSHV)</translation>
+    </message>
+    <message>
+        <source>WSJT-X + MSHV</source>
+        <translation>WSJT-X + MSHV</translation>
+    </message>
+    <message>
+        <source>WSJT-X only</source>
+        <translation>WSJT-X เท่านั้น</translation>
+    </message>
+    <message>
+        <source>MSHV only</source>
+        <translation>MSHV เท่านั้น</translation>
+    </message>
+    <message>
+        <source>MSHV only is the lightest, but then WSJT-X no longer decodes each ping in real time.</source>
+        <translation>MSHV เท่านั้นเบาที่สุด แต่แล้ว WSJT-X ไม่ถอดรหัสแต่ละ ping แบบเรียลไทม์อีก</translation>
+    </message>
+    <message>
+        <source>Sum frames within a ping (MSK144)</source>
+        <translation>รวมเฟรมภายใน ping (MSK144)</translation>
+    </message>
+    <message>
+        <source>MSK144 only, on the pings</source>
+        <translation>MSK144 เท่านั้น บน ping</translation>
+    </message>
+    <message>
+        <source>Keep it on: off, the weak pings are lost.</source>
+        <translation>เปิดไว้: ถ้าปิด จะเสีย ping อ่อน</translation>
+    </message>
+    <message>
+        <source>MS display: Auto (neural network)</source>
+        <translation>จอ MS: อัตโนมัติ (โครงข่ายประสาท)</translation>
+    </message>
+    <message>
+        <source>MS display › Auto</source>
+        <translation>จอ MS › อัตโนมัติ</translation>
+    </message>
+    <message>
+        <source>end of every MS period: up to 4 zones decoded like a click</source>
+        <translation>จบทุกคาบ MS: ถอดรหัสสูงสุด 4 โซนเหมือนคลิก</translation>
+    </message>
+    <message>
+        <source>MS display: Real time</source>
+        <translation>จอ MS: เรียลไทม์</translation>
+    </message>
+    <message>
+        <source>MS display › Real time</source>
+        <translation>จอ MS › เรียลไทม์</translation>
+    </message>
+    <message>
+        <source>MSK144 with pings: up to 12 pings per period, 2 tries each</source>
+        <translation>MSK144 มี ping: สูงสุด 12 ping ต่อคาบ ลองอันละ 2 ครั้ง</translation>
+    </message>
+    <message>
+        <source>The decode at the end of the period and the one with the click stay.</source>
+        <translation>การถอดรหัสเมื่อจบคาบและการถอดรหัสจากคลิกยังอยู่</translation>
+    </message>
+    <message>
+        <source>MS display: also MSK144</source>
+        <translation>จอ MS: MSK144 ด้วย</translation>
+    </message>
+    <message>
+        <source>MS display › Also MSK144 (FSK441, JTMS, ISCAT)</source>
+        <translation>จอ MS › MSK144 ด้วย (FSK441, JTMS, ISCAT)</translation>
+    </message>
+    <message>
+        <source>at every audio block, in FSK441, JTMS and ISCAT with the MS display</source>
+        <translation>ทุกบล็อกเสียง ใน FSK441, JTMS และ ISCAT พร้อมจอ MS</translation>
+    </message>
+    <message>
+        <source>Alone it takes more than one old core.</source>
+        <translation>อันเดียวใช้เกินหนึ่งคอร์เก่า</translation>
+    </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: ตัวถอดรหัสที่ 2 (N)</translation>
+    </message>
+    <message>
+        <source>Settings › Advanced; ☰ › Decoding › Meteor scatter</source>
+        <translation>การตั้งค่า › ขั้นสูง; ☰ › การถอดรหัส › Meteor scatter</translation>
+    </message>
+    <message>
+        <source>FSK441 only, every period</source>
+        <translation>FSK441 เท่านั้น ทุกคาบ</translation>
+    </message>
+    <message>
+        <source>Dual listening SDR + radio</source>
+        <translation>การฟังคู่ SDR + วิทยุ</translation>
+    </message>
+    <message>
+        <source>always with the SDR on: a second channel decoded every period</source>
+        <translation>เสมอเมื่อ SDR เปิด: ช่องที่สองถอดรหัสทุกคาบ</translation>
+    </message>
+    <message>
+        <source>SDR second channel</source>
+        <translation>ช่องที่สองของ SDR</translation>
+    </message>
+    <message>
+        <source>every period of the second channel</source>
+        <translation>ทุกคาบของช่องที่สอง</translation>
+    </message>
+    <message>
+        <source>Lighter in FSK441, heavier in MSK144.</source>
+        <translation>เบาลงใน FSK441 หนักขึ้นใน MSK144</translation>
+    </message>
+    <message>
+        <source>HF wide listening (SDR)</source>
+        <translation>ฟังแถบกว้าง HF (SDR)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › HF wide listening</source>
+        <translation>☰ › เครื่องมือ › ฟังแถบกว้าง HF</translation>
+    </message>
+    <message>
+        <source>every period of every channel; with «Fill» up to a whole old core</source>
+        <translation>ทุกคาบของทุกช่อง; กับ «เติม» ได้ถึงหนึ่งคอร์เก่าเต็ม</translation>
+    </message>
+    <message>
+        <source>On an old PC at most 2-4 FT8 channels; every extra mode on a channel (FT4, FT2) costs about as much again.</source>
+        <translation>บน PC เก่า ช่อง FT8 ไม่เกิน 2-4 ช่อง; โหมดเพิ่มแต่ละอันบนช่อง (FT4, FT2) กินประมาณเท่ากันอีก</translation>
+    </message>
+    <message>
+        <source>I/Q output for QMAP/MAP65</source>
+        <translation>เอาต์พุต I/Q สำหรับ QMAP/MAP65</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
+        <translation>☰ › เครื่องมือ › MAP65 / QMAP จาก SDR…</translation>
+    </message>
+    <message>
+        <source>while MAP65 or QMAP is open</source>
+        <translation>ขณะ MAP65 หรือ QMAP เปิด</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>เซิร์ฟเวอร์ TCI สำหรับโปรแกรมอื่น</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Servers for other programs</source>
+        <translation>☰ › เครื่องมือ › เซิร์ฟเวอร์สำหรับโปรแกรมอื่น</translation>
+    </message>
+    <message>
+        <source>only while a program is connected</source>
+        <translation>เฉพาะขณะมีโปรแกรมเชื่อมต่อ</translation>
+    </message>
+    <message>
+        <source>rigctld server for other programs</source>
+        <translation>เซิร์ฟเวอร์ rigctld สำหรับโปรแกรมอื่น</translation>
+    </message>
+    <message>
+        <source>only when another program asks</source>
+        <translation>เฉพาะเมื่อโปรแกรมอื่นขอ</translation>
+    </message>
+    <message>
+        <source>Waterfall and spectrum drawing</source>
+        <translation>การวาดวอเตอร์ฟอลล์และสเปกตรัม</translation>
+    </message>
+    <message>
+        <source>always; with the GPU the video driver takes 30-75 MB</source>
+        <translation>เสมอ; กับ GPU ไดรเวอร์จอใช้ 30-75 MB</translation>
+    </message>
+    <message>
+        <source>Automatic (GPU if suitable)</source>
+        <translation>อัตโนมัติ (GPU ถ้าเหมาะ)</translation>
+    </message>
+    <message>
+        <source>Always with the GPU</source>
+        <translation>ใช้ GPU เสมอ</translation>
+    </message>
+    <message>
+        <source>Always with the CPU</source>
+        <translation>ใช้ CPU เสมอ</translation>
+    </message>
+    <message>
+        <source>Below 6 GB of RAM Automatic already draws with the CPU.</source>
+        <translation>RAM ต่ำกว่า 6 GB อัตโนมัติวาดด้วย CPU อยู่แล้ว</translation>
+    </message>
+    <message>
+        <source>Text drawing</source>
+        <translation>การวาดข้อความ</translation>
+    </message>
+    <message>
+        <source>☰ › View › Text with FreeType</source>
+        <translation>☰ › มุมมอง › ข้อความด้วย FreeType</translation>
+    </message>
+    <message>
+        <source>always, at every text drawn; the change takes effect at the next start</source>
+        <translation>เสมอ ทุกข้อความที่วาด; การเปลี่ยนมีผลเมื่อเริ่มครั้งถัดไป</translation>
+    </message>
+    <message>
+        <source>FreeType</source>
+        <translation>FreeType</translation>
+    </message>
+    <message>
+        <source>Windows GDI</source>
+        <translation>Windows GDI</translation>
+    </message>
+    <message>
+        <source>Window view</source>
+        <translation>มุมมองหน้าต่าง</translation>
+    </message>
+    <message>
+        <source>☰ › View › Main window arrangement</source>
+        <translation>☰ › มุมมอง › การจัดวางหน้าต่างหลัก</translation>
+    </message>
+    <message>
+        <source>always, while the decodes arrive</source>
+        <translation>เสมอ ขณะการถอดรหัสมาถึง</translation>
+    </message>
+    <message>
+        <source>Compact</source>
+        <translation>กะทัดรัด</translation>
+    </message>
+    <message>
+        <source>MSHV</source>
+        <translation>MSHV</translation>
+    </message>
+    <message>
+        <source>JTDX</source>
+        <translation>JTDX</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>มุมมอง 1024 (FT8 จำเป็น)</translation>
+    </message>
+    <message>
+        <source>Stations calling me under the TX box</source>
+        <translation>สถานีที่เรียกฉันใต้กล่อง TX</translation>
+    </message>
+    <message>
+        <source>☰ › View</source>
+        <translation>☰ › มุมมอง</translation>
+    </message>
+    <message>
+        <source>always, 4 times a second</source>
+        <translation>เสมอ 4 ครั้งต่อวินาที</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter</source>
+        <translation>Aircraft scatter</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Aircraft scatter</source>
+        <translation>☰ › อุปกรณ์เสริม › Aircraft scatter</translation>
+    </message>
+    <message>
+        <source>every 30 s, only from 144 MHz up and not on QO-100</source>
+        <translation>ทุก 30 วิ เฉพาะตั้งแต่ 144 MHz ขึ้นไปและไม่ใช่ QO-100</translation>
+    </message>
+    <message>
+        <source>Update CALL3.TXT and LoTW every day</source>
+        <translation>อัปเดต CALL3.TXT และ LoTW ทุกวัน</translation>
+    </message>
+    <message>
+        <source>☰ › File › Lists and databases</source>
+        <translation>☰ › ไฟล์ › รายการและฐานข้อมูล</translation>
+    </message>
+    <message>
+        <source>once a day: download, merge and rewrite, with a short memory peak</source>
+        <translation>วันละครั้ง: ดาวน์โหลด ผสาน และเขียนใหม่ มียอดหน่วยความจำสั้น ๆ</translation>
+    </message>
+    <message>
+        <source>The only big peak of the day on a 4 GB PC: it can be turned off and updated by hand now and then.</source>
+        <translation>ยอดใหญ่ครั้งเดียวของวันบน PC 4 GB: ปิดได้แล้วอัปเดตด้วยมือเป็นครั้งคราว</translation>
+    </message>
+    <message>
+        <source>Fill in missing locators from G7VRD</source>
+        <translation>เติมโลเคเตอร์ที่ขาดจาก G7VRD</translation>
+    </message>
+    <message>
+        <source>at most one request a minute</source>
+        <translation>อย่างมากหนึ่งคำขอต่อนาที</translation>
+    </message>
+    <message>
+        <source>Yellow underline: has copied me (PSK Reporter)</source>
+        <translation>ขีดเส้นใต้สีเหลือง: has copied me (PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Worked before</source>
+        <translation>☰ › มุมมอง › ลักษณะ › สถานีที่เคยติดต่อ</translation>
+    </message>
+    <message>
+        <source>a request every 10 minutes and the DM4X cluster</source>
+        <translation>คำขอทุก 10 นาทีและ cluster DM4X</translation>
+    </message>
+    <message>
+        <source>DM4X PSK Reporter cluster</source>
+        <translation>cluster DM4X PSK Reporter</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Dm4x/On)</source>
+        <translation>อยู่ในไฟล์การตั้งค่าเท่านั้น (NBM/Dm4x/On)</translation>
+    </message>
+    <message>
+        <source>always while connected, only with the yellow underline on</source>
+        <translation>เสมอขณะเชื่อมต่อ เฉพาะเมื่อเปิดขีดเส้นใต้สีเหลือง</translation>
+    </message>
+    <message>
+        <source>PSK Reporter spotting</source>
+        <translation>การสปอต PSK Reporter</translation>
+    </message>
+    <message>
+        <source>Settings › Reporting</source>
+        <translation>การตั้งค่า › การรายงาน</translation>
+    </message>
+    <message>
+        <source>every decoded line goes in a cache, a packet every 2 minutes</source>
+        <translation>ทุกบรรทัดที่ถอดรหัสไปแคช หนึ่งแพ็กเก็ตทุก 2 นาที</translation>
+    </message>
+    <message>
+        <source>Send frequency and mode to Cloudlog or Wavelog</source>
+        <translation>ส่งความถี่และโหมดไป Cloudlog หรือ Wavelog</translation>
+    </message>
+    <message>
+        <source>a request a second while frequency or mode change, otherwise one a minute</source>
+        <translation>หนึ่งคำขอต่อวินาทีขณะความถี่หรือโหมดเปลี่ยน ไม่เช่นนั้นนาทีละครั้ง</translation>
+    </message>
+    <message>
+        <source>WSPR: who copied you (WSPRnet)</source>
+        <translation>WSPR: ใครรับคุณได้ (WSPRnet)</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Windows</source>
+        <translation>☰ › อุปกรณ์เสริม › หน้าต่าง</translation>
+    </message>
+    <message>
+        <source>WSPR only: a request 5 minutes after each transmission</source>
+        <translation>WSPR เท่านั้น: คำขอ 5 นาทีหลังการส่งแต่ละครั้ง</translation>
+    </message>
+    <message>
+        <source>Save WAV files</source>
+        <translation>บันทึกไฟล์ WAV</translation>
+    </message>
+    <message>
+        <source>☰ › File › Save</source>
+        <translation>☰ › ไฟล์ › บันทึก</translation>
+    </message>
+    <message>
+        <source>every period: a copy of the audio written in a thread</source>
+        <translation>ทุกคาบ: สำเนาเสียงเขียนในเธรด</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>ไม่มี</translation>
+    </message>
+    <message>
+        <source>Save decoded</source>
+        <translation>บันทึกที่ถอดรหัสได้</translation>
+    </message>
+    <message>
+        <source>Save all</source>
+        <translation>บันทึกทั้งหมด</translation>
+    </message>
+    <message>
+        <source>Light for the CPU; on a small disk save only the decoded ones.</source>
+        <translation>เบาสำหรับ CPU; บนดิสก์เล็กบันทึกเฉพาะที่ถอดรหัสได้</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>สำเนาบันทึกรายวัน (14 วันล่าสุด)</translation>
+    </message>
+    <message>
+        <source>☰ › File › Log</source>
+        <translation>☰ › ไฟล์ › บันทึก</translation>
+    </message>
+    <message>
+        <source>every hour, only if the log changed</source>
+        <translation>ทุกชั่วโมง เฉพาะเมื่อบันทึกเปลี่ยน</translation>
+    </message>
+    <message>
+        <source>Radio CAT in detail in the verbose log</source>
+        <translation>CAT วิทยุแบบละเอียดใน verbose log</translation>
+    </message>
+    <message>
+        <source>☰ › File › Verbose log</source>
+        <translation>☰ › ไฟล์ › Verbose log</translation>
+    </message>
+    <message>
+        <source>always, after the restart: a line for every CAT poll</source>
+        <translation>เสมอ หลังรีสตาร์ท: หนึ่งบรรทัดต่อการ poll CAT</translation>
+    </message>
+    <message>
+        <source>Only to study a radio problem.</source>
+        <translation>เฉพาะเพื่อศึกษาปัญหาวิทยุ</translation>
+    </message>
+    <message>
+        <source>Higher priority for NBMODES and its decoders</source>
+        <translation>ลำดับความสำคัญสูงกว่าสำหรับ NBMODES และตัวถอดรหัส</translation>
+    </message>
+    <message>
+        <source>Settings › Extras › Slow PC</source>
+        <translation>การตั้งค่า › เพิ่มเติม › PC ช้า</translation>
+    </message>
+    <message>
+        <source>a look at the processes every 10 s</source>
+        <translation>ดูโปรเซสทุก 10 วิ</translation>
+    </message>
+    <message>
+        <source>Recommended on an old PC: an antivirus or a browser no longer makes the decodes late.</source>
+        <translation>แนะนำบน PC เก่า: แอนติไวรัสหรือเบราว์เซอร์จะไม่ทำให้การถอดรหัสช้าอีก</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
@@ -27807,12 +38073,188 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
         <translation>ปิดเป็นค่าเริ่มต้น ไฟล์ มุมมอง ถอดรหัส และเมนูอื่นๆ จะอยู่ข้าง ☰ เมนู ในแถบสีน้ำเงินด้วย ทั้งในมุมมองปกติและมุมมอง JTDX ถ้าใส่ได้ไม่ครบ จะเหลือเพียง ☰ เมนู</translation>
     </message>
+    <message>
+        <source>Main window</source>
+        <translation>หน้าต่างหลัก</translation>
+    </message>
+    <message>
+        <source>Automatic (hidden below 1100 px of window width)</source>
+        <translation>อัตโนมัติ (ซ่อนเมื่อหน้าต่างกว้างน้อยกว่า 1100 px)</translation>
+    </message>
+    <message>
+        <source>Always shown</source>
+        <translation>แสดงเสมอ</translation>
+    </message>
+    <message>
+        <source>Always hidden</source>
+        <translation>ซ่อนเสมอ</translation>
+    </message>
+    <message>
+        <source>Mode and Band rows:</source>
+        <translation>แถวโหมดและย่าน:</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The Mode and Band rows under the blue bar at the top (normal view).&lt;/p&gt;&lt;p&gt;Hidden: the two rows go away, the decodes get the height, and the blue bar has the Mode and Band lists instead. Which modes and bands are offered is still chosen in View › Mode and band buttons.&lt;/p&gt;&lt;p&gt;Automatic: hidden when the window is narrower than 1100 px, shown when it is wider. A choice made here, or by hand in the View menu, holds at every width.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;แถวโหมดและย่านใต้แถบสีน้ำเงินด้านบน (มุมมองปกติ)&lt;/p&gt;&lt;p&gt;ซ่อน: สองแถวหายไป การถอดรหัสได้ความสูง และแถบน้ำเงินมีรายการโหมดและย่านแทน โหมดและย่านที่แสดงยังเลือกใน มุมมอง › ปุ่มโหมดและย่าน&lt;/p&gt;&lt;p&gt;อัตโนมัติ: ซ่อนเมื่อหน้าต่างแคบกว่า 1100 px แสดงเมื่อกว้างกว่า การเลือกที่นี่ หรือด้วยมือในเมนู มุมมอง ใช้ทุกความกว้าง&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="28"/>
+        <source>Slow PC</source>
+        <translation>PC ช้า</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="30"/>
+        <source>Higher priority for NBMODES and its decoders</source>
+        <translation>ลำดับความสำคัญสูงกว่าสำหรับ NBMODES และตัวถอดรหัส</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="32"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NBMODES and the decoder run at «above normal» priority, the late decoding phase at «below normal». On an old PC an antivirus scan or a browser no longer makes the decodes arrive late.&lt;/p&gt;&lt;p&gt;Off: everything at normal priority, as before.&lt;/p&gt;&lt;p&gt;On a PC with 2 cores or fewer only NBMODES goes up: the decoders stay at normal priority, so the CAT programs do not starve.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NBMODES และตัวถอดรหัสรันที่ลำดับ «สูงกว่าปกติ» late decoding ที่ «ต่ำกว่าปกติ» บน PC เก่า การสแกนแอนติไวรัสหรือเบราว์เซอร์จะไม่ทำให้การถอดรหัสมาช้าอีก&lt;/p&gt;&lt;p&gt;ปิด: ทุกอย่างลำดับปกติเหมือนเดิม&lt;/p&gt;&lt;p&gt;บน PC 2 คอร์หรือน้อยกว่า เฉพาะ NBMODES ขึ้น: ตัวถอดรหัสคงลำดับปกติ เพื่อไม่ให้โปรแกรม CAT อดอยาก&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="42"/>
+        <source>Receive level</source>
+        <translation>ระดับรับ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="44"/>
+        <source>Adjust Vol RX automatically (level meter near 30 dB)</source>
+        <translation>ปรับ Vol RX อัตโนมัติ (มิเตอร์ระดับใกล้ 30 dB)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="46"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only while receiving: at most one 3 dB step of the Vol RX slider every two periods, when the average level stays outside 24-36 dB. Periods with transmission are ignored. Not with the TCI AGC option.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;เฉพาะขณะรับ: ขยับแถบ Vol RX อย่างมาก 3 dB ทุกสองคาบ เมื่อระดับเฉลี่ยอยู่นอก 24-36 dB ไม่นับคาบที่ส่ง ไม่ใช้กับตัวเลือก TCI AGC&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="50"/>
+        <source>Warn when the sound card input is saturated</source>
+        <translation>เตือนเมื่ออินพุตการ์ดเสียงอิ่มตัว</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="52"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;A message in the status bar (at most every 5 minutes) when many samples reach full scale before Vol RX. Vol RX cannot repair it: lower the USB/AF output of the radio or the Windows recording level.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ข้อความในแถบสถานะ (ไม่เกินทุก 5 นาที) เมื่อแซมเปิลจำนวนมากถึงเต็มสเกลก่อน Vol RX Vol RX แก้ไม่ได้: ลดเอาต์พุต USB/AF ของวิทยุหรือระดับบันทึกของ Windows&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="61"/>
+        <source>ALC calibration with Tune</source>
+        <translation>การสอบเทียบ ALC ด้วยจูน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="67"/>
+        <source>ALC reading wanted at the end of the calibration (Tools › Calibrate ALC with Tune). Stay below 30 %: above that NBMODES lowers Vol TX by itself during transmission.</source>
+        <translation>ค่า ALC ที่ต้องการเมื่อจบการสอบเทียบ (เครื่องมือ › สอบเทียบ ALC ด้วยจูน) ให้ต่ำกว่า 30 %: เกินนั้น NBMODES ลด Vol TX เองระหว่างส่ง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="69"/>
+        <source>ALC target:</source>
+        <translation>เป้า ALC:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="70"/>
+        <source>Start it from Tools › Calibrate ALC with Tune: it transmits a carrier (Tune) for at most 25 s and moves Vol TX. It needs a radio that reports the ALC via CAT.</source>
+        <translation>เริ่มจาก เครื่องมือ › สอบเทียบ ALC ด้วยจูน: ส่ง carrier (จูน) นานสุด 25 วิ และขยับ Vol TX ต้องใช้วิทยุที่รายงาน ALC ผ่าน CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="79"/>
+        <source>Extra UDP destinations</source>
+        <translation>ปลายทาง UDP เพิ่มเติม</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="84"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Up to 3 more programs that receive the same UDP messages as the UDP server of the Reporting tab (e.g. JTAlert, GridTracker and a logger together, without multicast). Numeric address or localhost, a colon and the port.&lt;/p&gt;&lt;p&gt;They are used only when the main UDP server is set.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;โปรแกรมอื่นอีกถึง 3 ตัวที่รับข้อความ UDP เดียวกับเซิร์ฟเวอร์ UDP ของแท็บการรายงาน (เช่น JTAlert, GridTracker และ logger พร้อมกันโดยไม่ใช้ multicast) ที่อยู่ตัวเลขหรือ localhost, โคลอน และพอร์ต&lt;/p&gt;&lt;p&gt;ใช้เฉพาะเมื่อตั้งเซิร์ฟเวอร์ UDP หลัก&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="98"/>
+        <source>Weak stations (FT8, FT4, FT2)</source>
+        <translation>สถานีอ่อน (FT8, FT4, FT2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="100"/>
+        <source>Repeat my RR73 when the other station is weak</source>
+        <translation>ส่ง RR73 ซ้ำเมื่อคู่สถานีอ่อน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="102"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;After my first RR73 (or RRR) to a station I sent a report at or below the threshold, Enable Tx stays on and RR73 is sent again, so that a lost RR73 does not leave the QSO half done. It stops at once if the station sends 73 or RR73, calls someone else or calls CQ. Not with Multi Answer, Fox and Hound.&lt;/p&gt;&lt;p&gt;The QSO is logged only once, at the first RR73.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;หลัง RR73 (หรือ RRR) ครั้งแรกไปสถานีที่ฉันส่งรายงานที่ระดับเกณฑ์หรือต่ำกว่า «เปิดใช้ TX» ยังเปิดและส่ง RR73 อีก เพื่อไม่ให้ RR73 ที่หายทำให้ QSO ค้างครึ่งทาง หยุดทันทีถ้าสถานีส่ง 73 หรือ RR73 เรียกคนอื่นหรือเรียก CQ ไม่ใช้กับ Multi Answer, Fox และ Hound&lt;/p&gt;&lt;p&gt;บันทึก QSO ครั้งเดียว ที่ RR73 แรก&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="109"/>
+        <source>Report sent at or below</source>
+        <translation>รายงานที่ส่งเท่ากับหรือต่ำกว่า</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="116"/>
+        <source>extra RR73:</source>
+        <translation>RR73 เพิ่ม:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="128"/>
+        <source>Ideas from Decodium 4.0 Core Shannon by IU8LMC (GPLv3).</source>
+        <translation>แนวคิดจาก Decodium 4.0 Core Shannon โดย IU8LMC (GPLv3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="174"/>
+        <source>None.</source>
+        <translation>ไม่มี</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="175"/>
+        <source>Will be used: %1</source>
+        <translation>จะใช้: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="176"/>
+        <source>Will be used: %1 — ignored (not a numeric address:port, or more than 3): %2</source>
+        <translation>จะใช้: %1 — ละเว้น (ไม่ใช่ address:port ตัวเลข หรือเกิน 3): %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="177"/>
+        <source>none</source>
+        <translation>ไม่มี</translation>
+    </message>
 </context>
 <context>
     <name>nbm::listen::Panel</name>
     <message>
         <source>Receive options</source>
         <translation>ตัวเลือกการรับ</translation>
+    </message>
+    <message>
+        <source>Reception options</source>
+        <translation>ตัวเลือกการรับ</translation>
+    </message>
+    <message>
+        <source>Decoding</source>
+        <translation>การถอดรหัส</translation>
+    </message>
+    <message>
+        <source>how hard the decoder works</source>
+        <translation>ตัวถอดรหัสทำงานหนักแค่ไหน</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>การทำความสะอาดสัญญาณ</translation>
+    </message>
+    <message>
+        <source>changes the audio before the decoder</source>
+        <translation>เปลี่ยนเสียงก่อนตัวถอดรหัส</translation>
+    </message>
+    <message>
+        <source>Lines to show</source>
+        <translation>บรรทัดที่แสดง</translation>
+    </message>
+    <message>
+        <source>touches neither audio nor decoder</source>
+        <translation>ไม่แตะเสียงหรือตัวถอดรหัส</translation>
+    </message>
+    <message>
+        <source>SD decoder: always on</source>
+        <translation>ตัวถอดรหัส SD: เปิดเสมอ</translation>
     </message>
 </context>
 <context>
@@ -28032,6 +38474,2555 @@ NBMODES จะปิดตอนนี้: เปิดใหม่แล้ว�
     <message>
         <source>Restore Defaults</source>
         <translation>คืนค่าเริ่มต้น</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNativeCatTransceiver</name>
+    <message>
+        <source>native CAT: PTT on RTS of the CAT port does not work with Handshake Hardware, choose None</source>
+        <translation>CAT เนทีฟ: PTT บน RTS ของพอร์ต CAT ใช้กับ Handshake Hardware ไม่ได้ เลือก None</translation>
+    </message>
+    <message>
+        <source>native CAT: the radio is not connected</source>
+        <translation>CAT เนทีฟ: วิทยุไม่ได้เชื่อมต่อ</translation>
+    </message>
+    <message>
+        <source>native CAT: split on the radio is not supported, choose Split Operation &quot;Fake It&quot;</source>
+        <translation>CAT เนทีฟ: ไม่รองรับสปลิตบนวิทยุ เลือก การทำงานแบบสปลิต &quot;Fake It&quot;</translation>
+    </message>
+    <message>
+        <source>native CAT: split is on at the radio and it refuses to switch it off</source>
+        <translation>CAT เนทีฟ: สปลิตเปิดอยู่ที่วิทยุและวิทยุไม่ยอมปิด</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMsMacrosDialog</name>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>MS macros (as MSHV)</source>
+        <translation>แมโคร MS (เหมือน MSHV)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros by region:</source>
+        <translation>แมโครตามภูมิภาค:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Region %1</source>
+        <translation>ภูมิภาค %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros option for JTMS, FSK441, ISCAT, JT6M:</source>
+        <translation>ตัวเลือกแมโครสำหรับ JTMS, FSK441, ISCAT, JT6M:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Report</source>
+        <translation>รายงาน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Grid</source>
+        <translation>กริด</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>RSQ and serial number</source>
+        <translation>RSQ และเลขลำดับ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>My call = %M   His call = %T   Report (RST or RSQ) = %R
+4 character locator = %G4   6 character locator = %G6
+Random QRG = %QRG   Serial number = %N
+My suffix = %O   His suffix = %H
+Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</source>
+        <translation>คอลล์ของฉัน = %M   คอลล์ของเขา = %T   รายงาน (RST หรือ RSQ) = %R
+โลเคเตอร์ 4 ตัว = %G4   โลเคเตอร์ 6 ตัว = %G6
+QRG สุ่ม = %QRG   เลขลำดับ = %N
+ส่วนต่อท้ายของฉัน = %O   ส่วนต่อท้ายของเขา = %H
+ตัวเลขคั่น + ส่วนต่อท้ายของฉัน = %SO   ตัวเลขคั่น + ส่วนต่อท้ายของเขา = %SH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Set default macros</source>
+        <translation>ตั้งแมโครค่าเริ่มต้น</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros for JTMS, FSK441, ISCAT, JT6M</source>
+        <translation>แมโครสำหรับ JTMS, FSK441, ISCAT, JT6M</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros for MSKMS</source>
+        <translation>แมโครสำหรับ MSKMS</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Values used by the macros</source>
+        <translation>ค่าที่แมโครใช้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>%R with &quot;RSQ and serial number&quot;: readability 1-5, strength and quality 1-9 (as MSHV, default 599).</source>
+        <translation>%R ที่ใช้ &quot;RSQ และเลขลำดับ&quot;: อ่านได้ 1-5, ความแรงและคุณภาพ 1-9 (เหมือน MSHV ค่าเริ่มต้น 599)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>TX RSQ:</source>
+        <translation>TX RSQ:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>%N, sent with 3 digits (001); it goes up by one at every logged QSO with &quot;RSQ and serial number&quot;.</source>
+        <translation>%N ส่งเป็น 3 หลัก (001); เพิ่มหนึ่งทุก QSO ที่บันทึกด้วย &quot;RSQ และเลขลำดับ&quot;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Serial number:</source>
+        <translation>เลขลำดับ:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>dial</source>
+        <translation>หน้าปัด</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>%QRG: the 3 kHz digits where you listen (e.g. 370 for 144.370). Empty: the kHz digits of the current frequency.</source>
+        <translation>%QRG: หลัก 3 kHz ที่คุณฟัง (เช่น 370 สำหรับ 144.370) ว่าง: หลัก kHz ของความถี่ปัจจุบัน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>QRG (kHz):</source>
+        <translation>QRG (kHz):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>NBMODES has six Tx lines: Tx7 (CQ with the QRG, as in MSHV) is kept here; to call CQ with the QRG put that macro in Tx6. The automatic sequence of NBMODES follows the messages of these macros (report, RSQ or locator).</source>
+        <translation>NBMODES มีบรรทัด Tx หกบรรทัด: Tx7 (CQ พร้อม QRG เหมือน MSHV) เก็บไว้ที่นี่; หากจะเรียก CQ พร้อม QRG ใส่แมโครนั้นใน Tx6 ลำดับอัตโนมัติของ NBMODES ตามข้อความของแมโครเหล่านี้ (รายงาน RSQ หรือโลเคเตอร์)</translation>
+    </message>
+</context>
+<context>
+    <name>NbmAddressCheck</name>
+    <message>
+        <source>This is not a valid computer name or IP address.</source>
+        <translation>นี่ไม่ใช่ชื่อคอมพิวเตอร์หรือที่อยู่ IP ที่ถูกต้อง</translation>
+    </message>
+    <message>
+        <source>This IPv4 address is not valid: four numbers from 0 to 255 are needed, e.g. 192.168.1.10.</source>
+        <translation>ที่อยู่ IPv4 นี้ไม่ถูกต้อง: ต้องมีตัวเลขสี่ตัว 0 ถึง 255 เช่น 192.168.1.10</translation>
+    </message>
+    <message>
+        <source>This IPv6 address is not valid.</source>
+        <translation>ที่อยู่ IPv6 นี้ไม่ถูกต้อง</translation>
+    </message>
+    <message>
+        <source>Write an IPv6 address in square brackets: [address]:port.</source>
+        <translation>เขียนที่อยู่ IPv6 ในวงเล็บเหลี่ยม: [address]:port</translation>
+    </message>
+    <message>
+        <source>Write the address without square brackets.</source>
+        <translation>เขียนที่อยู่โดยไม่มีวงเล็บเหลี่ยม</translation>
+    </message>
+    <message>
+        <source>The port must be a number from 1 to 65535.</source>
+        <translation>พอร์ตต้องเป็นตัวเลข 1 ถึง 65535</translation>
+    </message>
+    <message>
+        <source>Write only the address here; the port has its own field.</source>
+        <translation>เขียนเฉพาะที่อยู่ที่นี่; พอร์ตมีช่องของตัวเอง</translation>
+    </message>
+    <message>
+        <source>The server name or address is missing.</source>
+        <translation>ไม่มีชื่อหรือที่อยู่เซิร์ฟเวอร์</translation>
+    </message>
+    <message>
+        <source>An IP address is needed here: names do not work (this computer: 127.0.0.1).</source>
+        <translation>ที่นี่ต้องใช้ที่อยู่ IP: ชื่อใช้ไม่ได้ (เครื่องนี้: 127.0.0.1)</translation>
+    </message>
+    <message>
+        <source>This is a multicast group: the address of one computer is needed here.</source>
+        <translation>นี่คือกลุ่ม multicast: ที่นี่ต้องใช้ที่อยู่ของคอมพิวเตอร์เครื่องเดียว</translation>
+    </message>
+    <message>
+        <source>This multicast group is not supported (ambiguous Ethernet address). Choose another one, e.g. 239.255.0.1.</source>
+        <translation>ไม่รองรับกลุ่ม multicast นี้ (ที่อยู่ Ethernet กำกวม) เลือกกลุ่มอื่น เช่น 239.255.0.1</translation>
+    </message>
+    <message>
+        <source>Nothing can be sent to this address.</source>
+        <translation>ส่งอะไรไปที่อยู่นี้ไม่ได้</translation>
+    </message>
+    <message>
+        <source>After # write the receiver number, e.g. #2.</source>
+        <translation>หลัง # เขียนหมายเลขตัวรับ เช่น #2</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TciServerParamsEditor</name>
+    <message>
+        <source>If the server is on, it restarts by itself with the new parameters. Transmission and TX audio from the other programs stay blocked.</source>
+        <translation>ถ้าเซิร์ฟเวอร์เปิด จะเริ่มใหม่เองด้วยพารามิเตอร์ใหม่ การส่งและเสียง TX จากโปรแกรมอื่นยังถูกบล็อก</translation>
+    </message>
+    <message>
+        <source>Send the RX audio to the programs that ask for it</source>
+        <translation>ส่งเสียง RX ให้โปรแกรมที่ขอ</translation>
+    </message>
+    <message>
+        <source>Default 41001. Not the port of the radio&apos;s TCI server (ExpertSDR 40001, Thetis 50001) nor the one of the rigctld server.</source>
+        <translation>ค่าเริ่มต้น 41001 ไม่ใช่พอร์ตของเซิร์ฟเวอร์ TCI ของวิทยุ (ExpertSDR 40001, Thetis 50001) หรือของ rigctld</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>พอร์ต:</translation>
+    </message>
+    <message>
+        <source>Only this PC (127.0.0.1)</source>
+        <translation>เฉพาะ PC นี้ (127.0.0.1)</translation>
+    </message>
+    <message>
+        <source>Local network (the PCs of your home network)</source>
+        <translation>เครือข่ายในบ้าน (PC ในเครือข่ายบ้าน)</translation>
+    </message>
+    <message>
+        <source>Only this PC is the safe choice. Local network lets a logger or a skimmer on another PC of the house connect too.</source>
+        <translation>เฉพาะ PC นี้คือตัวเลือกที่ปลอดภัย เครือข่ายในบ้านให้ logger หรือ skimmer บน PC อื่นในบ้านเชื่อมได้ด้วย</translation>
+    </message>
+    <message>
+        <source>Listen on:</source>
+        <translation>ฟังที่:</translation>
+    </message>
+    <message>
+        <source>Warning: every PC of your local network can connect without a password, receive the RX audio and, if allowed below, change the frequency. Public addresses are refused, but never open this port on the router. Windows may ask to let NBMODES through the firewall: allow it only for private networks.</source>
+        <translation>คำเตือน: PC ทุกเครื่องในเครือข่ายบ้านเชื่อมได้โดยไม่ต้องใช้รหัสผ่าน รับเสียง RX และถ้าอนุญาตด้านล่าง เปลี่ยนความถี่ได้ ที่อยู่สาธารณะถูกปฏิเสธ แต่ห้ามเปิดพอร์ตนี้บนเราเตอร์ Windows อาจขอให้อนุญาต NBMODES ผ่านไฟร์วอลล์: อนุญาตเฉพาะเครือข่ายส่วนตัว</translation>
+    </message>
+    <message>
+        <source>Programs that ask for audio_start receive the audio NBMODES is receiving, in the format they choose.</source>
+        <translation>โปรแกรมที่ขอ audio_start จะได้เสียงที่ NBMODES กำลังรับ ในรูปแบบที่เลือก</translation>
+    </message>
+    <message>
+        <source>Read only (frequency, mode, split, TX)</source>
+        <translation>อ่านอย่างเดียว (ความถี่ โหมด สปลิต TX)</translation>
+    </message>
+    <message>
+        <source>Read and change the frequency</source>
+        <translation>อ่านและเปลี่ยนความถี่</translation>
+    </message>
+    <message>
+        <source>Transmission, TX audio, mode and split stay with NBMODES in both cases.</source>
+        <translation>การส่ง เสียง TX โหมด และสปลิต ยังอยู่กับ NBMODES ทั้งสองกรณี</translation>
+    </message>
+    <message>
+        <source>CAT:</source>
+        <translation>CAT:</translation>
+    </message>
+    <message>
+        <source>%1 Hz</source>
+        <translation>%1 Hz</translation>
+    </message>
+    <message>
+        <source>16-bit integer</source>
+        <translation>จำนวนเต็ม 16 บิต</translation>
+    </message>
+    <message>
+        <source>24-bit integer</source>
+        <translation>จำนวนเต็ม 24 บิต</translation>
+    </message>
+    <message>
+        <source>32-bit integer</source>
+        <translation>จำนวนเต็ม 32 บิต</translation>
+    </message>
+    <message>
+        <source>32-bit float</source>
+        <translation>ทศนิยมลอย 32 บิต</translation>
+    </message>
+    <message>
+        <source>Mono</source>
+        <translation>โมโน</translation>
+    </message>
+    <message>
+        <source>Stereo</source>
+        <translation>สเตอริโอ</translation>
+    </message>
+    <message>
+        <source>Default audio:</source>
+        <translation>เสียงค่าเริ่มต้น:</translation>
+    </message>
+    <message>
+        <source>The format a program receives until it asks for another one. Most TCI programs choose their own; 48000 Hz, 32-bit float, stereo is the one of ExpertSDR.</source>
+        <translation>รูปแบบที่โปรแกรมได้รับจนกว่าจะขออย่างอื่น โปรแกรม TCI ส่วนใหญ่เลือกเอง; 48000 Hz, ทศนิยมลอย 32 บิต สเตอริโอ คือของ ExpertSDR</translation>
+    </message>
+    <message>
+        <source>Port %1 is not between %2 and %3.</source>
+        <translation>พอร์ต %1 ไม่อยู่ระหว่าง %2 ถึง %3</translation>
+    </message>
+    <message>
+        <source>Port %1 is the port of the radio&apos;s TCI server: choose another one (default 41001).</source>
+        <translation>พอร์ต %1 เป็นพอร์ตของเซิร์ฟเวอร์ TCI ของวิทยุ: เลือกอย่างอื่น (ค่าเริ่มต้น 41001)</translation>
+    </message>
+    <message>
+        <source>Port %1 is already used by the NBMODES rigctld server.</source>
+        <translation>พอร์ต %1 ถูกเซิร์ฟเวอร์ rigctld ของ NBMODES ใช้อยู่แล้ว</translation>
+    </message>
+    <message>
+        <source>Port %1 is already in use by another program on this computer.</source>
+        <translation>พอร์ต %1 ถูกโปรแกรมอื่นบนคอมพิวเตอร์นี้ใช้อยู่แล้ว</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://127.0.0.1:%1)</source>
+        <translation>เซิร์ฟเวอร์ TCI สำหรับโปรแกรมอื่น (ws://127.0.0.1:%1)</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://%1:%2, local network)</source>
+        <translation>เซิร์ฟเวอร์ TCI สำหรับโปรแกรมอื่น (ws://%1:%2, เครือข่ายในบ้าน)</translation>
+    </message>
+</context>
+<context>
+    <name>nbm</name>
+    <message>
+        <location filename="../widgets/NbmSafeResult.hpp" line="1"/>
+        <source>Not enough memory</source>
+        <translation>หน่วยความจำไม่พอ</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Map65Window</name>
+    <message>
+        <source>SDRplay RSP</source>
+        <translation>SDRplay RSP</translation>
+    </message>
+    <message>
+        <source>ExtIO DLL</source>
+        <translation>ExtIO DLL</translation>
+    </message>
+    <message>
+        <source>IC-7610 ([USB 2] port)</source>
+        <translation>IC-7610 (พอร์ต [USB 2])</translation>
+    </message>
+    <message>
+        <source>empty = automatic search</source>
+        <translation>ว่าง = หาอัตโนมัติ</translation>
+    </message>
+    <message>
+        <source>TCI (SunSDR, ExpertSDR)</source>
+        <translation>TCI (SunSDR, ExpertSDR)</translation>
+    </message>
+    <message>
+        <source>RTL-SDR via network (rtl_tcp)</source>
+        <translation>RTL-SDR ผ่านเครือข่าย (rtl_tcp)</translation>
+    </message>
+    <message>
+        <source>SpyServer (Airspy, HF+)</source>
+        <translation>SpyServer (Airspy, HF+)</translation>
+    </message>
+    <message>
+        <source>Stereo sound card (FUNcube, Softrock)</source>
+        <translation>การ์ดเสียงสเตอริโอ (FUNcube, Softrock)</translation>
+    </message>
+    <message>
+        <source>I/Q WAV file</source>
+        <translation>ไฟล์ WAV I/Q</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP from the SDR</source>
+        <translation>MAP65 และ QMAP จาก SDR</translation>
+    </message>
+    <message>
+        <source>Receiver</source>
+        <translation>ตัวรับ</translation>
+    </message>
+    <message>
+        <source>The proposed rate is enough: a higher one only uses more CPU</source>
+        <translation>อัตราที่เสนอเพียงพอ: สูงกว่าใช้ CPU เพิ่มเท่านั้น</translation>
+    </message>
+    <message>
+        <source>Sample rate</source>
+        <translation>อัตราสุ่มตัวอย่าง</translation>
+    </message>
+    <message>
+        <source>Browse…</source>
+        <translation>เรียกดู…</translation>
+    </message>
+    <message>
+        <source>DLL window</source>
+        <translation>หน้าต่าง DLL</translation>
+    </message>
+    <message>
+        <source>Shows the window of the DLL, where the gain and the antenna are set</source>
+        <translation>แสดงหน้าต่างของ DLL ที่ตั้ง gain และสายอากาศ</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>ย่าน</translation>
+    </message>
+    <message>
+        <source>Centre</source>
+        <translation>ศูนย์</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP receive 43 kHz below and above</source>
+        <translation>MAP65 และ QMAP รับ 43 kHz ต่ำกว่าและสูงกว่า</translation>
+    </message>
+    <message>
+        <source>Frequency on the air minus frequency of the receiver: 116 for a 144 to 28 MHz transverter. 0 = no transverter</source>
+        <translation>ความถี่ในอากาศลบความถี่ตัวรับ: 116 สำหรับ transverter 144 เป็น 28 MHz 0 = ไม่ใช้ transverter</translation>
+    </message>
+    <message>
+        <source>Transverter oscillator (0 = none)</source>
+        <translation>ออสซิลเลเตอร์ transverter (0 = ไม่มี)</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>โปรแกรม</translation>
+    </message>
+    <message>
+        <source>Open QMAP</source>
+        <translation>เปิด QMAP</translation>
+    </message>
+    <message>
+        <source>Open MAP65</source>
+        <translation>เปิด MAP65</translation>
+    </message>
+    <message>
+        <source>Send the I/Q</source>
+        <translation>ส่ง I/Q</translation>
+    </message>
+    <message>
+        <source>Sends 96 kHz of I/Q around the centre to MAP65 and QMAP while one of them is open, also with this window closed. It turns on by itself when you open them from here</source>
+        <translation>ส่ง I/Q 96 kHz รอบศูนย์ไป MAP65 และ QMAP ขณะโปรแกรมใดเปิดอยู่ แม้หน้าต่างนี้ปิด เปิดเองเมื่อคุณเปิดจากที่นี่</translation>
+    </message>
+    <message>
+        <source>Fixed level, to measure the noise of Sun and Moon</source>
+        <translation>ระดับคงที่ สำหรับวัดสัญญาณรบกวนของดวงอาทิตย์และดวงจันทร์</translation>
+    </message>
+    <message>
+        <source>Normally the level follows the noise, so MAP65 and QMAP always work at their best, but the noise they show never changes</source>
+        <translation>ปกติระดับตามสัญญาณรบกวน MAP65 และ QMAP จึงทำงานดีที่สุด แต่สัญญาณรบกวนที่แสดงไม่เคยเปลี่ยน</translation>
+    </message>
+    <message>
+        <source>This one</source>
+        <translation>เครื่องนี้</translation>
+    </message>
+    <message>
+        <source>Another one, IP address:</source>
+        <translation>เครื่องอื่น ที่อยู่ IP:</translation>
+    </message>
+    <message>
+        <source>Computer</source>
+        <translation>คอมพิวเตอร์</translation>
+    </message>
+    <message>
+        <source>WAV (*.wav)</source>
+        <translation>WAV (*.wav)</translation>
+    </message>
+    <message>
+        <source>DLL (*.dll *.so *.dylib)</source>
+        <translation>DLL (*.dll *.so *.dylib)</translation>
+    </message>
+    <message>
+        <source>File or DLL</source>
+        <translation>ไฟล์หรือ DLL</translation>
+    </message>
+    <message>
+        <source>Sound card</source>
+        <translation>การ์ดเสียง</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>ที่อยู่</translation>
+    </message>
+    <message>
+        <source>receiver on %1</source>
+        <translation>ตัวรับบน %1</translation>
+    </message>
+    <message>
+        <source>too high for this band</source>
+        <translation>สูงเกินไปสำหรับย่านนี้</translation>
+    </message>
+    <message>
+        <source>On that computer: input from the network, port %1, 96000 Hz</source>
+        <translation>บนคอมพิวเตอร์นั้น: อินพุตจากเครือข่าย พอร์ต %1, 96000 Hz</translation>
+    </message>
+    <message>
+        <source>It is open</source>
+        <translation>เปิดอยู่</translation>
+    </message>
+    <message>
+        <source>Already open (or port %1 is used by another program)</source>
+        <translation>เปิดอยู่แล้ว (หรือพอร์ต %1 ถูกโปรแกรมอื่นใช้)</translation>
+    </message>
+    <message>
+        <source>Its stations arrive in «Active Stations» only with NBMODES in Q65</source>
+        <translation>สถานีของมันมาถึง «สถานีที่ใช้งาน» เฉพาะเมื่อ NBMODES อยู่ใน Q65</translation>
+    </message>
+    <message>
+        <source>MAP65 is already open, but not from here: close it and press again</source>
+        <translation>MAP65 เปิดอยู่แล้วแต่ไม่ได้เปิดจากที่นี่: ปิดแล้วกดอีกครั้ง</translation>
+    </message>
+    <message>
+        <source>Not found in the NBMODES folder</source>
+        <translation>ไม่พบในโฟลเดอร์ NBMODES</translation>
+    </message>
+    <message>
+        <source>It did not start: %1</source>
+        <translation>ไม่เริ่ม: %1</translation>
+    </message>
+    <message>
+        <source>Opening…</source>
+        <translation>กำลังเปิด…</translation>
+    </message>
+    <message>
+        <source>Ready</source>
+        <translation>พร้อม</translation>
+    </message>
+    <message>
+        <source>Off: it starts when you open MAP65 or QMAP.</source>
+        <translation>ปิด: เริ่มเมื่อคุณเปิด MAP65 หรือ QMAP</translation>
+    </message>
+    <message>
+        <source>Ready: the receiver opens together with MAP65 or QMAP.</source>
+        <translation>พร้อม: ตัวรับเปิดพร้อมกับ MAP65 หรือ QMAP</translation>
+    </message>
+    <message>
+        <source>Write the IP address of the other computer, for example 192.168.1.20.</source>
+        <translation>เขียนที่อยู่ IP ของคอมพิวเตอร์อีกเครื่อง เช่น 192.168.1.20</translation>
+    </message>
+    <message>
+        <source>Running: %1, %2, centre %3</source>
+        <translation>กำลังทำงาน: %1, %2, ศูนย์ %3</translation>
+    </message>
+    <message>
+        <source>, noise %1 dB</source>
+        <translation>, สัญญาณรบกวน %1 dB</translation>
+    </message>
+    <message>
+        <source>, %1 packets/s</source>
+        <translation>, %1 แพ็กเก็ต/วิ</translation>
+    </message>
+    <message>
+        <source>File › SDR receive source</source>
+        <translation>ไฟล์ › แหล่งรับ SDR</translation>
+    </message>
+    <message>
+        <source>in the window of the DLL</source>
+        <translation>ในหน้าต่างของ DLL</translation>
+    </message>
+    <message>
+        <source>gain= in the address</source>
+        <translation>gain= ในที่อยู่</translation>
+    </message>
+    <message>
+        <source>Noise too low: raise the gain of the receiver (%1).</source>
+        <translation>สัญญาณรบกวนต่ำเกิน: เพิ่ม gain ของตัวรับ (%1)</translation>
+    </message>
+    <message>
+        <source>Noise too high: lower the gain of the receiver (%1).</source>
+        <translation>สัญญาณรบกวนสูงเกิน: ลด gain ของตัวรับ (%1)</translation>
+    </message>
+    <message>
+        <source>%1 gives only %2: MAP65 and QMAP need at least 96 kS/s. Choose a higher sample rate.</source>
+        <translation>%1 ให้เพียง %2: MAP65 และ QMAP ต้องการอย่างน้อย 96 kS/s เลือกอัตราสุ่มสูงกว่า</translation>
+    </message>
+    <message>
+        <source>To try again press «Open MAP65» or «Open QMAP».</source>
+        <translation>ลองใหม่ให้กด «เปิด MAP65» หรือ «เปิด QMAP»</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting: the receiver opens as soon as it ends.</source>
+        <translation>NBMODES กำลังส่ง: ตัวรับเปิดทันทีที่จบ</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): NBMODES does not know its frequency and sends nothing to MAP65 and QMAP.</source>
+        <translation>วิทยุไม่ตอบ (CAT): NBMODES ไม่รู้ความถี่จึงไม่ส่งอะไรไป MAP65 และ QMAP</translation>
+    </message>
+    <message>
+        <source>The radio is not connected (CAT): this frequency may be wrong.</source>
+        <translation>วิทยุไม่ได้เชื่อมต่อ (CAT): ความถี่นี้อาจผิด</translation>
+    </message>
+    <message>
+        <source>Out of band: the radio is on %1. Tune it to %2, at most %3 kHz away.</source>
+        <translation>นอกย่าน: วิทยุอยู่ที่ %1 จูนไป %2 ห่างไม่เกิน %3 kHz</translation>
+    </message>
+    <message>
+        <source>Out of band: the receiver is on %1 and does not reach %2. Either the main reception or the HF wide listening is using it, or the transverter oscillator is missing.</source>
+        <translation>นอกย่าน: ตัวรับอยู่ที่ %1 และไม่ถึง %2 การรับหลักหรือการฟังแถบกว้าง HF กำลังใช้อยู่ หรือขาดออสซิลเลเตอร์ transverter</translation>
+    </message>
+    <message>
+        <source>The address of the other computer is not valid: write its IP address.</source>
+        <translation>ที่อยู่ของคอมพิวเตอร์อีกเครื่องไม่ถูกต้อง: เขียนที่อยู่ IP ของมัน</translation>
+    </message>
+    <message>
+        <source>Waiting for the samples of the receiver…</source>
+        <translation>กำลังรอแซมเปิลจากตัวรับ…</translation>
+    </message>
+    <message>
+        <source>Choose the ExtIO DLL of your receiver: its maker supplies it (ExtIO_….dll).</source>
+        <translation>เลือก ExtIO DLL ของตัวรับ: ผู้ผลิตให้มา (ExtIO_….dll)</translation>
+    </message>
+    <message>
+        <source>The file does not exist.</source>
+        <translation>ไม่มีไฟล์นี้</translation>
+    </message>
+    <message>
+        <source>%1-bit DLL: NBMODES opens it directly.</source>
+        <translation>DLL %1 บิต: NBMODES เปิดโดยตรง</translation>
+    </message>
+    <message>
+        <source>32-bit DLL: NBMODES opens it with its nbm-extio32.exe program.</source>
+        <translation>DLL 32 บิต: NBMODES เปิดด้วยโปรแกรม nbm-extio32.exe</translation>
+    </message>
+    <message>
+        <source>32-bit DLL: it needs the nbm-extio32.exe program of NBMODES, which is missing. Install NBMODES again.</source>
+        <translation>DLL 32 บิต: ต้องใช้โปรแกรม nbm-extio32.exe ของ NBMODES ซึ่งหายไป ติดตั้ง NBMODES ใหม่</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: it needs the 64-bit NBMODES.</source>
+        <translation>DLL 64 บิต: ต้องใช้ NBMODES 64 บิต</translation>
+    </message>
+    <message>
+        <source>This file is not a DLL for this computer.</source>
+        <translation>ไฟล์นี้ไม่ใช่ DLL สำหรับคอมพิวเตอร์นี้</translation>
+    </message>
+    <message>
+        <source>SDRplay API found.</source>
+        <translation>พบ SDRplay API</translation>
+    </message>
+    <message>
+        <source>SDRplay API not found: install the SDRplay API 3.x from %1, then come back here.</source>
+        <translation>ไม่พบ SDRplay API: ติดตั้ง SDRplay API 3.x จาก %1 แล้วกลับมาที่นี่</translation>
+    </message>
+    <message>
+        <source>I/Q driver found (FTD3XX).</source>
+        <translation>พบไดรเวอร์ I/Q (FTD3XX)</translation>
+    </message>
+    <message>
+        <source>FTD3XX.dll not found: install the Icom USB I/Q package (folder drivers\icom-ic7610-usb-iq of NBMODES).</source>
+        <translation>ไม่พบ FTD3XX.dll: ติดตั้งแพ็กเกจ Icom USB I/Q (โฟลเดอร์ drivers\icom-ic7610-usb-iq ของ NBMODES)</translation>
+    </message>
+    <message>
+        <source>By itself the IC-7610 receives only HF and 50 MHz: for this band write the transverter oscillator below.</source>
+        <translation>โดยตัวเอง IC-7610 รับเฉพาะ HF และ 50 MHz: สำหรับย่านนี้ใส่ออสซิลเลเตอร์ transverter ด้านล่าง</translation>
+    </message>
+    <message>
+        <source>Keep the Main of the radio within %1 kHz of %2.</source>
+        <translation>ให้ Main ของวิทยุห่างไม่เกิน %1 kHz จาก %2</translation>
+    </message>
+    <message>
+        <source>The centre is the one of the radio: tune it (DDS) within %1 kHz of %2.</source>
+        <translation>ศูนย์คือของวิทยุ: จูน (DDS) ห่างไม่เกิน %1 kHz จาก %2</translation>
+    </message>
+    <message>
+        <source>Start rtl_tcp first. Without an address: this computer, port 1234.</source>
+        <translation>เริ่ม rtl_tcp ก่อน ไม่ใส่ที่อยู่: เครื่องนี้ พอร์ต 1234</translation>
+    </message>
+    <message>
+        <source>Start SpyServer first. Without an address: this computer, port 5555.</source>
+        <translation>เริ่ม SpyServer ก่อน ไม่ใส่ที่อยู่: เครื่องนี้ พอร์ต 5555</translation>
+    </message>
+    <message>
+        <source>Write the name of the sound card, or part of it.</source>
+        <translation>เขียนชื่อการ์ดเสียง หรือบางส่วน</translation>
+    </message>
+    <message>
+        <source>NBMODES does not tune this receiver: tune it to %1 with its program.</source>
+        <translation>NBMODES ไม่จูนตัวรับนี้: จูนไป %1 ด้วยโปรแกรมของมัน</translation>
+    </message>
+    <message>
+        <source>An I/Q recording, for tests: choose a real receiver to use MAP65 and QMAP.</source>
+        <translation>การบันทึก I/Q สำหรับทดสอบ: เลือกตัวรับจริงเพื่อใช้ MAP65 และ QMAP</translation>
+    </message>
+    <message>
+        <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
+        <translation>ตัวรับนี้แคบเกินไปสำหรับ MAP65 และ QMAP: เลือกตัวอื่น</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::StationWindow</name>
+    <message>
+        <source>Station</source>
+        <translation>สถานี</translation>
+    </message>
+    <message>
+        <source>Rotator</source>
+        <translation>โรเตเตอร์</translation>
+    </message>
+    <message>
+        <source>Now</source>
+        <translation>ตอนนี้</translation>
+    </message>
+    <message>
+        <source>Azimuth</source>
+        <translation>Azimuth</translation>
+    </message>
+    <message>
+        <source>Turn</source>
+        <translation>หมุน</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>หยุด</translation>
+    </message>
+    <message>
+        <source>Power meter (from the radio)</source>
+        <translation>มิเตอร์กำลัง (จากวิทยุ)</translation>
+    </message>
+    <message>
+        <source>ALC</source>
+        <translation>ALC</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>กำลัง</translation>
+    </message>
+    <message>
+        <source>SWR</source>
+        <translation>SWR</translation>
+    </message>
+    <message>
+        <source>Rotator off.</source>
+        <translation>โรเตเตอร์ปิด</translation>
+    </message>
+    <message>
+        <source>Rotator settings…</source>
+        <translation>การตั้งค่าโรเตเตอร์…</translation>
+    </message>
+    <message>
+        <source>Amplifier and antenna switch: in the next phase.</source>
+        <translation>แอมป์และสวิตช์สายอากาศ: ในเฟสถัดไป</translation>
+    </message>
+    <message>
+        <source>The rotator does not answer: %1</source>
+        <translation>โรเตเตอร์ไม่ตอบ: %1</translation>
+    </message>
+    <message>
+        <source>To DX (%1)</source>
+        <translation>ไป DX (%1)</translation>
+    </message>
+    <message>
+        <source>Long path (%1)</source>
+        <translation>long path (%1)</translation>
+    </message>
+    <message>
+        <source>No DX selected</source>
+        <translation>ยังไม่เลือก DX</translation>
+    </message>
+    <message>
+        <source>DX: %1, no locator</source>
+        <translation>DX: %1, ไม่มีโลเคเตอร์</translation>
+    </message>
+    <message>
+        <source>DX: %1</source>
+        <translation>DX: %1</translation>
+    </message>
+    <message>
+        <source>Readings off: Settings › Radio › «Read and display PWR and SWR».</source>
+        <translation>การอ่านปิด: การตั้งค่า › วิทยุ › «อ่านและแสดง PWR และ SWR»</translation>
+    </message>
+    <message>
+        <source>Values only in TX. ALC if the radio sends it.</source>
+        <translation>ค่าแสดงเฉพาะตอน TX ALC ถ้าวิทยุส่งมา</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ClubLogDxccFetch</name>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="103"/>
+        <source>credentials refused by Club Log: check them</source>
+        <translation>Club Log ปฏิเสธข้อมูลรับรอง: ตรวจสอบ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="104"/>
+        <source>wait a few minutes before downloading again</source>
+        <translation>รอสองสามนาทีก่อนดาวน์โหลดอีก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="123"/>
+        <source>no server in test mode</source>
+        <translation>ไม่มีเซิร์ฟเวอร์ในโหมดทดสอบ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="131"/>
+        <source>my call is not set</source>
+        <translation>ยังไม่ตั้งคอลล์ของฉัน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="131"/>
+        <source>Club Log credentials missing</source>
+        <translation>ไม่มีข้อมูลรับรอง Club Log</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="193"/>
+        <source>network error %1</source>
+        <translation>ข้อผิดพลาดเครือข่าย %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="194"/>
+        <source>reply not understood (%1)</source>
+        <translation>ไม่เข้าใจคำตอบ (%1)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="195"/>
+        <source>refused by Club Log (HTTP %1): check the credentials</source>
+        <translation>Club Log ปฏิเสธ (HTTP %1): ตรวจข้อมูลรับรอง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="196"/>
+        <source>HTTP %1</source>
+        <translation>HTTP %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="213"/>
+        <source>Downloading…</source>
+        <translation>กำลังดาวน์โหลด…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="215"/>
+        <source>Last download: %1 UTC — %2 DXCC worked, %3 confirmed</source>
+        <translation>ดาวน์โหลดล่าสุด: %1 UTC — DXCC ติดต่อแล้ว %2, ยืนยัน %3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="218"/>
+        <source>Never downloaded</source>
+        <translation>ยังไม่เคยดาวน์โหลด</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="219"/>
+        <source>Last attempt: %1</source>
+        <translation>ครั้งพยายามล่าสุด: %1</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::DxccOnlineDialog</name>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="68"/>
+        <source>(stored in the system keychain)</source>
+        <translation>(เก็บใน keychain ของระบบ)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="173"/>
+        <source>Club Log DXCC status and Telegram alerts</source>
+        <translation>สถานะ DXCC ของ Club Log และการเตือน Telegram</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="173"/>
+        <source>Club Log DXCC status and Telegram alerts…</source>
+        <translation>สถานะ DXCC ของ Club Log และการเตือน Telegram…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="177"/>
+        <source>DXCC status from Club Log</source>
+        <translation>สถานะ DXCC จาก Club Log</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="179"/>
+        <source>Download the DXCC status from Club Log (at start-up and every 6 hours)</source>
+        <translation>ดาวน์โหลดสถานะ DXCC จาก Club Log (ตอนเริ่มและทุก 6 ชั่วโมง)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="181"/>
+        <source>Worked and confirmed DXCC per band, paper QSLs and QSOs made with other programs included, joined to the local log for the ATNO and new band alerts. It uses the Club Log credentials of the log upload (e-mail, application password, API key) or a Club Log API token.</source>
+        <translation>DXCC ที่ติดต่อและยืนยันต่อย่าน รวม QSL กระดาษและ QSO ที่ทำด้วยโปรแกรมอื่น ผนวกกับบันทึกในเครื่องสำหรับการเตือน ATNO และย่านใหม่ ใช้ข้อมูลรับรอง Club Log ของการอัปโหลดบันทึก (อีเมล รหัสผ่านแอป API key) หรือ API token ของ Club Log</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="188"/>
+        <source>Download now</source>
+        <translation>ดาวน์โหลดตอนนี้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="189"/>
+        <source>Club Log credentials…</source>
+        <translation>ข้อมูลรับรอง Club Log…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="201"/>
+        <source>Telegram alerts</source>
+        <translation>การเตือน Telegram</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="203"/>
+        <source>Send the DXCC alerts to Telegram</source>
+        <translation>ส่งการเตือน DXCC ไป Telegram</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="205"/>
+        <source>New DXCC (ATNO)</source>
+        <translation>DXCC ใหม่ (ATNO)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="207"/>
+        <source>DXCC new on the band</source>
+        <translation>DXCC ใหม่บนย่าน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="218"/>
+        <source>123456789:AA… (from @BotFather)</source>
+        <translation>123456789:AA… (จาก @BotFather)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="220"/>
+        <source>your user number, or @channel</source>
+        <translation>หมายเลขผู้ใช้ของคุณ หรือ @channel</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="221"/>
+        <source>Bot token:</source>
+        <translation>โทเค็นบอต:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="222"/>
+        <source>Chat ID:</source>
+        <translation>Chat ID:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="223"/>
+        <source>Create a bot with @BotFather and send it a message once; the chat ID is your Telegram user number. The token is kept only in the system keychain, never in the settings file or in the log.</source>
+        <translation>สร้างบอตกับ @BotFather แล้วส่งข้อความหาหนึ่งครั้ง; chat ID คือหมายเลขผู้ใช้ Telegram ของคุณ โทเค็นเก็บใน keychain ของระบบเท่านั้น ไม่เก็บในไฟล์การตั้งค่าหรือบันทึก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="227"/>
+        <source>Test</source>
+        <translation>ทดสอบ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="228"/>
+        <source>Forget token</source>
+        <translation>ลืมโทเค็น</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="245"/>
+        <source>No system keychain: credentials last only for this session.</source>
+        <translation>ไม่มี keychain ของระบบ: ข้อมูลรับรองอยู่เฉพาะเซสชันนี้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="277"/>
+        <source>Token removed from the keychain.</source>
+        <translation>ลบโทเค็นจาก keychain แล้ว</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="284"/>
+        <source>The bot token is not valid.</source>
+        <translation>โทเค็นบอตไม่ถูกต้อง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="285"/>
+        <source>The chat ID is not valid.</source>
+        <translation>chat ID ไม่ถูกต้อง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="287"/>
+        <source>No Telegram server in test mode.</source>
+        <translation>ไม่มีเซิร์ฟเวอร์ Telegram ในโหมดทดสอบ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="289"/>
+        <source>Sending…</source>
+        <translation>กำลังส่ง…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="292"/>
+        <source>Test message: the DXCC alerts will arrive here.</source>
+        <translation>ข้อความทดสอบ: การเตือน DXCC จะมาที่นี่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="295"/>
+        <source>Test: message sent.</source>
+        <translation>ทดสอบ: ส่งข้อความแล้ว</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="296"/>
+        <source>Test failed: %1</source>
+        <translation>ทดสอบไม่สำเร็จ: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="312"/>
+        <source>Club Log credentials (system keychain)</source>
+        <translation>ข้อมูลรับรอง Club Log (keychain ของระบบ)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="324"/>
+        <source>E-mail:</source>
+        <translation>อีเมล:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="325"/>
+        <source>Application password:</source>
+        <translation>รหัสผ่านแอป:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="326"/>
+        <source>Application API key:</source>
+        <translation>API key ของแอป:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="327"/>
+        <source>API token (cl_…, optional):</source>
+        <translation>API token (cl_…, ไม่บังคับ):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="328"/>
+        <source>The same credentials are used for the QSO upload to Club Log. Empty fields keep the stored value.</source>
+        <translation>ใช้ข้อมูลรับรองเดียวกันสำหรับอัปโหลด QSO ไป Club Log ช่องว่างคงค่าที่เก็บไว้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="342"/>
+        <source>The system keychain did not accept the credentials.</source>
+        <translation>keychain ของระบบไม่รับข้อมูลรับรอง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="362"/>
+        <source>The system keychain did not accept the bot token.</source>
+        <translation>keychain ของระบบไม่รับโทเค็นบอต</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="371"/>
+        <source>Telegram alerts need a valid bot token and chat ID.</source>
+        <translation>การเตือน Telegram ต้องมีโทเค็นบอตและ chat ID ที่ถูกต้อง</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TelegramSender</name>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="58"/>
+        <source>invalid bot token or chat ID</source>
+        <translation>โทเค็นบอตหรือ chat ID ไม่ถูกต้อง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="67"/>
+        <source>queue full, try again later</source>
+        <translation>คิวเต็ม ลองใหม่ภายหลัง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="105"/>
+        <source>sent</source>
+        <translation>ส่งแล้ว</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="107"/>
+        <source>network error %1</source>
+        <translation>ข้อผิดพลาดเครือข่าย %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="108"/>
+        <source>HTTP %1</source>
+        <translation>HTTP %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="87"/>
+        <source>no server in test mode</source>
+        <translation>ไม่มีเซิร์ฟเวอร์ในโหมดทดสอบ</translation>
+    </message>
+</context>
+<context>
+    <name>GuiWatch</name>
+    <message>
+        <source>Close</source>
+        <translation>ปิด</translation>
+    </message>
+    <message>
+        <source>Wait</source>
+        <translation>รอ</translation>
+    </message>
+    <message>
+        <source>NBMODES is not responding</source>
+        <translation>NBMODES ไม่ตอบสนอง</translation>
+    </message>
+    <message>
+        <source>The transmission was stopped (PTT and audio released). It will not restart by itself: Enable TX is switched off when NBMODES recovers.</source>
+        <translation>หยุดการส่งแล้ว (ปล่อย PTT และเสียง) จะไม่เริ่มเอง: เปิดใช้ TX ถูกปิดเมื่อ NBMODES ฟื้น</translation>
+    </message>
+    <message>
+        <source>WARNING: I tried to stop the transmission but the radio did not confirm it. Switch the radio to receive by hand now.</source>
+        <translation>คำเตือน: พยายามหยุดการส่งแล้วแต่วิทยุไม่ยืนยัน สลับวิทยุเป็นรับด้วยมือทันที</translation>
+    </message>
+    <message>
+        <source>NBMODES has not responded for %1 s.</source>
+        <translation>NBMODES ไม่ตอบสนองมา %1 วิ</translation>
+    </message>
+    <message>
+        <source>I prepared the support package in:
+%1
+Send it to IC8TEM with a few words on what you were doing.</source>
+        <translation>เตรียมแพ็กเกจสนับสนุนไว้ใน:
+%1
+ส่งให้ IC8TEM พร้อมคำอธิบายสั้น ๆ ว่ากำลังทำอะไร</translation>
+    </message>
+    <message>
+        <source>I could not prepare the support package (Help menu, when NBMODES works again).</source>
+        <translation>เตรียมแพ็กเกจสนับสนุนไม่ได้ (เมนู ช่วยเหลือ เมื่อ NBMODES กลับมาทำงาน)</translation>
+    </message>
+    <message>
+        <source>WARNING: the radio was asked to transmit. Before closing, NBMODES tries to release the PTT; if the radio stays in transmission, switch it to receive by hand.</source>
+        <translation>คำเตือน: สั่งวิทยุให้ส่งแล้ว ก่อนปิด NBMODES พยายามปล่อย PTT; ถ้าวิทยุยังส่งอยู่ สลับเป็นรับด้วยมือ</translation>
+    </message>
+    <message>
+        <source>Close the program?
+
+Close: NBMODES closes now (the latest changes to the window, band and mode may not be saved).
+Wait: give it more time; this message goes away by itself if NBMODES recovers.</source>
+        <translation>ปิดโปรแกรมไหม?
+
+ปิด: NBMODES ปิดทันที (การเปลี่ยนล่าสุดของหน้าต่าง ย่าน และโหมดอาจไม่ถูกบันทึก)
+รอ: ให้เวลาเพิ่ม; ข้อความนี้หายเองถ้า NBMODES ฟื้น</translation>
+    </message>
+    <message>
+        <source>I could not confirm that the PTT was released: the radio may still be transmitting.
+
+Switch the radio to receive by hand (or turn it off) now.</source>
+        <translation>ยืนยันไม่ได้ว่า PTT ถูกปล่อย: วิทยุอาจยังส่งอยู่
+
+สลับวิทยุเป็นรับด้วยมือ (หรือปิดวิทยุ) ทันที</translation>
+    </message>
+</context>
+<context>
+    <name>SupportBundle</name>
+    <message>
+        <source>Cannot write %1</source>
+        <translation>เขียน %1 ไม่ได้</translation>
+    </message>
+    <message>
+        <source>settings, without passwords, API keys, tokens and e-mail addresses</source>
+        <translation>การตั้งค่า ไม่มีรหัสผ่าน API key โทเค็น และอีเมล</translation>
+    </message>
+    <message>
+        <source>program version, Windows, RAM, CPU, screens, sound cards, radio and ports</source>
+        <translation>เวอร์ชันโปรแกรม Windows RAM CPU จอ การ์ดเสียง วิทยุและพอร์ต</translation>
+    </message>
+    <message>
+        <source>options of the verbose log</source>
+        <translation>ตัวเลือกของ verbose log</translation>
+    </message>
+    <message>
+        <source>memory snapshot of a crash (what the program was doing at that moment)</source>
+        <translation>snapshot หน่วยความจำของการแครช (โปรแกรมกำลังทำอะไรขณะนั้น)</translation>
+    </message>
+    <message>
+        <source>The memory snapshot is the exception: it cannot be filtered and may contain pieces of what was in memory, passwords included.</source>
+        <translation>snapshot หน่วยความจำเป็นข้อยกเว้น: กรองไม่ได้และอาจมีเศษสิ่งที่อยู่ในหน่วยความจำ รวมถึงรหัสผ่าน</translation>
+    </message>
+    <message>
+        <source>Include the memory snapshot of the crash (it may contain passwords)</source>
+        <translation>รวม snapshot หน่วยความจำของการแครช (อาจมีรหัสผ่าน)</translation>
+    </message>
+    <message>
+        <source>crash report</source>
+        <translation>รายงานการแครช</translation>
+    </message>
+    <message>
+        <source>verbose log</source>
+        <translation>verbose log</translation>
+    </message>
+    <message>
+        <source> (%1, only the last %2)</source>
+        <translation> (%1 เฉพาะ %2 ล่าสุด)</translation>
+    </message>
+    <message>
+        <source>Not included: ADIF log, WAV recordings, ALL.TXT, database, passwords and keys. Your Windows user folder is written as %USERPROFILE%. Nothing is sent: you send the file.</source>
+        <translation>ไม่รวม: บันทึก ADIF, การบันทึก WAV, ALL.TXT, ฐานข้อมูล, รหัสผ่านและคีย์ โฟลเดอร์ผู้ใช้ Windows เขียนเป็น %USERPROFILE% ไม่ส่งอะไร: คุณส่งไฟล์เอง</translation>
+    </message>
+    <message>
+        <source>Support package</source>
+        <translation>แพ็กเกจสนับสนุน</translation>
+    </message>
+    <message>
+        <source>A .zip file to send to IC8TEM when something does not work. It will contain:</source>
+        <translation>ไฟล์ .zip สำหรับส่งให้ IC8TEM เมื่อมีอะไรไม่ทำงาน จะมี:</translation>
+    </message>
+    <message>
+        <source>File: %1</source>
+        <translation>ไฟล์: %1</translation>
+    </message>
+    <message>
+        <source>Change folder…</source>
+        <translation>เปลี่ยนโฟลเดอร์…</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>ยกเลิก</translation>
+    </message>
+    <message>
+        <source>Create package</source>
+        <translation>สร้างแพ็กเกจ</translation>
+    </message>
+    <message>
+        <source>Folder for the support package</source>
+        <translation>โฟลเดอร์สำหรับแพ็กเกจสนับสนุน</translation>
+    </message>
+    <message>
+        <source>Ready. Send this file to IC8TEM (nothing has been sent):
+%1</source>
+        <translation>พร้อมแล้ว ส่งไฟล์นี้ให้ IC8TEM (ยังไม่ได้ส่งอะไร):
+%1</translation>
+    </message>
+    <message>
+        <source>Open folder</source>
+        <translation>เปิดโฟลเดอร์</translation>
+    </message>
+    <message>
+        <source>Preparing the support package…</source>
+        <translation>กำลังเตรียมแพ็กเกจสนับสนุน…</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::PotaFeed</name>
+    <message>
+        <source>unreadable answer</source>
+        <translation>คำตอบอ่านไม่ได้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="159"/>
+        <source>%1: download failed</source>
+        <translation>%1: ดาวน์โหลดไม่สำเร็จ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="161"/>
+        <source>%1: invalid file</source>
+        <translation>%1: ไฟล์ไม่ถูกต้อง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="165"/>
+        <source>%1: %2 (%3 new)</source>
+        <translation>%1: %2 (ใหม่ %3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="176"/>
+        <source>NBMODES CALL3.TXT: %1 (%2 new)</source>
+        <translation>NBMODES CALL3.TXT: %1 (ใหม่ %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="180"/>
+        <source>sources unreachable or too small: </source>
+        <translation>แหล่งข้อมูลเข้าถึงไม่ได้หรือเล็กเกินไป: </translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="191"/>
+        <source>from the previous CALL3.TXT: %1 (+%2 with 6 characters)</source>
+        <translation>จาก CALL3.TXT ก่อนหน้า: %1 (+%2 ที่มี 6 อักขระ)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="210"/>
+        <source>locators learned on the air: %1</source>
+        <translation>โลเคเตอร์ที่เรียนรู้ในอากาศ: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="224"/>
+        <source>fixed locators: %1</source>
+        <translation>โลเคเตอร์ที่แก้แล้ว: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="331"/>
+        <source>writing CALL3.TXT failed</source>
+        <translation>เขียน CALL3.TXT ไม่สำเร็จ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="332"/>
+        <source>%1 callsigns — %2. The previous one is in CALL3.bak.</source>
+        <translation>%1 คอลล์ — %2 อันก่อนอยู่ใน CALL3.bak</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::rxhop::Dialog</name>
+    <message>
+        <source>Band rotation listening (RX only)</source>
+        <translation>ฟังหมุนย่าน (RX อย่างเดียว)</translation>
+    </message>
+    <message>
+        <source>For unattended listening (for example at night, with spots on PSK Reporter): the band changes every N periods, chosen by night, day and grey line at your locator. Idea of BANDHOPPER by SQ5WBW.</source>
+        <translation>สำหรับฟังโดยไม่มีคนดูแล (เช่น กลางคืน พร้อมสปอตบน PSK Reporter): ย่านเปลี่ยนทุก N คาบ เลือกตามกลางคืน กลางวัน และ grey line ที่โลเคเตอร์ของคุณ แนวคิด BANDHOPPER ของ SQ5WBW</translation>
+    </message>
+    <message>
+        <source>night</source>
+        <translation>กลางคืน</translation>
+    </message>
+    <message>
+        <source>sunrise grey line</source>
+        <translation>grey line พระอาทิตย์ขึ้น</translation>
+    </message>
+    <message>
+        <source>day</source>
+        <translation>กลางวัน</translation>
+    </message>
+    <message>
+        <source>sunset grey line</source>
+        <translation>grey line พระอาทิตย์ตก</translation>
+    </message>
+    <message>
+        <source>Locator %1: the sun does not rise or set today. Now: %2.</source>
+        <translation>โลเคเตอร์ %1: วันนี้ดวงอาทิตย์ไม่ขึ้นหรือไม่ตก ตอนนี้: %2</translation>
+    </message>
+    <message>
+        <source>Locator %1: sunrise %2 UTC, sunset %3 UTC. Now: %4.</source>
+        <translation>โลเคเตอร์ %1: พระอาทิตย์ขึ้น %2 UTC ตก %3 UTC ตอนนี้: %4</translation>
+    </message>
+    <message>
+        <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
+        <translation>ตั้งโลเคเตอร์ใน การตั้งค่า › ทั่วไป: ต้องใช้สำหรับพระอาทิตย์ขึ้นและตก</translation>
+    </message>
+    <message>
+        <source>Periods on each band</source>
+        <translation>จำนวนคาบต่อย่าน</translation>
+    </message>
+    <message>
+        <source>Grey line around sunrise and sunset</source>
+        <translation>grey line รอบพระอาทิตย์ขึ้นและตก</translation>
+    </message>
+    <message>
+        <source> min</source>
+        <translation> นาที</translation>
+    </message>
+    <message>
+        <source>Night</source>
+        <translation>กลางคืน</translation>
+    </message>
+    <message>
+        <source>Sunrise</source>
+        <translation>พระอาทิตย์ขึ้น</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>กลางวัน</translation>
+    </message>
+    <message>
+        <source>Sunset</source>
+        <translation>พระอาทิตย์ตก</translation>
+    </message>
+    <message>
+        <source>While band rotation listening is on, transmission is blocked: Enable Tx, Tune and CQ are off. The band changes only after the last decode of the period, never while transmitting.</source>
+        <translation>ขณะฟังหมุนย่านเปิด การส่งถูกบล็อก: เปิดใช้ TX, จูน และ CQ ปิด ย่านเปลี่ยนหลังถอดรหัสสุดท้ายของคาบเท่านั้น ไม่เคยขณะส่ง</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::wavelog::Queue</name>
+    <message>
+        <source>QSO discarded: %1</source>
+        <translation>ทิ้ง QSO: %1</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::MissedCqWindow</name>
+    <message>
+        <source>Missed CQs</source>
+        <translation>CQ ที่พลาด</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band (collected only while this window is open, at most %1). Double click: call it, like a double click on the decoded line.</source>
+        <translation>ใครเรียก CQ และยังไม่อยู่ในบันทึกบนย่านนั้น (เก็บเฉพาะขณะหน้าต่างเปิด สูงสุด %1) ดับเบิลคลิก: เรียกเขา เหมือนดับเบิลคลิกบรรทัดถอดรหัส</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>เรียก</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>ย่าน</translation>
+    </message>
+    <message>
+        <source>SNR</source>
+        <translation>SNR</translation>
+    </message>
+    <message>
+        <source>Heard</source>
+        <translation>ได้ยิน</translation>
+    </message>
+    <message>
+        <source>Last heard</source>
+        <translation>ได้ยินล่าสุด</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>ล้าง</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n station(s)</source>
+        <translation>
+            <numerusform>%n สถานี</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Modes</source>
+        <translation>โหมด</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name (log)</source>
+        <translation>ชื่อ (บันทึก)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Not found on %1</source>
+        <translation>ไม่พบบน %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name</source>
+        <translation>ชื่อ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Address</source>
+        <translation>ที่อยู่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>E-mail</source>
+        <translation>อีเมล</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com access…</source>
+        <translation>การเข้าถึง QRZ.com…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of the QRZ.com XML subscription</source>
+        <translation>ผู้ใช้และรหัสผ่านของการสมัคร QRZ.com XML</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com access</source>
+        <translation>การเข้าถึง QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from the QRZ.com XML service, which needs a QRZ.com XML subscription. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>ชื่อ ที่อยู่ และโลเคเตอร์มาจากบริการ QRZ.com XML ซึ่งต้องสมัคร QRZ.com XML รหัสผ่านเก็บใน keychain ของระบบ ไม่เก็บในไฟล์การตั้งค่า</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your callsign on QRZ.com</source>
+        <translation>คอลล์ของคุณบน QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>saved – leave empty to keep it</source>
+        <translation>บันทึกแล้ว – เว้นว่างเพื่อคงไว้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com password</source>
+        <translation>รหัสผ่าน QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User:</source>
+        <translation>ผู้ใช้:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Password:</source>
+        <translation>รหัสผ่าน:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the QRZ.com access is removed.</source>
+        <translation>ผู้ใช้ว่างแล้วกด บันทึก: ลบการเข้าถึง QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>System keychain not available: the password cannot be saved.</source>
+        <translation>ไม่มี keychain ของระบบ: บันทึกรหัสผ่านไม่ได้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Remove access</source>
+        <translation>ลบการเข้าถึง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>More in View › Callsign info</source>
+        <translation>เพิ่มเติมใน มุมมอง › ข้อมูลคอลล์</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>การเข้าถึง HamQTH…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>ผู้ใช้และรหัสผ่านของ HamQTH.com (ฟรี) ใช้เมื่อไม่ได้ตั้ง QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>การเข้าถึง HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>ชื่อ ที่อยู่ และโลเคเตอร์มาจาก HamQTH.com (บัญชีฟรี) ใช้เมื่อไม่ได้ตั้ง QRZ.com รหัสผ่านเก็บใน keychain ของระบบ ไม่เก็บในไฟล์การตั้งค่า</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>ชื่อผู้ใช้ของคุณบน HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>รหัสผ่าน HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>ผู้ใช้ว่างแล้วกด บันทึก: ลบการเข้าถึง HamQTH</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::callinfo::OnlineClient</name>
+    <message>
+        <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
+        <source>not configured</source>
+        <translation>ไม่ได้ตั้งค่า</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
+        <source>no answer</source>
+        <translation>ไม่มีคำตอบ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
+        <source>HamQTH access refused: %1</source>
+        <translation>HamQTH ปฏิเสธการเข้าถึง: %1</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
+        <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
+        <translation>%1: ใหม่บน %2 (ติดต่อแล้วบน %3, ยืนยันบน LoTW)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="107"/>
+        <source>%1: new on %2 (worked on %3, not confirmed)</source>
+        <translation>%1: ใหม่บน %2 (ติดต่อแล้วบน %3, ยังไม่ยืนยัน)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
+        <source>%1: confirmed on LoTW on %2</source>
+        <translation>%1: ยืนยันบน LoTW ที่ %2</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="110"/>
+        <source>%1: worked on %2, not confirmed</source>
+        <translation>%1: ติดต่อแล้วบน %2, ยังไม่ยืนยัน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="144"/>
+        <source>NBMODES — DXCC worked %1, confirmed on LoTW %2</source>
+        <translation>NBMODES — DXCC ติดต่อแล้ว %1, ยืนยันบน LoTW %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="146"/>
+        <source>NBMODES: new DXCC</source>
+        <translation>NBMODES: DXCC ใหม่</translation>
+    </message>
+</context>
+<context>
+    <name>NbmQ65Presets</name>
+    <message>
+        <source>6 m ionoscatter (30A)</source>
+        <translation>6 m ionoscatter (30A)</translation>
+    </message>
+    <message>
+        <source>6 m TEP (30C)</source>
+        <translation>6 m TEP (30C)</translation>
+    </message>
+    <message>
+        <source>6 m QRP ionoscatter (120E)</source>
+        <translation>6 m QRP ionoscatter (120E)</translation>
+    </message>
+    <message>
+        <source>2 m ionoscatter (60C)</source>
+        <translation>2 m ionoscatter (60C)</translation>
+    </message>
+    <message>
+        <source>EME 6 m and 2 m (60A)</source>
+        <translation>EME 6 m และ 2 m (60A)</translation>
+    </message>
+    <message>
+        <source>EME 70 cm (60B)</source>
+        <translation>EME 70 cm (60B)</translation>
+    </message>
+    <message>
+        <source>EME 23 cm (60C)</source>
+        <translation>EME 23 cm (60C)</translation>
+    </message>
+    <message>
+        <source>EME 3 cm (60D)</source>
+        <translation>EME 3 cm (60D)</translation>
+    </message>
+    <message>
+        <source>EME 1.25 cm (60E)</source>
+        <translation>EME 1.25 cm (60E)</translation>
+    </message>
+    <message>
+        <source>10 GHz tropo and rain scatter (60D)</source>
+        <translation>10 GHz tropo และ rain scatter (60D)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter (15B, Max Drift 50)</source>
+        <translation>Aircraft scatter (15B, Max Drift 50)</translation>
+    </message>
+    <message>
+        <source>TX signal reaches %1 Hz: above ~%2 Hz the radio&apos;s SSB filter cuts the upper tones, lower Tx Hz</source>
+        <translation>สัญญาณ TX ถึง %1 Hz: เกิน ~%2 Hz ตัวกรอง SSB ของวิทยุตัดโทนบน ลด Tx Hz</translation>
+    </message>
+    <message>
+        <source>Max Drift 0 with 15 s above 5 GHz: aircraft scatter Doppler needs Max Drift 50</source>
+        <translation>Max Drift 0 กับ 15 วิ เหนือ 5 GHz: Doppler ของ aircraft scatter ต้องใช้ Max Drift 50</translation>
+    </message>
+    <message>
+        <source>15 s periods are not recommended on EME: use 60 s</source>
+        <translation>ไม่แนะนำคาบ 15 วิ บน EME: ใช้ 60 วิ</translation>
+    </message>
+    <message>
+        <source>F Tol %1 Hz is wide for this PC: decoding takes longer, 100-200 Hz is usually enough</source>
+        <translation>F Tol %1 Hz กว้างสำหรับ PC นี้: ถอดรหัสนานขึ้น ปกติ 100-200 Hz ก็พอ</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::SettingsSearch</name>
+    <message>
+        <location filename="../widgets/NbmSettingsSearch.cpp" line="61"/>
+        <source>Search the settings (e.g. PTT, serial port, UDP)…</source>
+        <translation>ค้นการตั้งค่า (เช่น PTT, พอร์ต serial, UDP)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsSearch.cpp" line="63"/>
+        <source>Type one or more words: the list shows the matching settings; choose one to open its tab and see the field flash.</source>
+        <translation>พิมพ์คำหนึ่งหรือหลายคำ: รายการแสดงการตั้งค่าที่ตรง; เลือกอันหนึ่งเพื่อเปิดแท็บและเห็นช่องกะพริบ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsSearch.cpp" line="155"/>
+        <source>(nothing found)</source>
+        <translation>(ไม่พบ)</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::DecodeHistoryDialog</name>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="40"/>
+        <source>Decode history (ALL.TXT)</source>
+        <translation>ประวัติการถอดรหัส (ALL.TXT)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="45"/>
+        <source>callsign (whole word) or words of the message</source>
+        <translation>คอลล์ (ทั้งคำ) หรือคำในข้อความ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="47"/>
+        <source>Callsign or text:</source>
+        <translation>คอลล์หรือข้อความ:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="50"/>
+        <source>All bands</source>
+        <translation>ทุกย่าน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="54"/>
+        <source>Band:</source>
+        <translation>ย่าน:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="61"/>
+        <source>Empty = all modes. «Q65» also finds Q65-60A, Q65-30B...</source>
+        <translation>ว่าง = ทุกโหมด «Q65» หา Q65-60A, Q65-30B... ด้วย</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="62"/>
+        <source>Mode:</source>
+        <translation>โหมด:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="64"/>
+        <source>From (UTC):</source>
+        <translation>จาก (UTC):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="70"/>
+        <source>to:</source>
+        <translation>ถึง:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="76"/>
+        <source>Only received lines</source>
+        <translation>เฉพาะบรรทัดที่รับ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="81"/>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="180"/>
+        <source>Search</source>
+        <translation>ค้นหา</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="83"/>
+        <source>Export CSV…</source>
+        <translation>ส่งออก CSV…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="85"/>
+        <source>Reads ALL.TXT only when you press Search.</source>
+        <translation>อ่าน ALL.TXT เฉพาะเมื่อกด ค้นหา</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>UTC</source>
+        <translation>UTC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>MHz</source>
+        <translation>MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>Band</source>
+        <translation>ย่าน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>Rx/Tx</source>
+        <translation>Rx/Tx</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>Mode</source>
+        <translation>โหมด</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>dB</source>
+        <translation>dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="94"/>
+        <source>Hz</source>
+        <translation>Hz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="94"/>
+        <source>Message</source>
+        <translation>ข้อความ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="144"/>
+        <source>No ALL.TXT in %1</source>
+        <translation>ไม่มี ALL.TXT ใน %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="152"/>
+        <source>Stop</source>
+        <translation>หยุด</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="154"/>
+        <source>Searching…</source>
+        <translation>กำลังค้นหา…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="216"/>
+        <source>%1 lines found in %2 file(s), %3 lines read</source>
+        <translation>พบ %1 บรรทัดใน %2 ไฟล์ อ่าน %3 บรรทัด</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="217"/>
+        <source> — shown: the latest %1</source>
+        <translation> — แสดง: %1 ล่าสุด</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="220"/>
+        <source> — from %1 to %2</source>
+        <translation> — จาก %1 ถึง %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="222"/>
+        <source> — best signal %1 dB</source>
+        <translation> — สัญญาณดีสุด %1 dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="224"/>
+        <source> (stopped)</source>
+        <translation> (หยุดแล้ว)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="230"/>
+        <source>Export CSV</source>
+        <translation>ส่งออก CSV</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="233"/>
+        <source>CSV files (*.csv)</source>
+        <translation>ไฟล์ CSV (*.csv)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="238"/>
+        <source>Cannot write %1</source>
+        <translation>เขียน %1 ไม่ได้</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="252"/>
+        <source>%1 lines written to %2</source>
+        <translation>เขียน %1 บรรทัดลง %2</translation>
+    </message>
+</context>
+<context>
+    <name>NbmFlexDax</name>
+    <message>
+        <source>DAX: the DAX channel that SmartSDR assigns to your slice must be the one of the &quot;DAX RX&quot; device, and a DAX device must not be the Windows default sound device.</source>
+        <translation>DAX: ช่อง DAX ที่ SmartSDR กำหนดให้ slice ของคุณต้องตรงกับอุปกรณ์ &quot;DAX RX&quot; และอุปกรณ์ DAX ต้องไม่เป็นอุปกรณ์เสียงค่าเริ่มต้นของ Windows</translation>
+    </message>
+    <message>
+        <source>SmartSDR DAX sound cards found: %1.</source>
+        <translation>พบการ์ดเสียง SmartSDR DAX: %1</translation>
+    </message>
+    <message>
+        <source>FlexRadio: DAX sound cards not found. Start SmartSDR and DAX, then press Refresh.</source>
+        <translation>FlexRadio: ไม่พบการ์ดเสียง DAX เปิด SmartSDR และ DAX แล้วกด รีเฟรช</translation>
+    </message>
+</context>
+<context>
+    <name>NbmTxMacrosPanel</name>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Distance unit</source>
+        <translation>หน่วยระยะทาง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Kilometres</source>
+        <translation>กิโลเมตร</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Miles</source>
+        <translation>ไมล์</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>(the same box as General)</source>
+        <translation>(ช่องเดียวกับ ทั่วไป)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros by region</source>
+        <translation>แมโครตามภูมิภาค</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Region %1</source>
+        <translation>ภูมิภาค %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros option for JTMS, FSK441, ISCAT, JT6M</source>
+        <translation>ตัวเลือกแมโครสำหรับ JTMS, FSK441, ISCAT, JT6M</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Report</source>
+        <translation>รายงาน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Grid</source>
+        <translation>กริด</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>RSQ and serial number</source>
+        <translation>RSQ และเลขลำดับ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>TX RSQ</source>
+        <translation>TX RSQ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>RSQ sent with «RSQ and serial number» (%R), as MSHV: R 1-5, S and Q 1-9</source>
+        <translation>RSQ ที่ส่งด้วย «RSQ และเลขลำดับ» (%R) เหมือน MSHV: R 1-5, S และ Q 1-9</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Number</source>
+        <translation>หมายเลข</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Serial number (%N); it goes up by one at every QSO logged with «RSQ and serial number»</source>
+        <translation>เลขลำดับ (%N); เพิ่มหนึ่งทุก QSO ที่บันทึกด้วย «RSQ และเลขลำดับ»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros option for MSK144, FT8, FT4, Q65, JT65</source>
+        <translation>ตัวเลือกแมโครสำหรับ MSK144, FT8, FT4, Q65, JT65</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Activity type</source>
+        <translation>ชนิดกิจกรรม</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Standard</source>
+        <translation>มาตรฐาน</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>NA VHF Contest</source>
+        <translation>NA VHF Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>EU VHF Contest</source>
+        <translation>EU VHF Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>ARRL Field Day</source>
+        <translation>ARRL Field Day</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>ARRL RTTY Roundup</source>
+        <translation>ARRL RTTY Roundup</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>WW Digi Contest</source>
+        <translation>WW Digi Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>ARRL Digi Contest</source>
+        <translation>ARRL Digi Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Q65 Pileup</source>
+        <translation>Q65 Pileup</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Field Day exchange</source>
+        <translation>แลกเปลี่ยน Field Day</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Roundup exchange</source>
+        <translation>แลกเปลี่ยน Roundup</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>The same choice as Advanced › Special operating activity (one setting, two places). Fox and Hound stay with the program.</source>
+        <translation>ตัวเลือกเดียวกับ ขั้นสูง › กิจกรรมปฏิบัติการพิเศษ (การตั้งค่าเดียว สองที่) Fox และ Hound ยังอยู่กับโปรแกรม</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Placeholders</source>
+        <translation>ตัวยึดตำแหน่ง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>My call = %M   His call = %T   Report (RST or RSQ) = %R   4 characters locator = %G4
+6 characters locator = %G6   Listening frequency (QRG) = %QRG   Serial number = %N
+My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</source>
+        <translation>คอลล์ของฉัน = %M   คอลล์ของเขา = %T   รายงาน (RST หรือ RSQ) = %R   โลเคเตอร์ 4 ตัว = %G4
+โลเคเตอร์ 6 ตัว = %G6   ความถี่ที่ฟัง (QRG) = %QRG   เลขลำดับ = %N
+ส่วนต่อท้ายของฉัน = %O   ส่วนต่อท้ายของเขา = %H   ตัวเลขคั่น + ส่วนต่อท้ายของฉัน = %SO   ตัวเลขคั่น + ส่วนต่อท้ายของเขา = %SH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Generate the messages</source>
+        <translation>สร้างข้อความ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Shows again the messages of the macros with K1ABC as the other station</source>
+        <translation>แสดงข้อความของแมโครอีกครั้งโดยมี K1ABC เป็นคู่สถานี</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros for JTMS, FSK441, ISCAT, JT6M</source>
+        <translation>แมโครสำหรับ JTMS, FSK441, ISCAT, JT6M</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Set default macros</source>
+        <translation>ตั้งแมโครค่าเริ่มต้น</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros for MSK144, FT8, FT4, Q65, JT65</source>
+        <translation>แมโครสำหรับ MSK144, FT8, FT4, Q65, JT65</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>With Fox or Hound the messages are composed by the program.</source>
+        <translation>กับ Fox หรือ Hound โปรแกรมเป็นผู้แต่งข้อความ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>The line stays empty.</source>
+        <translation>บรรทัดคงว่าง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Some characters are not sent in FSK441, JT6M, JTMS or ISCAT.</source>
+        <translation>บางอักขระไม่ส่งใน FSK441, JT6M, JTMS หรือ ISCAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is empty: the line stays empty.</source>
+        <translation>Tx%1 ว่าง: บรรทัดคงว่าง</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is out of format in FT8: it becomes free text and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 ผิดรูปแบบใน FT8: กลายเป็นข้อความอิสระและ Auto Seq ไม่รู้จัก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is out of format in FT8: it becomes free text of 13 characters («%2») and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 ผิดรูปแบบใน FT8: กลายเป็นข้อความอิสระ 13 อักขระ («%2») และ Auto Seq ไม่รู้จัก</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is a standard message but not of the kind this line needs (Tx2 a report, Tx3 R + report, Tx4 RRR or RR73, Tx5 73, Tx6 and Tx7 CQ): Auto Seq does not recognize it here.</source>
+        <translation>Tx%1 เป็นข้อความมาตรฐานแต่ไม่ใช่ชนิดที่บรรทัดนี้ต้องการ (Tx2 รายงาน, Tx3 R + รายงาน, Tx4 RRR หรือ RR73, Tx5 73, Tx6 และ Tx7 CQ): Auto Seq ไม่รู้จักที่นี่</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>You can save it, but in the main window the Tx line stays outlined in red and a warning appears before transmitting it.</source>
+        <translation>บันทึกได้ แต่ในหน้าต่างหลักบรรทัด Tx ยังมีกรอบแดงและมีคำเตือนก่อนส่ง</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TelnetWindow</name>
+    <message>
+        <source>Telnet cluster</source>
+        <translation>Telnet cluster</translation>
+    </message>
+    <message>
+        <source>Command:</source>
+        <translation>คำสั่ง:</translation>
+    </message>
+    <message>
+        <source>e.g. sh/dx 20, sh/wwv, sh/qrz</source>
+        <translation>เช่น sh/dx 20, sh/wwv, sh/qrz</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>ส่ง</translation>
+    </message>
+    <message>
+        <source>Stop scrolling</source>
+        <translation>หยุดเลื่อน</translation>
+    </message>
+    <message>
+        <source>Double click on a «DX de» line: QSY and DX call, never TX</source>
+        <translation>ดับเบิลคลิกบรรทัด «DX de»: QSY และคอลล์ DX ไม่ TX เด็ดขาด</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>คัดลอก</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>ล้าง</translation>
+    </message>
+    <message>
+        <source>(waiting for the connection)</source>
+        <translation>(กำลังรอการเชื่อมต่อ)</translation>
+    </message>
+    <message>
+        <source>connected</source>
+        <translation>เชื่อมต่อแล้ว</translation>
+    </message>
+    <message>
+        <source>disconnected</source>
+        <translation>ตัดการเชื่อมต่อแล้ว</translation>
+    </message>
+    <message>
+        <source>Disconnect</source>
+        <translation>ตัดการเชื่อมต่อ</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>เชื่อมต่อ</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::AirDataWindow</name>
+    <message>
+        <source>(hidden)</source>
+        <translation>(ซ่อน)</translation>
+    </message>
+    <message>
+        <source>Aircraft data</source>
+        <translation>ข้อมูลเครื่องบิน</translation>
+    </message>
+    <message>
+        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
+        <translation>ข้อมูลเครื่องบิน: การแลกเปลี่ยนกับ airplanes.live, VHF e Superiori และ OpenSky</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>บริการ</translation>
+    </message>
+    <message>
+        <source>Request</source>
+        <translation>คำขอ</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>เวลา</translation>
+    </message>
+    <message>
+        <source>Bytes</source>
+        <translation>ไบต์</translation>
+    </message>
+    <message>
+        <source>Limit left</source>
+        <translation>ขีดจำกัดที่เหลือ</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>ข้อผิดพลาด</translation>
+    </message>
+    <message>
+        <source>Code</source>
+        <translation>รหัส</translation>
+    </message>
+    <message>
+        <source>Flight</source>
+        <translation>เที่ยวบิน</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>ชนิด</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>ตำแหน่ง</translation>
+    </message>
+    <message>
+        <source>Altitude ft</source>
+        <translation>ความสูง ft</translation>
+    </message>
+    <message>
+        <source>Speed kt</source>
+        <translation>ความเร็ว kt</translation>
+    </message>
+    <message>
+        <source>Track</source>
+        <translation>ทิศทาง</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>อายุ</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>ผลลัพธ์</translation>
+    </message>
+    <message>
+        <source>Control table</source>
+        <translation>ตารางควบคุม</translation>
+    </message>
+    <message>
+        <source>Received text</source>
+        <translation>ข้อความที่รับ</translation>
+    </message>
+    <message>
+        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>airplanes.live และ OpenSky ใช้ HTTPS: ข้อมูลเดินทางแบบเข้ารหัส แต่โปรแกรมอ่านได้แบบธรรมดา (JSON ธรรมดา) VHF e Superiori ใช้ HTTP: ไม่มีการเข้ารหัส สิ่งเดียวที่อ่านไม่ได้คือ access token ของ OpenSky; โทเค็น รหัสผ่าน และความลับถูกซ่อนที่นี่เสมอ</translation>
+    </message>
+    <message>
+        <source>Only used</source>
+        <translation>เฉพาะที่ใช้</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>หยุด</translation>
+    </message>
+    <message>
+        <source>Keep what is shown; new exchanges are not added</source>
+        <translation>คงสิ่งที่แสดง; ไม่เพิ่มการแลกเปลี่ยนใหม่</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>คัดลอก</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>ล้าง</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori (.feed)…</source>
+        <translation>VHF e Superiori (.feed)…</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>ปิด</translation>
+    </message>
+    <message>
+        <source>Waiting for the next exchange (every 30 s while Aircraft scatter is on).</source>
+        <translation>กำลังรอการแลกเปลี่ยนถัดไป (ทุก 30 วิ ขณะ Aircraft scatter เปิด)</translation>
+    </message>
+    <message>
+        <source>(empty answer)</source>
+        <translation>(คำตอบว่าง)</translation>
+    </message>
+    <message>
+        <source>… cut at 256 KB</source>
+        <translation>… ตัดที่ 256 KB</translation>
+    </message>
+    <message>
+        <source>used</source>
+        <translation>ใช้แล้ว</translation>
+    </message>
+    <message>
+        <source>used: window at %1</source>
+        <translation>ใช้แล้ว: หน้าต่างเวลา %1</translation>
+    </message>
+    <message>
+        <source>discarded: no position</source>
+        <translation>ทิ้ง: ไม่มีตำแหน่ง</translation>
+    </message>
+    <message>
+        <source>discarded: on the ground</source>
+        <translation>ทิ้ง: อยู่บนพื้น</translation>
+    </message>
+    <message>
+        <source>discarded: no altitude</source>
+        <translation>ทิ้ง: ไม่มีความสูง</translation>
+    </message>
+    <message>
+        <source>discarded: below 5000 ft</source>
+        <translation>ทิ้ง: ต่ำกว่า 5000 ft</translation>
+    </message>
+    <message>
+        <source>discarded: below 60 kt</source>
+        <translation>ทิ้ง: ต่ำกว่า 60 kt</translation>
+    </message>
+    <message>
+        <source>No aircraft: empty answer</source>
+        <translation>ไม่มีเครื่องบิน: คำตอบว่าง</translation>
+    </message>
+    <message>
+        <source>No aircraft: the answer cannot be read (%1)</source>
+        <translation>ไม่มีเครื่องบิน: อ่านคำตอบไม่ได้ (%1)</translation>
+    </message>
+    <message>
+        <source>%1 aircraft in the answer, %2 used for the windows%3</source>
+        <translation>เครื่องบิน %1 ลำในคำตอบ ใช้ %2 สำหรับหน้าต่างเวลา%3</translation>
+    </message>
+    <message>
+        <source> (first %1 shown)</source>
+        <translation> (แสดง %1 แรก)</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori: aircraft source</source>
+        <translation>VHF e Superiori: แหล่งข้อมูลเครื่องบิน</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori: aircraft source (.feed file of AirScout)</source>
+        <translation>VHF e Superiori: แหล่งข้อมูลเครื่องบิน (ไฟล์ .feed ของ AirScout)</translation>
+    </message>
+    <message>
+        <source>Not imported.</source>
+        <translation>ไม่ได้นำเข้า</translation>
+    </message>
+    <message>
+        <source>Imported: server %1, user %2, password %3.</source>
+        <translation>นำเข้าแล้ว: เซิร์ฟเวอร์ %1, ผู้ใช้ %2, รหัสผ่าน %3</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>ไม่มี</translation>
+    </message>
+    <message>
+        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>ใช้เป็นสำรองเท่านั้น: เมื่อ airplanes.live ไม่ตอบ 2 นาที จากนั้น OpenSky รหัสผ่านเก็บใน keychain ของระบบเท่านั้น ไม่เก็บในการตั้งค่าหรือบันทึก&lt;br&gt;&lt;b&gt;คำเตือน:&lt;/b&gt; เซิร์ฟเวอร์นี้ใช้ HTTP ไม่มีการเข้ารหัส รหัสผ่านจึงเดินทางบนเครือข่ายแบบอ่านได้ อย่าใช้รหัสผ่านที่ใช้ที่อื่น</translation>
+    </message>
+    <message>
+        <source>Import .feed file…</source>
+        <translation>นำเข้าไฟล์ .feed…</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>ลบ</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori feed file</source>
+        <translation>ไฟล์ feed ของ VHF e Superiori</translation>
+    </message>
+    <message>
+        <source>AirScout feed (*.feed);;All files (*)</source>
+        <translation>AirScout feed (*.feed);;ไฟล์ทั้งหมด (*)</translation>
+    </message>
+    <message>
+        <source>The file cannot be read.</source>
+        <translation>อ่านไฟล์ไม่ได้</translation>
+    </message>
+    <message>
+        <source>This is not a valid .feed file of Virtual Radar Server (%1).</source>
+        <translation>ไม่ใช่ไฟล์ .feed ของ Virtual Radar Server ที่ถูกต้อง (%1)</translation>
+    </message>
+    <message>
+        <source>user missing</source>
+        <translation>ไม่มีผู้ใช้</translation>
+    </message>
+    <message>
+        <source>Imported. The .feed file is not needed any more by NBMODES; keep it private.</source>
+        <translation>นำเข้าแล้ว NBMODES ไม่ต้องใช้ไฟล์ .feed อีก; เก็บไว้เป็นส่วนตัว</translation>
+    </message>
+    <message>
+        <source>Imported for this session only: there is no system keychain.</source>
+        <translation>นำเข้าเฉพาะเซสชันนี้: ไม่มี keychain ของระบบ</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter is off (Accessories › Aircraft scatter): no exchange.</source>
+        <translation>Aircraft scatter ปิด (อุปกรณ์เสริม › Aircraft scatter): ไม่แลกเปลี่ยน</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter works from 144 MHz up: no exchange on this band.</source>
+        <translation>Aircraft scatter ทำงานตั้งแต่ 144 MHz ขึ้นไป: ไม่แลกเปลี่ยนบนย่านนี้</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter is paused on QO-100: no exchange.</source>
+        <translation>Aircraft scatter พักบน QO-100: ไม่แลกเปลี่ยน</translation>
+    </message>
+    <message>
+        <source>My locator is missing (Settings): no exchange.</source>
+        <translation>ไม่มีโลเคเตอร์ของฉัน (การตั้งค่า): ไม่แลกเปลี่ยน</translation>
+    </message>
+    <message>
+        <source>DX locator missing: no exchange until a DX locator is entered.</source>
+        <translation>ไม่มีโลเคเตอร์ DX: ไม่แลกเปลี่ยนจนกว่าจะใส่</translation>
+    </message>
+    <message>
+        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
+        <translation>แลกเปลี่ยนทุก 30 วิ ลำดับ: airplanes.live, VHF e Superiori, OpenSky</translation>
+    </message>
+    <message>
+        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
+        <translation>แลกเปลี่ยนทุก 30 วิ ลำดับ: airplanes.live แล้ว OpenSky</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::HighlightDialog</name>
+    <message>
+        <source>Highlight callsigns, grids and countries</source>
+        <translation>เน้นคอลล์ กริด และประเทศ</translation>
+    </message>
+    <message>
+        <source>The decodes that match are written in italic capitals, in the colour chosen below, in every view. The lines that call me stay red.</source>
+        <translation>การถอดรหัสที่ตรงจะเขียนเป็นตัวใหญ่เอียง สีตามที่เลือกด้านล่าง ในทุกมุมมอง บรรทัดที่เรียกฉันยังเป็นสีแดง</translation>
+    </message>
+    <message>
+        <source>List switched on</source>
+        <translation>เปิดรายการ</translation>
+    </message>
+    <message>
+        <source>Callsigns</source>
+        <translation>คอลล์</translation>
+    </message>
+    <message>
+        <source>Separate with commas or spaces; * = any characters, e.g. 3Y*, */P. IC8TEM also matches IC8TEM/P and EA8/IC8TEM</source>
+        <translation>คั่นด้วยจุลภาคหรือเว้นวรรค; * = อักขระใดก็ได้ เช่น 3Y*, */P IC8TEM ตรงกับ IC8TEM/P และ EA8/IC8TEM ด้วย</translation>
+    </message>
+    <message>
+        <source>Grids</source>
+        <translation>กริด</translation>
+    </message>
+    <message>
+        <source>The grid written in the message, e.g. JN*, KN05. A 6-character grid also matches its 4-character square, because FT8 messages carry only 4 characters</source>
+        <translation>กริดที่เขียนในข้อความ เช่น JN*, KN05 กริด 6 ตัวตรงกับสี่เหลี่ยม 4 ตัวด้วย เพราะข้อความ FT8 มีแค่ 4 ตัว</translation>
+    </message>
+    <message>
+        <source>Countries</source>
+        <translation>ประเทศ</translation>
+    </message>
+    <message>
+        <source>Names as in the DXCC list or prefixes, separated by commas, e.g. Italy, OH, HB9</source>
+        <translation>ชื่อตามรายการ DXCC หรือคำนำหน้า คั่นด้วยจุลภาค เช่น Italy, OH, HB9</translation>
+    </message>
+    <message>
+        <source>Colour…</source>
+        <translation>สี…</translation>
+    </message>
+    <message>
+        <source>Colour of the highlighted decodes</source>
+        <translation>สีของการถอดรหัสที่เน้น</translation>
+    </message>
+    <message>
+        <source>How a highlighted decode looks</source>
+        <translation>การถอดรหัสที่เน้นดูเป็นอย่างไร</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Block</name>
+    <message>
+        <source>Signal</source>
+        <translation>สัญญาณ</translation>
+    </message>
+    <message>
+        <source>Lines</source>
+        <translation>บรรทัด</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>ตัวกรอง</translation>
+    </message>
+    <message>
+        <source>Bypass</source>
+        <translation>Bypass</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>เพิ่มเติม…</translation>
+    </message>
+    <message>
+        <source>Depth</source>
+        <translation>ความลึก</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>ความลึกการถอดรหัส</translation>
+    </message>
+    <message>
+        <source>More (%1)</source>
+        <translation>เพิ่มเติม (%1)</translation>
+    </message>
+    <message>
+        <source>All the other reception options; the number says how many differ from the default</source>
+        <translation>ตัวเลือกการรับอื่นทั้งหมด; ตัวเลขบอกว่ามีกี่ข้อต่างจากค่าเริ่มต้น</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNews</name>
+    <message>
+        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
+        <translation>ดาวเทียม: QO-100 เป็นย่านเหมือนย่านอื่นแล้ว ฟูลดูเพล็กซ์ถ้าวิทยุทำได้ ย่าน RS-44 ใหม่ใน FT4 พร้อม Doppler อัตโนมัติ (CE3SX)</translation>
+    </message>
+    <message>
+        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
+        <translation>โปรไฟล์สองแบบ: แบบเบาเหมือนเดิม และแบบเต็มซึ่งเปลี่ยนวิทยุ เสียง และการตั้งค่าทั้งหมดด้วย (IZ5MMT, IU1MJS, IT9RWB)</translation>
+    </message>
+    <message>
+        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
+        <translation>เปลี่ยนสถานีทันทีใน FT8: การคลิกของคุณออกอากาศทันที ไม่จำกัด 4.5 วินาที เมื่อเปิด Multi Answer สถานีที่คุณคลิกมาก่อน (IU1DOF)</translation>
+    </message>
+    <message>
+        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
+        <translation>บันทึก: บันทึก QSO ของ Multi Answer ได้โดยไม่มีหน้าต่าง Log QSO และลงไฟล์ ADIF แยกได้ (DK5EW) NBMODES อ่านบันทึกของโปรแกรมอื่นเพื่อรู้ว่าคุณเคยติดต่อใครได้ (IW1DQS)</translation>
+    </message>
+    <message>
+        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
+        <translation>วิทยุหรือเสียงไม่ตอบ: Monitor ยังเปิด การ์ดเสียงเริ่มใหม่เอง และการแจ้งเห็นในทุกมุมมอง (IK0NHT)</translation>
+    </message>
+    <message>
+        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
+        <translation>ในทุกมุมมอง: ปุ่มล้าง DX, Tx1 ที่ข้ามยังคงข้าม, เส้น RX และ TX ของวอเตอร์ฟอลล์ตามชอบ (CE3SX) F1 เปิดคู่มือ NBMODES พร้อมค้นข้อความ</translation>
+    </message>
+    <message>
+        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
+        <translation>SDRplay, ExtIO และ IC-7610 สำหรับ MAP65 และ QMAP ด้วย Q65: แก้รายงานสัญญาณ และฟังในหน้าต่างแคบหลายอันพร้อมกัน (DK5EW)</translation>
+    </message>
+    <message>
+        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
+        <translation>Mac: แก้สาเหตุที่พบของ NBMODES ปิดเอง (DV6YDG, IK0LYL) ถ้ายังเกิด ส่งรายงาน macOS ให้เรา</translation>
+    </message>
+    <message>
+        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
+        <translation>เบาลง: ตัวถอดรหัส MSHV ใช้ CPU น้อยลงประมาณ 30% โดยถอดรหัสได้เท่าเดิม และ Decodium เริ่มเมื่อจำเป็นเท่านั้น</translation>
+    </message>
+    <message>
+        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
+        <translation>ไฟล์ WAV ที่บันทึกถูกลบจริงหลัง 7 วันแล้ว หากจะเก็บ: ☰ › ไฟล์ › บันทึก › เก็บไฟล์ WAV ที่บันทึก › ตลอดไป</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::OtherAdifDialog</name>
+    <message>
+        <source>ADIF of another program</source>
+        <translation>ADIF ของโปรแกรมอื่น</translation>
+    </message>
+    <message>
+        <source>The NBMODES log is still empty. Do you already have your QSOs in WSJT-X, JTDX, MSHV or in your station log?</source>
+        <translation>บันทึก NBMODES ยังว่าง คุณมี QSO ใน WSJT-X, JTDX, MSHV หรือในบันทึกสถานีแล้วหรือ?</translation>
+    </message>
+    <message>
+        <source>NBMODES can also use that ADIF file for &quot;worked before&quot;, for the colours, for new DXCC and grids, for the filters, for Multi Answer and for the hunt.</source>
+        <translation>NBMODES ใช้ไฟล์ ADIF นั้นสำหรับ «สถานีที่เคยติดต่อ» สี DXCC และกริดใหม่ ตัวกรอง Multi Answer และ hunt ได้ด้วย</translation>
+    </message>
+    <message>
+        <source>ADIF file of the other program</source>
+        <translation>ไฟล์ ADIF ของโปรแกรมอื่น</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>เลือกไฟล์…</translation>
+    </message>
+    <message>
+        <source>Use it: the file is only read, never changed. New QSOs go only into the NBMODES log, and the QSOs of this file are never sent to Club Log, eQSL, LoTW or other services.
+Import it: its QSOs are copied once into the NBMODES log, without duplicates.</source>
+        <translation>ใช้: อ่านไฟล์เท่านั้น ไม่เคยเปลี่ยน QSO ใหม่ลงเฉพาะบันทึก NBMODES และ QSO ของไฟล์นี้ไม่เคยส่งไป Club Log, eQSL, LoTW หรือบริการอื่น
+นำเข้า: คัดลอก QSO ครั้งเดียวเข้าบันทึก NBMODES โดยไม่ซ้ำ</translation>
+    </message>
+    <message>
+        <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>
+        <translation>คำถามนี้ถามครั้งเดียว หาได้อีกใน ไฟล์ › บันทึก และใน การตั้งค่า › บันทึกและ LoTW</translation>
+    </message>
+    <message>
+        <source>Use it</source>
+        <translation>ใช้</translation>
+    </message>
+    <message>
+        <source>Import it</source>
+        <translation>นำเข้า</translation>
+    </message>
+    <message>
+        <source>No, thanks</source>
+        <translation>ไม่ ขอบคุณ</translation>
+    </message>
+    <message>
+        <source>Do not use it any more</source>
+        <translation>ไม่ใช้อีก</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>ปิด</translation>
+    </message>
+    <message>
+        <source>ADIF (*.adi *.adif);;All files (*)</source>
+        <translation>ADIF (*.adi *.adif);;ไฟล์ทั้งหมด (*)</translation>
+    </message>
+    <message>
+        <source>This is the NBMODES log: it is already used.</source>
+        <translation>นี่คือบันทึก NBMODES: ใช้อยู่แล้ว</translation>
+    </message>
+    <message>
+        <source>No log of another program found on this computer: choose the ADIF file.</source>
+        <translation>ไม่พบบันทึกของโปรแกรมอื่นบนคอมพิวเตอร์นี้: เลือกไฟล์ ADIF</translation>
+    </message>
+    <message>
+        <source>The file is not there now. NBMODES reads it as soon as it comes back.</source>
+        <translation>ไฟล์ไม่อยู่ตอนนี้ NBMODES จะอ่านทันทีที่กลับมา</translation>
+    </message>
+    <message>
+        <source>%1 MB, last written %2.</source>
+        <translation>%1 MB เขียนล่าสุด %2</translation>
+    </message>
+    <message>
+        <source>In use now.</source>
+        <translation>กำลังใช้อยู่</translation>
     </message>
 </context>
 </TS>

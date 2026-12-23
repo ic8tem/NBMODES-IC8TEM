@@ -371,6 +371,241 @@
         <source>OK</source>
         <translation>موافق</translation>
     </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Narrow-band digital mode program for radio amateurs.</source>
+        <translation>برنامج للأنماط الرقمية ضيقة النطاق لهواة اللاسلكي.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Build: commit %1, branch %2, %3, build %4</source>
+        <translation>Build: commit %1, الفرع %2, %3, build %4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Based on WSJT-X 3.3.0-beta8</source>
+        <translation>مبني على WSJT-X 3.3.0-beta8</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>version modified by IC8TEM since 26/11/2026.</source>
+        <translation>نسخة عدّلها IC8TEM منذ 26/11/2026.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>It is not the official WSJT-X: report problems to IC8TEM, not to the WSJT Development Team.</source>
+        <translation>ليس WSJT-X الرسمي: أبلغ عن المشاكل IC8TEM، لا فريق تطوير WSJT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>WSJT-X&amp;trade; is a trademark of the WSJT Development Team.</source>
+        <translation>WSJT-X&amp;trade; علامة تجارية لفريق تطوير WSJT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>FT8 and FT4 protocols, with the LDPC(174,91) code, the CRC-14 and the BP+OSD decoder: Steve Franke, K9AN, Bill Somerville, G4WJS, and Joe Taylor, K1JT (QEX, July/August 2020).</source>
+        <translation>بروتوكولا FT8 وFT4، مع رمز LDPC(174,91) وCRC-14 ومفكك BP+OSD: Steve Franke, K9AN, Bill Somerville, G4WJS, وJoe Taylor, K1JT (QEX، يوليو/أغسطس 2020).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>JT65 (2003): Joe Taylor, K1JT (QEX, September/October 2005), Reed-Solomon (63,12) code; Franke-Taylor soft-decision decoder by Steve Franke, K9AN, and K1JT (QEX, May/June 2016), built on the Berlekamp-Massey decoder of Phil Karn, KA9Q.</source>
+        <translation>JT65 (2003): Joe Taylor, K1JT (QEX، سبتمبر/أكتوبر 2005)، رمز Reed-Solomon (63,12)؛ مفكك القرار المرن Franke-Taylor من Steve Franke, K9AN, وK1JT (QEX، مايو/يونيو 2016)، المبني على مفكك Berlekamp-Massey لـ Phil Karn, KA9Q.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>JT4 (2007), WSPR (2008) and JT9 (2012): K1JT; convolutional code K=32, r=1/2 and Fano sequential decoder of Phil Karn, KA9Q; WSPR decoder (wsprd) largely by K9AN.</source>
+        <translation>JT4 (2007) وWSPR (2008) وJT9 (2012): K1JT؛ الرمز الالتفافي K=32, r=1/2 ومفكك Fano التسلسلي لـ Phil Karn, KA9Q؛ مفكك WSPR (wsprd) في معظمه من K9AN.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Q65 (2021, after QRA64 of 2016): K1JT, G4WJS, K9AN and Nico Palermo, IV3NWV; Q-ary repeat-accumulate (QRA) codes and their decoder by IV3NWV.</source>
+        <translation>Q65 (2021، بعد QRA64 لعام 2016): K1JT, G4WJS, K9AN وNico Palermo, IV3NWV؛ رموز Q-ary repeat-accumulate (QRA) ومفككها من IV3NWV.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>FST4 and FST4W (2020): K9AN, G4WJS and K1JT; LDPC (240,101) and (240,74) codes and BP+OSD decoder by K9AN.</source>
+        <translation>FST4 وFST4W (2020): K9AN, G4WJS وK1JT؛ رمزا LDPC (240,101) و(240,74) ومفكك BP+OSD من K9AN.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSK144 (2016): K9AN and K1JT (QEX, September/October 2017); LDPC (128,90) code by K9AN, LDPC (32,16) code of the short messages (MSK40) by K9AN and K1JT, belief-propagation decoder by K9AN.</source>
+        <translation>MSK144 (2016): K9AN وK1JT (QEX، سبتمبر/أكتوبر 2017)؛ رمز LDPC (128,90) من K9AN، ورمز LDPC (32,16) للرسائل القصيرة (MSK40) من K9AN وK1JT، ومفكك belief-propagation من K9AN.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>SuperFox (2024): K1JT and K9AN; Q-ary polar code (127,50) and its decoder by Nico Palermo, IV3NWV.</source>
+        <translation>SuperFox (2024): K1JT وK9AN؛ الرمز القطبي Q-ary (127,50) ومفككه من Nico Palermo, IV3NWV.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Echo (measurement of your own lunar echoes): K1JT (QEX, September/October 2016); extended in WSJT-X 2.6 by KA1GT, DL3WDG and K1JT.</source>
+        <translation>Echo (قياس أصداء القمر الخاصة بك): K1JT (QEX، سبتمبر/أكتوبر 2016)؛ وسّعه في WSJT-X 2.6 كل من KA1GT, DL3WDG وK1JT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Meteor scatter: FSK441 (2001), JT6M (2003), JTMS and ISCAT (2010) by K1JT (WSJT), without FEC; FSK315 (2015), FSK441 at 315 baud for 10 m, by ND0B; MSKMS: first version of MSK144 (LDPC (128,80) code of K9AN and K1JT) with meteor-scatter reports in dB, from MSHV. Decoders of these modes rewritten in C++ by Hrisimir Hristov, LZ2HV (MSHV).</source>
+        <translation>Meteor scatter: FSK441 (2001) وJT6M (2003) وJTMS وISCAT (2010) من K1JT (WSJT)، دون FEC؛ FSK315 (2015)، وهو FSK441 بسرعة 315 baud لنطاق 10 m، من ND0B؛ MSKMS: النسخة الأولى من MSK144 (رمز LDPC (128,80) لـ K9AN وK1JT) مع تقارير meteor scatter بـ dB، من MSHV. أعاد Hrisimir Hristov, LZ2HV (MSHV) كتابة مفككات هذه الأنماط بلغة C++.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>PI4 (beacons): Bo Hansen, OZ2M (Next Generation Beacons), sync vector by Klaus, DJ5HG; convolutional code of JT4 with the Fano decoder of KA9Q; decoder rewritten in C++ by LZ2HV (MSHV).</source>
+        <translation>PI4 (المنارات): Bo Hansen, OZ2M (Next Generation Beacons)، متجه التزامن من Klaus, DJ5HG؛ الرمز الالتفافي لـ JT4 مع مفكك Fano لـ KA9Q؛ أعاد LZ2HV (MSHV) كتابة المفكك بلغة C++.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>FT2 (2026): Martino Merola, IU8LMC (ARI Caserta), with the LDPC(174,91) code of FT8/FT4; decoder rewritten in C++ by LZ2HV (MSHV).</source>
+        <translation>FT2 (2026): Martino Merola, IU8LMC (ARI Caserta)، مع رمز LDPC(174,91) الخاص بـ FT8/FT4؛ أعاد LZ2HV (MSHV) كتابة المفكك بلغة C++.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Code and ideas from other programs, with their authors and licences</source>
+        <translation>شفرة وأفكار من برامج أخرى، مع مؤلفيها وتراخيصها</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>JTDX &amp;mdash; UA3DJY, ES1JA and the JTDX team, GPLv3: multithreaded FT8 decoder (ft8var), colours, filters and auto-sequencing rules.</source>
+        <translation>JTDX &amp;mdash; UA3DJY, ES1JA وفريق JTDX، GPLv3: مفكك FT8 متعدد الخيوط (ft8var)، والألوان والمرشحات وقواعد التسلسل التلقائي.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Interface translations (fr, pt, pt-BR, sv, tr, et, hr, lv and part of the others) by the JTDX 2.2.160-rc9 translators, GPLv3.</source>
+        <translation>ترجمات الواجهة (fr, pt, pt-BR, sv, tr, et, hr, lv وجزء من البقية) من مترجمي JTDX 2.2.160-rc9، GPLv3.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSHV &amp;mdash; Hrisimir Hristov, LZ2HV, GPLv3 (folder mshv/): meteor scatter modes JTMS, FSK441, FSK315, ISCAT, JT6M, MS display, noise blanker, FT8/FT4 decoder for the SDR channels, Multi Answer idea and limits.</source>
+        <translation>MSHV &amp;mdash; Hrisimir Hristov, LZ2HV, GPLv3 (المجلد mshv/): أنماط meteor scatter JTMS وFSK441 وFSK315 وISCAT وJT6M، وشاشة MS، وnoise blanker، ومفكك FT8/FT4 لقنوات SDR، وفكرة وحدود Multi Answer.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSHV-IC8TEM &amp;mdash; IC8TEM, GPLv3.</source>
+        <translation>MSHV-IC8TEM &amp;mdash; IC8TEM, GPLv3.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, and Salvatore Raccampo, 9H1SR, GPLv3: ideas, rewritten for NBMODES.</source>
+        <translation>Decodium 4.0 Core Shannon &amp;mdash; Martino Merola, IU8LMC, وSalvatore Raccampo, 9H1SR, GPLv3: أفكار أعيدت كتابتها لـ NBMODES.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MadModem &amp;mdash; Lucian-Ioan Papadopol, IZ6NNH, GPLv3: algorithm and DSP routines of the FT8/FT4 drift recovery; thanks to IZ6NNH also for sharing ideas.</source>
+        <translation>MadModem &amp;mdash; Lucian-Ioan Papadopol, IZ6NNH, GPLv3: خوارزمية وإجراءات DSP لاستعادة انجراف FT8/FT4؛ شكرًا لـ IZ6NNH أيضًا على مشاركة الأفكار.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>WSJT-Z &amp;mdash; SQ9FVE and contributors, GPLv3: ideas of the W&amp;amp;P+ Hunt (Pounce, priority queue, Auto CQ, Auto Answer, Auto Call Next), rewritten for NBMODES.</source>
+        <translation>WSJT-Z &amp;mdash; SQ9FVE والمساهمون، GPLv3: أفكار صيد W&amp;amp;P+ (Pounce، طابور الأولوية، Auto CQ، Auto Answer، Auto Call Next)، أعيدت كتابتها لـ NBMODES.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Ports by Manoj Kumar R, VU2CPL (mshv-macos-port and jtdx-vu, GPLv3): basic functions and ideas.</source>
+        <translation>منافذ من Manoj Kumar R, VU2CPL (mshv-macos-port وjtdx-vu، GPLv3): وظائف أساسية وأفكار.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>ic7610ftdi (IC-7610 I/Q) &amp;mdash; Christoph Berg, DF7CB, MIT: protocol.</source>
+        <translation>ic7610ftdi (IC-7610 I/Q) &amp;mdash; Christoph Berg, DF7CB, MIT: البروتوكول.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Icom network protocol as documented by wfview (W6EL, M0VSE and contributors, GPLv3) and kappanhang (HA2NON, MIT); no code copied.</source>
+        <translation>بروتوكول شبكة Icom كما وثقه wfview (W6EL, M0VSE والمساهمون، GPLv3) وkappanhang (HA2NON, MIT)؛ لم تُنسخ أي شفرة.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>MSK144 noise tools (MSHV-IC8TEM): linear prediction blanker ported from alt_noise_blanking() of the UHSDR firmware by Michael Wild, DL2FW (GPLv3); impulse blanker after NB2 of WDSP (Warren Pratt, NR0V, GPLv2 or later).</source>
+        <translation>أدوات ضوضاء MSK144 (MSHV-IC8TEM): blanker بالتنبؤ الخطي منقول من alt_noise_blanking() في برنامج UHSDR الثابت لـ Michael Wild, DL2FW (GPLv3)؛ blanker للنبضات على غرار NB2 من WDSP (Warren Pratt, NR0V, GPLv2 أو أحدث).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Signal filters (Signal row), code written for NBMODES: NB2 follows the NB2 noise blanker of WDSP (Warren Pratt, NR0V, GPLv2 or later), with the &quot;with and without&quot; second pass from MSHV-IC8TEM (IC8TEM, on MSHV by LZ2HV) and the optional linear prediction repair as in the UHSDR blanker (Michael Wild, DL2FW, GPLv3); ZAP follows the ZAP of the old WSJT (Joe Taylor, K1JT, and the WSJT Development Group).</source>
+        <translation>مرشحات الإشارة (صف الإشارة)، شفرة كُتبت لـ NBMODES: يتبع NB2 مزيل الضوضاء NB2 من WDSP (Warren Pratt, NR0V, GPLv2 أو أحدث)، مع المرور الثاني &quot;مع وبدون&quot; من MSHV-IC8TEM (IC8TEM، على MSHV لـ LZ2HV) وإصلاح التنبؤ الخطي الاختياري كما في blanker الخاص بـ UHSDR (Michael Wild, DL2FW, GPLv3)؛ ويتبع ZAP نظيره في WSJT القديم (Joe Taylor, K1JT, ومجموعة تطوير WSJT).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Ideas from JTSkimmer (Alex Shovkoplyas, VE3NEA, GPLv3) rewritten in C++ without copying code: pause of the SDR decodes during TX, ppm correction, blanker threshold, colours and alerts of the wide band, DX cluster/UDP outputs, I/Q output for QMAP/MAP65.</source>
+        <translation>أفكار من JTSkimmer (Alex Shovkoplyas, VE3NEA, GPLv3) أعيدت كتابتها بلغة C++ دون نسخ شفرة: إيقاف فك ترميز SDR أثناء TX، وتصحيح ppm، وعتبة blanker، وألوان وتنبيهات النطاق العريض، ومخرجات DX cluster/UDP، ومخرج I/Q لـ QMAP/MAP65.</translation>
+    </message>
+    <message>
+        <source>Ideas rewritten without copying code: SDR noise blanker in the spirit of Linrad (Leif Asbrink, SM5BSZ); FSK441 weak-ping summing from FSK441-PLUS (GW4WND, MIT); Club Log sending rules from Club Log Universal Listener (IK2JUB, MIT).</source>
+        <translation>أفكار أعيدت كتابتها دون نسخ شفرة: noise blanker لـ SDR بروح Linrad (Leif Asbrink, SM5BSZ)؛ جمع النبضات الضعيفة FSK441 من FSK441-PLUS (GW4WND, MIT)؛ قواعد الإرسال إلى Club Log من Club Log Universal Listener (IK2JUB, MIT).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Libraries, data and services</source>
+        <translation>المكتبات والبيانات والخدمات</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Qt &amp;mdash; The Qt Company, LGPLv3; Hamlib &amp;mdash; The Hamlib Group, LGPL 2.1 or later; FFTW &amp;mdash; M. Frigo and S. G. Johnson, GPLv2 or later; Boost &amp;mdash; Boost Software License 1.0; QCustomPlot &amp;mdash; Emanuel Eichhammer, GPLv3; QDarkStyleSheet &amp;mdash; Colin Duquesnoy, MIT (images CC BY 4.0); Inter fonts &amp;mdash; The Inter Project Authors (Rasmus Andersson), SIL Open Font License 1.1; Qt translations (qtbase), LGPLv3.</source>
+        <translation>Qt &amp;mdash; The Qt Company, LGPLv3؛ Hamlib &amp;mdash; The Hamlib Group, LGPL 2.1 أو أحدث؛ FFTW &amp;mdash; M. Frigo وS. G. Johnson, GPLv2 أو أحدث؛ Boost &amp;mdash; Boost Software License 1.0؛ QCustomPlot &amp;mdash; Emanuel Eichhammer, GPLv3؛ QDarkStyleSheet &amp;mdash; Colin Duquesnoy, MIT (الصور CC BY 4.0)؛ خطوط Inter &amp;mdash; The Inter Project Authors (Rasmus Andersson), SIL Open Font License 1.1؛ ترجمات Qt (qtbase)، LGPLv3.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>SDR: SDRplay, IC-7610, TCI I/Q and ExtIO (32 or 64-bit DLLs) controlled by NBMODES-IC8TEM; the other SDRs through SDRangel (F4EXB, GPLv3), a separate program not included. SDRplay API, FTDI D3XX driver and ExtIO DLLs are not included: they are installed from their makers.</source>
+        <translation>SDR: يتحكم NBMODES-IC8TEM في SDRplay وIC-7610 وTCI I/Q وExtIO (مكتبات DLL بـ 32 أو 64 بت)؛ أما أجهزة SDR الأخرى فعبر SDRangel (F4EXB, GPLv3)، وهو برنامج منفصل غير مرفق. لا تُرفق SDRplay API ولا برنامج تشغيل FTDI D3XX ولا ملفات ExtIO DLL: تُثبَّت من مصنّعيها.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Data: cty.dat &amp;mdash; AD1C; CALL3.TXT &amp;mdash; WSJT-X Improved (DG2YCB), W7GJ, JTDX; ALLCALL7.TXT and state_data.bin &amp;mdash; JTDX; grid locators &amp;mdash; G7VRD; LoTW users &amp;mdash; ARRL.</source>
+        <translation>البيانات: cty.dat &amp;mdash; AD1C؛ CALL3.TXT &amp;mdash; WSJT-X Improved (DG2YCB)، W7GJ، JTDX؛ ALLCALL7.TXT وstate_data.bin &amp;mdash; JTDX؛ المربعات &amp;mdash; G7VRD؛ مستخدمو LoTW &amp;mdash; ARRL.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.</source>
+        <translation>خدمات عبر الإنترنت (تُستخدم ولا تُرفق): PSKReporter (N1DQ)، Club Log، QRZ.com، HamQTH، DX Summit، مجموعة DM4X وغيرها من مجموعات DX cluster، دردشة ON4KST، LoTW (ARRL)، eQSL، بيانات الطائرات من airplanes.live وOpenSky.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Work of IC8TEM</source>
+        <translation>عمل IC8TEM</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Everything else is by IC8TEM (code written with the help of Claude, Anthropic): among others Multi Answer with simultaneous slots, late phase, W&amp;amp;P+ Hunt, views and layouts, filters, TCI, themes, SDR reception, FT8 Activity, automatic Hound, call arming. In the source, IC8TEM&apos;s parts are marked NBMODES-IC8TEM or IC8TEM; the file-by-file list is in docs/PROVENIENZA.md.</source>
+        <translation>كل ما عدا ذلك من IC8TEM (شفرة كُتبت بمساعدة Claude من Anthropic): ومنها Multi Answer بخانات متزامنة، والمرحلة المتأخرة، وصيد W&amp;amp;P+، وطرق العرض والتخطيطات، والمرشحات، وTCI، والسمات، واستقبال SDR، وFT8 Activity، وHound التلقائي، وتجهيز النداء. في الشفرة المصدرية تُعلَّم أجزاء IC8TEM بـ NBMODES-IC8TEM أو IC8TEM؛ وقائمة الملفات واحدًا واحدًا في docs/PROVENIENZA.md.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Thanks to the beta testers</source>
+        <translation>شكرًا لمختبري النسخة التجريبية</translation>
+    </message>
+    <message>
+        <source>Special thanks to:</source>
+        <translation>شكر خاص إلى:</translation>
+    </message>
+    <message>
+        <source>Testers:</source>
+        <translation>المختبرون:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>Ideas for QO-100 (RX frequency in the log, TX frequency in the Log QSO window):</source>
+        <translation>أفكار لـ QO-100 (تردد RX في السجل، وتردد TX في نافذة تسجيل QSO):</translation>
+    </message>
+    <message>
+        <source>W&amp;amp;P+ Hunt: ideas also from</source>
+        <translation>صيد W&amp;amp;P+: أفكار أيضًا من</translation>
+    </message>
+    <message>
+        <source>Multi Answer with simultaneous slots: the same idea as</source>
+        <translation>Multi Answer بخانات متزامنة: نفس فكرة</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>and to all the radio amateurs who try the test versions and send their logs.</source>
+        <translation>وإلى كل هواة اللاسلكي الذين يجربون النسخ التجريبية ويرسلون سجلاتهم.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>NBMODES-IC8TEM and WSJT-X are distributed under the</source>
+        <translation>يُوزَّع NBMODES-IC8TEM وWSJT-X بموجب</translation>
+    </message>
+    <message>
+        <location filename="../widgets/about.cpp"/>
+        <source>GNU General Public License version 3 (GPL)</source>
+        <translation>رخصة GNU العامة الإصدار 3 (GPL)</translation>
+    </message>
 </context>
 <context>
     <name>CPlotter</name>
@@ -922,6 +1157,22 @@
     <message>
         <source>Filter logbook starting from date/time (YYYYMMDDHHMMSS)</source>
         <translation>تصفية دفتر السجل بدءاً من التاريخ/الوقت (YYYYMMDDHHMMSS)</translation>
+    </message>
+    <message>
+        <source>native CAT</source>
+        <translation>CAT أصلي</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
+        <translation>تسري التغييرات بعد إعادة تشغيل WSJT-X. مشتركة بين تهيئات المحطة في هذه النسخة.</translation>
+    </message>
+    <message>
+        <source>Worked before counts only the contacts made with My Call (ADIF STATION_CALLSIGN or OPERATOR); contacts without these fields still count</source>
+        <translation>تحتسب «سبق العمل معه» فقط الاتصالات التي أُجريت بـ My Call (ADIF STATION_CALLSIGN أو OPERATOR)؛ والاتصالات التي لا تحوي هذين الحقلين تبقى محتسبة</translation>
+    </message>
+    <message>
+        <source>Calls whose last LoTW upload is older than this date are not counted as LoTW users (the days field is ignored)</source>
+        <translation>النداءات التي آخر رفع لها إلى LoTW أقدم من هذا التاريخ لا تُحتسب من مستخدمي LoTW (يُهمل حقل الأيام)</translation>
     </message>
 </context>
 <context>
@@ -2373,6 +2624,788 @@ Reverted Hamlib will be used after restart</source>
         <source>FSK441: 2nd decoder (N)</source>
         <translation>FSK441: مفكك الترميز الثاني (N)</translation>
     </message>
+    <message>
+        <source>closing the previous connection</source>
+        <translation>إغلاق الاتصال السابق</translation>
+    </message>
+    <message>
+        <source>opening the port</source>
+        <translation>فتح المنفذ</translation>
+    </message>
+    <message>
+        <source>connecting to the program or network</source>
+        <translation>الاتصال بالبرنامج أو الشبكة</translation>
+    </message>
+    <message>
+        <source>waiting for the answer</source>
+        <translation>انتظار الرد</translation>
+    </message>
+    <message>
+        <source>reading the VFOs</source>
+        <translation>قراءة VFO</translation>
+    </message>
+    <message>
+        <source>checking the frequency step</source>
+        <translation>التحقق من خطوة التردد</translation>
+    </message>
+    <message>
+        <source>starting the audio</source>
+        <translation>بدء الصوت</translation>
+    </message>
+    <message>
+        <source>reading the radio</source>
+        <translation>قراءة الراديو</translation>
+    </message>
+    <message>
+        <source>Connecting to the radio: %1 (%2 s)</source>
+        <translation>الاتصال بالراديو: %1 (%2 s)</translation>
+    </message>
+    <message>
+        <source>Radio connected in %1 s (longest step: %2, %3 s)</source>
+        <translation>اتصل الراديو خلال %1 s (أطول خطوة: %2، %3 s)</translation>
+    </message>
+    <message>
+        <source>Switching off the radio at closing is not enabled.</source>
+        <translation>إيقاف الراديو عند الإغلاق غير مفعّل.</translation>
+    </message>
+    <message>
+        <source>The CAT is not connected.</source>
+        <translation>CAT غير متصل.</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting or TX is enabled: stop the TX first.</source>
+        <translation>NBMODES يرسل أو TX مفعّل: أوقف TX أولًا.</translation>
+    </message>
+    <message>
+        <source>NBMODES shares the radio with other programs (Rigctl or TCI server).</source>
+        <translation>يشارك NBMODES الراديو مع برامج أخرى (خادم Rigctl أو TCI).</translation>
+    </message>
+    <message>
+        <source>This radio or CAT connection cannot be switched off from NBMODES.</source>
+        <translation>لا يمكن إيقاف هذا الراديو أو اتصال CAT هذا من NBMODES.</translation>
+    </message>
+    <message>
+        <source>Switch off the radio when NBMODES closes?</source>
+        <translation>إيقاف الراديو عند إغلاق NBMODES؟</translation>
+    </message>
+    <message>
+        <source>When you confirm the exit from NBMODES, it will switch off the radio via CAT.
+
+Never during a transmission, after a CAT error or a crash, or while NBMODES shares the radio (Rigctl or TCI server). Do not use it if other programs reach the radio through a virtual COM port or a network bridge (ser2net). Some radios cannot be switched on again via CAT: check yours before relying on it.</source>
+        <translation>عندما تؤكد الخروج من NBMODES سيوقف الراديو عبر CAT.
+
+أبدًا أثناء الإرسال، أو بعد خطأ CAT أو انهيار، أو بينما يشارك NBMODES الراديو (خادم Rigctl أو TCI). لا تستخدمه إذا كانت برامج أخرى تصل إلى الراديو عبر منفذ COM افتراضي أو جسر شبكي (ser2net). بعض أجهزة الراديو لا يمكن تشغيلها مجددًا عبر CAT: تحقق من جهازك قبل الاعتماد على ذلك.</translation>
+    </message>
+    <message>
+        <source>Modes not yet tested on the air</source>
+        <translation>أنماط لم تُختبر على الهواء بعد</translation>
+    </message>
+    <message>
+        <source>Not yet tested on the air with NBMODES: off by default. Ticked = the mode can be chosen (experimental). Reports to ic8tem@gmail.com are welcome.</source>
+        <translation>لم يُختبر على الهواء مع NBMODES بعد: معطّل افتراضيًا. عند التأشير = يمكن اختيار النمط (تجريبي). نرحب بالتقارير على ic8tem@gmail.com.</translation>
+    </message>
+    <message>
+        <source>Enable Q65 (experimental)</source>
+        <translation>تفعيل Q65 (تجريبي)</translation>
+    </message>
+    <message>
+        <source>Enable JT65 (experimental)</source>
+        <translation>تفعيل JT65 (تجريبي)</translation>
+    </message>
+    <message>
+        <source>Enable JTTY (experimental)</source>
+        <translation>تفعيل JTTY (تجريبي)</translation>
+    </message>
+    <message>
+        <source>Use DAX</source>
+        <translation>استخدام DAX</translation>
+    </message>
+    <message>
+        <source>Engine: %1</source>
+        <translation>المحرك: %1</translation>
+    </message>
+    <message>
+        <source>Changes take effect after restarting WSJT-X. Shared across station configurations in this instance.</source>
+        <translation>تسري التغييرات بعد إعادة تشغيل WSJT-X. مشتركة بين تهيئات المحطة في هذه النسخة.</translation>
+    </message>
+    <message>
+        <source>Radio already in use</source>
+        <translation>الراديو قيد الاستخدام</translation>
+    </message>
+    <message>
+        <source>Another NBMODES is controlling this radio: the CAT test is not possible from this copy, which only receives the audio. To control the radio from here, close the other NBMODES and restart this one, or choose another radio or port.</source>
+        <translation>هناك NBMODES آخر يتحكم في هذا الراديو: اختبار CAT غير ممكن من هذه النسخة التي تستقبل الصوت فقط. للتحكم في الراديو من هنا، أغلق NBMODES الآخر وأعد تشغيل هذا، أو اختر راديو أو منفذًا آخر.</translation>
+    </message>
+    <message>
+        <source>The radio has not given its frequency yet: wait for Test CAT to turn green, or choose a band in the main window, then press Test PTT again.</source>
+        <translation>لم يعطِ الراديو تردده بعد: انتظر حتى يصير «اختبار CAT» أخضر، أو اختر نطاقًا في النافذة الرئيسية، ثم اضغط «اختبار PTT» مجددًا.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3865"/>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Second FSK441 decoder (N), optional</source>
+        <translation>مفكك FSK441 ثانٍ (N)، اختياري</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>مفكك FSK441 ثانٍ (N)، اختياري، معطّل افتراضيًا. يعمل بعد MSHV على الصوت نفسه ويبحث عن النبضات على النغمات الأربع فقط، مع ضوضاء أهدأ ثانية في الفترة؛ وتُهمل الطقطقات عريضة النطاق. CPU: نحو 20 ms لكل فترة 30 s على حاسوب حديث، وأضعاف ذلك على القديم. الأسطر التي يجدها وحده تُعلَّم (N): تُعرض وتُسجَّل لكنها لا تقدّم التسلسل التلقائي ولا تُعد DX مسموعًا.</translation>
+    </message>
+    <message>
+        <source>Halt Tx when SWR stays above</source>
+        <translation>إيقاف TX عندما يبقى SWR فوق</translation>
+    </message>
+    <message>
+        <source>Needs «Read and display PWR and SWR» (Hamlib) or a TCI radio. During a transmission, if the SWR stays above the threshold for the given seconds, NBMODES stops the TX, shows a warning and writes the reason in the verbose log. Off on bands with a transverter. Off by default.</source>
+        <translation>يتطلب «قراءة وعرض PWR وSWR» (Hamlib) أو راديو TCI. أثناء الإرسال، إذا بقي SWR فوق العتبة للثواني المحددة، يوقف NBMODES الإرسال TX ويعرض تحذيرًا ويكتب السبب في السجل المفصل. معطّل على النطاقات مع transverter. معطّل افتراضيًا.</translation>
+    </message>
+    <message>
+        <source>SWR threshold (the same value as Tools › TX power and SWR › Stop TX above SWR)</source>
+        <translation>عتبة SWR (القيمة نفسها في الأدوات › قدرة TX وSWR › إيقاف TX فوق SWR)</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>2 readings</source>
+        <translation>قراءتان</translation>
+    </message>
+    <message>
+        <source>How long the SWR must stay above the threshold (0 = two high readings in a row, as before)</source>
+        <translation>كم يجب أن يبقى SWR فوق العتبة (0 = قراءتان عاليتان متتاليتان كما كان)</translation>
+    </message>
+    <message>
+        <source>for</source>
+        <translation>لمدة</translation>
+    </message>
+    <message>
+        <source> ms</source>
+        <translation> ms</translation>
+    </message>
+    <message>
+        <source>SDR default</source>
+        <translation>افتراضي SDR</translation>
+    </message>
+    <message>
+        <source>TCI TX audio buffering time sent to the SDR program (tx_stream_audio_buffering). 0 = do not send it, the SDR program keeps its own value. Do not use it to correct the RX delay: the DT of your TX signal would get wrong.</source>
+        <translation>مدة تخزين صوت TCI TX المؤقت المرسلة إلى برنامج SDR (tx_stream_audio_buffering). 0 = لا ترسلها، ويحتفظ برنامج SDR بقيمته. لا تستخدمه لتصحيح تأخير RX: سيصير DT لإشارة TX خاطئًا.</translation>
+    </message>
+    <message>
+        <source>TX audio buffer:</source>
+        <translation>مخزن صوت TX المؤقت:</translation>
+    </message>
+    <message>
+        <source>FT8/FT4/FT2 auto-sequence: stop transmitting (Enable TX off, the DX call stays) when the station you are calling has not been decoded at all, not even towards other stations, for this many receive periods in a row (0 = never). Different from &quot;Repeats without answer&quot;: this one notices a DX that faded out or went QRT.</source>
+        <translation>التسلسل التلقائي FT8/FT4/FT2: أوقف الإرسال (تفعيل TX مطفأ، ويبقى DX call) عندما لا تُفك إطلاقًا ترميز المحطة التي تناديها، ولا حتى نحو محطات أخرى، خلال هذا العدد من فترات الاستقبال المتتالية (0 = أبدًا). يختلف عن «التكرار دون رد»: هذا يلاحظ DX الذي خفت أو أعلن QRT.</translation>
+    </message>
+    <message>
+        <source>Stop TX if the DX is not decoded for:</source>
+        <translation>إيقاف TX إذا لم يُفك DX خلال:</translation>
+    </message>
+    <message>
+        <source>then wait for the DX and call again when decoded</source>
+        <translation>ثم انتظر DX وناده مجددًا عند فك ترميزه</translation>
+    </message>
+    <message>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>عند التأشير: إذا لم يُفك DX خلال الفترات أعلاه يتوقف Tx كالمعتاد ثم ينتظر NBMODES ذلك DX (كالنقر الأيمن على «تفعيل TX»، إطار برتقالي): وحالما يُفك مجددًا يُنادى من جديد لمدة أقصاها Tx watchdog، ثم ينتظر NBMODES مجددًا، 3 مرات كحد أقصى. ينهي الانتظارَ تسجيلُ QSO أو «إيقاف TX» أو نقر أيمن على «تفعيل TX» أو نداء محطة أخرى أو CQ. دون تأشير (افتراضي): يتوقف Tx فقط.</translation>
+    </message>
+    <message>
+        <source>Allow TX on the same frequency as the DX</source>
+        <translation>السماح بـ TX على نفس تردد DX</translation>
+    </message>
+    <message>
+        <source>FT8/FT4: when you call the DX on his own frequency and he answers another station, Tx is not stopped (default). Not ticked: Tx stops, as in WSJT-X and JTDX, so as not to cover that QSO. Fox/Hound, contests, Hunt and Multi Answer keep the stop.</source>
+        <translation>FT8/FT4: عندما تنادي DX على تردده ويرد على محطة أخرى لا يتوقف Tx (افتراضي). دون تأشير: يتوقف Tx كما في WSJT-X وJTDX، حتى لا يغطي ذلك QSO. يبقى الإيقاف في Fox/Hound والمسابقات والصيد وMulti Answer.</translation>
+    </message>
+    <message>
+        <source>Pause while the DX works another station</source>
+        <translation>توقف مؤقت أثناء عمل DX مع محطة أخرى</translation>
+    </message>
+    <message>
+        <source>While you call the DX (Tx1/Tx2) and he is working another station, NBMODES does not transmit (Enable TX stays on) and resumes by itself when that QSO ends (RR73/73/CQ), or after 4 periods without hearing it.</source>
+        <translation>بينما تنادي DX (Tx1/Tx2) وهو يعمل مع محطة أخرى، لا يرسل NBMODES (يبقى «تفعيل TX» مفعّلًا) ويستأنف من تلقاء نفسه عند انتهاء ذلك QSO (RR73/73/CQ)، أو بعد 4 فترات دون سماعه.</translation>
+    </message>
+    <message>
+        <source>Directed CQ only if for me</source>
+        <translation>CQ الموجّه فقط إن كان لي</translation>
+    </message>
+    <message>
+        <source>Automatic answers to CQ (Wait and Pounce, CQ: First/Max Dist...) skip directed CQs that are not for you: another continent (CQ NA from Europe), CQ DX from your own continent, CQ with a frequency (CQ 145). A double click is always free.</source>
+        <translation>الردود التلقائية على CQ (Wait and Pounce، CQ: First/Max Dist...) تتخطى CQ الموجّه الذي ليس لك: قارة أخرى (CQ NA من أوروبا)، CQ DX من قارتك، CQ بتردد (CQ 145). النقر المزدوج حر دائمًا.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="3999"/>
+        <source>Extras</source>
+        <translation>إضافات</translation>
+    </message>
+    <message>
+        <source>Audio at 12 kHz</source>
+        <translation>صوت بتردد 12 kHz</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ask the SDR program for TCI audio at 12000 Hz instead of 48000 Hz: four times less data and no down-sampling filter, useful on slow PCs. If the SDR program does not accept it, NBMODES keeps working at 48000 Hz. Applies the next time the TCI audio starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;اطلب من برنامج SDR صوت TCI بـ 12000 Hz بدل 48000 Hz: بيانات أقل بأربع مرات ودون مرشح خفض العينات، مفيد على الحواسيب البطيئة. إن لم يقبله برنامج SDR يواصل NBMODES العمل بـ 48000 Hz. يسري في المرة القادمة التي يبدأ فيها صوت TCI.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>خادم TCI للبرامج الأخرى</translation>
+    </message>
+    <message>
+        <source>Programs that speak TCI (loggers, panels, skimmers) connect here: they receive the RX audio and the CAT state (frequency, mode, split, TX) and, if allowed, set the frequency. Transmission and mode stay with NBMODES. Turn the server on here or in Tools.</source>
+        <translation>البرامج التي تتحدث TCI (برامج السجل، اللوحات، skimmers) تتصل هنا: تستقبل صوت RX وحالة CAT (التردد والنمط وsplit وTX)، وتضبط التردد إن سُمح لها. ويبقى الإرسال والنمط لدى NBMODES. شغّل الخادم هنا أو من الأدوات.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Lower Vol TX when the radio&apos;s ALC works</source>
+        <translation>خفض Vol TX عندما يعمل ALC في الراديو</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>If the radio reports the ALC (CAT or TCI) and it works during TX, NBMODES lowers Vol TX by itself: cleaner signal. Same choice as Tools › TX power and SWR.</source>
+        <translation>إذا أبلغ الراديو عن ALC (CAT أو TCI) وكان يعمل أثناء TX، يخفض NBMODES Vol TX من تلقاء نفسه: إشارة أنقى. الخيار نفسه في الأدوات › قدرة TX وSWR.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Warn if ALC stays over half scale</source>
+        <translation>تحذير إذا بقي ALC فوق نصف المقياس</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
+        <translation>أثناء TX، إذا بقي ALC في الراديو فوق 50% لمدة 3 ثوانٍ يحذّر شريط الحالة مرة لكل إرسال: اخفض Vol TX (الأنماط الرقمية لا ينبغي أن تستخدم ALC). يتطلب القدرة وSWR من CAT</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Warn if power drops under half</source>
+        <translation>تحذير إذا انخفضت القدرة إلى أقل من النصف</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
+        <translation>أثناء TX، إذا بقيت القدرة المقروءة من الراديو أقل من نصف الإرسال السابق على هذا النطاق لمدة 3 ثوانٍ يحذّر شريط الحالة مرة: تحقق من الهوائي والمضخم والكابلات</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>TX limits per band</source>
+        <translation>حدود TX لكل نطاق</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>NBMODES warns before transmitting outside these limits. Default: the whole band (ADIF). Narrow them to your licence; «Band default» goes back to the whole band.</source>
+        <translation>يحذّر NBMODES قبل الإرسال خارج هذه الحدود. الافتراضي: النطاق كاملًا (ADIF). ضيّقها حسب ترخيصك؛ «افتراضي النطاق» يعيد النطاق كاملًا.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Band default</source>
+        <translation>افتراضي النطاق</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Band:</source>
+        <translation>النطاق:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>from</source>
+        <translation>من</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>to</source>
+        <translation>إلى</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>FSK441 and JT6M: CW ID with the 73, even with «CW ID after 73» off</source>
+        <translation>FSK441 وJT6M: CW ID مع 73 حتى لو كان «CW ID بعد 73» مطفأ</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>In FSK441 and JT6M the 73 message carries your call in CW in the last seconds of the period. On by default; off = only if «CW ID after 73» is ticked</source>
+        <translation>في FSK441 وJT6M تحمل رسالة 73 نداءك بـ CW في الثواني الأخيرة من الفترة. مفعّل افتراضيًا؛ مطفأ = فقط إذا كان «CW ID بعد 73» مؤشرًا</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>RX frequency follows the DX if it moves (FT8, FT4, Q65)</source>
+        <translation>تردد RX يتبع DX إذا تحرك (FT8, FT4, Q65)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>If the station in DX Call transmits far from the RX frequency, the RX frequency moves to it and its line goes to the right window. The TX frequency does not change</source>
+        <translation>إذا أرسلت المحطة في DX Call بعيدًا عن تردد RX ينتقل تردد RX إليها وينتقل سطرها إلى النافذة اليمنى. لا يتغير تردد TX</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>FSK441 random: QSY between 144.360 and 144.370</source>
+        <translation>FSK441 عشوائي: QSY بين 144.360 و144.370</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Entering FSK441 from MSK144 on 144.360 the radio goes to 144.370, and back to 144.360 when you return to MSK144. A different frequency (a sked) is never touched</source>
+        <translation>عند الدخول إلى FSK441 من MSK144 على 144.360 ينتقل الراديو إلى 144.370، ويعود إلى 144.360 عند العودة إلى MSK144. لا يُمس أبدًا تردد مختلف (sked)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Block TX if another instance is transmitting</source>
+        <translation>منع TX إذا كانت نسخة أخرى ترسل</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Same choice as Tools › Lock TX between instances</source>
+        <translation>لنسختين أو أكثر من NBMODES (تُشغَّل بـ --rig-name) تتشارك هوائيًا أو مضخمًا أو نطاقًا: لا تبدأ نسخة الإرسال أبدًا بينما ترسل نسخة أخرى من مجموعة القفل نفسها. الخيار نفسه في الأدوات › قفل TX بين النسخ</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Only the instances with the same group block each other (capitals and spaces at the ends do not count)</source>
+        <translation>لا تمنع بعضها إلا النسخ ذات المجموعة نفسها (الأحرف الكبيرة والمسافات في الأطراف لا تُحتسب)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Lock group:</source>
+        <translation>مجموعة القفل:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Send 73 after RR73</source>
+        <translation>إرسال 73 بعد RR73</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>FT8/FT4/FT2 auto-sequence: after your RR73 send also a 73 (as WSJT-X). Off: the QSO ends with RR73. Same choice as Accessories › FT8/FT4 in the menu</source>
+        <translation>التسلسل التلقائي FT8/FT4/FT2: بعد RR73 أرسل أيضًا 73 (مثل WSJT-X). مطفأ: ينتهي QSO بـ RR73. الخيار نفسه في الملحقات › FT8/FT4 في القائمة</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>End of the QSO (FT8, FT4, FT2)</source>
+        <translation>نهاية QSO (FT8, FT4, FT2)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>TCI server on</source>
+        <translation>خادم TCI يعمل</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>The same switch as Tools › Servers for other programs. If the port is busy the server stays off and the main window says so</source>
+        <translation>المفتاح نفسه في الأدوات › خوادم للبرامج الأخرى. إذا كان المنفذ مشغولًا يبقى الخادم مطفأً وتُعلمك النافذة الرئيسية</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Other servers for other programs</source>
+        <translation>خوادم أخرى للبرامج الأخرى</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>rigctld server (Hamlib NET rigctl), port</source>
+        <translation>خادم rigctld (Hamlib NET rigctl)، المنفذ</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Loggers and other programs use Hamlib model 2 (NET rigctl) on 127.0.0.1: they read and set NBMODES&apos; frequency without opening the radio&apos;s CAT port. PTT stays with NBMODES.</source>
+        <translation>تستخدم برامج السجل وغيرها نموذج Hamlib رقم 2 (NET rigctl) على 127.0.0.1: تقرأ تردد NBMODES وتضبطه دون فتح منفذ CAT للراديو. يبقى PTT لدى NBMODES.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>A new port takes effect at the next start of NBMODES</source>
+        <translation>يسري المنفذ الجديد عند التشغيل التالي لـ NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>(new port: at the next start)</source>
+        <translation>(منفذ جديد: عند التشغيل التالي)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>DX cluster server (telnet), port</source>
+        <translation>خادم DX cluster (telnet)، المنفذ</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Telnet DX cluster server: «DX de» spots of the stations decoded here and by the radio, for N1MM+, DXLog, Log4OM… (connect the logger to 127.0.0.1 and this port). The same station on the same band is spotted at most every 5 minutes</source>
+        <translation>خادم DX cluster عبر telnet: spots بصيغة «DX de» للمحطات المفكوكة هنا ومن الراديو، لـ N1MM+ وDXLog وLog4OM… (صِل برنامج السجل بـ 127.0.0.1 وهذا المنفذ). تُنشر المحطة نفسها على النطاق نفسه كل 5 دقائق على الأكثر</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>also from the network</source>
+        <translation>من الشبكة أيضًا</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Also other computers of the local network can connect (Windows may ask to allow it in the firewall)</source>
+        <translation>يمكن أيضًا لحواسيب أخرى في الشبكة المحلية الاتصال (قد يطلب Windows السماح بذلك في الجدار الناري)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Warn when calling a station already worked (band and mode)</source>
+        <translation>تحذير عند نداء محطة سبق العمل معها (النطاق والنمط)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual</source>
+        <translation>بعد النقر المزدوج على فك ترميز، يذكر شريط الحالة إن كان النداء موجودًا في السجل على هذا النطاق والنمط. تحذير فقط: يستمر النداء كالمعتاد</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>نسخة يومية من السجل (آخر 14 يومًا)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)</source>
+        <translation>كل يوم، ثم كل ساعة، يُنسخ سجل ADIF وwsjtx.log إلى المجلد log-copies (مجلد لكل يوم، وتُحفظ آخر 14)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Log upload (QRZ, Club Log)</source>
+        <translation>رفع السجل (QRZ, Club Log)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Upload each QSO to QRZ Logbook</source>
+        <translation>رفع كل QSO إلى QRZ Logbook</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>As soon as you save a QSO it is sent to QRZ.com. Needs the key of your Logbook: the first time NBMODES asks for it and keeps it in the system keychain</source>
+        <translation>حالما تحفظ QSO يُرسل إلى QRZ.com. يتطلب مفتاح Logbook الخاص بك: يطلبه NBMODES في المرة الأولى ويحفظه في حافظة مفاتيح النظام</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Upload each QSO to Club Log</source>
+        <translation>رفع كل QSO إلى Club Log</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>As soon as you save a QSO it is sent to Club Log. Needs your Club Log login: the first time NBMODES asks for it and keeps it in the system keychain</source>
+        <translation>حالما تحفظ QSO يُرسل إلى Club Log. يتطلب تسجيل دخولك إلى Club Log: يطلبه NBMODES في المرة الأولى ويحفظه في حافظة مفاتيح النظام</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>TQSL and daily downloads</source>
+        <translation>TQSL والتنزيلات اليومية</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>found by itself</source>
+        <translation>يُعثر عليه تلقائيًا</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>tqsl.exe used to send the log to LoTW. Empty: NBMODES looks for it by itself</source>
+        <translation>tqsl.exe المستخدم لإرسال السجل إلى LoTW. فارغ: يبحث عنه NBMODES بنفسه</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Where is TQSL (TrustedQSL)?</source>
+        <translation>أين TQSL (TrustedQSL)؟</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>TQSL program:</source>
+        <translation>برنامج TQSL:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>TQSL station location:</source>
+        <translation>موقع المحطة في TQSL:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>asked at the first upload</source>
+        <translation>يُسأل عند أول رفع</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Name of the Station Location in TQSL used to sign the QSOs sent to LoTW</source>
+        <translation>اسم Station Location في TQSL المستخدم لتوقيع QSO المرسلة إلى LoTW</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Update CALL3.TXT and LoTW every day</source>
+        <translation>تحديث CALL3.TXT وLoTW كل يوم</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Once a day downloads the locators and the list of LoTW users by itself.</source>
+        <translation>ينزّل مرة في اليوم المربعات وقائمة مستخدمي LoTW تلقائيًا.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Fill in missing locators from G7VRD</source>
+        <translation>إكمال المربعات الناقصة من G7VRD</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>For decoded callsigns that are missing from CALL3.TXT or have only a 4-character locator, asks the public G7VRD API for the 6-character locator (at most 40 per minute, once a day per callsign) and writes it to CALL3.TXT.</source>
+        <translation>للنداءات المفكوكة الغائبة عن CALL3.TXT أو التي لها مربع بأربعة أحرف فقط، يسأل واجهة G7VRD العامة عن المربع بستة أحرف (40 في الدقيقة كحد أقصى، مرة يوميًا لكل نداء) ويكتبه في CALL3.TXT.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Rotator</source>
+        <translation>المدوّر</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Turn the antenna on a double click on a decode</source>
+        <translation>إدارة الهوائي بالنقر المزدوج على فك ترميز</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Double click on a decode: the rotator turns the antenna to the azimuth of the station</source>
+        <translation>النقر المزدوج على فك ترميز: يدير المدوّر الهوائي إلى سمت المحطة</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>PstRotator (UDP)</source>
+        <translation>PstRotator (UDP)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Hamlib rotctld (TCP)</source>
+        <translation>Hamlib rotctld (TCP)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Protocol:</source>
+        <translation>البروتوكول:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Host:</source>
+        <translation>المضيف:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Port:</source>
+        <translation>المنفذ:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Antenna lobe (half width):</source>
+        <translation>فص الهوائي (نصف العرض):</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>After turning, the status bar warns if the station is outside the antenna lobe</source>
+        <translation>بعد الإدارة يحذّر شريط الحالة إن كانت المحطة خارج فص الهوائي</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Meteor scatter: send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>Meteor scatter: أرسل المدوّر إلى HOT A أو HOT B بدل الاتجاه المباشر</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>In MSK144, FSK441, JT6M, JTMS and ISCAT send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>في MSK144 وFSK441 وJT6M وJTMS وISCAT أرسل المدوّر إلى HOT A أو HOT B بدل الاتجاه المباشر</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Hot spot:</source>
+        <translation>Hot spot:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Automatic (best side for sporadic meteors now)</source>
+        <translation>تلقائي (أفضل جانب للشهب المتفرقة الآن)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>HOT A (left of the path)</source>
+        <translation>HOT A (يسار المسار)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>HOT B (right of the path)</source>
+        <translation>HOT B (يمين المسار)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>AMS Bulletin 203 table (as WSJT-X)</source>
+        <translation>جدول AMS Bulletin 203 (مثل WSJT-X)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Geometric: distance from the path line</source>
+        <translation>هندسي: المسافة من خط المسار</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Method:</source>
+        <translation>الطريقة:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source> km</source>
+        <translation> km</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Distance of the hot spots from the middle of the path, at right angles (W8WN: 50–150 km)</source>
+        <translation>مسافة hot spots من منتصف المسار، بزاوية قائمة (W8WN: 50–150 km)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Distance from the path:</source>
+        <translation>المسافة من المسار:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Trail height:</source>
+        <translation>ارتفاع الأثر:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Mean height of the meteor trails (E layer): it changes only the elevation shown, not the azimuth</source>
+        <translation>متوسط ارتفاع آثار الشهب (طبقة E): يغيّر الارتفاع الزاوي المعروض فقط، لا السمت</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Theme:</source>
+        <translation>السمة:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Colours of the whole program. Changes at once, without restart. Same choice as View › Appearance › Theme</source>
+        <translation>ألوان البرنامج كله. تتغير فورًا دون إعادة تشغيل. الخيار نفسه في عرض › المظهر › السمة</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Country prefix beside the name</source>
+        <translation>بادئة البلد بجانب الاسم</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Writes the country prefix before the country name on the decoded lines (IT9 Sicily).</source>
+        <translation>يكتب بادئة البلد قبل اسم البلد في الأسطر المفكوكة (IT9 Sicily).</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Menu tooltips</source>
+        <translation>تلميحات القوائم</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Shows these explanations when the pointer rests on a menu entry.</source>
+        <translation>تعرض هذه الشروح عند استقرار المؤشر على عنصر في القائمة.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Automatic Hound when a Fox is heard</source>
+        <translation>Hound تلقائي عند سماع Fox</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>In normal FT8, when a DXpedition Fox is decoded switch to Hound without changing the radio frequency, and go back to normal FT8 when the QSO with the Fox is over. TX is never enabled automatically.</source>
+        <translation>في FT8 العادي، عند فك ترميز Fox لبعثة DXpedition انتقل إلى Hound دون تغيير تردد الراديو، وعد إلى FT8 العادي عند انتهاء QSO مع Fox. لا يُفعّل TX تلقائيًا أبدًا.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Recognize SuperFox in normal FT8</source>
+        <translation>التعرف على SuperFox في FT8 العادي</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>In normal FT8 also try the SuperFox decoder in the first (even) periods. Uses some more CPU every 30 seconds.</source>
+        <translation>في FT8 العادي جرّب أيضًا مفكك SuperFox في الفترات الأولى (الزوجية). يستهلك مزيدًا من CPU كل 30 ثانية.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>NTP server:</source>
+        <translation>خادم NTP:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Server to compare the PC clock with (right click on the clock offers the same choice)</source>
+        <translation>الخادم الذي تُقارن به ساعة الحاسوب (النقر الأيمن على الساعة يقدم الخيار نفسه)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Correct the clock used by NBMODES automatically</source>
+        <translation>صحّح ساعة NBMODES تلقائيًا</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Corrects the time used by NBMODES by itself: from NTP, or from the DT of the decodes when no NTP server answers. The Windows clock does not change.</source>
+        <translation>يصحّح الوقت الذي يستخدمه NBMODES تلقائيًا: من NTP، أو من DT لفكوك الترميز عندما لا يجيب أي خادم NTP. لا تتغير ساعة Windows.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Waterfall drawing:</source>
+        <translation>رسم الشلال:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Automatic (GPU if suitable)</source>
+        <translation>تلقائي (GPU إن كان مناسبًا)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Always with the GPU</source>
+        <translation>دائمًا بـ GPU</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Always with the CPU</source>
+        <translation>دائمًا بـ CPU</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Who draws the waterfall: graphics card or processor. Change it only if the waterfall stutters.</source>
+        <translation>من يرسم الشلال: بطاقة الرسوم أم المعالج. غيّره فقط إذا تقطع الشلال.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Late phase: MSHV engine</source>
+        <translation>المرحلة المتأخرة: محرك MSHV</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Used only with the late phase on (Decode menu). Off saves CPU on old PCs</source>
+        <translation>يُستخدم فقط عند تفعيل المرحلة المتأخرة (قائمة فك الترميز). الإيقاف يوفر CPU على الحواسيب القديمة</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>JT65: maximum decodes per period:</source>
+        <translation>JT65: أقصى عدد فكوك ترميز لكل فترة:</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
+        <translation>يتوقف JT65 بعد هذا العدد من فكوك الترميز في فترة واحدة (مثل «Max decoded signals» في MSHV): على الحواسيب البطيئة ينهي المفكك عمله في الوقت. الكل = بلا حد</translation>
+    </message>
+    <message>
+        <source>Also use the ADIF of another program (read only)</source>
+        <translation>استخدم أيضًا ADIF من برنامج آخر (للقراءة فقط)</translation>
+    </message>
+    <message>
+        <source>The QSOs of WSJT-X, JTDX, MSHV or of your station log also count as worked before, on every band and mode, following the rules you have chosen. The file is only read: new QSOs go only into the NBMODES log, and the QSOs of this file are never sent to online services.</source>
+        <translation>اتصالات QSO في WSJT-X أو JTDX أو MSHV أو سجل محطتك تُحتسب أيضًا «سبق العمل معها»، على كل نطاق ونمط، وفق القواعد التي اخترتها. يُقرأ الملف فقط: تدخل QSO الجديدة في سجل NBMODES فقط، ولا تُرسل QSO هذا الملف أبدًا إلى خدمات الإنترنت.</translation>
+    </message>
+    <message>
+        <source>ADIF file of the other program</source>
+        <translation>ملف ADIF للبرنامج الآخر</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>اختيار ملف…</translation>
+    </message>
+    <message>
+        <source>This is the NBMODES log: it is already used.</source>
+        <translation>هذا سجل NBMODES: إنه مستخدم بالفعل.</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>AGC off via CAT in MS modes</source>
+        <translation>إيقاف AGC عبر CAT في أنماط MS</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.cpp" line="1"/>
+        <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
+        <translation>عند الدخول إلى MSK144 أو FSK441 أو JT6M أو JTMS أو ISCAT يرسل NBMODES إلى الراديو أمر إيقاف AGC (Hamlib: IC-7300, IC-9700, IC-7610 وأجهزة أخرى تقبله). دون تأشير: يظهر تذكير بدل ذلك ما لم يكن «لا تعرض مجددًا» مؤشرًا. الخيار نفسه في زر «إيقاف AGC عبر CAT» في ذلك التذكير.</translation>
+    </message>
 </context>
 <context>
     <name>DXLabSuiteCommanderTransceiver</name>
@@ -2824,6 +3857,16 @@ Error: %2 - %3</source>
     <message>
         <source>This line is from the profile used before: only the callsign is taken, nothing is transmitted.</source>
         <translation>هذا السطر من الملف الشخصي المستخدم سابقاً: يؤخذ النداء فقط ولا يُبث أي شيء.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/displaytext.cpp" line="645"/>
+        <source>⚠ Doubtful decode: the false-decode check (N2) thinks this line is probably false (signal, time offset, callsign, country or locator do not add up). It is only marked, never removed: check it before answering. If the station is heard again, the check learns it was real.</source>
+        <translation>⚠ فك ترميز مشكوك فيه: فحص الفكوك الخاطئة (N2) يرى أن هذا السطر خاطئ على الأرجح (الإشارة أو إزاحة الوقت أو النداء أو البلد أو المربع لا تتطابق). يُعلَّم فقط ولا يُحذف أبدًا: تحقق منه قبل الرد. إذا سُمعت المحطة مجددًا يتعلم الفحص أنه كان حقيقيًا.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/displaytext.cpp" line="649"/>
+        <source>⚠ Suspect line: in the meteor scatter text modes (no error check) a line with fewer than two callsigns is often noise. It is only marked, never removed: check it before answering.</source>
+        <translation>⚠ سطر مريب: في أنماط النص meteor scatter (دون فحص أخطاء) السطر الذي فيه أقل من نداءين غالبًا ضوضاء. يُعلَّم فقط ولا يُحذف أبدًا: تحقق منه قبل الرد.</translation>
     </message>
 </context>
 <context>
@@ -4543,6 +5586,15 @@ Error: %2 - %3</source>
         <source>setting PTT off</source>
         <translation>إيقاف PTT</translation>
     </message>
+    <message>
+        <location filename="../Transceiver/HamlibTransceiver.cpp" line="1"/>
+        <source>. The radio&apos;s port is held by another program, or by a copy of NBMODES that did not close: unplug the radio&apos;s USB cable for a few seconds (or restart Windows).</source>
+        <translation>. منفذ الراديو محجوز من برنامج آخر، أو من نسخة NBMODES لم تُغلق: افصل كابل USB للراديو بضع ثوانٍ (أو أعد تشغيل Windows).</translation>
+    </message>
+    <message>
+        <source>setting satellite mode</source>
+        <translation>ضبط نمط الأقمار الصناعية</translation>
+    </message>
 </context>
 <context>
     <name>IARURegions</name>
@@ -4733,6 +5785,14 @@ Error: %2 - %3</source>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="283"/>
         <source>Icom LAN: the radio refused to transmit</source>
         <translation>Icom LAN: رفض الراديو الإرسال</translation>
+    </message>
+    <message>
+        <source>Icom LAN: the radio refused the satellite mode</source>
+        <translation>Icom LAN: رفض الراديو نمط الأقمار الصناعية</translation>
+    </message>
+    <message>
+        <source>Icom LAN: split is on at the radio and it refuses to switch it off</source>
+        <translation>Icom LAN: split مفعّل في الراديو ويرفض إيقافه</translation>
     </message>
 </context>
 <context>
@@ -5191,6 +6251,10 @@ Error: %2 - %3</source>
         <source>Unexpected modal window: %1</source>
         <translation>نافذة مشروطة غير متوقعة: %1</translation>
     </message>
+    <message>
+        <source>Timed out after 60 seconds.</source>
+        <translation>انتهت المهلة بعد 60 ثانية.</translation>
+    </message>
 </context>
 <context>
     <name>LiveAudioTestController</name>
@@ -5626,6 +6690,10 @@ Error: %2 - %3</source>
         <source>Unexpected modal window: %1</source>
         <translation>نافذة مشروطة غير متوقعة: %1</translation>
     </message>
+    <message>
+        <source>The window did not notice that JTTY receive audio was arriving.</source>
+        <translation>لم تلاحظ النافذة وصول صوت استقبال JTTY.</translation>
+    </message>
 </context>
 <context>
     <name>LogQSO</name>
@@ -5961,6 +7029,16 @@ Error: %2 - %3</source>
         <location filename="../widgets/logqso.cpp" line="515"/>
         <source>Error: %1</source>
         <translation>خطأ: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/logqso.ui" line="597"/>
+        <source>TX Frequency</source>
+        <translation>تردد TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/logqso.ui" line="607"/>
+        <source>Frequency where you transmitted (MHz): the FREQ field of the log. For satellites it is the uplink. Read only.</source>
+        <translation>التردد الذي أرسلت عليه (MHz): حقل FREQ في السجل. للأقمار الصناعية هو uplink. للقراءة فقط.</translation>
     </message>
 </context>
 <context>
@@ -17570,6 +18648,3728 @@ This cannot be undone.</source>
         <source>Light or full FT8 decoder…</source>
         <translation>مفكك FT8 الخفيف أو الكامل…</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8406"/>
+        <source>The audio also comes from TCI: it will be back by itself.</source>
+        <translation>يأتي الصوت أيضًا من TCI: سيعود من تلقاء نفسه.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="361"/>
+        <source>TX in %1 s</source>
+        <translation>TX بعد %1 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1880"/>
+        <source>The radio is transmitting but NBMODES is not</source>
+        <translation>الراديو يرسل لكن NBMODES لا</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1882"/>
+        <source>MOX left on, or another program? If it goes on, NBMODES stops the transmission after 20 seconds.</source>
+        <translation>بقي MOX مفعّلًا، أم برنامج آخر؟ إن استمر ذلك يوقف NBMODES الإرسال بعد 20 ثانية.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1884"/>
+        <source>NBMODES has sent the stop to the radio.</source>
+        <translation>أرسل NBMODES أمر الإيقاف إلى الراديو.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1885"/>
+        <source>The radio does not obey the stop: put it back to receive by hand.</source>
+        <translation>الراديو لا يطيع الإيقاف: أعده إلى الاستقبال يدويًا.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Transmission not started: the radio is not connected.</source>
+        <translation>لم يبدأ الإرسال: الراديو غير متصل.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Other active alerts: %1</source>
+        <translation>تنبيهات نشطة أخرى: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Transmission not started</source>
+        <translation>لم يبدأ الإرسال</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>the radio is not connected. Check that it is switched on and the settings in Settings › Radio.</source>
+        <translation>الراديو غير متصل. تحقق من أنه مشغّل ومن الإعدادات في الإعدادات › الراديو.</translation>
+    </message>
+    <message>
+        <source>the radio is connected but does not give its frequency: choose the band.</source>
+        <translation>الراديو متصل لكنه لا يعطي تردده: اختر النطاق.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>the radio is not connected</source>
+        <translation>الراديو غير متصل</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>The radio is not answering: this is the last frequency used. Check it before sending.</source>
+        <translation>الراديو لا يرد: هذا آخر تردد استُخدم. تحقق منه قبل الإرسال.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>Duplicate: %1 is already in the log on %2 %3 (%4 min ago). The QSO was logged anyway.</source>
+        <translation>مكرر: %1 موجود في السجل على %2 %3 (قبل %4 دقيقة). سُجل QSO رغم ذلك.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>The radio stays in %1 and does not accept %2: transmission stopped. Check the mode on the radio, then press Enable Tx.</source>
+        <translation>يبقى الراديو على %1 ولا يقبل %2: أوقف الإرسال. تحقق من النمط في الراديو ثم اضغط «تفعيل TX».</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>The radio stays in USB and does not accept DATA: transmission stopped. If your radio has no DATA mode, choose USB in Settings, Radio, then press Enable Tx.</source>
+        <translation>يبقى الراديو على USB ولا يقبل DATA: أوقف الإرسال. إذا لم يكن في جهازك نمط DATA فاختر USB في الإعدادات، الراديو، ثم اضغط «تفعيل TX».</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>The radio was in %1: NBMODES put it back in %2.</source>
+        <translation>كان الراديو على %1: أعاده NBMODES إلى %2.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>radio outside every band</source>
+        <translation>الراديو خارج كل النطاقات</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio is on %1 MHz, outside every amateur band: transmission, Multi Answer and Hunt stopped. Go back to a band and turn them on again.</source>
+        <translation>الراديو على %1 MHz، خارج كل نطاقات الهواة: أوقف الإرسال وMulti Answer والصيد. عد إلى نطاق وشغّلها مجددًا.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>FreqCal outside the amateur bands: transmission stopped. Multi Answer and Hunt stay as they are: choose a band, then press Enable Tx to go on.</source>
+        <translation>FreqCal خارج نطاقات الهواة: أوقف الإرسال. يبقى Multi Answer والصيد كما هما: اختر نطاقًا ثم اضغط «تفعيل TX» للمتابعة.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>The radio was in a mode not suited to digital modes: transmission stopped and the radio put back in its digital mode. Press Enable Tx to go on.</source>
+        <translation>كان الراديو في نمط لا يناسب الأنماط الرقمية: أوقف الإرسال وأعيد الراديو إلى نمطه الرقمي. اضغط «تفعيل TX» للمتابعة.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v497.cpp" line="1"/>
+        <source>NBMODES was using a lot of memory (%1 MB): older lines of the decode panels and the late decoding cache were cleared. Everything keeps working.</source>
+        <translation>كان NBMODES يستخدم ذاكرة كثيرة (%1 MB): مُسحت الأسطر القديمة من لوحات فك الترميز وذاكرة فك الترميز المتأخر. يواصل كل شيء العمل.</translation>
+    </message>
+    <message>
+        <source>Preparing the callsign list…</source>
+        <translation>تحضير قائمة النداءات…</translation>
+    </message>
+    <message>
+        <source>Telnet cluster…</source>
+        <translation>Telnet cluster…</translation>
+    </message>
+    <message>
+        <source>Telnet / commands…</source>
+        <translation>Telnet / الأوامر…</translation>
+    </message>
+    <message>
+        <source>Aircraft data (exchange with the services)…</source>
+        <translation>بيانات الطائرات (التبادل مع الخدمات)…</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori source (.feed file)…</source>
+        <translation>مصدر VHF e Superiori (ملف .feed)…</translation>
+    </message>
+    <message>
+        <source>Radio power</source>
+        <translation>تشغيل الراديو</translation>
+    </message>
+    <message>
+        <source>Switch on the radio</source>
+        <translation>شغّل الراديو</translation>
+    </message>
+    <message>
+        <source>Reconnects the CAT and asks the radio to switch on (Hamlib, native Kenwood/Yaesu CAT, TCI). Many radios lose the USB port when switched off: then it cannot work.</source>
+        <translation>يعيد وصل CAT ويطلب من الراديو أن يعمل (Hamlib، وCAT أصلي Kenwood/Yaesu، وTCI). تفقد أجهزة كثيرة منفذ USB عند إطفائها: حينئذ لا يمكن أن يعمل.</translation>
+    </message>
+    <message>
+        <source>Switch off the radio…</source>
+        <translation>إطفاء الراديو…</translation>
+    </message>
+    <message>
+        <source>Switches off the radio via CAT and closes the CAT. Never during TX or with TX enabled, never while NBMODES shares the radio. Hamlib and native CAT on a serial or USB port.</source>
+        <translation>يطفئ الراديو عبر CAT ويغلق CAT. أبدًا أثناء TX أو مع TX مفعّل، وأبدًا بينما يشارك NBMODES الراديو. Hamlib وCAT الأصلي على منفذ تسلسلي أو USB.</translation>
+    </message>
+    <message>
+        <source>This CAT connection cannot switch on the radio from NBMODES.</source>
+        <translation>لا يمكن لاتصال CAT هذا تشغيل الراديو من NBMODES.</translation>
+    </message>
+    <message>
+        <source>Switching on the radio: the CAT reconnects…</source>
+        <translation>تشغيل الراديو: يعاد وصل CAT…</translation>
+    </message>
+    <message>
+        <source>Switch off the radio now?</source>
+        <translation>إطفاء الراديو الآن؟</translation>
+    </message>
+    <message>
+        <source>The CAT will be closed. To use the radio again: Tools › Radio power › Switch on the radio, or switch it on by hand and press OK in the Settings or the frequency button.</source>
+        <translation>سيُغلق CAT. لاستخدام الراديو مجددًا: الأدوات › تشغيل الراديو › شغّل الراديو، أو شغّله يدويًا واضغط OK في الإعدادات أو زر التردد.</translation>
+    </message>
+    <message>
+        <source>Switch-off command sent to the radio, CAT closed</source>
+        <translation>أُرسل أمر الإطفاء إلى الراديو وأُغلق CAT</translation>
+    </message>
+    <message>
+        <source>The radio is already connected, transmitting or shared with other programs.</source>
+        <translation>الراديو متصل بالفعل أو يرسل أو مشترك مع برامج أخرى.</translation>
+    </message>
+    <message>
+        <source>The CAT could not be reopened</source>
+        <translation>تعذر إعادة فتح CAT</translation>
+    </message>
+    <message>
+        <source>The radio was not switched off</source>
+        <translation>لم يُطفأ الراديو</translation>
+    </message>
+    <message>
+        <source>%1: not yet tested on the air with NBMODES, so it is off for now. Click to read more and enable it anyway (experimental).</source>
+        <translation>%1: لم يُختبر على الهواء مع NBMODES بعد، لذا هو معطّل حاليًا. انقر لقراءة المزيد وتفعيله رغم ذلك (تجريبي).</translation>
+    </message>
+    <message>
+        <source>%1 is not yet tested on the air and is off: you can enable it from the Mode menu or in Settings &gt; General</source>
+        <translation>%1 لم يُختبر على الهواء بعد وهو معطّل: يمكنك تفعيله من قائمة النمط أو في الإعدادات &gt; عام</translation>
+    </message>
+    <message>
+        <source>EME view off: Q65 and JT65 are not yet tested on the air and are off. You can enable them from the Mode menu or in Settings &gt; General.</source>
+        <translation>عرض EME معطّل: لم يُختبر Q65 وJT65 على الهواء بعد وهما معطّلان. يمكنك تفعيلهما من قائمة النمط أو في الإعدادات &gt; عام.</translation>
+    </message>
+    <message>
+        <source>%1 not yet tested on the air</source>
+        <translation>%1 لم يُختبر على الهواء بعد</translation>
+    </message>
+    <message>
+        <source>&lt;p&gt;&lt;b&gt;%1&lt;/b&gt; has not been tested on the air with NBMODES yet, so for now it stays off.&lt;/p&gt;&lt;p&gt;Please be patient: it will be enabled as soon as it has been tested on the air. If you would like to help, try it and send your reports (what works, what does not, the verbose log) to &lt;a href=&quot;mailto:ic8tem@gmail.com&quot;&gt;ic8tem@gmail.com&lt;/a&gt;, and support the project on &lt;a href=&quot;https://ko-fi.com/ic8tem&quot;&gt;Ko-fi&lt;/a&gt;. Thank you!&lt;/p&gt;&lt;p&gt;You can enable it anyway as an experimental mode. It stays enabled; you can switch it off again in Settings &amp;gt; General.&lt;/p&gt;</source>
+        <translation>&lt;p&gt;لم يُختبر &lt;b&gt;%1&lt;/b&gt; على الهواء مع NBMODES بعد، لذا يبقى معطّلًا حاليًا.&lt;/p&gt;&lt;p&gt;يرجى الصبر: سيُفعّل حالما يُختبر على الهواء. إن أردت المساعدة فجرّبه وأرسل تقاريرك (ما يعمل وما لا يعمل والسجل المفصل) إلى &lt;a href=&quot;mailto:ic8tem@gmail.com&quot;&gt;ic8tem@gmail.com&lt;/a&gt;، وادعم المشروع على &lt;a href=&quot;https://ko-fi.com/ic8tem&quot;&gt;Ko-fi&lt;/a&gt;. شكرًا!&lt;/p&gt;&lt;p&gt;يمكنك تفعيله رغم ذلك كنمط تجريبي. يبقى مفعّلًا؛ ويمكنك إيقافه مجددًا في الإعدادات &amp;gt; عام.&lt;/p&gt;</translation>
+    </message>
+    <message>
+        <source>Enable anyway (experimental)</source>
+        <translation>تفعيل رغم ذلك (تجريبي)</translation>
+    </message>
+    <message>
+        <source>%1 is off again (Settings &gt; General): switched to FT8</source>
+        <translation>%1 معطّل مجددًا (الإعدادات &gt; عام): انتقل إلى FT8</translation>
+    </message>
+    <message>
+        <source>%1 is not yet tested on the air and is off: started in %2. You can enable it from the Mode menu or in Settings &gt; General.</source>
+        <translation>%1 لم يُختبر على الهواء بعد وهو معطّل: بدأ البرنامج في %2. يمكنك تفعيله من قائمة النمط أو في الإعدادات &gt; عام.</translation>
+    </message>
+    <message>
+        <source>FSK441: QSY to %1 MHz (%2)</source>
+        <translation>FSK441: QSY إلى %1 MHz (%2)</translation>
+    </message>
+    <message>
+        <source>FSK441 DF ±%1 Hz</source>
+        <translation>FSK441 DF ±%1 Hz</translation>
+    </message>
+    <message>
+        <source>Sked ended after %1 min: Tx disabled</source>
+        <translation>انتهى sked بعد %1 دقيقة: عُطّل Tx</translation>
+    </message>
+    <message>
+        <source>Sked: the Tx period stays %1 until the sked ends (Sked button in the MS display)</source>
+        <translation>Sked: تبقى فترة Tx %1 حتى ينتهي sked (زر Sked في شاشة MS)</translation>
+    </message>
+    <message>
+        <source>%1 ms %2</source>
+        <translation>%1 ms %2</translation>
+    </message>
+    <message>
+        <source>long</source>
+        <translation>طويلة</translation>
+    </message>
+    <message>
+        <source>short</source>
+        <translation>قصيرة</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10986"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MS macros (as MSHV)…</source>
+        <translation>ماكرو MS (مثل MSHV)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Macros</source>
+        <translation>الماكرو</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Macros of the MS modes, as in MSHV (JTMS, FSK441, ISCAT, JT6M, MSKMS)</source>
+        <translation>ماكرو أنماط MS، كما في MSHV (JTMS, FSK441, ISCAT, JT6M, MSKMS)</translation>
+    </message>
+    <message>
+        <source>%H</source>
+        <translation>%H</translation>
+    </message>
+    <message>
+        <source>Contest</source>
+        <translation>مسابقة</translation>
+    </message>
+    <message>
+        <source>Switch to JTTY mode: free typing from the keyboard, as in RTTY</source>
+        <translation>التبديل إلى نمط JTTY: كتابة حرة من لوحة المفاتيح، كما في RTTY</translation>
+    </message>
+    <message>
+        <source>About WSJT-X™</source>
+        <translation>حول WSJT-X™</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="11990"/>
+        <source>Q65 EME (Decode after EME delay): Tx4 stays RRR, RR73 is not used on EME</source>
+        <translation>Q65 EME (فك الترميز بعد تأخير EME): يبقى Tx4 على RRR، ولا يُستخدم RR73 في EME</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_modes.cpp" line="792"/>
+        <source>Q65 EME: RRR and Tx until 73 is received are on. &quot;Disable Tx after sending 73&quot; is on: on EME the 73 may need to be sent more than once</source>
+        <translation>Q65 EME: RRR وTx حتى استقبال 73 مفعّلان. «تعطيل Tx بعد إرسال 73» مفعّل: في EME قد يلزم إرسال 73 أكثر من مرة</translation>
+    </message>
+    <message>
+        <source>Network Error</source>
+        <translation>خطأ في الشبكة</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to CQ</source>
+        <translation>العودة إلى CQ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the CQ frequency</source>
+        <translation>العودة إلى تردد CQ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>%1 MHz, %2, TX %3 Hz / RX %4 Hz</source>
+        <translation>%1 MHz, %2, TX %3 Hz / RX %4 Hz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the frequency where you called CQ: %1</source>
+        <translation>العودة إلى التردد الذي ناديت فيه CQ: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>CQ frequency: %1. Not while transmitting, tuning or with Enable Tx on</source>
+        <translation>تردد CQ: %1. ليس أثناء الإرسال أو الضبط أو مع «تفعيل TX» مفعّل</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>CQ frequency: %1. You called CQ on another band: change band first</source>
+        <translation>تردد CQ: %1. ناديت CQ على نطاق آخر: غيّر النطاق أولًا</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>CQ frequency: %1. You called CQ in another mode: change mode first</source>
+        <translation>تردد CQ: %1. ناديت CQ بنمط آخر: غيّر النمط أولًا</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Already on the CQ frequency: %1</source>
+        <translation>أنت بالفعل على تردد CQ: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the frequency where you called CQ. It is remembered when a CQ is transmitted: none yet</source>
+        <translation>العودة إلى التردد الذي ناديت فيه CQ. يُحفظ عند إرسال CQ: لا يوجد بعد</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
+        <source>Back to the CQ frequency %1 MHz</source>
+        <translation>العودة إلى تردد CQ %1 MHz</translation>
+    </message>
+    <message>
+        <source>Hide partially transmitted messages</source>
+        <translation>إخفاء الرسائل المرسلة جزئيًا</translation>
+    </message>
+    <message>
+        <source>Country prefix beside the name</source>
+        <translation>بادئة البلد بجانب الاسم</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3400"/>
+        <source>Status and receive options cards in a separate window</source>
+        <translation>بطاقتا الحالة وخيارات الاستقبال في نافذة منفصلة</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3400"/>
+        <source>Show the Status, Queues and lists and Receive options cards in a window of their own, which you can move anywhere (also in the compact, MSHV and JTDX views)</source>
+        <translation>عرض بطاقات الحالة والطوابير والقوائم وخيارات الاستقبال في نافذة خاصة يمكنك نقلها إلى أي مكان (أيضًا في العروض compact وMSHV وJTDX)</translation>
+    </message>
+    <message>
+        <source> · F Tol %1 Hz: 100 Hz decodes faster</source>
+        <translation> · F Tol %1 Hz: 100 Hz أسرع في فك الترميز</translation>
+    </message>
+    <message>
+        <source> · Max Drift %1: use 0 unless the signal drifts (aircraft scatter)</source>
+        <translation> · Max Drift %1: استخدم 0 ما لم تنجرف الإشارة (aircraft scatter)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The Mac is short of memory: %1</source>
+        <translation>ذاكرة Mac ناقصة: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The decoder did not start after %1 attempts.</source>
+        <translation>لم يبدأ المفكك بعد %1 محاولات.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp"/>
+        <source>drawn by the CPU: with the GPU the memory kept growing (until the program is closed)</source>
+        <translation>يرسمه CPU: مع GPU ظلت الذاكرة تتزايد (حتى إغلاق البرنامج)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp"/>
+        <source>With the GPU the waterfall kept taking memory (%1 MB more): now drawn by the CPU</source>
+        <translation>مع GPU ظل الشلال يحتجز الذاكرة (%1 MB أكثر): يرسمه الآن CPU</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="0"/>
+        <source>No frequency for the %1 band in %2: add one in File › Settings › Frequencies.</source>
+        <translation>لا يوجد تردد للنطاق %1 في %2: أضف واحدًا في ملف › الإعدادات › الترددات.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>The radio has not confirmed %1 MHz (%2).</source>
+        <translation>لم يؤكد الراديو %1 MHz (%2).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>The radio did not go to %1 MHz (%2): it is still on %3 MHz.</source>
+        <translation>لم ينتقل الراديو إلى %1 MHz (%2): ما زال على %3 MHz.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>%1: MAIN and SUB cannot be on the same band. If %2 is on the SUB receiver, swap MAIN/SUB on the radio (or move SUB to another band) and click again.</source>
+        <translation>%1: لا يمكن أن يكون MAIN وSUB على النطاق نفسه. إذا كان %2 على مستقبل SUB فبدّل MAIN/SUB في الراديو (أو انقل SUB إلى نطاق آخر) وانقر مجددًا.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>%1: 23 cm needs the optional 23 cm unit; MAIN and SUB cannot be on the same band either (swap MAIN/SUB on the radio and click again).</source>
+        <translation>%1: يتطلب 23 cm وحدة 23 cm الاختيارية؛ ولا يمكن أيضًا أن يكون MAIN وSUB على النطاق نفسه (بدّل MAIN/SUB في الراديو وانقر مجددًا).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_band.cpp" line="0"/>
+        <source>Check that the radio has this band and accepts it via CAT.</source>
+        <translation>تحقق من أن للراديو هذا النطاق ويقبله عبر CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="15413"/>
+        <source>Tx not started: the Tx dial %1 MHz is %2 kHz away from the Rx dial %3 MHz (limit %4 kHz). The Tx frequency has been sent again; check Split Operation (Settings › Radio) and VFO B on the rig</source>
+        <translation>لم يبدأ Tx: قرص Tx %1 MHz يبعد %2 kHz عن قرص Rx %3 MHz (الحد %4 kHz). أُرسل تردد Tx مجددًا؛ تحقق من تشغيل Split (الإعدادات › الراديو) ومن VFO B في الجهاز</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="15415"/>
+        <source>Tx not started: the Tx dial %1 MHz is %2 kHz away from the Rx dial %3 MHz (limit %4 kHz). Check Split Operation (Settings › Radio) and VFO B on the rig</source>
+        <translation>لم يبدأ Tx: قرص Tx %1 MHz يبعد %2 kHz عن قرص Rx %3 MHz (الحد %4 kHz). تحقق من تشغيل Split (الإعدادات › الراديو) ومن VFO B في الجهاز</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16127"/>
+        <source>Spot %1 not taken: Tune is on</source>
+        <translation>لم يؤخذ spot %1: «ضبط» يعمل</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16135"/>
+        <source>Spot %1: Enable Tx turned off before the QSY</source>
+        <translation>Spot %1: أُطفئ «تفعيل TX» قبل QSY</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16147"/>
+        <source>Spot %1: Enable Tx turned off; the message on air ends its period, then QSY</source>
+        <translation>Spot %1: أُطفئ «تفعيل TX»؛ تنهي الرسالة المبثوثة فترتها ثم QSY</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10672"/>
+        <source>Tx not started: at %1 s there is no time left in this period; the whole message goes out in the next Tx period</source>
+        <translation>لم يبدأ Tx: عند %1 s لم يبقَ وقت في هذه الفترة؛ تخرج الرسالة كاملة في فترة Tx التالية</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="10712"/>
+        <source>Tx started late, %1 s into the period: this round will hardly be decoded, the whole message goes out in the next Tx period</source>
+        <translation>بدأ Tx متأخرًا، %1 s داخل الفترة: هذه الجولة بالكاد ستُفك، وتخرج الرسالة كاملة في فترة Tx التالية</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="225"/>
+        <source>The station chosen transmits in this same period: Tx stops now, &quot;%1&quot; goes out in the next Tx period</source>
+        <translation>المحطة المختارة ترسل في الفترة نفسها: يتوقف Tx الآن، وتخرج «%1» في فترة Tx التالية</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="209"/>
+        <source>Tx changed on air: now sending &quot;%1&quot;. Too late in this period to be decoded: the whole message goes out in the next Tx period</source>
+        <translation>تغيّر Tx أثناء البث: يُرسل الآن «%1». متأخر جدًا في هذه الفترة ليُفك: تخرج الرسالة كاملة في فترة Tx التالية</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txswitch.cpp" line="212"/>
+        <source>Tx changed on air: now sending &quot;%1&quot;</source>
+        <translation>تغيّر Tx أثناء البث: يُرسل الآن «%1»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="22"/>
+        <source>Transmission stopped: enable it again when the audio is back.</source>
+        <translation>أُوقف الإرسال: فعّله مجددًا عندما يعود الصوت.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>N1MM Logger+ broadcast</source>
+        <translation>بث N1MM Logger+</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>UDP server, for JTAlert, GridTracker and the logging programs</source>
+        <translation>خادم UDP لـ JTAlert وGridTracker وبرامج السجل</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>UDP port already in use</source>
+        <translation>منفذ UDP قيد الاستخدام</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Port %1 (%2) is already used by another NBMODES open on this PC: «%3».
+
+Two copies on the same port mix their data in the program that receives them. NBMODES proposes port %4, which no other NBMODES is using. If you change it, set the same port in the program that receives the data.</source>
+        <translation>المنفذ %1 (%2) يستخدمه بالفعل NBMODES آخر مفتوح على هذا الحاسوب: «%3».
+
+نسختان على المنفذ نفسه تخلطان بياناتهما في البرنامج المستقبل. يقترح NBMODES المنفذ %4 الذي لا يستخدمه أي NBMODES آخر. إن غيّرته فاضبط المنفذ نفسه في البرنامج الذي يستقبل البيانات.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Use port %1</source>
+        <translation>استخدم المنفذ %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Another port...</source>
+        <translation>منفذ آخر...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Keep port %1</source>
+        <translation>أبقِ المنفذ %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>New port for: %1</source>
+        <translation>منفذ جديد لـ: %1</translation>
+    </message>
+    <message>
+        <source>Audio lost: the last %1 s of the period arrived late and were not decoded. Causes: PC too busy, sound card or USB</source>
+        <translation>فُقد الصوت: وصلت آخر %1 s من الفترة متأخرة ولم تُفك. الأسباب: الحاسوب مشغول جدًا أو بطاقة الصوت أو USB</translation>
+    </message>
+    <message>
+        <source>The radio does not answer: is it switched on? Are the cable and the port right? Is another program (Ham Radio Deluxe, Log4OM, N1MM...) using the radio&apos;s port?</source>
+        <translation>الراديو لا يرد: هل هو مشغّل؟ هل الكابل والمنفذ صحيحان؟ هل يستخدم برنامج آخر (Ham Radio Deluxe, Log4OM, N1MM...) منفذ الراديو؟</translation>
+    </message>
+    <message>
+        <source>After the first minute it tries every 30 s.</source>
+        <translation>بعد الدقيقة الأولى يحاول كل 30 s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5418"/>
+        <source>The receive audio comes from the radio&apos;s TCI audio (Settings › Audio, «TCI audio RX»), so «Receive from the SDR» has no effect. To decode the SDR I/Q choose «Enable dual listening», or open Tools › HF wide listening (SDR), or untick «TCI audio RX».</source>
+        <translation>يأتي صوت الاستقبال من صوت TCI للراديو (الإعدادات › الصوت، «TCI audio RX»)، لذا لا أثر لـ «الاستقبال من SDR». لفك ترميز I/Q من SDR اختر «تفعيل الاستماع المزدوج»، أو افتح الأدوات › الاستماع العريض لـ HF (SDR)، أو ألغِ تأشير «TCI audio RX».</translation>
+    </message>
+    <message>
+        <source>Receive audio is silent</source>
+        <translation>صوت الاستقبال صامت</translation>
+    </message>
+    <message>
+        <source>Audio arrives from %1, but it has been silent for %2 s and nothing can be decoded. Check the radio (on, squelch open), the cable, the input (the right one, not muted), and that Vol RX and AGC are not at minimum.</source>
+        <translation>يصل صوت من %1 لكنه صامت منذ %2 s ولا يمكن فك أي شيء. تحقق من الراديو (مشغّل، squelch مفتوح) والكابل والإدخال (الصحيح وغير المكتوم)، وأن Vol RX وAGC ليسا في الحد الأدنى.</translation>
+    </message>
+    <message>
+        <source>Also check the system settings, Privacy › Microphone: programs must be allowed to use it.</source>
+        <translation>تحقق أيضًا من إعدادات النظام، الخصوصية › الميكروفون: يجب السماح للبرامج باستخدامه.</translation>
+    </message>
+    <message>
+        <source>Std msgs</source>
+        <translation>رسائل قياسية</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>A QSO import is already running: wait for it to finish</source>
+        <translation>يوجد استيراد QSO جارٍ: انتظر انتهاءه</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>A QSO is in progress or TX is enabled.
+
+The import runs in the background and does not stop decoding or TX, but on a slow PC it can take a while. Import now?</source>
+        <translation>يوجد QSO جارٍ أو TX مفعّل.
+
+يعمل الاستيراد في الخلفية ولا يوقف فك الترميز أو TX، لكنه على حاسوب بطيء قد يستغرق وقتًا. استيراد الآن؟</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Importing QSOs from %1…</source>
+        <translation>استيراد QSO من %1…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4116"/>
+        <source>Run: macros for calling CQ and working the stations that answer (F1-F8, Shift+F1-F8).</source>
+        <translation>Run: ماكرو لنداء CQ والعمل مع المحطات المجيبة (F1-F8, Shift+F1-F8).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4122"/>
+        <source>Run</source>
+        <translation>Run</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4147"/>
+        <source>Search and Pounce: macros for answering a station that is calling CQ.</source>
+        <translation>Search and Pounce: ماكرو للرد على محطة تنادي CQ.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4153"/>
+        <source>S&amp;&amp;P</source>
+        <translation>S&amp;&amp;P</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4178"/>
+        <source>Chat: macros for an ordinary conversation. Optionally puts your call in front of a message that does not contain it.</source>
+        <translation>دردشة: ماكرو لمحادثة عادية. اختياريًا يضع نداءك أمام رسالة لا تحتويه.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4184"/>
+        <source>Chat</source>
+        <translation>دردشة</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4231"/>
+        <source>Chat style only: a message that does not contain your call gets &quot;YOURCALL: &quot; put in front of it, so whoever reads it knows who is sending.</source>
+        <translation>بأسلوب الدردشة فقط: الرسالة التي لا تحتوي نداءك يوضع قبلها &quot;YOURCALL: &quot; فيعرف قارئها من المرسل.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.ui" line="4234"/>
+        <source>MyCall: prefix</source>
+        <translation>MyCall: بادئة</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="97"/>
+        <source>Installed with the .deb package: updates arrive from your distribution&apos;s update manager (Update Manager, Software Updater or «sudo apt update &amp;&amp; sudo apt upgrade») once the NBMODES repository has been added, see the manual</source>
+        <translation>مثبّت بحزمة .deb: تصل التحديثات من مدير التحديثات في توزيعتك (Update Manager أو Software Updater أو «sudo apt update &amp;&amp; sudo apt upgrade») بعد إضافة مستودع NBMODES، راجع الدليل</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="101"/>
+        <source>Installed with the Arch package: updates arrive with «sudo pacman -Syu» (or Pamac) once the NBMODES repository has been added, see the manual</source>
+        <translation>مثبّت بحزمة Arch: تصل التحديثات بـ «sudo pacman -Syu» (أو Pamac) بعد إضافة مستودع NBMODES، راجع الدليل</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="104"/>
+        <source>AppImage: update it with AppImageUpdate or Gear Lever</source>
+        <translation>AppImage: حدّثه بـ AppImageUpdate أو Gear Lever</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="306"/>
+        <source>Checking %1…</source>
+        <translation>التحقق من %1…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="404"/>
+        <source>Version %1 downloaded and verified: waiting for your OK</source>
+        <translation>نزّل الإصدار %1 وتم التحقق منه: بانتظار موافقتك</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="436"/>
+        <source>Version %1 downloaded and verified: turn on automatic updates to install it</source>
+        <translation>نزّل الإصدار %1 وتم التحقق منه: شغّل التحديثات التلقائية لتثبيته</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="483"/>
+        <source>Version %1 ready: you will be asked again at the next start</source>
+        <translation>الإصدار %1 جاهز: ستُسأل مجددًا عند التشغيل التالي</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="432"/>
+        <source>NBMODES update</source>
+        <translation>تحديث NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="434"/>
+        <source>NBMODES %1 is downloaded and verified (SHA-256).
+
+Install now? NBMODES restarts with the same radio as soon as you are not transmitting and Enable Tx is off for 2 minutes.
+
+Later: you will be asked again at the next start.</source>
+        <translation>نزّل NBMODES %1 وتم التحقق منه (SHA-256).
+
+تثبيت الآن؟ يعيد NBMODES التشغيل بالراديو نفسه حالما لا ترسل ويبقى «تفعيل TX» مطفأً دقيقتين.
+
+لاحقًا: ستُسأل مجددًا عند التشغيل التالي.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1159"/>
+        <source>Mouse and keyboard must be still too: NBMODES warns you one minute before it restarts.</source>
+        <translation>يجب أن يكون الفأر ولوحة المفاتيح ساكنين أيضًا: يحذّرك NBMODES قبل دقيقة من إعادة التشغيل.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="22391"/>
+        <source>In one minute NBMODES closes and restarts by itself with version %1. Move the mouse to postpone.</source>
+        <translation>خلال دقيقة يُغلق NBMODES ويعيد التشغيل بنفسه بالإصدار %1. حرّك الفأر للتأجيل.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="441"/>
+        <source>Install now</source>
+        <translation>تثبيت الآن</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>address not allowed</source>
+        <translation>العنوان غير مسموح</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>a web page arrived instead of the package</source>
+        <translation>وصلت صفحة ويب بدل الحزمة</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>size different from GitHub</source>
+        <translation>الحجم مختلف عن GitHub</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>not enough memory for %1</source>
+        <translation>الذاكرة غير كافية لـ %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>Version %1 not prepared: %2 (retrying later)</source>
+        <translation>لم يُحضَّر الإصدار %1: %2 (ستعاد المحاولة لاحقًا)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>Not enough disk space on %1 to update safely: %2 MB free, %3 MB needed</source>
+        <translation>لا توجد مساحة كافية على القرص %1 للتحديث بأمان: %2 MB حرة، يلزم %3 MB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>cannot read %1</source>
+        <translation>تعذرت قراءة %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>file too large</source>
+        <translation>الملف كبير جدًا</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>too many redirects</source>
+        <translation>إعادات توجيه كثيرة جدًا</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>incomplete download</source>
+        <translation>تنزيل غير مكتمل</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>no data for 60 s</source>
+        <translation>لا بيانات منذ 60 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>interrupted</source>
+        <translation>انقطع</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>Another NBMODES window is preparing version %1</source>
+        <translation>نافذة NBMODES أخرى تحضّر الإصدار %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmUpdater.cpp" line="1"/>
+        <source>The prepared files of version %1 are incomplete: downloading them again</source>
+        <translation>ملفات الإصدار %1 المحضّرة غير مكتملة: يعاد تنزيلها</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18947"/>
+        <source>Check, download and verify by itself, then ask before installing</source>
+        <translation>تحقق ونزّل وتأكد بنفسه، ثم اسأل قبل التثبيت</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18950"/>
+        <source>NBMODES looks only at the official releases on GitHub, at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>ينظر NBMODES إلى الإصدارات الرسمية على GitHub فقط، عند التشغيل ثم كل 24 ساعة، دون أي token. تُفحص الحزمة ببصمة SHA-256؛ ثم يسأل NBMODES «تثبيت الآن؟» (أبدًا أثناء الإرسال) ويعيد التشغيل عندما تكون المحطة خاملة.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="19591"/>
+        <source>Development build: NBMODES looks only at the development releases on GitHub (tagged -dev), at start-up and then every 24 hours, without any token. The package is checked with its SHA-256 fingerprint; then NBMODES asks «Install now?» (never while transmitting) and restarts when the station is idle.</source>
+        <translation>إصدار تطوير: ينظر NBMODES إلى إصدارات التطوير على GitHub فقط (الموسومة -dev)، عند التشغيل ثم كل 24 ساعة، دون أي token. تُفحص الحزمة ببصمة SHA-256؛ ثم يسأل NBMODES «تثبيت الآن؟» (أبدًا أثناء الإرسال) ويعيد التشغيل عندما تكون المحطة خاملة.</translation>
+    </message>
+    <message>
+        <source>Version %1 ready: waiting until MAP65 and QMAP are closed</source>
+        <translation>الإصدار %1 جاهز: بانتظار إغلاق MAP65 وQMAP</translation>
+    </message>
+    <message>
+        <source>The QSO import from %1 was interrupted because NBMODES closed.
+
+Nothing was written to the log: please run the import again.</source>
+        <translation>انقطع استيراد QSO من %1 لأن NBMODES أُغلق.
+
+لم يُكتب شيء في السجل: أعد تشغيل الاستيراد.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SpyServer (Airspy, HF+, RTL-SDR via network, receive only; address in File or DLL, e.g. 192.168.1.20:5555 rate=48000 gain=10, empty = 127.0.0.1:5555)</source>
+        <translation>SpyServer (Airspy, HF+, RTL-SDR عبر الشبكة، استقبال فقط؛ العنوان في File أو DLL، مثل 192.168.1.20:5555 rate=48000 gain=10، فارغ = 127.0.0.1:5555)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>KiwiSDR I/Q (HF receiver via network, 0-30 MHz, receive only, follows the radio; address in File or DLL, e.g. kiwi.example.org:8073 pwd=secret ritardo=0.8)</source>
+        <translation>KiwiSDR I/Q (مستقبل HF عبر الشبكة، 0-30 MHz، استقبال فقط، يتبع الراديو؛ العنوان في File أو DLL، مثل kiwi.example.org:8073 pwd=secret ritardo=0.8)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With KiwiSDR the correction is not used: the receiver keeps its clock right with GPS.</source>
+        <translation>مع KiwiSDR لا يُستخدم التصحيح: يبقي المستقبل ساعته دقيقة بـ GPS.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>KiwiSDR audio (USB demodulated by the receiver, lightest on the network, 0-30 MHz, receive only, follows the radio; address in File or DLL, e.g. kiwi.example.org:8073 pwd=secret ritardo=1 comp=0)</source>
+        <translation>صوت KiwiSDR (USB يفك تضمينه المستقبل، الأخف على الشبكة، 0-30 MHz، استقبال فقط، يتبع الراديو؛ العنوان في File أو DLL، مثل kiwi.example.org:8073 pwd=secret ritardo=1 comp=0)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="846"/>
+        <source>Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Click on the upper half of a digit to raise it by one, on the lower half to lower it (right click raises it). Click beside the digits to type the frequency.</source>
+        <translation>تردد القرص — أدر عجلة الفأر هنا لتغييره: فوق رقم يغيّر ذلك الرقم، وفي غير ذلك ±1 kHz. انقر على النصف العلوي لرقم لزيادته بواحد، وعلى النصف السفلي لإنقاصه (النقر الأيمن يزيده). انقر بجانب الأرقام لكتابة التردد.</translation>
+    </message>
+    <message>
+        <source>Dial frequency</source>
+        <translation>تردد القرص</translation>
+    </message>
+    <message>
+        <source>Frequency in MHz (e.g. 14.074 or 14,074):</source>
+        <translation>التردد بـ MHz (مثل 14.074 أو 14,074):</translation>
+    </message>
+    <message>
+        <source>Frequency not understood: %1</source>
+        <translation>التردد غير مفهوم: %1</translation>
+    </message>
+    <message>
+        <source>the option «Double-click on call sets Tx enable» is off (Settings › General)</source>
+        <translation>خيار «النقر المزدوج على النداء يفعّل TX» مطفأ (الإعدادات › عام)</translation>
+    </message>
+    <message>
+        <source>not requested for this message</source>
+        <translation>غير مطلوب لهذه الرسالة</translation>
+    </message>
+    <message>
+        <source>Tune is on</source>
+        <translation>«ضبط» يعمل</translation>
+    </message>
+    <message>
+        <source>the rig mode is not ready yet</source>
+        <translation>نمط الجهاز غير جاهز بعد</translation>
+    </message>
+    <message>
+        <source>refused (band limits or rig)</source>
+        <translation>مرفوض (حدود النطاق أو الجهاز)</translation>
+    </message>
+    <message>
+        <source>Double click on %1: Enable TX not switched on, %2</source>
+        <translation>نقر مزدوج على %1: لم يُشغَّل «تفعيل TX»، %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="21784"/>
+        <source>On 70 cm the default is 60 K, on 23 cm 40 K.</source>
+        <translation>على 70 cm الافتراضي 60 K، وعلى 23 cm 40 K.</translation>
+    </message>
+    <message>
+        <source>
+Full duplex: reception and decoding go on while transmitting</source>
+        <translation>
+Full duplex: يستمر الاستقبال وفك الترميز أثناء الإرسال</translation>
+    </message>
+    <message>
+        <source>Next pass %1-%2 UTC, up to %3°.</source>
+        <translation>المرور التالي %1-%2 UTC، حتى %3°.</translation>
+    </message>
+    <message>
+        <source>No pass in the next two days.</source>
+        <translation>لا مرور خلال اليومين القادمين.</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon</source>
+        <translation>RS-44 تحت الأفق</translation>
+    </message>
+    <message>
+        <source>Nobody would receive you: CQ, Multi Answer and Hunt are stopped. Turn them on again when the satellite rises. %1</source>
+        <translation>لن يستقبلك أحد: أُوقف CQ وMulti Answer والصيد. شغّلها مجددًا عندما يشرق القمر الصناعي. %1</translation>
+    </message>
+    <message>
+        <source>You are transmitting, but nobody will receive you through the satellite. %1</source>
+        <translation>أنت ترسل، لكن لن يستقبلك أحد عبر القمر الصناعي. %1</translation>
+    </message>
+    <message>
+        <source>RS-44: transmission refused</source>
+        <translation>RS-44: رُفض الإرسال</translation>
+    </message>
+    <message>
+        <source>With the Doppler correction your signal would leave the uplink of the satellite (145.935-145.995 MHz). Use a TX audio frequency between %1 and %2 Hz, or move the RX dial.</source>
+        <translation>مع تصحيح Doppler ستخرج إشارتك عن uplink القمر الصناعي (145.935-145.995 MHz). استخدم تردد صوت TX بين %1 و%2 Hz، أو حرّك قرص RX.</translation>
+    </message>
+    <message>
+        <source>no orbital data</source>
+        <translation>لا بيانات مدارية</translation>
+    </message>
+    <message>
+        <source>orbital data of today</source>
+        <translation>بيانات مدارية من اليوم</translation>
+    </message>
+    <message>
+        <source>orbital data 1 day old</source>
+        <translation>بيانات مدارية عمرها يوم</translation>
+    </message>
+    <message>
+        <source>orbital data %1 days old</source>
+        <translation>بيانات مدارية عمرها %1 يومًا</translation>
+    </message>
+    <message>
+        <source>Click for the passes and the orbital data</source>
+        <translation>انقر لعرض المرورات والبيانات المدارية</translation>
+    </message>
+    <message>
+        <source>RS-44 · no Doppler</source>
+        <translation>RS-44 · دون Doppler</translation>
+    </message>
+    <message>
+        <source>write your locator in Settings › General</source>
+        <translation>اكتب مربعك في الإعدادات › عام</translation>
+    </message>
+    <message>
+        <source>asking for the orbital data…</source>
+        <translation>طلب البيانات المدارية…</translation>
+    </message>
+    <message>
+        <source>orbital data missing, click here</source>
+        <translation>البيانات المدارية ناقصة، انقر هنا</translation>
+    </message>
+    <message>
+        <source>RS-44: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>RS-44: الارتفاع %1°، السمت %2°، المسافة %3 km</translation>
+    </message>
+    <message>
+        <source>Doppler applied: RX %1 Hz, TX %2 Hz</source>
+        <translation>طُبّق Doppler: RX %1 Hz، TX %2 Hz</translation>
+    </message>
+    <message>
+        <source>This pass ends at %1 UTC, up to %2° at %3</source>
+        <translation>ينتهي هذا المرور عند %1 UTC، حتى %2° عند %3</translation>
+    </message>
+    <message>
+        <source>Your locator has only 4 characters: with 6 the Doppler is more accurate</source>
+        <translation>مربعك من 4 أحرف فقط: بـ 6 يكون Doppler أدق</translation>
+    </message>
+    <message>
+        <source>Full duplex: reception and decoding go on while transmitting</source>
+        <translation>Full duplex: يستمر الاستقبال وفك الترميز أثناء الإرسال</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon, no pass in the next two days</source>
+        <translation>RS-44 تحت الأفق، لا مرور خلال اليومين القادمين</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · next pass %1-%2 UTC, up to %3°, from azimuth %4°</source>
+        <translation>RS-44 تحت الأفق · المرور التالي %1-%2 UTC، حتى %3°، من السمت %4°</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · next pass %1-%2 UTC, up to %3°</source>
+        <translation>RS-44 تحت الأفق · المرور التالي %1-%2 UTC، حتى %3°</translation>
+    </message>
+    <message>
+        <source>RS-44 below the horizon · %1-%2 UTC, %3°</source>
+        <translation>RS-44 تحت الأفق · %1-%2 UTC، %3°</translation>
+    </message>
+    <message>
+        <source>RS-44 at %1 UTC, %2°</source>
+        <translation>RS-44 عند %1 UTC، %2°</translation>
+    </message>
+    <message>
+        <source>until %1 UTC</source>
+        <translation>حتى %1 UTC</translation>
+    </message>
+    <message>
+        <source>up to %1°</source>
+        <translation>حتى %1°</translation>
+    </message>
+    <message>
+        <source>set TX %1</source>
+        <translation>ضبط TX %1</translation>
+    </message>
+    <message>
+        <source>set RX %1</source>
+        <translation>ضبط RX %1</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite</source>
+        <translation>القمر الصناعي RS-44</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite…</source>
+        <translation>القمر الصناعي RS-44…</translation>
+    </message>
+    <message>
+        <source>RS-44 satellite in FT4: receive on 435.612 MHz in USB, transmit on 145.993 MHz in LSB, with the Doppler correction</source>
+        <translation>القمر الصناعي RS-44 في FT4: الاستقبال على 435.612 MHz بـ USB، والإرسال على 145.993 MHz بـ LSB، مع تصحيح Doppler</translation>
+    </message>
+    <message>
+        <source>Max elevation</source>
+        <translation>أقصى ارتفاع</translation>
+    </message>
+    <message>
+        <source>Paste…</source>
+        <translation>لصق…</translation>
+    </message>
+    <message>
+        <source>The SDR if it covers 435 MHz, otherwise the radio</source>
+        <translation>SDR إن كان يغطي 435 MHz، وإلا الراديو</translation>
+    </message>
+    <message>
+        <source>The SDR, with the 70 cm antenna straight on it (no converter)</source>
+        <translation>SDR مع هوائي 70 cm موصولًا به مباشرة (دون محوّل)</translation>
+    </message>
+    <message>
+        <source>The radio</source>
+        <translation>الراديو</translation>
+    </message>
+    <message>
+        <source>RS-44 is received by</source>
+        <translation>يُستقبل RS-44 بواسطة</translation>
+    </message>
+    <message>
+        <source>Leave RS-44</source>
+        <translation>مغادرة RS-44</translation>
+    </message>
+    <message>
+        <source>435.610-435.670 MHz goes back to being an ordinary 70 cm frequency. The RS-44 band button turns it on again</source>
+        <translation>يعود 435.610-435.670 MHz ترددًا عاديًا على 70 cm. زر نطاق RS-44 يفعّله مجددًا</translation>
+    </message>
+    <message>
+        <source>Without orbital data there is no Doppler correction and no pass list.</source>
+        <translation>دون بيانات مدارية لا يوجد تصحيح Doppler ولا قائمة مرورات.</translation>
+    </message>
+    <message>
+        <source>Write your locator in Settings › General: without it there is no Doppler correction.</source>
+        <translation>اكتب مربعك في الإعدادات › عام: دونه لا يوجد تصحيح Doppler.</translation>
+    </message>
+    <message>
+        <source>Above the horizon: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>فوق الأفق: الارتفاع %1°، السمت %2°، المسافة %3 km</translation>
+    </message>
+    <message>
+        <source>Below the horizon: elevation %1°, azimuth %2°, distance %3 km</source>
+        <translation>تحت الأفق: الارتفاع %1°، السمت %2°، المسافة %3 km</translation>
+    </message>
+    <message>
+        <source>The CAT of this radio cannot set the mode of the transmit VFO: put it in LSB by hand and choose Settings › Radio › Mode “None”</source>
+        <translation>لا يستطيع CAT هذا الراديو ضبط نمط VFO الإرسال: اضبطه على LSB يدويًا واختر الإعدادات › الراديو › النمط «لا شيء»</translation>
+    </message>
+    <message>
+        <source>pasted by hand</source>
+        <translation>ملصقة يدويًا</translation>
+    </message>
+    <message>
+        <source>The last update did not succeed</source>
+        <translation>لم ينجح التحديث الأخير</translation>
+    </message>
+    <message>
+        <source>They come from CelesTrak (or AMSAT), at most once a day and only with RS-44 chosen. Without the Internet the last ones are used.</source>
+        <translation>تأتي من CelesTrak (أو AMSAT)، مرة في اليوم كحد أقصى وعند اختيار RS-44 فقط. دون إنترنت تُستخدم الأخيرة.</translation>
+    </message>
+    <message>
+        <source>Paste the orbital data</source>
+        <translation>الصق البيانات المدارية</translation>
+    </message>
+    <message>
+        <source>The two lines of RS-44 (satellite 44909), with or without the name above:</source>
+        <translation>سطرا RS-44 (القمر الصناعي 44909)، مع الاسم أعلاه أو دونه:</translation>
+    </message>
+    <message>
+        <source>Orbital data not accepted</source>
+        <translation>لم تُقبل البيانات المدارية</translation>
+    </message>
+    <message>
+        <source>The text pasted does not hold the two lines of RS-44 (satellite 44909).</source>
+        <translation>النص الملصق لا يحتوي على سطري RS-44 (القمر الصناعي 44909).</translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation>إنهاء</translation>
+    </message>
+    <message>
+        <source>full duplex</source>
+        <translation>full duplex</translation>
+    </message>
+    <message>
+        <source>my echo %1 Hz</source>
+        <translation>صداي %1 Hz</translation>
+    </message>
+    <message>
+        <source>my echo</source>
+        <translation>صداي</translation>
+    </message>
+    <message>
+        <source>Receiving from the SDR</source>
+        <translation>الاستقبال من SDR</translation>
+    </message>
+    <message>
+        <source>The SDR does not cover this band: receiving from the radio</source>
+        <translation>لا يغطي SDR هذا النطاق: الاستقبال من الراديو</translation>
+    </message>
+    <message>
+        <source>
+The SDR receives: the radio stays on the uplink</source>
+        <translation>
+SDR يستقبل: يبقى الراديو على uplink</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>Free split: the uplink %1 MHz is outside the transponder. Move the TX audio frequency or the RX dial.</source>
+        <translation>Split حر: uplink %1 MHz خارج المرسل المجيب. حرّك تردد صوت TX أو قرص RX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source> · free split</source>
+        <translation> · split حر</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>Free split: set Settings › Radio › Rig to “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), otherwise transmission is refused (with CAT the program would switch the rig&apos;s split off and transmit on the RX frequency).</source>
+        <translation>Split حر: اضبط الإعدادات › الراديو › الجهاز على «لا شيء» مع PTT DTR أو RTS على منفذ COM للجهاز (أو VOX)، وإلا يُرفض الإرسال (مع CAT كان البرنامج سيطفئ split في الجهاز ويرسل على تردد RX).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>Free split: set Settings › Radio › Split operation to “None”, otherwise transmission is refused (the program would still move the TX frequency).</source>
+        <translation>Split حر: اضبط الإعدادات › الراديو › تشغيل Split على «لا شيء»، وإلا يُرفض الإرسال (كان البرنامج سيظل يحرك تردد TX).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
+        <source>
+Free split: no TX frequency is sent to the rig, tune it by hand (rig dial = TX dial minus the up-converter oscillator)</source>
+        <translation>
+Split حر: لا يُرسل أي تردد TX إلى الجهاز، اضبطه يدويًا (قرص الجهاز = قرص TX ناقص مذبذب المحوّل الرافع)</translation>
+    </message>
+    <message>
+        <source>Waterfall lines and time</source>
+        <translation>أسطر الشلال والوقت</translation>
+    </message>
+    <message>
+        <source>multiple FTOL: narrow windows on Pile-up and RX</source>
+        <translation>FTOL متعدد: نوافذ ضيقة على Pile-up وRX</translation>
+    </message>
+    <message>
+        <source>Q65 multiple FTOL (narrow windows)</source>
+        <translation>Q65 FTOL متعدد (نوافذ ضيقة)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3352"/>
+        <source>Also FT4 and Q65 (not with Q65 averaging or manual repeat).</source>
+        <translation>أيضًا FT4 وQ65 (ليس مع متوسط Q65 أو التكرار اليدوي).</translation>
+    </message>
+    <message>
+        <source>Programs that only speak TCI connect here: they read the CAT state and the RX audio and, if allowed, set NBMODES&apos; frequency. Transmission stays with NBMODES. Parameters: Tools › Servers for other programs.</source>
+        <translation>تتصل هنا البرامج التي تتكلم TCI فقط: تقرأ حالة CAT وصوت RX، وإن سُمح لها تضبط تردد NBMODES. يبقى الإرسال مع NBMODES. المعلمات: الأدوات › خوادم للبرامج الأخرى.</translation>
+    </message>
+    <message>
+        <source>TCI server parameters…</source>
+        <translation>معلمات خادم TCI…</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>خادم TCI للبرامج الأخرى</translation>
+    </message>
+    <message>
+        <source>The server is turned on and off in Tools › Servers for other programs. The same parameters are in Settings › Reporting.</source>
+        <translation>يُشغّل الخادم ويُطفأ في الأدوات › خوادم للبرامج الأخرى. المعلمات نفسها في الإعدادات › الإبلاغ.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1652"/>
+        <source>Decoders</source>
+        <translation>المفككات</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2844"/>
+        <source>Receive options</source>
+        <translation>خيارات الاستقبال</translation>
+    </message>
+    <message>
+        <source>Volumes and TX</source>
+        <translation>مستويات الصوت وTX</translation>
+    </message>
+    <message>
+        <source> · sensitive engine paused</source>
+        <translation> · المحرك الحساس متوقف مؤقتًا</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
+        <source>Sensitive engine (experimental)</source>
+        <translation>المحرك الحساس (تجريبي)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>JTDX rc9 front end (experimental)</source>
+        <translation>واجهة JTDX rc9 الأمامية (تجريبي)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>FT8 multithread · JTDX 2.2.160-rc9 baseline and carrier removal</source>
+        <translation>FT8 متعدد الخيوط · خط أساس JTDX 2.2.160-rc9 وإزالة الحامل</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>WSJT-X b8 in addition (experimental)</source>
+        <translation>WSJT-X b8 إضافةً (تجريبي)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3790"/>
+        <source>FT8 multithread · extra lines when decoding files; on air the late phase already runs b8</source>
+        <translation>FT8 متعدد الخيوط · أسطر إضافية عند فك ترميز الملفات؛ على الهواء تشغّل المرحلة المتأخرة b8 بالفعل</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3496"/>
+        <source>FT4 · retries what the others missed, lines with «?»</source>
+        <translation>FT4 · يعيد ما فات الآخرين، الأسطر مع «?»</translation>
+    </message>
+    <message>
+        <source>Rx Frequency too</source>
+        <translation>تردد Rx أيضًا</translation>
+    </message>
+    <message>
+        <source>The lines hidden in Band Activity by these filters, by CQ/73 or by the Hide choices disappear from Rx Frequency too. Lines for you and for the current DX stay.
+Off: Rx Frequency also shows stations hidden in Band Activity, so you can see who is calling on top of the DX.
+Keywords work in both windows even when this is off, except for the lines for you and for the current DX.</source>
+        <translation>الأسطر المخفية في نشاط النطاق بهذه المرشحات أو بـ CQ/73 أو بخيارات الإخفاء تختفي من تردد Rx أيضًا. تبقى الأسطر الموجهة إليك وإلى DX الحالي.
+إيقاف: يعرض تردد Rx أيضًا المحطات المخفية في نشاط النطاق، لترى من ينادي فوق DX.
+تعمل الكلمات المفتاحية في النافذتين حتى عند الإيقاف، عدا الأسطر الموجهة إليك وإلى DX الحالي.</translation>
+    </message>
+    <message>
+        <source>Wait and Pounce, Best S+P and Hunt W&amp;P+ do not call the stations hidden by these filters (countries, grids, continents, only new).
+Off: they can also call stations you do not see in Band Activity.
+Stations calling you, the current DX, the hunt queue, the automatic call of the Wanted, the call lock and the «always pass» words do not change.</source>
+        <translation>لا ينادي Wait and Pounce وBest S+P وHunt W&amp;P+ المحطات التي تخفيها هذه المرشحات (البلدان والمربعات والقارات والجديد فقط).
+إيقاف: يمكنها أيضًا مناداة محطات لا تراها في نشاط النطاق.
+المحطات التي تناديك وDX الحالي وطابور الصيد والمناداة التلقائية للمطلوبين وقفل النداء وكلمات «مرّر دائمًا» لا تتغير.</translation>
+    </message>
+    <message>
+        <source>%1; yellow underlines only from PSK Reporter</source>
+        <translation>%1؛ الخطوط الصفراء تحت الأسطر من PSK Reporter فقط</translation>
+    </message>
+    <message>
+        <source>After two failed attempts on the first server the backup one is used. The first server is tried again every 15 minutes, never while transmitting.</source>
+        <translation>بعد محاولتين فاشلتين على الخادم الأول يُستخدم الاحتياطي. يعاد تجربة الخادم الأول كل 15 دقيقة، أبدًا أثناء الإرسال.</translation>
+    </message>
+    <message>
+        <source>paused below 144 MHz</source>
+        <translation>متوقف تحت 144 MHz</translation>
+    </message>
+    <message>
+        <source>paused on QO-100</source>
+        <translation>متوقف على QO-100</translation>
+    </message>
+    <message>
+        <source>Paused: on this band the aircraft calculation is not needed. It starts again by itself from 144 MHz up.</source>
+        <translation>متوقف: على هذا النطاق لا حاجة إلى حساب الطائرات. يعود تلقائيًا من 144 MHz فأعلى.</translation>
+    </message>
+    <message>
+        <source>Paused: on QO-100 the aircraft calculation is not needed. It starts again by itself on the other bands from 144 MHz up.</source>
+        <translation>متوقف: على QO-100 لا حاجة إلى حساب الطائرات. يعود تلقائيًا على النطاقات الأخرى من 144 MHz فأعلى.</translation>
+    </message>
+    <message>
+        <source>The aircraft calculation works from 144 MHz up and not on QO-100: on this band there are no windows to send.</source>
+        <translation>يعمل حساب الطائرات من 144 MHz فأعلى وليس على QO-100: لا توجد نوافذ لإرسالها على هذا النطاق.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>Reset what the neural networks have learned…</source>
+        <translation>إعادة ضبط ما تعلمته الشبكات العصبية…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>The networks (N1 meteor pings, N2 doubtful FT8/FT4 decodes, N6 wide listening channels, C15 changed locators, MS a priori) learn from this station while you operate. This deletes what they learned and starts again from the built-in weights</source>
+        <translation>تتعلم الشبكات (N1 أصداء الشهب، N2 فكوك FT8/FT4 المشكوك فيها، N6 قنوات الاستماع العريض، C15 المربعات المتغيرة، MS المسبق) من هذه المحطة أثناء عملك. هذا يحذف ما تعلمته ويبدأ من جديد بالأوزان المدمجة</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>Neural networks</source>
+        <translation>الشبكات العصبية</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
+        <source>Delete what the neural networks have learned at this station and start again from the built-in weights?</source>
+        <translation>حذف ما تعلمته الشبكات العصبية في هذه المحطة والبدء من جديد بالأوزان المدمجة؟</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP from the SDR…</source>
+        <translation>MAP65 / QMAP من SDR…</translation>
+    </message>
+    <message>
+        <source>MAP65 / QMAP…</source>
+        <translation>MAP65 / QMAP…</translation>
+    </message>
+    <message>
+        <source>Confirms this window and opens the one that sends the I/Q to MAP65 and QMAP</source>
+        <translation>يؤكد هذه النافذة ويفتح النافذة التي ترسل I/Q إلى MAP65 وQMAP</translation>
+    </message>
+    <message>
+        <source>I/Q output</source>
+        <translation>خرج I/Q</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="16008"/>
+        <source>UDP reply: call selected, TX stays off (stopped for high SWR), press Enable Tx to resume</source>
+        <translation>رد UDP: اختير النداء، يبقى TX مطفأً (أُوقف لارتفاع SWR)، اضغط «تفعيل TX» للمتابعة</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="216"/>
+        <source>TX stays off until you press Enable Tx: a fault or standby had stopped it</source>
+        <translation>يبقى TX مطفأً حتى تضغط «تفعيل TX»: أوقفه عطل أو وضع الاستعداد</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR</source>
+        <translation>SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR source error</source>
+        <translation>خطأ في مصدر SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Check File › SDR receive source. The sound card is not involved.</source>
+        <translation>تحقق من ملف › مصدر استقبال SDR. بطاقة الصوت غير معنية.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR I/Q stream, updated every 2 s. Green: samples arriving at the right rate, from the right centre. Yellow: starting, waiting for the centre (dds) from the server, or irregular stream. Red: the SDR is not being received.</source>
+        <translation>تدفق I/Q من SDR، يُحدَّث كل 2 s. أخضر: تصل العينات بالمعدل الصحيح من المركز الصحيح. أصفر: يبدأ أو ينتظر المركز (dds) من الخادم أو تدفق غير منتظم. أحمر: لا يُستقبل SDR.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>not open: %1</source>
+        <translation>غير مفتوح: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>receive audio</source>
+        <translation>صوت الاستقبال</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>dual listening</source>
+        <translation>الاستماع المزدوج</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>second channel %1 MHz</source>
+        <translation>القناة الثانية %1 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>wide listening or I/Q output</source>
+        <translation>الاستماع العريض أو خرج I/Q</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>%1 kS/s, centre %2 MHz</source>
+        <translation>%1 kS/s، المركز %2 MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>(window centre, waiting for the dds from the server)</source>
+        <translation>(مركز النافذة، بانتظار dds من الخادم)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>not connected, reconnecting by itself</source>
+        <translation>غير متصل، يعيد الاتصال تلقائيًا</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>connected but no I/Q samples, restarting the stream</source>
+        <translation>متصل لكن لا عينات I/Q، يعاد تشغيل التدفق</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>the server sends receiver %1, not the chosen one</source>
+        <translation>يرسل الخادم المستقبل %1 لا المختار</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>all samples are zero (is the SDR receiver on?)</source>
+        <translation>كل العينات صفر (هل مستقبل SDR مشغّل؟)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>stopped after several attempts: reopen File › SDR receive source</source>
+        <translation>توقف بعد عدة محاولات: أعد فتح ملف › مصدر استقبال SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>starting…</source>
+        <translation>يبدأ…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>no I/Q samples are arriving</source>
+        <translation>لا تصل عينات I/Q</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>receiving %1 kS/s</source>
+        <translation>يستقبل %1 kS/s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>(irregular stream)</source>
+        <translation>(تدفق غير منتظم)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>transmitting: the stream is not checked</source>
+        <translation>يرسل: لا يُفحص التدفق</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>dual listening paused: the second channel is decoded only in MSK144, FT8 and FT4</source>
+        <translation>الاستماع المزدوج متوقف: لا تُفك القناة الثانية إلا في MSK144 وFT8 وFT4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>S+R %1 · S only %2</source>
+        <translation>S+R %1 · S فقط %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S+R %1 · S only %2 · R only %3 (%4, from %5 UTC)</source>
+        <translation>S+R %1 · S فقط %2 · R فقط %3 (%4، من %5 UTC)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Dual listening (S = SDR, R = radio): lines heard by both (S+R), only by the SDR (marked « S») and only by the radio, in blocks of 15 minutes (00, 15, 30, 45), counted when the period is over. The verbose log has one line per period and a summary every 15 minutes.</source>
+        <translation>الاستماع المزدوج (S = SDR، R = الراديو): الأسطر المسموعة من كليهما (S+R)، ومن SDR فقط (معلّمة « S»)، ومن الراديو فقط، في كتل 15 دقيقة (00, 15, 30, 45)، تُعد عند انتهاء الفترة. في السجل المفصل سطر لكل فترة وملخص كل 15 دقيقة.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S+R %1 · S only %2 · R only %3</source>
+        <translation>S+R %1 · S فقط %2 · R فقط %3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>S-R %1 dB</source>
+        <translation>S-R %1 dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Previous 15 minutes (%1 UTC)</source>
+        <translation>الـ 15 دقيقة السابقة (%1 UTC)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Since the program started</source>
+        <translation>منذ تشغيل البرنامج</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Remote receiver: the lines heard only by the SDR do not start automatic answers.</source>
+        <translation>مستقبل بعيد: الأسطر المسموعة من SDR فقط لا تبدأ ردودًا تلقائية.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Mark the radio lines «S+R» (with «S +n dB» when the SDR heard better) and «R»</source>
+        <translation>علّم أسطر الراديو بـ «S+R» (مع «S +n dB» عندما سمع SDR أفضل) وبـ «R»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>Save the SDR audio of each period next to the radio WAV (…_S.wav)</source>
+        <translation>احفظ صوت SDR لكل فترة بجانب WAV الراديو (…_S.wav)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>For comparing the two receivers later. Only with File › Save › Save all, like the radio WAV. About 360 kB every 15 s.</source>
+        <translation>لمقارنة المستقبلين لاحقًا. فقط مع ملف › حفظ › حفظ الكل، مثل WAV الراديو. نحو 360 kB كل 15 s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP reply refused: the line was heard only by the remote SDR</source>
+        <translation>رُفض رد UDP: سُمع السطر من SDR البعيد فقط</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>QSO with %1 logged (%2 %3)</source>
+        <translation>سُجل QSO مع %1 (%2 %3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>QSO with %1 logged in the Multi Answer file (%2 %3)</source>
+        <translation>سُجل QSO مع %1 في ملف Multi Answer (%2 %3)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Multi Answer log</source>
+        <translation>سجل Multi Answer</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Multi Answer session ended: %1 QSOs are in the separate ADIF file
+%2
+
+They are not in the main log: import the file into your logging program when you want.</source>
+        <translation>انتهت جلسة Multi Answer: %1 من QSO في ملف ADIF المنفصل
+%2
+
+ليست في السجل الرئيسي: استورد الملف إلى برنامج سجلك متى شئت.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoder restarted</source>
+        <translation>أُعيد تشغيل المفكك</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>The decoder closed by itself %1 times in the last 10 minutes. NBMODES restarted it each time and decoding goes on.
+
+If it keeps happening, create the support package (Help menu) and send it to IC8TEM together with the WAV files &quot;NBMODES-decoder-...wav&quot; saved in the same folder.</source>
+        <translation>أُغلق المفكك من تلقاء نفسه %1 مرات في آخر 10 دقائق. أعاد NBMODES تشغيله كل مرة ويستمر فك الترميز.
+
+إن استمر ذلك فأنشئ حزمة الدعم (قائمة مساعدة) وأرسلها إلى IC8TEM مع ملفات WAV &quot;NBMODES-decoder-...wav&quot; المحفوظة في المجلد نفسه.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoder closed by itself: restarted</source>
+        <translation>أُغلق المفكك من تلقاء نفسه: أُعيد تشغيله</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>The decoder did not start: new attempt in %1 s</source>
+        <translation>لم يبدأ المفكك: محاولة جديدة خلال %1 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>ALLCALL7.TXT not found or damaged: FT8 decodes without the callsign filter. Reinstall NBMODES.</source>
+        <translation>ALLCALL7.TXT غير موجود أو تالف: يفك FT8 دون مرشح النداءات. أعد تثبيت NBMODES.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The decoder could not be restarted (its shared memory could not be prepared). NBMODES will close: start it again and use Report a problem.</source>
+        <translation>تعذرت إعادة تشغيل المفكك (لم تُجهَّز ذاكرته المشتركة). سيُغلق NBMODES: شغّله مجددًا واستخدم «الإبلاغ عن مشكلة».</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Log file locked: QSO with %1 kept in the reserve file, it goes into the log as soon as the file is free</source>
+        <translation>ملف السجل مقفل: حُفظ QSO مع %1 في الملف الاحتياطي، ويدخل السجل حالما يصبح الملف متاحًا</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>QSOs from the reserve file added to the log: %1</source>
+        <translation>QSO من الملف الاحتياطي أُضيفت إلى السجل: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>a DLL needed by %1 (Windows code %2). On Windows 7 the Windows update KB2999226 (Universal C Runtime) may be missing.</source>
+        <translation>مكتبة DLL يحتاجها %1 (رمز Windows %2). على Windows 7 قد يكون تحديث Windows KB2999226 (Universal C Runtime) ناقصًا.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoder file missing</source>
+        <translation>ملف المفكك ناقص</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Often the antivirus has moved it to quarantine. Open the antivirus, look in the quarantine (or protection history), restore the file and allow it, for example by adding the NBMODES folder to the exclusions. Otherwise reinstall NBMODES.
+
+Until the file is back, decoding does not start.</source>
+        <translation>لا يستطيع NBMODES تشغيل المفكك لأن هذا الملف ناقص أو محجوب:
+
+%1
+
+كثيرًا ما يكون مضاد الفيروسات قد نقله إلى الحجر. افتح مضاد الفيروسات وانظر في الحجر (أو سجل الحماية) واستعد الملف واسمح به، مثلًا بإضافة مجلد NBMODES إلى الاستثناءات. وإلا فأعد تثبيت NBMODES.
+
+لا يبدأ فك الترميز حتى يعود الملف.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Retry</source>
+        <translation>إعادة المحاولة</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>NBMODES will now close.</source>
+        <translation>سيُغلق NBMODES الآن.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoder missing: decoding stopped. Click here for what to do</source>
+        <translation>المفكك ناقص: توقف فك الترميز. انقر هنا لمعرفة ما يجب فعله</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>A decoder file is missing or blocked, often by the antivirus. Click to see which file and how to restore it.</source>
+        <translation>ملف من المفكك ناقص أو محجوب، غالبًا بسبب مضاد الفيروسات. انقر لمعرفة أي ملف وكيف تستعيده.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderMissing.hpp" line="1"/>
+        <source>A decoder file is missing or blocked. Click to see which file and what to do.</source>
+        <translation>ملف من المفكك ناقص أو محجوب. انقر لمعرفة أي ملف وما يجب فعله.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderMissing.hpp" line="1"/>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Quit NBMODES and install it again: open the downloaded .dmg, drag NBMODES to the Applications folder and choose Replace, then start it from there. Your settings and your log stay.
+
+Until the file is back, decoding does not start.</source>
+        <translation>لا يستطيع NBMODES تشغيل المفكك لأن هذا الملف ناقص أو محجوب:
+
+%1
+
+أغلق NBMODES وثبّته مجددًا: افتح ملف .dmg المنزّل، واسحب NBMODES إلى مجلد التطبيقات واختر «استبدال»، ثم شغّله من هناك. تبقى إعداداتك وسجلك.
+
+لا يبدأ فك الترميز حتى يعود الملف.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecoderMissing.hpp" line="1"/>
+        <source>NBMODES cannot start the decoder because this file is missing or blocked:
+
+%1
+
+Install NBMODES again: download the package, or use the reinstall command of your package manager (with apt: sudo apt install --reinstall nbmodes-ic8tem). Your settings and your log stay.
+
+Until the file is back, decoding does not start.</source>
+        <translation>لا يستطيع NBMODES تشغيل المفكك لأن هذا الملف ناقص أو محجوب:
+
+%1
+
+ثبّت NBMODES مجددًا: نزّل الحزمة، أو استخدم أمر إعادة التثبيت في مدير الحزم (مع apt: sudo apt install --reinstall nbmodes-ic8tem). تبقى إعداداتك وسجلك.
+
+لا يبدأ فك الترميز حتى يعود الملف.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
+        <source>Decoding is stopped until the file is back. The message window explains which file is missing and what to do.</source>
+        <translation>توقف فك الترميز حتى يعود الملف. تشرح نافذة الرسالة أي ملف ناقص وما يجب فعله.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>sound card input saturated: lower the radio or Windows recording level, not Vol RX</source>
+        <translation>إدخال بطاقة الصوت مشبع: اخفض مستوى الراديو أو مستوى التسجيل في Windows، لا Vol RX</translation>
+    </message>
+    <message>
+        <source>silent: radio off, wrong or muted input?</source>
+        <translation>صامت: الراديو مطفأ أو إدخال خاطئ أو مكتوم؟</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Receive volume: raises or lowers the audio after the sound card. If the sound card input is saturated, lower the radio or Windows recording level: Vol RX cannot undo it</source>
+        <translation>مستوى الاستقبال: يرفع أو يخفض الصوت بعد بطاقة الصوت. إن كان إدخال بطاقة الصوت مشبعًا فاخفض مستوى الراديو أو مستوى التسجيل في Windows: لا يستطيع Vol RX إصلاحه</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP free text refused: the station was heard only by the remote SDR</source>
+        <translation>رُفض نص UDP الحر: سُمعت المحطة من SDR البعيد فقط</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
+        <source>UDP DX call refused: the station was heard only by the remote SDR</source>
+        <translation>رُفض نداء DX عبر UDP: سُمعت المحطة من SDR البعيد فقط</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>MS display, second channel</source>
+        <translation>عرض MS، القناة الثانية</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Reopens the meteor scatter display of the SDR second channel (File › SDR receive source)</source>
+        <translation>يعيد فتح عرض meteor scatter للقناة الثانية من SDR (ملف › مصدر استقبال SDR)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With dual listening on the same frequency the SDR lines go to Band Activity, marked « S»: there is no second MS display.</source>
+        <translation>مع الاستماع المزدوج على التردد نفسه تذهب أسطر SDR إلى نشاط النطاق معلّمة « S»: لا يوجد عرض MS ثانٍ.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>The second channel is off: turn it on in File › SDR receive source.</source>
+        <translation>القناة الثانية مطفأة: شغّلها في ملف › مصدر استقبال SDR.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Dual listening: the lines heard only by the SDR are marked « S» in Band Activity; the lines heard by both the radio and the SDR (S+R) keep the radio line and are only counted here (since the program started).</source>
+        <translation>الاستماع المزدوج: الأسطر المسموعة من SDR فقط معلّمة « S» في نشاط النطاق؛ الأسطر المسموعة من الراديو وSDR معًا (S+R) تحتفظ بسطر الراديو وتُعد هنا فقط (منذ تشغيل البرنامج).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>ExtIO DLL (32 or 64 bit)</source>
+        <translation>ExtIO DLL (32 أو 64 bit)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="18506"/>
+        <source>IC-7610 direct, [USB 2] I/Q port (FTDI D3XX driver: FTD3XX.dll with the same bits as the program; its file or folder in File or DLL, empty = automatic search)</source>
+        <translation>IC-7610 مباشرة، منفذ [USB 2] I/Q (برنامج تشغيل FTDI D3XX: FTD3XX.dll بنفس عدد بتات البرنامج؛ ملفه أو مجلده في File أو DLL، فارغ = بحث تلقائي)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7301"/>
+        <source>Hide the callsigns, grids and countries rows above RX Frequency to give more room to the decodes. The filters keep working; untick to edit them again</source>
+        <translation>إخفاء صفوف النداءات والمربعات والبلدان فوق تردد RX لإعطاء مساحة أكبر لفكوك الترميز. تستمر المرشحات بالعمل؛ ألغِ التأشير لتعديلها مجددًا</translation>
+    </message>
+    <message>
+        <source>Whitelist</source>
+        <translation>القائمة البيضاء</translation>
+    </message>
+    <message>
+        <source>Skip Tx1: QSOs start with the report</source>
+        <translation>تخطَّ Tx1: تبدأ QSO بالتقرير</translation>
+    </message>
+    <message>
+        <source>skipped</source>
+        <translation>تم تخطيه</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3275"/>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5311"/>
+        <location filename="../widgets/mainwindow_houndauto.cpp" line="262"/>
+        <source>Lists: Q65 Pile-up (Decode menu), Multi Answer (☰ › Automation) · Hound queue when you are Fox</source>
+        <translation>القوائم: Q65 Pile-up (قائمة فك الترميز)، Multi Answer (☰ › الأتمتة) · طابور Hound عندما تكون Fox</translation>
+    </message>
+    <message>
+        <source>Hamlib rotctld (TCP)</source>
+        <translation>Hamlib rotctld (TCP)</translation>
+    </message>
+    <message>
+        <source>Protocol:</source>
+        <translation>البروتوكول:</translation>
+    </message>
+    <message>
+        <source>Rotator address (host:port), empty to turn the rotator off:</source>
+        <translation>عنوان المدوّر (host:port)، فارغ لإيقاف المدوّر:</translation>
+    </message>
+    <message>
+        <source>Station (rotator, power, SWR)…</source>
+        <translation>المحطة (المدوّر، القدرة، SWR)…</translation>
+    </message>
+    <message>
+        <source>One window for the rotator and the power, SWR and ALC read from the radio.</source>
+        <translation>نافذة واحدة للمدوّر وللقدرة وSWR وALC المقروءة من الراديو.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="131"/>
+        <source>Automatic upload to %1 stopped: %2.
+
+The QSOs stay in the queue and are sent when the credentials change (turn the upload option off and on again to enter them) or at the next start.</source>
+        <translation>توقف الرفع التلقائي إلى %1: %2.
+
+تبقى QSO في الطابور وتُرسل عند تغيير بيانات الدخول (أوقف خيار الرفع وشغّله لإدخالها) أو عند التشغيل التالي.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="135"/>
+        <source>Log upload %1 stopped: %2</source>
+        <translation>توقف رفع السجل %1: %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="136"/>
+        <source>Log upload</source>
+        <translation>رفع السجل</translation>
+    </message>
+    <message>
+        <source>NBMODES manual (Alt: transmit Tx6)</source>
+        <translation>دليل NBMODES (Alt: أرسل Tx6)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4570"/>
+        <source>Text with FreeType (less CPU, after restart)</source>
+        <translation>النص بـ FreeType (استهلاك CPU أقل، بعد إعادة التشغيل)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4570"/>
+        <source>On: text drawn with FreeType, much less CPU on old PCs (letters a little lighter and wider). Off: Windows GDI as in the past. Takes effect at the next start of the program</source>
+        <translation>تشغيل: يُرسم النص بـ FreeType، استهلاك CPU أقل بكثير على الحواسيب القديمة (الحروف أخف وأعرض قليلًا). إيقاف: Windows GDI كما في السابق. يسري عند تشغيل البرنامج التالي</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4570"/>
+        <source>The change of the text drawing takes effect at the next start of the program.</source>
+        <translation>يسري تغيير رسم النص عند تشغيل البرنامج التالي.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6247"/>
+        <source>Off. When on, it answers in turn whoever calls you after your CQ. Options: ☰ › Automation › Multi Answer options….</source>
+        <translation>مطفأ. عند تشغيله يرد بالتتابع على من يناديك بعد CQ. الخيارات: ☰ › الأتمتة › خيارات Multi Answer….</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6260"/>
+        <source>One command row instead of the top bar and pills, Band Activity full height and a narrow right column: two NBMODES side by side on one screen</source>
+        <translation>صف أوامر واحد بدل الشريط العلوي والأزرار، ونشاط النطاق بكامل الارتفاع وعمود أيمن ضيق: نسختا NBMODES جنبًا إلى جنب على شاشة واحدة</translation>
+    </message>
+    <message>
+        <source>Automation</source>
+        <translation>الأتمتة</translation>
+    </message>
+    <message>
+        <source>☰ Menu</source>
+        <translation>☰ القائمة</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="20926"/>
+        <source>These files cannot be read: their QSOs are missing from the ADIF extract.
+%1</source>
+        <translation>تعذرت قراءة هذه الملفات: QSO الخاصة بها ناقصة من مستخرج ADIF.
+%1</translation>
+    </message>
+    <message>
+        <source>JTDX view, two columns</source>
+        <translation>عرض JTDX، عمودان</translation>
+    </message>
+    <message>
+        <source>Layout as in JTDX: Band Activity and RX frequency side by side at full width, the commands in a strip below. If the window is too small the usual JTDX view is used</source>
+        <translation>تخطيط كما في JTDX: نشاط النطاق وتردد RX جنبًا إلى جنب بكامل العرض، والأوامر في شريط أسفلهما. إن كانت النافذة صغيرة جدًا يُستخدم عرض JTDX المعتاد</translation>
+    </message>
+    <message>
+        <source>Highlight the decodes with these callsigns (italic capitals, in the colour chosen with Colour). Separate with commas or spaces; * = any characters, e.g. 3Y*, */P</source>
+        <translation>أبرز فكوك الترميز التي فيها هذه النداءات (حروف كبيرة مائلة، باللون المختار بـ «اللون»). افصل بفواصل أو مسافات؛ * = أي حروف، مثل 3Y*، */P</translation>
+    </message>
+    <message>
+        <source>Highlight the decodes with these grids in the message (italic capitals, in the colour chosen with Colour), e.g. JN*, KN05</source>
+        <translation>أبرز فكوك الترميز التي في رسالتها هذه المربعات (حروف كبيرة مائلة، باللون المختار بـ «اللون»)، مثل JN*، KN05</translation>
+    </message>
+    <message>
+        <source>Highlight the decodes from these countries (italic capitals, in the colour chosen with Colour). Names as in the DXCC list or prefixes, separated by commas, e.g. Italy, OH, HB9</source>
+        <translation>أبرز فكوك الترميز من هذه البلدان (حروف كبيرة مائلة، باللون المختار بـ «اللون»). الأسماء كما في قائمة DXCC أو البادئات، مفصولة بفواصل، مثل Italy, OH, HB9</translation>
+    </message>
+    <message>
+        <source>Hide the callsigns, grids and countries rows above RX Frequency to give more room to the decodes. The highlighting keeps working; untick to edit them again</source>
+        <translation>إخفاء صفوف النداءات والمربعات والبلدان فوق تردد RX لإعطاء مساحة أكبر لفكوك الترميز. يستمر الإبراز بالعمل؛ ألغِ التأشير لتعديلها مجددًا</translation>
+    </message>
+    <message>
+        <source>Colour</source>
+        <translation>اللون</translation>
+    </message>
+    <message>
+        <source>Colour of the decodes highlighted by the callsigns, grids and countries rows</source>
+        <translation>لون فكوك الترميز المبرزة بصفوف النداءات والمربعات والبلدان</translation>
+    </message>
+    <message>
+        <source>Colour of the highlighted decodes</source>
+        <translation>لون فكوك الترميز المبرزة</translation>
+    </message>
+    <message>
+        <source>Highlight callsigns, grids, countries…</source>
+        <translation>إبراز النداءات والمربعات والبلدان…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2295"/>
+        <source>Bypass: the display filters no longer hide anything. Turning it on switches off Filters and CQ/73; turning one of them on switches Bypass off.</source>
+        <translation>Bypass: لا تخفي مرشحات العرض شيئًا بعد الآن. تشغيله يطفئ المرشحات وCQ/73؛ وتشغيل أحدهما يطفئ Bypass.</translation>
+    </message>
+    <message>
+        <source>Remove correction</source>
+        <translation>إزالة التصحيح</translation>
+    </message>
+    <message>
+        <source>The correction goes on in small steps, one per period, up to %1 s.</source>
+        <translation>يستمر التصحيح بخطوات صغيرة، خطوة لكل فترة، حتى %1 s.</translation>
+    </message>
+    <message>
+        <source>Clock correction removed</source>
+        <translation>أُزيل تصحيح الساعة</translation>
+    </message>
+    <message>
+        <source>NBMODES uses the PC time as it is. Automatic correction is off: turn it on again below or with a right click on the NTP offset.</source>
+        <translation>يستخدم NBMODES وقت الحاسوب كما هو. التصحيح التلقائي مطفأ: شغّله مجددًا أدناه أو بالنقر الأيمن على إزاحة NTP.</translation>
+    </message>
+    <message>
+        <source>NBMODES uses the PC time as it is.</source>
+        <translation>يستخدم NBMODES وقت الحاسوب كما هو.</translation>
+    </message>
+    <message>
+        <source>Clock correction %1 s</source>
+        <translation>تصحيح الساعة %1 s</translation>
+    </message>
+    <message>
+        <source>It starts at the beginning of the next period (never while transmitting).</source>
+        <translation>يبدأ عند بداية الفترة التالية (أبدًا أثناء الإرسال).</translation>
+    </message>
+    <message>
+        <source>Clock correction removed at the beginning of the next period</source>
+        <translation>يُزال تصحيح الساعة عند بداية الفترة التالية</translation>
+    </message>
+    <message>
+        <source>Automatic correction is off: turn it on again below or with a right click on the NTP offset.</source>
+        <translation>التصحيح التلقائي مطفأ: شغّله مجددًا أدناه أو بالنقر الأيمن على إزاحة NTP.</translation>
+    </message>
+    <message>
+        <source>⚠ PC clock ahead %1 s: NBMODES corrects 3 s, the most it can</source>
+        <translation>⚠ ساعة الحاسوب متقدمة %1 s: يصحّح NBMODES 3 s، أقصى ما يستطيع</translation>
+    </message>
+    <message>
+        <source>⚠ PC clock behind %1 s: NBMODES corrects 3 s, the most it can</source>
+        <translation>⚠ ساعة الحاسوب متأخرة %1 s: يصحّح NBMODES 3 s، أقصى ما يستطيع</translation>
+    </message>
+    <message>
+        <source>NBMODES corrects at most ±3 s.</source>
+        <translation>يصحّح NBMODES بحد أقصى ±3 s.</translation>
+    </message>
+    <message>
+        <source>Fix the Windows time: Settings › Date &amp; time › Sync now (on Windows 7: Date and Time › Internet Time › Update now).</source>
+        <translation>اضبط وقت Windows: الإعدادات › التاريخ والوقت › المزامنة الآن (على Windows 7: التاريخ والوقت › وقت الإنترنت › تحديث الآن).</translation>
+    </message>
+    <message>
+        <source>PC clock ahead %1 s: corrected %2 s</source>
+        <translation>ساعة الحاسوب متقدمة %1 s: صُحّح %2 s</translation>
+    </message>
+    <message>
+        <source>PC clock behind %1 s: corrected %2 s</source>
+        <translation>ساعة الحاسوب متأخرة %1 s: صُحّح %2 s</translation>
+    </message>
+    <message>
+        <source>Close: it comes back only if the measure changes</source>
+        <translation>إغلاق: لا يعود إلا إذا تغير القياس</translation>
+    </message>
+    <message>
+        <source>Apply the correction by itself: from NTP when a server answers, otherwise from the average DT of the FT8/FT4 decodes</source>
+        <translation>طبّق التصحيح تلقائيًا: من NTP عندما يجيب خادم، وإلا من متوسط DT لفكوك FT8/FT4</translation>
+    </message>
+    <message>
+        <source>Measured with the NTP server %1.</source>
+        <translation>مقيس بخادم NTP %1.</translation>
+    </message>
+    <message>
+        <source>Measured with the average DT of the FT8/FT4 decodes (the NTP server says the PC clock is right).</source>
+        <translation>مقيس بمتوسط DT لفكوك FT8/FT4 (يقول خادم NTP إن ساعة الحاسوب صحيحة).</translation>
+    </message>
+    <message>
+        <source>No NTP server answers: measured with the average DT of the FT8/FT4 decodes.</source>
+        <translation>لا يجيب أي خادم NTP: مقيس بمتوسط DT لفكوك FT8/FT4.</translation>
+    </message>
+    <message>
+        <source>The NTP server says the PC clock is right: the delay is probably in the audio (sound card or radio). Correcting from the decodes also moves your transmissions.</source>
+        <translation>يقول خادم NTP إن ساعة الحاسوب صحيحة: التأخير على الأرجح في الصوت (بطاقة الصوت أو الراديو). التصحيح من فكوك الترميز يحرّك إرسالك أيضًا.</translation>
+    </message>
+    <message>
+        <source>FT8 and FT4 need the clock within ±0.5 s.</source>
+        <translation>يحتاج FT8 وFT4 إلى ساعة ضمن ±0.5 s.</translation>
+    </message>
+    <message>
+        <source>From now on NBMODES uses PC time %1 s to receive, transmit and timestamp the decodes; the Windows clock is not changed.</source>
+        <translation>من الآن يستخدم NBMODES وقت الحاسوب %1 s للاستقبال والإرسال وختم وقت فكوك الترميز؛ لا تتغير ساعة Windows.</translation>
+    </message>
+    <message>
+        <source>Remove correction (%1 s)</source>
+        <translation>إزالة التصحيح (%1 s)</translation>
+    </message>
+    <message>
+        <source>NTP server...</source>
+        <translation>خادم NTP...</translation>
+    </message>
+    <message>
+        <source>UTC time of this PC and its offset from the NTP server (right click: clock correction and server)</source>
+        <translation>وقت UTC لهذا الحاسوب وإزاحته عن خادم NTP (النقر الأيمن: تصحيح الساعة والخادم)</translation>
+    </message>
+    <message>
+        <source>The correction shifts only the periods of NBMODES (receive, transmit, UTC time of the decodes); the Windows clock is not changed. Better still: keep Windows synchronized (e.g. Meinberg NTP).</source>
+        <translation>لا يزيح التصحيح سوى فترات NBMODES (الاستقبال والإرسال ووقت UTC لفكوك الترميز)؛ لا تتغير ساعة Windows. والأفضل: أبقِ Windows متزامنًا (مثل Meinberg NTP).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7481"/>
+        <source>Off. Turn it on here or from ☰ › Automation › Multi Answer: this card then shows the transmit slots and the queue of who calls you.</source>
+        <translation>مطفأ. شغّله هنا أو من ☰ › الأتمتة › Multi Answer: تعرض هذه البطاقة حينئذ خانات الإرسال وطابور من يناديك.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1879"/>
+        <source>These choices are for the replies to &lt;b&gt;your&lt;/b&gt; CQ. To call one station as soon as it is decoded (even unattended): write its call in &lt;b&gt;DX Call&lt;/b&gt; and &lt;b&gt;right-click Enable Tx&lt;/b&gt;. To keep waiting for the DX when it is not decoded: Settings › General, «then wait for the DX and call again when decoded».</source>
+        <translation>هذه الخيارات للرد على &lt;b&gt;CQ الخاص بك&lt;/b&gt;. لنداء محطة واحدة حالما تُفك (حتى دون حضور): اكتب نداءها في &lt;b&gt;DX Call&lt;/b&gt; و&lt;b&gt;انقر بالزر الأيمن على «تفعيل TX»&lt;/b&gt;. لمواصلة انتظار DX عندما لا يُفك: الإعدادات › عام، «ثم انتظر DX وناده مجددًا عند فك ترميزه».</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmcallinfo.cpp" line="1"/>
+        <source>DXCC, zones, distance and QSOs in the log of the DX call (new in bold), and QRZ.com or HamQTH data</source>
+        <translation>DXCC والمناطق والمسافة وQSO في السجل لنداء DX (الجديد بخط غليظ)، وبيانات QRZ.com أو HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_waitpounce.cpp" line="72"/>
+        <source>Choose it in ☰ › Automation › Answer to CQ (CQ:).</source>
+        <translation>اختره في ☰ › الأتمتة › الرد على CQ (CQ:).</translation>
+    </message>
+    <message>
+        <source>%1 not decoded: Tx off, waiting for %1 (Tx starts again as soon as it is decoded)</source>
+        <translation>%1 لم يُفك: Tx مطفأ، بانتظار %1 (يعود Tx حالما يُفك ترميزه)</translation>
+    </message>
+    <message>
+        <source>No QSO with %1 after %2 calls: no longer waiting</source>
+        <translation>لا QSO مع %1 بعد %2 نداءات: انتهى الانتظار</translation>
+    </message>
+    <message>
+        <source>Call lock: %1. As soon as %2 is decoded (even if hidden by the Band Activity filters) the call is prepared as with a double-click and Tx is enabled, for at most the Tx watchdog time; with no answer Tx stops and it waits again. Logging the QSO, Halt Tx or another right-click turns it off.</source>
+        <translation>قفل النداء: %1. حالما يُفك %2 (حتى لو أخفته مرشحات نشاط النطاق) يُجهَّز النداء كما بالنقر المزدوج ويُفعَّل Tx، لمدة مراقب Tx على الأكثر؛ دون رد يتوقف Tx وينتظر مجددًا. تسجيل QSO أو «إيقاف TX» أو نقرة يمنى أخرى تطفئه.</translation>
+    </message>
+    <message>
+        <source>Right-click: wait for the callsign in the DX Call field and call it as soon as it is decoded.</source>
+        <translation>النقر الأيمن: انتظر النداء الموجود في حقل DX Call وناده حالما يُفك ترميزه.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)</source>
+        <translation>الاستماع بتدوير النطاقات (RX فقط)</translation>
+    </message>
+    <message>
+        <source>Changes band every N periods, by night, day and grey line at your locator. Transmission stays blocked while it is on.</source>
+        <translation>يغيّر النطاق كل N فترة، حسب الليل والنهار والخط الرمادي في مربعك. يبقى الإرسال محظورًا أثناء تشغيله.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)…</source>
+        <translation>الاستماع بتدوير النطاقات (RX فقط)…</translation>
+    </message>
+    <message>
+        <source>Band rotation listening</source>
+        <translation>الاستماع بتدوير النطاقات</translation>
+    </message>
+    <message>
+        <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
+        <translation>اضبط مربعك في الإعدادات › عام: يلزم لمعرفة الشروق والغروب.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening on: transmission blocked</source>
+        <translation>الاستماع بتدوير النطاقات مشغّل: الإرسال محظور</translation>
+    </message>
+    <message>
+        <source>Band rotation listening off</source>
+        <translation>الاستماع بتدوير النطاقات مطفأ</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only): transmission blocked</source>
+        <translation>الاستماع بتدوير النطاقات (RX فقط): الإرسال محظور</translation>
+    </message>
+    <message>
+        <source>Band rotation listening: %1</source>
+        <translation>الاستماع بتدوير النطاقات: %1</translation>
+    </message>
+    <message>
+        <source>not confirmed on LoTW</source>
+        <translation>غير مؤكد على LoTW</translation>
+    </message>
+    <message>
+        <source>Wavelog: QSO sent, %1 still queued</source>
+        <translation>Wavelog: أُرسلت QSO، %1 ما زالت في الطابور</translation>
+    </message>
+    <message>
+        <source>Wavelog: upload failed, %1 QSO queued — %2</source>
+        <translation>Wavelog: فشل الرفع، %1 من QSO في الطابور — %2</translation>
+    </message>
+    <message>
+        <source>blocked: band rotation listening (RX only)</source>
+        <translation>محظور: الاستماع بتدوير النطاقات (RX فقط)</translation>
+    </message>
+    <message>
+        <source>Q65 presets by use</source>
+        <translation>إعدادات Q65 المسبقة حسب الاستخدام</translation>
+    </message>
+    <message>
+        <source>Q65 %1 s, submode %2, F Tol %3 Hz, Max Drift %4, Tx %5 Hz%6. The radio frequency is not changed.</source>
+        <translation>Q65 %1 s، الوضع الفرعي %2، F Tol %3 Hz، Max Drift %4، Tx %5 Hz%6. لا يتغير تردد الراديو.</translation>
+    </message>
+    <message>
+        <source>, Decode after EME delay</source>
+        <translation>، فك الترميز بعد تأخير EME</translation>
+    </message>
+    <message>
+        <source>Q65 preset: %1</source>
+        <translation>إعداد Q65 مسبق: %1</translation>
+    </message>
+    <message>
+        <source> · averaging needs &quot;Enable VHF and submode features&quot; in Settings &gt; General</source>
+        <translation> · يتطلب المتوسط «Enable VHF and submode features» في الإعدادات &gt; عام</translation>
+    </message>
+    <message>
+        <source>Q65 preset not applied: mode locked or transmitting</source>
+        <translation>لم يُطبق إعداد Q65 المسبق: النمط مقفل أو جارٍ الإرسال</translation>
+    </message>
+    <message>
+        <source>Q65 for aircraft scatter (15B, Max Drift 50)</source>
+        <translation>Q65 لـ aircraft scatter (15B، Max Drift 50)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_station.cpp" line="1"/>
+        <source>Station check…</source>
+        <translation>فحص المحطة…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Read-only check: COM ports, sound cards, other radio programs, Windows clock, UDP to the log, and what changed since a session that worked</source>
+        <translation>فحص للقراءة فقط: منافذ COM وبطاقات الصوت وبرامج الراديو الأخرى وساعة Windows وUDP إلى السجل، وما تغير منذ جلسة عملت</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx blocked: the instance “%1” of the lock group “%2” is transmitting. Tx starts when it ends, if still in time, otherwise in the next Tx period.</source>
+        <translation>Tx محظور: النسخة «%1» من مجموعة القفل «%2» ترسل. يبدأ Tx عند انتهائها إن بقي وقت، وإلا في فترة Tx التالية.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx stopped: another instance of the lock group “%1” took over while this one was stuck.</source>
+        <translation>توقف Tx: تولّت نسخة أخرى من مجموعة القفل «%1» بينما كانت هذه عالقة.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances</source>
+        <translation>قفل TX بين النسخ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Turn it on in every instance that must take part. If an instance closes badly the lock is released at once; if it hangs, after %1 s. Only on this PC, no network.</source>
+        <translation>لنسختي NBMODES أو أكثر (مشغّلة بـ --rig-name) تتشارك هوائيًا أو مضخمًا أو نطاقًا: لا تبدأ نسخة الإرسال أبدًا بينما ترسل نسخة أخرى من مجموعة القفل نفسها. شغّله في كل نسخة يجب أن تشارك. إن أُغلقت نسخة بشكل سيئ يُرفع القفل فورًا؛ وإن تجمدت فبعد %1 s. على هذا الحاسوب فقط، دون شبكة.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Block TX if another instance is transmitting</source>
+        <translation>منع TX إذا كانت نسخة أخرى ترسل</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Only the instances with the same group block each other (capitals and spaces at the ends do not count)</source>
+        <translation>لا تمنع بعضها إلا النسخ ذات المجموعة نفسها (الأحرف الكبيرة والمسافات في الأطراف لا تُحتسب)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock group:</source>
+        <translation>مجموعة القفل:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: the lock is not available on this PC.</source>
+        <translation>الآن: القفل غير متاح على هذا الحاسوب.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: no instance of the group “%1” is transmitting.</source>
+        <translation>الآن: لا ترسل أي نسخة من المجموعة «%1».</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: this instance is transmitting (group “%1”).</source>
+        <translation>الآن: هذه النسخة ترسل (المجموعة «%1»).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: “%1” is transmitting (group “%2”).</source>
+        <translation>الآن: «%1» ترسل (المجموعة «%2»).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances…</source>
+        <translation>قفل TX بين النسخ…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Instances of NBMODES of the same lock group never transmit at the same time</source>
+        <translation>نسخ NBMODES من مجموعة القفل نفسها لا ترسل أبدًا في الوقت نفسه</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Warning: the Tx lock between instances is not available on this PC: this instance does not check the others.</source>
+        <translation>تحذير: قفل Tx بين النسخ غير متاح على هذا الحاسوب: هذه النسخة لا تفحص الأخريات.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx waits: it is the turn of the instance %1 of the lock group “%2”, this one transmitted last.</source>
+        <translation>Tx ينتظر: دور النسخة %1 من مجموعة القفل «%2»، هذه أرسلت آخرًا.</translation>
+    </message>
+    <message>
+        <source>Hide messages with unknown callsign &lt;...&gt;</source>
+        <translation>إخفاء الرسائل ذات النداء المجهول &lt;...&gt;</translation>
+    </message>
+    <message>
+        <source>Hides messages with a callsign that could not be resolved (&lt;...&gt;): you cannot answer them. Messages with your callsign always stay visible.</source>
+        <translation>يخفي الرسائل التي فيها نداء تعذر حلّه (&lt;...&gt;): لا يمكنك الرد عليها. تبقى الرسائل التي فيها نداؤك ظاهرة دائمًا.</translation>
+    </message>
+    <message>
+        <source>Hide unknown DXCC</source>
+        <translation>إخفاء DXCC المجهول</translation>
+    </message>
+    <message>
+        <source>Hides messages from a callsign that is in no DXCC entity of cty.dat (often a false decode). Messages with your callsign and the DX in progress always stay visible.</source>
+        <translation>يخفي رسائل من نداء ليس في أي كيان DXCC في cty.dat (غالبًا فك ترميز خاطئ). تبقى الرسائل التي فيها نداؤك وDX الجاري ظاهرة دائمًا.</translation>
+    </message>
+    <message>
+        <source>Show only CQ, RR73 and 73</source>
+        <translation>عرض CQ وRR73 و73 فقط</translation>
+    </message>
+    <message>
+        <source>Shows only CQ/QRZ and the messages that end a QSO (RR73, 73): who is free now or in a moment. Messages with your callsign and the DX in progress always stay visible; «Bypass» shows everything.</source>
+        <translation>يعرض فقط CQ/QRZ والرسائل التي تنهي QSO (RR73, 73): من هو متاح الآن أو بعد لحظة. تبقى الرسائل التي فيها نداؤك وDX الجاري ظاهرة دائمًا؛ «Bypass» يعرض كل شيء.</translation>
+    </message>
+    <message>
+        <source>QSY message...</source>
+        <translation>رسالة QSY...</translation>
+    </message>
+    <message>
+        <source>Compose a free text QSY message (for example QSY 14080 FT4) and put it in Tx5.</source>
+        <translation>كوّن رسالة QSY بنص حر (مثل QSY 14080 FT4) وضعها في Tx5.</translation>
+    </message>
+    <message>
+        <source>QSY message</source>
+        <translation>رسالة QSY</translation>
+    </message>
+    <message>
+        <source> kHz</source>
+        <translation> kHz</translation>
+    </message>
+    <message>
+        <source>(too long)</source>
+        <translation>(طويلة جدًا)</translation>
+    </message>
+    <message>
+        <source>New frequency:</source>
+        <translation>التردد الجديد:</translation>
+    </message>
+    <message>
+        <source>Mode:</source>
+        <translation>النمط:</translation>
+    </message>
+    <message>
+        <source>FT8/FT4: decode only inside the radio RX filter</source>
+        <translation>FT8/FT4: فك الترميز داخل مرشح RX للراديو فقط</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 look for signals only inside the RX filter the radio reports (TCI radios: SunSDR, ExpertSDR...): no candidates where the radio lets nothing through, less CPU on slow PCs. Off by default: with a narrow filter the stations outside it are not decoded. Without a filter from the radio (Hamlib CAT gives only the width, not where it sits) it decodes as before.</source>
+        <translation>يبحث FT8/FT4 عن الإشارات داخل مرشح RX الذي يبلغه الراديو فقط (راديوهات TCI: SunSDR, ExpertSDR...): لا مرشحين حيث لا يمرر الراديو شيئًا، استهلاك CPU أقل على الحواسيب البطيئة. مطفأ افتراضيًا: مع مرشح ضيق لا تُفك المحطات خارجه. دون مرشح من الراديو (يعطي CAT Hamlib العرض فقط لا الموضع) يفك الترميز كما في السابق.</translation>
+    </message>
+    <message>
+        <source>&lt;...&gt; calls</source>
+        <translation>نداءات &lt;...&gt;</translation>
+    </message>
+    <message>
+        <source>unknown DXCC</source>
+        <translation>DXCC مجهول</translation>
+    </message>
+    <message>
+        <source>only CQ/RR73/73</source>
+        <translation>CQ/RR73/73 فقط</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="45"/>
+        <source>Calibrate ALC with Tune…</source>
+        <translation>معايرة ALC بـ «ضبط»…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
+        <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Radio. Needs a radio that reports the ALC via CAT.</source>
+        <translation>يرسل حاملًا (ضبط) لمدة 25 s كحد أقصى ويحرك Vol TX حتى يقرأ ALC الراديو الهدف في الإعدادات › الراديو. يتطلب راديو يبلغ ALC عبر CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
+        <source>Decode history (ALL.TXT)…</source>
+        <translation>سجل فكوك الترميز (ALL.TXT)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="65"/>
+        <source>Search the decodes saved in ALL.TXT by callsign, band, mode and UTC dates</source>
+        <translation>البحث في فكوك الترميز المحفوظة في ALL.TXT حسب النداء والنطاق والنمط وتواريخ UTC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="177"/>
+        <source>Sound card input saturated (%1 samples at full scale): lower the USB/AF level of the radio or the Windows recording level</source>
+        <translation>إدخال بطاقة الصوت مشبع (%1 عينة عند أقصى المقياس): اخفض مستوى USB/AF للراديو أو مستوى التسجيل في Windows</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="203"/>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="215"/>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="281"/>
+        <source>ALC calibration</source>
+        <translation>معايرة ALC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="204"/>
+        <source>The radio is not connected via CAT.</source>
+        <translation>الراديو غير متصل عبر CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="207"/>
+        <source>Stop the transmission and turn off Enable Tx first.</source>
+        <translation>أوقف الإرسال وأطفئ «تفعيل TX» أولًا.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="212"/>
+        <source>Not in WSPR, FST4W or Echo: choose FT8 (or another mode) first.</source>
+        <translation>ليس في WSPR أو FST4W أو Echo: اختر FT8 (أو نمطًا آخر) أولًا.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="216"/>
+        <source>NBMODES will transmit a carrier (Tune) on %1 Hz for at most 25 seconds and move Vol TX until the radio&apos;s ALC reads %2 %.
+
+The antenna or a dummy load must be connected. You can stop at any time with Tune or Halt Tx.
+
+The ALC is read only with Settings › Radio › Read and display PWR and SWR.
+
+Start?</source>
+        <translation>سيرسل NBMODES حاملًا (ضبط) على %1 Hz لمدة 25 ثانية كحد أقصى ويحرك Vol TX حتى يقرأ ALC الراديو %2 %.
+
+يجب أن يكون الهوائي أو حمل وهمي موصولًا. يمكنك الإيقاف في أي وقت بـ «ضبط» أو «إيقاف TX».
+
+لا يُقرأ ALC إلا مع الإعدادات › الراديو › قراءة وعرض PWR وSWR.
+
+هل تبدأ؟</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="226"/>
+        <source>Tune did not start.</source>
+        <translation>لم يبدأ «ضبط».</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="235"/>
+        <source>ALC calibration running: Tune on, Vol TX moves by itself</source>
+        <translation>معايرة ALC جارية: «ضبط» يعمل، وVol TX يتحرك تلقائيًا</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="269"/>
+        <source>Done: ALC %1 % with Vol TX %2 dB.</source>
+        <translation>تم: ALC %1 % مع Vol TX %2 dB.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="270"/>
+        <source>Vol TX is at maximum but the ALC is still below the target: raise the USB/ACC input level of the radio, or lower the target.</source>
+        <translation>Vol TX في أقصاه لكن ALC ما زال دون الهدف: ارفع مستوى إدخال USB/ACC في الراديو، أو اخفض الهدف.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="272"/>
+        <source>Vol TX is at minimum but the ALC is still above the target: lower the USB/ACC input level of the radio, or raise the target.</source>
+        <translation>Vol TX في أدناه لكن ALC ما زال فوق الهدف: اخفض مستوى إدخال USB/ACC في الراديو، أو ارفع الهدف.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="274"/>
+        <source>Not finished within 25 seconds: Vol TX restored.</source>
+        <translation>لم تنتهِ خلال 25 ثانية: أُعيد Vol TX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="275"/>
+        <source>No ALC reading from the radio: check Settings › Radio › Read and display PWR and SWR and that the radio reports the ALC via CAT. Vol TX restored.</source>
+        <translation>لا قراءة ALC من الراديو: تحقق من الإعدادات › الراديو › قراءة وعرض PWR وSWR ومن أن الراديو يبلغ ALC عبر CAT. أُعيد Vol TX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="277"/>
+        <source>Stopped: Vol TX restored.</source>
+        <translation>أُوقف: أُعيد Vol TX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="270"/>
+        <source>ALC calibration is disabled with --test-mode: it would key the real radio.</source>
+        <translation>معايرة ALC معطّلة مع --test-mode: كانت ستشغّل إرسال الراديو الحقيقي.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="280"/>
+        <source>ALC calibration: %1</source>
+        <translation>معايرة ALC: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="380"/>
+        <source>DXpedition calendar not updated: %1</source>
+        <translation>لم يُحدَّث تقويم بعثات DXpedition: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="380"/>
+        <source>no events in the file</source>
+        <translation>لا أحداث في الملف</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="531"/>
+        <source>file larger than 2 MB</source>
+        <translation>الملف أكبر من 2 MB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_decodium.cpp" line="388"/>
+        <source>DXpedition calendar: %1 operations, %2 callsigns active today</source>
+        <translation>تقويم بعثات DXpedition: %1 عملية، %2 نداء نشط اليوم</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4526"/>
+        <source>DXpeditions active today (NG3K calendar, DXCAL)</source>
+        <translation>بعثات DXpedition النشطة اليوم (تقويم NG3K, DXCAL)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4528"/>
+        <source>Add them to the DXpedition list</source>
+        <translation>إضافتها إلى قائمة DXpedition</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4530"/>
+        <source>Download the calendar once a day (about 12 KB)</source>
+        <translation>نزّل التقويم مرة في اليوم (نحو 12 KB)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4533"/>
+        <source>Update now</source>
+        <translation>تحديث الآن</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4543"/>
+        <source>Never downloaded.</source>
+        <translation>لم يُنزَّل قط.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4544"/>
+        <source>Updated %1 UTC. Active today: %2</source>
+        <translation>حُدّث %1 UTC. النشطة اليوم: %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4550"/>
+        <source>Downloading…</source>
+        <translation>يُنزَّل…</translation>
+    </message>
+    <message>
+        <source>PSK Reporter map</source>
+        <translation>خريطة PSK Reporter</translation>
+    </message>
+    <message>
+        <source>Open the PSK Reporter map in the browser: who heard my callsign in the last 15 minutes, on the current band and mode.</source>
+        <translation>افتح خريطة PSK Reporter في المتصفح: من سمع ندائي في آخر 15 دقيقة، على النطاق والنمط الحاليين.</translation>
+    </message>
+    <message>
+        <source>Enter your callsign in Settings first.</source>
+        <translation>أدخل نداءك في الإعدادات أولًا.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>How far above the noise floor a pulse must be to be removed. Lower = more pulses removed, but also the peaks of strong signals; 14 dB is the default.</source>
+        <translation>كم يجب أن تعلو النبضة فوق أرضية الضوضاء حتى تُزال. أقل = إزالة نبضات أكثر، لكن أيضًا قمم الإشارات القوية؛ 14 dB هو الافتراضي.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>threshold</source>
+        <translation>العتبة</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Frequency error of the SDR crystal. Not used with QO-100 (the beacon corrects it), with IC-7610 and TCI (calibrate the radio) and with rtl_tcp when the address already has ppm=.</source>
+        <translation>خطأ تردد بلورة SDR. لا يُستخدم مع QO-100 (المنارة تصححه) ومع IC-7610 وTCI (عاير الراديو) ومع rtl_tcp عندما يحتوي العنوان على ppm= أصلًا.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Calibrate…</source>
+        <translation>معايرة…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Computes the correction from a signal whose true audio frequency you know</source>
+        <translation>يحسب التصحيح من إشارة تعرف ترددها الصوتي الحقيقي</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Frequency correction</source>
+        <translation>تصحيح التردد</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>SDR frequency calibration</source>
+        <translation>معايرة تردد SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Tune a signal whose frequency you know (a beacon, a carrier, a station heard on the radio at the same time).</source>
+        <translation>اضبط على إشارة تعرف ترددها (منارة، حامل، محطة مسموعة على الراديو في الوقت نفسه).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Audio frequency shown by the SDR</source>
+        <translation>التردد الصوتي المعروض من SDR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>True audio frequency</source>
+        <translation>التردد الصوتي الحقيقي</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Pause the SDR channels on the radio band while transmitting</source>
+        <translation>إيقاف قنوات SDR على نطاق الراديو مؤقتًا أثناء الإرسال</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With the antenna shared with the radio, during your own TX the SDR hears only your signal: those periods are not decoded (less CPU, no false lines). Only the wide channels and the second channel on the band of the radio pause; not with QO-100.</source>
+        <translation>مع هوائي مشترك مع الراديو، أثناء TX الخاص بك يسمع SDR إشارتك فقط: لا تُفك تلك الفترات (استهلاك CPU أقل، لا أسطر خاطئة). تتوقف مؤقتًا القنوات العريضة والقناة الثانية على نطاق الراديو فقط؛ ليس مع QO-100.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Wanted %1 heard on %2 MHz %3 (HF wide listening)</source>
+        <translation>سُمع المطلوب %1 على %2 MHz %3 (الاستماع العريض لـ HF)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>With this source the correction is not used: calibrate the radio, or change ppm= in the rtl_tcp address.</source>
+        <translation>مع هذا المصدر لا يُستخدم التصحيح: عاير الراديو، أو غيّر ppm= في عنوان rtl_tcp.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>The result is %1 ppm, a lot for an SDR (%2 Hz at this frequency). Are «shown» and «true» perhaps swapped? Use it anyway?</source>
+        <translation>النتيجة %1 ppm، كثيرة على SDR (%2 Hz عند هذا التردد). هل «المعروض» و«الحقيقي» مبدّلان ربما؟ استخدامها رغم ذلك؟</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>DX cluster server not started on port %1: %2</source>
+        <translation>لم يبدأ خادم DX cluster على المنفذ %1: %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Wide listening to UDP: set the UDP server in Settings › Reporting</source>
+        <translation>الاستماع العريض إلى UDP: اضبط خادم UDP في الإعدادات › الإبلاغ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>I/Q output for QMAP/MAP65, centre (MHz)</source>
+        <translation>خرج I/Q لـ QMAP/MAP65، المركز (MHz)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Sends 96 kHz of I/Q around this frequency in the Linrad network format: in QMAP or MAP65 choose the network input (port 50004). For Q65 and JT65 in EME without Linrad. The SDR must cover the frequency (with a transverter set its offset in the field above, and leave the frequency offset of QMAP/MAP65 at 0; QMAP at 96000 Hz). At 192 kS/s the centre line of the SDR falls inside the output. CPU: a few percent at 2.4 MS/s, much more at 10 MS/s.</source>
+        <translation>يرسل 96 kHz من I/Q حول هذا التردد بتنسيق شبكة Linrad: اختر في QMAP أو MAP65 إدخال الشبكة (المنفذ 50004). لـ Q65 وJT65 في EME دون Linrad. يجب أن يغطي SDR التردد (مع محوّل اضبط إزاحته في الحقل أعلاه، واترك إزاحة تردد QMAP/MAP65 على 0؛ QMAP عند 96000 Hz). عند 192 kS/s يقع خط مركز SDR داخل الخرج. CPU: نسبة قليلة في المئة عند 2.4 MS/s، وأكثر بكثير عند 10 MS/s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>IP address of the computer running QMAP/MAP65 (127.0.0.1 = this one)</source>
+        <translation>عنوان IP للحاسوب الذي يشغّل QMAP/MAP65 (127.0.0.1 = هذا)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Centre of the 96 kHz sent to QMAP/MAP65 (e.g. 144.125, or 1296.065 with a transverter)</source>
+        <translation>مركز الـ 96 kHz المرسلة إلى QMAP/MAP65 (مثل 144.125، أو 1296.065 مع محوّل)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Edit…</source>
+        <translation>تحرير…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
+        <source>Profile (callsign and grid locator); the decodes stay</source>
+        <translation>الملف الشخصي (النداء ومربع الشبكة)؛ تبقى فكوك الترميز</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Text size</source>
+        <translation>حجم النص</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>This is how the decodes will look in Band Activity and Rx Frequency</source>
+        <translation>هكذا ستبدو فكوك الترميز في نشاط النطاق وتردد Rx</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Decodes: %1, %2 pt</source>
+        <translation>فكوك الترميز: %1، %2 pt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Windows and buttons: %1, %2 pt</source>
+        <translation>النوافذ والأزرار: %1، %2 pt</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Decoded text font</source>
+        <translation>خط النص المفكوك</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Font of windows and buttons</source>
+        <translation>خط النوافذ والأزرار</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Choose…</source>
+        <translation>اختيار…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Smaller</source>
+        <translation>أصغر</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>Larger</source>
+        <translation>أكبر</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12240"/>
+        <source>You can change them again later in Settings › General › Font.</source>
+        <translation>يمكنك تغييرها لاحقًا في الإعدادات › عام › الخط.</translation>
+    </message>
+    <message>
+        <source>Create support package…</source>
+        <translation>إنشاء حزمة دعم…</translation>
+    </message>
+    <message>
+        <source>Show the start screen again</source>
+        <translation>عرض شاشة البداية مجددًا</translation>
+    </message>
+    <message>
+        <source>The start screen will appear again at the next start of the program.</source>
+        <translation>ستظهر شاشة البداية مجددًا عند التشغيل التالي للبرنامج.</translation>
+    </message>
+    <message>
+        <source>The start screen is already on: it appears at every start of the program.</source>
+        <translation>شاشة البداية مشغّلة بالفعل: تظهر عند كل تشغيل للبرنامج.</translation>
+    </message>
+    <message>
+        <source>What&apos;s new in NBMODES-IC8TEM %1</source>
+        <translation>الجديد في NBMODES-IC8TEM %1</translation>
+    </message>
+    <message>
+        <source>The 10 news of version %1:</source>
+        <translation>الأخبار العشرة في الإصدار %1:</translation>
+    </message>
+    <message>
+        <source>Everything is explained in the manual: ☰ › Help › NBMODES manual.</source>
+        <translation>كل شيء مشروح في الدليل: ☰ › مساعدة › دليل NBMODES.</translation>
+    </message>
+    <message>
+        <source>Open the manual</source>
+        <translation>فتح الدليل</translation>
+    </message>
+    <message>
+        <source>A .zip for IC8TEM with the verbose log, the settings without passwords and a description of the PC. Nothing is sent.</source>
+        <translation>ملف .zip لـ IC8TEM فيه السجل المفصل والإعدادات دون كلمات مرور ووصف للحاسوب. لا يُرسل شيء.</translation>
+    </message>
+    <message>
+        <source>Parks on the Air activators (api.pota.app), read every 90 s while this window is open</source>
+        <translation>منشّطو Parks on the Air (api.pota.app)، تُقرأ كل 90 s ما دامت هذه النافذة مفتوحة</translation>
+    </message>
+    <message>
+        <source>POTA: %1 spots, %2 UTC</source>
+        <translation>POTA: %1 spot، %2 UTC</translation>
+    </message>
+    <message>
+        <source>POTA: %1</source>
+        <translation>POTA: %1</translation>
+    </message>
+    <message>
+        <source>green rows = POTA</source>
+        <translation>الصفوف الخضراء = POTA</translation>
+    </message>
+    <message>
+        <source>POTA spot by %1</source>
+        <translation>POTA spot من %1</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard in %1, now the mode is %2</source>
+        <translation>CQ الفائتة: سُمع ذلك CQ بنمط %1، والنمط الآن %2</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard on %1, now the band is %2</source>
+        <translation>CQ الفائتة: سُمع ذلك CQ على %1، والنطاق الآن %2</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: not while transmitting</source>
+        <translation>TX في الفجوة الحرة: ليس أثناء الإرسال</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: only in FT8 and FT4 (not as Fox)</source>
+        <translation>TX في الفجوة الحرة: في FT8 وFT4 فقط (وليس كـ Fox)</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no decodes yet on this band</source>
+        <translation>TX في الفجوة الحرة: لا فكوك ترميز بعد على هذا النطاق</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no free gap of at least %1 Hz, Tx stays at %2 Hz</source>
+        <translation>TX في الفجوة الحرة: لا توجد فجوة حرة لا تقل عن %1 Hz، يبقى Tx على %2 Hz</translation>
+    </message>
+    <message>
+        <source>Tx %1 Hz: middle of the free gap %2-%3 Hz (decodes of the last %4 periods)</source>
+        <translation>Tx %1 Hz: منتصف الفجوة الحرة %2-%3 Hz (فكوك آخر %4 فترات)</translation>
+    </message>
+    <message>
+        <source>TX in the widest free gap</source>
+        <translation>TX في أوسع فجوة حرة</translation>
+    </message>
+    <message>
+        <source>Moves the Tx frequency to the middle of the widest free stretch between 250 and 2950 Hz, looking at the decodes of the last 4 periods (FT8, FT4). Only when you ask: never by itself.</source>
+        <translation>ينقل تردد Tx إلى منتصف أوسع امتداد حر بين 250 و2950 Hz، بالنظر إلى فكوك آخر 4 فترات (FT8, FT4). عند طلبك فقط: أبدًا من تلقاء نفسه.</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap (Ctrl+Shift+T)</source>
+        <translation>Tx في أوسع فجوة حرة (Ctrl+Shift+T)</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap</source>
+        <translation>Tx في أوسع فجوة حرة</translation>
+    </message>
+    <message>
+        <source>Missed CQs…</source>
+        <translation>CQ الفائتة…</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band: call, band, last SNR, times heard, how long ago. Collects only while the window is open.</source>
+        <translation>من نادى CQ وليس في السجل على ذلك النطاق: النداء والنطاق وآخر SNR وعدد مرات السماع ومنذ متى. يجمع ما دامت النافذة مفتوحة فقط.</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>إخفاء الحاملات الثابتة (قناع متعلَّم)</translation>
+    </message>
+    <message>
+        <source>Learns the audio frequencies with a fixed carrier (it stays when you change the radio frequency) and draws them at the noise level in the waterfall. Only the drawing: the decoders get the audio unchanged. The mask turns off by itself when the carrier goes away and is kept between starts.</source>
+        <translation>يتعلم الترددات الصوتية ذات الحامل الثابت (يبقى عند تغيير تردد الراديو) ويرسمها بمستوى الضوضاء في الشلال. الرسم فقط: تتلقى المفككات الصوت دون تغيير. ينطفئ القناع تلقائيًا عند زوال الحامل ويُحفظ بين مرات التشغيل.</translation>
+    </message>
+    <message>
+        <source>JT65: maximum decodes per period</source>
+        <translation>JT65: أقصى عدد فكوك ترميز لكل فترة</translation>
+    </message>
+    <message>
+        <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
+        <translation>يتوقف JT65 بعد هذا العدد من فكوك الترميز في فترة واحدة (مثل «Max decoded signals» في MSHV): على الحواسيب البطيئة ينهي المفكك عمله في الوقت. الكل = بلا حد</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: line for periods without decodes</source>
+        <translation>Meteor scatter: سطر للفترات دون فكوك ترميز</translation>
+    </message>
+    <message>
+        <source>In Band Activity a dashed line «no decodes» marks each receive period with nothing decoded (as MSHV). Not for transmit periods or periods excluded from receive</source>
+        <translation>في نشاط النطاق يعلّم خط متقطع «لا فكوك» كل فترة استقبال لم يُفك فيها شيء (مثل MSHV). ليس لفترات الإرسال أو الفترات المستثناة من الاستقبال</translation>
+    </message>
+    <message>
+        <source>Warn when calling a station already worked (band and mode)</source>
+        <translation>تحذير عند نداء محطة سبق العمل معها (النطاق والنمط)</translation>
+    </message>
+    <message>
+        <source>After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual</source>
+        <translation>بعد النقر المزدوج على فك ترميز، يذكر شريط الحالة إن كان النداء موجودًا في السجل على هذا النطاق والنمط. تحذير فقط: يستمر النداء كالمعتاد</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>نسخة يومية من السجل (آخر 14 يومًا)</translation>
+    </message>
+    <message>
+        <source>Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)</source>
+        <translation>كل يوم، ثم كل ساعة، يُنسخ سجل ADIF وwsjtx.log إلى المجلد log-copies (مجلد لكل يوم، وتُحفظ آخر 14)</translation>
+    </message>
+    <message>
+        <source>Open the log copies folder</source>
+        <translation>فتح مجلد نسخ السجل</translation>
+    </message>
+    <message>
+        <source>Open the crash reports folder</source>
+        <translation>فتح مجلد تقارير الأعطال</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings to a file…</source>
+        <translation>تصدير إعدادات NBMODES إلى ملف…</translation>
+    </message>
+    <message>
+        <source>Writes all settings to an .ini file, without passwords and service keys</source>
+        <translation>يكتب كل الإعدادات في ملف .ini دون كلمات مرور ومفاتيح الخدمات</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings from a file…</source>
+        <translation>استيراد إعدادات NBMODES من ملف…</translation>
+    </message>
+    <message>
+        <source>Reads a file made with «Export NBMODES settings»: the values apply at the next start</source>
+        <translation>يقرأ ملفًا أُنشئ بـ «تصدير إعدادات NBMODES»: تسري القيم عند التشغيل التالي</translation>
+    </message>
+    <message>
+        <source>Warn if ALC stays over half scale</source>
+        <translation>تحذير إذا بقي ALC فوق نصف المقياس</translation>
+    </message>
+    <message>
+        <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
+        <translation>أثناء TX، إذا بقي ALC في الراديو فوق 50% لمدة 3 ثوانٍ يحذّر شريط الحالة مرة لكل إرسال: اخفض Vol TX (الأنماط الرقمية لا ينبغي أن تستخدم ALC). يتطلب القدرة وSWR من CAT</translation>
+    </message>
+    <message>
+        <source>Warn if power drops under half</source>
+        <translation>تحذير إذا انخفضت القدرة إلى أقل من النصف</translation>
+    </message>
+    <message>
+        <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
+        <translation>أثناء TX، إذا بقيت القدرة المقروءة من الراديو أقل من نصف الإرسال السابق على هذا النطاق لمدة 3 ثوانٍ يحذّر شريط الحالة مرة: تحقق من الهوائي والمضخم والكابلات</translation>
+    </message>
+    <message>
+        <source>Send 73 after RR73</source>
+        <translation>إرسال 73 بعد RR73</translation>
+    </message>
+    <message>
+        <source>On (usual): after my R+report and the DX&apos;s RR73, one 73 is sent. Off (as MSHV): the QSO is logged at the RR73 and the transmission stops without the 73. FT8, FT4, FT2 and Q65; not with special activities or Multi Answer</source>
+        <translation>تشغيل (المعتاد): بعد R+التقرير وRR73 من DX يُرسل 73 واحد. إيقاف (مثل MSHV): تُسجل QSO عند RR73 ويتوقف الإرسال دون 73. FT8 وFT4 وFT2 وQ65؛ ليس مع الأنشطة الخاصة أو Multi Answer</translation>
+    </message>
+    <message>
+        <source>NBMODES closed by a crash last time: report saved (File › Log › Open the crash reports folder)</source>
+        <translation>أُغلق NBMODES بسبب عطل في المرة الماضية: حُفظ التقرير (ملف › السجل › فتح مجلد تقارير الأعطال)</translation>
+    </message>
+    <message>
+        <source>no decodes</source>
+        <translation>لا فكوك</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings</source>
+        <translation>تصدير إعدادات NBMODES</translation>
+    </message>
+    <message>
+        <source>Settings (*.ini)</source>
+        <translation>الإعدادات (*.ini)</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>تعذرت كتابة %1</translation>
+    </message>
+    <message>
+        <source>Settings exported: %1 values (passwords and keys left out)</source>
+        <translation>صُدّرت الإعدادات: %1 قيمة (استُبعدت كلمات المرور والمفاتيح)</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings</source>
+        <translation>استيراد إعدادات NBMODES</translation>
+    </message>
+    <message>
+        <source>No settings found in %1</source>
+        <translation>لا إعدادات في %1</translation>
+    </message>
+    <message>
+        <source>Close and restart NBMODES to apply the settings.</source>
+        <translation>أغلق NBMODES وأعد تشغيله لتطبيق الإعدادات.</translation>
+    </message>
+    <message>
+        <source>The spectrum and the decoding will start from %1 Hz (WideGraph/StartFreq in the file): change it with «Start» in the Spectrum window.</source>
+        <translation>سيبدأ الطيف وفك الترميز من %1 Hz (WideGraph/StartFreq في الملف): غيّره بـ «Start» في نافذة الطيف.</translation>
+    </message>
+    <message>
+        <source>ALC at %1%: lower Vol TX</source>
+        <translation>ALC عند %1%: اخفض Vol TX</translation>
+    </message>
+    <message>
+        <source>Power %1 W, under half of the last transmission (%2 W): check antenna and cables</source>
+        <translation>القدرة %1 W، أقل من نصف الإرسال السابق (%2 W): تحقق من الهوائي والكابلات</translation>
+    </message>
+    <message>
+        <source>%1 is already in the log on %2 %3</source>
+        <translation>%1 موجود في السجل على %2 %3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is used only for PTT</source>
+        <translation>Split حر: يُستخدم الجهاز لـ PTT فقط</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>The program sends no TX frequency to the rig: choose Settings › Radio › Rig “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”, and tune the rig by hand. The frequency shown and logged is the one of the pair, e.g. QO-100: RX 10489.540, TX 2400.040 MHz (rig at 432.040 MHz with a 1968 MHz up-converter).</source>
+        <translation>لا يرسل البرنامج تردد TX إلى الجهاز: اختر الإعدادات › الراديو › الجهاز «لا شيء» مع PTT DTR أو RTS على منفذ COM للجهاز (أو VOX)، وتشغيل Split «لا شيء»، واضبط الجهاز يدويًا. التردد المعروض والمسجل هو تردد الزوج، مثل QO-100: RX 10489.540، TX 2400.040 MHz (الجهاز على 432.040 MHz مع محوّل رافع 1968 MHz).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is only the PTT. Settings › Radio: Rig “None” and PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”. The program sends no TX frequency: tune the rig by hand so that it transmits on the uplink %1 MHz at the dial (rig dial = uplink minus the up-converter oscillator, e.g. 2400.040 − 1968 = 432.040 MHz). The frequency shown is the downlink: “OK and go to RX frequency” puts it on %2 MHz. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; transmission is refused only if the uplink falls outside the transponder.</source>
+        <translation>Split حر: الجهاز هو PTT فقط. الإعدادات › الراديو: الجهاز «لا شيء» وPTT DTR أو RTS على منفذ COM للجهاز (أو VOX)، وتشغيل Split «لا شيء». لا يرسل البرنامج تردد TX: اضبط الجهاز يدويًا ليرسل على uplink %1 MHz على القرص (قرص الجهاز = uplink ناقص مذبذب المحوّل الرافع، مثل 2400.040 − 1968 = 432.040 MHz). التردد المعروض هو downlink: «موافق وانتقل إلى تردد RX» يضعه على %2 MHz. تُسجل QSO على uplink (FREQ/BAND) مع downlink في FREQ_RX/BAND_RX؛ لا يُرفض الإرسال إلا إذا خرج uplink عن المرسل المجيب.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="230"/>
+        <source>Callsign sub-profiles</source>
+        <translation>الملفات الفرعية للنداء</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="230"/>
+        <source>Configurations (radio, audio, everything)</source>
+        <translation>التهيئات (الراديو والصوت وكل شيء)</translation>
+    </message>
+    <message>
+        <source>Hold Tx Freq  %1 Hz</source>
+        <translation>تثبيت تردد Tx  %1 Hz</translation>
+    </message>
+    <message>
+        <source>ALC at work: Vol TX lowered to %1 dB</source>
+        <translation>ALC يعمل: خُفض Vol TX إلى %1 dB</translation>
+    </message>
+    <message>
+        <source>ALC still at work with Vol TX 6 dB lower: reduce the drive or the power on the radio</source>
+        <translation>ALC ما زال يعمل مع Vol TX أقل بـ 6 dB: قلل الدفع أو القدرة في الراديو</translation>
+    </message>
+    <message>
+        <source>Log QSO: first confirm or cancel the open Log QSO window of %1</source>
+        <translation>تسجيل QSO: أكد أو ألغِ أولًا نافذة تسجيل QSO المفتوحة لـ %1</translation>
+    </message>
+    <message>
+        <source>Log QSO: this QSO is already being logged</source>
+        <translation>تسجيل QSO: هذه QSO تُسجل بالفعل</translation>
+    </message>
+    <message>
+        <source>Log QSO: the confirmed QSO with %1 is already in the log. Press again to log it anyway</source>
+        <translation>تسجيل QSO: الـ QSO المؤكدة مع %1 موجودة في السجل بالفعل. اضغط مجددًا لتسجيلها رغم ذلك</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 is empty.</source>
+        <translation>Tx%1 فارغ.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 «%2» comes from your macros and is out of format: it is sent as free text and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 «%2» من ماكروك وخارج التنسيق: يُرسل كنص حر ولا يتعرف عليه Auto Seq.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 «%2» comes from your macros and is out of format: as free text only «%3» is sent and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 «%2» من ماكروك وخارج التنسيق: كنص حر يُرسل «%3» فقط ولا يتعرف عليه Auto Seq.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 «%2» comes from your macros and is not the kind of message this line needs: Auto Seq does not recognize it here.</source>
+        <translation>Tx%1 «%2» من ماكروك وليس نوع الرسالة الذي يحتاجه هذا السطر: لا يتعرف عليه Auto Seq هنا.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Message out of format</source>
+        <translation>رسالة خارج التنسيق</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Settings › Macro shows how to fix the macro.</source>
+        <translation>تعرض الإعدادات › ماكرو كيفية إصلاح الماكرو.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txmacros.cpp" line="1"/>
+        <source>Tx%1 from your macros is out of format: the standard message «%2» was sent (press Enable Tx to confirm yours)</source>
+        <translation>Tx%1 من ماكروك خارج التنسيق: أُرسلت الرسالة القياسية «%2» (اضغط «تفعيل TX» لتأكيد رسالتك)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>north</source>
+        <translation>شمال</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>east</source>
+        <translation>شرق</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>south</source>
+        <translation>جنوب</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>west</source>
+        <translation>غرب</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Rotator: HOT %1 %2° (direct %3°, %4 side; the DX points to HOT %5)</source>
+        <translation>المدوّر: HOT %1 %2° (مباشر %3°، جهة %4؛ يشير DX إلى HOT %5)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Meteor scatter HOT A/B for the rotator…</source>
+        <translation>Meteor scatter HOT A/B للمدوّر…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>In MSK144, FSK441, JT6M, JTMS and ISCAT send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>في MSK144 وFSK441 وJT6M وJTMS وISCAT أرسل المدوّر إلى HOT A أو HOT B بدل الاتجاه المباشر</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Meteor scatter HOT A/B</source>
+        <translation>Meteor scatter HOT A/B</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Send the rotator to HOT A or HOT B instead of the direct bearing</source>
+        <translation>أرسل المدوّر إلى HOT A أو HOT B بدل الاتجاه المباشر</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Only in MSK144, FSK441, JT6M, JTMS and ISCAT; other modes and aircraft scatter use the direct bearing.</source>
+        <translation>في MSK144 وFSK441 وJT6M وJTMS وISCAT فقط؛ الأنماط الأخرى وaircraft scatter تستخدم الاتجاه المباشر.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Automatic (best side for sporadic meteors now)</source>
+        <translation>تلقائي (أفضل جانب للشهب المتفرقة الآن)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>HOT A (left of the path)</source>
+        <translation>HOT A (يسار المسار)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>HOT B (right of the path)</source>
+        <translation>HOT B (يمين المسار)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Hot spot</source>
+        <translation>Hot spot</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>AMS Bulletin 203 table (as WSJT-X)</source>
+        <translation>جدول AMS Bulletin 203 (مثل WSJT-X)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Geometric: distance from the path line</source>
+        <translation>هندسي: المسافة من خط المسار</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Distance of the hot spots from the middle of the path, at right angles (W8WN: 50–150 km)</source>
+        <translation>مسافة hot spots من منتصف المسار، بزاوية قائمة (W8WN: 50–150 km)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Mean height of the meteor trails (E layer): it changes only the elevation shown, not the azimuth</source>
+        <translation>متوسط ارتفاع آثار الشهب (طبقة E): يغيّر الارتفاع الزاوي المعروض فقط، لا السمت</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Method</source>
+        <translation>الطريقة</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Distance from the path</source>
+        <translation>المسافة من المسار</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Trail height</source>
+        <translation>ارتفاع الأثر</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Table: AMS Bulletin 203 (W8WN page). Side by local time: OZ1RH. To look at the same point your correspondent uses the other letter: your A is their B.</source>
+        <translation>الجدول: AMS Bulletin 203 (صفحة W8WN). الجانب حسب الوقت المحلي: OZ1RH. للنظر إلى النقطة نفسها يستخدم مراسلك الحرف الآخر: A عندك هي B عنده.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Enter the DX call and locator to see the azimuth.</source>
+        <translation>أدخل نداء DX ومربعه لرؤية السمت.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>%1 %2: %3 km, direct %4°
+HOT A %5° · HOT B %6° · offset %7° · elevation %8°
+Best now for sporadic meteors: %9 side = HOT %10. Sent to the rotator: %11°.</source>
+        <translation>%1 %2: %3 km، مباشر %4°
+HOT A %5° · HOT B %6° · الإزاحة %7° · الارتفاع %8°
+الأفضل الآن للشهب المتفرقة: جهة %9 = HOT %10. أُرسل إلى المدوّر: %11°.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Side fixed at the start of the sked: HOT %1 until the DX changes.</source>
+        <translation>ثُبّتت الجهة عند بدء sked: HOT %1 حتى يتغير DX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>outside the antenna lobe (antenna %1°)</source>
+        <translation>خارج فص الهوائي (الهوائي %1°)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmhot.cpp"/>
+        <source>Valid for the rotator driven by NBMODES (Tools › Rotator: rotctld or PstRotator UDP, also towards YA-ROT). YA-ROT 1.0.4 reads the HOT azimuth from nbmodes_status.txt; older versions get only the locator and compute HOT by themselves.</source>
+        <translation>يصلح للمدوّر الذي يقوده NBMODES (الأدوات › المدوّر: rotctld أو PstRotator UDP، أيضًا نحو YA-ROT). يقرأ YA-ROT 1.0.4 سمت HOT من nbmodes_status.txt؛ الإصدارات الأقدم تتلقى المربع فقط وتحسب HOT بنفسها.</translation>
+    </message>
+    <message>
+        <source>%1 is in %2: the radio does not move in Fox/Hound mode</source>
+        <translation>%1 بنمط %2: لا يتحرك الراديو في نمط Fox/Hound</translation>
+    </message>
+    <message>
+        <source>%1 is in %2: only the frequency was set</source>
+        <translation>%1 بنمط %2: ضُبط التردد فقط</translation>
+    </message>
+    <message>
+        <source>Commands</source>
+        <translation>الأوامر</translation>
+    </message>
+    <message>
+        <source>Tx ← Rx</source>
+        <translation>Tx ← Rx</translation>
+    </message>
+    <message>
+        <source>Rx ← Tx</source>
+        <translation>Rx ← Tx</translation>
+    </message>
+    <message>
+        <source>Generate messages</source>
+        <translation>توليد الرسائل</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio is not connected (NBMODES is reconnecting): %1 is selected and the radio will be moved there as soon as it answers.</source>
+        <translation>الراديو غير متصل (NBMODES يعيد الاتصال): اختير %1 وسيُنقل الراديو إليه حالما يرد.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio does not answer (its port is blocked): %1 is selected and the radio will be moved there as soon as it answers.</source>
+        <translation>الراديو لا يرد (منفذه محجوز): اختير %1 وسيُنقل الراديو إليه حالما يرد.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio does not answer: the connection has been blocked inside the driver of its port for %1 s, so band and frequency changes cannot reach it. Unplug the radio&apos;s USB cable for a few seconds (or switch the radio off and on): NBMODES reconnects by itself.</source>
+        <translation>الراديو لا يرد: الاتصال محجوز داخل برنامج تشغيل منفذه منذ %1 s، فلا تصل إليه تغييرات النطاق والتردد. افصل كابل USB للراديو بضع ثوانٍ (أو أطفئ الراديو وشغّله): يعيد NBMODES الاتصال بنفسه.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The radio answers again.</source>
+        <translation>الراديو يرد مجددًا.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Transmission has been stopped: check that the radio is back in receive, then press Enable Tx when it answers.</source>
+        <translation>أُوقف الإرسال: تحقق من أن الراديو عاد إلى الاستقبال، ثم اضغط «تفعيل TX» عندما يرد.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Transmission stopped: no output sound card is chosen. Choose it in Settings › Audio, then press Enable Tx.</source>
+        <translation>توقف الإرسال: لم تُختر بطاقة صوت للخرج. اخترها في الإعدادات › الصوت، ثم اضغط «تفعيل TX».</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>Transmission stopped: the output sound card &quot;%1&quot; is not there. Connect it again, then press Enable Tx.</source>
+        <translation>توقف الإرسال: بطاقة صوت الخرج &quot;%1&quot; غير موجودة. أعد وصلها ثم اضغط «تفعيل TX».</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>TX not started: the radio does not answer.</source>
+        <translation>لم يبدأ TX: الراديو لا يرد.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>QSO with %1 is NOT in the log: cannot write to &quot;%2&quot;. Its ADIF line is in the verbose log, to add it by hand.</source>
+        <translation>QSO مع %1 ليست في السجل: تعذرت الكتابة إلى &quot;%2&quot;. سطر ADIF الخاص بها في السجل المفصل لإضافته يدويًا.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_anomalie.cpp" line="1"/>
+        <source>The output sound card stopped during the transmission: transmission stopped. Check its cable, then press Enable Tx.</source>
+        <translation>توقفت بطاقة صوت الخرج أثناء الإرسال: أُوقف الإرسال. تحقق من كابلها ثم اضغط «تفعيل TX».</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
+        <translation>اختفى منفذ الراديو %1 (فُصل كابل USB أو أُطفئ الراديو؟). يتحقق NBMODES كل 5 s ويعيد الاتصال بنفسه حالما يعود المنفذ؛ يبقى الإرسال مطفأً حتى تفعّله مجددًا.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio&apos;s port %1 has disappeared.</source>
+        <translation>اختفى منفذ الراديو %1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio&apos;s port %1 is back: reconnecting. Transmission stays off until you enable it again.</source>
+        <translation>عاد منفذ الراديو %1: يعاد الاتصال. يبقى الإرسال مطفأً حتى تفعّله مجددًا.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>band changed on the radio</source>
+        <translation>تغيّر النطاق في الراديو</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
+        <source>The radio moved from %1 to %2: transmission, Multi Answer and Hunt stopped, the calls of the old band cleared. Turn them on again on the new band.</source>
+        <translation>انتقل الراديو من %1 إلى %2: أُوقف الإرسال وMulti Answer والصيد، ومُسحت نداءات النطاق القديم. شغّلها مجددًا على النطاق الجديد.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TCI connection lost</source>
+        <translation>انقطع اتصال TCI</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Another NBMODES is already controlling the radio «%1» (%2). This copy starts without CAT for this session: it only receives the audio, does not control the radio and does not transmit. Your settings are not changed: to control the radio from here, close the other NBMODES and restart this one.</source>
+        <translation>يتحكم NBMODES آخر بالفعل في الراديو «%1» (%2). تبدأ هذه النسخة دون CAT لهذه الجلسة: تستقبل الصوت فقط ولا تتحكم في الراديو ولا ترسل. لا تتغير إعداداتك: للتحكم في الراديو من هنا أغلق NBMODES الآخر وأعد تشغيل هذه النسخة.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>With the audio via TCI this copy receives no audio either.</source>
+        <translation>مع الصوت عبر TCI لا تتلقى هذه النسخة صوتًا أيضًا.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Radio already in use</source>
+        <translation>الراديو قيد الاستخدام</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>blocked: the radio is controlled by another NBMODES (listen only)</source>
+        <translation>محظور: يتحكم NBMODES آخر في الراديو (استماع فقط)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>Listen only: the radio is controlled by another NBMODES, no transmission.</source>
+        <translation>استماع فقط: يتحكم NBMODES آخر في الراديو، لا إرسال.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>This NBMODES controls the radio again.</source>
+        <translation>يتحكم NBMODES هذا في الراديو مجددًا.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The SDR program (ExpertSDR, Thetis...) stopped answering with the TCI connection still open.</source>
+        <translation>توقف برنامج SDR (ExpertSDR, Thetis...) عن الرد مع بقاء اتصال TCI مفتوحًا.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>The SDR program (ExpertSDR, Thetis...) closed the TCI connection.</source>
+        <translation>أغلق برنامج SDR (ExpertSDR, Thetis...) اتصال TCI.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>NBMODES reconnects by itself every 5 s; nothing is transmitted until the connection is back.</source>
+        <translation>يعيد NBMODES الاتصال بنفسه كل 5 s؛ لا يُرسل شيء حتى يعود الاتصال.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TCI: connected again to the SDR program after %1 s.</source>
+        <translation>TCI: عاد الاتصال ببرنامج SDR بعد %1 s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TCI: no connection with the SDR program for %1 s. NBMODES reconnects by itself every 5 s; no transmission until it is back.</source>
+        <translation>TCI: لا اتصال ببرنامج SDR منذ %1 s. يعيد NBMODES الاتصال بنفسه كل 5 s؛ لا إرسال حتى يعود.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow.cpp" line="1"/>
+        <source>TX not started: the band you chose has not reached the radio yet. Wait for the radio to answer, or choose the band again.</source>
+        <translation>لم يبدأ TX: لم يصل النطاق الذي اخترته إلى الراديو بعد. انتظر رد الراديو، أو اختر النطاق مجددًا.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Details</source>
+        <translation>التفاصيل</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Hamlib gave no further details.</source>
+        <translation>لم يقدم Hamlib تفاصيل أخرى.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Last messages from Hamlib (also in the verbose log):</source>
+        <translation>آخر الرسائل من Hamlib (أيضًا في السجل المفصل):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>farthest first</source>
+        <translation>الأبعد أولًا</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>latest first</source>
+        <translation>الأحدث أولًا</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>No recent data: PSK Reporter last answered at %1 UTC.</source>
+        <translation>لا بيانات حديثة: آخر رد من PSK Reporter عند %1 UTC.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Who receives me</source>
+        <translation>من يستقبلني</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Order: latest first or farthest first (click to change)</source>
+        <translation>الترتيب: الأحدث أولًا أو الأبعد أولًا (انقر للتغيير)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Open the full list in a separate window</source>
+        <translation>فتح القائمة الكاملة في نافذة منفصلة</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Who receives me · %1</source>
+        <translation>من يستقبلني · %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
+Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
+        <translation>المحطات التي استقبلتك على %1 في آخر %2 دقيقة، وفق PSK Reporter (حُدّث %3 UTC).
+النداء وSNR بالـ dB والمسافة أو البلد وقبل كم دقيقة. ⧉ يفتح القائمة الكاملة.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>PSK Reporter is not read: the yellow underline «has copied me» is off.</source>
+        <translation>لا يُقرأ PSK Reporter: الخط الأصفر «سمعني» مطفأ.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>No PSK Reporter data in test mode.</source>
+        <translation>لا بيانات PSK Reporter في وضع الاختبار.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>Waiting for PSK Reporter (read every 10 minutes)…</source>
+        <translation>بانتظار PSK Reporter (يُقرأ كل 10 دقائق)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
+        <source>No station has received you yet on %1 in the last %2 minutes.</source>
+        <translation>لم تستقبلك أي محطة بعد على %1 في آخر %2 دقيقة.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Stations receiving me (PSK Reporter)</source>
+        <translation>المحطات التي تستقبلني (PSK Reporter)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Stations receiving me (PSK Reporter)…</source>
+        <translation>المحطات التي تستقبلني (PSK Reporter)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Every station that received you in the last 30 minutes: callsign, band, dB, distance, country, minutes ago. Reads PSK Reporter.</source>
+        <translation>كل محطة استقبلتك في آخر 30 دقيقة: النداء والنطاق وdB والمسافة والبلد وقبل كم دقيقة. يقرأ PSK Reporter.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Band</source>
+        <translation>النطاق</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Minutes ago</source>
+        <translation>قبل (دقائق)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>No station has received you in the last %1 minutes.</source>
+        <translation>لم تستقبلك أي محطة في آخر %1 دقيقة.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>%n station(s) in the last 30 minutes · updated %1 UTC</source>
+        <translation>
+            <numerusform>لا توجد محطات في آخر 30 دقيقة · حُدّث %1 UTC</numerusform>
+            <numerusform>محطة واحدة (%n) في آخر 30 دقيقة · حُدّث %1 UTC</numerusform>
+            <numerusform>محطتان (%n) في آخر 30 دقيقة · حُدّث %1 UTC</numerusform>
+            <numerusform>%n محطات في آخر 30 دقيقة · حُدّث %1 UTC</numerusform>
+            <numerusform>%n محطة في آخر 30 دقيقة · حُدّث %1 UTC</numerusform>
+            <numerusform>%n محطة في آخر 30 دقيقة · حُدّث %1 UTC</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>The yellow underline «has copied me» is off: the list is read from PSK Reporter only while this window is open, every 5 minutes.</source>
+        <translation>الخط الأصفر «سمعني» مطفأ: لا تُقرأ القائمة من PSK Reporter إلا ما دامت هذه النافذة مفتوحة، كل 5 دقائق.</translation>
+    </message>
+    <message>
+        <source>Directed CQ</source>
+        <translation>CQ موجّه</translation>
+    </message>
+    <message>
+        <source>Directed CQ in FT8 and FT4 (CQ DX, CQ NA, CQ POTA...): it goes into Tx6</source>
+        <translation>CQ موجّه في FT8 وFT4 (CQ DX، CQ NA، CQ POTA...): يوضع في Tx6</translation>
+    </message>
+    <message>
+        <source>Multi Answer card</source>
+        <translation>بطاقة Multi Answer</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card in every view. Hiding it does not turn Multi Answer off: when it is on, the green «MA on» pill appears at the top</source>
+        <translation>يعرض أو يخفي بطاقة Multi Answer في كل العروض. إخفاؤها لا يطفئ Multi Answer: عند تشغيله يظهر الزر الأخضر «MA on» في الأعلى</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>عرض</translation>
+    </message>
+    <message>
+        <source>Untick to hide the Multi Answer card: Multi Answer stays on or off as it is. To show the card again: View › Multi Answer card, or the green «MA on» pill at the top</source>
+        <translation>ألغِ التأشير لإخفاء بطاقة Multi Answer: يبقى Multi Answer مشغّلًا أو مطفأً كما هو. لعرض البطاقة مجددًا: عرض › بطاقة Multi Answer، أو الزر الأخضر «MA on» في الأعلى</translation>
+    </message>
+    <message>
+        <source>MA on</source>
+        <translation>MA on</translation>
+    </message>
+    <message>
+        <source>Multi Answer is on and its card is hidden. Click to show the card again</source>
+        <translation>Multi Answer مشغّل وبطاقته مخفية. انقر لعرض البطاقة مجددًا</translation>
+    </message>
+    <message>
+        <source>ADIF of another program…</source>
+        <translation>ADIF برنامج آخر…</translation>
+    </message>
+    <message>
+        <source>ADIF of another program</source>
+        <translation>ADIF برنامج آخر</translation>
+    </message>
+    <message>
+        <source>%1 is no longer there. The QSOs already read still count.</source>
+        <translation>%1 لم يعد موجودًا. تبقى QSO المقروءة محتسبة.</translation>
+    </message>
+    <message>
+        <source>%1 cannot be read. NBMODES goes on with its own log and tries again by itself.</source>
+        <translation>تعذرت قراءة %1. يواصل NBMODES بسجله الخاص ويعيد المحاولة بنفسه.</translation>
+    </message>
+    <message>
+        <source>%1 does not contain a readable log. NBMODES goes on with its own.</source>
+        <translation>لا يحتوي %1 على سجل مقروء. يواصل NBMODES بسجله.</translation>
+    </message>
+    <message>
+        <source>Use the ADIF of another program without copying it…</source>
+        <translation>استخدم ADIF برنامج آخر دون نسخه…</translation>
+    </message>
+    <message>
+        <source>WSJT-X, JTDX, MSHV or your station log: the file is only read</source>
+        <translation>WSJT-X أو JTDX أو MSHV أو سجل محطتك: يُقرأ الملف فقط</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v526.cpp" line="1"/>
+        <source>rigctld server: the new port takes effect at the next start</source>
+        <translation>خادم rigctld: يسري المنفذ الجديد عند التشغيل التالي</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v526.cpp" line="1"/>
+        <source>Now %1, set in Settings › Radio (off on bands with a transverter)</source>
+        <translation>الآن %1، مضبوط في الإعدادات › الراديو (مطفأ على النطاقات مع محوّل)</translation>
+    </message>
+    <message>
+        <source>Always</source>
+        <translation>دائمًا</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <translation>أبدًا</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Double click a decode to turn the antenna to its azimuth. Opens Settings › Extras › Rotator.</source>
+        <translation>انقر مزدوجًا على فك ترميز لإدارة الهوائي إلى سمته. يفتح الإعدادات › إضافات › المدوّر.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>The rotator (protocol, address, port, HOT A/B) is set in Settings › Extras › Rotator.</source>
+        <translation>يُضبط المدوّر (البروتوكول والعنوان والمنفذ وHOT A/B) في الإعدادات › إضافات › المدوّر.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_nbmnew.cpp" line="1"/>
+        <source>Rotator settings…</source>
+        <translation>إعدادات المدوّر…</translation>
+    </message>
+    <message>
+        <source>DXpedition (Fox/Hound)</source>
+        <translation>DXpedition (Fox/Hound)</translation>
+    </message>
+    <message>
+        <source>Off (normal FT8)</source>
+        <translation>إيقاف (FT8 العادي)</translation>
+    </message>
+    <message>
+        <source>Normal FT8: no Fox and no Hound</source>
+        <translation>FT8 العادي: لا Fox ولا Hound</translation>
+    </message>
+    <message>
+        <source>I call a DXpedition that uses Fox mode</source>
+        <translation>أنادي DXpedition تستخدم نمط Fox</translation>
+    </message>
+    <message>
+        <source>I call a DXpedition that uses the SuperFox waveform</source>
+        <translation>أنادي DXpedition تستخدم الموجة SuperFox</translation>
+    </message>
+    <message>
+        <source>I am the DXpedition: I answer several Hounds at once</source>
+        <translation>أنا الـ DXpedition: أرد على عدة Hound في وقت واحد</translation>
+    </message>
+    <message>
+        <source>I am the DXpedition and transmit the SuperFox waveform</source>
+        <translation>أنا الـ DXpedition وأرسل الموجة SuperFox</translation>
+    </message>
+    <message>
+        <source>Only in FT8 (switches to FT8). Turns Enable Tx off.</source>
+        <translation>في FT8 فقط (ينتقل إلى FT8). يطفئ «تفعيل TX».</translation>
+    </message>
+    <message>
+        <source>Fox and Hound: what is on now; click to choose</source>
+        <translation>Fox وHound: ما هو مشغّل الآن؛ انقر للاختيار</translation>
+    </message>
+    <message>
+        <source>Fox and Hound cannot be changed while transmitting. Stop the transmission first.</source>
+        <translation>لا يمكن تغيير Fox وHound أثناء الإرسال. أوقف الإرسال أولًا.</translation>
+    </message>
+    <message>
+        <source>Enable Tx is on or a QSO is in progress.</source>
+        <translation>«تفعيل TX» مشغّل أو توجد QSO جارية.</translation>
+    </message>
+    <message>
+        <source>A QSO with %1 is in progress.</source>
+        <translation>توجد QSO جارية مع %1.</translation>
+    </message>
+    <message>
+        <source>Fox is the DXpedition station: you answer several Hounds at once, away from the normal FT8 frequency. Use it only if you are the DXpedition.</source>
+        <translation>Fox محطة الـ DXpedition: ترد على عدة Hound في وقت واحد بعيدًا عن تردد FT8 العادي. استخدمه فقط إن كنت الـ DXpedition.</translation>
+    </message>
+    <message>
+        <source>SuperFox is the DXpedition station with the SuperFox waveform: Hounds must use SuperHound. Use it only if you are the DXpedition, away from the normal FT8 frequency.</source>
+        <translation>SuperFox محطة الـ DXpedition بالموجة SuperFox: على الـ Hound استخدام SuperHound. استخدمه فقط إن كنت الـ DXpedition، بعيدًا عن تردد FT8 العادي.</translation>
+    </message>
+    <message>
+        <source>No verification key (OTP) is set in the settings: Hounds cannot verify your signal.</source>
+        <translation>لا مفتاح تحقق (OTP) مضبوط في الإعدادات: لا يستطيع Hound التحقق من إشارتك.</translation>
+    </message>
+    <message>
+        <source>Enable Tx will be turned off. Continue?</source>
+        <translation>سيُطفأ «تفعيل TX». متابعة؟</translation>
+    </message>
+    <message>
+        <source>Fox and Hound off. Enable Tx is off.</source>
+        <translation>Fox وHound مطفآن. «تفعيل TX» مطفأ.</translation>
+    </message>
+    <message>
+        <source>%1 is only for FT8: off in %2. Enable Tx is off.</source>
+        <translation>%1 لـ FT8 فقط: مطفأ في %2. «تفعيل TX» مطفأ.</translation>
+    </message>
+    <message>
+        <source>%1 on. Enable Tx is off.</source>
+        <translation>%1 مشغّل. «تفعيل TX» مطفأ.</translation>
+    </message>
+    <message>
+        <source>Multi Answer does not work with Fox or SuperFox: it comes back on with normal FT8.</source>
+        <translation>لا يعمل Multi Answer مع Fox أو SuperFox: يعود مع FT8 العادي.</translation>
+    </message>
+    <message>
+        <source>Multi Answer off while Fox is on: it comes back on with normal FT8.</source>
+        <translation>Multi Answer مطفأ أثناء تشغيل Fox: يعود مع FT8 العادي.</translation>
+    </message>
+    <message>
+        <source>Multi Answer back on (Fox off). Enable Tx is off.</source>
+        <translation>عاد Multi Answer (Fox مطفأ). «تفعيل TX» مطفأ.</translation>
+    </message>
+    <message>
+        <source>Active, not shown here: %1</source>
+        <translation>نشط وغير معروض هنا: %1</translation>
+    </message>
+    <message>
+        <source>F Tol %1</source>
+        <translation>F Tol %1</translation>
+    </message>
+    <message>
+        <source>T/R %1 s</source>
+        <translation>T/R %1 s</translation>
+    </message>
+    <message>
+        <source>Submode %1</source>
+        <translation>الوضع الفرعي %1</translation>
+    </message>
+    <message>
+        <source>These commands of the normal view are hidden in this view but still work with these values. Change them in the normal or MSHV view. Click to hide this note.</source>
+        <translation>أوامر العرض العادي هذه مخفية في هذا العرض لكنها تعمل بهذه القيم. غيّرها في العرض العادي أو MSHV. انقر لإخفاء هذه الملاحظة.</translation>
+    </message>
+    <message>
+        <source>Multi Answer will be turned off while Fox is on; it comes back on with normal FT8.</source>
+        <translation>سيُطفأ Multi Answer أثناء تشغيل Fox؛ يعود مع FT8 العادي.</translation>
+    </message>
+    <message>
+        <source>Disk almost full (%1 MB free): %2 saved WAV files older than one day were deleted (%3 MB). The WAV files of the last day are kept.</source>
+        <translation>القرص شبه ممتلئ (%1 MB حرة): حُذفت %2 من ملفات WAV المحفوظة الأقدم من يوم (%3 MB). تُحفظ ملفات WAV لآخر يوم.</translation>
+    </message>
+    <message>
+        <source>Disk almost full (%1 MB free). There are no saved WAV files older than one day to delete: free some space on the disk.</source>
+        <translation>القرص شبه ممتلئ (%1 MB حرة). لا توجد ملفات WAV محفوظة أقدم من يوم لحذفها: أفرغ مساحة على القرص.</translation>
+    </message>
+    <message>
+        <source>Transmission stopped</source>
+        <translation>توقف الإرسال</translation>
+    </message>
+    <message>
+        <source>NBMODES did not respond for more than 15 s during the transmission: PTT and audio were released and Enable TX was switched off. Check the radio, then enable TX again by hand.</source>
+        <translation>لم يستجب NBMODES أكثر من 15 s أثناء الإرسال: حُرر PTT والصوت وأُطفئ «تفعيل TX». تحقق من الراديو ثم فعّل TX مجددًا يدويًا.</translation>
+    </message>
+    <message>
+        <source>Show the Mode and Band rows</source>
+        <translation>إظهار صفي النمط والنطاق</translation>
+    </message>
+    <message>
+        <source>ZAP carriers (MSK144)</source>
+        <translation>حاملات ZAP (MSK144)</translation>
+    </message>
+    <message>
+        <source>Fixed carriers (birdies, spurs) inside the audio band are found from the average spectrum and removed with narrow notches before the decoder (MSK144).</source>
+        <translation>تُكتشف الحاملات الثابتة (birdies, spurs) داخل نطاق الصوت من الطيف المتوسط وتُزال بمرشحات notch ضيقة قبل المفكك (MSK144).</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings (MSK144)</source>
+        <translation>NB2 يُبقي على الـ ping (MSK144)</translation>
+    </message>
+    <message>
+        <source>Only short impulses (up to about 8 ms) far above the noise are blanked; a longer rise like a ping is left untouched (MSK144).</source>
+        <translation>تُمحى فقط النبضات القصيرة (حتى نحو 8 ms) العالية كثيرًا فوق الضوضاء؛ ولا يُمس الارتفاع الأطول مثل ping (MSK144).</translation>
+    </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: المفكك الثاني (N)</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), optional, off by default</source>
+        <translation>مفكك FSK441 ثانٍ (N)، اختياري، مطفأ افتراضيًا</translation>
+    </message>
+    <message>
+        <source>No clicks (FSK441)</source>
+        <translation>بلا نقرات (FSK441)</translation>
+    </message>
+    <message>
+        <source>FSK441: pings shorter than about 25 ms with the same energy over the whole band and without the 4 FSK441 tones (wideband clicks, e.g. a thermostat) are discarded before decoding, in MSHV and in «N». A click with the mouse always decodes. Each one is written in the verbose log as IMPULSO SCARTATO</source>
+        <translation>FSK441: تُستبعد قبل فك الترميز، في MSHV وفي «N»، النبضات الأقصر من نحو 25 ms ذات الطاقة المتساوية على كامل النطاق ودون نغمات FSK441 الأربع (نقرات عريضة النطاق، مثل منظم حرارة). النقر بالفأر يفك دائمًا. تُكتب كل واحدة في السجل المفصل بـ IMPULSO SCARTATO</translation>
+    </message>
+    <message>
+        <source>The a-priori filter; statistics and held lines are in Tools › A-priori benchmark</source>
+        <translation>مرشح المعلومات المسبقة (a-priori)؛ الإحصاءات والأسطر المحتجزة في الأدوات › قياس a-priori</translation>
+    </message>
+    <message>
+        <source>CQ/73 (CQ only)</source>
+        <translation>CQ/73 (CQ فقط)</translation>
+    </message>
+    <message>
+        <source>MSK144: short messages of others (SWL)</source>
+        <translation>MSK144: الرسائل القصيرة للآخرين (SWL)</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>عمق فك الترميز</translation>
+    </message>
+    <message>
+        <source>AP lines</source>
+        <translation>أسطر AP</translation>
+    </message>
+    <message>
+        <source>Only a-priori decodes weaker than this are held</source>
+        <translation>تُحتجز فقط فكوك a-priori الأضعف من هذا</translation>
+    </message>
+    <message>
+        <source>Drift recovery</source>
+        <translation>استعادة الانجراف</translation>
+    </message>
+    <message>
+        <source>FT8, from 144 MHz</source>
+        <translation>FT8، من 144 MHz</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC</source>
+        <translation>تكييف المفكك مع الحاسوب</translation>
+    </message>
+    <message>
+        <source>live</source>
+        <translation>مباشر</translation>
+    </message>
+    <message>
+        <source>Candidate thinning (CL)</source>
+        <translation>تقليل المرشحين (CL)</translation>
+    </message>
+    <message>
+        <source>2nd decoder (N)</source>
+        <translation>المفكك الثاني (N)</translation>
+    </message>
+    <message>
+        <source>Which MSK144 decoders run</source>
+        <translation>أي مفككات MSK144 تعمل</translation>
+    </message>
+    <message>
+        <source>SWL: short messages of others</source>
+        <translation>SWL: الرسائل القصيرة للآخرين</translation>
+    </message>
+    <message>
+        <source>with SDR</source>
+        <translation>مع SDR</translation>
+    </message>
+    <message>
+        <source>Only inside the radio RX filter</source>
+        <translation>داخل مرشح RX للراديو فقط</translation>
+    </message>
+    <message>
+        <source>FT8, FT4, TCI</source>
+        <translation>FT8, FT4, TCI</translation>
+    </message>
+    <message>
+        <source>NB2 with and without</source>
+        <translation>NB2 مع ودون</translation>
+    </message>
+    <message>
+        <source>AGCc, AGC compensation</source>
+        <translation>AGCc، تعويض AGC</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings</source>
+        <translation>NB2 يُبقي على الـ ping</translation>
+    </message>
+    <message>
+        <source>ZAP carriers</source>
+        <translation>حاملات ZAP</translation>
+    </message>
+    <message>
+        <source>No clicks</source>
+        <translation>بلا نقرات</translation>
+    </message>
+    <message>
+        <source>DXCC, grids, continents</source>
+        <translation>DXCC، مربعات، قارات</translation>
+    </message>
+    <message>
+        <source>Only new</source>
+        <translation>الجديد فقط</translation>
+    </message>
+    <message>
+        <source>with Filters on</source>
+        <translation>مع المرشحات</translation>
+    </message>
+    <message>
+        <source>switches Filters off</source>
+        <translation>يطفئ المرشحات</translation>
+    </message>
+    <message>
+        <source>CQ/73</source>
+        <translation>CQ/73</translation>
+    </message>
+    <message>
+        <source>on this band</source>
+        <translation>على هذا النطاق</translation>
+    </message>
+    <message>
+        <source>Worked = whole band group</source>
+        <translation>المعمول معه = مجموعة النطاق كلها</translation>
+    </message>
+    <message>
+        <source>HF, VHF-up</source>
+        <translation>HF، VHF فأعلى</translation>
+    </message>
+    <message>
+        <source>Meteor scatter</source>
+        <translation>Meteor scatter</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>تنظيف الإشارة</translation>
+    </message>
+    <message>
+        <source>Lines to show</source>
+        <translation>الأسطر المعروضة</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>عرض 1024 (FT8 الأساسي)</translation>
+    </message>
+    <message>
+        <source>For 1024x768 screens: Band Activity at full height with at least 39 lines, on the right RX frequency, DX call and locator, Tx1-Tx6 and the essential buttons. Spectrum, Multi Answer and the other commands are in the ☰ menu or in their own windows</source>
+        <translation>لشاشات 1024x768: نشاط النطاق بكامل الارتفاع مع 39 سطرًا على الأقل، وعلى اليمين تردد RX ونداء DX والمربع وTx1-Tx6 والأزرار الأساسية. الطيف وMulti Answer والأوامر الأخرى في قائمة ☰ أو في نوافذها الخاصة</translation>
+    </message>
+    <message>
+        <source>Tune, Decode, Erase, Hold Tx Freq and Generate standard messages</source>
+        <translation>«ضبط» وفك الترميز والمسح وتثبيت تردد Tx وتوليد الرسائل القياسية</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>المزيد…</translation>
+    </message>
+    <message>
+        <source>DX</source>
+        <translation>DX</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -17816,6 +22616,449 @@ This cannot be undone.</source>
         <source>Inverting transponder: the uplink must be transmitted in LSB (set Settings › Radio › Mode to “None” and put the TX VFO in LSB/LSB-D on the rig), otherwise the FT8 tones arrive upside down.</source>
         <translation>مرحّل عاكس: يجب إرسال الوصلة الصاعدة بـ LSB (اضبط الإعدادات › الراديو › النمط على “لا شيء” وضع VFO الإرسال على LSB/LSB-D في الجهاز)، وإلا تصل نغمات FT8 مقلوبة.</translation>
     </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="243"/>
+        <source>QO-100 wide view</source>
+        <translation>عرض QO-100 العريض</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="244"/>
+        <source>The wide view needs the reception from the SDR: tick «Use QO-100» and «Receive from the SDR» in Settings › QO-100.</source>
+        <translation>يحتاج العرض العريض إلى الاستقبال من SDR: أشّر «استخدم QO-100» و«الاستقبال من SDR» في الإعدادات › QO-100.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="261"/>
+        <source>split</source>
+        <translation>split</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="261"/>
+        <source>split off</source>
+        <translation>split مطفأ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="289"/>
+        <source>Decoding:</source>
+        <translation>فك الترميز:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="292"/>
+        <source>FT8 + FT4</source>
+        <translation>FT8 + FT4</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="292"/>
+        <source>FT8 only</source>
+        <translation>FT8 فقط</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="292"/>
+        <source>FT4 only</source>
+        <translation>FT4 فقط</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="316"/>
+        <source>TX engine:</source>
+        <translation>محرك TX:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="439"/>
+        <source>15 s</source>
+        <translation>15 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="439"/>
+        <source>7,5 s</source>
+        <translation>7,5 s</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="441"/>
+        <source>TX here</source>
+        <translation>TX هنا</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="442"/>
+        <source>listen only · double-click to transmit in %1</source>
+        <translation>استماع فقط · انقر مزدوجًا للإرسال بـ %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="545"/>
+        <source>TX %1 · radio %2</source>
+        <translation>TX %1 · الراديو %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_qo100.cpp" line="547"/>
+        <source> · beacon %1</source>
+        <translation> · المنارة %1</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)</source>
+        <translation>الاستماع بتدوير النطاقات (RX فقط)</translation>
+    </message>
+    <message>
+        <source>Changes band every N periods, by night, day and grey line at your locator. Transmission stays blocked while it is on.</source>
+        <translation>يغيّر النطاق كل N فترة، حسب الليل والنهار والخط الرمادي في مربعك. يبقى الإرسال محظورًا أثناء تشغيله.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only)…</source>
+        <translation>الاستماع بتدوير النطاقات (RX فقط)…</translation>
+    </message>
+    <message>
+        <source>Band rotation listening</source>
+        <translation>الاستماع بتدوير النطاقات</translation>
+    </message>
+    <message>
+        <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
+        <translation>اضبط مربعك في الإعدادات › عام: يلزم لمعرفة الشروق والغروب.</translation>
+    </message>
+    <message>
+        <source>Band rotation listening on: transmission blocked</source>
+        <translation>الاستماع بتدوير النطاقات مشغّل: الإرسال محظور</translation>
+    </message>
+    <message>
+        <source>Band rotation listening off</source>
+        <translation>الاستماع بتدوير النطاقات مطفأ</translation>
+    </message>
+    <message>
+        <source>Band rotation listening (RX only): transmission blocked</source>
+        <translation>الاستماع بتدوير النطاقات (RX فقط): الإرسال محظور</translation>
+    </message>
+    <message>
+        <source>Band rotation listening: %1</source>
+        <translation>الاستماع بتدوير النطاقات: %1</translation>
+    </message>
+    <message>
+        <source>not confirmed on LoTW</source>
+        <translation>غير مؤكد على LoTW</translation>
+    </message>
+    <message>
+        <source>Wavelog: QSO sent, %1 still queued</source>
+        <translation>Wavelog: أُرسلت QSO، %1 ما زالت في الطابور</translation>
+    </message>
+    <message>
+        <source>Wavelog: upload failed, %1 QSO queued — %2</source>
+        <translation>Wavelog: فشل الرفع، %1 من QSO في الطابور — %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_station.cpp" line="1"/>
+        <source>Station check…</source>
+        <translation>فحص المحطة…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Read-only check: COM ports, sound cards, other radio programs, Windows clock, UDP to the log, and what changed since a session that worked</source>
+        <translation>فحص للقراءة فقط: منافذ COM وبطاقات الصوت وبرامج الراديو الأخرى وساعة Windows وUDP إلى السجل، وما تغير منذ جلسة عملت</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx blocked: the instance “%1” of the lock group “%2” is transmitting. Tx starts when it ends, if still in time, otherwise in the next Tx period.</source>
+        <translation>Tx محظور: النسخة «%1» من مجموعة القفل «%2» ترسل. يبدأ Tx عند انتهائها إن بقي وقت، وإلا في فترة Tx التالية.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx stopped: another instance of the lock group “%1” took over while this one was stuck.</source>
+        <translation>توقف Tx: تولّت نسخة أخرى من مجموعة القفل «%1» بينما كانت هذه عالقة.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances</source>
+        <translation>قفل TX بين النسخ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Turn it on in every instance that must take part. If an instance closes badly the lock is released at once; if it hangs, after %1 s. Only on this PC, no network.</source>
+        <translation>لنسختي NBMODES أو أكثر (مشغّلة بـ --rig-name) تتشارك هوائيًا أو مضخمًا أو نطاقًا: لا تبدأ نسخة الإرسال أبدًا بينما ترسل نسخة أخرى من مجموعة القفل نفسها. شغّله في كل نسخة يجب أن تشارك. إن أُغلقت نسخة بشكل سيئ يُرفع القفل فورًا؛ وإن تجمدت فبعد %1 s. على هذا الحاسوب فقط، دون شبكة.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Block TX if another instance is transmitting</source>
+        <translation>منع TX إذا كانت نسخة أخرى ترسل</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Only the instances with the same group block each other (capitals and spaces at the ends do not count)</source>
+        <translation>لا تمنع بعضها إلا النسخ ذات المجموعة نفسها (الأحرف الكبيرة والمسافات في الأطراف لا تُحتسب)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock group:</source>
+        <translation>مجموعة القفل:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: the lock is not available on this PC.</source>
+        <translation>الآن: القفل غير متاح على هذا الحاسوب.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: no instance of the group “%1” is transmitting.</source>
+        <translation>الآن: لا ترسل أي نسخة من المجموعة «%1».</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: this instance is transmitting (group “%1”).</source>
+        <translation>الآن: هذه النسخة ترسل (المجموعة «%1»).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Now: “%1” is transmitting (group “%2”).</source>
+        <translation>الآن: «%1» ترسل (المجموعة «%2»).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Lock TX between instances…</source>
+        <translation>قفل TX بين النسخ…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Instances of NBMODES of the same lock group never transmit at the same time</source>
+        <translation>نسخ NBMODES من مجموعة القفل نفسها لا ترسل أبدًا في الوقت نفسه</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Warning: the Tx lock between instances is not available on this PC: this instance does not check the others.</source>
+        <translation>تحذير: قفل Tx بين النسخ غير متاح على هذا الحاسوب: هذه النسخة لا تفحص الأخريات.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
+        <source>Tx waits: it is the turn of the instance %1 of the lock group “%2”, this one transmitted last.</source>
+        <translation>Tx ينتظر: دور النسخة %1 من مجموعة القفل «%2»، هذه أرسلت آخرًا.</translation>
+    </message>
+    <message>
+        <source>Create support package…</source>
+        <translation>إنشاء حزمة دعم…</translation>
+    </message>
+    <message>
+        <source>A .zip for IC8TEM with the verbose log, the settings without passwords and a description of the PC. Nothing is sent.</source>
+        <translation>ملف .zip لـ IC8TEM فيه السجل المفصل والإعدادات دون كلمات مرور ووصف للحاسوب. لا يُرسل شيء.</translation>
+    </message>
+    <message>
+        <source>Parks on the Air activators (api.pota.app), read every 90 s while this window is open</source>
+        <translation>منشّطو Parks on the Air (api.pota.app)، تُقرأ كل 90 s ما دامت هذه النافذة مفتوحة</translation>
+    </message>
+    <message>
+        <source>POTA: %1 spots, %2 UTC</source>
+        <translation>POTA: %1 spot، %2 UTC</translation>
+    </message>
+    <message>
+        <source>POTA: %1</source>
+        <translation>POTA: %1</translation>
+    </message>
+    <message>
+        <source>green rows = POTA</source>
+        <translation>الصفوف الخضراء = POTA</translation>
+    </message>
+    <message>
+        <source>POTA spot by %1</source>
+        <translation>POTA spot من %1</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard in %1, now the mode is %2</source>
+        <translation>CQ الفائتة: سُمع ذلك CQ بنمط %1، والنمط الآن %2</translation>
+    </message>
+    <message>
+        <source>Missed CQs: that CQ was heard on %1, now the band is %2</source>
+        <translation>CQ الفائتة: سُمع ذلك CQ على %1، والنطاق الآن %2</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: not while transmitting</source>
+        <translation>TX في الفجوة الحرة: ليس أثناء الإرسال</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: only in FT8 and FT4 (not as Fox)</source>
+        <translation>TX في الفجوة الحرة: في FT8 وFT4 فقط (وليس كـ Fox)</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no decodes yet on this band</source>
+        <translation>TX في الفجوة الحرة: لا فكوك ترميز بعد على هذا النطاق</translation>
+    </message>
+    <message>
+        <source>TX in the free gap: no free gap of at least %1 Hz, Tx stays at %2 Hz</source>
+        <translation>TX في الفجوة الحرة: لا توجد فجوة حرة لا تقل عن %1 Hz، يبقى Tx على %2 Hz</translation>
+    </message>
+    <message>
+        <source>Tx %1 Hz: middle of the free gap %2-%3 Hz (decodes of the last %4 periods)</source>
+        <translation>Tx %1 Hz: منتصف الفجوة الحرة %2-%3 Hz (فكوك آخر %4 فترات)</translation>
+    </message>
+    <message>
+        <source>TX in the widest free gap</source>
+        <translation>TX في أوسع فجوة حرة</translation>
+    </message>
+    <message>
+        <source>Moves the Tx frequency to the middle of the widest free stretch between 250 and 2950 Hz, looking at the decodes of the last 4 periods (FT8, FT4). Only when you ask: never by itself.</source>
+        <translation>ينقل تردد Tx إلى منتصف أوسع امتداد حر بين 250 و2950 Hz، بالنظر إلى فكوك آخر 4 فترات (FT8, FT4). عند طلبك فقط: أبدًا من تلقاء نفسه.</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap (Ctrl+Shift+T)</source>
+        <translation>Tx في أوسع فجوة حرة (Ctrl+Shift+T)</translation>
+    </message>
+    <message>
+        <source>Tx in the widest free gap</source>
+        <translation>Tx في أوسع فجوة حرة</translation>
+    </message>
+    <message>
+        <source>Missed CQs…</source>
+        <translation>CQ الفائتة…</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band: call, band, last SNR, times heard, how long ago. Collects only while the window is open.</source>
+        <translation>من نادى CQ وليس في السجل على ذلك النطاق: النداء والنطاق وآخر SNR وعدد مرات السماع ومنذ متى. يجمع ما دامت النافذة مفتوحة فقط.</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>إخفاء الحاملات الثابتة (قناع متعلَّم)</translation>
+    </message>
+    <message>
+        <source>Learns the audio frequencies with a fixed carrier (it stays when you change the radio frequency) and draws them at the noise level in the waterfall. Only the drawing: the decoders get the audio unchanged. The mask turns off by itself when the carrier goes away and is kept between starts.</source>
+        <translation>يتعلم الترددات الصوتية ذات الحامل الثابت (يبقى عند تغيير تردد الراديو) ويرسمها بمستوى الضوضاء في الشلال. الرسم فقط: تتلقى المفككات الصوت دون تغيير. ينطفئ القناع تلقائيًا عند زوال الحامل ويُحفظ بين مرات التشغيل.</translation>
+    </message>
+    <message>
+        <source>JT65: maximum decodes per period</source>
+        <translation>JT65: أقصى عدد فكوك ترميز لكل فترة</translation>
+    </message>
+    <message>
+        <source>JT65 stops after this many decodes in one period (as MSHV «Max decoded signals»): on slow computers the decoder finishes in time. All = no limit</source>
+        <translation>يتوقف JT65 بعد هذا العدد من فكوك الترميز في فترة واحدة (مثل «Max decoded signals» في MSHV): على الحواسيب البطيئة ينهي المفكك عمله في الوقت. الكل = بلا حد</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: line for periods without decodes</source>
+        <translation>Meteor scatter: سطر للفترات دون فكوك ترميز</translation>
+    </message>
+    <message>
+        <source>In Band Activity a dashed line «no decodes» marks each receive period with nothing decoded (as MSHV). Not for transmit periods or periods excluded from receive</source>
+        <translation>في نشاط النطاق يعلّم خط متقطع «لا فكوك» كل فترة استقبال لم يُفك فيها شيء (مثل MSHV). ليس لفترات الإرسال أو الفترات المستثناة من الاستقبال</translation>
+    </message>
+    <message>
+        <source>Warn when calling a station already worked (band and mode)</source>
+        <translation>تحذير عند نداء محطة سبق العمل معها (النطاق والنمط)</translation>
+    </message>
+    <message>
+        <source>After a double click on a decode, the status bar says if the call is already in the log on this band and mode. Only a warning: the call goes on as usual</source>
+        <translation>بعد النقر المزدوج على فك ترميز، يذكر شريط الحالة إن كان النداء موجودًا في السجل على هذا النطاق والنمط. تحذير فقط: يستمر النداء كالمعتاد</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>نسخة يومية من السجل (آخر 14 يومًا)</translation>
+    </message>
+    <message>
+        <source>Every day, and then every hour, the ADIF log and wsjtx.log are copied to the folder log-copies (one folder per day, the last 14 are kept)</source>
+        <translation>كل يوم، ثم كل ساعة، يُنسخ سجل ADIF وwsjtx.log إلى المجلد log-copies (مجلد لكل يوم، وتُحفظ آخر 14)</translation>
+    </message>
+    <message>
+        <source>Open the log copies folder</source>
+        <translation>فتح مجلد نسخ السجل</translation>
+    </message>
+    <message>
+        <source>Open the crash reports folder</source>
+        <translation>فتح مجلد تقارير الأعطال</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings to a file…</source>
+        <translation>تصدير إعدادات NBMODES إلى ملف…</translation>
+    </message>
+    <message>
+        <source>Writes all settings to an .ini file, without passwords and service keys</source>
+        <translation>يكتب كل الإعدادات في ملف .ini دون كلمات مرور ومفاتيح الخدمات</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings from a file…</source>
+        <translation>استيراد إعدادات NBMODES من ملف…</translation>
+    </message>
+    <message>
+        <source>Reads a file made with «Export NBMODES settings»: the values apply at the next start</source>
+        <translation>يقرأ ملفًا أُنشئ بـ «تصدير إعدادات NBMODES»: تسري القيم عند التشغيل التالي</translation>
+    </message>
+    <message>
+        <source>Warn if ALC stays over half scale</source>
+        <translation>تحذير إذا بقي ALC فوق نصف المقياس</translation>
+    </message>
+    <message>
+        <source>During TX, if the radio ALC stays over 50% for 3 seconds the status bar warns once per transmission: lower Vol TX (digital modes should not use ALC). Needs power and SWR from CAT</source>
+        <translation>أثناء TX، إذا بقي ALC في الراديو فوق 50% لمدة 3 ثوانٍ يحذّر شريط الحالة مرة لكل إرسال: اخفض Vol TX (الأنماط الرقمية لا ينبغي أن تستخدم ALC). يتطلب القدرة وSWR من CAT</translation>
+    </message>
+    <message>
+        <source>Warn if power drops under half</source>
+        <translation>تحذير إذا انخفضت القدرة إلى أقل من النصف</translation>
+    </message>
+    <message>
+        <source>During TX, if the power read from the radio stays under half of the previous transmission on this band for 3 seconds, the status bar warns once: check antenna, amplifier and cables</source>
+        <translation>أثناء TX، إذا بقيت القدرة المقروءة من الراديو أقل من نصف الإرسال السابق على هذا النطاق لمدة 3 ثوانٍ يحذّر شريط الحالة مرة: تحقق من الهوائي والمضخم والكابلات</translation>
+    </message>
+    <message>
+        <source>Send 73 after RR73</source>
+        <translation>إرسال 73 بعد RR73</translation>
+    </message>
+    <message>
+        <source>On (usual): after my R+report and the DX&apos;s RR73, one 73 is sent. Off (as MSHV): the QSO is logged at the RR73 and the transmission stops without the 73. FT8, FT4, FT2 and Q65; not with special activities or Multi Answer</source>
+        <translation>تشغيل (المعتاد): بعد R+التقرير وRR73 من DX يُرسل 73 واحد. إيقاف (مثل MSHV): تُسجل QSO عند RR73 ويتوقف الإرسال دون 73. FT8 وFT4 وFT2 وQ65؛ ليس مع الأنشطة الخاصة أو Multi Answer</translation>
+    </message>
+    <message>
+        <source>NBMODES closed by a crash last time: report saved (File › Log › Open the crash reports folder)</source>
+        <translation>أُغلق NBMODES بسبب عطل في المرة الماضية: حُفظ التقرير (ملف › السجل › فتح مجلد تقارير الأعطال)</translation>
+    </message>
+    <message>
+        <source>no decodes</source>
+        <translation>لا فكوك</translation>
+    </message>
+    <message>
+        <source>Export NBMODES settings</source>
+        <translation>تصدير إعدادات NBMODES</translation>
+    </message>
+    <message>
+        <source>Settings (*.ini)</source>
+        <translation>الإعدادات (*.ini)</translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation>تعذرت كتابة %1</translation>
+    </message>
+    <message>
+        <source>Settings exported: %1 values (passwords and keys left out)</source>
+        <translation>صُدّرت الإعدادات: %1 قيمة (استُبعدت كلمات المرور والمفاتيح)</translation>
+    </message>
+    <message>
+        <source>Import NBMODES settings</source>
+        <translation>استيراد إعدادات NBMODES</translation>
+    </message>
+    <message>
+        <source>No settings found in %1</source>
+        <translation>لا إعدادات في %1</translation>
+    </message>
+    <message>
+        <source>%1 values will be applied at the next start of NBMODES (passwords, window positions, other configurations, folders, radio ports, sound cards, call and locator are not touched). Continue?</source>
+        <translation>ستُطبق %1 قيمة عند التشغيل التالي لـ NBMODES (لا تُمس كلمات المرور ومواضع النوافذ والتهيئات الأخرى والمجلدات ومنافذ الراديو وبطاقات الصوت والنداء والمربع). متابعة؟</translation>
+    </message>
+    <message>
+        <source>Close and restart NBMODES to apply the settings.</source>
+        <translation>أغلق NBMODES وأعد تشغيله لتطبيق الإعدادات.</translation>
+    </message>
+    <message>
+        <source>ALC at %1%: lower Vol TX</source>
+        <translation>ALC عند %1%: اخفض Vol TX</translation>
+    </message>
+    <message>
+        <source>Power %1 W, under half of the last transmission (%2 W): check antenna and cables</source>
+        <translation>القدرة %1 W، أقل من نصف الإرسال السابق (%2 W): تحقق من الهوائي والكابلات</translation>
+    </message>
+    <message>
+        <source>%1 is already in the log on %2 %3</source>
+        <translation>%1 موجود في السجل على %2 %3</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is used only for PTT</source>
+        <translation>Split حر: يُستخدم الجهاز لـ PTT فقط</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>The program sends no TX frequency to the rig: choose Settings › Radio › Rig “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”, and tune the rig by hand. The frequency shown and logged is the one of the pair, e.g. QO-100: RX 10489.540, TX 2400.040 MHz (rig at 432.040 MHz with a 1968 MHz up-converter).</source>
+        <translation>لا يرسل البرنامج تردد TX إلى الجهاز: اختر الإعدادات › الراديو › الجهاز «لا شيء» مع PTT DTR أو RTS على منفذ COM للجهاز (أو VOX)، وتشغيل Split «لا شيء»، واضبط الجهاز يدويًا. التردد المعروض والمسجل هو تردد الزوج، مثل QO-100: RX 10489.540، TX 2400.040 MHz (الجهاز على 432.040 MHz مع محوّل رافع 1968 MHz).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
+        <source>Free split: the rig is only the PTT. Settings › Radio: Rig “None” and PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”. The program sends no TX frequency: tune the rig by hand so that it transmits on the uplink %1 MHz at the dial (rig dial = uplink minus the up-converter oscillator, e.g. 2400.040 − 1968 = 432.040 MHz). The frequency shown is the downlink: “OK and go to RX frequency” puts it on %2 MHz. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; transmission is refused only if the uplink falls outside the transponder.</source>
+        <translation>Split حر: الجهاز هو PTT فقط. الإعدادات › الراديو: الجهاز «لا شيء» وPTT DTR أو RTS على منفذ COM للجهاز (أو VOX)، وتشغيل Split «لا شيء». لا يرسل البرنامج تردد TX: اضبط الجهاز يدويًا ليرسل على uplink %1 MHz على القرص (قرص الجهاز = uplink ناقص مذبذب المحوّل الرافع، مثل 2400.040 − 1968 = 432.040 MHz). التردد المعروض هو downlink: «موافق وانتقل إلى تردد RX» يضعه على %2 MHz. تُسجل QSO على uplink (FREQ/BAND) مع downlink في FREQ_RX/BAND_RX؛ لا يُرفض الإرسال إلا إذا خرج uplink عن المرسل المجيب.</translation>
+    </message>
 </context>
 <context>
     <name>NbmIc7300Checkup</name>
@@ -17823,6 +23066,326 @@ This cannot be undone.</source>
         <location filename="../widgets/NbmIc7300CheckupDialog.cpp" line="299"/>
         <source>Guided test of the IC-7300 (HF)…</source>
         <translation>اختبار موجَّه لـ IC-7300 (HF)…</translation>
+    </message>
+    <message>
+        <source>CAT over USB</source>
+        <translation>CAT عبر USB</translation>
+    </message>
+    <message>
+        <source>Connect the IC-7300 with the USB cable. Settings › Radio: rig «Icom IC-7300» (Hamlib 3073), the COM port of the radio, 115200 baud; on the radio: Menu › Set › Connectors › CI-V USB Baud Rate 115200, CI-V USB Echo Back OFF. Press «Test CAT».</source>
+        <translation>صِل IC-7300 بكابل USB. الإعدادات › الراديو: الجهاز «Icom IC-7300» (Hamlib 3073)، منفذ COM للراديو، 115200 baud؛ على الراديو: Menu › Set › Connectors › CI-V USB Baud Rate 115200، CI-V USB Echo Back OFF. اضغط «اختبار CAT».</translation>
+    </message>
+    <message>
+        <source>The «Test CAT» button turns green and the main window shows the frequency of the radio.</source>
+        <translation>يصبح زر «اختبار CAT» أخضر وتعرض النافذة الرئيسية تردد الراديو.</translation>
+    </message>
+    <message>
+        <source>Frequency read (20 m)</source>
+        <translation>قراءة التردد (20 m)</translation>
+    </message>
+    <message>
+        <source>Turn the main dial of the radio to 14.074 MHz.</source>
+        <translation>أدر القرص الرئيسي للراديو إلى 14.074 MHz.</translation>
+    </message>
+    <message>
+        <source>The frequency in the main window follows the dial within about one second.</source>
+        <translation>يتبع التردد في النافذة الرئيسية القرص خلال نحو ثانية واحدة.</translation>
+    </message>
+    <message>
+        <source>Frequency write (40 m and 20 m)</source>
+        <translation>كتابة التردد (40 m و20 m)</translation>
+    </message>
+    <message>
+        <source>Choose 40 m in the band list of the main window, then 20 m.</source>
+        <translation>اختر 40 m في قائمة النطاقات بالنافذة الرئيسية، ثم 20 m.</translation>
+    </message>
+    <message>
+        <source>The radio moves to 7.074.00 and then to 14.074.00, with no error message.</source>
+        <translation>ينتقل الراديو إلى 7.074.00 ثم إلى 14.074.00، دون رسالة خطأ.</translation>
+    </message>
+    <message>
+        <source>Mode USB-D (DATA)</source>
+        <translation>النمط USB-D (DATA)</translation>
+    </message>
+    <message>
+        <source>Settings › Radio › Mode: «Data/Pkt». Change band once so the mode is sent.</source>
+        <translation>الإعدادات › الراديو › النمط: «Data/Pkt». غيّر النطاق مرة ليُرسل النمط.</translation>
+    </message>
+    <message>
+        <source>The display of the radio shows USB-D (USB with the D of DATA), not plain USB.</source>
+        <translation>تعرض شاشة الراديو USB-D (USB مع D الخاص بـ DATA)، لا USB العادي.</translation>
+    </message>
+    <message>
+        <source>PTT over CAT</source>
+        <translation>PTT عبر CAT</translation>
+    </message>
+    <message>
+        <source>Connect a dummy load or a tuned antenna and set the RF power of the radio low (10 %). Settings › Radio › PTT method: CAT. Press «Test PTT» yourself, then press it again to stop.</source>
+        <translation>صِل حملًا وهميًا أو هوائيًا مضبوطًا واضبط قدرة RF للراديو منخفضة (10 %). الإعدادات › الراديو › طريقة PTT: CAT. اضغط «اختبار PTT» بنفسك، ثم اضغطه مجددًا للإيقاف.</translation>
+    </message>
+    <message>
+        <source>The radio goes to TX (red TX light) and comes back to RX when you press the button again.</source>
+        <translation>ينتقل الراديو إلى TX (ضوء TX الأحمر) ويعود إلى RX عندما تضغط الزر مجددًا.</translation>
+    </message>
+    <message>
+        <source>Test PTT</source>
+        <translation>اختبار PTT</translation>
+    </message>
+    <message>
+        <source>RF power read and set</source>
+        <translation>قراءة وضبط قدرة RF</translation>
+    </message>
+    <message>
+        <source>Look at the «Power» slider next to Vol TX (it appears only when the radio offers its RF power). Move it to 10 %.</source>
+        <translation>انظر إلى منزلق «القدرة» بجانب Vol TX (لا يظهر إلا عندما يوفر الراديو قدرة RF). حركه إلى 10 %.</translation>
+    </message>
+    <message>
+        <source>The slider starts at the RF POWER value of the radio; after moving it the radio shows 10 % (no transmission is needed).</source>
+        <translation>يبدأ المنزلق بقيمة RF POWER للراديو؛ بعد تحريكه يعرض الراديو 10 % (لا حاجة إلى إرسال).</translation>
+    </message>
+    <message>
+        <source>RX audio level</source>
+        <translation>مستوى صوت RX</translation>
+    </message>
+    <message>
+        <source>Settings › Audio › Input: «USB Audio CODEC» of the radio. Listen to 14.074 MHz with the band open.</source>
+        <translation>الإعدادات › الصوت › الإدخال: «USB Audio CODEC» للراديو. استمع على 14.074 MHz والنطاق مفتوح.</translation>
+    </message>
+    <message>
+        <source>The level meter at the bottom left stays between 30 and 60 dB (green); the waterfall shows the FT8 signals.</source>
+        <translation>يبقى مقياس المستوى أسفل اليسار بين 30 و60 dB (أخضر)؛ يعرض الشلال إشارات FT8.</translation>
+    </message>
+    <message>
+        <source>Tune at low power into a dummy load</source>
+        <translation>«ضبط» بقدرة منخفضة على حمل وهمي</translation>
+    </message>
+    <message>
+        <source>Dummy load connected, RF power 10 %. Press «Tune» yourself; press it again to stop.</source>
+        <translation>الحمل الوهمي موصول وقدرة RF 10 %. اضغط «ضبط» بنفسك؛ اضغطه مجددًا للإيقاف.</translation>
+    </message>
+    <message>
+        <source>The radio sends a carrier of about 10 W for the time chosen and then stops; SWR close to 1.</source>
+        <translation>يرسل الراديو حاملًا بنحو 10 W للزمن المختار ثم يتوقف؛ SWR قريب من 1.</translation>
+    </message>
+    <message>
+        <source>Tune</source>
+        <translation>ضبط</translation>
+    </message>
+    <message>
+        <source>ALC at zero</source>
+        <translation>ALC عند الصفر</translation>
+    </message>
+    <message>
+        <source>During Tune, show the ALC meter on the radio (METER key). Lower Vol TX (or USB MOD Level of the radio) until the ALC bar disappears.</source>
+        <translation>أثناء «ضبط» اعرض مقياس ALC على الراديو (مفتاح METER). اخفض Vol TX (أو USB MOD Level للراديو) حتى يختفي شريط ALC.</translation>
+    </message>
+    <message>
+        <source>ALC at zero with the power still steady: the transmitted signal is clean.</source>
+        <translation>ALC عند الصفر مع بقاء القدرة ثابتة: الإشارة المرسلة نظيفة.</translation>
+    </message>
+    <message>
+        <source>FT8 decodes on 14.074</source>
+        <translation>فك ترميز FT8 على 14.074</translation>
+    </message>
+    <message>
+        <source>Mode FT8, band 20 m (14.074 MHz), F Tol at the maximum. Wait two periods.</source>
+        <translation>النمط FT8، النطاق 20 m (14.074 MHz)، F Tol في أقصاه. انتظر فترتين.</translation>
+    </message>
+    <message>
+        <source>Lines appear in Band Activity within 30 seconds.</source>
+        <translation>تظهر أسطر في نشاط النطاق خلال 30 ثانية.</translation>
+    </message>
+    <message>
+        <source>DT of the decodes</source>
+        <translation>DT فكوك الترميز</translation>
+    </message>
+    <message>
+        <source>Look at the DT column of the decoded lines.</source>
+        <translation>انظر إلى عمود DT للأسطر المفكوكة.</translation>
+    </message>
+    <message>
+        <source>Most stations are between -0.5 and +0.5 s; if not, synchronize the PC clock.</source>
+        <translation>معظم المحطات بين -0.5 و+0.5 s؛ وإلا فزامن ساعة الحاسوب.</translation>
+    </message>
+    <message>
+        <source>Complete FT8 QSO with Auto Seq</source>
+        <translation>QSO كاملة FT8 مع Auto Seq</translation>
+    </message>
+    <message>
+        <source>Auto Seq on. Double-click a CQ and press «Enable Tx» yourself; answer as usual.</source>
+        <translation>Auto Seq مشغّل. انقر مزدوجًا على CQ واضغط «تفعيل TX» بنفسك؛ أجب كالمعتاد.</translation>
+    </message>
+    <message>
+        <source>The sequence reaches RR73/73 by itself and the Log QSO window opens.</source>
+        <translation>يصل التسلسل إلى RR73/73 من تلقاء نفسه وتفتح نافذة تسجيل QSO.</translation>
+    </message>
+    <message>
+        <source>Enable Tx</source>
+        <translation>تفعيل TX</translation>
+    </message>
+    <message>
+        <source>TX watchdog</source>
+        <translation>مراقب TX</translation>
+    </message>
+    <message>
+        <source>Settings › General › Tx watchdog: a short time for the test (e.g. 2 min). Call CQ with «Enable Tx» yourself and wait without touching anything.</source>
+        <translation>الإعدادات › عام › مراقب Tx: زمن قصير للاختبار (مثل 2 min). ناد CQ بـ «تفعيل TX» بنفسك وانتظر دون لمس أي شيء.</translation>
+    </message>
+    <message>
+        <source>When the time is over, TX stops by itself and the watchdog message is shown.</source>
+        <translation>عند انقضاء الزمن يتوقف TX من تلقاء نفسه وتظهر رسالة المراقب.</translation>
+    </message>
+    <message>
+        <source>Right click on Enable Tx (hold the call)</source>
+        <translation>النقر الأيمن على «تفعيل TX» (تثبيت النداء)</translation>
+    </message>
+    <message>
+        <source>With a callsign in the DX Call box, right-click «Enable Tx».</source>
+        <translation>مع نداء في خانة DX Call انقر بالزر الأيمن على «تفعيل TX».</translation>
+    </message>
+    <message>
+        <source>The callsign is held: you call it for the watchdog time, then the program waits again without calling.</source>
+        <translation>يُثبَّت النداء: تناديه طوال زمن المراقب، ثم ينتظر البرنامج مجددًا دون مناداة.</translation>
+    </message>
+    <message>
+        <source>Split / Fake It</source>
+        <translation>Split / Fake It</translation>
+    </message>
+    <message>
+        <source>Settings › Radio › Split operation: «Rig», then «Fake It». Each time, transmit yourself with «Tune» with the TX frequency above 2000 Hz.</source>
+        <translation>الإعدادات › الراديو › تشغيل Split: «Rig»، ثم «Fake It». في كل مرة أرسل بنفسك بـ «ضبط» مع تردد TX فوق 2000 Hz.</translation>
+    </message>
+    <message>
+        <source>«Rig»: the radio uses VFO B for TX. «Fake It»: the radio frequency moves during TX. In both cases the audio tone stays between 1500 and 2000 Hz.</source>
+        <translation>«Rig»: يستخدم الراديو VFO B لـ TX. «Fake It»: يتحرك تردد الراديو أثناء TX. في الحالتين تبقى نغمة الصوت بين 1500 و2000 Hz.</translation>
+    </message>
+    <message>
+        <source>Frequency after a band change</source>
+        <translation>التردد بعد تغيير النطاق</translation>
+    </message>
+    <message>
+        <source>Go to 40 m, then 20 m, then back to 40 m with the band list.</source>
+        <translation>انتقل إلى 40 m ثم 20 m ثم عد إلى 40 m بقائمة النطاقات.</translation>
+    </message>
+    <message>
+        <source>The radio comes back to 7.074.00 in USB-D every time; no wrong band, no wrong mode.</source>
+        <translation>يعود الراديو إلى 7.074.00 بنمط USB-D في كل مرة؛ لا نطاق خاطئ ولا نمط خاطئ.</translation>
+    </message>
+    <message>
+        <source>PASSED</source>
+        <translation>نجح</translation>
+    </message>
+    <message>
+        <source>FAILED</source>
+        <translation>فشل</translation>
+    </message>
+    <message>
+        <source>SKIPPED</source>
+        <translation>تُخطي</translation>
+    </message>
+    <message>
+        <source>NOT DONE</source>
+        <translation>لم يُنفَّذ</translation>
+    </message>
+    <message>
+        <source>NBMODES-IC8TEM guided test of the IC-7300 (HF)</source>
+        <translation>الاختبار الموجه لـ IC-7300 من NBMODES-IC8TEM (HF)</translation>
+    </message>
+    <message>
+        <source>Version: %1</source>
+        <translation>الإصدار: %1</translation>
+    </message>
+    <message>
+        <source>Date: %1 UTC</source>
+        <translation>التاريخ: %1 UTC</translation>
+    </message>
+    <message>
+        <source>Passed %1, failed %2, skipped %3, not done %4 (of %5)</source>
+        <translation>نجح %1، فشل %2، تُخطي %3، لم يُنفَّذ %4 (من %5)</translation>
+    </message>
+    <message>
+        <source>The test never transmits by itself: every transmission was started by the operator.</source>
+        <translation>لا يرسل الاختبار من تلقاء نفسه أبدًا: كل إرسال بدأه المشغّل.</translation>
+    </message>
+    <message>
+        <source>Expected: %1</source>
+        <translation>المتوقع: %1</translation>
+    </message>
+    <message>
+        <source>Note: %1</source>
+        <translation>ملاحظة: %1</translation>
+    </message>
+    <message>
+        <source>Guided test of the IC-7300 (HF)</source>
+        <translation>الاختبار الموجه لـ IC-7300 (HF)</translation>
+    </message>
+    <message>
+        <source>The test does not control the radio and never transmits: every transmission is started by you with the button named in the step. Use a dummy load or a tuned antenna and low power.</source>
+        <translation>لا يتحكم الاختبار في الراديو ولا يرسل أبدًا: كل إرسال تبدؤه أنت بالزر المذكور في الخطوة. استخدم حملًا وهميًا أو هوائيًا مضبوطًا وقدرة منخفضة.</translation>
+    </message>
+    <message>
+        <source>What to do</source>
+        <translation>ما يجب فعله</translation>
+    </message>
+    <message>
+        <source>Expected result</source>
+        <translation>النتيجة المتوقعة</translation>
+    </message>
+    <message>
+        <source>Note (optional)</source>
+        <translation>ملاحظة (اختيارية)</translation>
+    </message>
+    <message>
+        <source>What you saw: COM port, values read, messages…</source>
+        <translation>ما رأيته: منفذ COM والقيم المقروءة والرسائل…</translation>
+    </message>
+    <message>
+        <source>Passed</source>
+        <translation>نجح</translation>
+    </message>
+    <message>
+        <source>Failed</source>
+        <translation>فشل</translation>
+    </message>
+    <message>
+        <source>Skip</source>
+        <translation>تخطّ</translation>
+    </message>
+    <message>
+        <source>Save report</source>
+        <translation>حفظ التقرير</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>إغلاق</translation>
+    </message>
+    <message>
+        <source>The report could not be saved in %1</source>
+        <translation>تعذر حفظ التقرير في %1</translation>
+    </message>
+    <message>
+        <source>Report saved: %1</source>
+        <translation>حُفظ التقرير: %1</translation>
+    </message>
+    <message>
+        <source>Step %1 of %2</source>
+        <translation>الخطوة %1 من %2</translation>
+    </message>
+    <message>
+        <source>This step needs a transmission. Start it yourself with «%1» in the main window and stop it yourself: the test never transmits.</source>
+        <translation>تتطلب هذه الخطوة إرسالًا. ابدأه بنفسك بـ «%1» في النافذة الرئيسية وأوقفه بنفسك: الاختبار لا يرسل أبدًا.</translation>
+    </message>
+    <message>
+        <source>Depends on a step that did not pass: %1. You can do it anyway or skip it.</source>
+        <translation>تعتمد على خطوة لم تنجح: %1. يمكنك تنفيذها رغم ذلك أو تخطيها.</translation>
+    </message>
+    <message>
+        <source>Passed %1 · failed %2 · skipped %3 · to do %4</source>
+        <translation>نجح %1 · فشل %2 · تُخطي %3 · بقي %4</translation>
+    </message>
+    <message>
+        <source>test complete</source>
+        <translation>اكتمل الاختبار</translation>
     </message>
 </context>
 <context>
@@ -17841,6 +23404,16 @@ This cannot be undone.</source>
         <location filename="../widgets/NbmImport.cpp" line="243"/>
         <source>(CQRLOG must be open, or export to ADIF and import the .adi instead.)</source>
         <translation>(يجب أن يكون CQRLOG مفتوحاً، أو صدّر إلى ADIF واستورد ملف .adi بدلاً من ذلك.)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmImport.cpp" line="1"/>
+        <source>Import stopped because NBMODES is closing: nothing was written.</source>
+        <translation>توقف الاستيراد لأن NBMODES يُغلق: لم يُكتب شيء.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmImport.cpp" line="1"/>
+        <source>The NBMODES log is in use by another program: nothing was written, try again.</source>
+        <translation>سجل NBMODES يستخدمه برنامج آخر: لم يُكتب شيء، أعد المحاولة.</translation>
     </message>
 </context>
 <context>
@@ -17887,6 +23460,11 @@ This cannot be undone.</source>
         <location filename="../Network/NetworkAccessManager.cpp" line="38"/>
         <source>Network SSL/TLS Errors</source>
         <translation>أخطاء SSL/TLS في الشبكة</translation>
+    </message>
+    <message>
+        <location filename="../Network/NetworkAccessManager.cpp" line="1"/>
+        <source>This request was not made. After &quot;Ignore&quot; the next ones go through: if you asked for it yourself, repeat it.</source>
+        <translation>لم يُنفَّذ هذا الطلب. بعد «تجاهل» تمر الطلبات التالية: إن كنت طلبته بنفسك فأعده.</translation>
     </message>
 </context>
 <context>
@@ -18300,6 +23878,120 @@ This cannot be undone.</source>
         <location filename="../widgets/NbmPingDisplay.cpp" line="224"/>
         <source>click to decode anyway</source>
         <translation>انقر لفك الترميز على أي حال</translation>
+    </message>
+    <message>
+        <source>cannot write to %1: %2</source>
+        <translation>تعذرت الكتابة إلى %1: %2</translation>
+    </message>
+    <message>
+        <source>choose the serial port of the radio in Settings &gt; Radio</source>
+        <translation>اختر المنفذ التسلسلي للراديو في الإعدادات &gt; الراديو</translation>
+    </message>
+    <message>
+        <source>cannot open %1: %2</source>
+        <translation>تعذر فتح %1: %2</translation>
+    </message>
+    <message>
+        <source>the serial port is closed</source>
+        <translation>المنفذ التسلسلي مغلق</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSpyServer.cpp" line="1"/>
+        <source>SpyServer: cannot read «%1» (example: 192.168.1.20:5555 rate=48000 gain=10 fmt=int16)</source>
+        <translation>SpyServer: تعذرت قراءة «%1» (مثال: 192.168.1.20:5555 rate=48000 gain=10 fmt=int16)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSpyServer.cpp" line="1"/>
+        <source>SpyServer (Airspy, network)</source>
+        <translation>SpyServer (Airspy، شبكة)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: cannot read «%1» (example: kiwi.example.org:8073 pwd=secret ritardo=0.8)</source>
+        <translation>KiwiSDR: تعذرت قراءة «%1» (مثال: kiwi.example.org:8073 pwd=secret ritardo=0.8)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: write the address of the receiver in File or DLL (example: kiwi.example.org:8073)</source>
+        <translation>KiwiSDR: اكتب عنوان المستقبل في File أو DLL (مثال: kiwi.example.org:8073)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR I/Q</source>
+        <translation>KiwiSDR I/Q</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR audio</source>
+        <translation>صوت KiwiSDR</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
+        <translation>KiwiSDR: مستخدمون كثيرون، كل القنوات مشغولة؛ محاولة جديدة خلال 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
+        <translation>KiwiSDR: رُفضت كلمة المرور، أو لا قناة حرة دون كلمة مرور (pwd= في File أو DLL)؛ محاولة جديدة خلال 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
+        <translation>KiwiSDR: المستقبل متوقف أو قيد التحديث؛ محاولة جديدة خلال 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver sends to another address (%1): write it in File or DLL</source>
+        <translation>KiwiSDR: يرسلك المستقبل إلى عنوان آخر (%1): اكتبه في File أو DLL</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
+        <translation>KiwiSDR: بُلغ الحد الزمني للمستقبل (%1)؛ محاولة جديدة خلال 30 s</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: delay %1 s is too much for FT8 (above 2 s)</source>
+        <translation>KiwiSDR: تأخير %1 s كبير جدًا لـ FT8 (فوق 2 s)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: the receiver sends no GPS time, DT not corrected (write ritardo= in File or DLL)</source>
+        <translation>KiwiSDR: لا يرسل المستقبل وقت GPS، لم يُصحَّح DT (اكتب ritardo= في File أو DLL)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: network delay %1 s is too much for FT8 (above 2 s)</source>
+        <translation>KiwiSDR: تأخير الشبكة %1 s كبير جدًا لـ FT8 (فوق 2 s)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
+        <source>KiwiSDR: %1 MHz is outside the range of the receiver (0-30 MHz)</source>
+        <translation>KiwiSDR: %1 MHz خارج مدى المستقبل (0-30 MHz)</translation>
+    </message>
+    <message>
+        <source>OOB</source>
+        <translation>OOB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmGpu.cpp" line="237"/>
+        <source>drawn by the CPU: less than 3 GB of RAM</source>
+        <translation>يرسمه CPU: ذاكرة RAM أقل من 3 GB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmGpu.cpp" line="1"/>
+        <source>drawn by the CPU (Auto on macOS)</source>
+        <translation>يرسمه CPU (تلقائي على macOS)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmGpu.cpp"/>
+        <source>drawn by the CPU: with this graphics card the GPU waterfall kept taking more memory</source>
+        <translation>يرسمه CPU: مع بطاقة الرسوم هذه ظل شلال GPU يحتجز ذاكرة أكثر</translation>
+    </message>
+    <message>
+        <source>DXCC not confirmed on LoTW</source>
+        <translation>DXCC غير مؤكد على LoTW</translation>
     </message>
 </context>
 <context>
@@ -19109,6 +24801,11 @@ Error(%2): %3</source>
         <source>NBMODES-IC8TEM startup information. Esc to close.</source>
         <translation>معلومات بدء NBMODES-IC8TEM. Esc للإغلاق.</translation>
     </message>
+    <message>
+        <location filename="../widgets/SplashScreen.cpp" line="20"/>
+        <source>Do not show this again</source>
+        <translation>لا تعرض هذا مجددًا</translation>
+    </message>
 </context>
 <context>
     <name>StationDialog</name>
@@ -19569,6 +25266,16 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <source>TCI connection lost during transmission: transmission stopped</source>
         <translation>فُقد اتصال TCI أثناء الإرسال: تم إيقاف الإرسال</translation>
     </message>
+    <message>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="392"/>
+        <source>The TCI server at %1 accepts the connection and closes it at once: check the TCI port in ExpertSDR/Thetis, or whether another program is using it</source>
+        <translation>يقبل خادم TCI في %1 الاتصال ويغلقه فورًا: تحقق من منفذ TCI في ExpertSDR/Thetis، أو إن كان برنامج آخر يستخدمه</translation>
+    </message>
+    <message>
+        <location filename="../Transceiver/TCITransceiver.cpp" line="566"/>
+        <source>TCI: the SDR program could not be started (press Start/Power in ExpertSDR/Thetis)</source>
+        <translation>TCI: تعذر تشغيل برنامج SDR (اضغط Start/Power في ExpertSDR/Thetis)</translation>
+    </message>
 </context>
 <context>
     <name>TransceiverBase</name>
@@ -19576,6 +25283,10 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <location filename="../Transceiver/TransceiverBase.cpp" line="14"/>
         <source>Unexpected rig error</source>
         <translation>خطأ غير متوقع في الجهاز</translation>
+    </message>
+    <message>
+        <source>satellite mode is on but there is no transmit frequency</source>
+        <translation>نمط الأقمار الصناعية مشغّل لكن لا يوجد تردد إرسال</translation>
     </message>
 </context>
 <context>
@@ -20018,6 +25729,60 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <source>Callsigns above the signals (FT8 and FT4)</source>
         <translation>النداءات فوق الإشارات (FT8 وFT4)</translation>
     </message>
+    <message>
+        <source>Controls</source>
+        <translation>عناصر التحكم</translation>
+    </message>
+    <message>
+        <location filename="../widgets/widegraph.ui" line="393"/>
+        <source>JTTY: a click on a callsign label also sets the Tx frequency to that signal</source>
+        <translation>JTTY: النقر على ملصق نداء يضبط أيضًا تردد Tx على تلك الإشارة</translation>
+    </message>
+    <message>
+        <location filename="../widgets/widegraph.ui" line="396"/>
+        <source>Tx on call</source>
+        <translation>Tx عند النداء</translation>
+    </message>
+    <message>
+        <source>Scale</source>
+        <translation>المقياس</translation>
+    </message>
+    <message>
+        <source>Scale spectrum by median value.</source>
+        <translation>قياس الطيف حسب القيمة الوسيطة.</translation>
+    </message>
+    <message>
+        <source>Lines and time</source>
+        <translation>الخطوط والوقت</translation>
+    </message>
+    <message>
+        <source>RX and TX lines on the waterfall, and where to write the time. Also with a right-click on this bar and in ☰ › View.</source>
+        <translation>خطوط RX وTX على الشلال، وأين يُكتب الوقت. أيضًا بالنقر الأيمن على هذا الشريط وفي ☰ › عرض.</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: full height</source>
+        <translation>خطوط RX وTX: بكامل الارتفاع</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: only at the top</source>
+        <translation>خطوط RX وTX: في الأعلى فقط</translation>
+    </message>
+    <message>
+        <source>RX and TX lines: none, no labels either</source>
+        <translation>خطوط RX وTX: لا شيء، ولا ملصقات</translation>
+    </message>
+    <message>
+        <source>Time: on the left</source>
+        <translation>الوقت: على اليسار</translation>
+    </message>
+    <message>
+        <source>Time: on the right</source>
+        <translation>الوقت: على اليمين</translation>
+    </message>
+    <message>
+        <source>Time: none</source>
+        <translation>الوقت: لا شيء</translation>
+    </message>
 </context>
 <context>
     <name>WorkedBefore</name>
@@ -20201,6 +25966,16 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <location filename="../logbook/WorkedBefore.cpp" line="1583"/>
         <source>Loading history… Previous results remain in use until loading completes.</source>
         <translation>جارٍ تحميل السجل… تبقى النتائج السابقة قيد الاستخدام حتى اكتمال التحميل.</translation>
+    </message>
+    <message>
+        <location filename="../logbook/WorkedBefore.cpp" line="1"/>
+        <source>Not enough memory to read the log: the contacts already loaded stay in use, new attempt in %1 min.</source>
+        <translation>الذاكرة غير كافية لقراءة السجل: تبقى الاتصالات المحمّلة مستخدمة، محاولة جديدة خلال %1 min.</translation>
+    </message>
+    <message>
+        <location filename="../logbook/WorkedBefore.cpp" line="1"/>
+        <source>Not enough memory to read the log: new attempt in %1 min.</source>
+        <translation>الذاكرة غير كافية لقراءة السجل: محاولة جديدة خلال %1 min.</translation>
     </message>
 </context>
 <context>
@@ -23061,6 +28836,43 @@ Right click for insert and delete options.</source>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When you close NBMODES and confirm the exit, switch off the radio via CAT. Never during a transmission or with TX enabled, after a CAT error or a crash, when the CAT restarts, when switching profile or updating, or while NBMODES shares the radio (Rigctl or TCI server). Hamlib and native CAT on a serial or USB port; not TCI or network radios. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;عندما تغلق NBMODES وتؤكد الخروج، يُطفأ الراديو عبر CAT. لا يحدث ذلك أبداً أثناء الإرسال أو مع تفعيل TX، ولا بعد خطأ في CAT أو انهيار البرنامج، ولا عند إعادة تشغيل CAT، ولا عند تغيير الملف الشخصي أو التحديث، ولا عندما يشارك NBMODES الراديو (خادم Rigctl أو TCI). Hamlib وCAT المدمج على منفذ تسلسلي أو USB؛ وليس TCI ولا أجهزة الراديو عبر الشبكة. متوقف افتراضياً.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
+    <message>
+        <source>Switch on the radio at startup</source>
+        <translation>تشغيل الراديو عند بدء البرنامج</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;At the first CAT connection after NBMODES starts, switch on the radio via CAT. Hamlib (radios that support it), native Kenwood/Yaesu CAT and TCI. Many radios lose the USB port when switched off: then only a serial port or a network connection can switch them on. Off by default.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;عند أول اتصال CAT بعد تشغيل NBMODES، شغّل الراديو عبر CAT. Hamlib (الراديوهات التي تدعمه) وCAT الأصلي Kenwood/Yaesu وTCI. تفقد أجهزة كثيرة منفذ USB عند إطفائها: حينئذ لا يمكن تشغيلها إلا عبر منفذ تسلسلي أو اتصال شبكة. مطفأ افتراضيًا.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Switch off the radio when closing</source>
+        <translation>إطفاء الراديو عند الإغلاق</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="1"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Log the receive dial frequency (for example 144.174 MHz) instead of dial + TX audio frequency (144.176 MHz). The same value goes to the ADIF log, UDP and the online logs. Satellite and crossband QSOs keep their uplink and downlink frequencies.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;سجّل تردد قرص الاستقبال (مثل 144.174 MHz) بدل القرص + تردد صوت TX (144.176 MHz). تذهب القيمة نفسها إلى سجل ADIF وUDP والسجلات عبر الإنترنت. تحتفظ QSO الأقمار الصناعية وcrossband بترددي uplink وdownlink.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="1"/>
+        <source>Log the dial frequency (without audio)</source>
+        <translation>تسجيل تردد القرص (دون الصوت)</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="2860"/>
+        <source>Identify as WSJT-X over UDP</source>
+        <translation>التعريف كـ WSJT-X عبر UDP</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="2857"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Send UDP messages with the client name WSJT-X instead of NBMODES-IC8TEM, for logging programs that accept messages only from WSJT-X (try it if the logging program receives nothing from this program). Do not use it while WSJT-X is sending to the same server: the two programs would look like one.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;أرسل رسائل UDP باسم العميل WSJT-X بدل NBMODES-IC8TEM، لبرامج السجل التي تقبل رسائل WSJT-X فقط (جرّبه إن لم يتلقَّ برنامج السجل شيئًا من هذا البرنامج). لا تستخدمه بينما يرسل WSJT-X إلى الخادم نفسه: سيبدو البرنامجان واحدًا.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../Configuration.ui" line="1"/>
+        <source>Free text phrases (as today, menu of the Tx lines)</source>
+        <translation>عبارات النص الحر (مثل اليوم، قائمة أسطر Tx)</translation>
+    </message>
 </context>
 <context>
     <name>main</name>
@@ -23175,6 +28987,115 @@ Choose Retry after closing the other instance.</source>
         <location filename="../main.cpp" line="1209"/>
         <source>Shared memory error</source>
         <translation>خطأ في الذاكرة المشتركة</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1804"/>
+        <source>The decoder of the previous session is still running</source>
+        <translation>مفكك الجلسة السابقة ما زال يعمل</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1805"/>
+        <source>NBMODES closed without stopping it. Wait a minute and start NBMODES again. If it happens again, restart the computer.</source>
+        <translation>أُغلق NBMODES دون إيقافه. انتظر دقيقة وشغّل NBMODES مجددًا. إن تكرر ذلك فأعد تشغيل الحاسوب.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>The previous %1 is still closing: waiting for it to finish...</source>
+        <translation>%1 السابق ما زال يُغلق: بانتظار انتهائه...</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Don&apos;t wait</source>
+        <translation>لا تنتظر</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>%1 is already running, but that copy does not respond (it may have got stuck while closing).</source>
+        <translation>%1 يعمل بالفعل، لكن تلك النسخة لا ترد (ربما علقت أثناء الإغلاق).</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>%1 is still closing: it may be saving its files or finishing a QSO import.</source>
+        <translation>%1 ما زال يُغلق: ربما يحفظ ملفاته أو ينهي استيراد QSO.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Wait a minute, then start it again. Closing it by force now could leave the log half written.</source>
+        <translation>انتظر دقيقة ثم شغّله مجددًا. إغلاقه بالقوة الآن قد يترك السجل مكتوبًا نصفه.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>«Close the stuck copy and start normally» closes it as Task Manager would and starts with your usual settings.</source>
+        <translation>«أغلق النسخة العالقة وابدأ بشكل عادي» يغلقها كما يفعل «مدير المهام» ويبدأ بإعداداتك المعتادة.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>«Close the stuck copy and start normally» closes it and starts with your usual settings.</source>
+        <translation>«أغلق النسخة العالقة وابدأ بشكل عادي» يغلقها ويبدأ بإعداداتك المعتادة.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>The stuck copy could not be closed. Restart the computer, then start %1 again.</source>
+        <translation>تعذر إغلاق النسخة العالقة. أعد تشغيل الحاسوب ثم شغّل %1 مجددًا.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, end %1 (process %2) in Task Manager and start %3 again.</source>
+        <translation>إن لم ترَ نافذة النسخة المفتوحة بالفعل فانتظر دقيقة: ربما ما زالت تبدأ. إن لم يظهر شيء فأغلق هذه الرسالة وأنهِ %1 (العملية %2) في «مدير المهام» وشغّل %3 مجددًا.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, press Option-Command-Esc, choose %1 in the list, click Force Quit and start it again.</source>
+        <translation>إن لم ترَ نافذة النسخة المفتوحة بالفعل فانتظر دقيقة: ربما ما زالت تبدأ. إن لم يظهر شيء فأغلق هذه الرسالة واضغط Option-Command-Esc واختر %1 في القائمة وانقر Force Quit ثم شغّله مجددًا.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>If you do not see the window of the copy already open, wait a minute: it may still be starting. If nothing appears, close this message, close process %1 (system monitor, or kill -9 %1) and start %2 again.</source>
+        <translation>إن لم ترَ نافذة النسخة المفتوحة بالفعل فانتظر دقيقة: ربما ما زالت تبدأ. إن لم يظهر شيء فأغلق هذه الرسالة وأغلق العملية %1 (مراقب النظام، أو kill -9 %1) وشغّل %2 مجددًا.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Close the stuck copy and start normally</source>
+        <translation>أغلق النسخة العالقة وابدأ بشكل عادي</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Second instance for another radio...</source>
+        <translation>نسخة ثانية لراديو آخر...</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Windows cannot close the stuck copy (%1): it is held inside the driver of the radio&apos;s port.
+
+Unplug the radio&apos;s USB cable for a few seconds (or switch the radio off), plug it in again and start %2 again. If it is still stuck, restart Windows.</source>
+        <translation>لا يستطيع Windows إغلاق النسخة العالقة (%1): هي محتجزة داخل برنامج تشغيل منفذ الراديو.
+
+افصل كابل USB للراديو بضع ثوانٍ (أو أطفئ الراديو) وصِله مجددًا وشغّل %2 مرة أخرى. إن بقي عالقًا فأعد تشغيل Windows.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>%1 is already open.
+
+To use another radio at the same time, give this instance a name (e.g. IC9700). It starts with a copy of your settings, without the radio: choose its radio in Settings › Radio. Next time you can start it directly with  -r &lt;name&gt;.</source>
+        <translation>%1 مفتوح بالفعل.
+
+لاستخدام راديو آخر في الوقت نفسه أعطِ هذه النسخة اسمًا (مثل IC9700). تبدأ بنسخة من إعداداتك دون الراديو: اختر راديوها في الإعدادات › الراديو. في المرة القادمة يمكنك تشغيلها مباشرة بـ  -r &lt;name&gt;.</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>The settings file was damaged (probably the PC was switched off while it was being saved).</source>
+        <translation>كان ملف الإعدادات تالفًا (ربما أُطفئ الحاسوب أثناء حفظه).</translation>
+    </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>NBMODES has put back the last good copy of your settings by itself. Check the radio and audio settings; changes made after that copy may be missing.
+
+The damaged file is kept as:
+%1</source>
+        <translation>أعاد NBMODES آخر نسخة سليمة من إعداداتك بنفسه. تحقق من إعدادات الراديو والصوت؛ قد تغيب تغييرات أُجريت بعد تلك النسخة.
+
+يُحفظ الملف التالف باسم:
+%1</translation>
     </message>
 </context>
 <context>
@@ -23517,6 +29438,11 @@ Choose Retry after closing the other instance.</source>
         <source>%1 callsigns — %2. The previous one is in CALL3.bak.</source>
         <translation>%1 نداءات — %2. السابق في CALL3.bak.</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="660"/>
+        <source>%1 cannot be read now, perhaps another program is using it. Nothing was changed: it will be tried again later.</source>
+        <translation>تعذرت قراءة %1 الآن، ربما يستخدمه برنامج آخر. لم يتغير شيء: ستعاد المحاولة لاحقًا.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::CallInfo</name>
@@ -23706,6 +29632,11 @@ Choose Retry after closing the other instance.</source>
         <source>Name</source>
         <translation>الاسم</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Not found on QRZ.com</source>
+        <translation>غير موجود على QRZ.com</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ClusterClient</name>
@@ -23756,6 +29687,42 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmCluster.cpp" line="250"/>
         <source>the server blocks logins for %1 s: retrying later</source>
         <translation>يحظر الخادم عمليات تسجيل الدخول لمدة %1 ث: إعادة المحاولة لاحقاً</translation>
+    </message>
+    <message>
+        <source>closed by the server</source>
+        <translation>أغلقه الخادم</translation>
+    </message>
+    <message>
+        <source>not answering</source>
+        <translation>لا يرد</translation>
+    </message>
+    <message>
+        <source>not answering (connected, but the server stays silent)</source>
+        <translation>لا يرد (متصل لكن الخادم صامت)</translation>
+    </message>
+    <message>
+        <source>the server refuses the connection: try another cluster</source>
+        <translation>يرفض الخادم الاتصال: جرّب cluster آخر</translation>
+    </message>
+    <message>
+        <source>connection lost: no data from the server</source>
+        <translation>انقطع الاتصال: لا بيانات من الخادم</translation>
+    </message>
+    <message>
+        <source>%1 is not answering: using the backup server %2</source>
+        <translation>%1 لا يرد: يُستخدم الخادم الاحتياطي %2</translation>
+    </message>
+    <message>
+        <source>(hidden)</source>
+        <translation>(مخفي)</translation>
+    </message>
+    <message>
+        <source>(not sent: not connected)</source>
+        <translation>(لم يُرسل: غير متصل)</translation>
+    </message>
+    <message>
+        <source>(not sent: not logged in)</source>
+        <translation>(لم يُرسل: لم يُسجَّل الدخول)</translation>
     </message>
 </context>
 <context>
@@ -23912,6 +29879,21 @@ Choose Retry after closing the other instance.</source>
         <location filename="../widgets/NbmDxccAlert.cpp" line="150"/>
         <source>NBMODES: new DXCC</source>
         <translation>NBMODES: DXCC جديد</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
+        <source>%1: new on %2 (worked on %3, confirmed on Club Log)</source>
+        <translation>%1: جديد على %2 (عُمل معه على %3، مؤكد على Club Log)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="114"/>
+        <source>%1: confirmed on %2 (Club Log)</source>
+        <translation>%1: مؤكد على %2 (Club Log)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="184"/>
+        <source>NBMODES — DXCC worked %1, confirmed %2 (Club Log)</source>
+        <translation>NBMODES — DXCC المعمول معها %1، المؤكدة %2 (Club Log)</translation>
     </message>
 </context>
 <context>
@@ -24213,6 +30195,18 @@ Choose Retry after closing the other instance.</source>
         <source>new on the band</source>
         <translation>جديد على النطاق</translation>
     </message>
+    <message>
+        <source>Same score: first the path most open now (UTC time, band, distance, day/night at both ends)</source>
+        <translation>النقاط نفسها: أولًا المسار الأكثر انفتاحًا الآن (وقت UTC والنطاق والمسافة والنهار/الليل في الطرفين)</translation>
+    </message>
+    <message>
+        <source>Only DXCC not confirmed on LoTW (confirmations read from the log or the LoTW report)</source>
+        <translation>DXCC غير المؤكدة على LoTW فقط (تُقرأ التأكيدات من السجل أو تقرير LoTW)</translation>
+    </message>
+    <message>
+        <source>Small bonus to who is getting stronger, malus to who is fading (SNR trend)</source>
+        <translation>مكافأة صغيرة لمن تقوى إشارته، وعقوبة لمن تخفت (اتجاه SNR)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::IcomLanAudioInput</name>
@@ -24326,6 +30320,10 @@ The PTT goes through CAT.</source>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="143"/>
         <source>(saved in the system keychain)</source>
         <translation>(محفوظ في سلسلة مفاتيح النظام)</translation>
+    </message>
+    <message>
+        <source>On the radio set the modulation input of the DATA mode in use to LAN (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD, factory setting ACC), otherwise it transmits without audio.</source>
+        <translation>في الراديو اضبط إدخال التضمين لنمط DATA المستخدم على LAN (IC-7610: SET &gt; Connectors &gt; MOD Input &gt; DATA1 MOD، إعداد المصنع ACC)، وإلا يرسل دون صوت.</translation>
     </message>
 </context>
 <context>
@@ -24839,6 +30837,30 @@ The PTT goes through CAT.</source>
         <source>Users</source>
         <translation type="vanished">المستخدمون</translation>
     </message>
+    <message>
+        <source>Sked request found in the last message of this station: one click sets DX call, frequency, mode, Tx period and starts the sked in NBMODES (nothing is sent in the chat)</source>
+        <translation>وُجد طلب sked في آخر رسالة لهذه المحطة: نقرة واحدة تضبط نداء DX والتردد والنمط وفترة Tx وتبدأ sked في NBMODES (لا يُرسل شيء في الدردشة)</translation>
+    </message>
+    <message>
+        <source>me 1st</source>
+        <translation>أنا الأول</translation>
+    </message>
+    <message>
+        <source>me 2nd</source>
+        <translation>أنا الثاني</translation>
+    </message>
+    <message>
+        <source>Sked: %1</source>
+        <translation>Sked: %1</translation>
+    </message>
+    <message>
+        <source>Ready to send: press Send (or Enter) to send it, or clear it</source>
+        <translation>جاهز للإرسال: اضغط «إرسال» (أو Enter) لإرساله، أو امسحه</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>النداء</translation>
+    </message>
 </context>
 <context>
     <name>nbm::LogBatchUpload</name>
@@ -24960,6 +30982,41 @@ The PTT goes through CAT.</source>
         <location filename="../widgets/NbmLogUpload.cpp" line="79"/>
         <source>credentials missing</source>
         <translation>بيانات الاعتماد مفقودة</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="280"/>
+        <source>%1 QSOs accepted (Club Log processes them within a minute)</source>
+        <translation>قُبلت %1 من QSO (يعالجها Club Log خلال دقيقة)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="291"/>
+        <source>QSO refused, set aside in uploads-rifiutati.adi: %1</source>
+        <translation>رُفضت QSO ووُضعت جانبًا في uploads-rifiutati.adi: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="297"/>
+        <source>no answer (%1), the queue retries by itself</source>
+        <translation>لا رد (%1)، يعيد الطابور المحاولة بنفسه</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="300"/>
+        <source>credentials refused (HTTP %1: %2)</source>
+        <translation>رُفضت بيانات الدخول (HTTP %1: %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="303"/>
+        <source>the service asked to stop (HTTP %1: %2)</source>
+        <translation>طلبت الخدمة التوقف (HTTP %1: %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="308"/>
+        <source>%1 QSOs refused in a row, check callsign and settings (last answer: %2)</source>
+        <translation>رُفضت %1 من QSO على التوالي، تحقق من النداء والإعدادات (آخر رد: %2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogUpload.cpp" line="1"/>
+        <source>Club Log refused the QSOs of %1: check that the callsign is in your account, or the credentials (HTTP %2: %3)</source>
+        <translation>رفض Club Log QSO %1: تحقق من أن النداء في حسابك، أو من بيانات الدخول (HTTP %2: %3)</translation>
     </message>
 </context>
 <context>
@@ -25329,6 +31386,81 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <translation>تاريخ UTC بصيغة YYYYMMDD، متبوعاً اختيارياً بـ hhmmss؛ الفواصل تُتجاهل.
 يظهر بالأحمر عندما لا يكون تاريخاً صالحاً: عندها لا يُرشَّح شيء</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Extract for one station (OQRS)…</source>
+        <translation>مستخرج لمحطة واحدة (OQRS)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Extract for OQRS</source>
+        <translation>مستخرج لـ OQRS</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Callsign of the station (/P, /M and /QRP included; with another prefix or suffix only that callsign):</source>
+        <translation>نداء المحطة (يشمل /P و/M و/QRP؛ مع بادئة أو لاحقة أخرى ذلك النداء فقط):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>No QSO with %1 in the log.</source>
+        <translation>لا QSO مع %1 في السجل.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>QSOs with %1 (for OQRS)</source>
+        <translation>QSO مع %1 (لـ OQRS)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>%1 QSOs with %2. Copy the lines into the OQRS form of the station (or of its QSL manager), or save them in ADIF or CSV to upload them.</source>
+        <translation>%1 من QSO مع %2. انسخ الأسطر في نموذج OQRS للمحطة (أو لمدير QSL لها)، أو احفظها بصيغة ADIF أو CSV لرفعها.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Copy</source>
+        <translation>نسخ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save ADIF…</source>
+        <translation>حفظ ADIF…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save CSV…</source>
+        <translation>حفظ CSV…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save ADIF</source>
+        <translation>حفظ ADIF</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>Save CSV</source>
+        <translation>حفظ CSV</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>CSV (*.csv)</source>
+        <translation>CSV (*.csv)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>This is the log file itself: choose another file name.</source>
+        <translation>هذا ملف السجل نفسه: اختر اسم ملف آخر.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>The log is in use by another program: nothing has been changed, try again.</source>
+        <translation>السجل يستخدمه برنامج آخر: لم يتغير شيء، أعد المحاولة.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmLogWindow.cpp" line="1"/>
+        <source>The safety copy of the log could not be written (disk full?): the log has not been changed.</source>
+        <translation>تعذرت كتابة نسخة أمان السجل (القرص ممتلئ؟): لم يتغير السجل.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ManualWindow</name>
@@ -25381,6 +31513,57 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmManualWindow.cpp" line="136"/>
         <source>The PDF manual could not be opened: %1</source>
         <translation>تعذر فتح دليل PDF: %1</translation>
+    </message>
+    <message>
+        <source>Manual</source>
+        <translation>الدليل</translation>
+    </message>
+    <message>
+        <source>Search the manual (Ctrl+F)…</source>
+        <translation>ابحث في الدليل (Ctrl+F)…</translation>
+    </message>
+    <message>
+        <source>Type one or more words, in any order. The results open under this line: Enter opens the first, the arrow keys choose, Esc closes. It also finds the menu entries (☰ › …).</source>
+        <translation>اكتب كلمة أو أكثر بأي ترتيب. تظهر النتائج تحت هذا السطر: Enter يفتح الأولى، وأسهم لوحة المفاتيح للاختيار، وEsc للإغلاق. يجد أيضًا عناصر القوائم (☰ › …).</translation>
+    </message>
+    <message>
+        <source>Previous place in this page where the words you searched appear</source>
+        <translation>الموضع السابق في هذه الصفحة حيث تظهر الكلمات المبحوثة</translation>
+    </message>
+    <message>
+        <source>Next place in this page where the words you searched appear</source>
+        <translation>الموضع التالي في هذه الصفحة حيث تظهر الكلمات المبحوثة</translation>
+    </message>
+    <message>
+        <source>Preparing the search index…</source>
+        <translation>يُحضَّر فهرس البحث…</translation>
+    </message>
+    <message>
+        <source>Menu</source>
+        <translation>القائمة</translation>
+    </message>
+    <message>
+        <source>Nothing found for “%1”. Try fewer or different words.</source>
+        <translation>لم يُعثر على شيء لـ “%1”. جرّب كلمات أقل أو أخرى.</translation>
+    </message>
+    <message>
+        <source>No results · %1 ms</source>
+        <translation>لا نتائج · %1 ms</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n result(s) for “%1” · Enter opens, arrows choose, Esc closes · %2 ms</source>
+        <translation>
+            <numerusform>لا نتائج لـ “%1” · Enter يفتح، الأسهم تختار، Esc يغلق · %2 ms</numerusform>
+            <numerusform>نتيجة واحدة (%n) لـ “%1” · Enter يفتح، الأسهم تختار، Esc يغلق · %2 ms</numerusform>
+            <numerusform>نتيجتان (%n) لـ “%1” · Enter يفتح، الأسهم تختار، Esc يغلق · %2 ms</numerusform>
+            <numerusform>%n نتائج لـ “%1” · Enter يفتح، الأسهم تختار، Esc يغلق · %2 ms</numerusform>
+            <numerusform>%n نتيجة لـ “%1” · Enter يفتح، الأسهم تختار، Esc يغلق · %2 ms</numerusform>
+            <numerusform>%n نتيجة لـ “%1” · Enter يفتح، الأسهم تختار، Esc يغلق · %2 ms</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Where it is: ☰ › %1</source>
+        <translation>موجود في: ☰ › %1</translation>
     </message>
 </context>
 <context>
@@ -25503,6 +31686,54 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmMultiAnswer.cpp" line="116"/>
         <source>Without unlock the limits of LZ2HV apply: 1 slot only in the HF sub-bands, in Q65 and in VHF Europe, and standard protocol only. With «FT8 Activity» on: 1 slot and no SMSG. With more slots (FT8) the power is shared among them, like the Fox.</source>
         <translation>بدون فتح القفل تنطبق حدود LZ2HV: خانة واحدة فقط في نطاقات HF الفرعية، وفي Q65 وفي VHF أوروبا، والبروتوكول القياسي فقط. مع تفعيل «نشاط FT8»: خانة واحدة ولا SMSG. مع خانات أكثر (FT8) تُقسَّم القدرة بينها، مثل Fox.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>Log Multi Answer QSOs automatically, without the Log QSO window</source>
+        <translation>سجّل QSO الـ Multi Answer تلقائيًا دون نافذة تسجيل QSO</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>Each QSO goes into the log when it ends (RR73/73), even with «Prompt me to log QSO» on. A QSO already logged in the last 10 minutes (same call, band and mode) is not logged twice.</source>
+        <translation>تدخل كل QSO السجل عند انتهائها (RR73/73) حتى مع تشغيل «اطلب مني تسجيل QSO». لا تُسجل مرتين QSO مسجلة في آخر 10 دقائق (النداء والنطاق والنمط نفسها).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>together with the main log</source>
+        <translation>مع السجل الرئيسي</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>separate ADIF file</source>
+        <translation>ملف ADIF منفصل</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>Together: Multi Answer QSOs go into the main log, UDP and the online logs as usual.
+Separate: they go only into an ADIF file of their own, one per Multi Answer session (folder MultiAnswer next to the log); not into the main log, UDP, N1MM, Club Log, QRZ, Cloudlog or eQSL. They still count as worked. When you switch Multi Answer off the program shows where the file is.</source>
+        <translation>معًا: تذهب QSO الـ Multi Answer إلى السجل الرئيسي وUDP والسجلات عبر الإنترنت كالمعتاد.
+منفصل: تذهب إلى ملف ADIF خاص فقط، ملف لكل جلسة Multi Answer (مجلد MultiAnswer بجانب السجل)؛ لا إلى السجل الرئيسي ولا UDP ولا N1MM ولا Club Log ولا QRZ ولا Cloudlog ولا eQSL. تبقى محتسبة «معمولًا معها». عند إطفاء Multi Answer يعرض البرنامج مكان الملف.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMultiAnswer.cpp" line="1"/>
+        <source>Multi Answer log</source>
+        <translation>سجل Multi Answer</translation>
+    </message>
+    <message>
+        <source>Same score: first the path most open now (UTC time, band, distance, day/night at both ends)</source>
+        <translation>النقاط نفسها: أولًا المسار الأكثر انفتاحًا الآن (وقت UTC والنطاق والمسافة والنهار/الليل في الطرفين)</translation>
+    </message>
+    <message>
+        <source>DXCC not confirmed on LoTW first (confirmations read from the log or the LoTW report)</source>
+        <translation>DXCC غير المؤكدة على LoTW أولًا (تُقرأ التأكيدات من السجل أو تقرير LoTW)</translation>
+    </message>
+    <message>
+        <source>In the queue, a small bonus to who is getting stronger and a malus to who is fading (SNR trend)</source>
+        <translation>في الطابور مكافأة صغيرة لمن تقوى إشارته وعقوبة لمن تخفت (اتجاه SNR)</translation>
+    </message>
+    <message>
+        <source>Last 4 passes of each station: +3 dB or more is rising, -3 dB or less is fading. Only inside the same group: «answer now» and QSOs half done still come first. Not with «order of arrival».</source>
+        <translation>آخر 4 مرورات لكل محطة: +3 dB أو أكثر صاعدة، -3 dB أو أقل خافتة. داخل المجموعة نفسها فقط: «أجب الآن» وQSO الجارية تبقى أولًا. ليس مع «ترتيب الوصول».</translation>
     </message>
 </context>
 <context>
@@ -25846,6 +32077,10 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>server not found</source>
         <translation>لم يتم العثور على الخادم</translation>
     </message>
+    <message>
+        <source>network error</source>
+        <translation>خطأ في الشبكة</translation>
+    </message>
 </context>
 <context>
     <name>nbm::PingDisplay</name>
@@ -26174,6 +32409,97 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1127"/>
         <source>RX excluded</source>
         <translation>RX مستبعد</translation>
+    </message>
+    <message>
+        <source>Sked</source>
+        <translation>Sked</translation>
+    </message>
+    <message>
+        <source>Sked %1&apos;</source>
+        <translation>Sked %1&apos;</translation>
+    </message>
+    <message>
+        <source>Sked: the Tx period (1st/2nd) stays the one chosen now for the whole sked, and after the minutes on the right the sked ends by itself with Tx disabled. The give-up of random QSOs does not apply during a sked</source>
+        <translation>Sked: تبقى فترة Tx (الأولى/الثانية) المختارة الآن طوال sked، وبعد الدقائق على اليمين ينتهي sked من تلقاء نفسه مع تعطيل Tx. لا يسري التخلي عن QSO العشوائية أثناء sked</translation>
+    </message>
+    <message>
+        <source>Length of the sked: Tx is disabled when it ends</source>
+        <translation>مدة sked: يُعطَّل Tx عند انتهائه</translation>
+    </message>
+    <message>
+        <source>L</source>
+        <comment>long ping (burst, 1 s or more)</comment>
+        <translation>L</translation>
+    </message>
+    <message>
+        <source>S</source>
+        <comment>short ping (under 1 s)</comment>
+        <translation>S</translation>
+    </message>
+    <message>
+        <source>the Dec number matches the red line on the spectrum; the ms column is the ping length, S = short ping, L = long ping (1 s or more); — = ping not decoded</source>
+        <translation>رقم Dec يطابق الخط الأحمر على الطيف؛ عمود ms طول الـ ping، S = ping قصير، L = ping طويل (1 s أو أكثر)؛ — = ping لم يُفك</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmPingDisplay.cpp" line="628"/>
+        <source>Also MSK144</source>
+        <translation>أيضًا MSK144</translation>
+    </message>
+    <message>
+        <source>Also run the WSJT-X MSK144 decoder on the same audio while receiving this mode (MSK144 lines in Band Activity). Off: less CPU, only this mode is decoded. Saved for each mode; in JT6M it never runs</source>
+        <translation>شغّل أيضًا مفكك MSK144 من WSJT-X على الصوت نفسه أثناء استقبال هذا النمط (أسطر MSK144 في نشاط النطاق). إيقاف: استهلاك CPU أقل، يُفك هذا النمط فقط. يُحفظ لكل نمط؛ في JT6M لا يعمل أبدًا</translation>
+    </message>
+    <message>
+        <source>2nd decoder (N)</source>
+        <translation>المفكك الثاني (N)</translation>
+    </message>
+    <message>
+        <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
+        <translation>مفكك FSK441 ثانٍ (N)، اختياري، معطّل افتراضيًا. يعمل بعد MSHV على الصوت نفسه ويبحث عن النبضات على النغمات الأربع فقط، مع ضوضاء أهدأ ثانية في الفترة؛ وتُهمل الطقطقات عريضة النطاق. CPU: نحو 20 ms لكل فترة 30 s على حاسوب حديث، وأضعاف ذلك على القديم. الأسطر التي يجدها وحده تُعلَّم (N): تُعرض وتُسجَّل لكنها لا تقدّم التسلسل التلقائي ولا تُعد DX مسموعًا.</translation>
+    </message>
+    <message>
+        <source>No clicks</source>
+        <translation>بلا نقرات</translation>
+    </message>
+    <message>
+        <source>FSK441: pings shorter than about 25 ms with the same energy over the whole band and without the 4 FSK441 tones (wideband clicks, e.g. a thermostat) are discarded before decoding, in MSHV and in «N». A click with the mouse always decodes. Each one is written in the verbose log as IMPULSO SCARTATO</source>
+        <translation>FSK441: تُستبعد قبل فك الترميز، في MSHV وفي «N»، النبضات الأقصر من نحو 25 ms ذات الطاقة المتساوية على كامل النطاق ودون نغمات FSK441 الأربع (نقرات عريضة النطاق، مثل منظم حرارة). النقر بالفأر يفك دائمًا. تُكتب كل واحدة في السجل المفصل بـ IMPULSO SCARTATO</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <translation>أزرق</translation>
+    </message>
+    <message>
+        <source>Grey</source>
+        <translation>رمادي</translation>
+    </message>
+    <message>
+        <source>Classic</source>
+        <translation>كلاسيكي</translation>
+    </message>
+    <message>
+        <source>Colours of the meteor scatter display (drawing only, decoding does not change)</source>
+        <translation>ألوان عرض meteor scatter (الرسم فقط، لا يتغير فك الترميز)</translation>
+    </message>
+    <message>
+        <source>Rx</source>
+        <translation>Rx</translation>
+    </message>
+    <message>
+        <source>Green line of the Rx audio frequency (centre of the F Tol window) on the display</source>
+        <translation>خط أخضر لتردد صوت Rx (مركز نافذة F Tol) على العرض</translation>
+    </message>
+    <message>
+        <source>Minimum ping strength for decoding in this mode (MSHV «S Limit»; ISCAT: «Sync»). Lower it for weak pings (more decodes and more false lines), raise it if noise gives too many lines. Saved separately for JTMS, ISCAT and JT6M</source>
+        <translation>أدنى قوة ping لفك الترميز في هذا النمط («S Limit» في MSHV؛ ISCAT: «Sync»). اخفضه للـ ping الضعيفة (فكوك أكثر وأسطر خاطئة أكثر)، وارفعه إن أعطت الضوضاء أسطرًا كثيرة. يُحفظ منفصلًا لـ JTMS وISCAT وJT6M</translation>
+    </message>
+    <message>
+        <source>Sync</source>
+        <translation>Sync</translation>
+    </message>
+    <message>
+        <source>S Limit</source>
+        <translation>S Limit</translation>
     </message>
 </context>
 <context>
@@ -26651,6 +32977,14 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <source>Radio RF power</source>
         <translation>قدرة RF للراديو</translation>
     </message>
+    <message>
+        <source>Power: set on the radio</source>
+        <translation>القدرة: تُضبط في الراديو</translation>
+    </message>
+    <message>
+        <source>This radio does not accept the RF power via CAT: set it on the radio. With &quot;Read and display PWR and SWR&quot; ticked in Settings &gt; Radio, NBMODES shows the output power while transmitting, if the radio sends it.</source>
+        <translation>لا يقبل هذا الراديو قدرة RF عبر CAT: اضبطها في الراديو. مع تأشير «قراءة وعرض PWR وSWR» في الإعدادات &gt; الراديو، يعرض NBMODES قدرة الخرج أثناء الإرسال إن أرسلها الراديو.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SdrAudioInput</name>
@@ -26673,6 +33007,253 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
         <location filename="../Audio/NbmSdrInput.cpp" line="430"/>
         <source>SDR source &quot;%1&quot;: %2</source>
         <translation>مصدر SDR &quot;%1&quot;: %2</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>I/Q file not found: %1</source>
+        <translation>ملف I/Q غير موجود: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>the I/Q file is not a WAV file</source>
+        <translation>ملف I/Q ليس ملف WAV</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>the I/Q file must be a 16-bit stereo WAV (I left, Q right)</source>
+        <translation>يجب أن يكون ملف I/Q WAV ستيريو 16 bit (I يسارًا، Q يمينًا)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrInput.cpp" line="1"/>
+        <source>the I/Q file is empty</source>
+        <translation>ملف I/Q فارغ</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrSoundIq.cpp" line="1"/>
+        <source>I/Q sound card &quot;%1&quot; not found</source>
+        <translation>بطاقة صوت I/Q «%1» غير موجودة</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrSoundIq.cpp" line="1"/>
+        <source>the sound card &quot;%1&quot; does not accept 16-bit stereo at %2 Hz</source>
+        <translation>بطاقة الصوت «%1» لا تقبل ستيريو 16 bit عند %2 Hz</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrSoundIq.cpp" line="1"/>
+        <source>the I/Q sound card did not start</source>
+        <translation>لم تبدأ بطاقة صوت I/Q</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrTci.cpp" line="1"/>
+        <source>invalid TCI address (e.g. localhost:40001 or localhost:40001#2)</source>
+        <translation>عنوان TCI غير صالح (مثل localhost:40001 أو localhost:40001#2)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the ExtIO DLL is still busy: close the other source that uses it, or restart NBMODES</source>
+        <translation>DLL ExtIO ما زالت مشغولة: أغلق المصدر الآخر الذي يستخدمها، أو أعد تشغيل NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrWorker.hpp" line="1"/>
+        <source>the receiver does not answer: close the other programs that use it, or restart NBMODES</source>
+        <translation>المستقبل لا يرد: أغلق البرامج الأخرى التي تستخدمه، أو أعد تشغيل NBMODES</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the ExtIO DLL does not answer (%1)</source>
+        <translation>DLL ExtIO لا ترد (%1)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the 32-bit bridge for ExtIO DLLs is from another NBMODES version: install NBMODES again</source>
+        <translation>جسر 32 bit لمكتبات ExtIO من إصدار NBMODES آخر: ثبّت NBMODES مجددًا</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>another DLL that it needs is missing (often the Visual C++ runtime)</source>
+        <translation>مكتبة DLL أخرى تحتاجها ناقصة (غالبًا Visual C++ runtime)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the ExtIO DLL stopped the I/Q stream: start it again from its window, or reopen the SDR source</source>
+        <translation>أوقفت DLL ExtIO تدفق I/Q: أعد تشغيله من نافذتها، أو أعد فتح مصدر SDR</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>the SDRplay receiver was unplugged or has stopped: check its USB cable, then reopen the SDR source to try again</source>
+        <translation>فُصل مستقبل SDRplay أو توقف: تحقق من كابل USB، ثم أعد فتح مصدر SDR للمحاولة مجددًا</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the 32-bit bridge for ExtIO DLLs is missing (%1): install NBMODES again</source>
+        <translation>جسر 32 bit لمكتبات ExtIO ناقص (%1): ثبّت NBMODES مجددًا</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the 32-bit bridge for ExtIO DLLs did not start: %1</source>
+        <translation>لم يبدأ جسر 32 bit لمكتبات ExtIO: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the ExtIO DLL stopped working (error 0x%1): reopen the SDR source to try again</source>
+        <translation>توقفت DLL ExtIO عن العمل (الخطأ 0x%1): أعد فتح مصدر SDR للمحاولة مجددًا</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>this ExtIO DLL is 64-bit and this NBMODES is 32-bit: it cannot be loaded (use the 64-bit NBMODES)</source>
+        <translation>DLL ExtIO هذه 64-bit وNBMODES هذا 32-bit: لا يمكن تحميلها (استخدم NBMODES 64-bit)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>this ExtIO DLL is for another processor (PE machine 0x%1): it cannot be loaded</source>
+        <translation>DLL ExtIO هذه لمعالج آخر (PE machine 0x%1): لا يمكن تحميلها</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>ExtIO DLL not loaded: %1</source>
+        <translation>لم تُحمَّل DLL ExtIO: %1</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>the DLL is not a complete ExtIO (InitHW/OpenHW/StartHW/StopHW/CloseHW/SetCallback)</source>
+        <translation>DLL ليست ExtIO كاملة (InitHW/OpenHW/StartHW/StopHW/CloseHW/SetCallback)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>InitHW: device not found</source>
+        <translation>InitHW: الجهاز غير موجود</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>ExtIO I/Q format %1 not supported</source>
+        <translation>تنسيق I/Q %1 من ExtIO غير مدعوم</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>OpenHW: opening failed</source>
+        <translation>OpenHW: فشل الفتح</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrExtIo.cpp" line="1"/>
+        <source>StartHW: stream not started</source>
+        <translation>StartHW: لم يبدأ التدفق</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>FTDI D3XX driver not found (FTD3XX.dll / libftd3xx): install the Icom USB I/Q package</source>
+        <translation>برنامج تشغيل FTDI D3XX غير موجود (FTD3XX.dll / libftd3xx): ثبّت حزمة USB I/Q من Icom</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="153"/>
+        <source>FTD3XX.dll in %1 does not contain the D3XX functions (old or different version): install the current FTD3XX.dll from the FTDI site (D3XX Drivers page) in %2, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>لا تحتوي FTD3XX.dll في %1 على دوال D3XX (إصدار قديم أو مختلف): ثبّت FTD3XX.dll الحالية من موقع FTDI (صفحة D3XX Drivers) في %2، أو اختر مسارها في File أو DLL لمصدر استقبال SDR.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="158"/>
+        <source>FTD3XX.dll (%1-bit) in %2 could not be loaded: copy the %1-bit FTD3XX.dll from the FTDI site (D3XX Drivers page) into %3, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>تعذر تحميل FTD3XX.dll (%1-bit) في %2: انسخ FTD3XX.dll %1-bit من موقع FTDI (صفحة D3XX Drivers) إلى %3، أو اختر مسارها في File أو DLL لمصدر استقبال SDR.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="163"/>
+        <source>Found FTD3XX.dll (%1-bit) in %2: this NBMODES is %3-bit and needs the %3-bit FTD3XX.dll (FTDI site, D3XX Drivers page). Copy it into %4, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>وُجدت FTD3XX.dll (%1-bit) في %2: NBMODES هذا %3-bit ويحتاج إلى FTD3XX.dll %3-bit (موقع FTDI، صفحة D3XX Drivers). انسخها إلى %4، أو اختر مسارها في File أو DLL لمصدر استقبال SDR.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmD3xxFind.hpp" line="166"/>
+        <source>FTDI D3XX driver not found (FTD3XX.dll). 1) Install the FTDI D3XX driver (Icom USB I/Q package or FTDI site, D3XX Drivers page); 2) copy the %1-bit FTD3XX.dll into %2, or choose its path in File or DLL of the SDR receive source; 3) connect the IC-7610 [USB 2] port with a USB 3 cable.</source>
+        <translation>برنامج تشغيل FTDI D3XX غير موجود (FTD3XX.dll). 1) ثبّت برنامج تشغيل FTDI D3XX (حزمة USB I/Q من Icom أو موقع FTDI، صفحة D3XX Drivers)؛ 2) انسخ FTD3XX.dll %1-bit إلى %2، أو اختر مسارها في File أو DLL لمصدر استقبال SDR؛ 3) صِل منفذ [USB 2] لـ IC-7610 بكابل USB 3.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>no D3XX device: is the IC-7610 connected to the [USB 2] port with a USB 3 cable?</source>
+        <translation>لا جهاز D3XX: هل IC-7610 موصول بمنفذ [USB 2] بكابل USB 3؟</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="94"/>
+        <source>The FTD3XXWU.dll included with NBMODES (FTDI WinUSB driver) does not see the radio either: with the driver of the Icom package FTD3XX.dll is needed.</source>
+        <translation>FTD3XXWU.dll المرفقة مع NBMODES (برنامج تشغيل FTDI WinUSB) لا ترى الراديو أيضًا: مع برنامج تشغيل حزمة Icom يلزم FTD3XX.dll.</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="107"/>
+        <source>On Linux a normal user also needs the udev rule for USB 0c26:0029 (file 99-icom-ic7610-d3xx.rules, see the manual, «IC-7610 direct»).</source>
+        <translation>على Linux يحتاج المستخدم العادي أيضًا إلى قاعدة udev لـ USB 0c26:0029 (الملف 99-icom-ic7610-d3xx.rules، راجع الدليل، «IC-7610 مباشرة»).</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>the [USB 2] port could not be opened</source>
+        <translation>تعذر فتح منفذ [USB 2]</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrIcomD3xx.cpp" line="1"/>
+        <source>the radio did not accept switching the I/Q on (1A 0B 01)</source>
+        <translation>لم يقبل الراديو تشغيل I/Q (1A 0B 01)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>SDRplay API not found: install it from https://www.sdrplay.com/api/ (it is not included in NBMODES)</source>
+        <translation>SDRplay API غير موجود: ثبّته من https://www.sdrplay.com/api/ (ليس ضمن NBMODES)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>sdrplay_api_Open: the SDRplay service is not running</source>
+        <translation>sdrplay_api_Open: خدمة SDRplay لا تعمل</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>SDRplay API version %1 is too old (3.x needed)</source>
+        <translation>إصدار SDRplay API %1 قديم جدًا (يلزم 3.x)</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>no RSP connected</source>
+        <translation>لا RSP موصول</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>RSP busy with another program</source>
+        <translation>RSP مشغول ببرنامج آخر</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>sdrplay_api_GetDeviceParams failed</source>
+        <translation>فشل sdrplay_api_GetDeviceParams</translation>
+    </message>
+    <message>
+        <location filename="../Audio/NbmSdrPlay.cpp" line="1"/>
+        <source>sdrplay_api_Init: stream not started</source>
+        <translation>sdrplay_api_Init: لم يبدأ التدفق</translation>
+    </message>
+    <message>
+        <source>Windows does not see the IC-7610 on the [USB 2] port: turn the radio on and connect its [USB 2] port directly to a USB 3 port of the PC, without a hub.</source>
+        <translation>لا يرى Windows IC-7610 على منفذ [USB 2]: شغّل الراديو وصِل منفذ [USB 2] مباشرة بمنفذ USB 3 في الحاسوب، دون موزع.</translation>
+    </message>
+    <message>
+        <source>Windows sees the IC-7610 on the [USB 2] port but has no driver for it. Turn the radio off, unplug the [USB 2] cable, install the Icom USB I/Q package (setup64.exe, or setup32.exe on 32-bit Windows, in the folder drivers\icom-ic7610-usb-iq of NBMODES), plug the cable in again and turn the radio on.</source>
+        <translation>يرى Windows IC-7610 على منفذ [USB 2] لكن ليس له برنامج تشغيل. أطفئ الراديو وافصل كابل [USB 2] وثبّت حزمة USB I/Q من Icom (setup64.exe، أو setup32.exe على Windows 32-bit، في المجلد drivers\icom-ic7610-usb-iq من NBMODES)، وصِل الكابل مجددًا وشغّل الراديو.</translation>
+    </message>
+    <message>
+        <source>FTDI D3XX library not found: download it for this system from the FTDI site (D3XX Drivers page) and copy %1 into /usr/local/lib, or choose its path in File or DLL of the SDR receive source.</source>
+        <translation>مكتبة FTDI D3XX غير موجودة: نزّلها لهذا النظام من موقع FTDI (صفحة D3XX Drivers) وانسخ %1 إلى /usr/local/lib، أو اختر مسارها في File أو DLL لمصدر استقبال SDR.</translation>
+    </message>
+    <message>
+        <source>close HDSDR or any other program that uses the I/Q of the IC-7610.</source>
+        <translation>أغلق HDSDR أو أي برنامج آخر يستخدم I/Q لـ IC-7610.</translation>
+    </message>
+    <message>
+        <source>the radio answered NG.</source>
+        <translation>رد الراديو NG.</translation>
+    </message>
+    <message>
+        <source>no answer; the IC-7610 needs firmware 1.20 or later.</source>
+        <translation>لا رد؛ يحتاج IC-7610 إلى firmware 1.20 أو أحدث.</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q has stopped (radio off or USB cable unplugged?). NBMODES tries again every 5 seconds.</source>
+        <translation>IC-7610: توقف I/Q (الراديو مطفأ أو كابل USB مفصول؟). يعيد NBMODES المحاولة كل 5 ثوانٍ.</translation>
+    </message>
+    <message>
+        <source>IC-7610: the I/Q is back.</source>
+        <translation>IC-7610: عاد I/Q.</translation>
     </message>
 </context>
 <context>
@@ -27367,6 +33948,24 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
         <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
         <translation>%1 (يبدأ NBMODES نمط MSK144 دائماً من %2 Hz)</translation>
     </message>
+    <message>
+        <source>the spectrum and the decoding will start from %1 Hz: change it with «Start» in the Spectrum window</source>
+        <translation>سيبدأ الطيف وفك الترميز من %1 Hz: غيّره بـ «Start» في نافذة الطيف</translation>
+    </message>
+    <message>
+        <source>same radio under another name in NBMODES: check the model, then tick it</source>
+        <translation>الراديو نفسه باسم آخر في NBMODES: تحقق من الطراز ثم أشّره</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="698"/>
+        <source>%1 colours of the other theme</source>
+        <translation>%1 من ألوان السمة الأخرى</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsImport.cpp" line="722"/>
+        <source>Message filters</source>
+        <translation>مرشحات الرسائل</translation>
+    </message>
 </context>
 <context>
     <name>nbm::TopBars</name>
@@ -27453,6 +34052,22 @@ File › Settings › Frequencies (click here to open it).</source>
         <location filename="../widgets/NbmStrips.cpp" line="333"/>
         <source>Modes: View › Mode buttons</source>
         <translation>الأوضاع: View › Mode buttons</translation>
+    </message>
+    <message>
+        <source>Mode: choose it from the list (the Mode row is hidden; show it again in View › Show the Mode and Band rows)</source>
+        <translation>النمط: اختره من القائمة (صف النمط مخفي؛ أظهره مجددًا في عرض › إظهار صفي النمط والنطاق)</translation>
+    </message>
+    <message>
+        <source>Band: choose it from the list (the Band row is hidden; show it again in View › Show the Mode and Band rows)</source>
+        <translation>النطاق: اختره من القائمة (صف النطاق مخفي؛ أظهره مجددًا في عرض › إظهار صفي النمط والنطاق)</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>الحالة</translation>
+    </message>
+    <message>
+        <source>On a small window the Status, Queues and lists and Receive options cards are folded to leave room to the decodes: this button shows them again.</source>
+        <translation>في النافذة الصغيرة تُطوى بطاقات الحالة والطوابير والقوائم وخيارات الاستقبال لترك مساحة لفكوك الترميز: يعرضها هذا الزر مجددًا.</translation>
     </message>
 </context>
 <context>
@@ -27636,6 +34251,207 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band</source>
         <translation type="vanished">ترددات القرص مفصولة بفواصل بوحدة MHz؛ يجب أن تقع كلها ضمن نطاق SDR</translation>
     </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="364"/>
+        <source>I/Q stream: not connected, reconnecting by itself…</source>
+        <translation>تدفق I/Q: غير متصل، يعيد الاتصال بنفسه…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="365"/>
+        <source>I/Q stream: connected but no samples, restarting the stream…</source>
+        <translation>تدفق I/Q: متصل لكن لا عينات، يعاد تشغيل التدفق…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="366"/>
+        <source>I/Q stream: the server sends receiver %1, not the chosen one</source>
+        <translation>تدفق I/Q: يرسل الخادم المستقبل %1 لا المختار</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="367"/>
+        <source>I/Q stream: all samples are zero (is the SDR receiver on?)</source>
+        <translation>تدفق I/Q: كل العينات صفر (هل مستقبل SDR مشغّل؟)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="368"/>
+        <source>I/Q stream stopped after several attempts: close and reopen this window, or the SDR receive source, to try again</source>
+        <translation>توقف تدفق I/Q بعد عدة محاولات: أغلق هذه النافذة وأعد فتحها، أو مصدر استقبال SDR، للمحاولة مجددًا</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideModes.hpp" line="184"/>
+        <source>channel %1 (%2 MHz)</source>
+        <translation>القناة %1 (%2 MHz)</translation>
+    </message>
+    <message>
+        <source>and %1 more</source>
+        <translation>و%1 أخرى</translation>
+    </message>
+    <message>
+        <source>Outside the SDR band (%1-%2 MHz), not decoded: %3.</source>
+        <translation>خارج نطاق SDR (%1-%2 MHz)، لم تُفك: %3.</translation>
+    </message>
+    <message>
+        <source>Move the SDR centre or raise its sample rate, or remove them from the list.</source>
+        <translation>حرّك مركز SDR أو ارفع معدل عيناته، أو أزلها من القائمة.</translation>
+    </message>
+    <message>
+        <source>With TCI the centre is the radio&apos;s DDS and NBMODES cannot move it: move the DDS on the radio or raise the TCI I/Q sample rate, or remove them from the list.</source>
+        <translation>مع TCI المركز هو DDS الراديو ولا يستطيع NBMODES تحريكه: حرّك DDS في الراديو أو ارفع معدل عينات I/Q في TCI، أو أزلها من القائمة.</translation>
+    </message>
+    <message>
+        <source>TCI I/Q only offers 48000, 96000, 192000 and 384000 S/s: %1 S/s will be requested.</source>
+        <translation>لا يقدم I/Q في TCI سوى 48000 و96000 و192000 و384000 S/s: سيُطلب %1 S/s.</translation>
+    </message>
+    <message>
+        <source>With TCI the centre is the radio&apos;s DDS (NBMODES cannot move it): at %1 S/s only the channels with a dial frequency from %2 kHz below to %3 kHz above the DDS are received.</source>
+        <translation>مع TCI المركز هو DDS الراديو (لا يستطيع NBMODES تحريكه): عند %1 S/s تُستقبل فقط القنوات التي تردد قرصها من %2 kHz أسفل DDS إلى %3 kHz أعلاه.</translation>
+    </message>
+    <message>
+        <source>With TCI the centre is the radio&apos;s DDS and NBMODES cannot move it: move the DDS on the radio, or remove them from the list.</source>
+        <translation>مع TCI المركز هو DDS الراديو ولا يستطيع NBMODES تحريكه: حرّك DDS في الراديو، أو أزلها من القائمة.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="111"/>
+        <source>Source: %1</source>
+        <translation>المصدر: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="114"/>
+        <source>FT2 calling frequencies (dial, USB). No IARU band plan lists them yet: they are the defaults of Decodium (IU8LMC) and MSHV (LZ2HV). 40 m has two in use, 7.052 and 7.062</source>
+        <translation>ترددات نداء FT2 (القرص، USB). لا توردها أي خطة نطاق IARU بعد: هي افتراضيات Decodium (IU8LMC) وMSHV (LZ2HV). في 40 m اثنان مستخدمان: 7.052 و7.062</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="117"/>
+        <source>Add</source>
+        <translation>إضافة</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="118"/>
+        <source>Adds the chosen FT2 frequency to the list, with the FT2 mode; then press Apply</source>
+        <translation>يضيف تردد FT2 المختار إلى القائمة بنمط FT2؛ ثم اضغط «تطبيق»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="56"/>
+        <source>Comma separated dial frequencies in MHz; all must fall inside the SDR band. A frequency can be followed by its modes, e.g. 14.074, 14.080 FT4, 14.090 FT8+FT4, 50.260 MSK144; without a mode it uses the mode chosen on the right</source>
+        <translation>ترددات قرص بالـ MHz مفصولة بفواصل؛ يجب أن تقع كلها داخل نطاق SDR. يمكن أن يتبع التردد أنماطه، مثل 14.074, 14.080 FT4, 14.090 FT8+FT4, 50.260 MSK144؛ دون نمط يُستخدم النمط المختار على اليمين</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Double click: tune the radio there and put the call in DX Call · right click: spot to the DX cluster · red: a call to me, orange: Wanted, violet: new DXCC</source>
+        <translation>نقر مزدوج: اضبط الراديو هناك وضع النداء في DX Call · النقر الأيمن: spot إلى DX cluster · أحمر: نداء لي، برتقالي: مطلوب، بنفسجي: DXCC جديد</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Alerts</source>
+        <translation>تنبيهات</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Clear</source>
+        <translation>مسح</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Empties both lists</source>
+        <translation>يفرغ القائمتين</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>New DXCC (desktop and Telegram notifications, with the rules of Settings › Notifications: at most once every 10 minutes per country and band, together with Band Activity) and Wanted stations (status bar: once every 10 minutes per station and band) also from these channels</source>
+        <translation>DXCC جديد (إشعارات سطح المكتب وTelegram، وفق قواعد الإعدادات › الإشعارات: مرة كل 10 دقائق على الأكثر لكل بلد ونطاق، مع نشاط النطاق) والمحطات المطلوبة (شريط الحالة: مرة كل 10 دقائق لكل محطة ونطاق) أيضًا من هذه القنوات</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Send to other programs:</source>
+        <translation>الإرسال إلى برامج أخرى:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>UDP</source>
+        <translation>UDP</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Sends these decodes to the UDP server of Settings › Reporting (WSJT-X format, for GridTracker and loggers), as a separate client «… - WIDE» with the channel frequency, so the radio frequency does not seem to change. The client appears with the first wide decode; the extra UDP destinations do not get these lines</source>
+        <translation>يرسل فكوك الترميز هذه إلى خادم UDP في الإعدادات › الإبلاغ (تنسيق WSJT-X، لـ GridTracker والمسجلات)، كعميل منفصل «… - WIDE» بتردد القناة، فلا يبدو أن تردد الراديو يتغير. يظهر العميل مع أول فك ترميز عريض؛ لا تتلقى وجهات UDP الإضافية هذه الأسطر</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>ALL_WIDE file</source>
+        <translation>ملف ALL_WIDE</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Writes these decodes to ALL_WIDE_yyyymmdd.TXT (one file per day) next to ALL.TXT. With many channels up to 100 MB a day: files older than 30 days are deleted</source>
+        <translation>يكتب فكوك الترميز هذه في ALL_WIDE_yyyymmdd.TXT (ملف لكل يوم) بجانب ALL.TXT. مع قنوات كثيرة حتى 100 MB في اليوم: تُحذف الملفات الأقدم من 30 يومًا</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>DX cluster server, port</source>
+        <translation>خادم DX cluster، المنفذ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Telnet DX cluster server: «DX de» spots of the stations decoded here and by the radio, for N1MM+, DXLog, Log4OM… (connect the logger to 127.0.0.1 and this port). The same station on the same band is spotted at most every 5 minutes</source>
+        <translation>خادم DX cluster عبر telnet: spots بصيغة «DX de» للمحطات المفكوكة هنا ومن الراديو، لـ N1MM+ وDXLog وLog4OM… (صِل برنامج السجل بـ 127.0.0.1 وهذا المنفذ). تُنشر المحطة نفسها على النطاق نفسه كل 5 دقائق على الأكثر</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>also from the network</source>
+        <translation>من الشبكة أيضًا</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmWideWatch.cpp" line="1"/>
+        <source>Also other computers of the local network can connect (Windows may ask to allow it in the firewall)</source>
+        <translation>يمكن أيضًا لحواسيب أخرى في الشبكة المحلية الاتصال (قد يطلب Windows السماح بذلك في الجدار الناري)</translation>
+    </message>
+    <message>
+        <source>Why</source>
+        <translation>السبب</translation>
+    </message>
+    <message>
+        <source>Heard on</source>
+        <translation>سُمع على</translation>
+    </message>
+    <message>
+        <source>CQ</source>
+        <translation>CQ</translation>
+    </message>
+    <message>
+        <source>DX alerts</source>
+        <translation>تنبيهات DX</translation>
+    </message>
+    <message>
+        <source>Only the DX worth a QSO, one row per station with every band and mode it is heard on, the most important first: new DXCC, new band, new mode, DXpedition, Wanted. A row leaves after 15 minutes without hearing the station or when the QSO is logged · double click: tune the radio there, in its mode (FT8/FT4) · right click: spot it (always with the confirmation window)</source>
+        <translation>فقط DX الذي يستحق QSO، صف لكل محطة بكل نطاق ونمط سُمعت فيه، الأهم أولًا: DXCC جديد، نطاق جديد، نمط جديد، DXpedition، مطلوب. يغادر الصف بعد 15 دقيقة دون سماع المحطة أو عند تسجيل QSO · نقر مزدوج: اضبط الراديو هناك بنمطها (FT8/FT4) · النقر الأيمن: أعلن spot (دائمًا مع نافذة التأكيد)</translation>
+    </message>
+    <message>
+        <source>new DXCC</source>
+        <translation>DXCC جديد</translation>
+    </message>
+    <message>
+        <source>new band</source>
+        <translation>نطاق جديد</translation>
+    </message>
+    <message>
+        <source>new mode</source>
+        <translation>نمط جديد</translation>
+    </message>
+    <message>
+        <source>DXpedition</source>
+        <translation>DXpedition</translation>
+    </message>
+    <message>
+        <source>Wanted</source>
+        <translation>مطلوب</translation>
+    </message>
+    <message>
+        <source>mode</source>
+        <translation>النمط</translation>
+    </message>
+    <message>
+        <source>With the IC-7610 the centre is the Main band of the radio and the sample rate is fixed: tune the radio near them, or remove them from the list.</source>
+        <translation>مع IC-7610 المركز هو النطاق الرئيسي للراديو ومعدل العينات ثابت: اضبط الراديو قربها، أو أزلها من القائمة.</translation>
+    </message>
 </context>
 <context>
     <name>wf_palette_design_dialog</name>
@@ -27720,6 +34536,1691 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
         <translation>حاسوب بطيء: مع الخفيف نحو ربع العمل ونتائج أقل بنحو 5%.</translation>
     </message>
+    <message>
+        <source>Shows or hides the Mode and Band rows; hidden, the blue bar has the Mode and Band lists.</source>
+        <translation>يعرض أو يخفي صفي النمط والنطاق؛ عند إخفائهما تظهر قائمتا النمط والنطاق في الشريط الأزرق.</translation>
+    </message>
+    <message>
+        <source>Corrects the time used by NBMODES by itself: from NTP, or from the DT of the decodes when no NTP server answers. The Windows clock does not change.</source>
+        <translation>يصحّح الوقت الذي يستخدمه NBMODES تلقائيًا: من NTP، أو من DT لفكوك الترميز عندما لا يجيب أي خادم NTP. لا تتغير ساعة Windows.</translation>
+    </message>
+    <message>
+        <source>Goes back to the PC time as it is and turns off the automatic correction.</source>
+        <translation>يعود إلى وقت الحاسوب كما هو ويطفئ التصحيح التلقائي.</translation>
+    </message>
+    <message>
+        <source>The NTP server the PC clock is compared with. If it does not answer, public spare servers are tried.</source>
+        <translation>خادم NTP الذي تُقارن به ساعة الحاسوب. إن لم يرد تُجرَّب خوادم عامة احتياطية.</translation>
+    </message>
+    <message>
+        <source>Recordings, logs, lists, import and Settings.</source>
+        <translation>التسجيلات والسجلات والقوائم والاستيراد والإعدادات.</translation>
+    </message>
+    <message>
+        <source>What you see on screen: windows, arrangement, colours.</source>
+        <translation>ما تراه على الشاشة: النوافذ والترتيب والألوان.</translation>
+    </message>
+    <message>
+        <source>Mode and receive: how deep to decode and which lines to show.</source>
+        <translation>النمط والاستقبال: مدى عمق فك الترميز وأي أسطر تُعرض.</translation>
+    </message>
+    <message>
+        <source>FT8/FT4 helpers, EME, aircraft scatter, chat, cluster and separate windows.</source>
+        <translation>مساعدات FT8/FT4 وEME وaircraft scatter والدردشة والـ cluster والنوافذ المنفصلة.</translation>
+    </message>
+    <message>
+        <source>Crossband, station control, transmit protections, servers, calibration and tests.</source>
+        <translation>Crossband والتحكم في المحطة وحمايات الإرسال والخوادم والمعايرة والاختبارات.</translation>
+    </message>
+    <message>
+        <source>Manuals, shortcuts, updates and problem reports.</source>
+        <translation>الأدلة والاختصارات والتحديثات وتقارير المشاكل.</translation>
+    </message>
+    <message>
+        <source>Switch between saved sets of callsign, radio and settings.</source>
+        <translation>التبديل بين مجموعات محفوظة من النداء والراديو والإعدادات.</translation>
+    </message>
+    <message>
+        <source>What the program may do by itself: answer, call and queue stations. Automatic sequences can transmit.</source>
+        <translation>ما يمكن للبرنامج فعله بنفسه: الرد والنداء ووضع المحطات في الطابور. التسلسلات التلقائية يمكنها الإرسال.</translation>
+    </message>
+    <message>
+        <source>Answers several stations calling you, one after another. Transmits.</source>
+        <translation>يرد على عدة محطات تناديك واحدة تلو الأخرى. يرسل.</translation>
+    </message>
+    <message>
+        <source>How many stations to follow together and how many times to repeat.</source>
+        <translation>كم محطة تُتابع معًا وكم مرة تُعاد.</translation>
+    </message>
+    <message>
+        <source>Looks for the wanted stations and calls them by itself. Transmits.</source>
+        <translation>يبحث عن المحطات المطلوبة ويناديها بنفسه. يرسل.</translation>
+    </message>
+    <message>
+        <source>What to hunt and how long to insist.</source>
+        <translation>ما يُصاد وكم يُلحّ.</translation>
+    </message>
+    <message>
+        <source>Waits for a chosen station and calls it as soon as it is heard. Transmits.</source>
+        <translation>ينتظر محطة مختارة ويناديها حالما تُسمع. يرسل.</translation>
+    </message>
+    <message>
+        <source>Which station to answer after your CQ, and which one Wait and Pounce calls. Transmits.</source>
+        <translation>أي محطة يُرد عليها بعد CQ، وأيها ينادي Wait and Pounce. يرسل.</translation>
+    </message>
+    <message>
+        <source>After your CQ answers also stations already in the log. Transmits.</source>
+        <translation>بعد CQ يرد أيضًا على محطات موجودة في السجل. يرسل.</translation>
+    </message>
+    <message>
+        <source>Window with worked and missing locators and DXCC.</source>
+        <translation>نافذة المربعات وDXCC المعمول معها والناقصة.</translation>
+    </message>
+    <message>
+        <source>Work a DXpedition (Hound) or be the DXpedition (Fox).</source>
+        <translation>اعمل مع DXpedition (Hound) أو كن الـ DXpedition (Fox).</translation>
+    </message>
+    <message>
+        <source>Normal FT8, without DXpedition mode.</source>
+        <translation>FT8 العادي، دون نمط DXpedition.</translation>
+    </message>
+    <message>
+        <source>You call the Fox of a DXpedition.</source>
+        <translation>تنادي Fox لـ DXpedition.</translation>
+    </message>
+    <message>
+        <source>You call a Fox that uses SuperFox.</source>
+        <translation>تنادي Fox يستخدم SuperFox.</translation>
+    </message>
+    <message>
+        <source>You are the DXpedition and answer several stations together. Transmits.</source>
+        <translation>أنت الـ DXpedition وترد على عدة محطات معًا. يرسل.</translation>
+    </message>
+    <message>
+        <source>You are the DXpedition with the SuperFox signal. Transmits.</source>
+        <translation>أنت الـ DXpedition بإشارة SuperFox. يرسل.</translation>
+    </message>
+    <message>
+        <source>Turns Hound on by itself when a Fox is heard.</source>
+        <translation>يشغّل Hound بنفسه عند سماع Fox.</translation>
+    </message>
+    <message>
+        <source>Also looks for a SuperFox signal while you are in normal FT8.</source>
+        <translation>يبحث أيضًا عن إشارة SuperFox أثناء FT8 العادي.</translation>
+    </message>
+    <message>
+        <source>Opens a recorded WAV file and decodes it in the current mode.</source>
+        <translation>يفتح ملف WAV مسجلًا ويفك ترميزه بالنمط الحالي.</translation>
+    </message>
+    <message>
+        <source>Opens and decodes the WAV that follows the last one, in the same folder.</source>
+        <translation>يفتح ويفك ترميز WAV الذي يلي الأخير، في المجلد نفسه.</translation>
+    </message>
+    <message>
+        <source>Decodes one after another all the WAV files left in the folder.</source>
+        <translation>يفك ترميز كل ملفات WAV المتبقية في المجلد واحدًا تلو الآخر.</translation>
+    </message>
+    <message>
+        <source>Which audio recordings and text files to keep on disk.</source>
+        <translation>أي تسجيلات صوتية وملفات نصية تُحفظ على القرص.</translation>
+    </message>
+    <message>
+        <source>No recordings: less disk space. Decodes stay in ALL.TXT.</source>
+        <translation>لا تسجيلات: مساحة قرص أقل. تبقى فكوك الترميز في ALL.TXT.</translation>
+    </message>
+    <message>
+        <source>Keeps the WAV only of periods where something was decoded.</source>
+        <translation>يحفظ WAV فقط للفترات التي فُك فيها شيء.</translation>
+    </message>
+    <message>
+        <source>Keeps the WAV of every period: good to study signals, but fills the disk quickly.</source>
+        <translation>يحفظ WAV لكل فترة: جيد لدراسة الإشارات لكنه يملأ القرص بسرعة.</translation>
+    </message>
+    <message>
+        <source>At start deletes ALL files older than 30 days in the save folder, not only recordings.</source>
+        <translation>عند التشغيل يحذف كل الملفات الأقدم من 30 يومًا في مجلد الحفظ، لا التسجيلات فقط.</translation>
+    </message>
+    <message>
+        <source>After how many days saved WAV files are deleted. Forever keeps them, unless the 30 days entry is ticked.</source>
+        <translation>بعد كم يومًا تُحذف ملفات WAV المحفوظة. «للأبد» يبقيها ما لم يُؤشَّر خيار 30 يومًا.</translation>
+    </message>
+    <message>
+        <source>Deletes all the recordings of the save folder. They cannot be recovered.</source>
+        <translation>يحذف كل تسجيلات مجلد الحفظ. لا يمكن استعادتها.</translation>
+    </message>
+    <message>
+        <source>How to keep ALL.TXT, the file with all decodes: one file, one per year or one per month.</source>
+        <translation>كيف يُحفظ ALL.TXT، ملف كل فكوك الترميز: ملف واحد أو ملف لكل سنة أو لكل شهر.</translation>
+    </message>
+    <message>
+        <source>A single ALL.TXT: at the start of every month (UTC) the old one becomes ALL-yyyy-mm.TXT and a new one starts. Nothing is deleted.</source>
+        <translation>ALL.TXT واحد: في بداية كل شهر (UTC) يصير القديم ALL-yyyy-mm.TXT ويبدأ جديد. لا يُحذف شيء.</translation>
+    </message>
+    <message>
+        <source>A new file starts every year.</source>
+        <translation>يبدأ ملف جديد كل سنة.</translation>
+    </message>
+    <message>
+        <source>A new file starts every month: advised if you decode a lot.</source>
+        <translation>يبدأ ملف جديد كل شهر: يُنصح به إن كنت تفك كثيرًا.</translation>
+    </message>
+    <message>
+        <source>Stops writing decodes to disk: new ones do not enter the decode history.</source>
+        <translation>يوقف كتابة فكوك الترميز على القرص: لا تدخل الجديدة سجل فكوك الترميز.</translation>
+    </message>
+    <message>
+        <source>Deletes the ALL.TXT file in use. Files of earlier months or years stay.</source>
+        <translation>يحذف ملف ALL.TXT المستخدم. تبقى ملفات الأشهر أو السنوات السابقة.</translation>
+    </message>
+    <message>
+        <source>How much to write in the program&apos;s internal log.</source>
+        <translation>كم يُكتب في السجل الداخلي للبرنامج.</translation>
+    </message>
+    <message>
+        <source>Writes only the important events.</source>
+        <translation>يكتب الأحداث المهمة فقط.</translation>
+    </message>
+    <message>
+        <source>Writes many more details: only to study a problem.</source>
+        <translation>يكتب تفاصيل أكثر بكثير: لدراسة مشكلة فقط.</translation>
+    </message>
+    <message>
+        <source>Does not write the program events.</source>
+        <translation>لا يكتب أحداث البرنامج.</translation>
+    </message>
+    <message>
+        <source>Receive from an SDR (also over the network) instead of the sound card.</source>
+        <translation>الاستقبال من SDR (أيضًا عبر الشبكة) بدل بطاقة الصوت.</translation>
+    </message>
+    <message>
+        <source>Everything about the log: window, copies, import, upload, Cabrillo.</source>
+        <translation>كل ما يخص السجل: النافذة والنسخ والاستيراد والرفع وCabrillo.</translation>
+    </message>
+    <message>
+        <source>Window with the QSOs in the log: search, correct, send.</source>
+        <translation>نافذة QSO في السجل: البحث والتصحيح والإرسال.</translation>
+    </message>
+    <message>
+        <source>A warning when you call a station already worked on this band and mode.</source>
+        <translation>تحذير عند مناداة محطة سبق العمل معها على هذا النطاق والنمط.</translation>
+    </message>
+    <message>
+        <source>Once a day keeps a copy of the log, for the last 14 days.</source>
+        <translation>يحتفظ مرة في اليوم بنسخة من السجل، لآخر 14 يومًا.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the daily copies of the log.</source>
+        <translation>يفتح المجلد الذي فيه النسخ اليومية للسجل.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the reports written when the program closes by itself: useful to report the fault.</source>
+        <translation>يفتح المجلد الذي فيه التقارير المكتوبة عند إغلاق البرنامج من تلقاء نفسه: مفيدة للإبلاغ عن العطل.</translation>
+    </message>
+    <message>
+        <source>Opens the NBMODES data folder: wsjtx.log, ALL.TXT and the other files.</source>
+        <translation>يفتح مجلد بيانات NBMODES: wsjtx.log وALL.TXT والملفات الأخرى.</translation>
+    </message>
+    <message>
+        <source>Opens the folder that contains the ADIF log.</source>
+        <translation>يفتح المجلد الذي يحتوي على سجل ADIF.</translation>
+    </message>
+    <message>
+        <source>Copies into the NBMODES log the QSOs made with another program.</source>
+        <translation>ينسخ إلى سجل NBMODES الـ QSO المسجلة ببرنامج آخر.</translation>
+    </message>
+    <message>
+        <source>Sends each QSO to the online logs by itself. Needs the Internet.</source>
+        <translation>يرسل كل QSO إلى السجلات عبر الإنترنت بنفسه. يتطلب الإنترنت.</translation>
+    </message>
+    <message>
+        <source>As soon as you save a QSO it is sent to QRZ.com. Needs the key of your Logbook.</source>
+        <translation>حالما تحفظ QSO تُرسل إلى QRZ.com. تتطلب مفتاح Logbook الخاص بك.</translation>
+    </message>
+    <message>
+        <source>As soon as you save a QSO it is sent to Club Log. Needs your Club Log login.</source>
+        <translation>حالما تحفظ QSO تُرسل إلى Club Log. تتطلب تسجيل دخولك إلى Club Log.</translation>
+    </message>
+    <message>
+        <source>Countries worked and confirmed according to Club Log, and Telegram alerts for the missing ones.</source>
+        <translation>البلدان المعمول معها والمؤكدة وفق Club Log، وتنبيهات Telegram للناقصة.</translation>
+    </message>
+    <message>
+        <source>Writes the log of the current contest in Cabrillo format, to send to the organisers.</source>
+        <translation>يكتب سجل المسابقة الحالية بصيغة Cabrillo لإرساله إلى المنظمين.</translation>
+    </message>
+    <message>
+        <source>Writes the Cabrillo log for the ARRL EME contest.</source>
+        <translation>يكتب سجل Cabrillo لمسابقة ARRL EME.</translation>
+    </message>
+    <message>
+        <source>Empties the contest log and starts over. Export the Cabrillo first if you need it.</source>
+        <translation>يفرغ سجل المسابقة ويبدأ من جديد. صدّر Cabrillo أولًا إن احتجت إليه.</translation>
+    </message>
+    <message>
+        <source>Deletes the ADIF log: QSOs and worked-before colours disappear. Only the daily copies can bring it back.</source>
+        <translation>يحذف سجل ADIF: تختفي QSO وألوان «سبق العمل معها». لا تعيده إلا النسخ اليومية.</translation>
+    </message>
+    <message>
+        <source>Deletes wsjtx.log, the plain list of QSOs. The ADIF log does not change.</source>
+        <translation>يحذف wsjtx.log، قائمة QSO البسيطة. لا يتغير سجل ADIF.</translation>
+    </message>
+    <message>
+        <source>Lists used by the program: ignored stations, locators, callers.</source>
+        <translation>القوائم التي يستخدمها البرنامج: المحطات المتجاهلة والمربعات والمنادين.</translation>
+    </message>
+    <message>
+        <source>Add or remove the callsigns you do not want to see or call.</source>
+        <translation>أضف أو أزل النداءات التي لا تريد رؤيتها أو مناداتها.</translation>
+    </message>
+    <message>
+        <source>Empties the list: ignored stations become visible again.</source>
+        <translation>يفرغ القائمة: تعود المحطات المتجاهلة ظاهرة.</translation>
+    </message>
+    <message>
+        <source>Downloads now the list of callsigns and locators used for distance and bearing. Needs the Internet.</source>
+        <translation>ينزّل الآن قائمة النداءات والمربعات المستخدمة للمسافة والاتجاه. يتطلب الإنترنت.</translation>
+    </message>
+    <message>
+        <source>Once a day downloads the locators and the list of LoTW users by itself.</source>
+        <translation>ينزّل مرة في اليوم المربعات وقائمة مستخدمي LoTW تلقائيًا.</translation>
+    </message>
+    <message>
+        <source>Looks up with G7VRD the locators of the stations that do not send it.</source>
+        <translation>يبحث مع G7VRD عن مربعات المحطات التي لا ترسلها.</translation>
+    </message>
+    <message>
+        <source>Deletes the stored compound callsigns: useful if WSPR or FST4W show a wrong callsign.</source>
+        <translation>يحذف النداءات المركبة المحفوظة: مفيد إن أظهر WSPR أو FST4W نداءً خاطئًا.</translation>
+    </message>
+    <message>
+        <source>Empties the list of recently heard Q65 stations.</source>
+        <translation>يفرغ قائمة محطات Q65 المسموعة مؤخرًا.</translation>
+    </message>
+    <message>
+        <source>How much of the detailed log to keep, used to understand problems.</source>
+        <translation>كم يُحتفظ من السجل المفصل المستخدم لفهم المشاكل.</translation>
+    </message>
+    <message>
+        <source>Days kept in the file in use: fewer days, lighter file.</source>
+        <translation>الأيام المحفوظة في الملف المستخدم: أيام أقل، ملف أخف.</translation>
+    </message>
+    <message>
+        <source>After how many days archived logs are deleted.</source>
+        <translation>بعد كم يومًا تُحذف السجلات المؤرشفة.</translation>
+    </message>
+    <message>
+        <source>Opens the folder where NBMODES-verbose.log is.</source>
+        <translation>يفتح المجلد الذي فيه NBMODES-verbose.log.</translation>
+    </message>
+    <message>
+        <source>Opens the folder with the logs of past days.</source>
+        <translation>يفتح المجلد الذي فيه سجلات الأيام السابقة.</translation>
+    </message>
+    <message>
+        <source>Copies callsign, locator, radio and audio from a program already installed on this PC.</source>
+        <translation>ينسخ النداء والمربع والراديو والصوت من برنامج مثبت بالفعل على هذا الحاسوب.</translation>
+    </message>
+    <message>
+        <source>Saves your NBMODES settings to a file, as a copy or for another PC.</source>
+        <translation>يحفظ إعدادات NBMODES في ملف، نسخة احتياطية أو لحاسوب آخر.</translation>
+    </message>
+    <message>
+        <source>Loads NBMODES settings saved before to a file.</source>
+        <translation>يحمّل في إعدادات NBMODES المحفوظة سابقًا في ملف.</translation>
+    </message>
+    <message>
+        <source>Guides you step by step through callsign, radio and audio again.</source>
+        <translation>يرشدك مجددًا خطوة بخطوة عبر النداء والراديو والصوت.</translation>
+    </message>
+    <message>
+        <source>Callsign, radio, audio, frequencies, colours and everything else.</source>
+        <translation>النداء والراديو والصوت والترددات والألوان وكل شيء آخر.</translation>
+    </message>
+    <message>
+        <source>Closes NBMODES. A transmission in progress stops.</source>
+        <translation>يغلق NBMODES. يتوقف الإرسال الجاري.</translation>
+    </message>
+    <message>
+        <source>Search past decodes in ALL.TXT.</source>
+        <translation>ابحث في فكوك الترميز السابقة في ALL.TXT.</translation>
+    </message>
+    <message>
+        <source>Opens the large window with waterfall and spectrum.</source>
+        <translation>يفتح النافذة الكبيرة التي فيها الشلال والطيف.</translation>
+    </message>
+    <message>
+        <source>Shows the pings of the meteor scatter modes (MSK144, FSK441…).</source>
+        <translation>يعرض pings أنماط meteor scatter (MSK144, FSK441…).</translation>
+    </message>
+    <message>
+        <source>A second meteor scatter display, for the second receive channel.</source>
+        <translation>عرض meteor scatter ثانٍ لقناة الاستقبال الثانية.</translation>
+    </message>
+    <message>
+        <source>Shows or hides the gain, zero and speed controls of the spectrum.</source>
+        <translation>يعرض أو يخفي عناصر الكسب والصفر والسرعة في الطيف.</translation>
+    </message>
+    <message>
+        <source>Green RX and red TX lines along the whole waterfall or only a mark at the top. Time on the left or on the right, from the next period.</source>
+        <translation>خطوط RX الخضراء وTX الحمراء على طول الشلال كله أو علامة في الأعلى فقط. الوقت على اليسار أو اليمين، من الفترة التالية.</translation>
+    </message>
+    <message>
+        <source>Panel with what is known about the chosen callsign.</source>
+        <translation>لوحة بما هو معروف عن النداء المختار.</translation>
+    </message>
+    <message>
+        <source>Messages to agree with the DX on another frequency.</source>
+        <translation>رسائل للاتفاق مع DX على تردد آخر.</translation>
+    </message>
+    <message>
+        <source>Prepares a message asking the DX to move to another frequency or mode.</source>
+        <translation>يحضر رسالة تطلب من DX الانتقال إلى تردد أو نمط آخر.</translation>
+    </message>
+    <message>
+        <source>List of the QSY requests received.</source>
+        <translation>قائمة طلبات QSY المستلمة.</translation>
+    </message>
+    <message>
+        <source>Opens a notice when someone asks you to change frequency.</source>
+        <translation>يفتح إشعارًا عندما يطلب منك أحد تغيير التردد.</translation>
+    </message>
+    <message>
+        <source>How the panels of the main window are laid out.</source>
+        <translation>كيف تُرتب لوحات النافذة الرئيسية.</translation>
+    </message>
+    <message>
+        <source>Chooses by itself the layout that fits the window best.</source>
+        <translation>يختار بنفسه التخطيط الأنسب للنافذة.</translation>
+    </message>
+    <message>
+        <source>The decode list takes the whole height: more lines are visible.</source>
+        <translation>تأخذ قائمة فكوك الترميز الارتفاع كله: أسطر أكثر ظاهرة.</translation>
+    </message>
+    <message>
+        <source>The two lists above and the controls below, as in WSJT-X.</source>
+        <translation>القائمتان في الأعلى وعناصر التحكم أسفل، كما في WSJT-X.</translation>
+    </message>
+    <message>
+        <source>All panels, for a large window.</source>
+        <translation>كل اللوحات، لنافذة كبيرة.</translation>
+    </message>
+    <message>
+        <source>Small window with the essentials.</source>
+        <translation>نافذة صغيرة بالأساسيات.</translation>
+    </message>
+    <message>
+        <source>Layout like MSHV, for meteor scatter.</source>
+        <translation>تخطيط مثل MSHV، لـ meteor scatter.</translation>
+    </message>
+    <message>
+        <source>Layout like JTDX.</source>
+        <translation>تخطيط مثل JTDX.</translation>
+    </message>
+    <message>
+        <source>Layout like JTDX, with the two decode lists side by side.</source>
+        <translation>تخطيط مثل JTDX مع قائمتي فك الترميز جنبًا إلى جنب.</translation>
+    </message>
+    <message>
+        <source>Moves band and mode buttons to the right side.</source>
+        <translation>ينقل أزرار النطاق والنمط إلى الجانب الأيمن.</translation>
+    </message>
+    <message>
+        <source>Moves the Status and receive options cards to a separate window.</source>
+        <translation>ينقل بطاقتي الحالة وخيارات الاستقبال إلى نافذة منفصلة.</translation>
+    </message>
+    <message>
+        <source>A colour to tell this copy of the program from the others.</source>
+        <translation>لون لتمييز هذه النسخة من البرنامج عن غيرها.</translation>
+    </message>
+    <message>
+        <source>Shows the buttons to change HF band with one click.</source>
+        <translation>يعرض أزرار تغيير نطاق HF بنقرة واحدة.</translation>
+    </message>
+    <message>
+        <source>Shows the buttons of the bands from 50 MHz up.</source>
+        <translation>يعرض أزرار النطاقات من 50 MHz فأعلى.</translation>
+    </message>
+    <message>
+        <source>Choose which modes and bands to have as buttons.</source>
+        <translation>اختر أي الأنماط والنطاقات تكون أزرارًا.</translation>
+    </message>
+    <message>
+        <source>Shows under the TX box the stations that are calling you.</source>
+        <translation>يعرض تحت خانة TX المحطات التي تناديك.</translation>
+    </message>
+    <message>
+        <source>Themes, colours and waterfall drawing. Decoding does not change.</source>
+        <translation>السمات والألوان ورسم الشلال. لا يتغير فك الترميز.</translation>
+    </message>
+    <message>
+        <source>Colours of the whole program. Changes at once, without restart.</source>
+        <translation>ألوان البرنامج كله. تتغير فورًا دون إعادة تشغيل.</translation>
+    </message>
+    <message>
+        <source>Dark background: easier on the eyes at night.</source>
+        <translation>خلفية داكنة: أريح للعين ليلًا.</translation>
+    </message>
+    <message>
+        <source>Colours of the decoded lines: CQ, new country, new grid, my callsign.</source>
+        <translation>ألوان الأسطر المفكوكة: CQ وبلد جديد ومربع جديد وندائي.</translation>
+    </message>
+    <message>
+        <source>Who draws the waterfall: graphics card or processor. Change it only if the waterfall stutters.</source>
+        <translation>من يرسم الشلال: بطاقة الرسوم أم المعالج. غيّره فقط إذا تقطع الشلال.</translation>
+    </message>
+    <message>
+        <source>Hides the steady carriers that the program has learned.</source>
+        <translation>يخفي الحاملات الثابتة التي تعلمها البرنامج.</translation>
+    </message>
+    <message>
+        <source>How to mark stations already in the log and those that received you.</source>
+        <translation>كيف تُعلَّم المحطات الموجودة في السجل والتي استقبلتك.</translation>
+    </message>
+    <message>
+        <source>Colours also reports and greetings, not only CQ.</source>
+        <translation>يلوّن أيضًا التقارير والتحيات، لا CQ فقط.</translation>
+    </message>
+    <message>
+        <source>Green background on stations already worked.</source>
+        <translation>خلفية خضراء على المحطات التي سبق العمل معها.</translation>
+    </message>
+    <message>
+        <source>Struck-through line on stations already worked, as in JTDX. Excludes Underline.</source>
+        <translation>خط مشطوب على المحطات التي سبق العمل معها، كما في JTDX. يستبعد «تسطير».</translation>
+    </message>
+    <message>
+        <source>Underlined line on stations already worked. Excludes Strikethrough.</source>
+        <translation>خط تحت المحطات التي سبق العمل معها. يستبعد «شطب».</translation>
+    </message>
+    <message>
+        <source>Marks in yellow who received your signal according to PSK Reporter. Needs the Internet.</source>
+        <translation>يعلّم بالأصفر من استقبل إشارتك وفق PSK Reporter. يتطلب الإنترنت.</translation>
+    </message>
+    <message>
+        <source>Shape of the “has copied me” mark: the least visible.</source>
+        <translation>شكل علامة «سمعني»: الأقل ظهورًا.</translation>
+    </message>
+    <message>
+        <source>Shape of the “has copied me” mark: visible from far away.</source>
+        <translation>شكل علامة «سمعني»: تُرى من بعيد.</translation>
+    </message>
+    <message>
+        <source>Shape of the “has copied me” mark: a diamond instead of the line.</source>
+        <translation>شكل علامة «سمعني»: معيّن بدل الخط.</translation>
+    </message>
+    <message>
+        <source>A mark at the end of the line for LoTW users: the QSO is more likely to be confirmed.</source>
+        <translation>علامة في آخر السطر لمستخدمي LoTW: الأرجح أن تؤكد QSO.</translation>
+    </message>
+    <message>
+        <source>Listening only: hides the lower controls to enlarge the decode windows.</source>
+        <translation>استماع فقط: يخفي عناصر التحكم السفلية لتكبير نوافذ فك الترميز.</translation>
+    </message>
+    <message>
+        <source>Draws text with less processor load. Applies from the next start.</source>
+        <translation>يرسم النص بحمل أقل على المعالج. يسري من التشغيل التالي.</translation>
+    </message>
+    <message>
+        <source>Changes the mode. The radio goes to the frequency of the new mode.</source>
+        <translation>يغير النمط. ينتقل الراديو إلى تردد النمط الجديد.</translation>
+    </message>
+    <message>
+        <source>Very weak signals on long and medium waves: slow periods, from 15 seconds to half an hour.</source>
+        <translation>إشارات ضعيفة جدًا على الموجات الطويلة والمتوسطة: فترات بطيئة من 15 ثانية إلى نصف ساعة.</translation>
+    </message>
+    <message>
+        <source>Contests and quick QSOs: 7.5 second periods. Less sensitive than FT8.</source>
+        <translation>المسابقات وQSO السريعة: فترات 7.5 ثانية. أقل حساسية من FT8.</translation>
+    </message>
+    <message>
+        <source>The most used: 15 second periods, a QSO in about a minute.</source>
+        <translation>الأكثر استخدامًا: فترات 15 ثانية، QSO في نحو دقيقة.</translation>
+    </message>
+    <message>
+        <source>Weak signals on microwaves and EME: 60 second periods.</source>
+        <translation>إشارات ضعيفة على الموجات الدقيقة وEME: فترات 60 ثانية.</translation>
+    </message>
+    <message>
+        <source>Weak signals on HF with very narrow bandwidth: 60 second periods.</source>
+        <translation>إشارات ضعيفة على HF بعرض نطاق ضيق جدًا: فترات 60 ثانية.</translation>
+    </message>
+    <message>
+        <source>EME and weak signals on VHF: 60 second periods. If locked, unlock it in Settings › General.</source>
+        <translation>EME وإشارات ضعيفة على VHF: فترات 60 ثانية. إن كان مقفلًا فافتحه في الإعدادات › عام.</translation>
+    </message>
+    <message>
+        <source>EME, tropo, ionoscatter and aircraft scatter: copes with weak unstable signals. If locked, unlock it in Settings › General.</source>
+        <translation>EME وtropo وionoscatter وaircraft scatter: يتعامل مع الإشارات الضعيفة غير المستقرة. إن كان مقفلًا فافتحه في الإعدادات › عام.</translation>
+    </message>
+    <message>
+        <source>Free typing from the keyboard, as in RTTY: you transmit whenever you want, no timed periods. If locked, unlock it in Settings › General.</source>
+        <translation>كتابة حرة من لوحة المفاتيح، كما في RTTY: ترسل متى شئت دون فترات مؤقتة. إن كان مقفلًا فافتحه في الإعدادات › عام.</translation>
+    </message>
+    <message>
+        <source>Meteor scatter: catches pings lasting fractions of a second. From 28 MHz up.</source>
+        <translation>Meteor scatter: يلتقط pings تدوم أجزاء من الثانية. من 28 MHz فأعلى.</translation>
+    </message>
+    <message>
+        <source>Like WSPR but for long and medium waves: measures propagation, no QSOs. Can transmit by itself.</source>
+        <translation>مثل WSPR لكن للموجات الطويلة والمتوسطة: يقيس الانتشار، دون QSO. يمكنه الإرسال بنفسه.</translation>
+    </message>
+    <message>
+        <source>Measures propagation with low power, no QSOs. Can transmit by itself.</source>
+        <translation>يقيس الانتشار بقدرة منخفضة، دون QSO. يمكنه الإرسال بنفسه.</translation>
+    </message>
+    <message>
+        <source>Listens to your echo from the Moon. Transmits at intervals when TX is enabled.</source>
+        <translation>يستمع إلى صداك من القمر. يرسل على فترات عند تفعيل TX.</translation>
+    </message>
+    <message>
+        <source>Only Q65 and JT65, aircraft scatter off; click again to go back.</source>
+        <translation>Q65 وJT65 فقط، مع إطفاء aircraft scatter؛ انقر مجددًا للعودة.</translation>
+    </message>
+    <message>
+        <source>Measures the frequency error of the radio with reference stations. Does not transmit.</source>
+        <translation>يقيس خطأ تردد الراديو بمحطات مرجعية. لا يرسل.</translation>
+    </message>
+    <message>
+        <source>The lightest: for slow PCs. Misses the weakest signals.</source>
+        <translation>الأخف: للحواسيب البطيئة. تفوته أضعف الإشارات.</translation>
+    </message>
+    <message>
+        <source>A compromise between speed and weak signals.</source>
+        <translation>حل وسط بين السرعة والإشارات الضعيفة.</translation>
+    </message>
+    <message>
+        <source>Finds more weak signals, but keeps the processor busier.</source>
+        <translation>يجد إشارات ضعيفة أكثر لكنه يشغل المعالج أكثر.</translation>
+    </message>
+    <message>
+        <source>Trial decoder that looks for weaker signals: more work for the PC.</source>
+        <translation>مفكك تجريبي يبحث عن إشارات أضعف: عمل أكثر للحاسوب.</translation>
+    </message>
+    <message>
+        <source>Trial signal preparation taken from JTDX rc9.</source>
+        <translation>تحضير تجريبي للإشارة مأخوذ من JTDX rc9.</translation>
+    </message>
+    <message>
+        <source>Also runs the WSJT-X b8 decoder: a few more stations, more work for the PC.</source>
+        <translation>يشغّل أيضًا مفكك WSJT-X b8: محطات أكثر قليلًا، عمل أكثر للحاسوب.</translation>
+    </message>
+    <message>
+        <source>A third, later decoding pass: finds some more stations, uses the processor more.</source>
+        <translation>مرور فك ترميز ثالث لاحق: يجد محطات أكثر قليلًا ويستخدم المعالج أكثر.</translation>
+    </message>
+    <message>
+        <source>Drops unlikely FT8 decodes: fewer invented lines, some weak signals lost.</source>
+        <translation>يستبعد فكوك FT8 غير المحتملة: أسطر مخترعة أقل، وتضيع بعض الإشارات الضعيفة.</translation>
+    </message>
+    <message>
+        <source>Recovers signals that slide in frequency, from 144 MHz up.</source>
+        <translation>يستعيد الإشارات المنزلقة في التردد، من 144 MHz فأعلى.</translation>
+    </message>
+    <message>
+        <source>How far in frequency a signal may slide while it is searched.</source>
+        <translation>كم يمكن أن تنزلق الإشارة في التردد أثناء البحث عنها.</translation>
+    </message>
+    <message>
+        <source>Turn on Drift recovery first.</source>
+        <translation>شغّل «استعادة الانجراف» أولًا.</translation>
+    </message>
+    <message>
+        <source>Listens with the SDR and with the radio together: doubles the load on the PC.</source>
+        <translation>يستمع مع SDR والراديو معًا: يضاعف الحمل على الحاسوب.</translation>
+    </message>
+    <message>
+        <source>Decodes only what passes through the radio&apos;s receive filter.</source>
+        <translation>يفك فقط ما يمر عبر مرشح استقبال الراديو.</translation>
+    </message>
+    <message>
+        <source>Fine settings of the FT8 decoder. On a slow PC, PC power is enough.</source>
+        <translation>إعدادات دقيقة لمفكك FT8. على حاسوب بطيء يكفي «قدرة الحاسوب».</translation>
+    </message>
+    <message>
+        <source>Uses several processor cores together: decodes sooner. Advised with 2 cores or more.</source>
+        <translation>يستخدم عدة أنوية للمعالج معًا: يفك أسرع. يُنصح به مع نواتين أو أكثر.</translation>
+    </message>
+    <message>
+        <source>How many cores to use for FT8. Auto is almost always fine.</source>
+        <translation>كم نواة تُستخدم لـ FT8. «تلقائي» مناسب دائمًا تقريبًا.</translation>
+    </message>
+    <message>
+        <source>How many times to go over the same period: more cycles, more signals and more work for the PC.</source>
+        <translation>كم مرة يُعاد المرور على الفترة نفسها: دورات أكثر، إشارات أكثر وعمل أكثر للحاسوب.</translation>
+    </message>
+    <message>
+        <source>Cycles used with TX off: when only listening there is more time to decode.</source>
+        <translation>الدورات المستخدمة مع TX مطفأ: عند الاستماع فقط يوجد وقت أكثر لفك الترميز.</translation>
+    </message>
+    <message>
+        <source>How much to insist near your RX frequency, where the DX answers.</source>
+        <translation>كم يُلحّ قرب تردد RX حيث يجيب DX.</translation>
+    </message>
+    <message>
+        <source>How weak the signals to look for: more sensitive finds more, but may err more.</source>
+        <translation>كم ضعيفة الإشارات التي يُبحث عنها: الأكثر حساسية يجد أكثر لكنه قد يخطئ أكثر.</translation>
+    </message>
+    <message>
+        <source>Looks only for safe signals: the fastest.</source>
+        <translation>يبحث عن الإشارات المؤكدة فقط: الأسرع.</translation>
+    </message>
+    <message>
+        <source>Accepts weaker signals.</source>
+        <translation>يقبل الإشارات الأضعف.</translation>
+    </message>
+    <message>
+        <source>Low thresholds and one more pass: the most sensitive and the slowest.</source>
+        <translation>عتبات منخفضة ومرور إضافي: الأكثر حساسية والأبطأ.</translation>
+    </message>
+    <message>
+        <source>When to start decoding. Early: more time to answer. Late: more signals.</source>
+        <translation>متى يبدأ فك الترميز. مبكرًا: وقت أكثر للرد. متأخرًا: إشارات أكثر.</translation>
+    </message>
+    <message>
+        <source>Decodes twice: once early, once when the period is over.</source>
+        <translation>يفك مرتين: مرة مبكرًا ومرة عند انتهاء الفترة.</translation>
+    </message>
+    <message>
+        <source>Decodes three times while the period ends: first lines sooner, more work for the PC.</source>
+        <translation>يفك ثلاث مرات أثناء انتهاء الفترة: الأسطر الأولى أسرع، وعمل أكثر للحاسوب.</translation>
+    </message>
+    <message>
+        <source>Starts before the end of the period: for slow PCs. May miss late stations.</source>
+        <translation>يبدأ قبل نهاية الفترة: للحواسيب البطيئة. قد تفوته المحطات المتأخرة.</translation>
+    </message>
+    <message>
+        <source>Starts at the usual moment.</source>
+        <translation>يبدأ في اللحظة المعتادة.</translation>
+    </message>
+    <message>
+        <source>Waits longer: hears also stations whose clock is late.</source>
+        <translation>ينتظر أطول: يسمع أيضًا المحطات التي ساعتها متأخرة.</translation>
+    </message>
+    <message>
+        <source>Looks for the callsign in DX Call over the whole audio band, not only at the RX frequency.</source>
+        <translation>يبحث عن نداء DX Call على كامل نطاق الصوت، لا على تردد RX فقط.</translation>
+    </message>
+    <message>
+        <source>Help for weak signals: information already known (AP) and summing of several periods.</source>
+        <translation>مساعدة للإشارات الضعيفة: معلومات معروفة مسبقًا (AP) وجمع عدة فترات.</translation>
+    </message>
+    <message>
+        <source>Uses the stations heard before to decode them again when weaker.</source>
+        <translation>يستخدم المحطات المسموعة من قبل لفك ترميزها مجددًا عندما تضعف.</translation>
+    </message>
+    <message>
+        <source>Shows a weak AP decode only when a second one confirms it: fewer false lines.</source>
+        <translation>لا يعرض فك AP ضعيفًا إلا إذا أكده ثانٍ: أسطر خاطئة أقل.</translation>
+    </message>
+    <message>
+        <source>Uses what is already known (your callsign, the DX) to decode weaker signals.</source>
+        <translation>يستخدم ما هو معروف (نداؤك، DX) لفك إشارات أضعف.</translation>
+    </message>
+    <message>
+        <source>Uses what is already known (your callsign, the DX) to decode weaker JT65 signals.</source>
+        <translation>يستخدم ما هو معروف (نداؤك، DX) لفك إشارات JT65 أضعف.</translation>
+    </message>
+    <message>
+        <source>Looks on purpose for the callsign written in DX Call.</source>
+        <translation>يبحث عمدًا عن النداء المكتوب في DX Call.</translation>
+    </message>
+    <message>
+        <source>Removes the a1, a2… marks at the end of lines decoded with AP help.</source>
+        <translation>يزيل علامات a1, a2… في آخر الأسطر المفكوكة بمساعدة AP.</translation>
+    </message>
+    <message>
+        <source>Sums several periods of the same message to bring out very weak signals.</source>
+        <translation>يجمع عدة فترات للرسالة نفسها لإظهار الإشارات الضعيفة جدًا.</translation>
+    </message>
+    <message>
+        <source>Compares the signal with known callsigns: helps in EME.</source>
+        <translation>يقارن الإشارة بنداءات معروفة: يساعد في EME.</translation>
+    </message>
+    <message>
+        <source>After a successful decode the sum of periods starts again from zero.</source>
+        <translation>بعد فك ترميز ناجح يبدأ جمع الفترات من الصفر مجددًا.</translation>
+    </message>
+    <message>
+        <source>Meteor scatter decoders and helps.</source>
+        <translation>مفككات ومساعدات meteor scatter.</translation>
+    </message>
+    <message>
+        <source>Which decoder to use for MSK144 pings.</source>
+        <translation>أي مفكك يُستخدم لـ pings الـ MSK144.</translation>
+    </message>
+    <message>
+        <source>Sums the frames of one ping: helps with weak pings.</source>
+        <translation>يجمع إطارات ping واحد: يساعد مع الـ pings الضعيفة.</translation>
+    </message>
+    <message>
+        <source>Writes a line also for periods with no decodes, to see that reception goes on.</source>
+        <translation>يكتب سطرًا أيضًا للفترات دون فكوك، لترى أن الاستقبال مستمر.</translation>
+    </message>
+    <message>
+        <source>A second FSK441 decoder next to the first one.</source>
+        <translation>مفكك FSK441 ثانٍ بجانب الأول.</translation>
+    </message>
+    <message>
+        <source>Also shows the short MSK144 messages between other stations.</source>
+        <translation>يعرض أيضًا رسائل MSK144 القصيرة بين محطات أخرى.</translation>
+    </message>
+    <message>
+        <source>For slow PCs: how to lighten the decoder.</source>
+        <translation>للحواسيب البطيئة: كيف يُخفف المفكك.</translation>
+    </message>
+    <message>
+        <source>If the PC cannot finish in time it lowers the decoder effort by itself, and raises it again later.</source>
+        <translation>إن لم ينتهِ الحاسوب في الوقت يخفض جهد المفكك بنفسه، ويرفعه لاحقًا.</translation>
+    </message>
+    <message>
+        <source>Examines fewer FT8 candidates, so a slow PC finishes in time.</source>
+        <translation>يفحص مرشحي FT8 أقل كي ينتهي الحاسوب البطيء في الوقت.</translation>
+    </message>
+    <message>
+        <source>Noise blanker and other cleaning of the received signal.</source>
+        <translation>مزيل الضوضاء وتنظيف آخر للإشارة المستقبلة.</translation>
+    </message>
+    <message>
+        <source>Removes impulse noise, decoding both with and without it.</source>
+        <translation>يزيل ضوضاء النبضات بفك الترميز معه ودونه.</translation>
+    </message>
+    <message>
+        <source>Removes impulse noise without cutting meteor pings.</source>
+        <translation>يزيل ضوضاء النبضات دون قطع pings الشهب.</translation>
+    </message>
+    <message>
+        <source>Removes steady carriers before decoding MSK144.</source>
+        <translation>يزيل الحاملات الثابتة قبل فك ترميز MSK144.</translation>
+    </message>
+    <message>
+        <source>Compensates the gain changes caused by the radio&apos;s AGC.</source>
+        <translation>يعوض تغيرات الكسب التي يسببها AGC الراديو.</translation>
+    </message>
+    <message>
+        <source>Removes clicks before decoding FSK441.</source>
+        <translation>يزيل النقرات قبل فك ترميز FSK441.</translation>
+    </message>
+    <message>
+        <source>Filters on the decoded lines: they hide, they do not change decoding.</source>
+        <translation>مرشحات على الأسطر المفكوكة: تخفي ولا تغير فك الترميز.</translation>
+    </message>
+    <message>
+        <source>Turns the chosen filters on or off.</source>
+        <translation>يشغّل أو يطفئ المرشحات المختارة.</translation>
+    </message>
+    <message>
+        <source>Choose which countries, grids and continents to see. They work with Filters on.</source>
+        <translation>اختر أي البلدان والمربعات والقارات تُرى. تعمل مع تشغيل المرشحات.</translation>
+    </message>
+    <message>
+        <source>Callsigns, grids and countries to show in italic capitals, in a colour you choose. They hide nothing.</source>
+        <translation>نداءات ومربعات وبلدان تُعرض بحروف كبيرة مائلة بلون تختاره. لا تخفي شيئًا.</translation>
+    </message>
+    <message>
+        <source>Shows everything for a moment, without losing the filter choices.</source>
+        <translation>يعرض كل شيء للحظة دون فقدان اختيارات المرشحات.</translation>
+    </message>
+    <message>
+        <source>Shows only CQ and 73 lines.</source>
+        <translation>يعرض أسطر CQ و73 فقط.</translation>
+    </message>
+    <message>
+        <source>Shows only countries or grids new on this band.</source>
+        <translation>يعرض فقط البلدان أو المربعات الجديدة على هذا النطاق.</translation>
+    </message>
+    <message>
+        <source>Hides the stations already in the log.</source>
+        <translation>يخفي المحطات الموجودة في السجل.</translation>
+    </message>
+    <message>
+        <source>Shows only the stations that use LoTW.</source>
+        <translation>يعرض فقط المحطات التي تستخدم LoTW.</translation>
+    </message>
+    <message>
+        <source>A station worked on one band counts as worked on the whole group (HF or VHF and up).</source>
+        <translation>المحطة المعمول معها على نطاق تُحتسب معمولًا معها على المجموعة كلها (HF أو VHF فأعلى).</translation>
+    </message>
+    <message>
+        <source>If the same message is decoded twice in a period, shows it only once.</source>
+        <translation>إن فُكت الرسالة نفسها مرتين في فترة تُعرض مرة واحدة.</translation>
+    </message>
+    <message>
+        <source>Message changed within 2 s of the start of a transmission: the line of the dropped message is replaced, as in JTDX.</source>
+        <translation>رسالة تغيرت خلال 2 s من بداية الإرسال: يُستبدل سطر الرسالة المتروكة، كما في JTDX.</translation>
+    </message>
+    <message>
+        <source>Writes the country prefix before the country name on the decoded lines (IT9 Sicily).</source>
+        <translation>يكتب بادئة البلد قبل اسم البلد في الأسطر المفكوكة (IT9 Sicily).</translation>
+    </message>
+    <message>
+        <source>A click on the waterfall no longer moves the RX and TX frequencies.</source>
+        <translation>لم يعد النقر على الشلال يحرك ترددي RX وTX.</translation>
+    </message>
+    <message>
+        <source>Keeps receiving while you transmit: for satellites or two antennas.</source>
+        <translation>يواصل الاستقبال أثناء إرسالك: للأقمار الصناعية أو هوائيين.</translation>
+    </message>
+    <message>
+        <source>For an EME DXpedition: queues the Q65 stations that call.</source>
+        <translation>لبعثة DXpedition EME: يضع محطات Q65 المنادية في الطابور.</translation>
+    </message>
+    <message>
+        <source>Q65 only: searches the band in many narrow windows, to hear more weak callers in the Pile-up. It stops in time for your answer.</source>
+        <translation>Q65 فقط: يبحث في النطاق بنوافذ ضيقة كثيرة ليسمع مزيدًا من المنادين الضعفاء في Pile-up. يتوقف في الوقت لردك.</translation>
+    </message>
+    <message>
+        <source>Sets Q65 with one click for each use: EME, ionoscatter, tropo, aircraft. The radio frequency does not change.</source>
+        <translation>يضبط Q65 بنقرة لكل استخدام: EME وionoscatter وtropo والطائرات. لا يتغير تردد الراديو.</translation>
+    </message>
+    <message>
+        <source>Largest number of JT65 stations per period: on slow PCs the decoder finishes in time.</source>
+        <translation>أقصى عدد محطات JT65 لكل فترة: على الحواسيب البطيئة ينتهي المفكك في الوقت.</translation>
+    </message>
+    <message>
+        <source>Activity, several answers, wanted stations and band schedule for FT8 and FT4.</source>
+        <translation>النشاط والردود المتعددة والمحطات المطلوبة وجدول النطاقات لـ FT8 وFT4.</translation>
+    </message>
+    <message>
+        <source>Worked before only since the start of the evening, for the FT8 Activity.</source>
+        <translation>«سبق العمل معها» منذ بداية المساء فقط، لنشاط FT8.</translation>
+    </message>
+    <message>
+        <source>Times, bands and rules of the score.</source>
+        <translation>أوقات ونطاقات وقواعد النقاط.</translation>
+    </message>
+    <message>
+        <source>The callsigns you are looking for: the program warns you when it hears them.</source>
+        <translation>النداءات التي تبحث عنها: يحذرك البرنامج عند سماعها.</translation>
+    </message>
+    <message>
+        <source>At each UTC hour moves to the FT8 band chosen for it, never during a QSO.</source>
+        <translation>عند كل ساعة UTC ينتقل إلى نطاق FT8 المختار لها، أبدًا أثناء QSO.</translation>
+    </message>
+    <message>
+        <source>Choose the FT8 band for each hour of the day (UTC).</source>
+        <translation>اختر نطاق FT8 لكل ساعة من اليوم (UTC).</translation>
+    </message>
+    <message>
+        <source>Changes band every few periods, listening only. Transmission stays blocked.</source>
+        <translation>يغير النطاق كل بضع فترات، استماعًا فقط. يبقى الإرسال محظورًا.</translation>
+    </message>
+    <message>
+        <source>Choose the bands and how many periods to stay on each.</source>
+        <translation>اختر النطاقات وكم فترة تبقى على كل منها.</translation>
+    </message>
+    <message>
+        <source>After receiving RR73 sends a last 73. Transmits.</source>
+        <translation>بعد استقبال RR73 يرسل 73 أخيرًا. يرسل.</translation>
+    </message>
+    <message>
+        <source>Tools for contacts via the Moon.</source>
+        <translation>أدوات للاتصالات عبر القمر.</translation>
+    </message>
+    <message>
+        <source>Moon position, Doppler and signal degradation.</source>
+        <translation>موقع القمر وDoppler وتدهور الإشارة.</translation>
+    </message>
+    <message>
+        <source>Graph of the echo from the Moon in Echo mode.</source>
+        <translation>رسم بياني للصدى من القمر في نمط Echo.</translation>
+    </message>
+    <message>
+        <source>When the Moon is visible both to you and to the DX.</source>
+        <translation>متى يكون القمر مرئيًا لك ولـ DX معًا.</translation>
+    </message>
+    <message>
+        <source>Opens the EME operators&apos; chat. Needs the Internet.</source>
+        <translation>يفتح دردشة مشغلي EME. يتطلب الإنترنت.</translation>
+    </message>
+    <message>
+        <source>Noise temperature of your receive system, band by band: used to compute Dgrd.</source>
+        <translation>درجة حرارة ضوضاء نظام استقبالك لكل نطاق: تُستخدم لحساب Dgrd.</translation>
+    </message>
+    <message>
+        <source>Reinstalls the Microsoft component needed by the EME chat.</source>
+        <translation>يعيد تثبيت مكوّن Microsoft اللازم لدردشة EME.</translation>
+    </message>
+    <message>
+        <source>VHF and higher contacts by reflection on aircraft.</source>
+        <translation>اتصالات VHF فأعلى بالانعكاس على الطائرات.</translation>
+    </message>
+    <message>
+        <source>Shows when an aircraft will be halfway between you and the DX.</source>
+        <translation>يعرض متى تكون طائرة في منتصف الطريق بينك وبين DX.</translation>
+    </message>
+    <message>
+        <source>Sets Q65-15B with Max Drift 50, suited to the fast reflections from aircraft.</source>
+        <translation>يضبط Q65-15B مع Max Drift 50، مناسب لانعكاسات الطائرات السريعة.</translation>
+    </message>
+    <message>
+        <source>Writes for the KST chat the times when an aircraft will be halfway: you paste and send it.</source>
+        <translation>يكتب لدردشة KST أوقات وجود طائرة في منتصف الطريق: تلصقها وترسلها.</translation>
+    </message>
+    <message>
+        <source>Distance, altitude and alerts for aircraft.</source>
+        <translation>المسافة والارتفاع والتنبيهات للطائرات.</translation>
+    </message>
+    <message>
+        <source>Which services to get aircraft data from, and what to send them.</source>
+        <translation>من أي خدمات تُجلب بيانات الطائرات وماذا يُرسل إليها.</translation>
+    </message>
+    <message>
+        <source>Loads a file that says where to read aircraft positions.</source>
+        <translation>يحمّل ملفًا يقول من أين تُقرأ مواقع الطائرات.</translation>
+    </message>
+    <message>
+        <source>DX cluster and operators&apos; chat. Needs the Internet.</source>
+        <translation>DX cluster ودردشة المشغلين. يتطلب الإنترنت.</translation>
+    </message>
+    <message>
+        <source>DX spots in real time. Double click: the radio goes to the frequency.</source>
+        <translation>DX spots في الوقت الفعلي. نقر مزدوج: ينتقل الراديو إلى التردد.</translation>
+    </message>
+    <message>
+        <source>Cluster address, login and filters.</source>
+        <translation>عنوان الـ cluster وتسجيل الدخول والمرشحات.</translation>
+    </message>
+    <message>
+        <source>The cluster as plain text, where you can type commands.</source>
+        <translation>الـ cluster كنص عادي حيث يمكنك كتابة الأوامر.</translation>
+    </message>
+    <message>
+        <source>ON4KST chat to arrange contacts on VHF, UHF, microwaves, 6 m and low bands.</source>
+        <translation>دردشة ON4KST لترتيب الاتصالات على VHF وUHF والموجات الدقيقة و6 m والنطاقات المنخفضة.</translation>
+    </message>
+    <message>
+        <source>Callsign, password and room of the KST chat.</source>
+        <translation>النداء وكلمة المرور وغرفة دردشة KST.</translation>
+    </message>
+    <message>
+        <source>Separate windows with lists and graphs.</source>
+        <translation>نوافذ منفصلة بقوائم ورسوم بيانية.</translation>
+    </message>
+    <message>
+        <source>List of the stations active now, with points and priority.</source>
+        <translation>قائمة المحطات النشطة الآن مع النقاط والأولوية.</translation>
+    </message>
+    <message>
+        <source>Which periods are being summed.</source>
+        <translation>أي الفترات تُجمع.</translation>
+    </message>
+    <message>
+        <source>Needs JT4 or JT65 mode with VHF features.</source>
+        <translation>يتطلب نمط JT4 أو JT65 مع ميزات VHF.</translation>
+    </message>
+    <message>
+        <source>The QSOs made in the current contest.</source>
+        <translation>QSO المسجلة في المسابقة الحالية.</translation>
+    </message>
+    <message>
+        <source>The QSOs made when you are the Fox.</source>
+        <translation>QSO المسجلة عندما تكون Fox.</translation>
+    </message>
+    <message>
+        <source>Who received your WSPR transmission, with distance and dB. Needs the Internet.</source>
+        <translation>من استقبل إرسال WSPR الخاص بك مع المسافة وdB. يتطلب الإنترنت.</translation>
+    </message>
+    <message>
+        <source>Map and list of who is receiving you according to PSK Reporter. Needs the Internet.</source>
+        <translation>خريطة وقائمة من يستقبلك وفق PSK Reporter. يتطلب الإنترنت.</translation>
+    </message>
+    <message>
+        <source>CQs heard while you were busy, to call them back.</source>
+        <translation>CQ المسموعة وأنت مشغول لمعاودة ندائها.</translation>
+    </message>
+    <message>
+        <source>Transmit on one band and receive on another: satellites and split.</source>
+        <translation>أرسل على نطاق واستقبل على آخر: الأقمار الصناعية وsplit.</translation>
+    </message>
+    <message>
+        <source>With an SDR listens to FT8 and FT4 on several HF bands together. Receive only.</source>
+        <translation>مع SDR يستمع إلى FT8 وFT4 على عدة نطاقات HF معًا. استقبال فقط.</translation>
+    </message>
+    <message>
+        <source>Next passes of the RS-44 satellite, orbital data for the Doppler correction, and who receives: SDR or radio.</source>
+        <translation>المرورات التالية لـ RS-44 والبيانات المدارية لتصحيح Doppler ومن يستقبل: SDR أو الراديو.</translation>
+    </message>
+    <message>
+        <source>Rotator, power and SWR of your station in one window.</source>
+        <translation>المدوّر والقدرة وSWR لمحطتك في نافذة واحدة.</translation>
+    </message>
+    <message>
+        <source>Decodes the whole moonbounce segment at once: choose the SDR and the band, then MAP65 or QMAP opens already set.</source>
+        <translation>يفك مقطع moonbounce كله دفعة واحدة: اختر SDR والنطاق فيفتح MAP65 أو QMAP مضبوطًا.</translation>
+    </message>
+    <message>
+        <source>Turns the antenna with PstRotator or rotctld: click a decode to point it there.</source>
+        <translation>يدير الهوائي بـ PstRotator أو rotctld: انقر على فك ترميز لتوجيهه.</translation>
+    </message>
+    <message>
+        <source>Shows where to point the antenna for meteor scatter at this hour.</source>
+        <translation>يعرض أين توجه الهوائي لـ meteor scatter في هذه الساعة.</translation>
+    </message>
+    <message>
+        <source>The ready messages for FSK441, JTMS, ISCAT and JT6M.</source>
+        <translation>الرسائل الجاهزة لـ FSK441 وJTMS وISCAT وJT6M.</translation>
+    </message>
+    <message>
+        <source>Protections and warnings while you transmit.</source>
+        <translation>الحمايات والتحذيرات أثناء الإرسال.</translation>
+    </message>
+    <message>
+        <source>Stops TX if the SWR stays above this value for a few seconds. Needs check SWR in Settings › Radio.</source>
+        <translation>يوقف TX إن بقي SWR فوق هذه القيمة بضع ثوانٍ. يتطلب فحص SWR في الإعدادات › الراديو.</translation>
+    </message>
+    <message>
+        <source>If the radio&apos;s ALC works, lowers the TX volume by itself: cleaner signal.</source>
+        <translation>إن عمل ALC الراديو يخفض مستوى TX بنفسه: إشارة أنظف.</translation>
+    </message>
+    <message>
+        <source>A warning if the ALC stays over half scale while transmitting.</source>
+        <translation>تحذير إن بقي ALC فوق نصف المقياس أثناء الإرسال.</translation>
+    </message>
+    <message>
+        <source>A warning if the transmitted power drops under half.</source>
+        <translation>تحذير إن انخفضت القدرة المرسلة إلى أقل من النصف.</translation>
+    </message>
+    <message>
+        <source>How long Tune stays on. Tune transmits a carrier.</source>
+        <translation>كم يبقى «ضبط» مشغّلًا. «ضبط» يرسل حاملًا.</translation>
+    </message>
+    <message>
+        <source>Lets the log and other programs use the radio together with NBMODES.</source>
+        <translation>يتيح للسجل وبرامج أخرى استخدام الراديو مع NBMODES.</translation>
+    </message>
+    <message>
+        <source>Lets other programs on this PC control the radio through NBMODES.</source>
+        <translation>يتيح لبرامج أخرى على هذا الحاسوب التحكم في الراديو عبر NBMODES.</translation>
+    </message>
+    <message>
+        <source>Lets programs that use TCI connect to NBMODES.</source>
+        <translation>يتيح للبرامج التي تستخدم TCI الاتصال بـ NBMODES.</translation>
+    </message>
+    <message>
+        <source>Port, address, audio and CAT of the TCI server. If the server is on, it restarts by itself.</source>
+        <translation>المنفذ والعنوان والصوت وCAT لخادم TCI. إن كان الخادم مشغّلًا يعيد التشغيل بنفسه.</translation>
+    </message>
+    <message>
+        <source>Switch the radio on and off from the PC, if the model allows it.</source>
+        <translation>تشغيل وإطفاء الراديو من الحاسوب إن سمح الطراز بذلك.</translation>
+    </message>
+    <message>
+        <source>Switches on the radio through the control cable.</source>
+        <translation>يشغّل الراديو عبر كابل التحكم.</translation>
+    </message>
+    <message>
+        <source>Switches off the radio, after a confirmation.</source>
+        <translation>يطفئ الراديو بعد تأكيد.</translation>
+    </message>
+    <message>
+        <source>Precision adjustments of reception: rarely needed.</source>
+        <translation>ضبط دقيق للاستقبال: نادرًا ما يلزم.</translation>
+    </message>
+    <message>
+        <source>Deletes the measurement and goes back to the uncorrected spectrum.</source>
+        <translation>يحذف القياس ويعود إلى الطيف دون تصحيح.</translation>
+    </message>
+    <message>
+        <source>Measures the radio&apos;s filter on noise only: then the spectrum looks flat.</source>
+        <translation>يقيس مرشح الراديو على الضوضاء فقط: ثم يبدو الطيف مستويًا.</translation>
+    </message>
+    <message>
+        <source>Measures the phase of the radio&apos;s filter: improves MSK144.</source>
+        <translation>يقيس طور مرشح الراديو: يحسن MSK144.</translation>
+    </message>
+    <message>
+        <source>Shows and applies the measured phase correction.</source>
+        <translation>يعرض ويطبق تصحيح الطور المقيس.</translation>
+    </message>
+    <message>
+        <source>In FreqCal mode listens to the reference stations in turn and measures the radio error. Does not transmit.</source>
+        <translation>في نمط FreqCal يستمع إلى المحطات المرجعية بالتناوب ويقيس خطأ الراديو. لا يرسل.</translation>
+    </message>
+    <message>
+        <source>Computes the correction from the measurements and, if you confirm, applies it.</source>
+        <translation>يحسب التصحيح من القياسات ويطبقه بعد تأكيدك.</translation>
+    </message>
+    <message>
+        <source>Checks of the program and comparisons with other decoders.</source>
+        <translation>فحوص البرنامج ومقارنات مع مفككات أخرى.</translation>
+    </message>
+    <message>
+        <source>Checks the program and the PC by itself and shows a summary. Changes nothing.</source>
+        <translation>يفحص البرنامج والحاسوب بنفسه ويعرض ملخصًا. لا يغير شيئًا.</translation>
+    </message>
+    <message>
+        <source>Runs JTDX on the same audio to compare the decodes.</source>
+        <translation>يشغّل JTDX على الصوت نفسه لمقارنة فكوك الترميز.</translation>
+    </message>
+    <message>
+        <source>Runs MSHV on the same audio to compare the decodes.</source>
+        <translation>يشغّل MSHV على الصوت نفسه لمقارنة فكوك الترميز.</translation>
+    </message>
+    <message>
+        <source>Runs a series of checks by itself and writes a report.</source>
+        <translation>يجري سلسلة فحوص بنفسه ويكتب تقريرًا.</translation>
+    </message>
+    <message>
+        <source>Measures what the a-priori information adds on sample signals.</source>
+        <translation>يقيس ما تضيفه المعلومات المسبقة على إشارات عينة.</translation>
+    </message>
+    <message>
+        <source>Guided test with an IC-7300 on HF, step by step. Some steps transmit.</source>
+        <translation>اختبار موجه مع IC-7300 على HF خطوة بخطوة. بعض الخطوات ترسل.</translation>
+    </message>
+    <message>
+        <source>Map of who receives you and whom you receive according to PSK Reporter.</source>
+        <translation>خريطة من يستقبلك ومن تستقبله وفق PSK Reporter.</translation>
+    </message>
+    <message>
+        <source>Prepares a message to agree on another frequency.</source>
+        <translation>يحضر رسالة للاتفاق على تردد آخر.</translation>
+    </message>
+    <message>
+        <source>With several copies open, prevents them from transmitting together.</source>
+        <translation>مع عدة نسخ مفتوحة يمنعها من الإرسال معًا.</translation>
+    </message>
+    <message>
+        <source>Sets the audio level using Tune and the ALC of the radio. Transmits.</source>
+        <translation>يضبط مستوى الصوت باستخدام «ضبط» وALC الراديو. يرسل.</translation>
+    </message>
+    <message>
+        <source>Complete configurations are created in the Configurations menu.</source>
+        <translation>تُنشأ التهيئات الكاملة في قائمة التهيئات.</translation>
+    </message>
+    <message>
+        <source>The NBMODES manual.</source>
+        <translation>دليل NBMODES.</translation>
+    </message>
+    <message>
+        <source>The WSJT-X guide on the official site, in English. Needs the Internet.</source>
+        <translation>دليل WSJT-X على الموقع الرسمي بالإنجليزية. يتطلب الإنترنت.</translation>
+    </message>
+    <message>
+        <source>The WSJT-X guide installed on the PC: works without the Internet.</source>
+        <translation>دليل WSJT-X المثبت على الحاسوب: يعمل دون إنترنت.</translation>
+    </message>
+    <message>
+        <source>The WSJT-X release notes on the official site, in English. Needs the Internet.</source>
+        <translation>ملاحظات إصدارات WSJT-X على الموقع الرسمي بالإنجليزية. يتطلب الإنترنت.</translation>
+    </message>
+    <message>
+        <source>Short guides to single modes, in English.</source>
+        <translation>أدلة قصيرة لأنماط منفردة بالإنجليزية.</translation>
+    </message>
+    <message>
+        <source>How to work a DXpedition: Fox and Hound.</source>
+        <translation>كيف تعمل مع DXpedition: Fox وHound.</translation>
+    </message>
+    <message>
+        <source>How to work a DXpedition that uses SuperFox.</source>
+        <translation>كيف تعمل مع DXpedition تستخدم SuperFox.</translation>
+    </message>
+    <message>
+        <source>Getting started with FST4 and FST4W.</source>
+        <translation>البدء مع FST4 وFST4W.</translation>
+    </message>
+    <message>
+        <source>Getting started with Q65.</source>
+        <translation>البدء مع Q65.</translation>
+    </message>
+    <message>
+        <source>For those who use MAP65 in EME with a wideband receiver.</source>
+        <translation>لمن يستخدم MAP65 في EME مع مستقبل عريض النطاق.</translation>
+    </message>
+    <message>
+        <source>For those who use QMAP to see the whole EME band.</source>
+        <translation>لمن يستخدم QMAP لرؤية نطاق EME كله.</translation>
+    </message>
+    <message>
+        <source>Useful files from the Internet.</source>
+        <translation>ملفات مفيدة من الإنترنت.</translation>
+    </message>
+    <message>
+        <source>Sample recordings to try the decoders without a radio.</source>
+        <translation>تسجيلات عينة لتجربة المفككات دون راديو.</translation>
+    </message>
+    <message>
+        <source>Good and bad days for EME during the year.</source>
+        <translation>أيام جيدة وسيئة لـ EME خلال السنة.</translation>
+    </message>
+    <message>
+        <source>All the key combinations.</source>
+        <translation>كل تركيبات المفاتيح.</translation>
+    </message>
+    <message>
+        <source>What click, double click and right click do with Ctrl, Shift and Alt.</source>
+        <translation>ما يفعله النقر والنقر المزدوج والأيمن مع Ctrl وShift وAlt.</translation>
+    </message>
+    <message>
+        <source>Prefixes and suffixes that fit in a normal JT65 message.</source>
+        <translation>البادئات واللواحق التي تتسع في رسالة JT65 عادية.</translation>
+    </message>
+    <message>
+        <source>Suggests the best settings for processor, memory and screen of this PC.</source>
+        <translation>يقترح أفضل الإعدادات للمعالج والذاكرة والشاشة لهذا الحاسوب.</translation>
+    </message>
+    <message>
+        <source>How much memory and processor NBMODES is using now.</source>
+        <translation>كم يستخدم NBMODES من الذاكرة والمعالج الآن.</translation>
+    </message>
+    <message>
+        <source>Checks for a new version and lets you choose when to install it. Needs the Internet.</source>
+        <translation>يتحقق من إصدار جديد ويتيح لك اختيار وقت تثبيته. يتطلب الإنترنت.</translation>
+    </message>
+    <message>
+        <source>Writes to IC8TEM a fault or an idea.</source>
+        <translation>يكتب إلى IC8TEM عن عطل أو فكرة.</translation>
+    </message>
+    <message>
+        <source>Collects logs and settings in one file to send for help, without passwords.</source>
+        <translation>يجمع السجلات والإعدادات في ملف واحد لإرساله للمساعدة، دون كلمات مرور.</translation>
+    </message>
+    <message>
+        <source>The start screen, switched off with &quot;Do not show this again&quot;, appears again at the next start.</source>
+        <translation>شاشة البداية المطفأة بـ «لا تعرض هذا مجددًا» تظهر مجددًا عند التشغيل التالي.</translation>
+    </message>
+    <message>
+        <source>Authors and licence of the program.</source>
+        <translation>المؤلفون ورخصة البرنامج.</translation>
+    </message>
+    <message>
+        <source>Rules for using the WSJT-X name.</source>
+        <translation>قواعد استخدام اسم WSJT-X.</translation>
+    </message>
+    <message>
+        <source>Version, authors and thanks.</source>
+        <translation>الإصدار والمؤلفون والشكر.</translation>
+    </message>
+    <message>
+        <source>Deletes what the neural networks have learned from your signals.</source>
+        <translation>يحذف ما تعلمته الشبكات العصبية من إشاراتك.</translation>
+    </message>
+    <message>
+        <source>Checks audio, radio, clock and settings and says what to fix.</source>
+        <translation>يفحص الصوت والراديو والساعة والإعدادات ويقول ما يجب إصلاحه.</translation>
+    </message>
+    <message>
+        <source>Shows these explanations when the pointer rests on a menu entry.</source>
+        <translation>تعرض هذه الشروح عند استقرار المؤشر على عنصر في القائمة.</translation>
+    </message>
+    <message>
+        <source>Recommended: today it uses both decoders.</source>
+        <translation>موصى به: يستخدم اليوم المفككين معًا.</translation>
+    </message>
+    <message>
+        <source>Always uses both: more pings caught.</source>
+        <translation>يستخدم الاثنين دائمًا: pings أكثر تُلتقط.</translation>
+    </message>
+    <message>
+        <source>One decoder only: less work for the PC, a few pings fewer.</source>
+        <translation>مفكك واحد فقط: عمل أقل للحاسوب، pings أقل قليلًا.</translation>
+    </message>
+    <message>
+        <source>MSHV decoder only: less work for the PC, a few pings fewer.</source>
+        <translation>مفكك MSHV فقط: عمل أقل للحاسوب، pings أقل قليلًا.</translation>
+    </message>
+    <message>
+        <source>The choices apply from the next start of the program.</source>
+        <translation>تسري الاختيارات من التشغيل التالي للبرنامج.</translation>
+    </message>
+    <message>
+        <source>The SWR stop does not work on bands with a transverter.</source>
+        <translation>إيقاف SWR لا يعمل على النطاقات مع محوّل.</translation>
+    </message>
+    <message>
+        <source>Does not answer by itself: you choose with a double click.</source>
+        <translation>لا يرد من تلقاء نفسه: تختار بنقر مزدوج.</translation>
+    </message>
+    <message>
+        <source>Answers the first station decoded. Transmits.</source>
+        <translation>يرد على أول محطة مفكوكة. يرسل.</translation>
+    </message>
+    <message>
+        <source>Answers the farthest station. Transmits.</source>
+        <translation>يرد على أبعد محطة. يرسل.</translation>
+    </message>
+    <message>
+        <source>Answers the strongest signal: a safer QSO. Transmits.</source>
+        <translation>يرد على أقوى إشارة: QSO أكثر أمانًا. يرسل.</translation>
+    </message>
+    <message>
+        <source>Answers the weakest signal. Transmits.</source>
+        <translation>يرد على أضعف إشارة. يرسل.</translation>
+    </message>
+    <message>
+        <source>Callers in random order.</source>
+        <translation>المنادون بترتيب عشوائي.</translation>
+    </message>
+    <message>
+        <source>Callers in callsign order.</source>
+        <translation>المنادون بترتيب النداء.</translation>
+    </message>
+    <message>
+        <source>Callers in locator order.</source>
+        <translation>المنادون بترتيب المربع.</translation>
+    </message>
+    <message>
+        <source>Strongest signals first.</source>
+        <translation>أقوى الإشارات أولًا.</translation>
+    </message>
+    <message>
+        <source>Farthest stations first.</source>
+        <translation>أبعد المحطات أولًا.</translation>
+    </message>
+    <message>
+        <source>Most recently heard stations first.</source>
+        <translation>أحدث المحطات سماعًا أولًا.</translation>
+    </message>
+    <message>
+        <source>Callers grouped by continent.</source>
+        <translation>المنادون مجمّعون حسب القارة.</translation>
+    </message>
+    <message>
+        <source>Highest score first.</source>
+        <translation>أعلى نقاط أولًا.</translation>
+    </message>
+    <message>
+        <source>With a compound callsign, the full call goes in the first message.</source>
+        <translation>مع نداء مركب يوضع النداء الكامل في الرسالة الأولى.</translation>
+    </message>
+    <message>
+        <source>The full call goes in the report message.</source>
+        <translation>يوضع النداء الكامل في رسالة التقرير.</translation>
+    </message>
+    <message>
+        <source>The full call goes only in the final 73.</source>
+        <translation>يوضع النداء الكامل في 73 الأخير فقط.</translation>
+    </message>
+    <message>
+        <source>Keeps the DTR line high: some interfaces need it to be powered.</source>
+        <translation>يبقي خط DTR عاليًا: تحتاجه بعض الواجهات لتغذيتها.</translation>
+    </message>
+    <message>
+        <source>Keeps the DTR line low.</source>
+        <translation>يبقي خط DTR منخفضًا.</translation>
+    </message>
+    <message>
+        <source>Keeps the RTS line high: some interfaces need it to be powered.</source>
+        <translation>يبقي خط RTS عاليًا: تحتاجه بعض الواجهات لتغذيتها.</translation>
+    </message>
+    <message>
+        <source>Keeps the RTS line low.</source>
+        <translation>يبقي خط RTS منخفضًا.</translation>
+    </message>
+    <message>
+        <source>Switches to this profile: callsign, locator and radio settings saved with it.</source>
+        <translation>ينتقل إلى هذا الملف الشخصي: النداء والمربع وإعدادات الراديو المحفوظة معه.</translation>
+    </message>
+    <message>
+        <source>Opens the Configurations: create, copy, rename and delete them.</source>
+        <translation>يفتح التهيئات: أنشئ وانسخ وأعد تسمية واحذف.</translation>
+    </message>
+    <message>
+        <source>Restarts the program with this configuration: radio, audio and everything else.</source>
+        <translation>يعيد تشغيل البرنامج بهذه التهيئة: الراديو والصوت وكل شيء آخر.</translation>
+    </message>
+    <message>
+        <source>This is the one in use.</source>
+        <translation>هذه هي المستخدمة.</translation>
+    </message>
+    <message>
+        <source>Changes name, callsign and locator of this profile.</source>
+        <translation>يغير اسم ونداء ومربع هذا الملف الشخصي.</translation>
+    </message>
+    <message>
+        <source>Deletes this profile, after a confirmation.</source>
+        <translation>يحذف هذا الملف الشخصي بعد تأكيد.</translation>
+    </message>
+    <message>
+        <source>What you can do with this configuration.</source>
+        <translation>ما يمكنك فعله بهذه التهيئة.</translation>
+    </message>
+    <message>
+        <source>Restarts the program with this configuration.</source>
+        <translation>يعيد تشغيل البرنامج بهذه التهيئة.</translation>
+    </message>
+    <message>
+        <source>Creates a copy of this configuration.</source>
+        <translation>ينشئ نسخة من هذه التهيئة.</translation>
+    </message>
+    <message>
+        <source>Copies the settings of this configuration over another one.</source>
+        <translation>ينسخ إعدادات هذه التهيئة فوق أخرى.</translation>
+    </message>
+    <message>
+        <source>Brings this configuration back to the factory settings.</source>
+        <translation>يعيد هذه التهيئة إلى إعدادات المصنع.</translation>
+    </message>
+    <message>
+        <source>Changes the name of this configuration.</source>
+        <translation>يغير اسم هذه التهيئة.</translation>
+    </message>
+    <message>
+        <source>Deletes this configuration.</source>
+        <translation>يحذف هذه التهيئة.</translation>
+    </message>
+    <message>
+        <source>Shows the raw text sent by the KST server.</source>
+        <translation>يعرض النص الخام المرسل من خادم KST.</translation>
+    </message>
+    <message>
+        <source>Asks the server again for the list of users.</source>
+        <translation>يطلب من الخادم قائمة المستخدمين مجددًا.</translation>
+    </message>
+    <message>
+        <source>Starts an empty log, keeping a copy of the old one.</source>
+        <translation>يبدأ سجلًا فارغًا مع الاحتفاظ بنسخة من القديم.</translation>
+    </message>
+    <message>
+        <source>Saves a copy of the log next to it, with date and time.</source>
+        <translation>يحفظ نسخة من السجل بجانبه بالتاريخ والوقت.</translation>
+    </message>
+    <message>
+        <source>Adds the QSOs of an ADIF file, skipping those already there.</source>
+        <translation>يضيف QSO من ملف ADIF متخطيًا الموجودة.</translation>
+    </message>
+    <message>
+        <source>Adds the QSOs from the database of another logbook program.</source>
+        <translation>يضيف QSO من قاعدة بيانات برنامج سجل آخر.</translation>
+    </message>
+    <message>
+        <source>Writes only the selected QSOs to an ADIF file.</source>
+        <translation>يكتب QSO المحددة فقط في ملف ADIF.</translation>
+    </message>
+    <message>
+        <source>Writes the whole log to an ADIF file.</source>
+        <translation>يكتب السجل كله في ملف ADIF.</translation>
+    </message>
+    <message>
+        <source>Writes the log in Cabrillo format for a contest.</source>
+        <translation>يكتب السجل بصيغة Cabrillo لمسابقة.</translation>
+    </message>
+    <message>
+        <source>Writes the log in EDI format for VHF and UHF contests.</source>
+        <translation>يكتب السجل بصيغة EDI لمسابقات VHF وUHF.</translation>
+    </message>
+    <message>
+        <source>Extracts the QSOs with one station, to answer a QSL request.</source>
+        <translation>يستخرج QSO مع محطة واحدة للرد على طلب QSL.</translation>
+    </message>
+    <message>
+        <source>Sends the selected QSOs (or all, after a confirmation) to this service. Needs the Internet.</source>
+        <translation>يرسل QSO المحددة (أو الكل بعد تأكيد) إلى هذه الخدمة. يتطلب الإنترنت.</translation>
+    </message>
+    <message>
+        <source>Decodes again only this ping, with a narrow window.</source>
+        <translation>يعيد فك هذا الـ ping فقط بنافذة ضيقة.</translation>
+    </message>
+    <message>
+        <source>Decodes again this ping with a window twice as long.</source>
+        <translation>يعيد فك هذا الـ ping بنافذة أطول بمرتين.</translation>
+    </message>
+    <message>
+        <source>Sends a spot of this station to the DX cluster: everybody sees it.</source>
+        <translation>يرسل spot لهذه المحطة إلى DX cluster: يراه الجميع.</translation>
+    </message>
+    <message>
+        <source>Sends a spot of this station to DXSummit: everybody sees it.</source>
+        <translation>يرسل spot لهذه المحطة إلى DXSummit: يراه الجميع.</translation>
+    </message>
+    <message>
+        <source>Moves the radio to the frequency of this signal.</source>
+        <translation>ينقل الراديو إلى تردد هذه الإشارة.</translation>
+    </message>
+    <message>
+        <source>Empties this list of decodes. The saved log does not change.</source>
+        <translation>يفرغ قائمة فكوك الترميز هذه. لا يتغير السجل المحفوظ.</translation>
+    </message>
+    <message>
+        <source>Stops following this station.</source>
+        <translation>يتوقف عن متابعة هذه المحطة.</translation>
+    </message>
+    <message>
+        <source>Calls this station again, starting the tries from zero. Transmits.</source>
+        <translation>ينادي هذه المحطة مجددًا بدءًا من الصفر في المحاولات. يرسل.</translation>
+    </message>
+    <message>
+        <source>Puts this station back in the queue.</source>
+        <translation>يعيد هذه المحطة إلى الطابور.</translation>
+    </message>
+    <message>
+        <source>Lets the program correct this value by itself.</source>
+        <translation>يدع البرنامج يصحح هذه القيمة بنفسه.</translation>
+    </message>
+    <message>
+        <source>To lower the Tune power move the Vol TX slider.</source>
+        <translation>لخفض قدرة «ضبط» حرك منزلق Vol TX.</translation>
+    </message>
+    <message>
+        <source>Opens the window with all the filters on the decoded lines.</source>
+        <translation>يفتح النافذة التي فيها كل مرشحات الأسطر المفكوكة.</translation>
+    </message>
+    <message>
+        <source>Adds a frequency to the table.</source>
+        <translation>يضيف ترددًا إلى الجدول.</translation>
+    </message>
+    <message>
+        <source>Removes the selected rows from the table.</source>
+        <translation>يزيل الصفوف المحددة من الجدول.</translation>
+    </message>
+    <message>
+        <source>Adds the suggested frequencies that are missing.</source>
+        <translation>يضيف الترددات المقترحة الناقصة.</translation>
+    </message>
+    <message>
+        <source>Replaces the table with the one of a file.</source>
+        <translation>يستبدل الجدول بجدول ملف.</translation>
+    </message>
+    <message>
+        <source>Saves the table to a file.</source>
+        <translation>يحفظ الجدول في ملف.</translation>
+    </message>
+    <message>
+        <source>Adds to the table the frequencies of a file.</source>
+        <translation>يضيف إلى الجدول ترددات ملف.</translation>
+    </message>
+    <message>
+        <source>Brings the table back to the factory frequencies.</source>
+        <translation>يعيد الجدول إلى ترددات المصنع.</translation>
+    </message>
+    <message>
+        <source>Adds a band to the station table.</source>
+        <translation>يضيف نطاقًا إلى جدول المحطة.</translation>
+    </message>
+    <message>
+        <source>Removes the selected rows.</source>
+        <translation>يزيل الصفوف المحددة.</translation>
+    </message>
+    <message>
+        <source>Removes the selected messages.</source>
+        <translation>يزيل الرسائل المحددة.</translation>
+    </message>
+    <message>
+        <source>Choose the text colour of this kind of line.</source>
+        <translation>اختر لون نص هذا النوع من الأسطر.</translation>
+    </message>
+    <message>
+        <source>Leaves the normal text colour.</source>
+        <translation>يبقي لون النص العادي.</translation>
+    </message>
+    <message>
+        <source>Choose the background colour of this kind of line.</source>
+        <translation>اختر لون خلفية هذا النوع من الأسطر.</translation>
+    </message>
+    <message>
+        <source>Removes the background colour.</source>
+        <translation>يزيل لون الخلفية.</translation>
+    </message>
+    <message>
+        <source>Brings this item back to the Default 1 colours.</source>
+        <translation>يعيد هذا العنصر إلى ألوان Default 1.</translation>
+    </message>
+    <message>
+        <source>The original colours of WSJT-X.</source>
+        <translation>ألوان WSJT-X الأصلية.</translation>
+    </message>
+    <message>
+        <source>The second set of colours of WSJT-X.</source>
+        <translation>مجموعة الألوان الثانية لـ WSJT-X.</translation>
+    </message>
+    <message>
+        <source>NBMODES colours suited to light themes.</source>
+        <translation>ألوان NBMODES مناسبة للسمات الفاتحة.</translation>
+    </message>
+    <message>
+        <source>NBMODES colours suited to dark themes.</source>
+        <translation>ألوان NBMODES مناسبة للسمات الداكنة.</translation>
+    </message>
+    <message>
+        <source>For those who confuse red and green.</source>
+        <translation>لمن يخلط بين الأحمر والأخضر.</translation>
+    </message>
+    <message>
+        <source>For those who confuse blue and yellow.</source>
+        <translation>لمن يخلط بين الأزرق والأصفر.</translation>
+    </message>
+    <message>
+        <source>Very strong colours, readable from far away.</source>
+        <translation>ألوان قوية جدًا تُقرأ من بعيد.</translation>
+    </message>
+    <message>
+        <source>Soft colours for a dim room.</source>
+        <translation>ألوان هادئة لغرفة خافتة.</translation>
+    </message>
+    <message>
+        <source>The Solarized palette.</source>
+        <translation>لوحة Solarized.</translation>
+    </message>
+    <message>
+        <source>No colours, only shades of grey.</source>
+        <translation>دون ألوان، درجات رمادية فقط.</translation>
+    </message>
+    <message>
+        <source>Goes back to the Default 1 colours. Your choices are lost.</source>
+        <translation>يعود إلى ألوان Default 1. تضيع اختياراتك.</translation>
+    </message>
+    <message>
+        <source>Goes back to the Default 2 colours. Your choices are lost.</source>
+        <translation>يعود إلى ألوان Default 2. تضيع اختياراتك.</translation>
+    </message>
+    <message>
+        <source>Menu tooltips</source>
+        <translation>تلميحات القوائم</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMenuTipTexts.cpp" line="1"/>
+        <source>Every station that received you in the last 30 minutes, with dB and distance, according to PSK Reporter. Needs the Internet.</source>
+        <translation>كل محطة استقبلتك في آخر 30 دقيقة مع dB والمسافة وفق PSK Reporter. يتطلب الإنترنت.</translation>
+    </message>
+    <message>
+        <source>Shows or hides the Multi Answer card. Multi Answer stays on or off as it is.</source>
+        <translation>يعرض أو يخفي بطاقة Multi Answer. يبقى Multi Answer مشغّلًا أو مطفأً كما هو.</translation>
+    </message>
+    <message>
+        <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
+        <translation>يستخدم سجل برنامج آخر لـ «سبق العمل معها»: يُقرأ الملف فقط ولا يُنسخ شيء.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -27731,12 +36232,767 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Profile asked with --config: %1 (not applied by --view-cfg)</source>
         <translation>الملف الشخصي المطلوب عبر --config: %1 (لا يطبّقه --view-cfg)</translation>
     </message>
+    <message>
+        <location filename="../main.cpp" line="1"/>
+        <source>Configuration paths</source>
+        <translation>مسارات التهيئة</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>(not created yet)</source>
+        <translation>(لم يُنشأ بعد)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Instance: %1</source>
+        <translation>النسخة: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Program folder: %1</source>
+        <translation>مجلد البرنامج: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Settings file (.ini): %1</source>
+        <translation>ملف الإعدادات (.ini): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Data folder (ALL.TXT, cty.dat, database): %1</source>
+        <translation>مجلد البيانات (ALL.TXT, cty.dat, قاعدة البيانات): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>ADIF log: %1</source>
+        <translation>سجل ADIF: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Verbose log: %1</source>
+        <translation>السجل المفصل: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Daily copies of the verbose log: %1</source>
+        <translation>النسخ اليومية للسجل المفصل: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Older copies of the verbose log: %1</source>
+        <translation>النسخ الأقدم للسجل المفصل: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Error reports (crashes): %1</source>
+        <translation>تقارير الأخطاء (الأعطال): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>CALL3.TXT: %1</source>
+        <translation>CALL3.TXT: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>WAV save folder: %1</source>
+        <translation>مجلد حفظ WAV: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Temporary folder (while running): %1</source>
+        <translation>المجلد المؤقت (أثناء التشغيل): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Callsign: %1</source>
+        <translation>النداء: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Locator: %1</source>
+        <translation>المربع: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>not set</source>
+        <translation>غير مضبوط</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Radio (CAT): none, no CAT control</source>
+        <translation>الراديو (CAT): لا شيء، دون تحكم CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Radio (CAT): %1</source>
+        <translation>الراديو (CAT): %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>TCI address: %1</source>
+        <translation>عنوان TCI: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>CAT serial port: %1</source>
+        <translation>منفذ CAT التسلسلي: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>CAT network address: %1</source>
+        <translation>عنوان CAT على الشبكة: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>First-run setup done: %1</source>
+        <translation>إعداد التشغيل الأول تم: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>yes</source>
+        <translation>نعم</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>no</source>
+        <translation>لا</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>Serial ports found: %1</source>
+        <translation>المنافذ التسلسلية الموجودة: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>none</source>
+        <translation>لا شيء</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmViewCfg.cpp" line="1"/>
+        <source>This instance has never been started: nothing has been created.</source>
+        <translation>لم تُشغَّل هذه النسخة قط: لم يُنشأ شيء.</translation>
+    </message>
 </context>
 <context>
     <name>NbmStationCheck</name>
     <message>
         <source>Profile in use</source>
         <translation>الملف الشخصي قيد الاستخدام</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio</source>
+        <translation>الراديو</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT serial port</source>
+        <translation>منفذ CAT التسلسلي</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT speed (baud)</source>
+        <translation>سرعة CAT (baud)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT data bits</source>
+        <translation>بتات بيانات CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT stop bits</source>
+        <translation>بتات إيقاف CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT handshake</source>
+        <translation>CAT handshake</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT force DTR</source>
+        <translation>CAT فرض DTR</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT force RTS</source>
+        <translation>CAT فرض RTS</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT network address</source>
+        <translation>عنوان CAT على الشبكة</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT USB device</source>
+        <translation>جهاز CAT USB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TCI address</source>
+        <translation>عنوان TCI</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT method</source>
+        <translation>طريقة PTT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port</source>
+        <translation>منفذ PTT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Split operation</source>
+        <translation>تشغيل Split</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TX audio source</source>
+        <translation>مصدر صوت TX</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT polling interval</source>
+        <translation>فاصل استطلاع CAT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio input</source>
+        <translation>إدخال الصوت</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio input channel</source>
+        <translation>قناة إدخال الصوت</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio output</source>
+        <translation>إخراج الصوت</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Audio output channel</source>
+        <translation>قناة إخراج الصوت</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TCI audio (RX)</source>
+        <translation>صوت TCI (RX)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>TCI audio (TX)</source>
+        <translation>صوت TCI (TX)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP server</source>
+        <translation>خادم UDP</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP server port</source>
+        <translation>منفذ خادم UDP</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP interfaces (multicast)</source>
+        <translation>واجهات UDP (multicast)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP TTL (multicast)</source>
+        <translation>UDP TTL (multicast)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Accept UDP requests</source>
+        <translation>قبول طلبات UDP</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>N1MM server</source>
+        <translation>خادم N1MM</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>N1MM server port</source>
+        <translation>منفذ خادم N1MM</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Send to N1MM</source>
+        <translation>الإرسال إلى N1MM</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>none</source>
+        <translation>لا شيء</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No radio set (CAT: None): frequency and PTT are not controlled.</source>
+        <translation>لم يُضبط راديو (CAT: None): لا يُتحكم في التردد ولا PTT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>If you want CAT control: Settings › Radio.</source>
+        <translation>إن أردت التحكم بـ CAT: الإعدادات › الراديو.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through OmniRig (%1): the COM port is opened by OmniRig.</source>
+        <translation>الراديو عبر OmniRig (%1): يفتح OmniRig منفذ COM.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Check the COM port in the OmniRig settings.</source>
+        <translation>تحقق من منفذ COM في إعدادات OmniRig.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through TCI (%1): no COM port is used.</source>
+        <translation>الراديو عبر TCI (%1): لا يُستخدم منفذ COM.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through the network (%1, %2): no COM port is used.</source>
+        <translation>الراديو عبر الشبكة (%1، %2): لا يُستخدم منفذ COM.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio through USB (%1): no COM port is used.</source>
+        <translation>الراديو عبر USB (%1): لا يُستخدم منفذ COM.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio %1: no COM port chosen for CAT.</source>
+        <translation>الراديو %1: لم يُختر منفذ COM لـ CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the serial port in Settings › Radio.</source>
+        <translation>اختر المنفذ التسلسلي في الإعدادات › الراديو.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT port %1: the list of COM ports could not be read.</source>
+        <translation>منفذ CAT %1: تعذرت قراءة قائمة منافذ COM.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT port %1 is present (radio %2).</source>
+        <translation>منفذ CAT %1 موجود (الراديو %2).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>CAT port %1 does not exist (ports present: %2).</source>
+        <translation>منفذ CAT %1 غير موجود (المنافذ الموجودة: %2).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Reconnect the USB cable and switch the radio on, or choose the right port in Settings › Radio: on another USB socket Windows may give a different number.</source>
+        <translation>أعد وصل كابل USB وشغّل الراديو، أو اختر المنفذ الصحيح في الإعدادات › الراديو: على منفذ USB آخر قد يعطي Windows رقمًا مختلفًا.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with VOX.</source>
+        <translation>PTT بـ VOX.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT via CAT but no radio is set.</source>
+        <translation>PTT عبر CAT لكن لم يُضبط راديو.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the radio in Settings › Radio, or another PTT method.</source>
+        <translation>اختر الراديو في الإعدادات › الراديو، أو طريقة PTT أخرى.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT via CAT.</source>
+        <translation>PTT عبر CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1 on the CAT port.</source>
+        <translation>PTT بـ %1 على منفذ CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port %1: the list of COM ports could not be read.</source>
+        <translation>منفذ PTT %1: تعذرت قراءة قائمة منافذ COM.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port %1 (%2) is present.</source>
+        <translation>منفذ PTT %1 (%2) موجود.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT port %1 (%2) does not exist (ports present: %3).</source>
+        <translation>منفذ PTT %1 (%2) غير موجود (المنافذ الموجودة: %3).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Reconnect the PTT interface or choose the right port in Settings › Radio.</source>
+        <translation>أعد وصل واجهة PTT أو اختر المنفذ الصحيح في الإعدادات › الراديو.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1: TCI audio (through the network).</source>
+        <translation>%1: صوت TCI (عبر الشبكة).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1: no sound card chosen.</source>
+        <translation>%1: لم تُختر بطاقة صوت.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the sound card of the radio in Settings › Audio.</source>
+        <translation>اختر بطاقة صوت الراديو في الإعدادات › الصوت.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 «%2»: the list of sound cards could not be read.</source>
+        <translation>%1 «%2»: تعذرت قراءة قائمة بطاقات الصوت.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 «%2» is present.</source>
+        <translation>%1 «%2» موجود.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 «%2» is not there.</source>
+        <translation>%1 «%2» غير موجود.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Reconnect the USB sound card (or switch the radio on), or choose it again in Settings › Audio. Present: %1.</source>
+        <translation>أعد وصل بطاقة صوت USB (أو شغّل الراديو)، أو اخترها مجددًا في الإعدادات › الصوت. الموجود: %1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>This instance is already open: the check reads its saved settings.</source>
+        <translation>هذه النسخة مفتوحة بالفعل: يقرأ الفحص إعداداتها المحفوظة.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The NBMODES instance «%1» is open and uses the same port %2.</source>
+        <translation>نسخة NBMODES «%1» مفتوحة وتستخدم المنفذ نفسه %2.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>A COM port can be opened by one program only: give each instance its own radio and port, or close one.</source>
+        <translation>لا يمكن أن يفتح منفذ COM إلا برنامج واحد: أعط كل نسخة راديوها ومنفذها، أو أغلق إحداها.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The NBMODES instance «%1» is open, with other ports.</source>
+        <translation>نسخة NBMODES «%1» مفتوحة بمنافذ أخرى.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 is open: it is the CAT link chosen for the radio.</source>
+        <translation>%1 مفتوح: هو رابط CAT المختار للراديو.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 is open: if it uses the same radio it keeps the COM port busy.</source>
+        <translation>%1 مفتوح: إن كان يستخدم الراديو نفسه فهو يشغل منفذ COM.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Close it, or give it another radio/port (nothing is closed by this check).</source>
+        <translation>أغلقه، أو أعطه راديو/منفذًا آخر (لا يغلق هذا الفحص شيئًا).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The list of running programs could not be read.</source>
+        <translation>تعذرت قراءة قائمة البرامج العاملة.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No other known radio program is open.</source>
+        <translation>لا برنامج راديو آخر معروف مفتوح.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PC clock offset measured with NTP: %1 s.</source>
+        <translation>إزاحة ساعة الحاسوب المقيسة بـ NTP: %1 s.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Synchronize the clock (Windows: Date and time › Internet time) or use a time synchronization program; FT8 wants it within half a second.</source>
+        <translation>زامن الساعة (Windows: التاريخ والوقت › وقت الإنترنت) أو استخدم برنامج مزامنة الوقت؛ يريده FT8 ضمن نصف ثانية.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Windows time synchronization is switched off (NoSync).</source>
+        <translation>مزامنة الوقت في Windows مطفأة (NoSync).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Switch on Internet time in Date and time, or use a time synchronization program.</source>
+        <translation>شغّل وقت الإنترنت في التاريخ والوقت، أو استخدم برنامج مزامنة الوقت.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Windows Time service is running.</source>
+        <translation>خدمة وقت Windows تعمل.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Windows Time service is stopped (on Windows 7 it starts by itself about once a week).</source>
+        <translation>خدمة وقت Windows متوقفة (على Windows 7 تبدأ من تلقاء نفسها نحو مرة في الأسبوع).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>For FT8 better a program that synchronizes often, or set the service «Windows Time» to automatic (services.msc).</source>
+        <translation>لـ FT8 الأفضل برنامج يزامن كثيرًا، أو اضبط الخدمة «Windows Time» على تلقائي (services.msc).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>The state of the Windows Time service could not be read.</source>
+        <translation>تعذرت قراءة حالة خدمة وقت Windows.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Last synchronization: Windows 7 does not show it without administrator rights; the clock offset is measured by NBMODES while it is open.</source>
+        <translation>آخر مزامنة: لا يعرضها Windows 7 دون صلاحيات المسؤول؛ يقيس NBMODES إزاحة الساعة ما دام مفتوحًا.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Sending to log programs by UDP is off.</source>
+        <translation>الإرسال إلى برامج السجل عبر UDP مطفأ.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>To use JTAlert, GridTracker or Log4OM: Settings › Reporting › UDP server (usually 127.0.0.1, port 2237).</source>
+        <translation>لاستخدام JTAlert أو GridTracker أو Log4OM: الإعدادات › الإبلاغ › خادم UDP (عادة 127.0.0.1، المنفذ 2237).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP port «%1» is not valid.</source>
+        <translation>منفذ UDP «%1» غير صالح.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Use a number between 1024 and 65535 (usually 2237).</source>
+        <translation>استخدم رقمًا بين 1024 و65535 (عادة 2237).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP server «%1» is not a valid address.</source>
+        <translation>خادم UDP «%1» ليس عنوانًا صالحًا.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Write an address like 127.0.0.1 (this PC) or 224.0.0.1 (multicast).</source>
+        <translation>اكتب عنوانًا مثل 127.0.0.1 (هذا الحاسوب) أو 224.0.0.1 (multicast).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP port %1 is a system port (below 1024).</source>
+        <translation>منفذ UDP %1 منفذ نظام (أقل من 1024).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Use the port of the log program, usually 2237.</source>
+        <translation>استخدم منفذ برنامج السجل، عادة 2237.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP to %1 (this PC).</source>
+        <translation>UDP إلى %1 (هذا الحاسوب).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP multicast to %1 without a network interface.</source>
+        <translation>UDP multicast إلى %1 دون واجهة شبكة.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the interfaces (at least loopback) in Settings › Reporting.</source>
+        <translation>اختر الواجهات (loopback على الأقل) في الإعدادات › الإبلاغ.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP multicast to %1: more programs can listen together.</source>
+        <translation>UDP multicast إلى %1: يمكن لعدة برامج الاستماع معًا.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP to another PC (%1).</source>
+        <translation>UDP إلى حاسوب آخر (%1).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Check that the firewall of that PC lets the port in.</source>
+        <translation>تحقق من أن الجدار الناري لذلك الحاسوب يسمح بالمنفذ.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>N1MM and the UDP server use the same address and port %1.</source>
+        <translation>يستخدم N1MM وخادم UDP العنوان والمنفذ نفسيهما %1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Give N1MM its own port (usually 2333).</source>
+        <translation>أعط N1MM منفذه الخاص (عادة 2333).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Settings not found: this instance has never been started.</source>
+        <translation>الإعدادات غير موجودة: لم تُشغَّل هذه النسخة قط.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Start NBMODES once with the same --rig-name and fill in Settings.</source>
+        <translation>شغّل NBMODES مرة بـ --rig-name نفسه واملأ الإعدادات.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No reference saved yet: it is saved when NBMODES is closed normally the first time.</source>
+        <translation>لا مرجع محفوظ بعد: يُحفظ عند إغلاق NBMODES بشكل طبيعي أول مرة.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Or press «Use the current settings as reference» when everything works.</source>
+        <translation>أو اضغط «استخدم الإعدادات الحالية كمرجع» عندما يعمل كل شيء.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>No difference from the reference of %1.</source>
+        <translation>لا فرق عن مرجع %1.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1: was «%2», now «%3» (reference of %4).</source>
+        <translation>%1: كان «%2»، صار «%3» (مرجع %4).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>empty</source>
+        <translation>فارغ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>If the station worked before, this change is the first suspect.</source>
+        <translation>إن كانت المحطة تعمل من قبل فهذا التغيير هو المشتبه به الأول.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio and ports</source>
+        <translation>الراديو والمنافذ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Sound cards</source>
+        <translation>بطاقات الصوت</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Other radio programs</source>
+        <translation>برامج الراديو الأخرى</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Clock</source>
+        <translation>الساعة</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>UDP to the log programs</source>
+        <translation>UDP إلى برامج السجل</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>What changed?</source>
+        <translation>ما الذي تغير؟</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Station check</source>
+        <translation>فحص المحطة</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Station check — %1</source>
+        <translation>فحص المحطة — %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>This check only reads: it changes no setting, opens no port, closes no program.</source>
+        <translation>هذا الفحص للقراءة فقط: لا يغير أي إعداد ولا يفتح منفذًا ولا يغلق برنامجًا.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Check again</source>
+        <translation>إعادة الفحص</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Use the current settings as reference</source>
+        <translation>استخدم الإعدادات الحالية كمرجع</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Saves radio, ports, audio and UDP settings (never passwords) as the reference for «What changed?»</source>
+        <translation>يحفظ إعدادات الراديو والمنافذ والصوت وUDP (دون كلمات مرور أبدًا) مرجعًا لـ «ما الذي تغير؟»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Copy the report</source>
+        <translation>نسخ التقرير</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>%1 green, %2 yellow, %3 red.</source>
+        <translation>%1 أخضر، %2 أصفر، %3 أحمر.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Radio %1: the kind of connection (COM port or network) cannot be told from here.</source>
+        <translation>الراديو %1: لا يمكن معرفة نوع الاتصال (منفذ COM أو شبكة) من هنا.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Open the check from the program (Help menu) for the full check of the radio.</source>
+        <translation>افتح الفحص من البرنامج (قائمة مساعدة) للفحص الكامل للراديو.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1 through the radio program.</source>
+        <translation>PTT بـ %1 عبر برنامج الراديو.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1: the port cannot be told from here.</source>
+        <translation>PTT بـ %1: لا يمكن معرفة المنفذ من هنا.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>PTT with %1 but there is no COM port for it.</source>
+        <translation>PTT بـ %1 لكن لا منفذ COM له.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Choose the PTT port in Settings › Radio, or another PTT method.</source>
+        <translation>اختر منفذ PTT في الإعدادات › الراديو، أو طريقة PTT أخرى.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
+        <source>Transmitting: the check waits for the end of the transmission. Press «Check again» then.</source>
+        <translation>جارٍ الإرسال: ينتظر الفحص نهاية الإرسال. اضغط «إعادة الفحص» حينئذ.</translation>
     </message>
 </context>
 <context>
@@ -27764,6 +37020,14 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>%1 has no AP switch.</source>
         <translation>%1 ليس فيه مفتاح AP.</translation>
+    </message>
+    <message>
+        <source>No effect in %1: it works in %2.</source>
+        <translation>لا أثر في %1: يعمل في %2.</translation>
+    </message>
+    <message>
+        <source>No effect in %1.</source>
+        <translation>لا أثر في %1.</translation>
     </message>
 </context>
 <context>
@@ -27816,6 +37080,1018 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Q65 only, every period: about 1 s more when nothing is decoded (3 s on a slow PC)</source>
         <translation>Q65 فقط، في كل فترة: نحو ثانية واحدة إضافية عندما لا يُفك أي شيء (3 ثوانٍ على حاسوب بطيء)</translation>
     </message>
+    <message>
+        <source>light</source>
+        <translation>خفيف</translation>
+    </message>
+    <message>
+        <source>medium</source>
+        <translation>متوسط</translation>
+    </message>
+    <message>
+        <source>heavy</source>
+        <translation>ثقيل</translation>
+    </message>
+    <message>
+        <source>very heavy</source>
+        <translation>ثقيل جدًا</translation>
+    </message>
+    <message>
+        <source>fine</source>
+        <translation>جيد</translation>
+    </message>
+    <message>
+        <source>with care</source>
+        <translation>بحذر</translation>
+    </message>
+    <message>
+        <source>not recommended</source>
+        <translation>غير موصى به</translation>
+    </message>
+    <message>
+        <source>All the options that weigh on the CPU and on the memory (RAM), in one place. Each box is the same as the one in its usual place: what you change here goes there when you press OK. Load = average share of ONE core of an old PC (a core of an old PC is worth about a third of a core of a modern i7) and MB of RAM, added when the option is on.</source>
+        <translation>كل الخيارات التي تثقل CPU والذاكرة (RAM) في مكان واحد. كل خانة هي نفسها في مكانها المعتاد: ما تغيره هنا يذهب هناك عند ضغط OK. الحمل = متوسط حصة نواة واحدة لحاسوب قديم (نواة حاسوب قديم تساوي نحو ثلث نواة i7 حديث) وMB من RAM، تُضاف عند تشغيل الخيار.</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Measured now, every 3 seconds while this tab is open: NBMODES and its decoders together, the same numbers as Help › Resources (RAM and CPU).&lt;/p&gt;&lt;p&gt;RAM in use = physical memory; committed = memory reserved by the program (also what Windows keeps on disk).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;مقيس الآن، كل 3 ثوانٍ ما دام هذا التبويب مفتوحًا: NBMODES ومفككاته معًا، الأرقام نفسها في مساعدة › الموارد (RAM وCPU).&lt;/p&gt;&lt;p&gt;RAM المستخدمة = الذاكرة الفعلية؛ committed = الذاكرة التي حجزها البرنامج (أيضًا ما يبقيه Windows على القرص).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs…</source>
+        <translation>ملف خفيف للحواسيب القديمة…</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Turns off the heavy options that are not needed to make QSOs (after a confirmation that lists them). The choices go to their usual places when you press OK; Cancel leaves everything as it was.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;يطفئ الخيارات الثقيلة غير اللازمة لإجراء QSO (بعد تأكيد يعدّدها). تذهب الاختيارات إلى أماكنها المعتادة عند ضغط OK؛ «إلغاء» يترك كل شيء كما كان.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Option</source>
+        <translation>الخيار</translation>
+    </message>
+    <message>
+        <source>Load</source>
+        <translation>الحمل</translation>
+    </message>
+    <message>
+        <source>light: under 3% of an old core and under 20 MB; medium: 3-15% or 20-60 MB; heavy: 15-40% or 60-150 MB; very heavy: over 40%, over 150 MB, or one more decoder process at every period</source>
+        <translation>خفيف: أقل من 3% من نواة قديمة وأقل من 20 MB؛ متوسط: 3-15% أو 20-60 MB؛ ثقيل: 15-40% أو 60-150 MB؛ ثقيل جدًا: أكثر من 40% أو أكثر من 150 MB أو عملية مفكك إضافية في كل فترة</translation>
+    </message>
+    <message>
+        <source>CPU %</source>
+        <translation>CPU %</translation>
+    </message>
+    <message>
+        <source>Average percentage of ONE core of an old PC, added when the option is on</source>
+        <translation>متوسط نسبة نواة واحدة من حاسوب قديم، تُضاف عند تشغيل الخيار</translation>
+    </message>
+    <message>
+        <source>MB</source>
+        <translation>MB</translation>
+    </message>
+    <message>
+        <source>MB of RAM added when the option is on</source>
+        <translation>MB من RAM تُضاف عند تشغيل الخيار</translation>
+    </message>
+    <message>
+        <source>Old PC</source>
+        <translation>حاسوب قديم</translation>
+    </message>
+    <message>
+        <source>Judgement for an old PC: 2 cores, 4 GB of RAM, Windows 7</source>
+        <translation>الحكم لحاسوب قديم: نواتان، 4 GB من RAM، Windows 7</translation>
+    </message>
+    <message>
+        <source>This PC</source>
+        <translation>هذا الحاسوب</translation>
+    </message>
+    <message>
+        <source>Judgement for the PC NBMODES is running on now</source>
+        <translation>الحكم للحاسوب الذي يعمل عليه NBMODES الآن</translation>
+    </message>
+    <message>
+        <source>Usual place: %1</source>
+        <translation>المكان المعتاد: %1</translation>
+    </message>
+    <message>
+        <source>When it weighs: %1</source>
+        <translation>متى يثقل: %1</translation>
+    </message>
+    <message>
+        <source>Numbers measured (studies 390-490, on an i7, brought to an old core).</source>
+        <translation>أرقام مقيسة (الدراسات 390-490، على i7، محوّلة إلى نواة قديمة).</translation>
+    </message>
+    <message>
+        <source>Numbers estimated from the code.</source>
+        <translation>أرقام مقدّرة من الشيفرة.</translation>
+    </message>
+    <message>
+        <source>This PC: %1 cores, %2 GB of RAM: %3.</source>
+        <translation>هذا الحاسوب: %1 نواة، %2 GB من RAM: %3.</translation>
+    </message>
+    <message>
+        <source>an old or small PC, keep the heavy options off</source>
+        <translation>حاسوب قديم أو صغير، أبقِ الخيارات الثقيلة مطفأة</translation>
+    </message>
+    <message>
+        <source>strong enough for most options</source>
+        <translation>قوي بما يكفي لمعظم الخيارات</translation>
+    </message>
+    <message>
+        <source>This PC: not known.</source>
+        <translation>هذا الحاسوب: غير معروف.</translation>
+    </message>
+    <message>
+        <source>Estimate with these choices on an old PC with 2 cores: about %1% of the whole PC (%2% of one core) and %3 MB of RAM, in FT8 while decoding.</source>
+        <translation>تقدير بهذه الاختيارات على حاسوب قديم بنواتين: نحو %1% من الحاسوب كله (%2% من نواة) و%3 MB من RAM، في FT8 أثناء فك الترميز.</translation>
+    </message>
+    <message>
+        <source>Too much: the decodes will arrive late. Use the light profile.</source>
+        <translation>كثير جدًا: ستصل فكوك الترميز متأخرة. استخدم الملف الخفيف.</translation>
+    </message>
+    <message>
+        <source>High: turn off some heavy option.</source>
+        <translation>مرتفع: أطفئ بعض الخيارات الثقيلة.</translation>
+    </message>
+    <message>
+        <source>Options not counted (state not known): %1.</source>
+        <translation>خيارات غير محتسبة (الحالة غير معروفة): %1.</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): not available yet.</source>
+        <translation>المقيس الآن (كما في مساعدة › الموارد): غير متاح بعد.</translation>
+    </message>
+    <message>
+        <source>Measured now (as in Help › Resources): RAM in use %1 MB (%2% of the PC), committed %3 MB, CPU %4.</source>
+        <translation>المقيس الآن (كما في مساعدة › الموارد): RAM المستخدمة %1 MB (%2% من الحاسوب)، committed %3 MB، CPU %4.</translation>
+    </message>
+    <message>
+        <source>%1% of the PC</source>
+        <translation>%1% من الحاسوب</translation>
+    </message>
+    <message>
+        <source>The light profile is already in use: no heavy option to turn off.</source>
+        <translation>الملف الخفيف مستخدم بالفعل: لا خيار ثقيل لإطفائه.</translation>
+    </message>
+    <message>
+        <source>%1: %2</source>
+        <translation>%1: %2</translation>
+    </message>
+    <message>
+        <source>Light profile for old PCs</source>
+        <translation>ملف خفيف للحواسيب القديمة</translation>
+    </message>
+    <message>
+        <source>These options will change:
+
+• %1
+
+The change is saved when you press OK in the Settings; Cancel leaves everything as it was.</source>
+        <translation>ستتغير هذه الخيارات:
+
+• %1
+
+يُحفظ التغيير عند ضغط OK في الإعدادات؛ «إلغاء» يترك كل شيء كما كان.</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>تنظيف الإشارة</translation>
+    </message>
+    <message>
+        <source>Decoder</source>
+        <translation>المفكك</translation>
+    </message>
+    <message>
+        <source>Extra decoders and late phase</source>
+        <translation>مفككات إضافية والمرحلة المتأخرة</translation>
+    </message>
+    <message>
+        <source>Receivers and servers</source>
+        <translation>المستقبلات والخوادم</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>العرض</translation>
+    </message>
+    <message>
+        <source>Network, log and files</source>
+        <translation>الشبكة والسجل والملفات</translation>
+    </message>
+    <message>
+        <source>Noise blanker NB2</source>
+        <translation>مزيل الضوضاء NB2</translation>
+    </message>
+    <message>
+        <source>Signal row › NB2; ☰ › Decoding › Signal cleaning</source>
+        <translation>صف الإشارة › NB2؛ ☰ › فك الترميز › تنظيف الإشارة</translation>
+    </message>
+    <message>
+        <source>every period, but only when the audio has impulses; in FT4 and Q65 a second full decode</source>
+        <translation>كل فترة، لكن فقط عندما يحتوي الصوت على نبضات؛ في FT4 وQ65 فك ترميز كامل ثانٍ</translation>
+    </message>
+    <message>
+        <source>Turn it on only with real impulse noise. In Q65 on a 2-core PC it can double the decoder work.</source>
+        <translation>شغّله فقط مع ضوضاء نبضية حقيقية. في Q65 على حاسوب بنواتين قد يضاعف عمل المفكك.</translation>
+    </message>
+    <message>
+        <source>FT8 AGC compensation (AGCc)</source>
+        <translation>تعويض AGC لـ FT8 (AGCc)</translation>
+    </message>
+    <message>
+        <source>Signal row › AGCc</source>
+        <translation>صف الإشارة › AGCc</translation>
+    </message>
+    <message>
+        <source>FT8 only, final decode, only when the level changes by 2 dB or more</source>
+        <translation>FT8 فقط، فك الترميز النهائي، عندما يتغير المستوى بـ 2 dB أو أكثر فقط</translation>
+    </message>
+    <message>
+        <source>ZAP carriers (MSK144)</source>
+        <translation>حاملات ZAP (MSK144)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Signal cleaning</source>
+        <translation>☰ › فك الترميز › تنظيف الإشارة</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every audio block</source>
+        <translation>MSK144 فقط، عند كل كتلة صوت</translation>
+    </message>
+    <message>
+        <source>NB2 that spares the pings (MSK144)</source>
+        <translation>NB2 يُبقي على الـ ping (MSK144)</translation>
+    </message>
+    <message>
+        <source>Hide fixed carriers (learned mask)</source>
+        <translation>إخفاء الحاملات الثابتة (قناع متعلَّم)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Waterfall and spectrum drawing</source>
+        <translation>☰ › عرض › المظهر › رسم الشلال والطيف</translation>
+    </message>
+    <message>
+        <source>at every waterfall line</source>
+        <translation>عند كل سطر من الشلال</translation>
+    </message>
+    <message>
+        <source>NB-smart on the SDR I/Q</source>
+        <translation>NB-smart على I/Q لـ SDR</translation>
+    </message>
+    <message>
+        <source>☰ › File › SDR receive source…</source>
+        <translation>☰ › ملف › مصدر استقبال SDR…</translation>
+    </message>
+    <message>
+        <source>always while the SDR receives; more at high sample rates</source>
+        <translation>دائمًا ما دام SDR يستقبل؛ أكثر عند معدلات العينات العالية</translation>
+    </message>
+    <message>
+        <source>Sensitive engine (experimental)</source>
+        <translation>المحرك الحساس (تجريبي)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding</source>
+        <translation>☰ › فك الترميز</translation>
+    </message>
+    <message>
+        <source>FT4; it pauses by itself when the PC is at its limit</source>
+        <translation>FT4؛ يتوقف من تلقاء نفسه عندما يبلغ الحاسوب حده</translation>
+    </message>
+    <message>
+        <source>FT4: about 45% more.</source>
+        <translation>FT4: نحو 45% أكثر.</translation>
+    </message>
+    <message>
+        <source>JTDX rc9 front end (experimental)</source>
+        <translation>واجهة JTDX rc9 الأمامية (تجريبي)</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; it pauses by itself when the PC is at its limit</source>
+        <translation>كل فك ترميز FT8 متعدد الخيوط؛ يتوقف من تلقاء نفسه عندما يبلغ الحاسوب حده</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>عمق فك الترميز</translation>
+    </message>
+    <message>
+        <source>Signal row › Depth; ☰ › Decoding</source>
+        <translation>صف الإشارة › العمق؛ ☰ › فك الترميز</translation>
+    </message>
+    <message>
+        <source>every decode: in FT8 multithread almost nothing, more in FT4, Q65, JT65 and MSK144</source>
+        <translation>كل فك ترميز: في FT8 متعدد الخيوط شبه لا شيء، أكثر في FT4 وQ65 وJT65 وMSK144</translation>
+    </message>
+    <message>
+        <source>Fast</source>
+        <translation>سريع</translation>
+    </message>
+    <message>
+        <source>Normal</source>
+        <translation>عادي</translation>
+    </message>
+    <message>
+        <source>Deep</source>
+        <translation>عميق</translation>
+    </message>
+    <message>
+        <source>In FT8 leave Deep: there it costs almost nothing.</source>
+        <translation>في FT8 اتركه «عميق»: هناك لا يكلف شيئًا تقريبًا.</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles</source>
+        <translation>دورات فك ترميز FT8</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles</source>
+        <translation>☰ › فك الترميز › المعلمات › دورات فك الترميز</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode (1, 2, 3 cycles = 3, 6, 9 passes); the load regulator removes one when the PC is late</source>
+        <translation>كل فك ترميز FT8 متعدد الخيوط (1 و2 و3 دورات = 3 و6 و9 مرورات)؛ منظم الحمل يزيل واحدة عندما يتأخر الحاسوب</translation>
+    </message>
+    <message>
+        <source>1 cycle</source>
+        <translation>دورة واحدة</translation>
+    </message>
+    <message>
+        <source>2 cycles</source>
+        <translation>دورتان</translation>
+    </message>
+    <message>
+        <source>3 cycles</source>
+        <translation>3 دورات</translation>
+    </message>
+    <message>
+        <source>FT8 decoding cycles when only listening</source>
+        <translation>دورات فك ترميز FT8 عند الاستماع فقط</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoding cycles › When only listening (TX off)</source>
+        <translation>☰ › فك الترميز › المعلمات › دورات فك الترميز › عند الاستماع فقط (TX مطفأ)</translation>
+    </message>
+    <message>
+        <source>only with the TX off: it replaces the row above</source>
+        <translation>فقط مع TX مطفأ: يحل محل الصف أعلاه</translation>
+    </message>
+    <message>
+        <source>Same as above</source>
+        <translation>كالأعلى</translation>
+    </message>
+    <message>
+        <source>FT8 decoder sensitivity</source>
+        <translation>حساسية مفكك FT8</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder sensitivity</source>
+        <translation>☰ › فك الترميز › المعلمات › حساسية المفكك</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode; the load regulator lowers it first</source>
+        <translation>كل فك ترميز FT8 متعدد الخيوط؛ منظم الحمل يخفضها أولًا</translation>
+    </message>
+    <message>
+        <source>Minimum</source>
+        <translation>الأدنى</translation>
+    </message>
+    <message>
+        <source>Low thresholds</source>
+        <translation>عتبات منخفضة</translation>
+    </message>
+    <message>
+        <source>Low thresholds + subpass</source>
+        <translation>عتبات منخفضة + مرور فرعي</translation>
+    </message>
+    <message>
+        <source>FT8 decoder start</source>
+        <translation>بدء مفكك FT8</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters › Decoder start</source>
+        <translation>☰ › فك الترميز › المعلمات › بدء المفكك</translation>
+    </message>
+    <message>
+        <source>every FT8 period: 2-Stage and 3-Stage add one or two early decodes</source>
+        <translation>كل فترة FT8: 2-Stage و3-Stage يضيفان فك ترميز مبكرًا واحدًا أو اثنين</translation>
+    </message>
+    <message>
+        <source>2-Stage</source>
+        <translation>2-Stage</translation>
+    </message>
+    <message>
+        <source>3-Stage</source>
+        <translation>3-Stage</translation>
+    </message>
+    <message>
+        <source>Early</source>
+        <translation>مبكر</translation>
+    </message>
+    <message>
+        <source>Late</source>
+        <translation>متأخر</translation>
+    </message>
+    <message>
+        <source>FT8 candidate thinning</source>
+        <translation>تقليل مرشحي FT8</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power › FT8 candidate thinning</source>
+        <translation>☰ › فك الترميز › قدرة الحاسوب › تقليل مرشحي FT8</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode</source>
+        <translation>كل فك ترميز FT8 متعدد الخيوط</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>تلقائي</translation>
+    </message>
+    <message>
+        <source>Off: all candidates</source>
+        <translation>إيقاف: كل المرشحين</translation>
+    </message>
+    <message>
+        <source>On 40 test periods: 40% = 13% less time for 0.2% fewer decodes.</source>
+        <translation>على 40 فترة اختبار: 40% = وقت أقل بـ 13% مقابل 0.2% فكوك أقل.</translation>
+    </message>
+    <message>
+        <source>Adapt the decoder to the PC</source>
+        <translation>تكييف المفكك مع الحاسوب</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › PC power</source>
+        <translation>☰ › فك الترميز › قدرة الحاسوب</translation>
+    </message>
+    <message>
+        <source>always: when the PC is late it removes candidates, sensitivity and cycles, and decodes up to 3000 Hz</source>
+        <translation>دائمًا: عندما يتأخر الحاسوب يزيل المرشحين والحساسية والدورات ويفك حتى 3000 Hz</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>تشغيل</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>إيقاف</translation>
+    </message>
+    <message>
+        <source>Keep it on: on a slow PC it is the one that lightens the work.</source>
+        <translation>أبقه مشغّلًا: على حاسوب بطيء هو الذي يخفف العمل.</translation>
+    </message>
+    <message>
+        <source>AP history</source>
+        <translation>سجل AP</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › AP and averaging</source>
+        <translation>☰ › فك الترميز › AP والمتوسط</translation>
+    </message>
+    <message>
+        <source>Useful and cheap: fine also on an old PC.</source>
+        <translation>مفيد ورخيص: جيد حتى على حاسوب قديم.</translation>
+    </message>
+    <message>
+        <source>for every weak AP line; a few requests to PSK Reporter</source>
+        <translation>لكل سطر AP ضعيف؛ بضعة طلبات إلى PSK Reporter</translation>
+    </message>
+    <message>
+        <source>Enable AP (FT8)</source>
+        <translation>تفعيل AP (FT8)</translation>
+    </message>
+    <message>
+        <source>every FT8 decode</source>
+        <translation>كل فك ترميز FT8</translation>
+    </message>
+    <message>
+        <source>Wideband DX Call search</source>
+        <translation>بحث DX Call عريض</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Parameters</source>
+        <translation>☰ › فك الترميز › المعلمات</translation>
+    </message>
+    <message>
+        <source>every FT8 multithread decode with a DX call written</source>
+        <translation>كل فك ترميز FT8 متعدد الخيوط مع نداء DX مكتوب</translation>
+    </message>
+    <message>
+        <source>Drift recovery (from 144 MHz)</source>
+        <translation>استعادة الانجراف (من 144 MHz)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Drift recovery</source>
+        <translation>☰ › فك الترميز › استعادة الانجراف</translation>
+    </message>
+    <message>
+        <source>FT8 from 144 MHz up, only in the periods when the DX is not decoded</source>
+        <translation>FT8 من 144 MHz فأعلى، فقط في الفترات التي لا يُفك فيها DX</translation>
+    </message>
+    <message>
+        <source>Recognize SuperFox in normal FT8</source>
+        <translation>التعرف على SuperFox في FT8 العادي</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Mode</source>
+        <translation>☰ › فك الترميز › النمط</translation>
+    </message>
+    <message>
+        <source>one more SuperFox decode every 30 s</source>
+        <translation>فك ترميز SuperFox إضافي كل 30 s</translation>
+    </message>
+    <message>
+        <source>Already off by default on PCs with fewer than 4 threads.</source>
+        <translation>مطفأ افتراضيًا بالفعل على الحواسيب بأقل من 4 خيوط.</translation>
+    </message>
+    <message>
+        <source>Averaging (Q65, JT65)</source>
+        <translation>المتوسط (Q65, JT65)</translation>
+    </message>
+    <message>
+        <source>Q65 and JT65 only, every period</source>
+        <translation>Q65 وJT65 فقط، كل فترة</translation>
+    </message>
+    <message>
+        <source>Q65 multiple FTOL (narrow windows)</source>
+        <translation>Q65 FTOL متعدد (نوافذ ضيقة)</translation>
+    </message>
+    <message>
+        <source>Q65 only, every period: it stops after 1-3 s when you may transmit, after 4-12 s when only listening</source>
+        <translation>Q65 فقط، كل فترة: يتوقف بعد 1-3 s عندما يمكنك الإرسال، وبعد 4-12 s عند الاستماع فقط</translation>
+    </message>
+    <message>
+        <source>On a slow PC the last windows are skipped: they never delay your answer.</source>
+        <translation>على حاسوب بطيء تُتخطى النوافذ الأخيرة: لا تؤخر ردك أبدًا.</translation>
+    </message>
+    <message>
+        <source>Late phase (3rd decode)</source>
+        <translation>المرحلة المتأخرة (فك الترميز الثالث)</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › FT8/FT4 late phase</source>
+        <translation>☰ › فك الترميز › المرحلة المتأخرة لـ FT8/FT4</translation>
+    </message>
+    <message>
+        <source>every FT8/FT4 period after the final decode; it skips by itself when the final decode is late</source>
+        <translation>كل فترة FT8/FT4 بعد فك الترميز النهائي؛ يتخطى من تلقاء نفسه عندما يتأخر النهائي</translation>
+    </message>
+    <message>
+        <source>Less than 1% more lines on a busy band (6 hours of the operator's log).</source>
+        <translation>أسطر أكثر بأقل من 1% على نطاق مزدحم (6 ساعات من سجل المشغّل).</translation>
+    </message>
+    <message>
+        <source>Late phase: MSHV engine</source>
+        <translation>المرحلة المتأخرة: محرك MSHV</translation>
+    </message>
+    <message>
+        <source>Settings › Advanced</source>
+        <translation>الإعدادات › متقدم</translation>
+    </message>
+    <message>
+        <source>every period, only with the late phase on</source>
+        <translation>كل فترة، فقط مع تشغيل المرحلة المتأخرة</translation>
+    </message>
+    <message>
+        <source>Turned off, the engine already loaded stays in memory until the restart.</source>
+        <translation>إن أُطفئ يبقى المحرك المحمّل في الذاكرة حتى إعادة التشغيل.</translation>
+    </message>
+    <message>
+        <source>JTDX in parallel (comparison)</source>
+        <translation>JTDX بالتوازي (مقارنة)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Tests and comparisons</source>
+        <translation>☰ › الأدوات › الاختبارات والمقارنات</translation>
+    </message>
+    <message>
+        <source>always while JTDX is open: a whole program that decodes every period</source>
+        <translation>دائمًا ما دام JTDX مفتوحًا: برنامج كامل يفك كل فترة</translation>
+    </message>
+    <message>
+        <source>Only for tests.</source>
+        <translation>للاختبارات فقط.</translation>
+    </message>
+    <message>
+        <source>MSHV in parallel (comparison)</source>
+        <translation>MSHV بالتوازي (مقارنة)</translation>
+    </message>
+    <message>
+        <source>always while MSHV is open: a whole program that decodes every period</source>
+        <translation>دائمًا ما دام MSHV مفتوحًا: برنامج كامل يفك كل فترة</translation>
+    </message>
+    <message>
+        <source>MSK144 decoders</source>
+        <translation>مفككات MSK144</translation>
+    </message>
+    <message>
+        <source>☰ › Decoding › Meteor scatter › MSK144 decoders</source>
+        <translation>☰ › فك الترميز › Meteor scatter › مفككات MSK144</translation>
+    </message>
+    <message>
+        <source>MSK144 only, at every ping; much more with dense pings</source>
+        <translation>MSK144 فقط، عند كل ping؛ أكثر بكثير مع pings كثيفة</translation>
+    </message>
+    <message>
+        <source>Automatic (WSJT-X + MSHV)</source>
+        <translation>تلقائي (WSJT-X + MSHV)</translation>
+    </message>
+    <message>
+        <source>WSJT-X + MSHV</source>
+        <translation>WSJT-X + MSHV</translation>
+    </message>
+    <message>
+        <source>WSJT-X only</source>
+        <translation>WSJT-X فقط</translation>
+    </message>
+    <message>
+        <source>MSHV only</source>
+        <translation>MSHV فقط</translation>
+    </message>
+    <message>
+        <source>MSHV only is the lightest, but then WSJT-X no longer decodes each ping in real time.</source>
+        <translation>«MSHV فقط» هو الأخف، لكن WSJT-X لن يفك كل ping في الوقت الفعلي.</translation>
+    </message>
+    <message>
+        <source>Sum frames within a ping (MSK144)</source>
+        <translation>جمع الإطارات داخل ping (MSK144)</translation>
+    </message>
+    <message>
+        <source>MSK144 only, on the pings</source>
+        <translation>MSK144 فقط، على الـ pings</translation>
+    </message>
+    <message>
+        <source>Keep it on: off, the weak pings are lost.</source>
+        <translation>أبقه مشغّلًا: عند إطفائه تضيع الـ pings الضعيفة.</translation>
+    </message>
+    <message>
+        <source>MS display: Auto (neural network)</source>
+        <translation>عرض MS: تلقائي (شبكة عصبية)</translation>
+    </message>
+    <message>
+        <source>MS display › Auto</source>
+        <translation>عرض MS › تلقائي</translation>
+    </message>
+    <message>
+        <source>end of every MS period: up to 4 zones decoded like a click</source>
+        <translation>نهاية كل فترة MS: حتى 4 مناطق تُفك كأنها نقرة</translation>
+    </message>
+    <message>
+        <source>MS display: Real time</source>
+        <translation>عرض MS: الوقت الفعلي</translation>
+    </message>
+    <message>
+        <source>MS display › Real time</source>
+        <translation>عرض MS › الوقت الفعلي</translation>
+    </message>
+    <message>
+        <source>MSK144 with pings: up to 12 pings per period, 2 tries each</source>
+        <translation>MSK144 مع pings: حتى 12 ping لكل فترة، محاولتان لكل منها</translation>
+    </message>
+    <message>
+        <source>The decode at the end of the period and the one with the click stay.</source>
+        <translation>يبقى فك الترميز في نهاية الفترة وفك الترميز بالنقر.</translation>
+    </message>
+    <message>
+        <source>MS display: also MSK144</source>
+        <translation>عرض MS: أيضًا MSK144</translation>
+    </message>
+    <message>
+        <source>MS display › Also MSK144 (FSK441, JTMS, ISCAT)</source>
+        <translation>عرض MS › أيضًا MSK144 (FSK441, JTMS, ISCAT)</translation>
+    </message>
+    <message>
+        <source>at every audio block, in FSK441, JTMS and ISCAT with the MS display</source>
+        <translation>عند كل كتلة صوت، في FSK441 وJTMS وISCAT مع عرض MS</translation>
+    </message>
+    <message>
+        <source>Alone it takes more than one old core.</source>
+        <translation>وحده يأخذ أكثر من نواة قديمة.</translation>
+    </message>
+    <message>
+        <source>FSK441: 2nd decoder (N)</source>
+        <translation>FSK441: المفكك الثاني (N)</translation>
+    </message>
+    <message>
+        <source>Settings › Advanced; ☰ › Decoding › Meteor scatter</source>
+        <translation>الإعدادات › متقدم؛ ☰ › فك الترميز › Meteor scatter</translation>
+    </message>
+    <message>
+        <source>FSK441 only, every period</source>
+        <translation>FSK441 فقط، كل فترة</translation>
+    </message>
+    <message>
+        <source>Dual listening SDR + radio</source>
+        <translation>الاستماع المزدوج SDR + الراديو</translation>
+    </message>
+    <message>
+        <source>always with the SDR on: a second channel decoded every period</source>
+        <translation>دائمًا مع تشغيل SDR: قناة ثانية تُفك كل فترة</translation>
+    </message>
+    <message>
+        <source>SDR second channel</source>
+        <translation>قناة SDR الثانية</translation>
+    </message>
+    <message>
+        <source>every period of the second channel</source>
+        <translation>كل فترة للقناة الثانية</translation>
+    </message>
+    <message>
+        <source>Lighter in FSK441, heavier in MSK144.</source>
+        <translation>أخف في FSK441، أثقل في MSK144.</translation>
+    </message>
+    <message>
+        <source>HF wide listening (SDR)</source>
+        <translation>الاستماع العريض لـ HF (SDR)</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › HF wide listening</source>
+        <translation>☰ › الأدوات › الاستماع العريض لـ HF</translation>
+    </message>
+    <message>
+        <source>every period of every channel; with «Fill» up to a whole old core</source>
+        <translation>كل فترة لكل قناة؛ مع «ملء» حتى نواة قديمة كاملة</translation>
+    </message>
+    <message>
+        <source>On an old PC at most 2-4 FT8 channels; every extra mode on a channel (FT4, FT2) costs about as much again.</source>
+        <translation>على حاسوب قديم قناتان إلى 4 قنوات FT8 على الأكثر؛ كل نمط إضافي على قناة (FT4, FT2) يكلف تقريبًا مثل ذلك مجددًا.</translation>
+    </message>
+    <message>
+        <source>I/Q output for QMAP/MAP65</source>
+        <translation>خرج I/Q لـ QMAP/MAP65</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › MAP65 / QMAP from the SDR…</source>
+        <translation>☰ › الأدوات › MAP65 / QMAP من SDR…</translation>
+    </message>
+    <message>
+        <source>while MAP65 or QMAP is open</source>
+        <translation>ما دام MAP65 أو QMAP مفتوحًا</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs</source>
+        <translation>خادم TCI للبرامج الأخرى</translation>
+    </message>
+    <message>
+        <source>☰ › Tools › Servers for other programs</source>
+        <translation>☰ › الأدوات › خوادم للبرامج الأخرى</translation>
+    </message>
+    <message>
+        <source>only while a program is connected</source>
+        <translation>فقط عندما يكون برنامج متصلًا</translation>
+    </message>
+    <message>
+        <source>rigctld server for other programs</source>
+        <translation>خادم rigctld للبرامج الأخرى</translation>
+    </message>
+    <message>
+        <source>only when another program asks</source>
+        <translation>فقط عندما يطلب برنامج آخر</translation>
+    </message>
+    <message>
+        <source>Waterfall and spectrum drawing</source>
+        <translation>رسم الشلال والطيف</translation>
+    </message>
+    <message>
+        <source>always; with the GPU the video driver takes 30-75 MB</source>
+        <translation>دائمًا؛ مع GPU يأخذ برنامج تشغيل الفيديو 30-75 MB</translation>
+    </message>
+    <message>
+        <source>Automatic (GPU if suitable)</source>
+        <translation>تلقائي (GPU إن كان مناسبًا)</translation>
+    </message>
+    <message>
+        <source>Always with the GPU</source>
+        <translation>دائمًا بـ GPU</translation>
+    </message>
+    <message>
+        <source>Always with the CPU</source>
+        <translation>دائمًا بـ CPU</translation>
+    </message>
+    <message>
+        <source>Below 6 GB of RAM Automatic already draws with the CPU.</source>
+        <translation>دون 6 GB من RAM «تلقائي» يرسم بـ CPU بالفعل.</translation>
+    </message>
+    <message>
+        <source>Text drawing</source>
+        <translation>رسم النص</translation>
+    </message>
+    <message>
+        <source>☰ › View › Text with FreeType</source>
+        <translation>☰ › عرض › النص بـ FreeType</translation>
+    </message>
+    <message>
+        <source>always, at every text drawn; the change takes effect at the next start</source>
+        <translation>دائمًا، عند كل نص يُرسم؛ يسري التغيير عند التشغيل التالي</translation>
+    </message>
+    <message>
+        <source>FreeType</source>
+        <translation>FreeType</translation>
+    </message>
+    <message>
+        <source>Windows GDI</source>
+        <translation>Windows GDI</translation>
+    </message>
+    <message>
+        <source>Window view</source>
+        <translation>عرض النافذة</translation>
+    </message>
+    <message>
+        <source>☰ › View › Main window arrangement</source>
+        <translation>☰ › عرض › ترتيب النافذة الرئيسية</translation>
+    </message>
+    <message>
+        <source>always, while the decodes arrive</source>
+        <translation>دائمًا أثناء وصول فكوك الترميز</translation>
+    </message>
+    <message>
+        <source>Compact</source>
+        <translation>مدمج</translation>
+    </message>
+    <message>
+        <source>MSHV</source>
+        <translation>MSHV</translation>
+    </message>
+    <message>
+        <source>JTDX</source>
+        <translation>JTDX</translation>
+    </message>
+    <message>
+        <source>1024 view (essential FT8)</source>
+        <translation>عرض 1024 (FT8 الأساسي)</translation>
+    </message>
+    <message>
+        <source>Stations calling me under the TX box</source>
+        <translation>المحطات التي تناديني تحت خانة TX</translation>
+    </message>
+    <message>
+        <source>☰ › View</source>
+        <translation>☰ › عرض</translation>
+    </message>
+    <message>
+        <source>always, 4 times a second</source>
+        <translation>دائمًا، 4 مرات في الثانية</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter</source>
+        <translation>Aircraft scatter</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Aircraft scatter</source>
+        <translation>☰ › الملحقات › Aircraft scatter</translation>
+    </message>
+    <message>
+        <source>every 30 s, only from 144 MHz up and not on QO-100</source>
+        <translation>كل 30 s، من 144 MHz فأعلى فقط وليس على QO-100</translation>
+    </message>
+    <message>
+        <source>Update CALL3.TXT and LoTW every day</source>
+        <translation>تحديث CALL3.TXT وLoTW كل يوم</translation>
+    </message>
+    <message>
+        <source>☰ › File › Lists and databases</source>
+        <translation>☰ › ملف › القوائم وقواعد البيانات</translation>
+    </message>
+    <message>
+        <source>once a day: download, merge and rewrite, with a short memory peak</source>
+        <translation>مرة في اليوم: تنزيل ودمج وإعادة كتابة، مع ذروة ذاكرة قصيرة</translation>
+    </message>
+    <message>
+        <source>The only big peak of the day on a 4 GB PC: it can be turned off and updated by hand now and then.</source>
+        <translation>الذروة الكبيرة الوحيدة في اليوم على حاسوب بـ 4 GB: يمكن إطفاؤها وتحديثها يدويًا من حين لآخر.</translation>
+    </message>
+    <message>
+        <source>Fill in missing locators from G7VRD</source>
+        <translation>إكمال المربعات الناقصة من G7VRD</translation>
+    </message>
+    <message>
+        <source>at most one request a minute</source>
+        <translation>طلب واحد في الدقيقة على الأكثر</translation>
+    </message>
+    <message>
+        <source>Yellow underline: has copied me (PSK Reporter)</source>
+        <translation>الخط الأصفر: سمعني (PSK Reporter)</translation>
+    </message>
+    <message>
+        <source>☰ › View › Appearance › Worked before</source>
+        <translation>☰ › عرض › المظهر › سبق العمل معها</translation>
+    </message>
+    <message>
+        <source>a request every 10 minutes and the DM4X cluster</source>
+        <translation>طلب كل 10 دقائق ومجموعة DM4X</translation>
+    </message>
+    <message>
+        <source>DM4X PSK Reporter cluster</source>
+        <translation>مجموعة DM4X لـ PSK Reporter</translation>
+    </message>
+    <message>
+        <source>only in the settings file (NBM/Dm4x/On)</source>
+        <translation>فقط في ملف الإعدادات (NBM/Dm4x/On)</translation>
+    </message>
+    <message>
+        <source>always while connected, only with the yellow underline on</source>
+        <translation>دائمًا أثناء الاتصال، فقط مع تشغيل الخط الأصفر</translation>
+    </message>
+    <message>
+        <source>PSK Reporter spotting</source>
+        <translation>إبلاغ PSK Reporter</translation>
+    </message>
+    <message>
+        <source>Settings › Reporting</source>
+        <translation>الإعدادات › الإبلاغ</translation>
+    </message>
+    <message>
+        <source>every decoded line goes in a cache, a packet every 2 minutes</source>
+        <translation>كل سطر مفكوك يدخل ذاكرة مؤقتة، حزمة كل دقيقتين</translation>
+    </message>
+    <message>
+        <source>Send frequency and mode to Cloudlog or Wavelog</source>
+        <translation>إرسال التردد والنمط إلى Cloudlog أو Wavelog</translation>
+    </message>
+    <message>
+        <source>a request a second while frequency or mode change, otherwise one a minute</source>
+        <translation>طلب في الثانية عند تغير التردد أو النمط، وإلا واحد في الدقيقة</translation>
+    </message>
+    <message>
+        <source>WSPR: who copied you (WSPRnet)</source>
+        <translation>WSPR: من سمعك (WSPRnet)</translation>
+    </message>
+    <message>
+        <source>☰ › Accessories › Windows</source>
+        <translation>☰ › الملحقات › النوافذ</translation>
+    </message>
+    <message>
+        <source>WSPR only: a request 5 minutes after each transmission</source>
+        <translation>WSPR فقط: طلب بعد 5 دقائق من كل إرسال</translation>
+    </message>
+    <message>
+        <source>Save WAV files</source>
+        <translation>حفظ ملفات WAV</translation>
+    </message>
+    <message>
+        <source>☰ › File › Save</source>
+        <translation>☰ › ملف › حفظ</translation>
+    </message>
+    <message>
+        <source>every period: a copy of the audio written in a thread</source>
+        <translation>كل فترة: نسخة من الصوت تُكتب في خيط منفصل</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>لا شيء</translation>
+    </message>
+    <message>
+        <source>Save decoded</source>
+        <translation>حفظ المفكوكة</translation>
+    </message>
+    <message>
+        <source>Save all</source>
+        <translation>حفظ الكل</translation>
+    </message>
+    <message>
+        <source>Light for the CPU; on a small disk save only the decoded ones.</source>
+        <translation>خفيف على CPU؛ على قرص صغير احفظ المفكوكة فقط.</translation>
+    </message>
+    <message>
+        <source>Daily copy of the log (last 14 days)</source>
+        <translation>نسخة يومية من السجل (آخر 14 يومًا)</translation>
+    </message>
+    <message>
+        <source>☰ › File › Log</source>
+        <translation>☰ › ملف › السجل</translation>
+    </message>
+    <message>
+        <source>every hour, only if the log changed</source>
+        <translation>كل ساعة، فقط إن تغير السجل</translation>
+    </message>
+    <message>
+        <source>Radio CAT in detail in the verbose log</source>
+        <translation>CAT الراديو بالتفصيل في السجل المفصل</translation>
+    </message>
+    <message>
+        <source>☰ › File › Verbose log</source>
+        <translation>☰ › ملف › السجل المفصل</translation>
+    </message>
+    <message>
+        <source>always, after the restart: a line for every CAT poll</source>
+        <translation>دائمًا، بعد إعادة التشغيل: سطر لكل استطلاع CAT</translation>
+    </message>
+    <message>
+        <source>Only to study a radio problem.</source>
+        <translation>فقط لدراسة مشكلة في الراديو.</translation>
+    </message>
+    <message>
+        <source>Higher priority for NBMODES and its decoders</source>
+        <translation>أولوية أعلى لـ NBMODES ومفككاته</translation>
+    </message>
+    <message>
+        <source>Settings › Extras › Slow PC</source>
+        <translation>الإعدادات › إضافات › حاسوب بطيء</translation>
+    </message>
+    <message>
+        <source>a look at the processes every 10 s</source>
+        <translation>نظرة على العمليات كل 10 s</translation>
+    </message>
+    <message>
+        <source>Recommended on an old PC: an antivirus or a browser no longer makes the decodes late.</source>
+        <translation>موصى به على حاسوب قديم: لن يؤخر مضاد الفيروسات أو المتصفح فكوك الترميز.</translation>
+    </message>
 </context>
 <context>
     <name>nbm::ExtrasPage</name>
@@ -27827,12 +38103,188 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
         <translation>متوقف افتراضياً. تظهر «ملف» و«عرض» و«فك الترميز» وبقية القوائم أيضاً بجانب ☰ القائمة في الشريط الأزرق، في العرض العادي وعرض JTDX. إذا لم تتسع المساحة لها جميعاً، تبقى ☰ القائمة وحدها.</translation>
     </message>
+    <message>
+        <source>Main window</source>
+        <translation>النافذة الرئيسية</translation>
+    </message>
+    <message>
+        <source>Automatic (hidden below 1100 px of window width)</source>
+        <translation>تلقائي (مخفي تحت عرض نافذة 1100 px)</translation>
+    </message>
+    <message>
+        <source>Always shown</source>
+        <translation>معروض دائمًا</translation>
+    </message>
+    <message>
+        <source>Always hidden</source>
+        <translation>مخفي دائمًا</translation>
+    </message>
+    <message>
+        <source>Mode and Band rows:</source>
+        <translation>صفا النمط والنطاق:</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The Mode and Band rows under the blue bar at the top (normal view).&lt;/p&gt;&lt;p&gt;Hidden: the two rows go away, the decodes get the height, and the blue bar has the Mode and Band lists instead. Which modes and bands are offered is still chosen in View › Mode and band buttons.&lt;/p&gt;&lt;p&gt;Automatic: hidden when the window is narrower than 1100 px, shown when it is wider. A choice made here, or by hand in the View menu, holds at every width.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;صفا النمط والنطاق تحت الشريط الأزرق في الأعلى (العرض العادي).&lt;/p&gt;&lt;p&gt;مخفي: يختفي الصفان وتكسب فكوك الترميز الارتفاع، وتظهر قائمتا النمط والنطاق في الشريط الأزرق. تظل الأنماط والنطاقات المعروضة تُختار في عرض › أزرار النمط والنطاق.&lt;/p&gt;&lt;p&gt;تلقائي: مخفي عندما تكون النافذة أضيق من 1100 px، ومعروض عندما تكون أعرض. الاختيار هنا أو يدويًا في قائمة عرض يبقى عند كل العروض.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="28"/>
+        <source>Slow PC</source>
+        <translation>حاسوب بطيء</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="30"/>
+        <source>Higher priority for NBMODES and its decoders</source>
+        <translation>أولوية أعلى لـ NBMODES ومفككاته</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="32"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;NBMODES and the decoder run at «above normal» priority, the late decoding phase at «below normal». On an old PC an antivirus scan or a browser no longer makes the decodes arrive late.&lt;/p&gt;&lt;p&gt;Off: everything at normal priority, as before.&lt;/p&gt;&lt;p&gt;On a PC with 2 cores or fewer only NBMODES goes up: the decoders stay at normal priority, so the CAT programs do not starve.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;يعمل NBMODES والمفكك بأولوية «فوق العادية»، ومرحلة فك الترميز المتأخرة «تحت العادية». على حاسوب قديم لن يؤخر فحص مضاد الفيروسات أو المتصفح وصول فكوك الترميز.&lt;/p&gt;&lt;p&gt;إيقاف: كل شيء بالأولوية العادية كما في السابق.&lt;/p&gt;&lt;p&gt;على حاسوب بنواتين أو أقل ترتفع أولوية NBMODES فقط: تبقى المفككات بالأولوية العادية كي لا تُحرم برامج CAT.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="42"/>
+        <source>Receive level</source>
+        <translation>مستوى الاستقبال</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="44"/>
+        <source>Adjust Vol RX automatically (level meter near 30 dB)</source>
+        <translation>ضبط Vol RX تلقائيًا (مقياس المستوى قرب 30 dB)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="46"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only while receiving: at most one 3 dB step of the Vol RX slider every two periods, when the average level stays outside 24-36 dB. Periods with transmission are ignored. Not with the TCI AGC option.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;أثناء الاستقبال فقط: خطوة واحدة على الأكثر بمقدار 3 dB لمنزلق Vol RX كل فترتين، عندما يبقى المستوى المتوسط خارج 24-36 dB. تُتجاهل فترات الإرسال. ليس مع خيار TCI AGC.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="50"/>
+        <source>Warn when the sound card input is saturated</source>
+        <translation>حذّر عند إشباع إدخال بطاقة الصوت</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="52"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;A message in the status bar (at most every 5 minutes) when many samples reach full scale before Vol RX. Vol RX cannot repair it: lower the USB/AF output of the radio or the Windows recording level.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;رسالة في شريط الحالة (مرة كل 5 دقائق على الأكثر) عندما تبلغ عينات كثيرة أقصى المقياس قبل Vol RX. لا يستطيع Vol RX إصلاحه: اخفض خرج USB/AF للراديو أو مستوى التسجيل في Windows.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="61"/>
+        <source>ALC calibration with Tune</source>
+        <translation>معايرة ALC بـ «ضبط»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="67"/>
+        <source>ALC reading wanted at the end of the calibration (Tools › Calibrate ALC with Tune). Stay below 30 %: above that NBMODES lowers Vol TX by itself during transmission.</source>
+        <translation>قراءة ALC المطلوبة في نهاية المعايرة (الأدوات › معايرة ALC بـ «ضبط»). ابقَ دون 30 %: فوقها يخفض NBMODES Vol TX بنفسه أثناء الإرسال.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="69"/>
+        <source>ALC target:</source>
+        <translation>هدف ALC:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="70"/>
+        <source>Start it from Tools › Calibrate ALC with Tune: it transmits a carrier (Tune) for at most 25 s and moves Vol TX. It needs a radio that reports the ALC via CAT.</source>
+        <translation>ابدأها من الأدوات › معايرة ALC بـ «ضبط»: ترسل حاملًا (ضبط) لمدة 25 s كحد أقصى وتحرك Vol TX. تتطلب راديو يبلغ ALC عبر CAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="79"/>
+        <source>Extra UDP destinations</source>
+        <translation>وجهات UDP إضافية</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="84"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Up to 3 more programs that receive the same UDP messages as the UDP server of the Reporting tab (e.g. JTAlert, GridTracker and a logger together, without multicast). Numeric address or localhost, a colon and the port.&lt;/p&gt;&lt;p&gt;They are used only when the main UDP server is set.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;حتى 3 برامج أخرى تتلقى رسائل UDP نفسها كخادم UDP في تبويب الإبلاغ (مثل JTAlert وGridTracker ومسجل معًا، دون multicast). عنوان رقمي أو localhost ثم نقطتان ثم المنفذ.&lt;/p&gt;&lt;p&gt;تُستخدم فقط عند ضبط خادم UDP الرئيسي.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="98"/>
+        <source>Weak stations (FT8, FT4, FT2)</source>
+        <translation>المحطات الضعيفة (FT8, FT4, FT2)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="100"/>
+        <source>Repeat my RR73 when the other station is weak</source>
+        <translation>كرر RR73 عندما تكون المحطة الأخرى ضعيفة</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="102"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;After my first RR73 (or RRR) to a station I sent a report at or below the threshold, Enable Tx stays on and RR73 is sent again, so that a lost RR73 does not leave the QSO half done. It stops at once if the station sends 73 or RR73, calls someone else or calls CQ. Not with Multi Answer, Fox and Hound.&lt;/p&gt;&lt;p&gt;The QSO is logged only once, at the first RR73.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;بعد RR73 (أو RRR) الأول إلى محطة أرسلت لها تقريرًا عند العتبة أو دونها، يبقى «تفعيل TX» مشغّلًا ويُرسل RR73 مجددًا، كي لا يترك ضياع RR73 الـ QSO ناقصة. يتوقف فورًا إن أرسلت المحطة 73 أو RR73 أو نادت غيرك أو نادت CQ. ليس مع Multi Answer وFox وHound.&lt;/p&gt;&lt;p&gt;تُسجل QSO مرة واحدة فقط عند RR73 الأول.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="109"/>
+        <source>Report sent at or below</source>
+        <translation>التقرير المرسل عند أو دون</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="116"/>
+        <source>extra RR73:</source>
+        <translation>RR73 إضافي:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="128"/>
+        <source>Ideas from Decodium 4.0 Core Shannon by IU8LMC (GPLv3).</source>
+        <translation>أفكار من Decodium 4.0 Core Shannon بواسطة IU8LMC (GPLv3).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="174"/>
+        <source>None.</source>
+        <translation>لا شيء.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="175"/>
+        <source>Will be used: %1</source>
+        <translation>سيُستخدم: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="176"/>
+        <source>Will be used: %1 — ignored (not a numeric address:port, or more than 3): %2</source>
+        <translation>سيُستخدم: %1 — تُجوهل (ليس عنوانًا رقميًا:منفذًا، أو أكثر من 3): %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmExtrasPage.cpp" line="177"/>
+        <source>none</source>
+        <translation>لا شيء</translation>
+    </message>
 </context>
 <context>
     <name>nbm::listen::Panel</name>
     <message>
         <source>Receive options</source>
         <translation>خيارات الاستقبال</translation>
+    </message>
+    <message>
+        <source>Reception options</source>
+        <translation>خيارات الاستقبال</translation>
+    </message>
+    <message>
+        <source>Decoding</source>
+        <translation>فك الترميز</translation>
+    </message>
+    <message>
+        <source>how hard the decoder works</source>
+        <translation>مدى جهد المفكك</translation>
+    </message>
+    <message>
+        <source>Signal cleaning</source>
+        <translation>تنظيف الإشارة</translation>
+    </message>
+    <message>
+        <source>changes the audio before the decoder</source>
+        <translation>يغير الصوت قبل المفكك</translation>
+    </message>
+    <message>
+        <source>Lines to show</source>
+        <translation>الأسطر المعروضة</translation>
+    </message>
+    <message>
+        <source>touches neither audio nor decoder</source>
+        <translation>لا يمس الصوت ولا المفكك</translation>
+    </message>
+    <message>
+        <source>SD decoder: always on</source>
+        <translation>مفكك SD: مشغّل دائمًا</translation>
     </message>
 </context>
 <context>
@@ -27977,6 +38429,2560 @@ NBMODES closes now: open it again and you will find them. The current settings a
     <message>
         <source>Leave it as it is</source>
         <translation>تركه كما هو</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNativeCatTransceiver</name>
+    <message>
+        <source>native CAT: PTT on RTS of the CAT port does not work with Handshake Hardware, choose None</source>
+        <translation>CAT أصلي: PTT على RTS لمنفذ CAT لا يعمل مع Handshake من نوع Hardware، اختر None</translation>
+    </message>
+    <message>
+        <source>native CAT: the radio is not connected</source>
+        <translation>CAT أصلي: الراديو غير متصل</translation>
+    </message>
+    <message>
+        <source>native CAT: split on the radio is not supported, choose Split Operation &quot;Fake It&quot;</source>
+        <translation>CAT أصلي: split في الراديو غير مدعوم، اختر في تشغيل Split «Fake It»</translation>
+    </message>
+    <message>
+        <source>native CAT: split is on at the radio and it refuses to switch it off</source>
+        <translation>CAT أصلي: split مفعّل في الراديو ويرفض إيقافه</translation>
+    </message>
+</context>
+<context>
+    <name>NbmMsMacrosDialog</name>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>MS macros (as MSHV)</source>
+        <translation>ماكرو MS (مثل MSHV)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros by region:</source>
+        <translation>الماكرو حسب الإقليم:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Region %1</source>
+        <translation>الإقليم %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros option for JTMS, FSK441, ISCAT, JT6M:</source>
+        <translation>خيار الماكرو لـ JTMS وFSK441 وISCAT وJT6M:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Report</source>
+        <translation>التقرير</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Grid</source>
+        <translation>المربع</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>RSQ and serial number</source>
+        <translation>RSQ والرقم التسلسلي</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>My call = %M   His call = %T   Report (RST or RSQ) = %R
+4 character locator = %G4   6 character locator = %G6
+Random QRG = %QRG   Serial number = %N
+My suffix = %O   His suffix = %H
+Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</source>
+        <translation>ندائي = %M   نداؤه = %T   التقرير (RST أو RSQ) = %R
+المربع 4 أحرف = %G4   المربع 6 أحرف = %G6
+QRG عشوائي = %QRG   الرقم التسلسلي = %N
+لاحقتي = %O   لاحقته = %H
+رقم الفصل + لاحقتي = %SO   رقم الفصل + لاحقته = %SH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Set default macros</source>
+        <translation>ضبط الماكرو الافتراضي</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros for JTMS, FSK441, ISCAT, JT6M</source>
+        <translation>ماكرو JTMS وFSK441 وISCAT وJT6M</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Macros for MSKMS</source>
+        <translation>ماكرو MSKMS</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Values used by the macros</source>
+        <translation>القيم المستخدمة في الماكرو</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>%R with &quot;RSQ and serial number&quot;: readability 1-5, strength and quality 1-9 (as MSHV, default 599).</source>
+        <translation>%R مع «RSQ والرقم التسلسلي»: الوضوح 1-5، القوة والجودة 1-9 (مثل MSHV، الافتراضي 599).</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>TX RSQ:</source>
+        <translation>TX RSQ:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>%N, sent with 3 digits (001); it goes up by one at every logged QSO with &quot;RSQ and serial number&quot;.</source>
+        <translation>%N، يُرسل بـ 3 أرقام (001)؛ يزيد بواحد عند كل QSO مسجلة بـ «RSQ والرقم التسلسلي».</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>Serial number:</source>
+        <translation>الرقم التسلسلي:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>dial</source>
+        <translation>القرص</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>%QRG: the 3 kHz digits where you listen (e.g. 370 for 144.370). Empty: the kHz digits of the current frequency.</source>
+        <translation>%QRG: أرقام الـ 3 kHz حيث تستمع (مثل 370 لـ 144.370). فارغ: أرقام kHz للتردد الحالي.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>QRG (kHz):</source>
+        <translation>QRG (kHz):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
+        <source>NBMODES has six Tx lines: Tx7 (CQ with the QRG, as in MSHV) is kept here; to call CQ with the QRG put that macro in Tx6. The automatic sequence of NBMODES follows the messages of these macros (report, RSQ or locator).</source>
+        <translation>لدى NBMODES ستة أسطر Tx: يُحفظ Tx7 (CQ مع QRG، كما في MSHV) هنا؛ لنداء CQ مع QRG ضع ذلك الماكرو في Tx6. يتبع التسلسل التلقائي في NBMODES رسائل هذا الماكرو (التقرير أو RSQ أو المربع).</translation>
+    </message>
+</context>
+<context>
+    <name>NbmAddressCheck</name>
+    <message>
+        <source>This is not a valid computer name or IP address.</source>
+        <translation>هذا ليس اسم حاسوب ولا عنوان IP صالحًا.</translation>
+    </message>
+    <message>
+        <source>This IPv4 address is not valid: four numbers from 0 to 255 are needed, e.g. 192.168.1.10.</source>
+        <translation>عنوان IPv4 هذا غير صالح: يلزم أربعة أرقام من 0 إلى 255، مثل 192.168.1.10.</translation>
+    </message>
+    <message>
+        <source>This IPv6 address is not valid.</source>
+        <translation>عنوان IPv6 هذا غير صالح.</translation>
+    </message>
+    <message>
+        <source>Write an IPv6 address in square brackets: [address]:port.</source>
+        <translation>اكتب عنوان IPv6 بين قوسين مربعين: [address]:port.</translation>
+    </message>
+    <message>
+        <source>Write the address without square brackets.</source>
+        <translation>اكتب العنوان دون قوسين مربعين.</translation>
+    </message>
+    <message>
+        <source>The port must be a number from 1 to 65535.</source>
+        <translation>يجب أن يكون المنفذ رقمًا من 1 إلى 65535.</translation>
+    </message>
+    <message>
+        <source>Write only the address here; the port has its own field.</source>
+        <translation>اكتب العنوان فقط هنا؛ للمنفذ حقله الخاص.</translation>
+    </message>
+    <message>
+        <source>The server name or address is missing.</source>
+        <translation>اسم الخادم أو العنوان ناقص.</translation>
+    </message>
+    <message>
+        <source>An IP address is needed here: names do not work (this computer: 127.0.0.1).</source>
+        <translation>يلزم هنا عنوان IP: الأسماء لا تعمل (هذا الحاسوب: 127.0.0.1).</translation>
+    </message>
+    <message>
+        <source>This is a multicast group: the address of one computer is needed here.</source>
+        <translation>هذه مجموعة multicast: يلزم هنا عنوان حاسوب واحد.</translation>
+    </message>
+    <message>
+        <source>This multicast group is not supported (ambiguous Ethernet address). Choose another one, e.g. 239.255.0.1.</source>
+        <translation>مجموعة multicast هذه غير مدعومة (عنوان Ethernet ملتبس). اختر أخرى، مثل 239.255.0.1.</translation>
+    </message>
+    <message>
+        <source>Nothing can be sent to this address.</source>
+        <translation>لا يمكن إرسال أي شيء إلى هذا العنوان.</translation>
+    </message>
+    <message>
+        <source>After # write the receiver number, e.g. #2.</source>
+        <translation>بعد # اكتب رقم المستقبل، مثل #2.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TciServerParamsEditor</name>
+    <message>
+        <source>If the server is on, it restarts by itself with the new parameters. Transmission and TX audio from the other programs stay blocked.</source>
+        <translation>إن كان الخادم مشغّلًا فسيعيد التشغيل بنفسه بالمعلمات الجديدة. يبقى الإرسال وصوت TX من البرامج الأخرى محظورين.</translation>
+    </message>
+    <message>
+        <source>Send the RX audio to the programs that ask for it</source>
+        <translation>أرسل صوت RX إلى البرامج التي تطلبه</translation>
+    </message>
+    <message>
+        <source>Default 41001. Not the port of the radio&apos;s TCI server (ExpertSDR 40001, Thetis 50001) nor the one of the rigctld server.</source>
+        <translation>الافتراضي 41001. ليس منفذ خادم TCI للراديو (ExpertSDR 40001, Thetis 50001) ولا منفذ خادم rigctld.</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>المنفذ:</translation>
+    </message>
+    <message>
+        <source>Only this PC (127.0.0.1)</source>
+        <translation>هذا الحاسوب فقط (127.0.0.1)</translation>
+    </message>
+    <message>
+        <source>Local network (the PCs of your home network)</source>
+        <translation>الشبكة المحلية (حواسيب شبكتك المنزلية)</translation>
+    </message>
+    <message>
+        <source>Only this PC is the safe choice. Local network lets a logger or a skimmer on another PC of the house connect too.</source>
+        <translation>«هذا الحاسوب فقط» هو الخيار الآمن. «الشبكة المحلية» تتيح لمسجّل أو skimmer على حاسوب آخر في المنزل الاتصال أيضًا.</translation>
+    </message>
+    <message>
+        <source>Listen on:</source>
+        <translation>الاستماع على:</translation>
+    </message>
+    <message>
+        <source>Warning: every PC of your local network can connect without a password, receive the RX audio and, if allowed below, change the frequency. Public addresses are refused, but never open this port on the router. Windows may ask to let NBMODES through the firewall: allow it only for private networks.</source>
+        <translation>تحذير: كل حاسوب في شبكتك المحلية يمكنه الاتصال دون كلمة مرور، وتلقي صوت RX، وإن سُمح أدناه تغيير التردد. تُرفض العناوين العامة، لكن لا تفتح هذا المنفذ على الراوتر أبدًا. قد يطلب Windows السماح لـ NBMODES عبر الجدار الناري: اسمح به للشبكات الخاصة فقط.</translation>
+    </message>
+    <message>
+        <source>Programs that ask for audio_start receive the audio NBMODES is receiving, in the format they choose.</source>
+        <translation>تتلقى البرامج التي تطلب audio_start الصوت الذي يستقبله NBMODES بالتنسيق الذي تختاره.</translation>
+    </message>
+    <message>
+        <source>Read only (frequency, mode, split, TX)</source>
+        <translation>للقراءة فقط (التردد، النمط، split، TX)</translation>
+    </message>
+    <message>
+        <source>Read and change the frequency</source>
+        <translation>قراءة وتغيير التردد</translation>
+    </message>
+    <message>
+        <source>Transmission, TX audio, mode and split stay with NBMODES in both cases.</source>
+        <translation>يبقى الإرسال وصوت TX والنمط وsplit مع NBMODES في الحالتين.</translation>
+    </message>
+    <message>
+        <source>CAT:</source>
+        <translation>CAT:</translation>
+    </message>
+    <message>
+        <source>%1 Hz</source>
+        <translation>%1 Hz</translation>
+    </message>
+    <message>
+        <source>16-bit integer</source>
+        <translation>عدد صحيح 16 bit</translation>
+    </message>
+    <message>
+        <source>24-bit integer</source>
+        <translation>عدد صحيح 24 bit</translation>
+    </message>
+    <message>
+        <source>32-bit integer</source>
+        <translation>عدد صحيح 32 bit</translation>
+    </message>
+    <message>
+        <source>32-bit float</source>
+        <translation>عدد عشري 32 bit</translation>
+    </message>
+    <message>
+        <source>Mono</source>
+        <translation>أحادي</translation>
+    </message>
+    <message>
+        <source>Stereo</source>
+        <translation>ستيريو</translation>
+    </message>
+    <message>
+        <source>Default audio:</source>
+        <translation>الصوت الافتراضي:</translation>
+    </message>
+    <message>
+        <source>The format a program receives until it asks for another one. Most TCI programs choose their own; 48000 Hz, 32-bit float, stereo is the one of ExpertSDR.</source>
+        <translation>التنسيق الذي يتلقاه البرنامج حتى يطلب آخر. معظم برامج TCI تختار تنسيقها؛ 48000 Hz، عشري 32 bit، ستيريو هو تنسيق ExpertSDR.</translation>
+    </message>
+    <message>
+        <source>Port %1 is not between %2 and %3.</source>
+        <translation>المنفذ %1 ليس بين %2 و%3.</translation>
+    </message>
+    <message>
+        <source>Port %1 is the port of the radio&apos;s TCI server: choose another one (default 41001).</source>
+        <translation>المنفذ %1 هو منفذ خادم TCI للراديو: اختر آخر (الافتراضي 41001).</translation>
+    </message>
+    <message>
+        <source>Port %1 is already used by the NBMODES rigctld server.</source>
+        <translation>المنفذ %1 يستخدمه بالفعل خادم rigctld في NBMODES.</translation>
+    </message>
+    <message>
+        <source>Port %1 is already in use by another program on this computer.</source>
+        <translation>المنفذ %1 يستخدمه بالفعل برنامج آخر على هذا الحاسوب.</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://127.0.0.1:%1)</source>
+        <translation>خادم TCI للبرامج الأخرى (ws://127.0.0.1:%1)</translation>
+    </message>
+    <message>
+        <source>TCI server for other programs (ws://%1:%2, local network)</source>
+        <translation>خادم TCI للبرامج الأخرى (ws://%1:%2، الشبكة المحلية)</translation>
+    </message>
+</context>
+<context>
+    <name>nbm</name>
+    <message>
+        <location filename="../widgets/NbmSafeResult.hpp" line="1"/>
+        <source>Not enough memory</source>
+        <translation>الذاكرة غير كافية</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::Map65Window</name>
+    <message>
+        <source>SDRplay RSP</source>
+        <translation>SDRplay RSP</translation>
+    </message>
+    <message>
+        <source>ExtIO DLL</source>
+        <translation>ExtIO DLL</translation>
+    </message>
+    <message>
+        <source>IC-7610 ([USB 2] port)</source>
+        <translation>IC-7610 (منفذ [USB 2])</translation>
+    </message>
+    <message>
+        <source>empty = automatic search</source>
+        <translation>فارغ = بحث تلقائي</translation>
+    </message>
+    <message>
+        <source>TCI (SunSDR, ExpertSDR)</source>
+        <translation>TCI (SunSDR, ExpertSDR)</translation>
+    </message>
+    <message>
+        <source>RTL-SDR via network (rtl_tcp)</source>
+        <translation>RTL-SDR عبر الشبكة (rtl_tcp)</translation>
+    </message>
+    <message>
+        <source>SpyServer (Airspy, HF+)</source>
+        <translation>SpyServer (Airspy, HF+)</translation>
+    </message>
+    <message>
+        <source>Stereo sound card (FUNcube, Softrock)</source>
+        <translation>بطاقة صوت ستيريو (FUNcube, Softrock)</translation>
+    </message>
+    <message>
+        <source>I/Q WAV file</source>
+        <translation>ملف I/Q WAV</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP from the SDR</source>
+        <translation>MAP65 وQMAP من SDR</translation>
+    </message>
+    <message>
+        <source>Receiver</source>
+        <translation>المستقبل</translation>
+    </message>
+    <message>
+        <source>The proposed rate is enough: a higher one only uses more CPU</source>
+        <translation>المعدل المقترح كافٍ: الأعلى يستهلك CPU أكثر فقط</translation>
+    </message>
+    <message>
+        <source>Sample rate</source>
+        <translation>معدل العينات</translation>
+    </message>
+    <message>
+        <source>Browse…</source>
+        <translation>استعراض…</translation>
+    </message>
+    <message>
+        <source>DLL window</source>
+        <translation>نافذة DLL</translation>
+    </message>
+    <message>
+        <source>Shows the window of the DLL, where the gain and the antenna are set</source>
+        <translation>يعرض نافذة DLL، حيث يُضبط الكسب والهوائي</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>النطاق</translation>
+    </message>
+    <message>
+        <source>Centre</source>
+        <translation>المركز</translation>
+    </message>
+    <message>
+        <source>MAP65 and QMAP receive 43 kHz below and above</source>
+        <translation>يتلقى MAP65 وQMAP 43 kHz أسفل وأعلى</translation>
+    </message>
+    <message>
+        <source>Frequency on the air minus frequency of the receiver: 116 for a 144 to 28 MHz transverter. 0 = no transverter</source>
+        <translation>التردد على الهواء ناقص تردد المستقبل: 116 لمحوّل من 144 إلى 28 MHz. 0 = دون محوّل</translation>
+    </message>
+    <message>
+        <source>Transverter oscillator (0 = none)</source>
+        <translation>مذبذب المحوّل (0 = لا شيء)</translation>
+    </message>
+    <message>
+        <source>Programs</source>
+        <translation>البرامج</translation>
+    </message>
+    <message>
+        <source>Open QMAP</source>
+        <translation>فتح QMAP</translation>
+    </message>
+    <message>
+        <source>Open MAP65</source>
+        <translation>فتح MAP65</translation>
+    </message>
+    <message>
+        <source>Send the I/Q</source>
+        <translation>أرسل I/Q</translation>
+    </message>
+    <message>
+        <source>Sends 96 kHz of I/Q around the centre to MAP65 and QMAP while one of them is open, also with this window closed. It turns on by itself when you open them from here</source>
+        <translation>يرسل 96 kHz من I/Q حول المركز إلى MAP65 وQMAP ما دام أحدهما مفتوحًا، حتى مع إغلاق هذه النافذة. يُشغَّل تلقائيًا عند فتحهما من هنا</translation>
+    </message>
+    <message>
+        <source>Fixed level, to measure the noise of Sun and Moon</source>
+        <translation>مستوى ثابت لقياس ضوضاء الشمس والقمر</translation>
+    </message>
+    <message>
+        <source>Normally the level follows the noise, so MAP65 and QMAP always work at their best, but the noise they show never changes</source>
+        <translation>عادةً يتبع المستوى الضوضاء، فيعمل MAP65 وQMAP دائمًا بأفضل أداء، لكن الضوضاء التي يعرضانها لا تتغير</translation>
+    </message>
+    <message>
+        <source>This one</source>
+        <translation>هذا</translation>
+    </message>
+    <message>
+        <source>Another one, IP address:</source>
+        <translation>آخر، عنوان IP:</translation>
+    </message>
+    <message>
+        <source>Computer</source>
+        <translation>الحاسوب</translation>
+    </message>
+    <message>
+        <source>WAV (*.wav)</source>
+        <translation>WAV (*.wav)</translation>
+    </message>
+    <message>
+        <source>DLL (*.dll *.so *.dylib)</source>
+        <translation>DLL (*.dll *.so *.dylib)</translation>
+    </message>
+    <message>
+        <source>File or DLL</source>
+        <translation>ملف أو DLL</translation>
+    </message>
+    <message>
+        <source>Sound card</source>
+        <translation>بطاقة الصوت</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>العنوان</translation>
+    </message>
+    <message>
+        <source>receiver on %1</source>
+        <translation>المستقبل على %1</translation>
+    </message>
+    <message>
+        <source>too high for this band</source>
+        <translation>مرتفع جدًا لهذا النطاق</translation>
+    </message>
+    <message>
+        <source>On that computer: input from the network, port %1, 96000 Hz</source>
+        <translation>على ذلك الحاسوب: الإدخال من الشبكة، المنفذ %1، 96000 Hz</translation>
+    </message>
+    <message>
+        <source>It is open</source>
+        <translation>إنه مفتوح</translation>
+    </message>
+    <message>
+        <source>Already open (or port %1 is used by another program)</source>
+        <translation>مفتوح بالفعل (أو المنفذ %1 يستخدمه برنامج آخر)</translation>
+    </message>
+    <message>
+        <source>Its stations arrive in «Active Stations» only with NBMODES in Q65</source>
+        <translation>تصل محطاته إلى «المحطات النشطة» فقط مع NBMODES بنمط Q65</translation>
+    </message>
+    <message>
+        <source>MAP65 is already open, but not from here: close it and press again</source>
+        <translation>MAP65 مفتوح بالفعل لكن ليس من هنا: أغلقه واضغط مجددًا</translation>
+    </message>
+    <message>
+        <source>Not found in the NBMODES folder</source>
+        <translation>غير موجود في مجلد NBMODES</translation>
+    </message>
+    <message>
+        <source>It did not start: %1</source>
+        <translation>لم يبدأ: %1</translation>
+    </message>
+    <message>
+        <source>Opening…</source>
+        <translation>يُفتح…</translation>
+    </message>
+    <message>
+        <source>Ready</source>
+        <translation>جاهز</translation>
+    </message>
+    <message>
+        <source>Off: it starts when you open MAP65 or QMAP.</source>
+        <translation>مطفأ: يبدأ عندما تفتح MAP65 أو QMAP.</translation>
+    </message>
+    <message>
+        <source>Ready: the receiver opens together with MAP65 or QMAP.</source>
+        <translation>جاهز: يُفتح المستقبل مع MAP65 أو QMAP.</translation>
+    </message>
+    <message>
+        <source>Write the IP address of the other computer, for example 192.168.1.20.</source>
+        <translation>اكتب عنوان IP للحاسوب الآخر، مثل 192.168.1.20.</translation>
+    </message>
+    <message>
+        <source>Running: %1, %2, centre %3</source>
+        <translation>يعمل: %1، %2، المركز %3</translation>
+    </message>
+    <message>
+        <source>, noise %1 dB</source>
+        <translation>، الضوضاء %1 dB</translation>
+    </message>
+    <message>
+        <source>, %1 packets/s</source>
+        <translation>، %1 حزمة/s</translation>
+    </message>
+    <message>
+        <source>File › SDR receive source</source>
+        <translation>ملف › مصدر استقبال SDR</translation>
+    </message>
+    <message>
+        <source>in the window of the DLL</source>
+        <translation>في نافذة DLL</translation>
+    </message>
+    <message>
+        <source>gain= in the address</source>
+        <translation>gain= في العنوان</translation>
+    </message>
+    <message>
+        <source>Noise too low: raise the gain of the receiver (%1).</source>
+        <translation>الضوضاء منخفضة جدًا: ارفع كسب المستقبل (%1).</translation>
+    </message>
+    <message>
+        <source>Noise too high: lower the gain of the receiver (%1).</source>
+        <translation>الضوضاء عالية جدًا: اخفض كسب المستقبل (%1).</translation>
+    </message>
+    <message>
+        <source>%1 gives only %2: MAP65 and QMAP need at least 96 kS/s. Choose a higher sample rate.</source>
+        <translation>%1 يعطي %2 فقط: يحتاج MAP65 وQMAP إلى 96 kS/s على الأقل. اختر معدل عينات أعلى.</translation>
+    </message>
+    <message>
+        <source>To try again press «Open MAP65» or «Open QMAP».</source>
+        <translation>للمحاولة مجددًا اضغط «فتح MAP65» أو «فتح QMAP».</translation>
+    </message>
+    <message>
+        <source>NBMODES is transmitting: the receiver opens as soon as it ends.</source>
+        <translation>NBMODES يرسل: يُفتح المستقبل حالما ينتهي.</translation>
+    </message>
+    <message>
+        <source>The radio does not answer (CAT): NBMODES does not know its frequency and sends nothing to MAP65 and QMAP.</source>
+        <translation>الراديو لا يرد (CAT): لا يعرف NBMODES تردده ولا يرسل شيئًا إلى MAP65 وQMAP.</translation>
+    </message>
+    <message>
+        <source>The radio is not connected (CAT): this frequency may be wrong.</source>
+        <translation>الراديو غير متصل (CAT): قد يكون هذا التردد خاطئًا.</translation>
+    </message>
+    <message>
+        <source>Out of band: the radio is on %1. Tune it to %2, at most %3 kHz away.</source>
+        <translation>خارج النطاق: الراديو على %1. اضبطه على %2، بفارق %3 kHz على الأكثر.</translation>
+    </message>
+    <message>
+        <source>Out of band: the receiver is on %1 and does not reach %2. Either the main reception or the HF wide listening is using it, or the transverter oscillator is missing.</source>
+        <translation>خارج النطاق: المستقبل على %1 ولا يصل إلى %2. إما أن الاستقبال الرئيسي أو الاستماع العريض لـ HF يستخدمه، أو أن مذبذب المحوّل ناقص.</translation>
+    </message>
+    <message>
+        <source>The address of the other computer is not valid: write its IP address.</source>
+        <translation>عنوان الحاسوب الآخر غير صالح: اكتب عنوان IP له.</translation>
+    </message>
+    <message>
+        <source>Waiting for the samples of the receiver…</source>
+        <translation>بانتظار عينات المستقبل…</translation>
+    </message>
+    <message>
+        <source>Choose the ExtIO DLL of your receiver: its maker supplies it (ExtIO_….dll).</source>
+        <translation>اختر DLL ExtIO لمستقبلك: يوفرها صانعه (ExtIO_….dll).</translation>
+    </message>
+    <message>
+        <source>The file does not exist.</source>
+        <translation>الملف غير موجود.</translation>
+    </message>
+    <message>
+        <source>%1-bit DLL: NBMODES opens it directly.</source>
+        <translation>DLL %1-bit: يفتحها NBMODES مباشرة.</translation>
+    </message>
+    <message>
+        <source>32-bit DLL: NBMODES opens it with its nbm-extio32.exe program.</source>
+        <translation>DLL 32-bit: يفتحها NBMODES ببرنامجه nbm-extio32.exe.</translation>
+    </message>
+    <message>
+        <source>32-bit DLL: it needs the nbm-extio32.exe program of NBMODES, which is missing. Install NBMODES again.</source>
+        <translation>DLL 32-bit: تحتاج إلى برنامج nbm-extio32.exe الخاص بـ NBMODES وهو ناقص. ثبّت NBMODES مجددًا.</translation>
+    </message>
+    <message>
+        <source>64-bit DLL: it needs the 64-bit NBMODES.</source>
+        <translation>DLL 64-bit: تحتاج إلى NBMODES 64-bit.</translation>
+    </message>
+    <message>
+        <source>This file is not a DLL for this computer.</source>
+        <translation>هذا الملف ليس DLL لهذا الحاسوب.</translation>
+    </message>
+    <message>
+        <source>SDRplay API found.</source>
+        <translation>وُجد SDRplay API.</translation>
+    </message>
+    <message>
+        <source>SDRplay API not found: install the SDRplay API 3.x from %1, then come back here.</source>
+        <translation>SDRplay API غير موجود: ثبّت SDRplay API 3.x من %1 ثم عد إلى هنا.</translation>
+    </message>
+    <message>
+        <source>I/Q driver found (FTD3XX).</source>
+        <translation>وُجد برنامج تشغيل I/Q (FTD3XX).</translation>
+    </message>
+    <message>
+        <source>FTD3XX.dll not found: install the Icom USB I/Q package (folder drivers\icom-ic7610-usb-iq of NBMODES).</source>
+        <translation>FTD3XX.dll غير موجود: ثبّت حزمة USB I/Q من Icom (المجلد drivers\icom-ic7610-usb-iq من NBMODES).</translation>
+    </message>
+    <message>
+        <source>By itself the IC-7610 receives only HF and 50 MHz: for this band write the transverter oscillator below.</source>
+        <translation>يستقبل IC-7610 بمفرده HF و50 MHz فقط: لهذا النطاق اكتب مذبذب المحوّل أدناه.</translation>
+    </message>
+    <message>
+        <source>Keep the Main of the radio within %1 kHz of %2.</source>
+        <translation>أبقِ Main الراديو ضمن %1 kHz من %2.</translation>
+    </message>
+    <message>
+        <source>The centre is the one of the radio: tune it (DDS) within %1 kHz of %2.</source>
+        <translation>المركز هو مركز الراديو: اضبطه (DDS) ضمن %1 kHz من %2.</translation>
+    </message>
+    <message>
+        <source>Start rtl_tcp first. Without an address: this computer, port 1234.</source>
+        <translation>شغّل rtl_tcp أولًا. دون عنوان: هذا الحاسوب، المنفذ 1234.</translation>
+    </message>
+    <message>
+        <source>Start SpyServer first. Without an address: this computer, port 5555.</source>
+        <translation>شغّل SpyServer أولًا. دون عنوان: هذا الحاسوب، المنفذ 5555.</translation>
+    </message>
+    <message>
+        <source>Write the name of the sound card, or part of it.</source>
+        <translation>اكتب اسم بطاقة الصوت أو جزءًا منه.</translation>
+    </message>
+    <message>
+        <source>NBMODES does not tune this receiver: tune it to %1 with its program.</source>
+        <translation>لا يضبط NBMODES هذا المستقبل: اضبطه على %1 ببرنامجه.</translation>
+    </message>
+    <message>
+        <source>An I/Q recording, for tests: choose a real receiver to use MAP65 and QMAP.</source>
+        <translation>تسجيل I/Q للاختبارات: اختر مستقبلًا حقيقيًا لاستخدام MAP65 وQMAP.</translation>
+    </message>
+    <message>
+        <source>This receiver is too narrow for MAP65 and QMAP: choose another one.</source>
+        <translation>هذا المستقبل ضيق جدًا لـ MAP65 وQMAP: اختر آخر.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::StationWindow</name>
+    <message>
+        <source>Station</source>
+        <translation>المحطة</translation>
+    </message>
+    <message>
+        <source>Rotator</source>
+        <translation>المدوّر</translation>
+    </message>
+    <message>
+        <source>Now</source>
+        <translation>الآن</translation>
+    </message>
+    <message>
+        <source>Azimuth</source>
+        <translation>السمت</translation>
+    </message>
+    <message>
+        <source>Turn</source>
+        <translation>أدر</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>إيقاف</translation>
+    </message>
+    <message>
+        <source>Power meter (from the radio)</source>
+        <translation>مقياس القدرة (من الراديو)</translation>
+    </message>
+    <message>
+        <source>ALC</source>
+        <translation>ALC</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>القدرة</translation>
+    </message>
+    <message>
+        <source>SWR</source>
+        <translation>SWR</translation>
+    </message>
+    <message>
+        <source>Rotator off.</source>
+        <translation>المدوّر مطفأ.</translation>
+    </message>
+    <message>
+        <source>Rotator settings…</source>
+        <translation>إعدادات المدوّر…</translation>
+    </message>
+    <message>
+        <source>Amplifier and antenna switch: in the next phase.</source>
+        <translation>المضخم ومبدّل الهوائي: في المرحلة التالية.</translation>
+    </message>
+    <message>
+        <source>The rotator does not answer: %1</source>
+        <translation>المدوّر لا يرد: %1</translation>
+    </message>
+    <message>
+        <source>To DX (%1)</source>
+        <translation>إلى DX (%1)</translation>
+    </message>
+    <message>
+        <source>Long path (%1)</source>
+        <translation>المسار الطويل (%1)</translation>
+    </message>
+    <message>
+        <source>No DX selected</source>
+        <translation>لم يُختر DX</translation>
+    </message>
+    <message>
+        <source>DX: %1, no locator</source>
+        <translation>DX: %1، دون مربع</translation>
+    </message>
+    <message>
+        <source>DX: %1</source>
+        <translation>DX: %1</translation>
+    </message>
+    <message>
+        <source>Readings off: Settings › Radio › «Read and display PWR and SWR».</source>
+        <translation>القراءات مطفأة: الإعدادات › الراديو › «قراءة وعرض PWR وSWR».</translation>
+    </message>
+    <message>
+        <source>Values only in TX. ALC if the radio sends it.</source>
+        <translation>القيم في TX فقط. ALC إن أرسله الراديو.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::ClubLogDxccFetch</name>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="103"/>
+        <source>credentials refused by Club Log: check them</source>
+        <translation>رفض Club Log بيانات الدخول: تحقق منها</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="104"/>
+        <source>wait a few minutes before downloading again</source>
+        <translation>انتظر بضع دقائق قبل التنزيل مجددًا</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="123"/>
+        <source>no server in test mode</source>
+        <translation>لا خادم في وضع الاختبار</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="131"/>
+        <source>my call is not set</source>
+        <translation>ندائي غير مضبوط</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="131"/>
+        <source>Club Log credentials missing</source>
+        <translation>بيانات دخول Club Log ناقصة</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="193"/>
+        <source>network error %1</source>
+        <translation>خطأ في الشبكة %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="194"/>
+        <source>reply not understood (%1)</source>
+        <translation>رد غير مفهوم (%1)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="195"/>
+        <source>refused by Club Log (HTTP %1): check the credentials</source>
+        <translation>رفض Club Log (HTTP %1): تحقق من بيانات الدخول</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="196"/>
+        <source>HTTP %1</source>
+        <translation>HTTP %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="213"/>
+        <source>Downloading…</source>
+        <translation>يُنزَّل…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="215"/>
+        <source>Last download: %1 UTC — %2 DXCC worked, %3 confirmed</source>
+        <translation>آخر تنزيل: %1 UTC — %2 DXCC معمول معها، %3 مؤكدة</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="218"/>
+        <source>Never downloaded</source>
+        <translation>لم يُنزَّل قط</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="219"/>
+        <source>Last attempt: %1</source>
+        <translation>آخر محاولة: %1</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::DxccOnlineDialog</name>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="68"/>
+        <source>(stored in the system keychain)</source>
+        <translation>(محفوظة في حافظة مفاتيح النظام)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="173"/>
+        <source>Club Log DXCC status and Telegram alerts</source>
+        <translation>حالة DXCC من Club Log وتنبيهات Telegram</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="173"/>
+        <source>Club Log DXCC status and Telegram alerts…</source>
+        <translation>حالة DXCC من Club Log وتنبيهات Telegram…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="177"/>
+        <source>DXCC status from Club Log</source>
+        <translation>حالة DXCC من Club Log</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="179"/>
+        <source>Download the DXCC status from Club Log (at start-up and every 6 hours)</source>
+        <translation>تنزيل حالة DXCC من Club Log (عند التشغيل وكل 6 ساعات)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="181"/>
+        <source>Worked and confirmed DXCC per band, paper QSLs and QSOs made with other programs included, joined to the local log for the ATNO and new band alerts. It uses the Club Log credentials of the log upload (e-mail, application password, API key) or a Club Log API token.</source>
+        <translation>DXCC المعمول معها والمؤكدة لكل نطاق، بما فيها QSL الورقية وQSO المسجلة ببرامج أخرى، مضمومة إلى السجل المحلي لتنبيهات ATNO والنطاق الجديد. يستخدم بيانات دخول Club Log لرفع السجل (البريد وكلمة مرور التطبيق ومفتاح API) أو token من Club Log API.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="188"/>
+        <source>Download now</source>
+        <translation>تنزيل الآن</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="189"/>
+        <source>Club Log credentials…</source>
+        <translation>بيانات دخول Club Log…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="201"/>
+        <source>Telegram alerts</source>
+        <translation>تنبيهات Telegram</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="203"/>
+        <source>Send the DXCC alerts to Telegram</source>
+        <translation>إرسال تنبيهات DXCC إلى Telegram</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="205"/>
+        <source>New DXCC (ATNO)</source>
+        <translation>DXCC جديد (ATNO)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="207"/>
+        <source>DXCC new on the band</source>
+        <translation>DXCC جديد على النطاق</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="218"/>
+        <source>123456789:AA… (from @BotFather)</source>
+        <translation>123456789:AA… (من @BotFather)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="220"/>
+        <source>your user number, or @channel</source>
+        <translation>رقم المستخدم، أو @channel</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="221"/>
+        <source>Bot token:</source>
+        <translation>Bot token:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="222"/>
+        <source>Chat ID:</source>
+        <translation>Chat ID:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="223"/>
+        <source>Create a bot with @BotFather and send it a message once; the chat ID is your Telegram user number. The token is kept only in the system keychain, never in the settings file or in the log.</source>
+        <translation>أنشئ bot مع @BotFather وأرسل له رسالة مرة واحدة؛ chat ID هو رقم مستخدمك في Telegram. يُحفظ token في حافظة مفاتيح النظام فقط، أبدًا في ملف الإعدادات أو السجل.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="227"/>
+        <source>Test</source>
+        <translation>اختبار</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="228"/>
+        <source>Forget token</source>
+        <translation>نسيان token</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="245"/>
+        <source>No system keychain: credentials last only for this session.</source>
+        <translation>لا حافظة مفاتيح للنظام: تبقى بيانات الدخول لهذه الجلسة فقط.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="277"/>
+        <source>Token removed from the keychain.</source>
+        <translation>أُزيل token من حافظة المفاتيح.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="284"/>
+        <source>The bot token is not valid.</source>
+        <translation>Bot token غير صالح.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="285"/>
+        <source>The chat ID is not valid.</source>
+        <translation>Chat ID غير صالح.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="287"/>
+        <source>No Telegram server in test mode.</source>
+        <translation>لا خادم Telegram في وضع الاختبار.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="289"/>
+        <source>Sending…</source>
+        <translation>يُرسل…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="292"/>
+        <source>Test message: the DXCC alerts will arrive here.</source>
+        <translation>رسالة اختبار: ستصل تنبيهات DXCC إلى هنا.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="295"/>
+        <source>Test: message sent.</source>
+        <translation>اختبار: أُرسلت الرسالة.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="296"/>
+        <source>Test failed: %1</source>
+        <translation>فشل الاختبار: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="312"/>
+        <source>Club Log credentials (system keychain)</source>
+        <translation>بيانات دخول Club Log (حافظة مفاتيح النظام)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="324"/>
+        <source>E-mail:</source>
+        <translation>البريد الإلكتروني:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="325"/>
+        <source>Application password:</source>
+        <translation>كلمة مرور التطبيق:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="326"/>
+        <source>Application API key:</source>
+        <translation>مفتاح API للتطبيق:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="327"/>
+        <source>API token (cl_…, optional):</source>
+        <translation>API token (cl_…، اختياري):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="328"/>
+        <source>The same credentials are used for the QSO upload to Club Log. Empty fields keep the stored value.</source>
+        <translation>بيانات الدخول نفسها تُستخدم لرفع QSO إلى Club Log. الحقول الفارغة تبقي القيمة المحفوظة.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="342"/>
+        <source>The system keychain did not accept the credentials.</source>
+        <translation>لم تقبل حافظة مفاتيح النظام بيانات الدخول.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="362"/>
+        <source>The system keychain did not accept the bot token.</source>
+        <translation>لم تقبل حافظة مفاتيح النظام token الخاص بالـ bot.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccOnline.cpp" line="371"/>
+        <source>Telegram alerts need a valid bot token and chat ID.</source>
+        <translation>تنبيهات Telegram تتطلب bot token وchat ID صالحين.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TelegramSender</name>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="58"/>
+        <source>invalid bot token or chat ID</source>
+        <translation>bot token أو chat ID غير صالح</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="67"/>
+        <source>queue full, try again later</source>
+        <translation>الطابور ممتلئ، أعد المحاولة لاحقًا</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="105"/>
+        <source>sent</source>
+        <translation>أُرسل</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="107"/>
+        <source>network error %1</source>
+        <translation>خطأ في الشبكة %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="108"/>
+        <source>HTTP %1</source>
+        <translation>HTTP %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTelegram.cpp" line="87"/>
+        <source>no server in test mode</source>
+        <translation>لا خادم في وضع الاختبار</translation>
+    </message>
+</context>
+<context>
+    <name>GuiWatch</name>
+    <message>
+        <source>Close</source>
+        <translation>إغلاق</translation>
+    </message>
+    <message>
+        <source>Wait</source>
+        <translation>انتظار</translation>
+    </message>
+    <message>
+        <source>NBMODES is not responding</source>
+        <translation>NBMODES لا يستجيب</translation>
+    </message>
+    <message>
+        <source>The transmission was stopped (PTT and audio released). It will not restart by itself: Enable TX is switched off when NBMODES recovers.</source>
+        <translation>أُوقف الإرسال (حُرر PTT والصوت). لن يعود من تلقاء نفسه: يُطفأ «تفعيل TX» عندما يستعيد NBMODES نشاطه.</translation>
+    </message>
+    <message>
+        <source>WARNING: I tried to stop the transmission but the radio did not confirm it. Switch the radio to receive by hand now.</source>
+        <translation>تحذير: حاولت إيقاف الإرسال لكن الراديو لم يؤكده. حوّل الراديو إلى الاستقبال يدويًا الآن.</translation>
+    </message>
+    <message>
+        <source>NBMODES has not responded for %1 s.</source>
+        <translation>لم يستجب NBMODES منذ %1 s.</translation>
+    </message>
+    <message>
+        <source>I prepared the support package in:
+%1
+Send it to IC8TEM with a few words on what you were doing.</source>
+        <translation>أعددت حزمة الدعم في:
+%1
+أرسلها إلى IC8TEM مع بضع كلمات عما كنت تفعله.</translation>
+    </message>
+    <message>
+        <source>I could not prepare the support package (Help menu, when NBMODES works again).</source>
+        <translation>تعذر إعداد حزمة الدعم (قائمة مساعدة، عندما يعمل NBMODES مجددًا).</translation>
+    </message>
+    <message>
+        <source>WARNING: the radio was asked to transmit. Before closing, NBMODES tries to release the PTT; if the radio stays in transmission, switch it to receive by hand.</source>
+        <translation>تحذير: طُلب من الراديو الإرسال. قبل الإغلاق يحاول NBMODES تحرير PTT؛ إن بقي الراديو في الإرسال فحوّله إلى الاستقبال يدويًا.</translation>
+    </message>
+    <message>
+        <source>Close the program?
+
+Close: NBMODES closes now (the latest changes to the window, band and mode may not be saved).
+Wait: give it more time; this message goes away by itself if NBMODES recovers.</source>
+        <translation>إغلاق البرنامج؟
+
+إغلاق: يُغلق NBMODES الآن (قد لا تُحفظ آخر تغييرات النافذة والنطاق والنمط).
+انتظار: أعطه وقتًا أكثر؛ تختفي هذه الرسالة من تلقاء نفسها إن استعاد NBMODES نشاطه.</translation>
+    </message>
+    <message>
+        <source>I could not confirm that the PTT was released: the radio may still be transmitting.
+
+Switch the radio to receive by hand (or turn it off) now.</source>
+        <translation>تعذر التأكد من تحرير PTT: قد يكون الراديو ما زال يرسل.
+
+حوّل الراديو إلى الاستقبال يدويًا (أو أطفئه) الآن.</translation>
+    </message>
+</context>
+<context>
+    <name>SupportBundle</name>
+    <message>
+        <source>Cannot write %1</source>
+        <translation>تعذرت كتابة %1</translation>
+    </message>
+    <message>
+        <source>settings, without passwords, API keys, tokens and e-mail addresses</source>
+        <translation>الإعدادات، دون كلمات مرور ومفاتيح API وtokens وعناوين البريد</translation>
+    </message>
+    <message>
+        <source>program version, Windows, RAM, CPU, screens, sound cards, radio and ports</source>
+        <translation>إصدار البرنامج وWindows وRAM وCPU والشاشات وبطاقات الصوت والراديو والمنافذ</translation>
+    </message>
+    <message>
+        <source>options of the verbose log</source>
+        <translation>خيارات السجل المفصل</translation>
+    </message>
+    <message>
+        <source>memory snapshot of a crash (what the program was doing at that moment)</source>
+        <translation>لقطة ذاكرة لعطل (ما كان البرنامج يفعله في تلك اللحظة)</translation>
+    </message>
+    <message>
+        <source>The memory snapshot is the exception: it cannot be filtered and may contain pieces of what was in memory, passwords included.</source>
+        <translation>لقطة الذاكرة هي الاستثناء: لا يمكن تصفيتها وقد تحتوي أجزاء مما كان في الذاكرة، بما فيها كلمات المرور.</translation>
+    </message>
+    <message>
+        <source>Include the memory snapshot of the crash (it may contain passwords)</source>
+        <translation>تضمين لقطة ذاكرة العطل (قد تحتوي كلمات مرور)</translation>
+    </message>
+    <message>
+        <source>crash report</source>
+        <translation>تقرير العطل</translation>
+    </message>
+    <message>
+        <source>verbose log</source>
+        <translation>السجل المفصل</translation>
+    </message>
+    <message>
+        <source> (%1, only the last %2)</source>
+        <translation> (%1، آخر %2 فقط)</translation>
+    </message>
+    <message>
+        <source>Not included: ADIF log, WAV recordings, ALL.TXT, database, passwords and keys. Your Windows user folder is written as %USERPROFILE%. Nothing is sent: you send the file.</source>
+        <translation>غير مشمول: سجل ADIF وتسجيلات WAV وALL.TXT وقاعدة البيانات وكلمات المرور والمفاتيح. يُكتب مجلد مستخدم Windows بصيغة %USERPROFILE%. لا يُرسل شيء: أنت ترسل الملف.</translation>
+    </message>
+    <message>
+        <source>Support package</source>
+        <translation>حزمة الدعم</translation>
+    </message>
+    <message>
+        <source>A .zip file to send to IC8TEM when something does not work. It will contain:</source>
+        <translation>ملف .zip لإرساله إلى IC8TEM عندما لا يعمل شيء ما. سيحتوي على:</translation>
+    </message>
+    <message>
+        <source>File: %1</source>
+        <translation>الملف: %1</translation>
+    </message>
+    <message>
+        <source>Change folder…</source>
+        <translation>تغيير المجلد…</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>إلغاء</translation>
+    </message>
+    <message>
+        <source>Create package</source>
+        <translation>إنشاء الحزمة</translation>
+    </message>
+    <message>
+        <source>Folder for the support package</source>
+        <translation>مجلد حزمة الدعم</translation>
+    </message>
+    <message>
+        <source>Ready. Send this file to IC8TEM (nothing has been sent):
+%1</source>
+        <translation>جاهزة. أرسل هذا الملف إلى IC8TEM (لم يُرسل شيء):
+%1</translation>
+    </message>
+    <message>
+        <source>Open folder</source>
+        <translation>فتح المجلد</translation>
+    </message>
+    <message>
+        <source>Preparing the support package…</source>
+        <translation>تُحضَّر حزمة الدعم…</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::PotaFeed</name>
+    <message>
+        <source>unreadable answer</source>
+        <translation>رد غير مقروء</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="159"/>
+        <source>%1: download failed</source>
+        <translation>%1: فشل التنزيل</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="161"/>
+        <source>%1: invalid file</source>
+        <translation>%1: ملف غير صالح</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="165"/>
+        <source>%1: %2 (%3 new)</source>
+        <translation>%1: %2 (%3 جديد)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="176"/>
+        <source>NBMODES CALL3.TXT: %1 (%2 new)</source>
+        <translation>CALL3.TXT من NBMODES: %1 (%2 جديد)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="180"/>
+        <source>sources unreachable or too small: </source>
+        <translation>مصادر غير متاحة أو صغيرة جدًا: </translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="191"/>
+        <source>from the previous CALL3.TXT: %1 (+%2 with 6 characters)</source>
+        <translation>من CALL3.TXT السابق: %1 (+%2 بـ 6 أحرف)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="210"/>
+        <source>locators learned on the air: %1</source>
+        <translation>مربعات متعلمة على الهواء: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="224"/>
+        <source>fixed locators: %1</source>
+        <translation>مربعات ثابتة: %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="331"/>
+        <source>writing CALL3.TXT failed</source>
+        <translation>فشلت كتابة CALL3.TXT</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCall3.cpp" line="332"/>
+        <source>%1 callsigns — %2. The previous one is in CALL3.bak.</source>
+        <translation>%1 نداء — %2. السابق في CALL3.bak.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::rxhop::Dialog</name>
+    <message>
+        <source>Band rotation listening (RX only)</source>
+        <translation>الاستماع بتدوير النطاقات (RX فقط)</translation>
+    </message>
+    <message>
+        <source>For unattended listening (for example at night, with spots on PSK Reporter): the band changes every N periods, chosen by night, day and grey line at your locator. Idea of BANDHOPPER by SQ5WBW.</source>
+        <translation>للاستماع دون حضور (مثلًا ليلًا مع spots على PSK Reporter): يتغير النطاق كل N فترة، ويُختار حسب الليل والنهار والخط الرمادي في مربعك. فكرة BANDHOPPER من SQ5WBW.</translation>
+    </message>
+    <message>
+        <source>night</source>
+        <translation>ليل</translation>
+    </message>
+    <message>
+        <source>sunrise grey line</source>
+        <translation>الخط الرمادي عند الشروق</translation>
+    </message>
+    <message>
+        <source>day</source>
+        <translation>نهار</translation>
+    </message>
+    <message>
+        <source>sunset grey line</source>
+        <translation>الخط الرمادي عند الغروب</translation>
+    </message>
+    <message>
+        <source>Locator %1: the sun does not rise or set today. Now: %2.</source>
+        <translation>المربع %1: لا تشرق الشمس ولا تغرب اليوم. الآن: %2.</translation>
+    </message>
+    <message>
+        <source>Locator %1: sunrise %2 UTC, sunset %3 UTC. Now: %4.</source>
+        <translation>المربع %1: الشروق %2 UTC، الغروب %3 UTC. الآن: %4.</translation>
+    </message>
+    <message>
+        <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
+        <translation>اضبط مربعك في الإعدادات › عام: يلزم لمعرفة الشروق والغروب.</translation>
+    </message>
+    <message>
+        <source>Periods on each band</source>
+        <translation>الفترات على كل نطاق</translation>
+    </message>
+    <message>
+        <source>Grey line around sunrise and sunset</source>
+        <translation>الخط الرمادي حول الشروق والغروب</translation>
+    </message>
+    <message>
+        <source> min</source>
+        <translation> min</translation>
+    </message>
+    <message>
+        <source>Night</source>
+        <translation>الليل</translation>
+    </message>
+    <message>
+        <source>Sunrise</source>
+        <translation>الشروق</translation>
+    </message>
+    <message>
+        <source>Day</source>
+        <translation>النهار</translation>
+    </message>
+    <message>
+        <source>Sunset</source>
+        <translation>الغروب</translation>
+    </message>
+    <message>
+        <source>While band rotation listening is on, transmission is blocked: Enable Tx, Tune and CQ are off. The band changes only after the last decode of the period, never while transmitting.</source>
+        <translation>أثناء الاستماع بتدوير النطاقات يُحظر الإرسال: «تفعيل TX» و«ضبط» وCQ مطفأة. يتغير النطاق بعد آخر فك ترميز للفترة فقط، أبدًا أثناء الإرسال.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::wavelog::Queue</name>
+    <message>
+        <source>QSO discarded: %1</source>
+        <translation>استُبعدت QSO: %1</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::MissedCqWindow</name>
+    <message>
+        <source>Missed CQs</source>
+        <translation>CQ الفائتة</translation>
+    </message>
+    <message>
+        <source>Who called CQ and is not in the log on that band (collected only while this window is open, at most %1). Double click: call it, like a double click on the decoded line.</source>
+        <translation>من نادى CQ وليس في السجل على ذلك النطاق (يُجمع ما دامت هذه النافذة مفتوحة، %1 على الأكثر). نقر مزدوج: ناده، كالنقر المزدوج على السطر المفكوك.</translation>
+    </message>
+    <message>
+        <source>Call</source>
+        <translation>النداء</translation>
+    </message>
+    <message>
+        <source>Band</source>
+        <translation>النطاق</translation>
+    </message>
+    <message>
+        <source>SNR</source>
+        <translation>SNR</translation>
+    </message>
+    <message>
+        <source>Heard</source>
+        <translation>مرات السماع</translation>
+    </message>
+    <message>
+        <source>Last heard</source>
+        <translation>آخر سماع</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>مسح</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n station(s)</source>
+        <translation>
+            <numerusform>لا توجد محطات</numerusform>
+            <numerusform>محطة واحدة (%n)</numerusform>
+            <numerusform>محطتان (%n)</numerusform>
+            <numerusform>%n محطات</numerusform>
+            <numerusform>%n محطة</numerusform>
+            <numerusform>%n محطة</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Modes</source>
+        <translation>الأنماط</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name (log)</source>
+        <translation>الاسم (السجل)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Not found on %1</source>
+        <translation>غير موجود على %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Name</source>
+        <translation>الاسم</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>Address</source>
+        <translation>العنوان</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>E-mail</source>
+        <translation>البريد الإلكتروني</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com access…</source>
+        <translation>الوصول إلى QRZ.com…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of the QRZ.com XML subscription</source>
+        <translation>اسم المستخدم وكلمة المرور لاشتراك XML في QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com access</source>
+        <translation>الوصول إلى QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from the QRZ.com XML service, which needs a QRZ.com XML subscription. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>يأتي الاسم والعنوان والمربع من خدمة XML في QRZ.com، وتتطلب اشتراك XML في QRZ.com. تُحفظ كلمة المرور في حافظة مفاتيح النظام، أبدًا في ملف الإعدادات.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your callsign on QRZ.com</source>
+        <translation>نداؤك على QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>saved – leave empty to keep it</source>
+        <translation>محفوظة – اتركها فارغة للإبقاء عليها</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>QRZ.com password</source>
+        <translation>كلمة مرور QRZ.com</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User:</source>
+        <translation>المستخدم:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Password:</source>
+        <translation>كلمة المرور:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the QRZ.com access is removed.</source>
+        <translation>مستخدم فارغ وحفظ: يُزال الوصول إلى QRZ.com.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>System keychain not available: the password cannot be saved.</source>
+        <translation>حافظة مفاتيح النظام غير متاحة: لا يمكن حفظ كلمة المرور.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Remove access</source>
+        <translation>إزالة الوصول</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoData.hpp" line="1"/>
+        <source>More in View › Callsign info</source>
+        <translation>المزيد في عرض › معلومات النداء</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access…</source>
+        <translation>الوصول إلى HamQTH…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>User and password of HamQTH.com (free), used when QRZ.com is not configured</source>
+        <translation>اسم المستخدم وكلمة المرور لـ HamQTH.com (مجاني)، يُستخدم عندما لا يكون QRZ.com مضبوطًا</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH access</source>
+        <translation>الوصول إلى HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Name, address and locator come from HamQTH.com (free account), used when QRZ.com is not configured. The password is kept in the system keychain, never in the settings file.</source>
+        <translation>يأتي الاسم والعنوان والمربع من HamQTH.com (حساب مجاني)، يُستخدم عندما لا يكون QRZ.com مضبوطًا. تُحفظ كلمة المرور في حافظة مفاتيح النظام، أبدًا في ملف الإعدادات.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>your user name on HamQTH</source>
+        <translation>اسم المستخدم على HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>HamQTH password</source>
+        <translation>كلمة مرور HamQTH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfo.cpp" line="1"/>
+        <source>Empty user and Save: the HamQTH access is removed.</source>
+        <translation>مستخدم فارغ وحفظ: يُزال الوصول إلى HamQTH.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::callinfo::OnlineClient</name>
+    <message>
+        <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
+        <source>not configured</source>
+        <translation>غير مضبوط</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
+        <source>no answer</source>
+        <translation>لا رد</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmCallInfoOnline.cpp" line="1"/>
+        <source>HamQTH access refused: %1</source>
+        <translation>رُفض الوصول إلى HamQTH: %1</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="106"/>
+        <source>%1: new on %2 (worked on %3, confirmed on LoTW)</source>
+        <translation>%1: جديد على %2 (عُمل معه على %3، مؤكد على LoTW)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="107"/>
+        <source>%1: new on %2 (worked on %3, not confirmed)</source>
+        <translation>%1: جديد على %2 (عُمل معه على %3، غير مؤكد)</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="109"/>
+        <source>%1: confirmed on LoTW on %2</source>
+        <translation>%1: مؤكد على LoTW على %2</translation>
+    </message>
+    <message>
+        <location filename="../logbook/NbmDxccStatus.hpp" line="110"/>
+        <source>%1: worked on %2, not confirmed</source>
+        <translation>%1: عُمل معه على %2، غير مؤكد</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="144"/>
+        <source>NBMODES — DXCC worked %1, confirmed on LoTW %2</source>
+        <translation>NBMODES — DXCC المعمول معها %1، المؤكدة على LoTW %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDxccAlert.cpp" line="146"/>
+        <source>NBMODES: new DXCC</source>
+        <translation>NBMODES: DXCC جديد</translation>
+    </message>
+</context>
+<context>
+    <name>NbmQ65Presets</name>
+    <message>
+        <source>6 m ionoscatter (30A)</source>
+        <translation>6 m ionoscatter (30A)</translation>
+    </message>
+    <message>
+        <source>6 m TEP (30C)</source>
+        <translation>6 m TEP (30C)</translation>
+    </message>
+    <message>
+        <source>6 m QRP ionoscatter (120E)</source>
+        <translation>6 m QRP ionoscatter (120E)</translation>
+    </message>
+    <message>
+        <source>2 m ionoscatter (60C)</source>
+        <translation>2 m ionoscatter (60C)</translation>
+    </message>
+    <message>
+        <source>EME 6 m and 2 m (60A)</source>
+        <translation>EME 6 m و2 m (60A)</translation>
+    </message>
+    <message>
+        <source>EME 70 cm (60B)</source>
+        <translation>EME 70 cm (60B)</translation>
+    </message>
+    <message>
+        <source>EME 23 cm (60C)</source>
+        <translation>EME 23 cm (60C)</translation>
+    </message>
+    <message>
+        <source>EME 3 cm (60D)</source>
+        <translation>EME 3 cm (60D)</translation>
+    </message>
+    <message>
+        <source>EME 1.25 cm (60E)</source>
+        <translation>EME 1.25 cm (60E)</translation>
+    </message>
+    <message>
+        <source>10 GHz tropo and rain scatter (60D)</source>
+        <translation>10 GHz tropo وrain scatter (60D)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter (15B, Max Drift 50)</source>
+        <translation>Aircraft scatter (15B, Max Drift 50)</translation>
+    </message>
+    <message>
+        <source>TX signal reaches %1 Hz: above ~%2 Hz the radio&apos;s SSB filter cuts the upper tones, lower Tx Hz</source>
+        <translation>إشارة TX تبلغ %1 Hz: فوق ~%2 Hz يقص مرشح SSB للراديو النغمات العليا، اخفض Tx Hz</translation>
+    </message>
+    <message>
+        <source>Max Drift 0 with 15 s above 5 GHz: aircraft scatter Doppler needs Max Drift 50</source>
+        <translation>Max Drift 0 مع 15 s فوق 5 GHz: يحتاج Doppler الـ aircraft scatter إلى Max Drift 50</translation>
+    </message>
+    <message>
+        <source>15 s periods are not recommended on EME: use 60 s</source>
+        <translation>لا يُنصح بفترات 15 s على EME: استخدم 60 s</translation>
+    </message>
+    <message>
+        <source>F Tol %1 Hz is wide for this PC: decoding takes longer, 100-200 Hz is usually enough</source>
+        <translation>F Tol %1 Hz عريض لهذا الحاسوب: يستغرق فك الترميز وقتًا أطول، 100-200 Hz يكفي عادة</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::SettingsSearch</name>
+    <message>
+        <location filename="../widgets/NbmSettingsSearch.cpp" line="61"/>
+        <source>Search the settings (e.g. PTT, serial port, UDP)…</source>
+        <translation>ابحث في الإعدادات (مثل PTT، المنفذ التسلسلي، UDP)…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsSearch.cpp" line="63"/>
+        <source>Type one or more words: the list shows the matching settings; choose one to open its tab and see the field flash.</source>
+        <translation>اكتب كلمة أو أكثر: تعرض القائمة الإعدادات المطابقة؛ اختر واحدًا لفتح تبويبه ورؤية الحقل يومض.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmSettingsSearch.cpp" line="155"/>
+        <source>(nothing found)</source>
+        <translation>(لم يُعثر على شيء)</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::DecodeHistoryDialog</name>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="40"/>
+        <source>Decode history (ALL.TXT)</source>
+        <translation>سجل فكوك الترميز (ALL.TXT)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="45"/>
+        <source>callsign (whole word) or words of the message</source>
+        <translation>النداء (كلمة كاملة) أو كلمات من الرسالة</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="47"/>
+        <source>Callsign or text:</source>
+        <translation>النداء أو النص:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="50"/>
+        <source>All bands</source>
+        <translation>كل النطاقات</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="54"/>
+        <source>Band:</source>
+        <translation>النطاق:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="61"/>
+        <source>Empty = all modes. «Q65» also finds Q65-60A, Q65-30B...</source>
+        <translation>فارغ = كل الأنماط. «Q65» يجد أيضًا Q65-60A وQ65-30B...</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="62"/>
+        <source>Mode:</source>
+        <translation>النمط:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="64"/>
+        <source>From (UTC):</source>
+        <translation>من (UTC):</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="70"/>
+        <source>to:</source>
+        <translation>إلى:</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="76"/>
+        <source>Only received lines</source>
+        <translation>الأسطر المستقبلة فقط</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="81"/>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="180"/>
+        <source>Search</source>
+        <translation>بحث</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="83"/>
+        <source>Export CSV…</source>
+        <translation>تصدير CSV…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="85"/>
+        <source>Reads ALL.TXT only when you press Search.</source>
+        <translation>يقرأ ALL.TXT فقط عند ضغط «بحث».</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>UTC</source>
+        <translation>UTC</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>MHz</source>
+        <translation>MHz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>Band</source>
+        <translation>النطاق</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>Rx/Tx</source>
+        <translation>Rx/Tx</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>Mode</source>
+        <translation>النمط</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="93"/>
+        <source>dB</source>
+        <translation>dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="94"/>
+        <source>Hz</source>
+        <translation>Hz</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="94"/>
+        <source>Message</source>
+        <translation>الرسالة</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="144"/>
+        <source>No ALL.TXT in %1</source>
+        <translation>لا ALL.TXT في %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="152"/>
+        <source>Stop</source>
+        <translation>إيقاف</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="154"/>
+        <source>Searching…</source>
+        <translation>يبحث…</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="216"/>
+        <source>%1 lines found in %2 file(s), %3 lines read</source>
+        <translation>وُجدت %1 أسطر في %2 ملف، وقُرئت %3 أسطر</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="217"/>
+        <source> — shown: the latest %1</source>
+        <translation> — المعروض: آخر %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="220"/>
+        <source> — from %1 to %2</source>
+        <translation> — من %1 إلى %2</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="222"/>
+        <source> — best signal %1 dB</source>
+        <translation> — أفضل إشارة %1 dB</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="224"/>
+        <source> (stopped)</source>
+        <translation> (أُوقف)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="230"/>
+        <source>Export CSV</source>
+        <translation>تصدير CSV</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="233"/>
+        <source>CSV files (*.csv)</source>
+        <translation>ملفات CSV (*.csv)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="238"/>
+        <source>Cannot write %1</source>
+        <translation>تعذرت كتابة %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmDecodeHistory.cpp" line="252"/>
+        <source>%1 lines written to %2</source>
+        <translation>كُتبت %1 أسطر في %2</translation>
+    </message>
+</context>
+<context>
+    <name>NbmFlexDax</name>
+    <message>
+        <source>DAX: the DAX channel that SmartSDR assigns to your slice must be the one of the &quot;DAX RX&quot; device, and a DAX device must not be the Windows default sound device.</source>
+        <translation>DAX: يجب أن تكون قناة DAX التي يعينها SmartSDR لشريحتك هي قناة جهاز «DAX RX»، ولا يجوز أن يكون جهاز DAX هو جهاز الصوت الافتراضي في Windows.</translation>
+    </message>
+    <message>
+        <source>SmartSDR DAX sound cards found: %1.</source>
+        <translation>وُجدت بطاقات صوت SmartSDR DAX: %1.</translation>
+    </message>
+    <message>
+        <source>FlexRadio: DAX sound cards not found. Start SmartSDR and DAX, then press Refresh.</source>
+        <translation>FlexRadio: لم توجد بطاقات صوت DAX. شغّل SmartSDR وDAX ثم اضغط «تحديث».</translation>
+    </message>
+</context>
+<context>
+    <name>NbmTxMacrosPanel</name>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Distance unit</source>
+        <translation>وحدة المسافة</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Kilometres</source>
+        <translation>كيلومترات</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Miles</source>
+        <translation>أميال</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>(the same box as General)</source>
+        <translation>(المربع نفسه الموجود في عام)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros by region</source>
+        <translation>الماكرو حسب الإقليم</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Region %1</source>
+        <translation>الإقليم %1</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros option for JTMS, FSK441, ISCAT, JT6M</source>
+        <translation>خيار الماكرو لـ JTMS وFSK441 وISCAT وJT6M</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Report</source>
+        <translation>التقرير</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Grid</source>
+        <translation>المربع</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>RSQ and serial number</source>
+        <translation>RSQ والرقم التسلسلي</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>TX RSQ</source>
+        <translation>TX RSQ</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>RSQ sent with «RSQ and serial number» (%R), as MSHV: R 1-5, S and Q 1-9</source>
+        <translation>RSQ المرسل مع «RSQ والرقم التسلسلي» (%R)، مثل MSHV: R 1-5، S وQ 1-9</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Number</source>
+        <translation>الرقم</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Serial number (%N); it goes up by one at every QSO logged with «RSQ and serial number»</source>
+        <translation>الرقم التسلسلي (%N)؛ يزيد بواحد عند كل QSO مسجلة بـ «RSQ والرقم التسلسلي»</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros option for MSK144, FT8, FT4, Q65, JT65</source>
+        <translation>خيار الماكرو لـ MSK144 وFT8 وFT4 وQ65 وJT65</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Activity type</source>
+        <translation>نوع النشاط</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Standard</source>
+        <translation>قياسي</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>NA VHF Contest</source>
+        <translation>NA VHF Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>EU VHF Contest</source>
+        <translation>EU VHF Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>ARRL Field Day</source>
+        <translation>ARRL Field Day</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>ARRL RTTY Roundup</source>
+        <translation>ARRL RTTY Roundup</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>WW Digi Contest</source>
+        <translation>WW Digi Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>ARRL Digi Contest</source>
+        <translation>ARRL Digi Contest</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Q65 Pileup</source>
+        <translation>Q65 Pileup</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Field Day exchange</source>
+        <translation>تبادل Field Day</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Roundup exchange</source>
+        <translation>تبادل Roundup</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>The same choice as Advanced › Special operating activity (one setting, two places). Fox and Hound stay with the program.</source>
+        <translation>الاختيار نفسه كما في متقدم › نشاط التشغيل الخاص (إعداد واحد، مكانان). يبقى Fox وHound مع البرنامج.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Placeholders</source>
+        <translation>العناصر النائبة</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>My call = %M   His call = %T   Report (RST or RSQ) = %R   4 characters locator = %G4
+6 characters locator = %G6   Listening frequency (QRG) = %QRG   Serial number = %N
+My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separating numeral + his suffix = %SH</source>
+        <translation>ندائي = %M   نداؤه = %T   التقرير (RST أو RSQ) = %R   المربع 4 أحرف = %G4
+المربع 6 أحرف = %G6   تردد الاستماع (QRG) = %QRG   الرقم التسلسلي = %N
+لاحقتي = %O   لاحقته = %H   رقم الفصل + لاحقتي = %SO   رقم الفصل + لاحقته = %SH</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Generate the messages</source>
+        <translation>توليد الرسائل</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Shows again the messages of the macros with K1ABC as the other station</source>
+        <translation>يعرض رسائل الماكرو مجددًا مع K1ABC كالمحطة الأخرى</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros for JTMS, FSK441, ISCAT, JT6M</source>
+        <translation>ماكرو JTMS وFSK441 وISCAT وJT6M</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Set default macros</source>
+        <translation>ضبط الماكرو الافتراضي</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Macros for MSK144, FT8, FT4, Q65, JT65</source>
+        <translation>ماكرو MSK144 وFT8 وFT4 وQ65 وJT65</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>With Fox or Hound the messages are composed by the program.</source>
+        <translation>مع Fox أو Hound يؤلف البرنامج الرسائل.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>The line stays empty.</source>
+        <translation>يبقى السطر فارغًا.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Some characters are not sent in FSK441, JT6M, JTMS or ISCAT.</source>
+        <translation>بعض الحروف لا تُرسل في FSK441 أو JT6M أو JTMS أو ISCAT.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is empty: the line stays empty.</source>
+        <translation>Tx%1 فارغ: يبقى السطر فارغًا.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is out of format in FT8: it becomes free text and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 خارج التنسيق في FT8: يصير نصًا حرًا ولا يتعرف عليه Auto Seq.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is out of format in FT8: it becomes free text of 13 characters («%2») and Auto Seq does not recognize it.</source>
+        <translation>Tx%1 خارج التنسيق في FT8: يصير نصًا حرًا من 13 حرفًا («%2») ولا يتعرف عليه Auto Seq.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>Tx%1 is a standard message but not of the kind this line needs (Tx2 a report, Tx3 R + report, Tx4 RRR or RR73, Tx5 73, Tx6 and Tx7 CQ): Auto Seq does not recognize it here.</source>
+        <translation>Tx%1 رسالة قياسية لكنها ليست من النوع الذي يحتاجه هذا السطر (Tx2 تقرير، Tx3 R + تقرير، Tx4 RRR أو RR73، Tx5 73، Tx6 وTx7 CQ): لا يتعرف عليها Auto Seq هنا.</translation>
+    </message>
+    <message>
+        <location filename="../widgets/NbmTxMacrosPanel.cpp" line="1"/>
+        <source>You can save it, but in the main window the Tx line stays outlined in red and a warning appears before transmitting it.</source>
+        <translation>يمكنك حفظه، لكن في النافذة الرئيسية يبقى سطر Tx محاطًا بالأحمر ويظهر تحذير قبل إرساله.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::TelnetWindow</name>
+    <message>
+        <source>Telnet cluster</source>
+        <translation>Telnet cluster</translation>
+    </message>
+    <message>
+        <source>Command:</source>
+        <translation>الأمر:</translation>
+    </message>
+    <message>
+        <source>e.g. sh/dx 20, sh/wwv, sh/qrz</source>
+        <translation>مثل sh/dx 20, sh/wwv, sh/qrz</translation>
+    </message>
+    <message>
+        <source>Send</source>
+        <translation>إرسال</translation>
+    </message>
+    <message>
+        <source>Stop scrolling</source>
+        <translation>إيقاف التمرير</translation>
+    </message>
+    <message>
+        <source>Double click on a «DX de» line: QSY and DX call, never TX</source>
+        <translation>نقر مزدوج على سطر «DX de»: QSY ونداء DX، أبدًا TX</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>نسخ</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>مسح</translation>
+    </message>
+    <message>
+        <source>(waiting for the connection)</source>
+        <translation>(بانتظار الاتصال)</translation>
+    </message>
+    <message>
+        <source>connected</source>
+        <translation>متصل</translation>
+    </message>
+    <message>
+        <source>disconnected</source>
+        <translation>غير متصل</translation>
+    </message>
+    <message>
+        <source>Disconnect</source>
+        <translation>قطع الاتصال</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>اتصال</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::AirDataWindow</name>
+    <message>
+        <source>(hidden)</source>
+        <translation>(مخفي)</translation>
+    </message>
+    <message>
+        <source>Aircraft data</source>
+        <translation>بيانات الطائرات</translation>
+    </message>
+    <message>
+        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
+        <translation>بيانات الطائرات: التبادل مع airplanes.live وVHF e Superiori وOpenSky</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>الخدمة</translation>
+    </message>
+    <message>
+        <source>Request</source>
+        <translation>الطلب</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>الوقت</translation>
+    </message>
+    <message>
+        <source>Bytes</source>
+        <translation>البايتات</translation>
+    </message>
+    <message>
+        <source>Limit left</source>
+        <translation>الحد المتبقي</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>الخطأ</translation>
+    </message>
+    <message>
+        <source>Code</source>
+        <translation>الرمز</translation>
+    </message>
+    <message>
+        <source>Flight</source>
+        <translation>الرحلة</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>النوع</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>الموقع</translation>
+    </message>
+    <message>
+        <source>Altitude ft</source>
+        <translation>الارتفاع ft</translation>
+    </message>
+    <message>
+        <source>Speed kt</source>
+        <translation>السرعة kt</translation>
+    </message>
+    <message>
+        <source>Track</source>
+        <translation>المسار</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>العمر</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>النتيجة</translation>
+    </message>
+    <message>
+        <source>Control table</source>
+        <translation>جدول التحكم</translation>
+    </message>
+    <message>
+        <source>Received text</source>
+        <translation>النص المستقبل</translation>
+    </message>
+    <message>
+        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>يستخدم airplanes.live وOpenSky HTTPS: تنتقل البيانات مشفرة، لكن البرنامج يقرؤها واضحة (JSON عادي). يستخدم VHF e Superiori HTTP: لا شيء مشفر. الشيء الوحيد غير المقروء هو token الوصول لـ OpenSky؛ تُخفى هنا دائمًا tokens وكلمات المرور والأسرار.</translation>
+    </message>
+    <message>
+        <source>Only used</source>
+        <translation>المستخدمة فقط</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>إيقاف</translation>
+    </message>
+    <message>
+        <source>Keep what is shown; new exchanges are not added</source>
+        <translation>أبقِ المعروض؛ لا تُضاف تبادلات جديدة</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>نسخ</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>مسح</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori (.feed)…</source>
+        <translation>VHF e Superiori (.feed)…</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>إغلاق</translation>
+    </message>
+    <message>
+        <source>Waiting for the next exchange (every 30 s while Aircraft scatter is on).</source>
+        <translation>بانتظار التبادل التالي (كل 30 s ما دام Aircraft scatter مشغّلًا).</translation>
+    </message>
+    <message>
+        <source>(empty answer)</source>
+        <translation>(رد فارغ)</translation>
+    </message>
+    <message>
+        <source>… cut at 256 KB</source>
+        <translation>… قُطع عند 256 KB</translation>
+    </message>
+    <message>
+        <source>used</source>
+        <translation>مستخدمة</translation>
+    </message>
+    <message>
+        <source>used: window at %1</source>
+        <translation>مستخدمة: نافذة عند %1</translation>
+    </message>
+    <message>
+        <source>discarded: no position</source>
+        <translation>استُبعدت: بلا موقع</translation>
+    </message>
+    <message>
+        <source>discarded: on the ground</source>
+        <translation>استُبعدت: على الأرض</translation>
+    </message>
+    <message>
+        <source>discarded: no altitude</source>
+        <translation>استُبعدت: بلا ارتفاع</translation>
+    </message>
+    <message>
+        <source>discarded: below 5000 ft</source>
+        <translation>استُبعدت: دون 5000 ft</translation>
+    </message>
+    <message>
+        <source>discarded: below 60 kt</source>
+        <translation>استُبعدت: دون 60 kt</translation>
+    </message>
+    <message>
+        <source>No aircraft: empty answer</source>
+        <translation>لا طائرات: رد فارغ</translation>
+    </message>
+    <message>
+        <source>No aircraft: the answer cannot be read (%1)</source>
+        <translation>لا طائرات: تعذرت قراءة الرد (%1)</translation>
+    </message>
+    <message>
+        <source>%1 aircraft in the answer, %2 used for the windows%3</source>
+        <translation>%1 طائرة في الرد، استُخدم منها %2 للنوافذ%3</translation>
+    </message>
+    <message>
+        <source> (first %1 shown)</source>
+        <translation> (عُرضت أول %1)</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori: aircraft source</source>
+        <translation>VHF e Superiori: مصدر الطائرات</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori: aircraft source (.feed file of AirScout)</source>
+        <translation>VHF e Superiori: مصدر الطائرات (ملف .feed من AirScout)</translation>
+    </message>
+    <message>
+        <source>Not imported.</source>
+        <translation>لم يُستورد.</translation>
+    </message>
+    <message>
+        <source>Imported: server %1, user %2, password %3.</source>
+        <translation>استُورد: الخادم %1، المستخدم %2، كلمة المرور %3.</translation>
+    </message>
+    <message>
+        <source>missing</source>
+        <translation>ناقص</translation>
+    </message>
+    <message>
+        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>يُستخدم احتياطًا فقط: عندما لا يرد airplanes.live لدقيقتين، ثم OpenSky. تُحفظ كلمة المرور في حافظة مفاتيح النظام فقط، أبدًا في الإعدادات أو السجل.&lt;br&gt;&lt;b&gt;تحذير:&lt;/b&gt; يستخدم هذا الخادم HTTP دون تشفير، فتنتقل كلمة المرور مقروءة على الشبكة. لا تستخدم كلمة مرور تستخدمها في مكان آخر.</translation>
+    </message>
+    <message>
+        <source>Import .feed file…</source>
+        <translation>استيراد ملف .feed…</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>إزالة</translation>
+    </message>
+    <message>
+        <source>VHF e Superiori feed file</source>
+        <translation>ملف feed لـ VHF e Superiori</translation>
+    </message>
+    <message>
+        <source>AirScout feed (*.feed);;All files (*)</source>
+        <translation>AirScout feed (*.feed);;كل الملفات (*)</translation>
+    </message>
+    <message>
+        <source>The file cannot be read.</source>
+        <translation>تعذرت قراءة الملف.</translation>
+    </message>
+    <message>
+        <source>This is not a valid .feed file of Virtual Radar Server (%1).</source>
+        <translation>هذا ليس ملف .feed صالحًا لـ Virtual Radar Server (%1).</translation>
+    </message>
+    <message>
+        <source>user missing</source>
+        <translation>المستخدم ناقص</translation>
+    </message>
+    <message>
+        <source>Imported. The .feed file is not needed any more by NBMODES; keep it private.</source>
+        <translation>استُورد. لم يعد NBMODES يحتاج إلى ملف .feed؛ أبقه خاصًا.</translation>
+    </message>
+    <message>
+        <source>Imported for this session only: there is no system keychain.</source>
+        <translation>استُورد لهذه الجلسة فقط: لا توجد حافظة مفاتيح للنظام.</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter is off (Accessories › Aircraft scatter): no exchange.</source>
+        <translation>Aircraft scatter مطفأ (الملحقات › Aircraft scatter): لا تبادل.</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter works from 144 MHz up: no exchange on this band.</source>
+        <translation>يعمل Aircraft scatter من 144 MHz فأعلى: لا تبادل على هذا النطاق.</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter is paused on QO-100: no exchange.</source>
+        <translation>Aircraft scatter متوقف على QO-100: لا تبادل.</translation>
+    </message>
+    <message>
+        <source>My locator is missing (Settings): no exchange.</source>
+        <translation>مربعي ناقص (الإعدادات): لا تبادل.</translation>
+    </message>
+    <message>
+        <source>DX locator missing: no exchange until a DX locator is entered.</source>
+        <translation>مربع DX ناقص: لا تبادل حتى يُدخل مربع DX.</translation>
+    </message>
+    <message>
+        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
+        <translation>تبادل كل 30 s. الترتيب: airplanes.live، ثم VHF e Superiori، ثم OpenSky.</translation>
+    </message>
+    <message>
+        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
+        <translation>تبادل كل 30 s. الترتيب: airplanes.live، ثم OpenSky.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::HighlightDialog</name>
+    <message>
+        <source>Highlight callsigns, grids and countries</source>
+        <translation>إبراز النداءات والمربعات والبلدان</translation>
+    </message>
+    <message>
+        <source>The decodes that match are written in italic capitals, in the colour chosen below, in every view. The lines that call me stay red.</source>
+        <translation>تُكتب فكوك الترميز المطابقة بحروف كبيرة مائلة باللون المختار أدناه، في كل العروض. تبقى الأسطر التي تناديني حمراء.</translation>
+    </message>
+    <message>
+        <source>List switched on</source>
+        <translation>القائمة مشغّلة</translation>
+    </message>
+    <message>
+        <source>Callsigns</source>
+        <translation>النداءات</translation>
+    </message>
+    <message>
+        <source>Separate with commas or spaces; * = any characters, e.g. 3Y*, */P. IC8TEM also matches IC8TEM/P and EA8/IC8TEM</source>
+        <translation>افصل بفواصل أو مسافات؛ * = أي حروف، مثل 3Y*، */P. IC8TEM يطابق أيضًا IC8TEM/P وEA8/IC8TEM</translation>
+    </message>
+    <message>
+        <source>Grids</source>
+        <translation>المربعات</translation>
+    </message>
+    <message>
+        <source>The grid written in the message, e.g. JN*, KN05. A 6-character grid also matches its 4-character square, because FT8 messages carry only 4 characters</source>
+        <translation>المربع المكتوب في الرسالة، مثل JN*، KN05. المربع ذو 6 أحرف يطابق أيضًا مربعه ذا 4 أحرف لأن رسائل FT8 تحمل 4 أحرف فقط</translation>
+    </message>
+    <message>
+        <source>Countries</source>
+        <translation>البلدان</translation>
+    </message>
+    <message>
+        <source>Names as in the DXCC list or prefixes, separated by commas, e.g. Italy, OH, HB9</source>
+        <translation>الأسماء كما في قائمة DXCC أو البادئات، مفصولة بفواصل، مثل Italy, OH, HB9</translation>
+    </message>
+    <message>
+        <source>Colour…</source>
+        <translation>اللون…</translation>
+    </message>
+    <message>
+        <source>Colour of the highlighted decodes</source>
+        <translation>لون فكوك الترميز المبرزة</translation>
+    </message>
+    <message>
+        <source>How a highlighted decode looks</source>
+        <translation>كيف يبدو فك الترميز المبرز</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::listen::Block</name>
+    <message>
+        <source>Signal</source>
+        <translation>الإشارة</translation>
+    </message>
+    <message>
+        <source>Lines</source>
+        <translation>الأسطر</translation>
+    </message>
+    <message>
+        <source>Filters</source>
+        <translation>المرشحات</translation>
+    </message>
+    <message>
+        <source>Bypass</source>
+        <translation>Bypass</translation>
+    </message>
+    <message>
+        <source>More…</source>
+        <translation>المزيد…</translation>
+    </message>
+    <message>
+        <source>Depth</source>
+        <translation>العمق</translation>
+    </message>
+    <message>
+        <source>Decoding depth</source>
+        <translation>عمق فك الترميز</translation>
+    </message>
+    <message>
+        <source>More (%1)</source>
+        <translation>المزيد (%1)</translation>
+    </message>
+    <message>
+        <source>All the other reception options; the number says how many differ from the default</source>
+        <translation>كل خيارات الاستقبال الأخرى؛ يدل الرقم على عدد المختلف عن الافتراضي</translation>
+    </message>
+</context>
+<context>
+    <name>NbmNews</name>
+    <message>
+        <source>Satellites: QO-100 is now a band like the others, in full duplex if the radio can do it. New RS-44 band in FT4 with automatic Doppler (CE3SX).</source>
+        <translation>الأقمار الصناعية: QO-100 الآن نطاق كغيره، بـ full duplex إن استطاع الراديو. نطاق RS-44 جديد في FT4 مع Doppler تلقائي (CE3SX).</translation>
+    </message>
+    <message>
+        <source>Two kinds of profile: the light ones, as before, and the full ones, which also change radio, audio and all the settings (IZ5MMT, IU1MJS, IT9RWB).</source>
+        <translation>نوعان من الملفات الشخصية: الخفيفة كما سابقًا، والكاملة التي تغير أيضًا الراديو والصوت وكل الإعدادات (IZ5MMT, IU1MJS, IT9RWB).</translation>
+    </message>
+    <message>
+        <source>Change station on the fly in FT8: your click goes on the air at once, without the 4.5-second limit. With Multi Answer on, the station you click comes first (IU1DOF).</source>
+        <translation>غيّر المحطة أثناء البث في FT8: نقرتك تخرج على الهواء فورًا دون حد 4.5 ثوانٍ. مع Multi Answer مشغّلًا تأتي المحطة التي تنقرها أولًا (IU1DOF).</translation>
+    </message>
+    <message>
+        <source>Log: Multi Answer QSOs can be saved without the Log QSO window, also in a separate ADIF file (DK5EW). NBMODES can read the log of another program to know who you have already worked (IW1DQS).</source>
+        <translation>السجل: يمكن حفظ QSO الـ Multi Answer دون نافذة تسجيل QSO، وأيضًا في ملف ADIF منفصل (DK5EW). يمكن لـ NBMODES قراءة سجل برنامج آخر لمعرفة من عملت معه بالفعل (IW1DQS).</translation>
+    </message>
+    <message>
+        <source>Radio or audio not answering: Monitor turns on anyway, the sound card restarts by itself and the notices are seen in every view (IK0NHT).</source>
+        <translation>الراديو أو الصوت لا يرد: تعمل المراقبة رغم ذلك، وتعيد بطاقة الصوت التشغيل بنفسها، وتظهر الإشعارات في كل العروض (IK0NHT).</translation>
+    </message>
+    <message>
+        <source>In every view: Clear DX button, skipped Tx1 stays skipped, RX and TX lines of the waterfall as you like them (CE3SX). F1 opens the NBMODES manual, with text search.</source>
+        <translation>في كل العروض: زر Clear DX، وTx1 المتخطى يبقى متخطى، وخطوط RX وTX في الشلال كما تحب (CE3SX). F1 يفتح دليل NBMODES مع بحث نصي.</translation>
+    </message>
+    <message>
+        <source>SDRplay, ExtIO and IC-7610 also for MAP65 and QMAP. Q65: signal reports corrected, and listening in several narrow windows together (DK5EW).</source>
+        <translation>SDRplay وExtIO وIC-7610 أيضًا لـ MAP65 وQMAP. Q65: تقارير الإشارة صُحّحت، والاستماع في عدة نوافذ ضيقة معًا (DK5EW).</translation>
+    </message>
+    <message>
+        <source>Mac: corrected the causes we found of NBMODES closing by itself (DV6YDG, IK0LYL). If it still happens, send us the macOS report.</source>
+        <translation>Mac: صُحّحت الأسباب التي وجدناها لإغلاق NBMODES من تلقاء نفسه (DV6YDG, IK0LYL). إن تكرر ذلك فأرسل لنا تقرير macOS.</translation>
+    </message>
+    <message>
+        <source>Lighter: the MSHV decoders use about 30% less CPU with the same decodes, and Decodium starts only when it is needed.</source>
+        <translation>أخف: تستخدم مفككات MSHV نحو 30% CPU أقل بالفكوك نفسها، ويبدأ Decodium عند الحاجة فقط.</translation>
+    </message>
+    <message>
+        <source>Saved WAV files are now really deleted after 7 days. To keep them: ☰ › File › Save › Keep saved WAV files › Forever.</source>
+        <translation>تُحذف ملفات WAV المحفوظة الآن فعلًا بعد 7 أيام. للإبقاء عليها: ☰ › ملف › حفظ › الاحتفاظ بملفات WAV المحفوظة › للأبد.</translation>
+    </message>
+</context>
+<context>
+    <name>nbm::OtherAdifDialog</name>
+    <message>
+        <source>ADIF of another program</source>
+        <translation>ADIF برنامج آخر</translation>
+    </message>
+    <message>
+        <source>The NBMODES log is still empty. Do you already have your QSOs in WSJT-X, JTDX, MSHV or in your station log?</source>
+        <translation>سجل NBMODES ما زال فارغًا. هل لديك QSO في WSJT-X أو JTDX أو MSHV أو في سجل محطتك؟</translation>
+    </message>
+    <message>
+        <source>NBMODES can also use that ADIF file for &quot;worked before&quot;, for the colours, for new DXCC and grids, for the filters, for Multi Answer and for the hunt.</source>
+        <translation>يمكن لـ NBMODES أيضًا استخدام ملف ADIF ذاك لـ «سبق العمل معها» وللألوان وللـ DXCC والمربعات الجديدة وللمرشحات ولـ Multi Answer وللصيد.</translation>
+    </message>
+    <message>
+        <source>ADIF file of the other program</source>
+        <translation>ملف ADIF للبرنامج الآخر</translation>
+    </message>
+    <message>
+        <source>Choose file…</source>
+        <translation>اختيار ملف…</translation>
+    </message>
+    <message>
+        <source>Use it: the file is only read, never changed. New QSOs go only into the NBMODES log, and the QSOs of this file are never sent to Club Log, eQSL, LoTW or other services.
+Import it: its QSOs are copied once into the NBMODES log, without duplicates.</source>
+        <translation>استخدمه: يُقرأ الملف فقط ولا يتغير. تدخل QSO الجديدة سجل NBMODES فقط، ولا تُرسل QSO هذا الملف أبدًا إلى Club Log أو eQSL أو LoTW أو خدمات أخرى.
+استورده: تُنسخ QSO مرة واحدة إلى سجل NBMODES دون تكرار.</translation>
+    </message>
+    <message>
+        <source>This question is asked only once. You find it again in File › Log and in Settings › Log and LoTW.</source>
+        <translation>يُطرح هذا السؤال مرة واحدة فقط. تجده مجددًا في ملف › السجل وفي الإعدادات › السجل وLoTW.</translation>
+    </message>
+    <message>
+        <source>Use it</source>
+        <translation>استخدمه</translation>
+    </message>
+    <message>
+        <source>Import it</source>
+        <translation>استورده</translation>
+    </message>
+    <message>
+        <source>No, thanks</source>
+        <translation>لا، شكرًا</translation>
+    </message>
+    <message>
+        <source>Do not use it any more</source>
+        <translation>لا تستخدمه بعد الآن</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>إغلاق</translation>
+    </message>
+    <message>
+        <source>ADIF (*.adi *.adif);;All files (*)</source>
+        <translation>ADIF (*.adi *.adif);;كل الملفات (*)</translation>
+    </message>
+    <message>
+        <source>This is the NBMODES log: it is already used.</source>
+        <translation>هذا سجل NBMODES: إنه مستخدم بالفعل.</translation>
+    </message>
+    <message>
+        <source>No log of another program found on this computer: choose the ADIF file.</source>
+        <translation>لم يوجد سجل برنامج آخر على هذا الحاسوب: اختر ملف ADIF.</translation>
+    </message>
+    <message>
+        <source>The file is not there now. NBMODES reads it as soon as it comes back.</source>
+        <translation>الملف غير موجود الآن. يقرؤه NBMODES حالما يعود.</translation>
+    </message>
+    <message>
+        <source>%1 MB, last written %2.</source>
+        <translation>%1 MB، آخر كتابة %2.</translation>
+    </message>
+    <message>
+        <source>In use now.</source>
+        <translation>مستخدم الآن.</translation>
     </message>
 </context>
 </TS>
