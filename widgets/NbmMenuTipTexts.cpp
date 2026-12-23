@@ -309,7 +309,6 @@ namespace nbm
         {"nbmActJtdxParallel", QT_TRANSLATE_NOOP ("NbmMenuTips", "Runs JTDX on the same audio to compare the decodes."), nullptr, false, false},
         {"nbmActMshvParallel", QT_TRANSLATE_NOOP ("NbmMenuTips", "Runs MSHV on the same audio to compare the decodes."), nullptr, false, false},
         {"nbmActAutoTest", QT_TRANSLATE_NOOP ("NbmMenuTips", "Runs a series of checks by itself and writes a report."), nullptr, false, false},
-        {"nbmApBenchmarkAction", QT_TRANSLATE_NOOP ("NbmMenuTips", "Measures what the a-priori information adds on sample signals."), nullptr, false, false},
         {"nbmActIc7300Checkup", QT_TRANSLATE_NOOP ("NbmMenuTips", "Guided test with an IC-7300 on HF, step by step. Some steps transmit."), nullptr, false, false},
         {"nbmActPskMap", QT_TRANSLATE_NOOP ("NbmMenuTips", "Map of who receives you and whom you receive according to PSK Reporter."), nullptr, false, false},
         {"nbmActQsyMsg", QT_TRANSLATE_NOOP ("NbmMenuTips", "Prepares a message to agree on another frequency."), nullptr, false, false},

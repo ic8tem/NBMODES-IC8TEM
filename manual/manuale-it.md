@@ -3552,7 +3552,7 @@ La casella **RR73/73** accanto alla tabella decide se anche le righe con RR73 o 
 
 **Impostazioni › Notifiche** ha le voci di JTDX:
 
-- **Notifiche «nuovo» e «già lavorato»**: una riga per ogni categoria (**Controlla ed evidenzia nuovo DXCC**, zona CQ, zona ITU, stato, quadrati, prefissi, nominativi), con **per banda**, **per modo** e **anche bip**;
+- **Notifiche «nuovo» e «già lavorato»**: una riga per ogni categoria (**Controlla ed evidenzia nuovo DXCC**, zona CQ, zona ITU, stato, quadrati, prefissi, nominativi), con **per banda** e **per modo**;
 - **Evidenzia i già lavorati**: **barrato**, **sottolineato** oppure **non mostrarli**;
 - **Mostra DX**: scrive il paese o il prefisso del DX nel messaggio, nel colore «Mio nominativo nel messaggio»;
 - **Evidenzia anche gli altri messaggi standard** (controlla le novità anche su rapporti, RRR e 73) e **Inverti colore testo/sfondo**;
@@ -3560,7 +3560,7 @@ La casella **RR73/73** accanto alla tabella decide se anche le righe con RR73 o 
 
 > **Bip e avvisi sonori: NBMODES non suona mai.**
 >
-> - Le caselle **anche bip**, **Bip col mio nominativo** e **Bip alla prima decodifica** di questa scheda non suonano mai, per scelta: restano per compatibilità con le impostazioni di JTDX, e al loro posto il registro scrive una riga «BIP (senza suono…)».
+> - Le caselle **anche bip**, **Bip col mio nominativo** e **Bip alla prima decodifica** di questa scheda **non ci sono più** (dalla versione dopo la 1.13.0): non suonavano mai. L'importazione da JTDX non porta più nemmeno quelle.
 > - La scheda **Avvisi sonori** delle Impostazioni **non c'è più** (dalla versione dopo la 1.12.0): prometteva suoni che NBMODES non fa. Le scelte salvate in passato restano nel file delle impostazioni, senza effetto, e l'importazione da JTDX non porta più gli avvisi sonori. Le novità si vedono con i colori delle righe; per i DXCC nuovi c'è anche la notifica del desktop, senza suono (qui sotto). Per lo stesso motivo nella finestra **Filtri** non c'è più la pillola «avvisi sonori».
 
 ### Notifica del desktop per i DXCC

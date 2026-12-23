@@ -10226,7 +10226,6 @@ void MainWindow::readFromStdout()                             //readFromStdout
                                                  m_logBook, &m_config.lotw_users ());
     if (!nbmShowOnly) m_bestSP.observe ({m_decodeCycleGeneration, static_cast<quint64> (output.request), decodeContext},
                                         decodedtext0);
-    if (!decodeContext.diskData && !nbmEcho) nbmNotifyBeep (decodedtext0, classification.highlights);
     // IC8TEM-Claude (9/12, voce 34): notifica del desktop per DXCC ATNO / nuovo sulla banda (spenta di serie)
     if (!decodeContext.diskData && !nbmEcho) nbm::dxccDesktopAlert (classification, decodeContext.band, m_logBook, this);
     bool const deferCQSelection = m_bestSP.armed () && decodeContext.mode == "FT4"

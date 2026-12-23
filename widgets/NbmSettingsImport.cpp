@@ -836,6 +836,7 @@ namespace
                 it.newText = QString::number (res.unavailable.size ());
                 it.importable = false;
                 it.detail = res.unavailable.join ('\n');
+                LOG_INFO ("Importazione impostazioni JTDX, senza equivalente: " << res.unavailable.join (", "));   // voce 688: qui l'elenco intero
                 it.note = nbm::SettingsImportDialog::tr ("not imported: NBMODES has no such function yet (list in the tooltip)");
                 L.items << it;
               }
@@ -850,6 +851,7 @@ namespace
       Item it;
       it.label = jtdx ? nbm::SettingsImportDialog::tr ("Window positions, JTDX folders, macros, frequency list, passwords")
                       : nbm::SettingsImportDialog::tr ("Macros, colours, log uploads, passwords");
+      LOG_INFO ("Importazione impostazioni JTDX, mai importate: " << never.join (", "));   // voce 688: l'elenco intero
       it.detail = never.join ('\n');   // voce 597: solo i nomi delle chiavi; ci sono anche gli avvisi sonori di JTDX
       it.importable = false;
       it.note = nbm::SettingsImportDialog::tr ("never imported");
@@ -1193,6 +1195,7 @@ namespace
           it.newText = QString::number (res.unavailable.size ());
           it.importable = false;
           it.detail = res.unavailable.join ('\n');
+          LOG_INFO ("Importazione impostazioni MSHV, senza equivalente: " << res.unavailable.join (", "));   // voce 688
           it.note = nbm::SettingsImportDialog::tr ("not imported: NBMODES has no such function yet (list in the tooltip)");
           L.items << it;
         }
@@ -1322,7 +1325,7 @@ namespace nbm
             auto const same = nbm::SettingsImportDialog::tr ("same value") + (it.advice.isEmpty () ? QString {} : QStringLiteral (" · ") + it.advice);
             auto * c3 = new QTableWidgetItem {it.same () ? same : it.note};
             for (auto * c : {c1, c2, c3}) c->setFlags (Qt::ItemIsEnabled);
-            if (!it.detail.isEmpty ()) for (auto * c : {c0, c1, c2, c3}) c->setToolTip (it.detail);   // voce 122
+            if (!it.detail.isEmpty ()) for (auto * c : {c0, c1, c2, c3}) c->setToolTip (nbm::shortDetail (it.detail));   // voci 122 e 688
             if (it.same ()) for (auto * c : {c0, c1, c2, c3}) c->setForeground (grey);
             if (it.same () ? !it.advice.isEmpty () : !it.importable || it.note.startsWith (QString {"⚠"})) c3->setForeground (orange);
             table->setItem (i, 0, c0);

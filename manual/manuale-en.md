@@ -3141,7 +3141,7 @@ The **RR73/73** box next to the table decides whether lines with RR73 or 73 also
 
 **Settings › Notifications** has the JTDX items:
 
-- **'New one' and 'worked B4' status notifications**: one row for each category (**Check and highlight new DXCC**, CQ zone, ITU zone, state, grids, prefixes, callsigns), with **per band**, **per mode** and **Beep as well**;
+- **'New one' and 'worked B4' status notifications**: one row for each category (**Check and highlight new DXCC**, CQ zone, ITU zone, state, grids, prefixes, callsigns), with **per band** and **per mode**;
 - **Highlight worked ones**: **strike it**, **underline it** or **don't show it**;
 - **Show DX**: writes the country or prefix of the DX in the message, in the «My Call in message» color;
 - **Highlight other standard messages** (checks for novelties also on reports, RRR and 73) and **Inverse text/background color**;
@@ -3149,7 +3149,7 @@ The **RR73/73** box next to the table decides whether lines with RR73 or 73 also
 
 > **Beeps and alert sounds: NBMODES never plays them.**
 >
-> - The boxes **Beep as well**, **Beep on my call** and **Beep on 1st decoded message** of this tab never sound, by design: they stay for compatibility with the JTDX settings, and instead the log writes a line «BIP (senza suono…)» (beep, without sound).
+> - The boxes **Beep as well**, **Beep on my call** and **Beep on 1st decoded message** of this tab **are gone** (from the version after 1.13.0): they never sounded. The import from JTDX no longer brings them either.
 > - The **Alert sounds** tab of the Settings **is gone** (from the version after 1.12.0): it promised sounds that NBMODES never makes. The choices saved in the past stay in the settings file, with no effect, and the import from JTDX no longer brings the sound alerts. New ones are shown with the colors of the lines; for new DXCCs there is also the desktop notification, without sound (below). For the same reason the **Filters** window no longer has the «sound alerts» pill.
 
 ### Desktop notification for DXCC

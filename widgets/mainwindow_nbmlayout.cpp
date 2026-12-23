@@ -22506,46 +22506,6 @@ void MainWindow::nbmUpdaterDialog ()
   dlg.exec ();
 }
 
-// ------------------------------------------------------------------ bip della scheda Notifiche (JTDX)
-void MainWindow::nbmNotifyBeep (DecodedText const& d, std::vector<DecodeHighlightingModel::Highlight> const& types)
-{
-  using H = DecodeHighlightingModel::Highlight;
-  auto const& rules = nbm::notifyRules ();
-  auto const& items = m_config.decode_highlighting ().items ();
-  auto on = [&items] (H h) {
-      for (auto const& i : items) if (i.type_ == h) return i.enabled_;
-      return false;
-    };
-  auto has = [&types] (H h) {return std::find (types.begin (), types.end (), h) != types.end ();};
-  QString why;
-  auto const period = d.string ().left (6).trimmed ();
-  if (rules.beepFirstDecode && period != m_nbmBeepPeriod) why = "prima decodifica del periodo";
-  m_nbmBeepPeriod = period;
-  if (why.isEmpty () && rules.beepMyCall && !m_config.my_callsign ().isEmpty ()
-      && d.message ().contains (Radio::base_callsign (m_config.my_callsign ())))
-    why = "il mio nominativo";
-  if (why.isEmpty ())
-    {
-      static struct {nbm::NotifyCat cat; H base; H band; char const * name;} const cats[] = {
-        {nbm::NotifyCQZone, H::CQZone, H::CQZoneBand, "CQZ"}, {nbm::NotifyITUZone, H::ITUZone, H::ITUZoneBand, "ITUZ"},
-        {nbm::NotifyDXCC, H::DXCC, H::DXCCBand, "DXCC"}, {nbm::NotifyState, H::State, H::StateBand, "stato"},
-        {nbm::NotifyGrid, H::Grid, H::GridBand, "quadrato"}, {nbm::NotifyPrefix, H::NewPrefix, H::PrefixBand, "prefisso"},
-        {nbm::NotifyCall, H::Call, H::CallBand, "nominativo"}};
-      for (auto const& c : cats)
-        if (rules.beep[c.cat] && ((on (c.base) && has (c.base)) || (on (c.band) && has (c.band))))
-          {
-            why = QString {"nuovo %1"}.arg (c.name);
-            break;
-          }
-    }
-  if (why.isEmpty ()) return;
-  qint64 const now = QDateTime::currentMSecsSinceEpoch ();
-  if (now - m_nbmLastBeepMs < 2000) return;   // un bip ogni 2 s al massimo
-  m_nbmLastBeepMs = now;
-  // IC8TEM-Claude (5/12 notte, IC8TEM: «avvisi sonori mai»): niente bip, resta solo la riga nel registro
-  LOG_INFO ("BIP (senza suono, avvisi sonori mai) (" << why.toStdString () << "): " << d.message ().simplified ().toStdString ());
-}
-
 // ------------------------------------------------------------------ G4 popup 3: dati di LIVETROPOVHF
 void MainWindow::nbmLiveTropoOffer ()
 {

@@ -150,7 +150,10 @@ void MainWindow::nbmListenSetup ()
   if (m_nbmApf)
     {
       m_nbmApfAct = make ("nbmActApFilter", tr ("Hold weak unconfirmed AP decodes"),
-                          tr ("The a-priori filter; statistics and held lines are in Tools › A-priori benchmark"),
+                          // voce 688: lo stesso fumetto della casella nella finestra Benchmark (prima un posto vecchio del menu)
+                          QCoreApplication::translate ("nbm::ApBenchmark", "When on, an a-priori decode (a1…a9, q1…q3) is only written to ALL.TXT until its sender is "
+                                                       "active on PSKReporter or the same message is decoded again; it is then shown with a mark "
+                                                       "([PSK], [BIS]). Messages from the station you are in QSO with, addressed to you, are always shown at once."),
                           [this] (bool on) {m_nbmApf->setEnabled (on);});
       connect (m_nbmApf, &nbm::ApFilterService::settingsChanged, this, [this] {nbmListenRefresh ();});
       // IC8TEM-Claude (22/12, voce 567, IK0NHT): la casella della finestra Benchmark anche nel menu AP e in «Altro…»
