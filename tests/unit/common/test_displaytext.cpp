@@ -2162,6 +2162,33 @@ private slots:
     QVERIFY (return_button->isVisible ());
   }
 
+  // voce 720: cambiare carattere (cambio di modo) lascia a ogni riga i suoi colori
+  void fontChangeKeepsLineColours ()
+  {
+    DisplayText display;
+    QTextCursor cursor {display.document ()};
+    QTextCharFormat light;
+    light.setForeground (QColor {"#DBE4F5"});
+    cursor.insertText ("prima riga", light);
+    cursor.insertBlock ();
+    QTextCharFormat mine;
+    mine.setForeground (QColor {"#000000"});
+    mine.setBackground (QColor {"#FF6666"});
+    cursor.insertText ("riga per me", mine);
+
+    display.setContentFont (QFont {"Courier New", 14});
+
+    QTextCursor look {display.document ()};
+    look.setPosition (3);
+    QCOMPARE (look.charFormat ().foreground ().color (), QColor {"#DBE4F5"});
+    QCOMPARE (look.charFormat ().background ().style (), Qt::NoBrush);
+    QCOMPARE (look.charFormat ().font ().pointSize (), 14);
+    look.movePosition (QTextCursor::End);
+    QCOMPARE (look.charFormat ().foreground ().color (), QColor {"#000000"});
+    QCOMPARE (look.charFormat ().background ().color (), QColor {"#FF6666"});
+    QCOMPARE (look.charFormat ().font ().pointSize (), 14);
+  }
+
   void decodesFromTopKeepsFollowingAcrossPeriods ()
   {
     createConfiguration (true);

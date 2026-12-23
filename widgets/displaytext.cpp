@@ -887,7 +887,9 @@ void DisplayText::setContentFont(QFont const& font)
   QTextCursor cursor {document ()};
   cursor.select (QTextCursor::Document);
   cursor.beginEditBlock ();
-  auto char_format = cursor.charFormat ();
+  // IC8TEM-Claude (23/12, voce 720): solo il carattere. Con cursor.charFormat () andava su tutto il testo anche il colore dell'ultima
+  // riga: nel tema Notte, dopo una riga scritta in nero, un cambio di modo faceva nere su scuro tutte le altre
+  QTextCharFormat char_format;
   char_format.setFont (char_font_);
   cursor.mergeCharFormat (char_format);
   cursor.clearSelection ();
