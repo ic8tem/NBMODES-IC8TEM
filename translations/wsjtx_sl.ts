@@ -38575,8 +38575,8 @@ Moja pripona = %O   Njegova pripona = %H   Ločilna števka + moja pripona = %SO
         <translation>Samo Q65: pas preišče v veliko ozkih oknih, da v Pile-up sliši več šibkih klicateljev. Ustavi se pravočasno za vaš odgovor.</translation>
     </message>
     <message>
-        <source>Q65 only: reads more weak signals with little Doppler spread when the calls are not known in advance. The lines read this way are marked (B). It takes a little more CPU.</source>
-        <translation>Samo Q65: prebere več šibkih signalov z majhno Dopplerjevo razširitvijo, kadar klicni znaki niso znani vnaprej. Tako prebrane vrstice so označene z (B). Porabi malo več CPE.</translation>
+        <source>Q65 only: reads more weak signals with little Doppler spread and calls not known in advance, marked (B). Uses a little more CPU.</source>
+        <translation>Samo Q65: prebere več šibkih signalov z majhno Dopplerjevo razširitvijo in vnaprej neznanimi klicnimi znaki, označene z (B). Porabi malo več CPE.</translation>
     </message>
     <message>
         <source>Sets Q65 with one click for each use: EME, ionoscatter, tropo, aircraft. The radio frequency does not change.</source>
