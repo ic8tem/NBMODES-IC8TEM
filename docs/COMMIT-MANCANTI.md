@@ -17,6 +17,7 @@ Priorità di IC8TEM. GUI: schermi piccoli e viste JTDX, MSHV e compatta. FT8 e F
 - **[DA FARE] 747**, FT4: decodifica arrivata a turno di TX già iniziato, rispondere subito o al turno dopo. Risposta: «Decide l'operatore», con una casella. Prima misurare entro quale ritardo un DX decodifica ancora; di serie resta il comportamento di oggi.
 - **[DA FARE] 748**, DX che interessa in FT4 mentre si è in FT8: avviso, e con un clic cambiano insieme frequenza e modo. Risposta: «Avvisa, cambio con un clic». Mai TX da solo. Partire dalle «Segnalazioni DX», dove il doppio clic cambia già modo: vedere che cosa manca.
 - **[DA FARE] 749**, caccia al DX (W&P) in FT8 e in FT4, con le scelte adattate ai periodi corti. Prima uno studio corto col registro, e le proposte a IC8TEM.
+- **[IN CORSO] 750**, benchmark fra il Decodium ufficiale (IU8LMC 1.0.1049, 9H1SR 1.0.1051) e NBMODES, FT8 e FT4: sensibilità, registrazioni vere, banda affollata, righe false, CPU, RAM, tempi. IC8TEM (23/12): «voglio un benchmark approfondito tra decodium così come compilato da iu8lmc e 9h1sr, ed il mio nbmodes. voglio capire chi vince», poi «Sì, procedi» a scaricare i due programmi e a compilare il loro decoder su un ramo di prova. Regole scritte prima dei risultati; NBMODES misurato anche senza il Decodium della fase tardiva. Rapporto: `docs/BENCHMARK-DECODIUM-750.md` (sessione 732).
 
 ## Per la 1.13 (deciso da IC8TEM il 22/12)
 
