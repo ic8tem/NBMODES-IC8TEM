@@ -80,6 +80,8 @@ program test_q65_windows
   call check_not_used()
   call check_noise()
   call check_known_always()
+  call check_average_others()
+  call check_average_covers()
 
   call decoder%destroy()
   if(nfail.ne.0) then
@@ -662,5 +664,67 @@ contains
     print '(a,2i3)', '       noto debole lontano da RX letto con la lista, finestre spente e accese ',heard
     call verify(heard(1).eq.3,'tempo finito: chi e'' gia'' in elenco si cerca lo stesso sulla sua frequenza')
   end subroutine check_known_always
+
+! IC8TEM-Claude (23/12, voce 717): media accesa, finestre spente, niente da leggere su RX. La ricerca sulla media riscriveva
+! la lista dei sincronismi, e chi in questo periodo sta in un posto nuovo non si provava piu'. Media spenta: il paragone
+  subroutine check_average_others()
+    character(len=37), parameter :: WHO(6)=[character(len=37) :: 'CQ DK3WG JO72','CQ OZ9AAR JO46','CQ G4BCD IO91', &
+         'CQ W9XYZ EN37','CQ PA3STU JO22','CQ F6ABC JN18']
+    real, parameter :: place(6)=[350.0,730.0,1110.0,1620.0,2000.0,2380.0]
+    integer :: n,k,i,heard(0:1),wrong
+    integer, allocatable :: again(:)
+    heard=0
+    wrong=0
+    allocate(again(nseed))
+    call random_seed(get=again)
+    do k=0,1
+       call random_seed(put=again)              ! gli stessi quattro periodi
+       call quiet_session(k.eq.1)
+       do n=1,4
+          call make_period(WHO,place+40.0*n,[(-22.0,i=1,6)])
+          call run_period(n-1)
+          wrong=wrong+ndecodes-sum([(times(WHO(i)),i=1,6)])
+       enddo
+       heard(k)=sum([(times(WHO(i)),i=1,6)])
+    enddo
+    print '(a,2i3)', '       sei stazioni che si spostano, ultimo periodo, media spenta e accesa ',heard
+    call verify(heard(0).eq.6 .and. heard(1).eq.6,'media accesa: le altre stazioni in banda si leggono come a media spenta')
+    call verify(wrong.eq.0,'media accesa: nessuna riga falsa')
+  end subroutine check_average_others
+
+! Il debole su RX esce solo dalla media; nell'ultimo periodo uno forte chiama 80 Hz sopra, dentro la banda del debole
+  subroutine check_average_covers()
+    character(len=37), parameter :: FAINT='CQ OZ9AAR JO46',LOUD='CQ DK3WG JO72'
+    integer :: n,k,heard(2),alone
+    heard=0
+    alone=0
+    do k=1,3
+       call quiet_session(.true.)
+       do n=1,4
+          if(n.lt.4) call make_period([FAINT],[1500.0],[-28.5])
+          if(n.eq.4) call make_period([FAINT,LOUD],[1500.0,1580.0],[-28.5,-20.0])
+          call run_period(n-1)
+       enddo
+       heard=heard+[times(FAINT),times(LOUD)]
+       alone=alone+ndecodes-times(FAINT)-times(LOUD)
+    enddo
+    print '(a,2i3)', '       debole dalla media e forte sopra di lui, ultimo periodo ',heard
+    call verify(heard(1).gt.0 .and. heard(2).eq.3 .and. alone.eq.0, &
+         'riga della media su RX: non copre chi trasmette adesso sulla sua banda')
+  end subroutine check_average_covers
+
+  subroutine quiet_session(average)
+    logical, intent(in) :: average
+    call new_session(0)
+    options%receive_frequency=1500
+    options%tolerance=50
+    options%low_frequency=200
+    options%high_frequency=2800
+    options%contest=0
+    options%pileup=.false.
+    options%eme=.true.
+    options%effort=1
+    options%average=average
+  end subroutine quiet_session
 
 end program test_q65_windows
