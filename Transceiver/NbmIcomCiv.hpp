@@ -175,14 +175,35 @@ namespace nbm
     bool select (bool sub) {return sent (QByteArray::fromHex (sub ? "07D1" : "07D0"));}
 
     // frequenza della banda scelta (set = comando 05). La radio la rifiuta se quella banda e' gia' sull'altro ricevitore:
-    // si scambiano Main e Sub (07 B0) e si riprova
+    // si scambiano Main e Sub (07 B0) e si riprova. Rifiutata anche cosi' (fuori banda): si rimettono com'erano
     bool frequency (bool sub, QByteArray const& set)
     {
-      return select (sub) && (sent (set) || (exchange () && select (sub) && sent (set)));
+      if (!select (sub)) return false;
+      if (sent (set)) return true;
+      if (!exchange ()) return false;
+      if (select (sub) && sent (set)) return true;
+      exchange ();
+      return false;
     }
-    bool exchange () {return sent (QByteArray::fromHex ("07B0"));}
+
+    // IC8TEM-Claude (23/12, voce 712, IC8TEM): lo stesso fuori dal satellite, dopo che la radio ha rifiutato set (comando 05).
+    // L'altro ricevitore puo' essere in FM: il modo e il DATA di prima vengono dietro. Mai in trasmissione
+    bool otherReceiver (IcomModeSplit& modes, QByteArray const& set)
+    {
+      bool data {false};
+      auto const civMode = modes.mode (&data);
+      if (!exchange ()) return false;
+      if (!sent (set))
+        {
+          exchange ();
+          return false;
+        }
+      if (civMode >= 0) modes.setMode (civMode, data);
+      return true;
+    }
 
   private:
+    bool exchange () {return sent (QByteArray::fromHex ("07B0"));}
     static QByteArray function (int civ) {return QByteArray::fromHex (0x60 == civ ? "1A07" : "165A");}
     bool sent (QByteArray const& body)
     {

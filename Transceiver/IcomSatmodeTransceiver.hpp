@@ -36,12 +36,9 @@ protected:
 
   bool satmode () const {return satmode_;}
   bool satmode_usable () const {return sat_available () && refusals_ < satellite_retries;}
-  // Dopo un satellite Main e Sub restano sulle bande di discesa e salita: una frequenza rifiutata si riprova scambiandoli
-  // (07 B0). Vale fino alla chiusura della radio, se no all'uscita i 144 MHz, rimasti sul Sub, chiuderebbero il CAT
-  bool bands_moved () const {return bands_moved_;}
   void satmode_reset ()                                    // radio appena aperta
   {
-    satmode_ = bands_moved_ = false;
+    satmode_ = false;
     refusals_ = 0;
     tx_mode_done_ = UNK;
   }
@@ -59,7 +56,6 @@ protected:
   void do_satellite (Satellite const& now, MODE back) override
   {
     auto& left = satellite_residue ();
-    bands_moved_ = true;
     if (!now.active) restore_tx_mode (back);
     if ((satmode_ || left.satmode) && !(now.active && now.duplex)) satmode_off ();
     tx_mode_done_ = UNK;
@@ -208,7 +204,6 @@ private:
   }
 
   bool satmode_ {false};                                   // in uso: Main = ricezione, Sub = trasmissione
-  bool bands_moved_ {false};
   unsigned refusals_ {0};
   MODE tx_mode_done_ {UNK};                                // modo gia' messo sul VFO di trasmissione
 };

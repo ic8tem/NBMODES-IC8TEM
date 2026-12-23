@@ -80,8 +80,9 @@ namespace nbm
       virtual void setBandFrequency (bool /*sub*/, quint64 /*hz*/) {}
       // false = la radio non ha i modi dati: DataU e DataL diventano USB e LSB (TS-2000, IC-910H)
       virtual bool dataModes () const {return true;}
-      // dopo una banda satellite: se la frequenza e' sulla banda dell'altro ricevitore si scambiano Main e Sub
-      bool exchangeBands {false};
+      // IC8TEM-Claude (23/12, voce 712, IC8TEM): IC-9700, IC-9100 e IC-910H rifiutano una banda che e' gia' sull'altro
+      // ricevitore: si scambiano Main e Sub e si riprova. Falso in trasmissione
+      bool exchangeBands {true};
 
       QString model () const {return model_;}
       Family family () const {return family_;}

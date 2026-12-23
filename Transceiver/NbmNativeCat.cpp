@@ -101,7 +101,7 @@ namespace nbm
           bool ok {false};
           auto const set = QByteArray::fromHex ("05") + icomBcd (hz, frequency_bytes_ < 5 ? 5 : frequency_bytes_);
           command (set, &ok);
-          if (!ok && exchangeBands && satellite () && satmode_.exchange ()) command (set, &ok);   // voce 660
+          if (!ok && exchangeBands && satellite ()) ok = satmode_.otherReceiver (mode_split_, set);   // voci 660 e 712
           if (!ok) throw Error {QStringLiteral ("Icom CI-V: the radio refused the frequency %1 Hz").arg (hz)};
         }
 

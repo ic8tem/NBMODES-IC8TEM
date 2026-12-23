@@ -221,9 +221,9 @@ void IcomLanTransceiver::set_frequency (Frequency f, bool other_vfo)
   bool ok {false};
   if (other_vfo) command (QByteArray::fromHex ("2501") + bcd, &ok);
   else command (QByteArray::fromHex ("05") + bcd, &ok);
-  // voce 660: dopo un satellite la banda puo' essere rimasta sull'altro ricevitore
-  if (!ok && !other_vfo && bands_moved () && sat_available () && satmode_civ_.exchange ())
-    command (QByteArray::fromHex ("05") + bcd, &ok);
+  // voci 660 e 712: la banda e' gia' sull'altro ricevitore
+  if (!ok && !other_vfo && sat_available () && !keyed_ && !state ().ptt ())
+    ok = satmode_civ_.otherReceiver (mode_split_, QByteArray::fromHex ("05") + bcd);
   if (!ok)
     throw error {tr ("Icom LAN: the radio refused the frequency %1 Hz").arg (f)};
 }
