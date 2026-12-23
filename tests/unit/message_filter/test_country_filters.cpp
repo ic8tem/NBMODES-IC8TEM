@@ -79,12 +79,14 @@ private Q_SLOTS:
     for (bool include_wae : {false, true})
       {
         for (auto const * call : {"TA1ABC", "TA2ABC"})
-          for (auto const * territory : {"Turkey", "AS Turkey", "EU Turkey", "turkey"})
+          for (auto const * territory : {"Turkey", "AS Turkey", "EU Turkey", "turkey", "Asiatic Turkey", "european turkey", "Turk", "urkey", "turk"})
             {
               QString const name = !include_wae || QString {call}.startsWith ("TA2") ? "AS Turkey" : "EU Turkey";
               auto const row = QString {"%1-%2-%3"}.arg (include_wae ? "WAE" : "DXCC").arg (call).arg (territory);
               QTest::newRow (qPrintable (row)) << include_wae << QString {call} << QString {territory}
-                                             << name.contains (territory);
+                                             // voce 685: anche senza maiuscole e col nome intero di cty.dat
+                                             << ((name.contains (territory) && QString {territory} != "urkey") || QString {territory} == "turkey"
+                                                 || !QString {territory}.compare (name.startsWith ("AS") ? "Asiatic Turkey" : "European Turkey", Qt::CaseInsensitive));
             }
         for (auto const * call : {"2M0BDR", "G0FBJ"})
           for (auto const * territory : {"Scotland", "Shetland"})
@@ -120,6 +122,9 @@ private Q_SLOTS:
     visibility_context.territory1 = territory;
     visibility_context.countryName = [this, view] (QString const& sender_call) {
       return logbook_->countries ()->lookup (sender_call).identity (view).abbreviated_name;
+    };
+    visibility_context.countryFullName = [this, view] (QString const& sender_call) {
+      return logbook_->countries ()->lookup (sender_call).identity (view).name;
     };
     QCOMPARE (DecodeOutputPlan::decideVisibilityFilter (decoded, visibility_context).filtered, expected);
   }

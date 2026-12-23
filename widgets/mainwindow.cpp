@@ -32,6 +32,7 @@
 #include "NbmLogGuard.hpp"   // IC8TEM-Claude (9/12, voce 5 + V11): log all'RR73 e niente doppio log
 #include "NbmAddressedToMe.hpp"   // voce 643: dualLineForMe
 #include "NbmHoundLine.hpp"       // voce 683
+#include "logbook/NbmTerritory.hpp"   // voce 685
 #include "NbmGpu.hpp"
 #include "NbmTheme.hpp"
 #include "NbmStrips.hpp"
@@ -5140,14 +5141,14 @@ void MainWindow::nbmFastDecodeLine (QString message, char source)
           ui->actionHighlightTerritory3->isChecked() or ui->actionHighlightTerritory4->isChecked()) {
         auto const& looked_up = m_logBook.countries ()->lookup (deCall);
         auto const entity_view = m_config.include_WAE_entities () ? AD1CCty::EntityView::WAE : AD1CCty::EntityView::DXCC;
-        auto const& countryName = looked_up.identity (entity_view).abbreviated_name;
-        if (ui->actionHighlightTerritory1->isChecked() && countryName.contains(m_config.Territory1())
+        auto const& country = looked_up.identity (entity_view);
+        if (ui->actionHighlightTerritory1->isChecked() && nbm::territoryMatches (m_config.Territory1 (), country.abbreviated_name, country.name)
             && (m_config.Territory1()!="") && !ui->cbBypass->isChecked()) ui->decodedTextBrowser->highlight_callsign(deCall, QColor(115,43,245), QColor(255,255,255), true);
-        if (ui->actionHighlightTerritory2->isChecked() && countryName.contains(m_config.Territory2())
+        if (ui->actionHighlightTerritory2->isChecked() && nbm::territoryMatches (m_config.Territory2 (), country.abbreviated_name, country.name)
             && (m_config.Territory2()!="") && !ui->cbBypass->isChecked()) ui->decodedTextBrowser->highlight_callsign(deCall, QColor(115,43,245), QColor(255,255,255), true);
-        if (ui->actionHighlightTerritory3->isChecked() && countryName.contains(m_config.Territory3())
+        if (ui->actionHighlightTerritory3->isChecked() && nbm::territoryMatches (m_config.Territory3 (), country.abbreviated_name, country.name)
             && (m_config.Territory3()!="") && !ui->cbBypass->isChecked()) ui->decodedTextBrowser->highlight_callsign(deCall, QColor(115,43,245), QColor(255,255,255), true);
-        if (ui->actionHighlightTerritory4->isChecked() && countryName.contains(m_config.Territory4())
+        if (ui->actionHighlightTerritory4->isChecked() && nbm::territoryMatches (m_config.Territory4 (), country.abbreviated_name, country.name)
             && (m_config.Territory4()!="") && !ui->cbBypass->isChecked()) ui->decodedTextBrowser->highlight_callsign(deCall, QColor(115,43,245), QColor(255,255,255), true);
       }
   }
@@ -22018,6 +22019,12 @@ DecodeOutputPlan::KeywordFilterDecision MainWindow::decodeFilterDecision (
     visibilityContext.today = QDateTime::currentDateTimeUtc().toString("yyyy-MM-dd");
     visibilityContext.yesterday = QDateTime::currentDateTimeUtc().addDays(-1).toString("yyyy-MM-dd");
   }
+  visibilityContext.countryFullName = [this, classification] (QString const& deCall) {   // voce 685
+    auto const entity_view = m_config.include_WAE_entities () ? AD1CCty::EntityView::WAE : AD1CCty::EntityView::DXCC;
+    if (classification && classification->sender == deCall && classification->entity)
+      return classification->entity->identity (entity_view).name;
+    return m_logBook.countries ()->lookup (deCall).identity (entity_view).name;
+  };
   visibilityContext.countryName = [this, classification] (QString const& deCall) {
     auto const entity_view = m_config.include_WAE_entities () ? AD1CCty::EntityView::WAE : AD1CCty::EntityView::DXCC;
     if (classification && classification->sender == deCall && classification->entity)
@@ -22136,14 +22143,14 @@ void MainWindow::applyHighlighting(const DecodedText& decodedtext, DisplayText *
         auto const looked_up = classification && classification->entity
           ? *classification->entity : m_logBook.countries ()->lookup (deCall);
         auto const entity_view = m_config.include_WAE_entities () ? AD1CCty::EntityView::WAE : AD1CCty::EntityView::DXCC;
-        auto const& countryName = looked_up.identity (entity_view).abbreviated_name;
-        if (ui->actionHighlightTerritory1->isChecked() && countryName.contains(m_config.Territory1())
+        auto const& country = looked_up.identity (entity_view);
+        if (ui->actionHighlightTerritory1->isChecked() && nbm::territoryMatches (m_config.Territory1 (), country.abbreviated_name, country.name)
             && (m_config.Territory1()!="") && !ui->cbBypass->isChecked()) decodePane->highlight_callsign(deCall, QColor(115,43,245), QColor(255,255,255), true);
-        if (ui->actionHighlightTerritory2->isChecked() && countryName.contains(m_config.Territory2())
+        if (ui->actionHighlightTerritory2->isChecked() && nbm::territoryMatches (m_config.Territory2 (), country.abbreviated_name, country.name)
             && (m_config.Territory2()!="") && !ui->cbBypass->isChecked()) decodePane->highlight_callsign(deCall, QColor(115,43,245), QColor(255,255,255), true);
-        if (ui->actionHighlightTerritory3->isChecked() && countryName.contains(m_config.Territory3())
+        if (ui->actionHighlightTerritory3->isChecked() && nbm::territoryMatches (m_config.Territory3 (), country.abbreviated_name, country.name)
             && (m_config.Territory3()!="") && !ui->cbBypass->isChecked()) decodePane->highlight_callsign(deCall, QColor(115,43,245), QColor(255,255,255), true);
-        if (ui->actionHighlightTerritory4->isChecked() && countryName.contains(m_config.Territory4())
+        if (ui->actionHighlightTerritory4->isChecked() && nbm::territoryMatches (m_config.Territory4 (), country.abbreviated_name, country.name)
             && (m_config.Territory4()!="") && !ui->cbBypass->isChecked()) decodePane->highlight_callsign(deCall, QColor(115,43,245), QColor(255,255,255), true);
       }
   }

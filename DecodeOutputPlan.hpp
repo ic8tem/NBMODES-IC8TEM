@@ -156,7 +156,8 @@ namespace DecodeOutputPlan
     QString yesterday;
     // Lazy resolvers so expensive logbook lookups run only when a matching
     // hide filter is enabled and the message was not always-passed.
-    std::function<QString (QString const& deCall)> countryName;
+    std::function<QString (QString const& deCall)> countryName;       // nome breve, come a video
+    std::function<QString (QString const& deCall)> countryFullName;   // voce 685: nome di cty.dat
     std::function<QString (QString const& deCall)> continent;
     std::function<bool (QString const& deCall, QString const& deGrid)> workedBeforeOnBand;
   };

@@ -1,5 +1,6 @@
 #include "DecodeOutputPlan.hpp"
 #include "NbmCallLists.hpp"
+#include "logbook/NbmTerritory.hpp"
 #include "widgets/NbmTxLogIndex.hpp"
 
 #include "MessageFilter.hpp"
@@ -145,19 +146,20 @@ namespace
   {
     if (context.bypass) return false;
     bool const usesTerritory = (context.hideTerritory1 && !context.territory1.isEmpty())
+      auto const fullName = context.countryFullName ? context.countryFullName(deCall) : QString {};
       || (context.hideTerritory2 && !context.territory2.isEmpty())
       || (context.hideTerritory3 && !context.territory3.isEmpty())
       || (context.hideTerritory4 && !context.territory4.isEmpty());
     if (usesTerritory && context.countryName) {
       auto const countryName = context.countryName(deCall);
       if (context.hideTerritory1 && !context.territory1.isEmpty()
-          && countryName.contains(context.territory1)) return true;
+          && nbm::territoryMatches (context.territory1, countryName, fullName)) return true;
       if (context.hideTerritory2 && !context.territory2.isEmpty()
-          && countryName.contains(context.territory2)) return true;
+          && nbm::territoryMatches (context.territory2, countryName, fullName)) return true;
       if (context.hideTerritory3 && !context.territory3.isEmpty()
-          && countryName.contains(context.territory3)) return true;
+          && nbm::territoryMatches (context.territory3, countryName, fullName)) return true;
       if (context.hideTerritory4 && !context.territory4.isEmpty()
-          && countryName.contains(context.territory4)) return true;
+          && nbm::territoryMatches (context.territory4, countryName, fullName)) return true;
     }
     if (context.hideWorkedBefore && context.workedBeforeOnBand
         && context.workedBeforeOnBand(deCall, deGrid)) return true;
