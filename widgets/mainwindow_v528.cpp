@@ -567,7 +567,20 @@ void MainWindow::nbm1024Arrange (bool force)
   in.headH = std::max (0, ui->rh_decodes_widget->height () - ui->decodedTextBrowser2->height ());
   if (in.headH <= 0 || in.headH > 60) in.headH = 26;
   in.dxH = dxW->sizeHint ().height ();
-  in.txRowH = std::min (std::max (ui->tx1->sizeHint ().height (), ui->txb1->sizeHint ().height ()), ui->tx1->maximumHeight ());
+  // 23/12 (voce 562, foto con schermo non piccolo): il minimo del foglio di stile (20 px, 22 il campo evidenziato) vince sul
+  // massimo messo dalla vista (19) e il bordo sotto di Tx6 restava fuori. Altezza vera di ogni riga; txMore = quello in piu'
+  QWidget * const tb[] {ui->txb1, ui->txb2, ui->txb3, ui->txb4, ui->txb5, ui->txb6};
+  QWidget * const tx[] {ui->tx1, ui->tx2, ui->tx3, ui->tx4, ui->tx5, ui->tx6};
+  auto trueH = [] (QWidget const * w) {return std::max (std::min (w->sizeHint ().height (), w->maximumHeight ()), w->minimumHeight ());};
+  int txMore = 0;
+  in.txRowH = QWIDGETSIZE_MAX;
+  for (int i = 0; i < 6; ++i)
+    {
+      int const row = std::max (trueH (tx[i]), trueH (tb[i]));
+      in.txRowH = std::min (in.txRowH, row);
+      txMore += row;
+    }
+  txMore -= 6 * in.txRowH;
   in.txGap = std::max (0, tg->verticalSpacing ());
   in.btnH = bw->sizeHint ().height ();
   // voce 562 (prova a 819x476): il minimo dei pulsanti e delle caselle col foglio di stile e' di 4 px e a corto di altezza la
@@ -582,7 +595,7 @@ void MainWindow::nbm1024Arrange (bool force)
   // voce 562: riquadro Comandi aperto, alto quanto il suo contenuto (se manca posto cede lui, fino a due righe)
   // column () conta tre spazi uguali; quello fra Frequenza RX e la colonna e' di rightLayout (8-12 px) e Tx1-Tx6 hanno 8 px di margine
   int const colGap = s.rightCol->layout () ? std::max (0, s.rightCol->layout ()->spacing ()) : in.gap;
-  in.dxH += colGap - in.gap + 8;
+  in.dxH += colGap - in.gap + 8 + txMore;
   int const noCommandsH = in.dxH;
   auto * const area = qobject_cast<QScrollArea *> (s.commands.data ());
   int const fullH = area && area->widget () ? area->widget ()->sizeHint ().height () : 0;
@@ -600,10 +613,12 @@ void MainWindow::nbm1024Arrange (bool force)
       int const maxH = std::max (area->minimumHeight (), std::min (fullH, s.commandsRoom));
       if (area->maximumHeight () != maxH) area->setMaximumHeight (maxH);
     }
-  if (!force && c.txColumn == s.txColumn && ui->controls_stack_widget->maximumHeight () >= c.txH) return;
+  // riquadro alto quanto le righe piu' gli 8 px di margine della pila di schede, come la compatta (voce 562, foto a
+  // 1920x1000: il margine si contava dalle righe della compatta, col carattere piu' grande calava e tagliava il bordo di Tx6).
+  // 23/12: il confronto non contava gli 8 px
+  int const h = c.txH + txMore + 8;
+  if (!force && c.txColumn == s.txColumn && ui->controls_stack_widget->minimumHeight () >= h) return;   // piu' alto: coda del Fox
   s.txColumn = c.txColumn;
-  QWidget * const tb[] {ui->txb1, ui->txb2, ui->txb3, ui->txb4, ui->txb5, ui->txb6};
-  QWidget * const tx[] {ui->tx1, ui->tx2, ui->tx3, ui->tx4, ui->tx5, ui->tx6};
   for (int i = 0; i < 6; ++i) {tg->removeWidget (tb[i]); tg->removeWidget (tx[i]);}
   for (int col = 0; col < 8; ++col) tg->setColumnStretch (col, 0);
   for (int r = 0; r < 8; ++r) tg->setRowStretch (r, 0);
@@ -616,9 +631,6 @@ void MainWindow::nbm1024Arrange (bool force)
     }
   if (c.txColumn) tg->setColumnStretch (1, 1);
   else {tg->setColumnStretch (1, 1); tg->setColumnStretch (3, 1);}
-  // riquadro alto quanto le righe piu' gli 8 px di margine della pila di schede, come la compatta (voce 562, foto a
-  // 1920x1000: il margine si contava dalle righe della compatta, col carattere piu' grande calava e tagliava il bordo di Tx6)
-  int const h = c.txH + 8;
   ui->controls_stack_widget->setMinimumHeight (h);
   ui->controls_stack_widget->setMaximumHeight (h + 4);
   // revisione: la compatta limita la scheda dei messaggi a tre righe (nbmCapTxTabs): in colonna sei righe si accavallavano
