@@ -731,6 +731,7 @@ set (LANGUAGES
   nl				# Dutch
   ro				# Romanian
   sk				# Slovak
+  sl				# Slovenian (23/12)
   # NBMODES-IC8TEM (L2b, voce 45, 9/12): secondo gruppo, si arriva a 37 lingue; ar, he, ur da
   # destra a sinistra (L10nLoader)
   ar				# Arabic
