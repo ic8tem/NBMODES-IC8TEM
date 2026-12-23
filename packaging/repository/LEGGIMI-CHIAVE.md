@@ -39,7 +39,7 @@ gpg --armor --export-secret-keys > "$HOME/Desktop/chiave-segreta.asc"
 4. In **Secret** incolla tutto il contenuto di `chiave-segreta.asc`, aperto col Blocco note, comprese le righe
    `-----BEGIN PGP PRIVATE KEY BLOCK-----` e `-----END ...-----`.
 5. Premi **Add secret**.
-6. **Copia di riserva:** copia la cartella `C:\Users\IC8TEM\nbmodes-chiave-repository` su una chiavetta tenuta da parte.
+6. **Copia di riserva:** copia la cartella `%USERPROFILE%\nbmodes-chiave-repository` su una chiavetta tenuta da parte.
 7. Cancella `chiave-segreta.asc` dal Desktop e svuota il cestino.
 
 Se la chiave si perde se ne fa una nuova, ma tutti gli utenti Linux devono rifare il passo della chiave del manuale.
