@@ -22345,7 +22345,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4000"/>
         <source>Degrade S/N of .wav file: </source>
-        <translation>Υποβάθμιση S/N του αρχείου .wav: </translation>
+        <translation>Υποβάθμιση S/N αρχείου .wav: </translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4010"/>
@@ -22453,7 +22453,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="4207"/>
         <source>Aggressive decoding level:</source>
-        <translation>Επίπεδο επιθετικής αποκωδικοποίησης:</translation>
+        <translation>Επιθετική αποκωδικοποίηση:</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="4217"/>
