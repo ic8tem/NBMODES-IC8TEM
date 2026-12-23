@@ -142,7 +142,7 @@ private Q_SLOTS:
   {
     QTest::addColumn<QString> ("language");
     for (auto const * language : {"it", "en", "de", "ar", "ca", "cs", "da", "es", "et", "fr", "he", "hi", "hr", "hu", "id",
-                                  "is", "ja", "ko", "lt", "lv", "nb", "nl", "pl", "pt", "pt_BR", "ro", "sk", "sv", "th",
+                                  "is", "ja", "ko", "lt", "lv", "nb", "nl", "pl", "pt", "pt_BR", "ro", "sk", "sl", "sv", "th",
                                   "tr", "ur", "zh", "zh_TW"})
       QTest::newRow (language) << QString {language};
   }

@@ -721,13 +721,15 @@ set (LANGUAGES
   is				# Icelandic
   th				# Thai
   ur				# Urdu
+  # IC8TEM-Claude (23/12, voce 751, IC8TEM: «abbiamo lo sloveno? mi sa di no»): 38 file; plurale con 4 forme
+  sl				# Slovenian
   )
 foreach (lang_ ${LANGUAGES})
   file (TO_NATIVE_PATH ${CMAKE_SOURCE_DIR}/translations/wsjtx_${lang_}.ts ts_)
   list (APPEND TS_FILES ${ts_})
   # IC8TEM-Claude (4/12, L2a): Qt non ha qtbase_zh.qm ma qtbase_zh_CN.qm (cinese semplificato):
   # si legge quello e si produce comunque qt_zh.qm, il nome che L10nLoader cerca per «zh».
-  # zh_TW resta qtbase_zh_TW (mai il semplificato); sv, et, nb, ro, el, lt, hi, id, is, th, ur non hanno qtbase e restano
+  # zh_TW resta qtbase_zh_TW (mai il semplificato); sv, et, nb, ro, el, lt, hi, id, is, th, ur, sl non hanno qtbase e restano
   # in inglese (Qt 5.15 non li traduce).
   # I qtbase_*.qm arrivano dal pacchetto MSYS2 mingw-w64-ucrt-x86_64-qt5-translations: se manca,
   # questo ciclo non aggiunge nulla (dialoghi e pulsanti standard di Qt in inglese).
