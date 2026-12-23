@@ -17237,8 +17237,11 @@ void MainWindow::transmit (double snr)
     m_jttyTxLifecycle.markTransmitting ();
     m_dateTimeSentTx3=QDateTime::currentDateTimeUtc();
     toneSpacing=-2.0;                     //Transmit a pre-computed, filtered waveform.
-    double txt=m_nsym_jtty*384.0/12000.0;
-    request.symbols_length = m_nsym_jtty;
+    // IC8TEM-Claude (23/12, voce 724, studio della beta 14): il Tune prima del primo messaggio JTTY prendeva la
+    // durata da m_nsym_jtty mai scritta, e sotto 1 s il periodo diventava 0. Con GCC non fa danni (la divisione
+    // del modulatore si esegue solo nei modi veloci col CW ID), ma e' un caso. Il Tune usa il periodo del modo e un solo simbolo.
+    double txt=m_tune ? m_TRperiod : m_nsym_jtty*384.0/12000.0;
+    request.symbols_length = m_tune ? 1 : m_nsym_jtty;
     request.frames_per_symbol = 384.0;
     request.frequency_hz = ui->TxFreqSpinBox_2->value () - m_operatingFrequency.audioOffset ();
     request.tone_spacing = toneSpacing;
