@@ -11095,21 +11095,11 @@ void MainWindow::guiUpdate()
     QFile f(m_appDir + "/txboth");
     if(f.exists() and fmod(tsec,m_TRperiod) < (0.5 + 105.0*576.0/12000.0)) m_bTxTime=true;
 
-// Don't transmit another mode in the 30 m WSPR sub-band
-    Frequency onAirFreq = m_operatingFrequency.rx () + ui->TxFreqSpinBox->value();
-    if ((onAirFreq > 10139900 and onAirFreq < 10140320) and m_mode!="WSPR" and m_mode!="FST4W") {
+    if (wsprGuardBlocksTx ()) {
       m_bTxTime=false;
       if (m_auto) {auto_tx_mode (false); m_nbmHuntTxBlocked = m_nbmMaHalt = true;}   // IC8TEM-Claude (4/12): la Caccia non riaccende
       if (m_tune) stop_tuning ();   // voce 651: come qui sotto per il Fox; il messaggio copriva Tune e Halt TX con la portante accesa
-      if(onAirFreq!=m_onAirFreq0) {
-        m_onAirFreq0=onAirFreq;
-        auto const& message = tr ("Please choose another Tx frequency."
-                                  " WSJT-X will not knowingly transmit another"
-                                  " mode in the WSPR sub-band on 30m.");
-        QTimer::singleShot (0, this, [=] { // don't block guiUpdate
-            MessageBox::warning_message (this, tr ("WSPR Guard Band"), message);
-          });
-      }
+      if (m_mode == "JTTY" && m_transmitting) abort_jtty_tx ();   // voce 726: JTTY non guarda m_bTxTime
     }
 
     if(m_mode=="FT8" and SpecOp::FOX==m_specOp) {

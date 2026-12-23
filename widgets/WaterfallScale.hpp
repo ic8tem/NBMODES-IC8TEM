@@ -50,6 +50,13 @@ public:
     return float(m_width * hzPerPixel());
   }
 
+  // IC8TEM-Claude (23/12, voce 726, da WSJT-X eaef134b2): senza taglio ai bordi, per chi deve sapere che e' fuori
+  double unclampedXFromFreqHz(double frequencyHz) const
+  {
+    if(!(spanHz() > 0.0f)) return 0.0;
+    return (frequencyHz - m_startHz) / hzPerPixel();
+  }
+
   int xFromFreqHz(float frequencyHz) const
   {
     auto const span = spanHz();

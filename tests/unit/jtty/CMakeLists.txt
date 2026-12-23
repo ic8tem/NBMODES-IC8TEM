@@ -250,6 +250,14 @@ wsjt_link_common_fortran (test_jtty_waterfall)
 add_test (NAME test_jtty_waterfall COMMAND test_jtty_waterfall)
 set_tests_properties (test_jtty_waterfall PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
+# IC8TEM-Claude (23/12, voce 726): correzioni JTTY dalla beta 14 di WSJT-X
+add_executable (test_nbm_jtty_guard test_nbm_jtty_guard.cpp)
+target_include_directories (test_nbm_jtty_guard PRIVATE ${CMAKE_SOURCE_DIR})
+target_compile_definitions (test_nbm_jtty_guard PRIVATE NBM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+target_link_libraries (test_nbm_jtty_guard Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_jtty_guard COMMAND test_nbm_jtty_guard)
+set_tests_properties (test_nbm_jtty_guard PROPERTIES TIMEOUT 30)
+
 add_executable (test_jtty_recording
   test_jtty_recording.cpp
   ${CMAKE_SOURCE_DIR}/JttyRecording.cpp)

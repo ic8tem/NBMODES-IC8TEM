@@ -1677,6 +1677,7 @@ private:
   void nbmMonitorWithoutRig (char const * why);
   bool nbmMonitorForRig () const {return m_nbmMonitorNoRig.forRig (m_monitoring);}   // il Monitor per i comandi alla radio
   bool nbmNoRigTxNote (bool front = true);   // «radio non collegata» nel riquadro rosso; falso se la radio c'e'
+  bool wsprGuardBlocksTx (bool byOperator = false);   // voce 726: sotto-banda WSPR dei 30 m, una regola per tutti i modi
   bool nbmNoRigBlocksTx (bool byOperator = false);   // voce 591: radio che non ha ancora dato la sua frequenza, niente TX
   void nbmTciAudioNote (bool on);   // voce 521: «anche l'audio arriva dal TCI» nell'avviso del guasto
   void nbmRxAudioSeen (short const * samples, int count);   // voce 574: un blocco di ricezione e' arrivato

@@ -792,10 +792,11 @@ QVector<CPlotter::PlacedCall> CPlotter::layoutCallLabels () const
   if (!hasCallStrip ()) return {};              // labels are a JTTY thing
   QFontMetrics const fm {callLabelFont ()};
   int const width = m_scale.width ();
+  if (width <= 0 || !(m_scale.hzPerPixel () > 0.0)) return {};
   int const rowHeight = callStripHeight / 2;
   auto const placed = WaterfallCalls::place (
       m_callLabels,
-      [this] (double f) {return double (m_scale.xFromFreqHz (float (f)));},
+      [this] (double f) {return m_scale.unclampedXFromFreqHz (f);},   // voce 726: fuori dallo spettro niente etichetta sul bordo
       [&fm] (QString const& call) {return double (fm.horizontalAdvance (call));},
       width);
   QVector<PlacedCall> out;

@@ -200,6 +200,25 @@ private slots:
     QVERIFY (plotter.shownCallLabels ().isEmpty ());
   }
 
+  // IC8TEM-Claude (23/12, voce 726, da WSJT-X eaef134b2): fuori dalla parte visibile niente etichetta sul bordo
+  void labelsOutsideTheVisibleSpanAreDropped ()
+  {
+    TestablePlotter plotter;
+    plotter.setMode ("JTTY");
+    plotter.setBinsPerPixel (4);
+    plotter.setStartFreq (200);
+    plotter.resize (1200, 400);
+    QCoreApplication::processEvents ();
+    plotter.setCallLabels ({label ("K1ABC", 500), label ("W1AW", 1000), label ("K2DEF", 2400), label ("N3GHI", 2800)});
+    QCOMPARE (plotter.shownCallLabels (), (QStringList {"K1ABC", "W1AW", "K2DEF", "N3GHI"}));
+    plotter.resize (500, 400);
+    QCoreApplication::processEvents ();
+    QCOMPARE (plotter.shownCallLabels (), (QStringList {"K1ABC", "W1AW"}));
+    plotter.setStartFreq (700);
+    QCoreApplication::processEvents ();
+    QCOMPARE (plotter.shownCallLabels (), (QStringList {"W1AW"}));
+  }
+
   void noStripLabelsOutsideJtty ()
   {
     TestablePlotter plotter;

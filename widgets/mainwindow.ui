@@ -6091,9 +6091,6 @@ QPushButton[state=&quot;ok&quot;] {
    <property name="text">
     <string>Copyright notice</string>
    </property>
-   <property name="shortcut">
-    <string>Shift+F1</string>
-   </property>
   </action>
   <action name="actionTrademark_Policy">
    <property name="text">
