@@ -32,22 +32,26 @@ class="toc-section-number">1.1</span> A chi serve</a></li>
 id="toc-cosa-offre-rispetto-a-wsjt-x-jtdx-e-mshv"><span
 class="toc-section-number">1.2</span> Cosa offre rispetto a WSJT-X, JTDX
 e MSHV</a></li>
+<li><a href="#autoadattivita-nbmodes-si-regola-da-solo-sul-tuo-pc"
+id="toc-autoadattivita-nbmodes-si-regola-da-solo-sul-tuo-pc"><span
+class="toc-section-number">1.3</span> Autoadattività: NBMODES si regola
+da solo sul tuo PC</a></li>
 <li><a href="#da-dove-viene-il-codice-chi-ha-fatto-cosa"
 id="toc-da-dove-viene-il-codice-chi-ha-fatto-cosa"><span
-class="toc-section-number">1.3</span> Da dove viene il codice (chi ha
+class="toc-section-number">1.4</span> Da dove viene il codice (chi ha
 fatto cosa)</a></li>
 <li><a href="#requisiti-di-sistema" id="toc-requisiti-di-sistema"><span
-class="toc-section-number">1.4</span> Requisiti di sistema</a></li>
+class="toc-section-number">1.5</span> Requisiti di sistema</a></li>
 <li><a href="#il-manuale-dentro-il-programma"
 id="toc-il-manuale-dentro-il-programma"><span
-class="toc-section-number">1.5</span> Il manuale dentro il
+class="toc-section-number">1.6</span> Il manuale dentro il
 programma</a></li>
 <li><a href="#lingua-e-nomi-dei-comandi"
 id="toc-lingua-e-nomi-dei-comandi"><span
-class="toc-section-number">1.6</span> Lingua e nomi dei comandi</a></li>
+class="toc-section-number">1.7</span> Lingua e nomi dei comandi</a></li>
 <li><a href="#come-leggere-le-novita"
 id="toc-come-leggere-le-novita"><span
-class="toc-section-number">1.7</span> Come leggere le novità</a></li>
+class="toc-section-number">1.8</span> Come leggere le novità</a></li>
 </ul></li>
 <li><a href="#novita-della-1.13.0" id="toc-novita-della-1.13.0"><span
 class="toc-section-number">2</span> Novità della 1.13.0</a>
@@ -1039,8 +1043,77 @@ senza toccarli: cartelle, impostazioni e log sono separati. Al primo
 avvio puoi importare le impostazioni di quei programmi (<strong>File ›
 Importa impostazioni da WSJT-X / JTDX / MSHV…</strong>): i loro file
 vengono solo letti, mai modificati.</p>
+<h2 id="autoadattivita-nbmodes-si-regola-da-solo-sul-tuo-pc"><a name="autoadattivita-nbmodes-si-regola-da-solo-sul-tuo-pc"></a><span
+class="header-section-number">1.3</span> Autoadattività: NBMODES si
+regola da solo sul tuo PC</h2>
+<p><strong>Autoadattività</strong> vuol dire che NBMODES guarda il
+computer su cui gira e regola da solo il proprio lavoro. Lo stesso
+programma va così bene su un portatile del 2012 con 4 GB di RAM e su un
+PC moderno, senza che tu debba conoscere thread, memoria o schede
+grafiche.</p>
+<p>Lo fa in due momenti.</p>
+<p><strong>All’avvio</strong> riconosce processore, memoria, scheda
+grafica e monitor, e sceglie:</p>
+<ul>
+<li>la versione del decoder adatta al processore;</li>
+<li>quanti thread può usare il decoder FT8 senza riempire la
+memoria;</li>
+<li>se disegnare la cascata con la scheda grafica o col processore.</li>
+</ul>
+<p>La finestra che lo racconta compare al primo avvio e quando cambi
+computer o monitor. La rivedi con <strong>Aiuto › Adattamento a questo
+computer…</strong>.</p>
+<p><strong>Mentre lavori</strong> misura quanto dura ogni decodifica e
+quanta memoria resta:</p>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Che cosa succede</th>
+<th>Che cosa fa NBMODES da solo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La decodifica non finisce in tempo (FT8, FT4 e Q65)</td>
+<td>la alleggerisce un gradino alla volta</td>
+</tr>
+<tr>
+<td>Il PC ha di nuovo margine</td>
+<td>torna, un gradino alla volta, alle tue impostazioni</td>
+</tr>
+<tr>
+<td>Il motore Decodium trova meno del 3% di righe in più (scelta
+<strong>Automatico</strong>)</td>
+<td>lo spegne fino alla chiusura del programma</td>
+</tr>
+<tr>
+<td>La cascata disegnata dalla scheda grafica continua a prendere
+memoria</td>
+<td>la fa disegnare al processore</td>
+</tr>
+<tr>
+<td>La RAM libera scende sotto 500 MB (Windows e Linux)</td>
+<td>alleggerisce prima la cascata, poi il decoder FT8, e infine mette in
+pausa la ricerca dei locatori (G7VRD)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Comandi sempre tu.</strong> Le scelte che fai nelle
+Impostazioni hanno la precedenza e l’adattamento non le cambia: le
+alleggerisce solo finché serve. Se vuoi che la decodifica resti sempre
+come l’hai scelta, togli la spunta a <strong>Decodifica › Potenza del PC
+› Adatta il decoder alla potenza del PC</strong>. Su un PC lento non
+conviene: le decodifiche arriverebbero tardi.</p>
+<p>L’autoadattività non fa miracoli: su un PC al limite, con la banda
+piena, qualche segnale debole si può perdere. In cambio le decodifiche
+arrivano in tempo per rispondere. I gradini e i messaggi che vedi sono
+spiegati in «PC lenti: il decoder si adatta da solo».</p>
 <h2 id="da-dove-viene-il-codice-chi-ha-fatto-cosa"><a name="da-dove-viene-il-codice-chi-ha-fatto-cosa"></a><span
-class="header-section-number">1.3</span> Da dove viene il codice (chi ha
+class="header-section-number">1.4</span> Da dove viene il codice (chi ha
 fatto cosa)</h2>
 <p>NBMODES è costruito sul lavoro di molti radioamatori. IC8TEM ha
 studiato e compilato i sorgenti dei programmi qui sotto; da alcuni ha
@@ -1142,9 +1215,9 @@ gran parte con l’aiuto di Claude (Anthropic). Nel sorgente le parti
 nuove sono segnate <code>NBMODES-IC8TEM</code> o
 <code>IC8TEM</code>.</p>
 <h2 id="requisiti-di-sistema"><a name="requisiti-di-sistema"></a><span
-class="header-section-number">1.4</span> Requisiti di sistema</h2>
+class="header-section-number">1.5</span> Requisiti di sistema</h2>
 <h3 id="sistema-operativo"><a name="sistema-operativo"></a><span
-class="header-section-number">1.4.1</span> Sistema operativo</h3>
+class="header-section-number">1.5.1</span> Sistema operativo</h3>
 <table>
 <colgroup>
 <col width="33%" />
@@ -1188,7 +1261,7 @@ prima di installare</td>
 <p><strong>Su Windows 7 Decodium non parte</strong> (richiede Qt 6): la
 fase tardiva lavora lo stesso con le altre due fonti, beta8 e MSHV.</p>
 </blockquote>
-<h3 id="computer"><a name="computer"></a><span class="header-section-number">1.4.2</span>
+<h3 id="computer"><a name="computer"></a><span class="header-section-number">1.5.2</span>
 Computer</h3>
 <ul>
 <li><strong>Processore</strong>: bastano 2 core, anche lenti. Con 4 core
@@ -1204,7 +1277,7 @@ per tutti i modi digitali. NBMODES lo controlla e ti avvisa (capitolo
 <strong>La finestra principale</strong>).</li>
 </ul>
 <h3 id="radio-e-collegamenti"><a name="radio-e-collegamenti"></a><span
-class="header-section-number">1.4.3</span> Radio e collegamenti</h3>
+class="header-section-number">1.5.3</span> Radio e collegamenti</h3>
 <ul>
 <li>Una radio con <strong>CAT</strong> (porta seriale o USB, Hamlib, CAT
 nativo Icom/Kenwood/Yaesu, TCI, Icom LAN) oppure senza CAT, col solo PTT
@@ -1219,7 +1292,7 @@ resta sempre sulla radio.</li>
 NTP, PSK Reporter, cluster, chat, aggiornamenti e invio del log.</li>
 </ul>
 <h3 id="consigli-per-pc-vecchi"><a name="consigli-per-pc-vecchi"></a><span
-class="header-section-number">1.4.4</span> Consigli per PC vecchi</h3>
+class="header-section-number">1.5.4</span> Consigli per PC vecchi</h3>
 <p>Se il tuo PC è come quello dell’esempio (Windows 7, 4 GB, 2
 core):</p>
 <ol style="list-style-type: decimal">
@@ -1250,7 +1323,7 @@ finito, e si perdono decodifiche invece di guadagnarle. Il programma se
 ne accorge e riduce il lavoro da solo, ma conviene partire dalle
 impostazioni di serie.</p>
 <h2 id="il-manuale-dentro-il-programma"><a name="il-manuale-dentro-il-programma"></a><span
-class="header-section-number">1.5</span> Il manuale dentro il
+class="header-section-number">1.6</span> Il manuale dentro il
 programma</h2>
 <p>Questo manuale si apre anche dentro NBMODES, senza internet, in una
 finestra che <strong>non blocca il programma</strong>: puoi tenerla
@@ -1328,7 +1401,7 @@ arrivi dal collegamento qui sopra; col pulsante
 non si ripetono.</p>
 </blockquote>
 <h2 id="lingua-e-nomi-dei-comandi"><a name="lingua-e-nomi-dei-comandi"></a><span
-class="header-section-number">1.6</span> Lingua e nomi dei comandi</h2>
+class="header-section-number">1.7</span> Lingua e nomi dei comandi</h2>
 <p>In questo manuale i comandi sono scritti come appaiono in italiano:
 <em>Menu › Sottomenu › Voce</em>. Esempio: <strong>File › Log ›
 Log…</strong> vuol dire: apri il menu File, poi il sottomenu Log, poi
@@ -1370,7 +1443,7 @@ testi originali di WSJT-X; alcune finestre nuove di NBMODES restano in
 inglese, e il manuale è quello inglese.</li>
 </ul>
 <h2 id="come-leggere-le-novita"><a name="come-leggere-le-novita"></a><span
-class="header-section-number">1.7</span> Come leggere le novità</h2>
+class="header-section-number">1.8</span> Come leggere le novità</h2>
 <p>I capitoli che seguono raccontano cosa è cambiato versione per
 versione, dalla più nuova alla più vecchia. Per ogni novità c’è una
 spiegazione breve e il rimando al capitolo dove la funzione è descritta

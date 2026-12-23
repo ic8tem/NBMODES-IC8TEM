@@ -40,6 +40,34 @@ In più trovi: chat KST, DX cluster, aircraft scatter, finestra EME, rotore, avv
 
 NBMODES si installa **accanto** a WSJT-X, JTDX e MSHV senza toccarli: cartelle, impostazioni e log sono separati. Al primo avvio puoi importare le impostazioni di quei programmi (**File › Importa impostazioni da WSJT-X / JTDX / MSHV…**): i loro file vengono solo letti, mai modificati.
 
+## Autoadattività: NBMODES si regola da solo sul tuo PC
+
+**Autoadattività** vuol dire che NBMODES guarda il computer su cui gira e regola da solo il proprio lavoro. Lo stesso programma va così bene su un portatile del 2012 con 4 GB di RAM e su un PC moderno, senza che tu debba conoscere thread, memoria o schede grafiche.
+
+Lo fa in due momenti.
+
+**All'avvio** riconosce processore, memoria, scheda grafica e monitor, e sceglie:
+
+- la versione del decoder adatta al processore;
+- quanti thread può usare il decoder FT8 senza riempire la memoria;
+- se disegnare la cascata con la scheda grafica o col processore.
+
+La finestra che lo racconta compare al primo avvio e quando cambi computer o monitor. La rivedi con **Aiuto › Adattamento a questo computer...**.
+
+**Mentre lavori** misura quanto dura ogni decodifica e quanta memoria resta:
+
+| Che cosa succede | Che cosa fa NBMODES da solo |
+|---|---|
+| La decodifica non finisce in tempo (FT8, FT4 e Q65) | la alleggerisce un gradino alla volta |
+| Il PC ha di nuovo margine | torna, un gradino alla volta, alle tue impostazioni |
+| Il motore Decodium trova meno del 3% di righe in più (scelta **Automatico**) | lo spegne fino alla chiusura del programma |
+| La cascata disegnata dalla scheda grafica continua a prendere memoria | la fa disegnare al processore |
+| La RAM libera scende sotto 500 MB (Windows e Linux) | alleggerisce prima la cascata, poi il decoder FT8, e infine mette in pausa la ricerca dei locatori (G7VRD) |
+
+**Comandi sempre tu.** Le scelte che fai nelle Impostazioni hanno la precedenza e l'adattamento non le cambia: le alleggerisce solo finché serve. Se vuoi che la decodifica resti sempre come l'hai scelta, togli la spunta a **Decodifica › Potenza del PC › Adatta il decoder alla potenza del PC**. Su un PC lento non conviene: le decodifiche arriverebbero tardi.
+
+L'autoadattività non fa miracoli: su un PC al limite, con la banda piena, qualche segnale debole si può perdere. In cambio le decodifiche arrivano in tempo per rispondere. I gradini e i messaggi che vedi sono spiegati in «PC lenti: il decoder si adatta da solo».
+
 ## Da dove viene il codice (chi ha fatto cosa)
 
 NBMODES è costruito sul lavoro di molti radioamatori. IC8TEM ha studiato e compilato i sorgenti dei programmi qui sotto; da alcuni ha preso codice, da altri solo idee, riscritte da capo. La tabella è un riassunto: per ogni modo digitale chi ha ideato il protocollo, il codice di correzione e il decoder, e l'elenco completo con le licenze, vedi il capitolo **Provenienza del codice: chi ha fatto cosa** (in fondo al manuale), il capitolo **Crediti**, la finestra **Aiuto › Informazioni su NBMODES-IC8TEM** e il file `docs/PROVENIENZA.md` del sorgente.
