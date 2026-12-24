@@ -1,10 +1,40 @@
 # Voce 740: più decodifiche sugli schermi piccoli (24/12)
 
-IC8TEM: più righe di decodifica e meno spazio ai comandi a 1024x768 e 1366x768. Qui ci sono le misure e quattro idee da
-scegliere. **Di serie non è cambiato niente.** Le immagini vengono dal programma vero, con le modifiche messe solo per la foto.
+IC8TEM: più righe di decodifica e meno spazio ai comandi a 1024x768 e 1366x768.
 
-Misure in FT8, carattere di serie degli schermi piccoli. 705 pixel sono circa quanto resta su uno schermo da 768 tolte la barra
-delle applicazioni e quella del titolo; 728 tolta solo la prima. «30 / 6» = 30 righe in Attività di banda, 6 in Frequenza RX.
+**Deciso e fatto il 24/12.** Alla domanda «Faccio A, B e C di serie solo sugli schermi piccoli, e D come scelta nel menu,
+spenta?» IC8TEM ha risposto «si procedi».
+
+## Fatto: misure prima e dopo
+
+Programma vero, senza finestre a video, FT8, carattere delle prove (Tahoma, decodifiche in Courier New): i numeri non sono gli
+stessi dei bozzetti qui sotto, fatti con altri caratteri. «30 / 6» = righe in Attività di banda / Frequenza RX.
+
+| Vista | Misura | Prima | Dopo | Dopo, con «Righe più fitte» |
+|---|---|---|---|---|
+| Normale | 1024x705 | 10 / 10 | **37 / 6** | 42 / 7 |
+| Normale | 1366x705 | 30 / 6 | **37 / 11** | 42 / 13 |
+| Normale | 1366x728 | 31 / 6 | **38 / 12** | 44 / 14 |
+| MSHV | 1024x705 | 26 / 5 | **28 / 7** | 32 / 8 |
+| MSHV | 1366x705 | 24 / 6 | **28 / 9** | 32 / 10 |
+| MSHV | 1366x728 | 26 / 7 | **29 / 11** | 34 / 12 |
+| Compatta | 1024x705 | 37 / 7 | **37 / 10** | 37 / 10 |
+| Compatta | 1366x705 | 37 / 7 | **37 / 10** | 37 / 10 |
+| Compatta | 1366x728 | 39 / 7 | **39 / 12** | 39 / 12 |
+| 1024 | 1366x705 | 43 / 29 | uguale | 43 / 29 |
+| JTDX | 1366x705 | 35 / 9 | uguale | 40 / 10 |
+
+- L'ultima colonna è misurata coi pannelli pieni. Coi pannelli pieni e senza righe fitte la riga è di 17 pixel, e le righe
+  sono meno che nella colonna «Dopo», misurata vuota: 35 / 10 nella normale, 30 / 8 nella compatta, 35 / 24 nella 1024 (a
+  1366x705). Il guadagno vero delle righe fitte è circa il 20% in tutte le viste.
+- Compatta a 1366: Frequenza RX passa da 53 a 113 caratteri; Attività di banda ne tiene 70.
+- Schermo grande (1366x728 e 1920x1040): comandi e righe identici a prima in tutte le viste.
+- Lingue: it, de, ru, el, uk, ar, he, ur, hu a 1024x705 e 1366x705. Attività di banda non perde righe in nessuna. In ucraino la
+  normale a 1024 resta coi pannelli affiancati (da 11 / 11 a 13 / 13), perché i testi sono più larghi. In urdu, stesso caso,
+  Frequenza RX ha 4 righe.
+- Si spegne da ☰ › Vista › Più decodifiche sullo schermo piccolo. Le scelte fatte a mano restano.
+
+Quello che segue è lo studio con le quattro idee e le immagini, com'era prima della scelta.
 
 ## Oggi
 
@@ -84,11 +114,6 @@ Si somma alle altre: con A e D la vista normale arriva a 42 righe. Le righe si t
 ## Consiglio
 
 A, B e C solo sugli schermi piccoli, senza toccare chi ha già spostato il divisore a mano. D come scelta nel menu, spenta di serie.
-
-## Da decidere (IC8TEM)
-
-1. Quali idee fare: A, B, C, D?
-2. Diventano di serie sugli schermi piccoli, o restano una scelta nel menu?
 
 ## Limiti delle prove
 

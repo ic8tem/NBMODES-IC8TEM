@@ -2174,6 +2174,8 @@ colonna sul bordo destro con **Vista › Disposizione finestra › Bande e modi 
   - **☰ › Vista › Mostra le righe Modo e Banda**: un clic è una scelta a mano che vale a ogni larghezza;
   - *Impostazioni › Varie*, riquadro **Finestra principale**, **Righe Modo e Banda:** con **Automatico (nascoste sotto
     1100 px di larghezza della finestra)** (di serie), **Sempre mostrate** e **Sempre nascoste**.
+  - Dalla 1.14, sugli **schermi piccoli** la scelta automatica le nasconde a ogni larghezza (vedi «Più decodifiche sugli
+    schermi piccoli»).
 - Le bande si possono spegnere anche in **File › Impostazioni › Frequenze › Bande mostrate** (come in MSHV): è la
   stessa scelta. Una banda spenta sparisce da tutte le viste e dalle tendine delle bande; le sue frequenze restano
   nell'elenco.
@@ -2192,7 +2194,8 @@ davanti alle tendine, poi la pillola, che passa nella striscia in basso.
 
 In fondo alla finestra ci sono la legenda dei colori, il pulsante **⚑ Segnala problema** (prepara uno zip con il registro
 degli ultimi 15 minuti, l'ALL.TXT recente e le schermate; non manda nulla da solo), la versione del programma e lo
-scarto dell'orologio dal server NTP (vedi «Orologio e periodo»).
+scarto dell'orologio dal server NTP (vedi «Orologio e periodo»). Dalla 1.14, sugli schermi piccoli la striscia non c'è:
+vedi «Più decodifiche sugli schermi piccoli».
 
 ### Il riquadro rosso degli errori
 
@@ -2404,6 +2407,34 @@ avvio):** con tre scelte:
 
 Sugli schermi piccoli, se non hai scelto tu un carattere, quello di serie è **MS Shell Dlg 2 a 10 punti** (nella 1.10.0;
 prima era a 8 punti e si leggeva poco). La scelta vale dal prossimo avvio.
+
+### Più decodifiche sugli schermi piccoli (voce 740, dalla 1.14)
+
+Con lo schermo piccolo (automatico sotto 1600×900, quindi anche 1024×768 e 1366×768, o scelto da te) i comandi occupano meno
+spazio e le decodifiche di più. Sugli schermi grandi non cambia niente.
+
+- **Vista normale**: al posto delle righe Modo e Banda ci sono le due tendine nella barra blu, e la striscia in basso
+  sparisce. L'orologio NTP passa nella barra blu; se la finestra è larga meno di 1100 pixel, orologio e profilo stanno
+  accanto al titolo di Frequenza RX. **⚑ Segnala problema** resta nel menu **Aiuto**.
+- **Vista MSHV**: lo spettro è più basso e Attività di banda un po' più larga.
+- **Vista compatta**: Frequenza RX è più larga e più alta; il riquadro Multi Answer e «Chi mi riceve» si apre quando la
+  Multi Answer è accesa.
+
+| Righe di Attività di banda / Frequenza RX | 1024×768, prima | dopo | 1366×768, prima | dopo |
+|---|---|---|---|---|
+| Vista normale | 10 / 10 | 37 / 6 | 30 / 6 | 37 / 11 |
+| Vista MSHV | 26 / 5 | 28 / 7 | 24 / 6 | 28 / 9 |
+| Vista compatta | 37 / 7 | 37 / 10 | 37 / 7 | 37 / 10 |
+
+I numeri cambiano un po' col carattere e con la lingua. Le viste 1024 e JTDX restano com'erano.
+
+**Le tue scelte restano**: divisori spostati, righe Modo e Banda mostrate a mano e riquadri aperti non cambiano, neanche
+aggiornando. L'altezza dello spettro nella vista MSHV la decide sempre il programma. Per tornare alla disposizione di prima togli la spunta a **☰ › Vista › Più decodifiche sullo
+schermo piccolo**: vale subito.
+
+**Righe più fitte.** **☰ › Vista › Righe più fitte** toglie spazio fra una decodifica e l'altra: circa il 20% di righe in più,
+in tutte le viste e su ogni schermo, con lo stesso carattere. È spenta di serie, perché le righe si toccano di più; vale
+subito, anche per le righe già scritte.
 
 ### Lo spettro su monitor 4:3 e finestre strette
 
