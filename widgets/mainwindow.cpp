@@ -22819,6 +22819,7 @@ bool MainWindow::nbmUsesFt8Mtd () const
 
 void MainWindow::nbmObserveDecodeTime (QString const& mode, qint64 elapsedMs, double trPeriod)
 {
+  if (mode == QLatin1String ("FT4") && m_mode == mode && nbmSensAutoObserve (elapsedMs, trPeriod)) return;   // voce 746
   if (!m_nbmAdaptLoad || !m_nbmAdaptLoad->isChecked ()) return;
   if (mode != m_mode || !nbm::adapt_mode (mode)) return;   // voce 191: anche Q65
   // IC8TEM-Claude (12/12, revisione IU1DOF): decodifica partita prima dell'azzeramento all'accensione del motore

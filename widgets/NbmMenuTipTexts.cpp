@@ -162,6 +162,7 @@ namespace nbm
         {"actionMediumDecode", QT_TRANSLATE_NOOP ("NbmMenuTips", "A compromise between speed and weak signals."), nullptr, false, false},
         {"actionDeepestDecode", QT_TRANSLATE_NOOP ("NbmMenuTips", "Finds more weak signals, but keeps the processor busier."), nullptr, false, false},
         {"nbmActSensitive", QT_TRANSLATE_NOOP ("NbmMenuTips", "Trial decoder that looks for weaker signals: more work for the PC."), nullptr, false, false},
+        {"nbmActSensitiveAuto", QT_TRANSLATE_NOOP ("NbmMenuTips", "FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late."), nullptr, false, false},
         {"nbmActRc9", QT_TRANSLATE_NOOP ("NbmMenuTips", "Trial signal preparation taken from JTDX rc9."), nullptr, false, false},
         {"nbmActB8Extra", QT_TRANSLATE_NOOP ("NbmMenuTips", "Also runs the WSJT-X b8 decoder: a few more stations, more work for the PC."), nullptr, false, false},
         {"nbmActLatePhase", QT_TRANSLATE_NOOP ("NbmMenuTips", "A third, later decoding pass: finds some more stations, uses the processor more."), nullptr, false, false},

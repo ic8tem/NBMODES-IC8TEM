@@ -170,7 +170,7 @@ Se il tuo PC è come quello dell'esempio (Windows 7, 4 GB, 2 core):
 1. Al primo avvio (e ogni volta che cambiano computer o monitor) compare la finestra in cui NBMODES dice cosa ha trovato (processore, memoria, scheda video, monitor) e come si è regolato: per esempio quanti thread usa il decoder FT8 multithread per non consumare troppa memoria. La rivedi quando vuoi con **Aiuto › Adattamento a questo computer...**. Le tue scelte nelle Impostazioni hanno sempre la precedenza.
 2. Lascia accesa **Decodifica › Potenza del PC › Adatta il decoder alla potenza del PC** (accesa di serie): misura quanto dura ogni decodifica e, se il PC non finisce in tempo, abbassa da sola sensibilità, cicli o profondità; li rialza quando c'è margine.
 3. Lascia la spunta su **Vista › Testo con FreeType (meno CPU, dal prossimo avvio)** (solo Windows, accesa di serie dalla 1.10.0): disegna i caratteri con molta meno CPU.
-4. Lascia spento il **Motore sensibile (sperimentale)**: in FT4 costa circa il 45% di CPU in più.
+4. Non accendere a mano il **Motore sensibile (sperimentale)**: in FT4 costa circa il 45% di CPU in più. Da solo si accende soltanto se il PC è veloce.
 5. Guarda ogni tanto **Aiuto › Risorse (RAM e CPU)…**: mostra quanta memoria e quanto processore usa NBMODES.
 6. Chiudi gli altri programmi pesanti (browser con tante schede) mentre sei in aria.
 
@@ -3331,7 +3331,11 @@ Nel registro le righe **NBM decode load level** dicono il gradino (0 = le tue im
 
 ### Dove si trova
 
-Blocco di ascolto › **Altro…** › **Motore sensibile (sperimentale)**, oppure **☰ › Decodifica › Motore sensibile (sperimentale)**. È **spento di serie**.
+Blocco di ascolto › **Altro…** › **Motore sensibile (sperimentale)**, oppure **☰ › Decodifica › Motore sensibile (sperimentale)**.
+
+Dalla 1.14 di serie è **automatico** e decide il tempo misurato, non il nome del processore. Si accende dopo 8 decodifiche FT4 di fila finite entro 0,7 secondi. Si spegne appena una arriva tardi (oltre 2 secondi), o dopo due di fila oltre 1,5 secondi; per riaccendersi ne servono allora il doppio, così non oscilla. Vuole la profondità **Profonda**.
+
+Se metti o togli tu la spunta, vale la tua scelta. Per tornare all'automatico: **☰ › Decodifica › Potenza del PC › Motore sensibile FT4: automatico**.
 
 ### Come funziona
 
@@ -6742,7 +6746,7 @@ Sui PC vecchi (Windows 7, 4 GB di RAM, 2 core) i sintomi tipici sono: decodifich
 **Cosa puoi fare tu:**
 
 1. Lascia **Decodifica › Potenza del PC › Riduzione dei candidati FT8 (CL) › Automatica (solo quando il PC è al limite)**. Su un PC molto lento puoi fissare 40 % (sulle prove: 13 % di tempo in meno per lo 0,2 % di righe in meno).
-2. Non accendere il **Motore sensibile (sperimentale)** (pannello «Altro…» del blocco di ascolto): è spento di serie e in FT4 costa circa il 45 % di CPU in più. Se lo accendi e il PC non ce la fa, si sospende da solo: nel registro compare la riga «Motore sensibile sospeso» (nella Vista JTDX anche la barra di stato lo dice con « · motore sensibile sospeso»).
+2. Non accendere il **Motore sensibile (sperimentale)** (pannello «Altro…» del blocco di ascolto): da solo si accende soltanto sui PC veloci, e in FT4 costa circa il 45 % di CPU in più. Se lo accendi e il PC non ce la fa, si sospende da solo: nel registro compare la riga «Motore sensibile sospeso» (nella Vista JTDX anche la barra di stato lo dice con « · motore sensibile sospeso»).
 3. Lascia accesa **Vista › Testo con FreeType (meno CPU, dal prossimo avvio)** (solo Windows, accesa di serie): disegna i caratteri con molta meno CPU.
 4. Chiudi le finestre che non usi (cluster, chat, mappe, ascolto a banda larga) e gli altri programmi pesanti, come il browser con molte schede.
 5. Con una radio TCI prova **Impostazioni › Radio › «Audio a 12 kHz»**: l'SDR manda un quarto dei dati.
@@ -7099,10 +7103,11 @@ Due studi, tutti e due su banco, senza cambiare niente in aria di nascosto:
    resta quello di WSJT-X, MSHV e JTDX, così NBMODES resta compatibile (decisione di IC8TEM, 8/12).
 2. **Parametri di LDPC e superldpc** (voce 391, 12/12). Si sono provati numeri diversi per FT8, FT4 e MSK144 su WAV
    sintetici e veri. Risultato: di serie **niente cambia**. Da qui è nato il **Motore sensibile (sperimentale)**,
-   spento di serie, nel pannello **«Altro…»** del blocco di ascolto. Riprova solo ciò che gli altri
+   nel pannello **«Altro…»** del blocco di ascolto. Riprova solo ciò che gli altri
    decoder non hanno trovato: in FT4 con un giro in più dell'OSD (fino alla 1.13.0 anche in FT8, con superldpc). Le sue righe
-   escono con «?». Sui PC lenti si spegne da solo quando
-   l'adattamento al PC deve alleggerire il decoder, e torna quando il PC ce la fa. Il codice del motore è di
+   escono con «?». Di serie decide NBMODES dal
+   tempo misurato: si accende se le decodifiche FT4 finiscono presto e si spegne se una arriva tardi. La tua scelta a mano
+   vale sempre; per tornare indietro c'è ☰ › Decodifica › Potenza del PC › **Motore sensibile FT4: automatico**. Il codice del motore è di
    IC8TEM. **Non preso:** l'OSD su MSK144 (dava righe false sui ping veri), più
    iterazioni BP (nessun guadagno), scale diverse degli LLR (più righe vere, ma anche righe false nuove).
 
