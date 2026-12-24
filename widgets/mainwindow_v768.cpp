@@ -11,6 +11,9 @@
 #include "Decoder/decodedtext.h"
 #include "qt_helpers.hpp"
 
+#include <QAction>
+#include <QScopedValueRollback>
+
 #include <functional>
 #include <memory>
 
@@ -105,6 +108,55 @@ void MainWindow::nbmQ65Check (QString const& file)
                && selectedTxMessage ().startsWith ("DK5EW IC8TEM ") && !m_nbmCqNoneNoteMs);
         auto_sequence (line (QStringLiteral ("IC8TEM DK5EW R-12")), 25, 50);
         check (QStringLiteral ("al suo R+rapporto"), m_auto && m_ntx == 4);
+      }};
+  // voce 769: QSO arrivato al mio RR73, TX spenta dall'auto-sequenza come in guiUpdate
+  auto closed = [this] (bool logged, double periodsAgo) {
+      auto_tx_mode (false);
+      m_nbmDone = {};
+      ui->dxCallEntry->setText (QStringLiteral ("DK5EW"));
+      ui->dxGridEntry->setText (QStringLiteral ("JN48"));
+      genStdMsgs (QStringLiteral ("-10"));
+      nbmQsoDoneFinalSent ({QStringLiteral ("DK5EW"), QStringLiteral ("IC8TEM"), QStringLiteral ("RR73")});
+      m_nbmDone.startMs -= qint64 (periodsAgo * m_TRperiod * 1000.0);
+      m_ntx = 6;
+      ui->txrb6->setChecked (true);
+      m_QSOProgress = CALLING;
+      currentQsoCompletion ()->logState = logged ? QsoCompletion::LogState::Accepted : QsoCompletion::LogState::Pending;
+    };
+  auto empty = [this] {
+      return ui->dxCallEntry->text ().isEmpty () && ui->dxGridEntry->text ().isEmpty () && ui->tx1->text ().isEmpty () && ui->tx2->text ().isEmpty ()
+        && ui->tx3->text ().isEmpty () && ui->tx4->text ().isEmpty () && ui->tx5->currentText ().isEmpty () && ui->tx6->text ().startsWith ("CQ IC8TEM");
+    };
+  auto full = [this] {return m_hisCall == "DK5EW" && ui->tx4->text ().startsWith ("DK5EW IC8TEM RR");};
+  *steps << Step {now, [=] {
+        closed (false, 0);
+        nbmQsoDoneHeard (QStringLiteral ("IC8TEM DK5EW 73"));
+        nbmQsoDoneTick ();
+        check (QStringLiteral ("73 ricevuto, finestra Log QSO aperta: resta"), full ());
+        closed (true, 0);
+        nbmQsoDoneTick ();
+        check (QStringLiteral ("il mio RR73 e' appena partito: resta"), full ());
+        nbmQsoDoneHeard (QStringLiteral ("IC8TEM DK5EW 73"));
+        {
+          QScopedValueRollback<bool> const onAir {m_transmitting, true};
+          nbmQsoDoneTick ();
+          check (QStringLiteral ("73 ricevuto col mio messaggio ancora in aria: resta"), full ());
+        }
+        nbmQsoDoneTick ();
+        check (QStringLiteral ("73 ricevuto e QSO nel log: tutto vuoto, Tx6 resta"), empty () && !m_auto && m_ntx == 6);
+        closed (true, 2.5);
+        nbmQsoDoneHeard (QStringLiteral ("IC8TEM DK5EW R-12"));
+        nbmQsoDoneTick ();
+        check (QStringLiteral ("ripete R+rapporto: il messaggio finale si puo' ripetere"), full ());
+        closed (true, 2.5);
+        nbmQsoDoneTick ();
+        check (QStringLiteral ("nessuna risposta per un periodo: tutto vuoto"), empty () && !m_auto);
+        closed (true, 2.5);
+        nbmClearAfterQsoAction ()->setChecked (false);
+        nbmQsoDoneTick ();
+        check (QStringLiteral ("scelta tolta: resta"), full ());
+        nbmClearAfterQsoAction ()->setChecked (true);
+        m_nbmDone = {};
       }};
   auto next = std::make_shared<std::function<void (int)>> ();
   auto waits = std::make_shared<int> (0);

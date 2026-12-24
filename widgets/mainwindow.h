@@ -78,6 +78,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "Audio/TxRequest.hpp"
 #include "Audio/WavLoadCoordinator.hpp"
 #include "commons.h"
+#include "widgets/NbmQsoDone.hpp"   // voci 769 e 770
 #include "widgets/NbmCallArm.hpp"   // IC8TEM-Claude (9/12, voce 90)
 #include "widgets/NbmWaitCallKeep.hpp"
 #include "lib/qra/q65/q65_limits.h"
@@ -2582,6 +2583,14 @@ private:
   void nbmCqNoneNote (DecodedText const& decode, bool diskData);
   void nbmQ65Check (QString const& file);         // prova senza schermo (ctest test_wsjtx_q65_qso)
   qint64 m_nbmCqNoneNoteMs {0};
+  // voce 769 (DK5EW, widgets/mainwindow_v769.cpp): QSO finito in Q65, caselle e Tx1-Tx5 si vuotano da soli
+  QAction * nbmClearAfterQsoAction ();
+  void nbmQsoDoneFinalSent (QStringList const& words);
+  void nbmQsoDoneHeard (QString const& message);
+  void nbmQsoDoneClear ();
+  void nbmQsoDoneTick ();
+  nbm::qsodone::Final m_nbmDone;
+  QString m_nbmDoneBand;
   void nbmV655Check (QString const& file);         // voci 655-658, prova senza schermo (ctest test_wsjtx_tx1_*)
   void nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const& borrow);   // voce 405, punto 5
   void nbmApplyInstanceLook (bool on);

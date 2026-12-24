@@ -2667,6 +2667,12 @@ endif ()
 add_test (NAME test_nbm_iq_programs COMMAND test_nbm_iq_programs)
 set_tests_properties (test_nbm_iq_programs PROPERTIES TIMEOUT 120)
 
+# IC8TEM-Claude (24/12, voci 769 e 770, DK5EW): fine del QSO in Q65, pulizia da sola e ritorno al CQ
+add_executable (test_nbm_qso_done test_nbm_qso_done.cpp ${CMAKE_SOURCE_DIR}/Radio.cpp)
+target_include_directories (test_nbm_qso_done PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_qso_done Qt5::Core Qt5::Test)
+add_test (NAME test_nbm_qso_done COMMAND test_nbm_qso_done)
+set_tests_properties (test_nbm_qso_done PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (22/12, voce 594): elenco degli avvisi del riquadro rosso e loro precedenza
 add_executable (test_nbm_alerts test_nbm_alerts.cpp)
 target_include_directories (test_nbm_alerts PRIVATE ${CMAKE_SOURCE_DIR})

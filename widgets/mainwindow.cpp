@@ -10518,6 +10518,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
       bool const for_us = routingDecision.forUs;
       if (!nbmShowOnly)
         {
+          nbmQsoDoneHeard (decodedtext.message ());   // voce 769
           nbmRepeatNoteDecode (decodedtext.message ());   // il DX mi ha risposto: le ripetizioni ripartono da capo
           nbmJtdxSeqNoteDecode (decodedtext.message (), decodedtext.string ().left (6));  // voci 250-251: il DX e' vivo? sta lavorando un altro?
         }
@@ -11669,6 +11670,7 @@ void MainWindow::guiUpdate()
     endState.loggingEnabled = m_config.prompt_to_log () || m_config.autoLog () || (nbmMaServing () && m_nbmMa.autoLog);
     endState.hasDxCall = !m_hisCall.isEmpty ();
     auto const endLog = nbm::logguard::endLog (endState);
+    if (is_73 && !m_tune) nbmQsoDoneFinalSent (msg_parts);   // voce 769
     if (endLog != nbm::logguard::EndLog::NotEnd && !m_tune) nbmTxSwitchMyFinal ();   // voce 649: il mio 73 parte, il log lo decide chi segue
     // voce 555: il messaggio finale e' partito tardi o si e' tagliato: il QSO resta in sospeso, coi suoi dati
     if (nbmSignoffCut && !endState.maDriving && !endState.tune && !endState.calling && !endState.ownLogPath
@@ -12151,6 +12153,7 @@ void MainWindow::guiUpdate()
 
 //Once per second (onesec)
   if(nsec != m_sec0) {
+    nbmQsoDoneTick ();   // voce 769
     if (m_mode == "Q65" && m_specOp == SpecOp::NONE
         && nsec / 30 != m_sec0 / 30 && !m_EMECall.isEmpty()
         && qmapcom.nQDecoderDone != 2) {

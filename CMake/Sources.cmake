@@ -400,6 +400,7 @@ set (wsjtx_CXXSRCS
   widgets/mainwindow_v748.cpp   # voce 748: DX in FT4 mentre si e' in FT8
   widgets/mainwindow_v765.cpp   # voce 765: spot FT4 preso in FT8 (o il contrario)
   widgets/mainwindow_v768.cpp   # voce 768: Q65, chi mi chiama con «CQ: nessuno»; prova dei QSO in Q65
+  widgets/mainwindow_v769.cpp   # voce 769: Q65, a QSO finito si vuotano le caselle del DX
   widgets/mainwindow_v655check.cpp   # voci 655-658: prove senza schermo
   widgets/NbmViewInventory.cpp   # voci 740 e 741: inventario delle viste, solo prove
   widgets/mainwindow_waitpounce.cpp

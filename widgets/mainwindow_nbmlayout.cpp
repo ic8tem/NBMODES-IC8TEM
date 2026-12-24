@@ -14762,7 +14762,7 @@ void MainWindow::nbmBuildMainMenu ()
       // voce 101: e la scelta «CQ:» (sottomenu legato alla tendina); voce 133: rispondi a tutti
       auto * cqm = findChild<QMenu *> (QStringLiteral ("nbmMenuCqResponse"));
       nbm::wp::addOperating (automation, {nbmWaitPounceAction (), cqm && cqm->menuAction ()->isVisible () ? cqm->menuAction () : nullptr,
-                                          nbmAnswerAllAction (), nbmSkipTx1Action (), nbmGridAction ()});   // voce 658: Tx1 saltato
+                                          nbmAnswerAllAction (), nbmSkipTx1Action (), nbmClearAfterQsoAction (), nbmGridAction ()});   // voce 658: Tx1 saltato
       // IC8TEM-Claude (16/12, voce 402): Fox e Hound in ogni vista, lo stesso sottomenu di Decodifica › Modo
       if (m_nbmDxpedMenu)
         {
