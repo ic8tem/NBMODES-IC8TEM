@@ -7429,6 +7429,31 @@ Errore (%2):%3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <location filename="../widgets/mainwindow_v770.cpp"/>
+        <source>After a QSO go back to CQ by itself (Q65)</source>
+        <translation>Dopo un QSO torna al CQ da solo (Q65)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v770.cpp"/>
+        <source>In Q65, if you were calling CQ, after the QSO Enable Tx comes back on with CQ. Transmits. Halt Tx stops it and the Tx watchdog keeps counting</source>
+        <translation>In Q65, se stavi chiamando CQ, dopo il QSO Abilita TX si riaccende sul CQ. Trasmette. Halt TX lo ferma e il watchdog continua a contare</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v769.cpp"/>
+        <source>Clear the DX call and Tx1-Tx5 after the QSO (Q65)</source>
+        <translation>Svuota nominativo DX e Tx1-Tx5 a fine QSO (Q65)</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v769.cpp"/>
+        <source>In Q65, once the QSO is in the log and closed with 73, the call, the locator and Tx1-Tx5 are cleared by themselves</source>
+        <translation>In Q65, quando il QSO è nel log e chiuso col 73, nominativo, locatore e Tx1-Tx5 si vuotano da soli</translation>
+    </message>
+    <message>
+        <location filename="../widgets/mainwindow_v768.cpp"/>
+        <source>%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself</source>
+        <translation>%1 ti chiama: doppio clic per rispondere, oppure scegli «%2» e NBMODES risponde da solo</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8406"/>
         <source>The audio also comes from TCI: it will be back by itself.</source>
         <translation>Anche l&apos;audio arriva dal TCI: torna da solo.</translation>

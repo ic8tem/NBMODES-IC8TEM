@@ -78,6 +78,7 @@ namespace nbm {class Call3Updater; class G7Locator; class TopBars;}
 #include "Audio/TxRequest.hpp"
 #include "Audio/WavLoadCoordinator.hpp"
 #include "commons.h"
+#include "widgets/NbmQsoDone.hpp"   // voci 769 e 770
 #include "widgets/NbmCallArm.hpp"   // IC8TEM-Claude (9/12, voce 90)
 #include "widgets/NbmWaitCallKeep.hpp"
 #include "lib/qra/q65/q65_limits.h"
@@ -2582,6 +2583,25 @@ private:
   void nbmSpotCallCancel ();
   bool nbmSpotSettling () const;                   // radio o chiamata in attesa di conferma (solo per le prove)
   void nbmSpotCheck (QString const& file);        // voce 765, prova senza schermo (ctest test_wsjtx_spot_mode)
+  // voce 768 (DK5EW, widgets/mainwindow_v768.cpp): chiamo CQ, mi rispondono e la scelta e' «CQ: nessuno»
+  void nbmCqNoneNote (DecodedText const& decode, bool diskData);
+  void nbmQ65Check (QString const& file);         // prova senza schermo (ctest test_wsjtx_q65_qso)
+  qint64 m_nbmCqNoneNoteMs {0};
+  // voce 769 (DK5EW, widgets/mainwindow_v769.cpp): QSO finito in Q65, caselle e Tx1-Tx5 si vuotano da soli
+  QAction * nbmClearAfterQsoAction ();
+  void nbmQsoDoneFinalSent (QStringList const& words);
+  void nbmQsoDoneHeard (QString const& message);
+  void nbmQsoDoneClear ();
+  void nbmQsoDoneTick ();
+  nbm::qsodone::Final m_nbmDone;
+  QString m_nbmDoneBand;
+  // voce 770 (DK5EW, widgets/mainwindow_v770.cpp): dopo il QSO si torna al CQ, a scelta (spento di serie)
+  QAction * nbmCqAfterQsoAction ();
+  void nbmQsoDoneCqSent ();
+  void nbmQsoDoneStop ();
+  void nbmQsoDoneCq (nbm::qsodone::Now n);
+  bool m_nbmCqRun {false};        // sto chiamando CQ in Q65
+  Frequency m_nbmCqRunDial {0};
   void nbmV655Check (QString const& file);         // voci 655-658, prova senza schermo (ctest test_wsjtx_tx1_*)
   void nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const& borrow);   // voce 405, punto 5
   void nbmApplyInstanceLook (bool on);

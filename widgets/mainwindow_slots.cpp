@@ -193,6 +193,7 @@ bool MainWindow::setAutoTxEnabled (bool checked, TxControlOrigin origin, TxEnabl
     return false;
   }
   if (!checked) cancelRigTune ();
+  if (origin == TxControlOrigin::Local) nbmQsoDoneStop ();   // voce 770: Abilita TX toccato dall'operatore, decide lui
   bool const wasAuto = m_auto;
   bool const ok = installAutoTxEnabled (checked);
   // IC8TEM-Claude (4/12, revisione): solo l'operatore (pulsante Abilita TX, tasti F) sblocca la Caccia dopo uno stop
@@ -772,6 +773,7 @@ void MainWindow::on_stopTxButton_clicked()                    // Stop Tx
 void MainWindow::requestTxStop (TxEvidence::TxStopReason reason)
 {
   nbmRepeatReset ();   // IC8TEM-Claude (5/12 notte): dopo uno stop le ripetizioni ripartono da capo
+  nbmQsoDoneStop ();      // voce 770
   nbmSpotCallCancel ();   // giro 31: uno stop ferma anche la chiamata che aspetta la radio
   // IC8TEM-Claude (8/12, voce 0): RR73 cambiato in aria e TX fermata prima della fine: niente registrazione
   if (m_transmitting || g_iptt == 1) nbmTxSwitchTxEnded (true);
