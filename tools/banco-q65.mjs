@@ -88,11 +88,11 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => process.exit(2));
 const MSG = 'K1ABC W9XYZ EN37';
 const SIMULATI = [
   // gruppo                per  sm  file  Hz    allarg. DT   dB
-  ['30B_scatter',          30, 'B', 6, 1000, 5, 0.3, -20.5],
-  ['60A_debole',           60, 'A', 6, 1000, 2, 2.5, -26],
-  ['60C_EME_1296',         60, 'C', 6, 1000, 10, 2.5, -24],
-  ['60E_EME_10GHz',        60, 'E', 4, 1000, 80, 2.5, -20],
-  ['120F_largo',          120, 'F', 4, 800, 150, 2.5, -20],
+  ['30B_scatter',          30, 'B', 6, 1000, 5, 0.3, -23],
+  ['60A_debole',           60, 'A', 6, 1000, 2, 2.5, -28],
+  ['60C_EME_1296',         60, 'C', 6, 1000, 10, 2.5, -27],
+  ['60E_EME_10GHz',        60, 'E', 4, 1000, 80, 2.5, -23],
+  ['120F_largo',          120, 'F', 4, 800, 150, 0.3, -21],
   ['60B_solo_rumore',      60, 'B', 6, 1000, 3, 2.5, -99],
 ];
 // Otto chiamanti insieme, alcuni quasi sulla stessa frequenza e col vicino piu' forte: [nominativo, locatore, Hz, dB]
@@ -111,7 +111,12 @@ function q65sim(dove, msg, sm, hz, allargamento, dt, periodo, file, db) {
 }
 
 function creaSimulati(radice) {
-  const attesi = {};
+  // Coi parametri cambiati i file vecchi non valgono piu': meglio fermarsi che confrontare cose diverse
+  const attesi = {}, parametri = JSON.stringify([MSG, SIMULATI, CHIAMANTI]), elenco = path.join(radice, 'attesi.json');
+  if (fs.existsSync(elenco) ? JSON.parse(fs.readFileSync(elenco, 'utf8')).parametri !== parametri : fs.readdirSync(radice).length) {
+    fine(`${radice} ha file di un'altra versione del banco: usa una cartella vuota`);
+  }
+  fs.writeFileSync(elenco, JSON.stringify({completi: true, parametri, gruppi: {}}) + '\n');
   for (const [nome, periodo, sm, file, hz, allarg, dt, db] of SIMULATI) {
     attesi[nome] = {'*': db < -90 ? [] : [MSG]};
     const dove = path.join(radice, nome);
@@ -149,7 +154,7 @@ function creaSimulati(radice) {
     });
     fs.renameSync(dove + '.parziale', dove);
   }
-  fs.writeFileSync(path.join(radice, 'attesi.json'), JSON.stringify({completi: true, gruppi: attesi}, null, 1) + '\n');
+  fs.writeFileSync(elenco, JSON.stringify({completi: true, parametri, gruppi: attesi}, null, 1) + '\n');
 }
 
 // ---------------------------------------------------------------- gruppi e righe attese
