@@ -4775,6 +4775,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               if (m_nbmMock->compactView || m_nbmMock->mshvView || m_nbmMock->jtdxView)
                 {
                   m_settings->setValue ("NBM/Layout/Arrangement", id); m_settings->remove ("NBM/Layout/BandUserShare"); m_settings->remove ("NBM/Layout/BandUserPush");
+                  m_settings->remove (nbm::smallmore::mshvBandKey ());   // voce 740
                   LOG_INFO ("Disposizione finestra scelta nella vista " << (m_nbmMock->mshvView ? "MSHV" : m_nbmMock->jtdxView ? "JTDX" : "compatta")
                             << " (vale all'uscita): " << id.toStdString ());
                   return;
@@ -4783,6 +4784,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               if (m_nbmMock->arrangement == id && !m_settings->contains ("NBM/Layout/BandUserShare")) return;
               m_nbmMock->narrowPushW = -1;
               m_settings->setValue ("NBM/Layout/Arrangement", id); m_settings->remove ("NBM/Layout/BandUserShare"); m_settings->remove ("NBM/Layout/BandUserPush");
+              m_settings->remove (nbm::smallmore::mshvBandKey ());   // voce 740
               m_nbmMock->arrangement = id;
               m_nbmMock->choiceChanged = true;
               LOG_INFO ("Disposizione finestra scelta dall'operatore: "
@@ -10663,6 +10665,7 @@ MainWindow::NbmMshvSpectrum MainWindow::nbmMshvSpectrum () const
       // a spese delle decodifiche
       s.max = std::max (s.min, std::min (m_wideGraph->sizeHint ().height (), std::max (260, height () * 2 / 5)));
       s.share = 40;
+      if (nbmSmallMore ()) s.max = s.min;   // voce 740, idea B: sullo schermo piccolo spettro basso, tre-quattro righe in piu' sotto
     }
   else return s;
   s.now = mk.mshvTop->height ();
@@ -13977,7 +13980,15 @@ void MainWindow::nbmFitMainArrangement ()
   // con le misure salvate (42% o quelle dell'operatore) restava al minimo anche con spazio libero a destra.
   // Solo quando la disposizione o la larghezza cambiano (la finestra che cresce da' il di piu' alla colonna
   // destra, fattore 1): fra un cambio e l'altro il divisore resta dove lo mette l'operatore.
-  if (right && narrow && (changed || W != mk.narrowPushW) && sp->count () == 2)
+  // voce 740: larghezza trascinata nella MSHV dello schermo piccolo (la vista non la ricordava) e misura della scheda in uso
+  auto const mshvUser = [this] (int tot) {
+      return nbmSmallMore () ? tot * qBound (0, m_settings->value (nbm::smallmore::mshvBandKey (), 0).toInt (), 1000) / 1000 : 0;
+    };
+  auto const mshvCard = [&mk] {
+      return mk.compact >= 0 && mk.compact < 5 && mk.tall >= 0 && mk.tall < 3 ? mk.needW[mk.compact][mk.tall] : 0;
+    };
+  bool const mshvAlways = mk.mshvView && nbmSmallMore ();   // la quota scelta a mano e' salvata: si puo' rifare a ogni passata
+  if (right && narrow && (changed || mshvAlways || W != mk.narrowPushW) && sp->count () == 2)
     {
       mk.narrowPushW = W;
       auto s = sp->sizes ();
@@ -13989,10 +14000,13 @@ void MainWindow::nbmFitMainArrangement ()
           // IC8TEM-Claude (19/12, voce 536, IK0NHT: «i separatori non devono essere spostati dal programma ma solo dagli utenti»): nella
           // vista normale la larghezza trascinata dall'operatore (NBM/Layout/BandUserShare) vale anche col pannello stretto,
           // in tutte e due le direzioni; solo i minimi (banda stretta e Frequenza RX con la scheda) la limitano
-          int const user = mk.mshvView || !mk.cardNarrowOk () ? 0
+          int const user = mk.mshvView ? mshvUser (tot) : !mk.cardNarrowOk () ? 0
               : tot * qBound (0, m_settings->value ("NBM/Layout/BandUserShare", 0).toInt (), 1000) / 1000;
-          int const target = user > 0 ? std::max (bandNarrowMin, std::min (user, tot - rightMin))
+          int target = user > 0 ? std::max (bandNarrowMin, std::min (user, tot - rightMin))
                                       : std::max (bandNarrowMin, std::min (bandMin, tot - rightMin));
+          // voce 740, idea B: nella MSHV dello schermo piccolo lo spazio che la scheda non usa va alla banda, fino al paese intero
+          if (mk.mshvView && nbmSmallMore () && user <= 0)
+            target = std::max (target, std::min (bandWide, tot - std::max ({rightMin, mshvCard (), rhMin}) - 40));
           if (s[0] < target || (user > 0 && std::abs (s[0] - target) > 4 && target < tot))
             {
               s[1] = tot - target;
@@ -14005,7 +14019,7 @@ void MainWindow::nbmFitMainArrangement ()
   // restava a 361 px anche con 70-300 px liberi a destra della scheda, e i messaggi finivano con «…». Tutta la larghezza che
   // la colonna destra (Messaggi Tx e scheda) non usa va ad Attivita' di banda; solo quando cambiano disposizione o
   // larghezza, cosi' fra un cambio e l'altro il divisore resta dove lo mette l'operatore
-  if (right && !narrow && mk.mshvView && !mk.g19 && !mk.compactView && !mk.jtdxView && (changed || W != mk.narrowPushW) && sp->count () == 2)
+  if (right && !narrow && mk.mshvView && !mk.g19 && !mk.compactView && !mk.jtdxView && (changed || mshvAlways || W != mk.narrowPushW) && sp->count () == 2)
     {
       mk.narrowPushW = W;
       auto s = sp->sizes ();
@@ -14016,7 +14030,8 @@ void MainWindow::nbmFitMainArrangement ()
           // il minimo della colonna non comprende tutta la scheda (riquadro che scorre): conta la misura della forma in uso
           int const card = mk.compact >= 0 && mk.compact < 5 && mk.tall >= 0 && mk.tall < 3 ? mk.needW[mk.compact][mk.tall] : 0;
           int const rightMin = std::max ({rc->minimumSizeHint ().width (), rc->minimumWidth (), card, rhMin}) + 40;   // i pulsanti col minimo sotto il testo (Ignora, frecce, foto FT8 a 1366: 26 px) prendono il margine
-          int const target = std::max (bandMin, tot - rightMin);
+          int target = std::max (bandMin, tot - rightMin);
+          if (int const user = mshvUser (tot); user > 0) target = std::max (bandNarrowMin, std::min (user, tot - rightMin));   // voce 740
           // in tutte e due le direzioni (revisione: rimpicciolendo la finestra la scheda finiva sotto la sua misura)
           if (std::abs (s[0] - target) > 4 && target < tot)
             {
@@ -14060,6 +14075,12 @@ void MainWindow::nbmFitMainArrangement ()
         });
       // IC8TEM-Claude (16/12, voce 405, IK3BNO): nella vista JTDX la larghezza trascinata ha una memoria sua (prima il
       // riallineamento di ogni mezzo secondo la rimetteva a 49-60 caratteri e il divisore sembrava bloccato)
+      connect (sp, &QSplitter::splitterMoved, this, [this] (int, int) {   // voce 740: la scelta a mano nella MSHV resta
+          if (!m_nbmMock || !m_nbmMock->mshvView || m_nbmMock->jtdxView || !m_nbmMock->qsoRight || !nbmSmallMore ()) return;
+          auto const z = ui->decodes_splitter->sizes ();
+          if (z.size () != 2 || z[0] <= 0 || z[1] <= 0) return;
+          m_settings->setValue (nbm::smallmore::mshvBandKey (), qBound (1, z[0] * 1000 / (z[0] + z[1]), 999));
+        });
       connect (sp, &QSplitter::splitterMoved, this, [this] (int, int) {
           if (!m_nbmMock || !m_nbmMock->jtdxView) return;
           auto * const s = ui->decodes_splitter;
@@ -14620,7 +14641,7 @@ void MainWindow::nbmLegendPlace ()
   if (slot && slot->isHidden () == inHead)
     {
       slot->setVisible (inHead);
-      nbmProfRefresh ();   // il pulsante del profilo segue
+      QTimer::singleShot (0, this, [this] {nbmProfRefresh ();});   // il pulsante del profilo segue, a vista gia' cambiata
     }
   QWidget * const home = inHead && slot ? slot : normal && more ? bars->headerRight () : mk.legendNormal.data ();
   if (mk.ntpClock->parentWidget () == home) return;

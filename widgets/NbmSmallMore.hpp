@@ -14,6 +14,9 @@ namespace nbm
   {
     inline char const * settingsKey () {return "NBM/Layout/SmallMore";}
 
+    // idea B: quota di Attivita' di banda trascinata a mano nella vista MSHV, in millesimi (assente o 0 = automatica)
+    inline char const * mshvBandKey () {return "NBM/Layout/MshvBandUserShare";}
+
     // idea A: righe Modo e Banda. In automatico sullo schermo piccolo sempre nascoste (tendine nella barra blu)
     inline bool rowsShown (headerfit::rows::Choice c, int windowWidth, bool smallMore)
     {
