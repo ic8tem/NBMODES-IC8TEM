@@ -18,10 +18,13 @@ Elenco per voce di lavoro. Fra parentesi chi l'ha segnalato o chiesto. Le decisi
 - **Voce 745 (IC8TEM):** «Attendi e chiama» resta armato dopo uno stop per QRM.
 - **Voce 747 (IC8TEM):** FT4, casella per rispondere subito anche alle decodifiche tardive, spenta di serie.
 - **Voce 752 (IK0NHT):** «Ferma la TX se il DX non è decodificato» vale anche nei richiami dell'attesa.
+- **Voci 768, 769 e 770 (DK5EW), in Q65:** avviso se qualcuno chiama con «CQ: nessuno»; a QSO finito e nel log si vuotano nominativo e Tx1-Tx5; ritorno al CQ a scelta, spento di serie.
 - **Voce 701:** in Fox il rapporto di chi è già in QSO non si trattiene.
 
 ## Finestra e impostazioni
 - **Voce 767 (DK5EW, IC8TEM):** «×» dentro la casella del nominativo DX, in tutte le viste.
+- **Voce 740 (IC8TEM):** più decodifiche sugli schermi piccoli nelle viste normale, MSHV e compatta; «Righe più fitte» a scelta, spenta di serie.
+- **Voce 741 (IC8TEM):** 12 comandi che mancavano nelle viste JTDX, 1024 e compatta.
 - **Voce 737 (IC8TEM):** nominativi sopra i segnali nello Spettro in FT8 e FT4, spenti di serie.
 - **Voce 738 (IC8TEM):** 1000 righe nei pannelli sui PC da 4 GB. **Voce 739 (IC8TEM):** copie delle impostazioni degli ultimi 7 giorni.
 - **Voce 755 (IK0NHT):** il barrato del già lavorato vale anche senza «Colore su tutte le righe».
