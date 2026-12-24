@@ -22399,6 +22399,30 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
         <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
         <translation>Wait &amp; Call izslēgts: %1 izsaukts visu Tx sarga laiku</translation>
     </message>
+    <message>
+        <source>After a QSO go back to CQ by itself (Q65)</source>
+        <translation>Pēc QSO pašam atgriezties pie CQ (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, if you were calling CQ, after the QSO Enable Tx comes back on with CQ. Transmits. Halt Tx stops it and the Tx watchdog keeps counting</source>
+        <translation>Q65: ja saucāt CQ, pēc QSO Iespējot Tx atkal ieslēdzas ar CQ. Programma raida pati. Apturēt Tx to aptur, un Tx sargtaimeris turpina skaitīt</translation>
+    </message>
+    <message>
+        <source>Clear the DX call and Tx1-Tx5 after the QSO (Q65)</source>
+        <translation>Pēc QSO notīrīt DX izsaukumu un Tx1-Tx5 (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, once the QSO is in the log and closed with 73, the call, the locator and Tx1-Tx5 are cleared by themselves</source>
+        <translation>Q65: kad QSO ir žurnālā un pabeigts ar 73, izsaukums, lokators un Tx1-Tx5 notīrās paši</translation>
+    </message>
+    <message>
+        <source>%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself</source>
+        <translation>%1 jūs sauc: veiciet dubultklikšķi, lai atbildētu, vai izvēlieties «%2», lai NBMODES atbild pats</translation>
+    </message>
+    <message>
+        <source>More decodes on the small screen</source>
+        <translation>Vairāk dekodējumu mazajā ekrānā</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36588,6 +36612,10 @@ Tūlīt pārslēdziet radio uz uztveršanu ar roku (vai izslēdziet to).</transl
         <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
         <translation>Pēc noklusējuma izslēgts. Fails, Skats, Dekodēšana un pārējās izvēlnes arī blakus ☰ Izvēlne zilajā joslā, parastajā un JTDX skatā. Ja visas neietilpst, paliek tikai ☰ Izvēlne.</translation>
     </message>
+    <message>
+        <source>Automatic (hidden on this small screen)</source>
+        <translation>Automātiski (paslēptas šajā mazajā ekrānā)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsSearch</name>
@@ -39255,6 +39283,10 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
     <message>
         <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
         <translation>FT4: ātros datoros NBMODES pats ieslēdz jutīgo dzinēju un izslēdz to, kad dekodējumi kavējas.</translation>
+    </message>
+    <message>
+        <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
+        <translation>Mazāk pogu rindu, zemāks ūdenskritums un platāki saraksti. Jūsu izvēles paliek; noņemiet atzīmi, lai atgrieztos pie iepriekšējā izkārtojuma.</translation>
     </message>
 </context>
 <context>

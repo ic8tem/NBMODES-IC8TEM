@@ -21996,6 +21996,30 @@ Klicni znak, SNR v dB, razdalja ali država, pred koliko minutami. ⧉ odpre cel
         <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
         <translation>Wait &amp; Call izklopljen: %1 klican ves čas varovalnega časovnika TX</translation>
     </message>
+    <message>
+        <source>After a QSO go back to CQ by itself (Q65)</source>
+        <translation>Po zvezi se sam vrni na CQ (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, if you were calling CQ, after the QSO Enable Tx comes back on with CQ. Transmits. Halt Tx stops it and the Tx watchdog keeps counting</source>
+        <translation>V Q65: če ste klicali CQ, se Omogoči TX po zvezi spet vklopi s CQ. Program oddaja sam. Ustavi TX to prekine, varovalni časovnik TX pa šteje naprej</translation>
+    </message>
+    <message>
+        <source>Clear the DX call and Tx1-Tx5 after the QSO (Q65)</source>
+        <translation>Po zvezi počisti klicni znak DX in Tx1-Tx5 (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, once the QSO is in the log and closed with 73, the call, the locator and Tx1-Tx5 are cleared by themselves</source>
+        <translation>V Q65: ko je zveza v dnevniku in končana s 73, se klicni znak, lokator in Tx1-Tx5 sami počistijo</translation>
+    </message>
+    <message>
+        <source>%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself</source>
+        <translation>%1 vas kliče: za odgovor dvokliknite ali izberite «%2», da NBMODES odgovori sam</translation>
+    </message>
+    <message>
+        <source>More decodes on the small screen</source>
+        <translation>Več dekodiranj na majhnem zaslonu</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -36521,6 +36545,10 @@ Zdaj jo ročno preklopite na sprejem (ali izklopite).</translation>
         <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
         <translation>Privzeto izklopljeno. Datoteka, Pogled, Dekodiranje in drugi tudi poleg ☰ Meni v modri vrstici, v običajnem pogledu in pogledu JTDX. Če ni prostora za vse, ostane samo ☰ Meni.</translation>
     </message>
+    <message>
+        <source>Automatic (hidden on this small screen)</source>
+        <translation>Samodejno (skrito na tem majhnem zaslonu)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsSearch</name>
@@ -39502,6 +39530,10 @@ Moja pripona = %O   Njegova pripona = %H   Ločilna števka + moja pripona = %SO
     <message>
         <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
         <translation>FT4: NBMODES na hitrih računalnikih sam vklopi občutljivi pogon in ga izklopi, ko dekodiranja zamujajo.</translation>
+    </message>
+    <message>
+        <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
+        <translation>Manj vrstic gumbov, nižji slap in širši seznami. Vaše izbire ostanejo; za prejšnjo razporeditev odstranite kljukico.</translation>
     </message>
 </context>
 <context>

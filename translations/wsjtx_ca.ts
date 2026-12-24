@@ -22901,6 +22901,30 @@ Fins que no torni el fitxer, la descodificació no arrenca.</translation>
         <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
         <translation>Wait &amp; Call desactivat: %1 cridat durant tot el temps del vigilant de TX</translation>
     </message>
+    <message>
+        <source>After a QSO go back to CQ by itself (Q65)</source>
+        <translation>Després d&apos;un QSO torna sol a CQ (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, if you were calling CQ, after the QSO Enable Tx comes back on with CQ. Transmits. Halt Tx stops it and the Tx watchdog keeps counting</source>
+        <translation>En Q65, si cridaves CQ, després del QSO Activa TX es torna a encendre amb CQ. Transmet tot sol. Atura TX ho para i el vigilant de TX continua comptant</translation>
+    </message>
+    <message>
+        <source>Clear the DX call and Tx1-Tx5 after the QSO (Q65)</source>
+        <translation>Neteja l&apos;indicatiu DX i Tx1-Tx5 després del QSO (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, once the QSO is in the log and closed with 73, the call, the locator and Tx1-Tx5 are cleared by themselves</source>
+        <translation>En Q65, quan el QSO és al log i tancat amb 73, l&apos;indicatiu, el locator i Tx1-Tx5 es netegen sols</translation>
+    </message>
+    <message>
+        <source>%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself</source>
+        <translation>%1 et crida: doble clic per respondre, o tria «%2» perquè NBMODES respongui sol</translation>
+    </message>
+    <message>
+        <source>More decodes on the small screen</source>
+        <translation>Més descodificacions a la pantalla petita</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37312,6 +37336,10 @@ Passa ara la ràdio a recepció a mà (o apaga-la).</translation>
         <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
         <translation>Desactivat per defecte. Fitxer, Visualitza, Descodificar i els altres també al costat de ☰ Menú a la barra blava, a les vistes normal i JTDX. Si no hi caben tots, només queda ☰ Menú.</translation>
     </message>
+    <message>
+        <source>Automatic (hidden on this small screen)</source>
+        <translation>Automàtic (amagades en aquesta pantalla petita)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsSearch</name>
@@ -39979,6 +40007,10 @@ El meu sufix = %O   El seu sufix = %H   Numeral separador + el meu sufix = %SO  
     <message>
         <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
         <translation>FT4: NBMODES activa sol el motor sensible als PC ràpids i el desactiva si les descodificacions arriben tard.</translation>
+    </message>
+    <message>
+        <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
+        <translation>Menys files de botons, cascada més baixa i llistes més amples. Les teves tries es mantenen; desmarca-ho per tornar a la disposició d&apos;abans.</translation>
     </message>
 </context>
 <context>

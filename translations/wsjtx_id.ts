@@ -22391,6 +22391,30 @@ Tanda panggil, SNR dalam dB, jarak atau negara, berapa menit lalu. ⧉ membuka d
         <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
         <translation>Wait &amp; Call mati: %1 dipanggil selama seluruh waktu pengawas Tx</translation>
     </message>
+    <message>
+        <source>After a QSO go back to CQ by itself (Q65)</source>
+        <translation>Setelah QSO kembali sendiri ke CQ (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, if you were calling CQ, after the QSO Enable Tx comes back on with CQ. Transmits. Halt Tx stops it and the Tx watchdog keeps counting</source>
+        <translation>Di Q65, bila Anda sedang memanggil CQ, setelah QSO Aktifkan Tx menyala lagi dengan CQ. Program memancar sendiri. Hentikan Tx menghentikannya dan watchdog Tx terus menghitung</translation>
+    </message>
+    <message>
+        <source>Clear the DX call and Tx1-Tx5 after the QSO (Q65)</source>
+        <translation>Kosongkan callsign DX dan Tx1-Tx5 setelah QSO (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, once the QSO is in the log and closed with 73, the call, the locator and Tx1-Tx5 are cleared by themselves</source>
+        <translation>Di Q65, setelah QSO masuk log dan ditutup dengan 73, callsign, locator dan Tx1-Tx5 dikosongkan sendiri</translation>
+    </message>
+    <message>
+        <source>%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself</source>
+        <translation>%1 memanggil Anda: klik ganda untuk menjawab, atau pilih «%2» agar NBMODES menjawab sendiri</translation>
+    </message>
+    <message>
+        <source>More decodes on the small screen</source>
+        <translation>Lebih banyak dekode di layar kecil</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36235,6 +36259,10 @@ File › Pengaturan › Frekuensi (klik di sini untuk membukanya).</translation>
         <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
         <translation>FT4: NBMODES menyalakan sendiri mesin sensitif di PC cepat, dan mematikannya bila dekode terlambat.</translation>
     </message>
+    <message>
+        <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
+        <translation>Baris tombol lebih sedikit, waterfall lebih rendah dan daftar lebih lebar. Pilihan Anda tetap; hapus centang untuk kembali ke tata letak sebelumnya.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -38260,6 +38288,10 @@ Perubahan disimpan saat Anda menekan OK di Pengaturan; Batal membiarkan semuanya
         <location filename="../widgets/NbmExtrasPage.cpp" line="177"/>
         <source>none</source>
         <translation>tidak ada</translation>
+    </message>
+    <message>
+        <source>Automatic (hidden on this small screen)</source>
+        <translation>Otomatis (tersembunyi di layar kecil ini)</translation>
     </message>
 </context>
 <context>

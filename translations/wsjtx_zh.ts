@@ -23466,6 +23466,30 @@ Until the file is back, decoding does not start.</source>
         <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
         <translation>Wait &amp; Call 已关闭：已在整个发射监管计时器时间内呼叫 %1</translation>
     </message>
+    <message>
+        <source>After a QSO go back to CQ by itself (Q65)</source>
+        <translation>QSO 后自动回到 CQ (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, if you were calling CQ, after the QSO Enable Tx comes back on with CQ. Transmits. Halt Tx stops it and the Tx watchdog keeps counting</source>
+        <translation>在 Q65 中，如果您正在呼叫 CQ，QSO 结束后启用发射会以 CQ 重新打开。程序会自动发射。停止发射可将其停止，发射监管计时器继续计时</translation>
+    </message>
+    <message>
+        <source>Clear the DX call and Tx1-Tx5 after the QSO (Q65)</source>
+        <translation>QSO 后清除 DX 呼号和 Tx1-Tx5 (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, once the QSO is in the log and closed with 73, the call, the locator and Tx1-Tx5 are cleared by themselves</source>
+        <translation>在 Q65 中，QSO 已记入日志并以 73 结束后，呼号、网格和 Tx1-Tx5 会自动清除</translation>
+    </message>
+    <message>
+        <source>%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself</source>
+        <translation>%1 正在呼叫您：双击即可回复，或选择 «%2» 让 NBMODES 自动回复</translation>
+    </message>
+    <message>
+        <source>More decodes on the small screen</source>
+        <translation>小屏幕上显示更多解码</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37886,6 +37910,10 @@ Switch the radio to receive by hand (or turn it off) now.</source>
         <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
         <translation>默认关闭。在普通视图和 JTDX 视图中，文件、视图、解码等菜单也显示在蓝色栏的 ☰ 菜单旁边。如果放不下全部，则只保留 ☰ 菜单。</translation>
     </message>
+    <message>
+        <source>Automatic (hidden on this small screen)</source>
+        <translation>自动（在此小屏幕上隐藏）</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsSearch</name>
@@ -40553,6 +40581,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
         <translation>FT4：NBMODES 在快速电脑上自动开启灵敏引擎，解码迟到时关闭。</translation>
+    </message>
+    <message>
+        <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
+        <translation>按钮行更少，瀑布图更矮，列表更宽。您自己的选择保持不变；取消勾选可恢复以前的布局。</translation>
     </message>
 </context>
 <context>

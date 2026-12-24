@@ -23560,6 +23560,30 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
         <translation>Wait &amp; Call オフ: %1 を送信ウォッチドッグの時間いっぱい呼びました</translation>
     </message>
+    <message>
+        <source>After a QSO go back to CQ by itself (Q65)</source>
+        <translation>QSO 後に自動で CQ に戻る (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, if you were calling CQ, after the QSO Enable Tx comes back on with CQ. Transmits. Halt Tx stops it and the Tx watchdog keeps counting</source>
+        <translation>Q65 で CQ を出していた場合、QSO 後に送信許可が CQ で再びオンになります。プログラムが自動で送信します。送信停止で止まり、送信ウオッチドッグは計時を続けます</translation>
+    </message>
+    <message>
+        <source>Clear the DX call and Tx1-Tx5 after the QSO (Q65)</source>
+        <translation>QSO 後に DX コールと Tx1-Tx5 を消去 (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, once the QSO is in the log and closed with 73, the call, the locator and Tx1-Tx5 are cleared by themselves</source>
+        <translation>Q65 で QSO がログに入り 73 で終わると、コール、ロケーター、Tx1-Tx5 が自動で消えます</translation>
+    </message>
+    <message>
+        <source>%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself</source>
+        <translation>%1 があなたを呼んでいます: ダブルクリックで応答、または «%2» を選ぶと NBMODES が自動で応答します</translation>
+    </message>
+    <message>
+        <source>More decodes on the small screen</source>
+        <translation>小さい画面でデコードを多く表示</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -38027,6 +38051,10 @@ Switch the radio to receive by hand (or turn it off) now.</source>
         <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
         <translation>既定はオフです。標準表示と JTDX 表示で、ファイル、表示、デコードなどのメニューを青いバーの ☰ メニュー の横にも並べます。すべて入りきらない場合は ☰ メニュー だけが残ります。</translation>
     </message>
+    <message>
+        <source>Automatic (hidden on this small screen)</source>
+        <translation>自動(この小さい画面では非表示)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsSearch</name>
@@ -40694,6 +40722,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
         <translation>FT4: 速い PC では NBMODES が高感度エンジンを自動でオンにし、デコードが遅れるとオフにします。</translation>
+    </message>
+    <message>
+        <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
+        <translation>ボタンの行を減らし、ウォーターフォールを低く、リストを広くします。自分で選んだ設定は残ります。チェックを外すと以前の配置に戻ります。</translation>
     </message>
 </context>
 <context>

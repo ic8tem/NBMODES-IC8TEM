@@ -23687,6 +23687,30 @@ Indtil filen er tilbage, starter dekodningen ikke.</translation>
         <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
         <translation>Wait &amp; Call fra: %1 kaldt i hele Tx-vagthundens tid</translation>
     </message>
+    <message>
+        <source>After a QSO go back to CQ by itself (Q65)</source>
+        <translation>Gå selv tilbage til CQ efter en QSO (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, if you were calling CQ, after the QSO Enable Tx comes back on with CQ. Transmits. Halt Tx stops it and the Tx watchdog keeps counting</source>
+        <translation>I Q65: hvis du kaldte CQ, slås Aktiver Tx til igen med CQ efter QSO&apos;en. Programmet sender af sig selv. Afbryd Tx stopper det, og Tx watchdog tæller videre</translation>
+    </message>
+    <message>
+        <source>Clear the DX call and Tx1-Tx5 after the QSO (Q65)</source>
+        <translation>Ryd DX-kaldesignal og Tx1-Tx5 efter QSO (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, once the QSO is in the log and closed with 73, the call, the locator and Tx1-Tx5 are cleared by themselves</source>
+        <translation>I Q65: når QSO&apos;en er i loggen og afsluttet med 73, ryddes kaldesignal, lokator og Tx1-Tx5 af sig selv</translation>
+    </message>
+    <message>
+        <source>%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself</source>
+        <translation>%1 kalder dig: dobbeltklik for at svare, eller vælg «%2», så svarer NBMODES selv</translation>
+    </message>
+    <message>
+        <source>More decodes on the small screen</source>
+        <translation>Flere dekodninger på den lille skærm</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -38162,6 +38186,10 @@ Skift radioen manuelt til modtagelse (eller sluk den) nu.</translation>
         <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
         <translation>Slået fra som standard. Fil, Vis, Dekod og de andre også ved siden af ☰ Menu i den blå bjælke, i normal visning og JTDX-visning. Hvis der ikke er plads til dem alle, bliver kun ☰ Menu stående.</translation>
     </message>
+    <message>
+        <source>Automatic (hidden on this small screen)</source>
+        <translation>Automatisk (skjult på denne lille skærm)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsSearch</name>
@@ -40829,6 +40857,10 @@ Mit suffiks = %O   Hans suffiks = %H   Adskillende tal + mit suffiks = %SO   Ads
     <message>
         <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
         <translation>FT4: NBMODES slår selv den følsomme motor til på hurtige pc&apos;er og fra, når dekodninger kommer sent.</translation>
+    </message>
+    <message>
+        <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
+        <translation>Færre rækker med knapper, lavere vandfald og bredere lister. Dine egne valg bevares; fjern markeringen for at gå tilbage til det tidligere layout.</translation>
     </message>
 </context>
 <context>

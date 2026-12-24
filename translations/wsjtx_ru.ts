@@ -22739,6 +22739,30 @@ Until the file is back, decoding does not start.</source>
         <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
         <translation>Wait &amp; Call выключен: %1 вызывали всё время сторожевого таймера TX</translation>
     </message>
+    <message>
+        <source>After a QSO go back to CQ by itself (Q65)</source>
+        <translation>После QSO самому возвращаться к CQ (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, if you were calling CQ, after the QSO Enable Tx comes back on with CQ. Transmits. Halt Tx stops it and the Tx watchdog keeps counting</source>
+        <translation>В Q65, если вы вызывали CQ, после QSO Разреш. TX снова включается с CQ. Программа передаёт сама. Стоп TX останавливает это, а сторожевой таймер TX продолжает отсчёт</translation>
+    </message>
+    <message>
+        <source>Clear the DX call and Tx1-Tx5 after the QSO (Q65)</source>
+        <translation>Очищать позывной DX и Tx1-Tx5 после QSO (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, once the QSO is in the log and closed with 73, the call, the locator and Tx1-Tx5 are cleared by themselves</source>
+        <translation>В Q65, когда QSO записано в журнал и завершено 73, позывной, локатор и Tx1-Tx5 очищаются сами</translation>
+    </message>
+    <message>
+        <source>%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself</source>
+        <translation>%1 вас вызывает: дважды щёлкните, чтобы ответить, или выберите «%2», чтобы NBMODES отвечал сам</translation>
+    </message>
+    <message>
+        <source>More decodes on the small screen</source>
+        <translation>Больше декодирований на маленьком экране</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37075,6 +37099,10 @@ Switch the radio to receive by hand (or turn it off) now.</source>
         <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
         <translation>По умолчанию выключено. Файл, Вид, Декодирование и остальные меню также рядом с ☰ Меню в синей панели, в обычном виде и виде JTDX. Если все не помещаются, остаётся только ☰ Меню.</translation>
     </message>
+    <message>
+        <source>Automatic (hidden on this small screen)</source>
+        <translation>Автоматически (скрыты на этом маленьком экране)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsSearch</name>
@@ -39742,6 +39770,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
         <translation>FT4: NBMODES сам включает чувствительный движок на быстрых ПК и выключает, когда декодирования запаздывают.</translation>
+    </message>
+    <message>
+        <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
+        <translation>Меньше рядов кнопок, ниже водопад и шире списки. Ваши настройки сохраняются; снимите отметку, чтобы вернуть прежнее расположение.</translation>
     </message>
 </context>
 <context>
