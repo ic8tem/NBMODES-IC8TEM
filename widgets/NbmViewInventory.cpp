@@ -48,7 +48,10 @@ namespace
     for (auto b = e->document ()->begin (); b.isValid (); b = b.next ())
       if (b.text ().size () > 10 && b.layout () && b.layout ()->lineCount () == 1)
         {
-          line = e->document ()->documentLayout ()->blockBoundingRect (b).height ();
+          auto * dl = e->document ()->documentLayout ();
+          line = dl->blockBoundingRect (b).height ();
+          // il passo vero fra due righe: con l'altezza fissa (voce 740) e' meno dell'altezza del blocco
+          if (auto const next = b.next (); next.isValid ()) line = dl->blockBoundingRect (next).top () - dl->blockBoundingRect (b).top ();
           break;
         }
     return QStringLiteral ("%1 righe, %2 caratteri (%3x%4 px, riga %5 px, %6 %7 pt)").arg (int (e->viewport ()->height () / std::max (1., line)))

@@ -241,12 +241,13 @@ void MainWindow::nbm1024Setup ()
     QTimer::singleShot (6000, this, [this] {nbmSpotCheck (qEnvironmentVariable ("NBM_SPOT_CHECK"));});
   if (qEnvironmentVariableIsSet ("NBM_TEST_GUI") && qEnvironmentVariableIsSet ("NBM_INV"))   // voci 740 e 741
     QTimer::singleShot (6000, this, [this] {
-        // NBM_INV_ACTS: voci di menu da scattare prima; NBM_INV_LINES: quante righe d'esempio nei due pannelli
-        for (auto const& name : qEnvironmentVariable ("NBM_INV_ACTS").split (QLatin1Char {','}, Qt::SkipEmptyParts))
-          if (auto * a = findChild<QAction *> (name)) a->trigger ();
+        // NBM_INV_LINES: quante righe d'esempio nei due pannelli
         for (int i = 0; i < qEnvironmentVariableIntValue ("NBM_INV_LINES"); ++i)
           for (auto * b : {ui->decodedTextBrowser, ui->decodedTextBrowser2})
             b->insertText (QStringLiteral ("1204%1 -12  0.1 1220 ~  CQ ZS6ABC KG33").arg (15 * (i % 4), 2, 10, QLatin1Char {'0'}), i % 3 ? QColor {} : QColor {0xc0, 0x60, 0x60});
+        // NBM_INV_ACTS: voci di menu da scattare, a righe gia' scritte
+        for (auto const& name : qEnvironmentVariable ("NBM_INV_ACTS").split (QLatin1Char {','}, Qt::SkipEmptyParts))
+          if (auto * a = findChild<QAction *> (name)) a->trigger ();
         nbmViewInventory (this, qEnvironmentVariable ("NBM_INV"), [this] {nbmDropAlerts (true);});});
   connect (a, &QAction::triggered, this, [this] {
       bool const was = m_settings->value ("NBM/Layout/View1024", false).toBool ();
