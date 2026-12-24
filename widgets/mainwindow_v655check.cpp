@@ -167,6 +167,11 @@ void MainWindow::nbmV655Check (QString const& file)
       check (where + QStringLiteral (", la «×» nella casella"), b && all.contains (b) && all.size () == wanted, QStringLiteral ("%1 in vista, finestra %2x%3").arg (all.size ()).arg (width ()).arg (height ()));
       if (!b) return;
       auto place = [this] (QWidget * w) {return QRect {w->mapTo (this, QPoint {}), w->size ()};};
+      // IC8TEM-Claude (24/12, giri 41 e 42): col PC carico, dopo il cambio di tema, la vista JTDX sta ferma piu' di 0,75 s a meta'
+      // della disposizione (campo di 81 px invece di 94). Si aspetta ancora, e si scrive quante volte: se resta stretto e' un errore
+      auto wide = [] (QLineEdit * e, QString const& sample, int more) {return e->width () >= e->fontMetrics ().horizontalAdvance (sample) + 8 + more;};
+      int waits = 0;
+      for (; waits < 6 && !(wide (ui->dxCallEntry, QStringLiteral ("IK0NHT/PM"), nbm::BoxClear::room ()) && wide (ui->dxGridEntry, QStringLiteral ("JN61AB"), 0)); ++waits) steady ();
       auto const r = place (b);
       QStringList bad;
       if (b->visibleRegion ().boundingRect ().size () != b->size () || !rect ().contains (r)) bad << QStringLiteral ("non e' tutto in vista");
@@ -193,6 +198,7 @@ void MainWindow::nbmV655Check (QString const& file)
       check (where + QStringLiteral (", pulsante"), bad.isEmpty (),
              QStringLiteral ("«×» %1x%2 a %3,%4, campi %5 e %6 px").arg (r.width ()).arg (r.height ()).arg (r.x ()).arg (r.y ())
                .arg (ui->dxCallEntry->width ()).arg (ui->dxGridEntry->width ())
+             + (waits ? QStringLiteral (" dopo %1 attese").arg (waits) : QString {})
              + (bad.isEmpty () ? QString {} : QStringLiteral (": ") + bad.join (QStringLiteral ("; ")) + heights (b)));
       // l'effetto
       dx (QStringLiteral ("LZ1XYZ"), QStringLiteral ("KN22"));
