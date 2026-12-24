@@ -1574,7 +1574,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3763"/>
         <source>Transverter offset = rig frequency - displayed frequency. Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
-        <translation>إزاحة المبدّل = تردد الراديو - التردد المعروض. مثال: الراديو على 144 MHz لعرض 10368 MHz -&gt; الإزاحة -10224 MHz.</translation>
+        <translation>إزاحة المبدّل = تردد الراديو - التردد المعروض. مثال: الراديو على ‎144 MHz لعرض ‎10368 MHz -&gt; الإزاحة ‎-10224 MHz.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3768"/>
@@ -1584,17 +1584,17 @@
     <message>
         <location filename="../Configuration.cpp" line="3793"/>
         <source>%1: with this offset the rig would go below 0 Hz at %2 MHz: check the sign.</source>
-        <translation>%1: بهذه الإزاحة سينزل الراديو تحت 0 Hz عند %2 MHz: تحقق من إشارة الإزاحة (موجبة أو سالبة).</translation>
+        <translation>%1: بهذه الإزاحة سينزل الراديو تحت ‎0 Hz عند ‎%2 MHz: تحقق من إشارة الإزاحة (موجبة أو سالبة).</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3796"/>
         <source>%1: to display %2 MHz the rig will go to %3 MHz.</source>
-        <translation>%1: لعرض %2 MHz سيذهب الراديو إلى %3 MHz.</translation>
+        <translation>%1: لعرض ‎%2 MHz سيذهب الراديو إلى ‎%3 MHz.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3799"/>
         <source>%1: to display %2 MHz the rig will go to %3 MHz (TX %4 MHz).</source>
-        <translation>%1: لعرض %2 MHz سيذهب الراديو إلى %3 MHz (TX %4 MHz).</translation>
+        <translation>%1: لعرض ‎%2 MHz سيذهب الراديو إلى ‎%3 MHz (TX ‎%4 MHz).</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3829"/>
@@ -2025,7 +2025,7 @@ Apply them?</source>
         <translation>إعدادات العمل:
 %1
 
-التردد المقروء من الراديو: %2 MHz
+التردد المقروء من الراديو: ‎%2 MHz
 
 هل تريد تطبيقها؟</translation>
     </message>
@@ -2585,7 +2585,7 @@ Reverted Hamlib will be used after restart</source>
     <message>
         <location filename="../Configuration.cpp" line="2819"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;With a TCI radio (SunSDR/ExpertSDR) NBMODES slowly adjusts the receiver gain (AGC gain) so that the input level stays near 30 dB on the level meter. Only while receiving, at most one 3 dB step every two periods, within 20 dB of the value found at start; the original value is restored when the option is turned off or the radio is closed.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;مع راديو TCI (SunSDR/ExpertSDR) يضبط NBMODES كسب الاستقبال (كسب AGC) ببطء كي يبقى مستوى الدخل قرب 30 dB على مقياس المستوى. أثناء الاستقبال فقط، وبخطوة 3 dB واحدة على الأكثر كل فترتين، وضمن 20 dB من القيمة الموجودة عند البدء؛ وتُستعاد القيمة الأصلية عند إيقاف الخيار أو إغلاق الراديو.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;مع راديو TCI (SunSDR/ExpertSDR) يضبط NBMODES كسب الاستقبال (كسب AGC) ببطء كي يبقى مستوى الدخل قرب ‎30 dB على مقياس المستوى. أثناء الاستقبال فقط، وبخطوة ‎3 dB واحدة على الأكثر كل فترتين، وضمن ‎20 dB من القيمة الموجودة عند البدء؛ وتُستعاد القيمة الأصلية عند إيقاف الخيار أو إغلاق الراديو.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Latitude:</source>
@@ -2658,11 +2658,11 @@ Reverted Hamlib will be used after restart</source>
     </message>
     <message>
         <source>Connecting to the radio: %1 (%2 s)</source>
-        <translation>الاتصال بالراديو: %1 (%2 s)</translation>
+        <translation>الاتصال بالراديو: %1 (‎%2 s)</translation>
     </message>
     <message>
         <source>Radio connected in %1 s (longest step: %2, %3 s)</source>
-        <translation>اتصل الراديو خلال %1 s (أطول خطوة: %2، %3 s)</translation>
+        <translation>اتصل الراديو خلال ‎%1 s (أطول خطوة: %2، ‎%3 s)</translation>
     </message>
     <message>
         <source>Switching off the radio at closing is not enabled.</source>
@@ -2749,7 +2749,7 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     <message>
         <location filename="../Configuration.cpp" line="1"/>
         <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>مفكك FSK441 ثانٍ (N)، اختياري، معطّل افتراضيًا. يعمل بعد MSHV على الصوت نفسه ويبحث عن النبضات على النغمات الأربع فقط، مع ضوضاء أهدأ ثانية في الفترة؛ وتُهمل الطقطقات عريضة النطاق. CPU: نحو 20 ms لكل فترة 30 s على حاسوب حديث، وأضعاف ذلك على القديم. الأسطر التي يجدها وحده تُعلَّم (N): تُعرض وتُسجَّل لكنها لا تقدّم التسلسل التلقائي ولا تُعد DX مسموعًا.</translation>
+        <translation>مفكك FSK441 ثانٍ (N)، اختياري، معطّل افتراضيًا. يعمل بعد MSHV على الصوت نفسه ويبحث عن النبضات على النغمات الأربع فقط، مع ضوضاء أهدأ ثانية في الفترة؛ وتُهمل الطقطقات عريضة النطاق. CPU: نحو ‎20 ms لكل فترة ‎30 s على حاسوب حديث، وأضعاف ذلك على القديم. الأسطر التي يجدها وحده تُعلَّم (N): تُعرض وتُسجَّل لكنها لا تقدّم التسلسل التلقائي ولا تُعد DX مسموعًا.</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -2842,11 +2842,11 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     </message>
     <message>
         <source>Audio at 12 kHz</source>
-        <translation>صوت بتردد 12 kHz</translation>
+        <translation>صوت بتردد ‎12 kHz</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ask the SDR program for TCI audio at 12000 Hz instead of 48000 Hz: four times less data and no down-sampling filter, useful on slow PCs. If the SDR program does not accept it, NBMODES keeps working at 48000 Hz. Applies the next time the TCI audio starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;اطلب من برنامج SDR صوت TCI بـ 12000 Hz بدل 48000 Hz: بيانات أقل بأربع مرات ودون مرشح خفض العينات، مفيد على الحواسيب البطيئة. إن لم يقبله برنامج SDR يواصل NBMODES العمل بـ 48000 Hz. يسري في المرة القادمة التي يبدأ فيها صوت TCI.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;اطلب من برنامج SDR صوت TCI بـ ‎12000 Hz بدل ‎48000 Hz: بيانات أقل بأربع مرات ودون مرشح خفض العينات، مفيد على الحواسيب البطيئة. إن لم يقبله برنامج SDR يواصل NBMODES العمل بـ ‎48000 Hz. يسري في المرة القادمة التي يبدأ فيها صوت TCI.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>TCI server for other programs</source>
@@ -4747,7 +4747,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="118"/>
         <source>Synthetic audio fixture must be %1 Hz for downsample factor %2; found %3 Hz.</source>
-        <translation>يجب أن يكون نموذج اختبار الصوت الاصطناعي %1 Hz لمعامل تقليل العينات %2؛ وُجد %3 Hz.</translation>
+        <translation>يجب أن يكون نموذج اختبار الصوت الاصطناعي ‎%1 Hz لمعامل تقليل العينات %2؛ وُجد ‎%3 Hz.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="128"/>
@@ -5305,7 +5305,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="357"/>
         <source>The FT8 capture is not 48 kHz mono signed 16-bit little-endian PCM.</source>
-        <translation>التقاط FT8 ليس PCM بتردد 48 kHz أحادي القناة، 16 بت بإشارة، little-endian.</translation>
+        <translation>التقاط FT8 ليس PCM بتردد ‎48 kHz أحادي القناة، 16 بت بإشارة، little-endian.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="363"/>
@@ -5779,7 +5779,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="216"/>
         <source>Icom LAN: the radio refused the frequency %1 Hz</source>
-        <translation>Icom LAN: رفض الراديو التردد %1 Hz</translation>
+        <translation>Icom LAN: رفض الراديو التردد ‎%1 Hz</translation>
     </message>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="283"/>
@@ -6239,7 +6239,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="734"/>
         <source>The JTTY capture is not 48 kHz mono signed 16-bit little-endian PCM.</source>
-        <translation>التقاط JTTY ليس PCM بتردد 48 kHz أحادي القناة، 16 بت بإشارة، little-endian.</translation>
+        <translation>التقاط JTTY ليس PCM بتردد ‎48 kHz أحادي القناة، 16 بت بإشارة، little-endian.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="744"/>
@@ -6421,7 +6421,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="784"/>
         <source>Unable to configure the %1-%2 Hz waterfall decode range.</source>
-        <translation>تعذر ضبط نطاق فك الترميز %1-%2 Hz في الشلال.</translation>
+        <translation>تعذر ضبط نطاق فك الترميز ‎%1-%2 Hz في الشلال.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="791"/>
@@ -6436,7 +6436,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="815"/>
         <source>FT8 scheduling requires the 12 kHz reference fixture.</source>
-        <translation>تتطلب جدولة FT8 المثبت المرجعي 12 kHz.</translation>
+        <translation>تتطلب جدولة FT8 المثبت المرجعي ‎12 kHz.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="822"/>
@@ -7584,7 +7584,7 @@ Not available to nonstandard callsign holders.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1600"/>
         <source>Decode other Hounds calling above 1000 Hz audio offset</source>
-        <translation>فك ترميز Hounds الآخرين المنادين فوق إزاحة صوت 1000 Hz</translation>
+        <translation>فك ترميز Hounds الآخرين المنادين فوق إزاحة صوت ‎1000 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1603"/>
@@ -7819,12 +7819,12 @@ When not checked you can view the calibration results.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1932"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Signal report: Signal-to-noise ratio in 2500 Hz reference bandwidth (dB).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;تقرير الإشارة: نسبة الإشارة إلى الضجيج في عرض نطاق مرجعي 2500 Hz (dB).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;تقرير الإشارة: نسبة الإشارة إلى الضجيج في عرض نطاق مرجعي ‎2500 Hz (dB).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1935"/>
         <source>Signal report: Signal-to-noise ratio in 2500 Hz reference bandwidth (dB).</source>
-        <translation>تقرير الإشارة: نسبة الإشارة إلى الضوضاء في عرض نطاق مرجعي 2500 Hz (dB).</translation>
+        <translation>تقرير الإشارة: نسبة الإشارة إلى الضوضاء في عرض نطاق مرجعي ‎2500 Hz (dB).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1941"/>
@@ -7858,7 +7858,7 @@ When not checked you can view the calibration results.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2013"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 15 s and Submode C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;التبديل إلى T/R 15 s والنمط الفرعي C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;التبديل إلى T/R ‎15 s والنمط الفرعي C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2016"/>
@@ -7868,7 +7868,7 @@ When not checked you can view the calibration results.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2029"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 15 s and Submode A.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;التبديل إلى T/R 15 s والنمط الفرعي A.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;التبديل إلى T/R ‎15 s والنمط الفرعي A.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2032"/>
@@ -7878,7 +7878,7 @@ When not checked you can view the calibration results.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2045"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 30 s and Submode B.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;التبديل إلى T/R 30 s والنمط الفرعي B.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;التبديل إلى T/R ‎30 s والنمط الفرعي B.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2048"/>
@@ -7888,7 +7888,7 @@ When not checked you can view the calibration results.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2061"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 60 s and Submode C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;التبديل إلى T/R 60 s والنمط الفرعي C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;التبديل إلى T/R ‎60 s والنمط الفرعي C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2064"/>
@@ -7898,7 +7898,7 @@ When not checked you can view the calibration results.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2077"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 60 s and Submode D.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;التبديل إلى T/R 60 s والنمط الفرعي D.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;التبديل إلى T/R ‎60 s والنمط الفرعي D.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2080"/>
@@ -7908,7 +7908,7 @@ When not checked you can view the calibration results.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2093"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 60 s and Submode E.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;التبديل إلى T/R 60 s والنمط الفرعي E.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;التبديل إلى T/R ‎60 s والنمط الفرعي E.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2096"/>
@@ -9960,14 +9960,14 @@ Double-click to reset to the standard 73 message</source>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F6       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;فتح الملف التالي في المجلد (Alt: التنقل بين أوضاع الرد على CQ)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F6 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;فك ترميز كل الملفات المتبقية في المجلد&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F7       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;عرض نافذة متوسط الرسائل&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F11      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;خفض تردد Rx بمقدار 1 Hz&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;خفض ترددي Rx وTx المتطابقين بمقدار 1 Hz&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;خفض تردد Tx بمقدار 60 Hz (FT8) أو 90 Hz (FT4)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;خفض تردد القرص بمقدار 1000 Hz&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F12      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;رفع تردد Rx بمقدار 1 Hz&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;رفع ترددي Rx وTx المتطابقين بمقدار 1 Hz&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;رفع تردد Tx بمقدار 60 Hz (FT8) أو 90 Hz (FT4)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;رفع تردد القرص بمقدار 1000 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F11      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;خفض تردد Rx بمقدار ‎1 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;خفض ترددي Rx وTx المتطابقين بمقدار ‎1 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;خفض تردد Tx بمقدار ‎60 Hz (FT8) أو ‎90 Hz (FT4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;خفض تردد القرص بمقدار ‎1000 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F12      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;رفع تردد Rx بمقدار ‎1 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;رفع ترددي Rx وTx المتطابقين بمقدار ‎1 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;رفع تردد Tx بمقدار ‎60 Hz (FT8) أو ‎90 Hz (FT4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;رفع تردد القرص بمقدار ‎1000 Hz&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+1-6  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;ضبط الإرسال الحالي إلى هذا الرقم في التبويب 1&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctl+1-6  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;ضبط الإرسال التالي إلى هذا الرقم في التبويب 1&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+A    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;مسح المحطات النشطة لـ QMAP&lt;/td&gt;&lt;/tr&gt;
@@ -10137,8 +10137,8 @@ Double-click to reset to the standard 73 message</source>
   &lt;tr&gt;
     &lt;td align="right"&gt;تردد القرص:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;أدر عجلة الفأرة&lt;/b&gt; لتغيير قيم kHz، أو:&lt;br/&gt;
-        &lt;b&gt;انقر بالزر الأيمن&lt;/b&gt; لزيادة التردد بمقدار 1 kHz.&lt;br/&gt;
-        &lt;b&gt;انقر بالزر الأيسر&lt;/b&gt; لإنقاص التردد بمقدار 1 kHz.&lt;br/&gt;
+        &lt;b&gt;انقر بالزر الأيمن&lt;/b&gt; لزيادة التردد بمقدار ‎1 kHz.&lt;br/&gt;
+        &lt;b&gt;انقر بالزر الأيسر&lt;/b&gt; لإنقاص التردد بمقدار ‎1 kHz.&lt;br/&gt;
         يجب أن يكون مؤشر الفأرة فوق مؤشر تردد القرص.
     &lt;/td&gt;
   &lt;/tr&gt;
@@ -11139,7 +11139,7 @@ overlapping the WSPR sub-bands.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10064"/>
         <source>FT8 Activity: %1 is not an allowed mode on %2 MHz (rules: %3)</source>
-        <translation>FT8 Activity: %1 ليس وضعاً مسموحاً على %2 MHz (القواعد: %3)</translation>
+        <translation>FT8 Activity: %1 ليس وضعاً مسموحاً على ‎%2 MHz (القواعد: %3)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10402"/>
@@ -11740,7 +11740,7 @@ Change CQ: None to another option.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13633"/>
         <source>Rx %1 Hz would put the dial at %2 MHz, outside the radio&apos;s range; Rx was not changed (check Ignore range to allow it).</source>
-        <translation>Rx %1 Hz سيضع القرص على %2 MHz، خارج مدى الراديو؛ لم يتغير Rx (حدّد تجاهل النطاق للسماح بذلك).</translation>
+        <translation>Rx ‎%1 Hz سيضع القرص على ‎%2 MHz، خارج مدى الراديو؛ لم يتغير Rx (حدّد تجاهل النطاق للسماح بذلك).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13786"/>
@@ -12462,7 +12462,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="283"/>
         <source>Updated %1 UTC</source>
-        <translation>تم التحديث %1 UTC</translation>
+        <translation>تم التحديث ‎%1 UTC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="283"/>
@@ -12502,7 +12502,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="314"/>
         <source>Or go back to %1 MHz, the last frequency the radio accepted.</source>
-        <translation>أو ارجع إلى %1 MHz، آخر تردد قبله الراديو.</translation>
+        <translation>أو ارجع إلى ‎%1 MHz، آخر تردد قبله الراديو.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="329"/>
@@ -12512,12 +12512,12 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="334"/>
         <source>Back to %1 MHz</source>
-        <translation>العودة إلى %1 MHz</translation>
+        <translation>العودة إلى ‎%1 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="336"/>
         <source>Retry %1 MHz</source>
-        <translation>إعادة المحاولة %1 MHz</translation>
+        <translation>إعادة المحاولة ‎%1 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="337"/>
@@ -12550,7 +12550,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="142"/>
         <source>The rig is not on the TX frequency of the pair (%1 MHz) or the uplink is outside the transponder. Check that the rig/CAT can transmit on a different band in split, the transverter offsets and Tools › Crossband RX/TX.</source>
-        <translation>الجهاز ليس على تردد TX للزوج (%1 MHz) أو أن الوصلة الصاعدة خارج المرحّل. تحقق من أن الجهاز/CAT يستطيع الإرسال على نطاق مختلف في split، ومن إزاحات المبدّل ومن الأدوات › RX/TX عبر النطاقات.</translation>
+        <translation>الجهاز ليس على تردد TX للزوج (‎%1 MHz) أو أن الوصلة الصاعدة خارج المرحّل. تحقق من أن الجهاز/CAT يستطيع الإرسال على نطاق مختلف في split، ومن إزاحات المبدّل ومن الأدوات › RX/TX عبر النطاقات.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="146"/>
@@ -12575,16 +12575,16 @@ RX (downlink) at the audio offset: %1 MHz
 TX (uplink) at the audio offset: %2 MHz
 TX dial sent to the rig: %3 MHz%4%5</source>
         <translation>زوج النطاقات المتقاطعة نشط.
-RX (الوصلة الهابطة) عند إزاحة الصوت: %1 MHz
-TX (الوصلة الصاعدة) عند إزاحة الصوت: %2 MHz
-تردد قرص TX المرسل إلى الراديو: %3 MHz%4%5</translation>
+RX (الوصلة الهابطة) عند إزاحة الصوت: ‎%1 MHz
+TX (الوصلة الصاعدة) عند إزاحة الصوت: ‎%2 MHz
+تردد قرص TX المرسل إلى الراديو: ‎%3 MHz%4%5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="211"/>
         <source>
 RX correction: %1 Hz</source>
         <translation>
-تصحيح RX: %1 Hz</translation>
+تصحيح RX: ‎%1 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="212"/>
@@ -12843,13 +12843,13 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1888"/>
         <source>Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Left click on a digit lowers it by one, right click raises it.</source>
-        <translation>تردد القرص — أدر عجلة الفأرة هنا لتغييره: فوق رقم يغيّر ذلك الرقم، وفي مكان آخر ±1 kHz. النقر الأيسر على رقم ينقصه بواحد، والنقر الأيمن يزيده.</translation>
+        <translation>تردد القرص — أدر عجلة الفأرة هنا لتغييره: فوق رقم يغيّر ذلك الرقم، وفي مكان آخر ‎±1 kHz. النقر الأيسر على رقم ينقصه بواحد، والنقر الأيمن يزيده.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1910"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2035"/>
         <source>%1 UTC · %2 · %3 s</source>
-        <translation>%1 UTC · %2 · %3 ث</translation>
+        <translation>‎%1 UTC · %2 · %3 ث</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1910"/>
@@ -12940,12 +12940,12 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2399"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6014"/>
         <source>Hunt W&amp;&amp;P+</source>
-        <translation>Hunt W&amp;&amp;P+</translation>
+        <translation>Hunt W&amp;&amp;P+‎</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2402"/>
         <source>Hunt W&amp;P+ (from WSJT-Z): Pounce, priority queue, Auto Call Next, Auto CQ, Auto Answer. Off = NBMODES behaves as before</source>
-        <translation>صيد W&amp;P+ (من WSJT-Z): Pounce، طابور الأولوية، Auto Call Next، Auto CQ، Auto Answer. متوقف = يتصرف NBMODES كما كان سابقاً</translation>
+        <translation>صيد W&amp;P+‎ (من WSJT-Z): Pounce، طابور الأولوية، Auto Call Next، Auto CQ، Auto Answer. متوقف = يتصرف NBMODES كما كان سابقاً</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2421"/>
@@ -12955,7 +12955,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2425"/>
         <source>Hunt W&amp;P+ options</source>
-        <translation>خيارات صيد W&amp;P+</translation>
+        <translation>خيارات صيد W&amp;P+‎</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2464"/>
@@ -13032,7 +13032,7 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2861"/>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="292"/>
         <source>Drift recovery (from 144 MHz)</source>
-        <translation>استعادة الانحراف (من 144 MHz)</translation>
+        <translation>استعادة الانحراف (من ‎144 MHz)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2869"/>
@@ -13042,7 +13042,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2872"/>
         <source>FT8, from 144 MHz up: when the DX (or, without a DX call, a signal near the RX frequency) is not decoded, NBMODES looks for a linear drift up to ±%1 Hz/s, corrects it and decodes again. Lines recovered this way end with &quot;d&quot;. Method of MadModem by IZ6NNH.</source>
-        <translation>FT8، من 144 MHz فما فوق: عندما لا يُفك ترميز DX (أو، دون نداء DX، إشارة قريبة من تردد RX)، يبحث NBMODES عن انجراف خطي حتى ±%1 Hz/s، ويصححه ويعيد فك الترميز. الأسطر المستعادة بهذه الطريقة تنتهي بـ "d". طريقة MadModem من IZ6NNH.</translation>
+        <translation>FT8، من ‎144 MHz فما فوق: عندما لا يُفك ترميز DX (أو، دون نداء DX، إشارة قريبة من تردد RX)، يبحث NBMODES عن انجراف خطي حتى ‎±%1 Hz/s، ويصححه ويعيد فك الترميز. الأسطر المستعادة بهذه الطريقة تنتهي بـ "d". طريقة MadModem من IZ6NNH.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2901"/>
@@ -13104,7 +13104,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2972"/>
         <source>A station worked on any HF band (1.8-28 MHz) counts as worked on all HF bands; the same for 50 MHz and up. Used by Hide/Ignore worked before and by the new-call colours. From 50 MHz up a station that is a new DXCC or a new locator on this band is never counted as worked. 8 m (40 MHz) stays band by band.</source>
-        <translation>المحطة التي عُمل معها على أي نطاق HF (1.8-28 MHz) تُحتسب معمولاً معها على كل نطاقات HF؛ وكذلك لنطاقات 50 MHz وما فوق. يُستخدم في إخفاء/تجاهل ما تم العمل معه سابقًا وفي ألوان النداءات الجديدة. من 50 MHz فما فوق، المحطة التي تمثل DXCC جديداً أو محدداً جديداً على هذا النطاق لا تُحتسب أبداً معمولاً معها. نطاق 8 m (40 MHz) يبقى نطاقاً بنطاق.</translation>
+        <translation>المحطة التي عُمل معها على أي نطاق HF (1.8-28 MHz) تُحتسب معمولاً معها على كل نطاقات HF؛ وكذلك لنطاقات ‎50 MHz وما فوق. يُستخدم في إخفاء/تجاهل ما تم العمل معه سابقًا وفي ألوان النداءات الجديدة. من ‎50 MHz فما فوق، المحطة التي تمثل DXCC جديداً أو محدداً جديداً على هذا النطاق لا تُحتسب أبداً معمولاً معها. نطاق 8 m (‎40 MHz) يبقى نطاقاً بنطاق.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2993"/>
@@ -13207,7 +13207,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3125"/>
         <source>from 144 MHz up · max ±%1 Hz/s · quadratic dechirp</source>
-        <translation>من 144 MHz فما فوق · أقصى ±%1 Hz/s · إزالة زقزقة تربيعية</translation>
+        <translation>من ‎144 MHz فما فوق · أقصى ‎±%1 Hz/s · إزالة زقزقة تربيعية</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3130"/>
@@ -13912,7 +13912,7 @@ There is never an average between different pings or periods.</source>
 NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept the AGC command), or turn it off on the radio (Icom: AGC → OFF, by holding AGC). Then adjust Vol RX until the noise sits at 0 dB on the bar.</source>
         <translation>في أنماط MS يجب إيقاف AGC الراديو: فهو يضغط النبضات (pings) ويرفع الضجيج.
 
-يستطيع NBMODES إيقافه عبر CAT (Hamlib: IC-7300 وIC-9700 وIC-7610 وأجهزة أخرى تقبل أمر AGC)، أو أوقفه من الراديو (Icom: AGC → OFF، بالضغط المطول على AGC). ثم اضبط مستوى RX حتى يستقر الضجيج عند 0 dB على الشريط.</translation>
+يستطيع NBMODES إيقافه عبر CAT (Hamlib: IC-7300 وIC-9700 وIC-7610 وأجهزة أخرى تقبل أمر AGC)، أو أوقفه من الراديو (Icom: AGC → OFF، بالضغط المطول على AGC). ثم اضبط مستوى RX حتى يستقر الضجيج عند ‎0 dB على الشريط.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5170"/>
@@ -13932,7 +13932,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5192"/>
         <source>RX frequency · %1 Hz</source>
-        <translation>تردد RX · %1 Hz</translation>
+        <translation>تردد RX · ‎%1 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5256"/>
@@ -13944,12 +13944,12 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5268"/>
         <source>RX %1 · TX %2 MHz · at the radio %3</source>
-        <translation>RX %1 · TX %2 MHz · على الراديو %3</translation>
+        <translation>RX %1 · TX ‎%2 MHz · على الراديو %3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5276"/>
         <source>multiple FTOL ±%1 Hz</source>
-        <translation>FTOL متعدد ±%1 Hz</translation>
+        <translation>FTOL متعدد ‎±%1 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5276"/>
@@ -14005,7 +14005,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5338"/>
         <source>delay %1 ms</source>
-        <translation>التأخير %1 ms</translation>
+        <translation>التأخير ‎%1 ms</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5345"/>
@@ -14153,7 +14153,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6017"/>
         <source>Hunt W&amp;&amp;P+ options…</source>
-        <translation>خيارات Hunt W&amp;&amp;P+…</translation>
+        <translation>خيارات Hunt W&amp;&amp;P+‎…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6023"/>
@@ -14492,7 +14492,7 @@ NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other rad
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7925"/>
         <source>%1/%2 slots · queue %3 · %4 dB/slot</source>
-        <translation>%1/%2 خانات · الطابور %3 · %4 dB/خانة</translation>
+        <translation>%1/%2 خانات · الطابور %3 · ‎%4 dB/خانة</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7946"/>
@@ -14699,7 +14699,7 @@ The log is not changed.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10070"/>
         <source>Worked before since %1 UTC</source>
-        <translation>سبق العمل معه منذ %1 UTC</translation>
+        <translation>سبق العمل معه منذ ‎%1 UTC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10074"/>
@@ -14774,12 +14774,12 @@ The log is not changed.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10171"/>
         <source>%1: «%2» does not accept 48 kHz 16 bit</source>
-        <translation>%1: «%2» لا يقبل 48 kHz 16 بت</translation>
+        <translation>%1: «%2» لا يقبل ‎48 kHz 16 بت</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10172"/>
         <source>%1: «%2» 48 kHz 16 bit</source>
-        <translation>%1: «%2» 48 kHz 16 بت</translation>
+        <translation>%1: «%2» ‎48 kHz 16 بت</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10186"/>
@@ -15793,7 +15793,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12233"/>
         <source>add the signal (%1 dB)</source>
-        <translation>إضافة الإشارة (%1 dB)</translation>
+        <translation>إضافة الإشارة (‎%1 dB)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12242"/>
@@ -16025,7 +16025,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12592"/>
         <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
-        <translation>من 144 MHz فما فوق، مع محدد DX: مواقع الطائرات من airplanes.live (وOpenSky كاحتياطي) وتنبيه عندما تعبر طائرة الحجم المشترك.</translation>
+        <translation>من ‎144 MHz فما فوق، مع محدد DX: مواقع الطائرات من airplanes.live (وOpenSky كاحتياطي) وتنبيه عندما تعبر طائرة الحجم المشترك.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12601"/>
@@ -16150,7 +16150,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12863"/>
         <source>Doppler %1 Hz (144) · %2 Hz (432)</source>
-        <translation>دوبلر %1 Hz (144) · %2 Hz (432)</translation>
+        <translation>دوبلر ‎%1 Hz (144) · ‎%2 Hz (432)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12865"/>
@@ -16191,7 +16191,7 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12914"/>
         <source>Message for ON4KST, chat 144 MHz:</source>
-        <translation>رسالة إلى ON4KST، دردشة 144 MHz:</translation>
+        <translation>رسالة إلى ON4KST، دردشة ‎144 MHz:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12918"/>
@@ -16397,12 +16397,12 @@ The source was opened read-only.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13448"/>
         <source>SDRs listed here are controlled directly by NBMODES-IC8TEM; all other SDRs through SDRangel (separate program, not included). The SDRplay API, the FTDI D3XX driver (Icom USB I/Q package) and ExtIO DLLs are not included: install them from &lt;a href=&quot;https://www.sdrplay.com/api/&quot;&gt;sdrplay.com&lt;/a&gt; and from the makers&apos; sites. Example for 144 MHz with a 28 MHz transverter: center 28.350 MHz, offset 116 MHz.</source>
-        <translation>أجهزة SDR المدرجة هنا يتحكم بها NBMODES-IC8TEM مباشرة؛ وكل أجهزة SDR الأخرى عبر SDRangel (برنامج منفصل، غير مضمّن). واجهة SDRplay API ومشغّل FTDI D3XX (حزمة Icom USB I/Q) وملفات ExtIO DLL غير مضمّنة: ثبّتها من &lt;a href="https://www.sdrplay.com/api/"&gt;sdrplay.com&lt;/a&gt; ومن مواقع الشركات المصنّعة. مثال لـ 144 MHz مع مبدّل 28 MHz: المركز 28.350 MHz، الإزاحة 116 MHz.</translation>
+        <translation>أجهزة SDR المدرجة هنا يتحكم بها NBMODES-IC8TEM مباشرة؛ وكل أجهزة SDR الأخرى عبر SDRangel (برنامج منفصل، غير مضمّن). واجهة SDRplay API ومشغّل FTDI D3XX (حزمة Icom USB I/Q) وملفات ExtIO DLL غير مضمّنة: ثبّتها من &lt;a href="https://www.sdrplay.com/api/"&gt;sdrplay.com&lt;/a&gt; ومن مواقع الشركات المصنّعة. مثال لـ ‎144 MHz مع مبدّل ‎28 MHz: المركز ‎28.350 MHz، الإزاحة ‎116 MHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13599"/>
         <source>MS display, second channel: %1 MHz %2</source>
-        <translation>شاشة MS، القناة الثانية: %1 MHz %2</translation>
+        <translation>شاشة MS، القناة الثانية: ‎%1 MHz %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13641"/>
@@ -16564,7 +16564,7 @@ delivered %2 s (avg %3 s)</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14084"/>
         <source>Recommended: Wednesday, 17:00–21:00 UTC (the FT8 Activity evening). Other days and times are allowed.</source>
-        <translation>مستحسن: الأربعاء، 17:00–21:00 UTC (أمسية نشاط FT8). الأيام والأوقات الأخرى مسموحة.</translation>
+        <translation>مستحسن: الأربعاء، 17:00–21:‎00 UTC (أمسية نشاط FT8). الأيام والأوقات الأخرى مسموحة.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14092"/>
@@ -16584,7 +16584,7 @@ delivered %2 s (avg %3 s)</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14099"/>
         <source>Recommended: Wednesday 17:00–21:00 UTC</source>
-        <translation>موصى به: الأربعاء 17:00–21:00 UTC</translation>
+        <translation>موصى به: الأربعاء 17:00–21:‎00 UTC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14106"/>
@@ -16595,7 +16595,7 @@ delivered %2 s (avg %3 s)</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14109"/>
         <source>Band rules: FT8/FT4 on 144 and 432 MHz; free mode on 1296 MHz.
 At the end time (or when you close the program) you are asked whether you want the ADIF extract of the log to send: you choose where to save it and it opens.</source>
-        <translation>قواعد النطاقات: FT8/FT4 على 144 و432 MHz؛ نمط حر على 1296 MHz.
+        <translation>قواعد النطاقات: FT8/FT4 على 144 و432 MHz؛ نمط حر على ‎1296 MHz.
 عند وقت الانتهاء (أو عند إغلاق البرنامج) تُسأل إن كنت تريد مقتطف ADIF من السجل لإرساله: تختار مكان حفظه ثم يُفتح.</translation>
     </message>
     <message>
@@ -17096,7 +17096,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15455"/>
         <source>The KST chat is meant for 50 MHz and up, plus 160 and 80 m (Low Band room); on the other HF bands it stays off to save resources.</source>
-        <translation>دردشة KST مخصصة لـ 50 MHz وما فوق، إضافة إلى 160 و80 m (غرفة Low Band)؛ وعلى نطاقات HF الأخرى تبقى متوقفة لتوفير الموارد.</translation>
+        <translation>دردشة KST مخصصة لـ ‎50 MHz وما فوق، إضافة إلى 160 و80 m (غرفة Low Band)؛ وعلى نطاقات HF الأخرى تبقى متوقفة لتوفير الموارد.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15467"/>
@@ -17123,7 +17123,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15546"/>
         <source>Room used from 50 MHz up. On 160 and 80 m the chat goes to the Low Band room by itself.</source>
-        <translation>غرفة تُستخدم من 50 MHz فما فوق. على 160 و80 م تنتقل الدردشة تلقائياً إلى غرفة Low Band.</translation>
+        <translation>غرفة تُستخدم من ‎50 MHz فما فوق. على 160 و80 م تنتقل الدردشة تلقائياً إلى غرفة Low Band.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15551"/>
@@ -17215,7 +17215,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15800"/>
         <source>EME is for 50 MHz and up.</source>
-        <translation>EME لـ 50 MHz وما فوق.</translation>
+        <translation>EME لـ ‎50 MHz وما فوق.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15807"/>
@@ -17488,7 +17488,7 @@ Click: select · right click: close, repeat, back to queue</source>
 %3 dB · %4 Hz%5%6
 Click: select · right click: answer now, remove</source>
         <translation>في قائمة الانتظار، الموضع %1: %2
-%3 dB · %4 Hz%5%6
+‎%3 dB · ‎%4 Hz%5%6
 نقر: تحديد · نقر أيمن: إجابة الآن، إزالة</translation>
     </message>
     <message>
@@ -17504,7 +17504,7 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="748"/>
         <source>&lt;b style=&apos;color:#1F6FD1&apos;&gt;Multi Answer active&lt;/b&gt; · %1 slots of %2 in use · in queue &lt;b&gt;%3&lt;/b&gt; · QSOs in this session %4 · power per slot %5 dB</source>
-        <translation>&lt;b style='color:#1F6FD1'&gt;Multi Answer نشط&lt;/b&gt; · %1 فتحات من %2 قيد الاستخدام · في الطابور &lt;b&gt;%3&lt;/b&gt; · الاتصالات في هذه الجلسة %4 · القدرة لكل فتحة %5 dB</translation>
+        <translation>&lt;b style='color:#1F6FD1'&gt;Multi Answer نشط&lt;/b&gt; · %1 فتحات من %2 قيد الاستخدام · في الطابور &lt;b&gt;%3&lt;/b&gt; · الاتصالات في هذه الجلسة %4 · القدرة لكل فتحة ‎%5 dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="751"/>
@@ -17719,7 +17719,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     </message>
     <message>
         <source>Hunt W&amp;P+</source>
-        <translation>صيد W&amp;P+</translation>
+        <translation>صيد W&amp;P+‎</translation>
     </message>
     <message>
         <source>Confine to a start/end time window</source>
@@ -18026,7 +18026,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="200"/>
         <source>Replies to my CQ are answered even from stations already in the log, on this band or on other bands (the hide/ignore worked-before filters do not drop them). Hunting the CQs of others does not change. Same option as in the Hunt W&amp;P+ options (⚙).</source>
-        <translation>يُرد على من يجيبون على CQ الخاص بي حتى لو كانوا في السجل، على هذا النطاق أو على نطاقات أخرى (مرشحات إخفاء/تجاهل ما سبق العمل معه لا تستبعدهم). صيد CQ الآخرين لا يتغير. هو نفس الخيار في خيارات صيد W&amp;P+ (⚙).</translation>
+        <translation>يُرد على من يجيبون على CQ الخاص بي حتى لو كانوا في السجل، على هذا النطاق أو على نطاقات أخرى (مرشحات إخفاء/تجاهل ما سبق العمل معه لا تستبعدهم). صيد CQ الآخرين لا يتغير. هو نفس الخيار في خيارات صيد W&amp;P+‎ (⚙).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="249"/>
@@ -18303,7 +18303,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="201"/>
         <source>RX dial %1 MHz → TX on %2 MHz for a 1500 Hz audio offset (%3).</source>
-        <translation>قرص RX %1 MHz ← TX على %2 MHz لإزاحة صوتية 1500 Hz (%3).</translation>
+        <translation>قرص RX ‎%1 MHz ← TX على ‎%2 MHz لإزاحة صوتية ‎1500 Hz (%3).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="203"/>
@@ -18356,7 +18356,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     </message>
     <message>
         <source>Turn off Hunt W&amp;P+ before changing profile</source>
-        <translation>أوقف صيد W&amp;P+ قبل تغيير الملف الشخصي</translation>
+        <translation>أوقف صيد W&amp;P+‎ قبل تغيير الملف الشخصي</translation>
     </message>
     <message>
         <source>Turn off the call lock before changing profile</source>
@@ -18586,7 +18586,7 @@ This cannot be undone.</source>
     </message>
     <message>
         <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
-        <translation>أيضاً من 50 MHz فما فوق (6 م و4 م و2 م وما فوقها)</translation>
+        <translation>أيضاً من ‎50 MHz فما فوق (6 م و4 م و2 م وما فوقها)</translation>
     </message>
     <message>
         <source>AP parameters…</source>
@@ -18598,7 +18598,7 @@ This cannot be undone.</source>
     </message>
     <message>
         <source>Also from 50 MHz up</source>
-        <translation>أيضاً من 50 MHz فما فوق</translation>
+        <translation>أيضاً من ‎50 MHz فما فوق</translation>
     </message>
     <message>
         <source>6 m, 4 m, 2 m and above</source>
@@ -18656,7 +18656,7 @@ This cannot be undone.</source>
     <message>
         <location filename="../widgets/mainwindow_txswitch.cpp" line="361"/>
         <source>TX in %1 s</source>
-        <translation>TX بعد %1 s</translation>
+        <translation>TX بعد ‎%1 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1880"/>
@@ -18740,7 +18740,7 @@ This cannot be undone.</source>
     <message>
         <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
         <source>The radio is on %1 MHz, outside every amateur band: transmission, Multi Answer and Hunt stopped. Go back to a band and turn them on again.</source>
-        <translation>الراديو على %1 MHz، خارج كل نطاقات الهواة: أوقف الإرسال وMulti Answer والصيد. عد إلى نطاق وشغّلها مجددًا.</translation>
+        <translation>الراديو على ‎%1 MHz، خارج كل نطاقات الهواة: أوقف الإرسال وMulti Answer والصيد. عد إلى نطاق وشغّلها مجددًا.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
@@ -18863,7 +18863,7 @@ This cannot be undone.</source>
     </message>
     <message>
         <source>FSK441: QSY to %1 MHz (%2)</source>
-        <translation>FSK441: QSY إلى %1 MHz (%2)</translation>
+        <translation>FSK441: QSY إلى ‎%1 MHz (%2)</translation>
     </message>
     <message>
         <source>FSK441 DF ±%1 Hz</source>
@@ -18983,7 +18983,7 @@ This cannot be undone.</source>
     <message>
         <location filename="../widgets/mainwindow_cqreturn.cpp" line="1"/>
         <source>Back to the CQ frequency %1 MHz</source>
-        <translation>العودة إلى تردد CQ %1 MHz</translation>
+        <translation>العودة إلى تردد CQ ‎%1 MHz</translation>
     </message>
     <message>
         <source>Hide partially transmitted messages</source>
@@ -19005,7 +19005,7 @@ This cannot be undone.</source>
     </message>
     <message>
         <source> · F Tol %1 Hz: 100 Hz decodes faster</source>
-        <translation> · F Tol %1 Hz: 100 Hz أسرع في فك الترميز</translation>
+        <translation> · F Tol ‎%1 Hz: ‎100 Hz أسرع في فك الترميز</translation>
     </message>
     <message>
         <source> · Max Drift %1: use 0 unless the signal drifts (aircraft scatter)</source>
@@ -19039,12 +19039,12 @@ This cannot be undone.</source>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="0"/>
         <source>The radio has not confirmed %1 MHz (%2).</source>
-        <translation>لم يؤكد الراديو %1 MHz (%2).</translation>
+        <translation>لم يؤكد الراديو ‎%1 MHz (%2).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="0"/>
         <source>The radio did not go to %1 MHz (%2): it is still on %3 MHz.</source>
-        <translation>لم ينتقل الراديو إلى %1 MHz (%2): ما زال على %3 MHz.</translation>
+        <translation>لم ينتقل الراديو إلى ‎%1 MHz (%2): ما زال على ‎%3 MHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="0"/>
@@ -19064,12 +19064,12 @@ This cannot be undone.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15413"/>
         <source>Tx not started: the Tx dial %1 MHz is %2 kHz away from the Rx dial %3 MHz (limit %4 kHz). The Tx frequency has been sent again; check Split Operation (Settings › Radio) and VFO B on the rig</source>
-        <translation>لم يبدأ Tx: قرص Tx %1 MHz يبعد %2 kHz عن قرص Rx %3 MHz (الحد %4 kHz). أُرسل تردد Tx مجددًا؛ تحقق من تشغيل Split (الإعدادات › الراديو) ومن VFO B في الجهاز</translation>
+        <translation>لم يبدأ Tx: قرص Tx ‎%1 MHz يبعد ‎%2 kHz عن قرص Rx ‎%3 MHz (الحد ‎%4 kHz). أُرسل تردد Tx مجددًا؛ تحقق من تشغيل Split (الإعدادات › الراديو) ومن VFO B في الجهاز</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15415"/>
         <source>Tx not started: the Tx dial %1 MHz is %2 kHz away from the Rx dial %3 MHz (limit %4 kHz). Check Split Operation (Settings › Radio) and VFO B on the rig</source>
-        <translation>لم يبدأ Tx: قرص Tx %1 MHz يبعد %2 kHz عن قرص Rx %3 MHz (الحد %4 kHz). تحقق من تشغيل Split (الإعدادات › الراديو) ومن VFO B في الجهاز</translation>
+        <translation>لم يبدأ Tx: قرص Tx ‎%1 MHz يبعد ‎%2 kHz عن قرص Rx ‎%3 MHz (الحد ‎%4 kHz). تحقق من تشغيل Split (الإعدادات › الراديو) ومن VFO B في الجهاز</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16127"/>
@@ -19089,12 +19089,12 @@ This cannot be undone.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10672"/>
         <source>Tx not started: at %1 s there is no time left in this period; the whole message goes out in the next Tx period</source>
-        <translation>لم يبدأ Tx: عند %1 s لم يبقَ وقت في هذه الفترة؛ تخرج الرسالة كاملة في فترة Tx التالية</translation>
+        <translation>لم يبدأ Tx: عند ‎%1 s لم يبقَ وقت في هذه الفترة؛ تخرج الرسالة كاملة في فترة Tx التالية</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10712"/>
         <source>Tx started late, %1 s into the period: this round will hardly be decoded, the whole message goes out in the next Tx period</source>
-        <translation>بدأ Tx متأخرًا، %1 s داخل الفترة: هذه الجولة بالكاد ستُفك، وتخرج الرسالة كاملة في فترة Tx التالية</translation>
+        <translation>بدأ Tx متأخرًا، ‎%1 s داخل الفترة: هذه الجولة بالكاد ستُفك، وتخرج الرسالة كاملة في فترة Tx التالية</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_txswitch.cpp" line="225"/>
@@ -19162,7 +19162,7 @@ Two copies on the same port mix their data in the program that receives them. NB
     </message>
     <message>
         <source>Audio lost: the last %1 s of the period arrived late and were not decoded. Causes: PC too busy, sound card or USB</source>
-        <translation>فُقد الصوت: وصلت آخر %1 s من الفترة متأخرة ولم تُفك. الأسباب: الحاسوب مشغول جدًا أو بطاقة الصوت أو USB</translation>
+        <translation>فُقد الصوت: وصلت آخر ‎%1 s من الفترة متأخرة ولم تُفك. الأسباب: الحاسوب مشغول جدًا أو بطاقة الصوت أو USB</translation>
     </message>
     <message>
         <source>The radio does not answer: is it switched on? Are the cable and the port right? Is another program (Ham Radio Deluxe, Log4OM, N1MM...) using the radio&apos;s port?</source>
@@ -19170,7 +19170,7 @@ Two copies on the same port mix their data in the program that receives them. NB
     </message>
     <message>
         <source>After the first minute it tries every 30 s.</source>
-        <translation>بعد الدقيقة الأولى يحاول كل 30 s.</translation>
+        <translation>بعد الدقيقة الأولى يحاول كل ‎30 s.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5418"/>
@@ -19183,7 +19183,7 @@ Two copies on the same port mix their data in the program that receives them. NB
     </message>
     <message>
         <source>Audio arrives from %1, but it has been silent for %2 s and nothing can be decoded. Check the radio (on, squelch open), the cable, the input (the right one, not muted), and that Vol RX and AGC are not at minimum.</source>
-        <translation>يصل صوت من %1 لكنه صامت منذ %2 s ولا يمكن فك أي شيء. تحقق من الراديو (مشغّل، squelch مفتوح) والكابل والإدخال (الصحيح وغير المكتوم)، وأن Vol RX وAGC ليسا في الحد الأدنى.</translation>
+        <translation>يصل صوت من %1 لكنه صامت منذ ‎%2 s ولا يمكن فك أي شيء. تحقق من الراديو (مشغّل، squelch مفتوح) والكابل والإدخال (الصحيح وغير المكتوم)، وأن Vol RX وAGC ليسا في الحد الأدنى.</translation>
     </message>
     <message>
         <source>Also check the system settings, Privacy › Microphone: programs must be allowed to use it.</source>
@@ -19373,7 +19373,7 @@ Later: you will be asked again at the next start.</source>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="1"/>
         <source>no data for 60 s</source>
-        <translation>لا بيانات منذ 60 s</translation>
+        <translation>لا بيانات منذ ‎60 s</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="1"/>
@@ -19440,7 +19440,7 @@ Nothing was written to the log: please run the import again.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="846"/>
         <source>Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Click on the upper half of a digit to raise it by one, on the lower half to lower it (right click raises it). Click beside the digits to type the frequency.</source>
-        <translation>تردد القرص — أدر عجلة الفأر هنا لتغييره: فوق رقم يغيّر ذلك الرقم، وفي غير ذلك ±1 kHz. انقر على النصف العلوي لرقم لزيادته بواحد، وعلى النصف السفلي لإنقاصه (النقر الأيمن يزيده). انقر بجانب الأرقام لكتابة التردد.</translation>
+        <translation>تردد القرص — أدر عجلة الفأر هنا لتغييره: فوق رقم يغيّر ذلك الرقم، وفي غير ذلك ‎±1 kHz. انقر على النصف العلوي لرقم لزيادته بواحد، وعلى النصف السفلي لإنقاصه (النقر الأيمن يزيده). انقر بجانب الأرقام لكتابة التردد.</translation>
     </message>
     <message>
         <source>Dial frequency</source>
@@ -19491,7 +19491,7 @@ Full duplex: يستمر الاستقبال وفك الترميز أثناء ال
     </message>
     <message>
         <source>Next pass %1-%2 UTC, up to %3°.</source>
-        <translation>المرور التالي %1-%2 UTC، حتى %3°.</translation>
+        <translation>المرور التالي ‎%1-%2 UTC، حتى %3°.</translation>
     </message>
     <message>
         <source>No pass in the next two days.</source>
@@ -19555,15 +19555,15 @@ Full duplex: يستمر الاستقبال وفك الترميز أثناء ال
     </message>
     <message>
         <source>RS-44: elevation %1°, azimuth %2°, distance %3 km</source>
-        <translation>RS-44: الارتفاع %1°، السمت %2°، المسافة %3 km</translation>
+        <translation>RS-44: الارتفاع %1°، السمت %2°، المسافة ‎%3 km</translation>
     </message>
     <message>
         <source>Doppler applied: RX %1 Hz, TX %2 Hz</source>
-        <translation>طُبّق Doppler: RX %1 Hz، TX %2 Hz</translation>
+        <translation>طُبّق Doppler: RX ‎%1 Hz، TX ‎%2 Hz</translation>
     </message>
     <message>
         <source>This pass ends at %1 UTC, up to %2° at %3</source>
-        <translation>ينتهي هذا المرور عند %1 UTC، حتى %2° عند %3</translation>
+        <translation>ينتهي هذا المرور عند ‎%1 UTC، حتى %2° عند %3</translation>
     </message>
     <message>
         <source>Your locator has only 4 characters: with 6 the Doppler is more accurate</source>
@@ -19579,23 +19579,23 @@ Full duplex: يستمر الاستقبال وفك الترميز أثناء ال
     </message>
     <message>
         <source>RS-44 below the horizon · next pass %1-%2 UTC, up to %3°, from azimuth %4°</source>
-        <translation>RS-44 تحت الأفق · المرور التالي %1-%2 UTC، حتى %3°، من السمت %4°</translation>
+        <translation>RS-44 تحت الأفق · المرور التالي ‎%1-%2 UTC، حتى %3°، من السمت %4°</translation>
     </message>
     <message>
         <source>RS-44 below the horizon · next pass %1-%2 UTC, up to %3°</source>
-        <translation>RS-44 تحت الأفق · المرور التالي %1-%2 UTC، حتى %3°</translation>
+        <translation>RS-44 تحت الأفق · المرور التالي ‎%1-%2 UTC، حتى %3°</translation>
     </message>
     <message>
         <source>RS-44 below the horizon · %1-%2 UTC, %3°</source>
-        <translation>RS-44 تحت الأفق · %1-%2 UTC، %3°</translation>
+        <translation>RS-44 تحت الأفق · ‎%1-%2 UTC، %3°</translation>
     </message>
     <message>
         <source>RS-44 at %1 UTC, %2°</source>
-        <translation>RS-44 عند %1 UTC، %2°</translation>
+        <translation>RS-44 عند ‎%1 UTC، %2°</translation>
     </message>
     <message>
         <source>until %1 UTC</source>
-        <translation>حتى %1 UTC</translation>
+        <translation>حتى ‎%1 UTC</translation>
     </message>
     <message>
         <source>up to %1°</source>
@@ -19619,7 +19619,7 @@ Full duplex: يستمر الاستقبال وفك الترميز أثناء ال
     </message>
     <message>
         <source>RS-44 satellite in FT4: receive on 435.612 MHz in USB, transmit on 145.993 MHz in LSB, with the Doppler correction</source>
-        <translation>القمر الصناعي RS-44 في FT4: الاستقبال على 435.612 MHz بـ USB، والإرسال على 145.993 MHz بـ LSB، مع تصحيح Doppler</translation>
+        <translation>القمر الصناعي RS-44 في FT4: الاستقبال على ‎435.612 MHz بـ USB، والإرسال على ‎145.993 MHz بـ LSB، مع تصحيح Doppler</translation>
     </message>
     <message>
         <source>Max elevation</source>
@@ -19631,7 +19631,7 @@ Full duplex: يستمر الاستقبال وفك الترميز أثناء ال
     </message>
     <message>
         <source>The SDR if it covers 435 MHz, otherwise the radio</source>
-        <translation>SDR إن كان يغطي 435 MHz، وإلا الراديو</translation>
+        <translation>SDR إن كان يغطي ‎435 MHz، وإلا الراديو</translation>
     </message>
     <message>
         <source>The SDR, with the 70 cm antenna straight on it (no converter)</source>
@@ -19663,11 +19663,11 @@ Full duplex: يستمر الاستقبال وفك الترميز أثناء ال
     </message>
     <message>
         <source>Above the horizon: elevation %1°, azimuth %2°, distance %3 km</source>
-        <translation>فوق الأفق: الارتفاع %1°، السمت %2°، المسافة %3 km</translation>
+        <translation>فوق الأفق: الارتفاع %1°، السمت %2°، المسافة ‎%3 km</translation>
     </message>
     <message>
         <source>Below the horizon: elevation %1°, azimuth %2°, distance %3 km</source>
-        <translation>تحت الأفق: الارتفاع %1°، السمت %2°، المسافة %3 km</translation>
+        <translation>تحت الأفق: الارتفاع %1°، السمت %2°، المسافة ‎%3 km</translation>
     </message>
     <message>
         <source>The CAT of this radio cannot set the mode of the transmit VFO: put it in LSB by hand and choose Settings › Radio › Mode “None”</source>
@@ -19711,7 +19711,7 @@ Full duplex: يستمر الاستقبال وفك الترميز أثناء ال
     </message>
     <message>
         <source>my echo %1 Hz</source>
-        <translation>صداي %1 Hz</translation>
+        <translation>صداي ‎%1 Hz</translation>
     </message>
     <message>
         <source>my echo</source>
@@ -19734,7 +19734,7 @@ SDR يستقبل: يبقى الراديو على uplink</translation>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
         <source>Free split: the uplink %1 MHz is outside the transponder. Move the TX audio frequency or the RX dial.</source>
-        <translation>Split حر: uplink %1 MHz خارج المرسل المجيب. حرّك تردد صوت TX أو قرص RX.</translation>
+        <translation>Split حر: uplink ‎%1 MHz خارج المرسل المجيب. حرّك تردد صوت TX أو قرص RX.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="0"/>
@@ -19855,7 +19855,7 @@ Keywords work in both windows even when this is off, except for the lines for yo
         <source>Wait and Pounce, Best S+P and Hunt W&amp;P+ do not call the stations hidden by these filters (countries, grids, continents, only new).
 Off: they can also call stations you do not see in Band Activity.
 Stations calling you, the current DX, the hunt queue, the automatic call of the Wanted, the call lock and the «always pass» words do not change.</source>
-        <translation>لا ينادي Wait and Pounce وBest S+P وHunt W&amp;P+ المحطات التي تخفيها هذه المرشحات (البلدان والمربعات والقارات والجديد فقط).
+        <translation>لا ينادي Wait and Pounce وBest S+P وHunt W&amp;P+‎ المحطات التي تخفيها هذه المرشحات (البلدان والمربعات والقارات والجديد فقط).
 إيقاف: يمكنها أيضًا مناداة محطات لا تراها في نشاط النطاق.
 المحطات التي تناديك وDX الحالي وطابور الصيد والمناداة التلقائية للمطلوبين وقفل النداء وكلمات «مرّر دائمًا» لا تتغير.</translation>
     </message>
@@ -19869,7 +19869,7 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
     </message>
     <message>
         <source>paused below 144 MHz</source>
-        <translation>متوقف تحت 144 MHz</translation>
+        <translation>متوقف تحت ‎144 MHz</translation>
     </message>
     <message>
         <source>paused on QO-100</source>
@@ -19877,15 +19877,15 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
     </message>
     <message>
         <source>Paused: on this band the aircraft calculation is not needed. It starts again by itself from 144 MHz up.</source>
-        <translation>متوقف: على هذا النطاق لا حاجة إلى حساب الطائرات. يعود تلقائيًا من 144 MHz فأعلى.</translation>
+        <translation>متوقف: على هذا النطاق لا حاجة إلى حساب الطائرات. يعود تلقائيًا من ‎144 MHz فأعلى.</translation>
     </message>
     <message>
         <source>Paused: on QO-100 the aircraft calculation is not needed. It starts again by itself on the other bands from 144 MHz up.</source>
-        <translation>متوقف: على QO-100 لا حاجة إلى حساب الطائرات. يعود تلقائيًا على النطاقات الأخرى من 144 MHz فأعلى.</translation>
+        <translation>متوقف: على QO-100 لا حاجة إلى حساب الطائرات. يعود تلقائيًا على النطاقات الأخرى من ‎144 MHz فأعلى.</translation>
     </message>
     <message>
         <source>The aircraft calculation works from 144 MHz up and not on QO-100: on this band there are no windows to send.</source>
-        <translation>يعمل حساب الطائرات من 144 MHz فأعلى وليس على QO-100: لا توجد نوافذ لإرسالها على هذا النطاق.</translation>
+        <translation>يعمل حساب الطائرات من ‎144 MHz فأعلى وليس على QO-100: لا توجد نوافذ لإرسالها على هذا النطاق.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
@@ -19951,7 +19951,7 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>SDR I/Q stream, updated every 2 s. Green: samples arriving at the right rate, from the right centre. Yellow: starting, waiting for the centre (dds) from the server, or irregular stream. Red: the SDR is not being received.</source>
-        <translation>تدفق I/Q من SDR، يُحدَّث كل 2 s. أخضر: تصل العينات بالمعدل الصحيح من المركز الصحيح. أصفر: يبدأ أو ينتظر المركز (dds) من الخادم أو تدفق غير منتظم. أحمر: لا يُستقبل SDR.</translation>
+        <translation>تدفق I/Q من SDR، يُحدَّث كل ‎2 s. أخضر: تصل العينات بالمعدل الصحيح من المركز الصحيح. أصفر: يبدأ أو ينتظر المركز (dds) من الخادم أو تدفق غير منتظم. أحمر: لا يُستقبل SDR.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -19971,7 +19971,7 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>second channel %1 MHz</source>
-        <translation>القناة الثانية %1 MHz</translation>
+        <translation>القناة الثانية ‎%1 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -19981,7 +19981,7 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>%1 kS/s, centre %2 MHz</source>
-        <translation>%1 kS/s، المركز %2 MHz</translation>
+        <translation>%1 kS/s، المركز ‎%2 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -20051,7 +20051,7 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
         <source>S+R %1 · S only %2 · R only %3 (%4, from %5 UTC)</source>
-        <translation>S+R %1 · S فقط %2 · R فقط %3 (%4، من %5 UTC)</translation>
+        <translation>S+R %1 · S فقط %2 · R فقط %3 (%4، من ‎%5 UTC)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -20071,7 +20071,7 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
         <source>Previous 15 minutes (%1 UTC)</source>
-        <translation>الـ 15 دقيقة السابقة (%1 UTC)</translation>
+        <translation>الـ 15 دقيقة السابقة (‎%1 UTC)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -20096,7 +20096,7 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
         <source>For comparing the two receivers later. Only with File › Save › Save all, like the radio WAV. About 360 kB every 15 s.</source>
-        <translation>لمقارنة المستقبلين لاحقًا. فقط مع ملف › حفظ › حفظ الكل، مثل WAV الراديو. نحو 360 kB كل 15 s.</translation>
+        <translation>لمقارنة المستقبلين لاحقًا. فقط مع ملف › حفظ › حفظ الكل، مثل WAV الراديو. نحو 360 kB كل ‎15 s.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -20151,7 +20151,7 @@ If it keeps happening, create the support package (Help menu) and send it to IC8
     <message>
         <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
         <source>The decoder did not start: new attempt in %1 s</source>
-        <translation>لم يبدأ المفكك: محاولة جديدة خلال %1 s</translation>
+        <translation>لم يبدأ المفكك: محاولة جديدة خلال ‎%1 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1"/>
@@ -20481,7 +20481,7 @@ The QSOs stay in the queue and are sent when the credentials change (turn the up
     </message>
     <message>
         <source>The correction goes on in small steps, one per period, up to %1 s.</source>
-        <translation>يستمر التصحيح بخطوات صغيرة، خطوة لكل فترة، حتى %1 s.</translation>
+        <translation>يستمر التصحيح بخطوات صغيرة، خطوة لكل فترة، حتى ‎%1 s.</translation>
     </message>
     <message>
         <source>Clock correction removed</source>
@@ -20497,7 +20497,7 @@ The QSOs stay in the queue and are sent when the credentials change (turn the up
     </message>
     <message>
         <source>Clock correction %1 s</source>
-        <translation>تصحيح الساعة %1 s</translation>
+        <translation>تصحيح الساعة ‎%1 s</translation>
     </message>
     <message>
         <source>It starts at the beginning of the next period (never while transmitting).</source>
@@ -20513,15 +20513,15 @@ The QSOs stay in the queue and are sent when the credentials change (turn the up
     </message>
     <message>
         <source>⚠ PC clock ahead %1 s: NBMODES corrects 3 s, the most it can</source>
-        <translation>⚠ ساعة الحاسوب متقدمة %1 s: يصحّح NBMODES 3 s، أقصى ما يستطيع</translation>
+        <translation>⚠ ساعة الحاسوب متقدمة ‎%1 s: يصحّح NBMODES ‎3 s، أقصى ما يستطيع</translation>
     </message>
     <message>
         <source>⚠ PC clock behind %1 s: NBMODES corrects 3 s, the most it can</source>
-        <translation>⚠ ساعة الحاسوب متأخرة %1 s: يصحّح NBMODES 3 s، أقصى ما يستطيع</translation>
+        <translation>⚠ ساعة الحاسوب متأخرة ‎%1 s: يصحّح NBMODES ‎3 s، أقصى ما يستطيع</translation>
     </message>
     <message>
         <source>NBMODES corrects at most ±3 s.</source>
-        <translation>يصحّح NBMODES بحد أقصى ±3 s.</translation>
+        <translation>يصحّح NBMODES بحد أقصى ‎±3 s.</translation>
     </message>
     <message>
         <source>Fix the Windows time: Settings › Date &amp; time › Sync now (on Windows 7: Date and Time › Internet Time › Update now).</source>
@@ -20529,11 +20529,11 @@ The QSOs stay in the queue and are sent when the credentials change (turn the up
     </message>
     <message>
         <source>PC clock ahead %1 s: corrected %2 s</source>
-        <translation>ساعة الحاسوب متقدمة %1 s: صُحّح %2 s</translation>
+        <translation>ساعة الحاسوب متقدمة ‎%1 s: صُحّح ‎%2 s</translation>
     </message>
     <message>
         <source>PC clock behind %1 s: corrected %2 s</source>
-        <translation>ساعة الحاسوب متأخرة %1 s: صُحّح %2 s</translation>
+        <translation>ساعة الحاسوب متأخرة ‎%1 s: صُحّح ‎%2 s</translation>
     </message>
     <message>
         <source>Close: it comes back only if the measure changes</source>
@@ -20561,15 +20561,15 @@ The QSOs stay in the queue and are sent when the credentials change (turn the up
     </message>
     <message>
         <source>FT8 and FT4 need the clock within ±0.5 s.</source>
-        <translation>يحتاج FT8 وFT4 إلى ساعة ضمن ±0.5 s.</translation>
+        <translation>يحتاج FT8 وFT4 إلى ساعة ضمن ‎±0.5 s.</translation>
     </message>
     <message>
         <source>From now on NBMODES uses PC time %1 s to receive, transmit and timestamp the decodes; the Windows clock is not changed.</source>
-        <translation>من الآن يستخدم NBMODES وقت الحاسوب %1 s للاستقبال والإرسال وختم وقت فكوك الترميز؛ لا تتغير ساعة Windows.</translation>
+        <translation>من الآن يستخدم NBMODES وقت الحاسوب ‎%1 s للاستقبال والإرسال وختم وقت فكوك الترميز؛ لا تتغير ساعة Windows.</translation>
     </message>
     <message>
         <source>Remove correction (%1 s)</source>
-        <translation>إزالة التصحيح (%1 s)</translation>
+        <translation>إزالة التصحيح (‎%1 s)</translation>
     </message>
     <message>
         <source>NTP server...</source>
@@ -20677,7 +20677,7 @@ The QSOs stay in the queue and are sent when the credentials change (turn the up
     </message>
     <message>
         <source>Q65 %1 s, submode %2, F Tol %3 Hz, Max Drift %4, Tx %5 Hz%6. The radio frequency is not changed.</source>
-        <translation>Q65 %1 s، الوضع الفرعي %2، F Tol %3 Hz، Max Drift %4، Tx %5 Hz%6. لا يتغير تردد الراديو.</translation>
+        <translation>Q65 ‎%1 s، الوضع الفرعي %2، F Tol ‎%3 Hz، Max Drift %4، Tx ‎%5 Hz%6. لا يتغير تردد الراديو.</translation>
     </message>
     <message>
         <source>, Decode after EME delay</source>
@@ -20727,7 +20727,7 @@ The QSOs stay in the queue and are sent when the credentials change (turn the up
     <message>
         <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
         <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Turn it on in every instance that must take part. If an instance closes badly the lock is released at once; if it hangs, after %1 s. Only on this PC, no network.</source>
-        <translation>لنسختي NBMODES أو أكثر (مشغّلة بـ --rig-name) تتشارك هوائيًا أو مضخمًا أو نطاقًا: لا تبدأ نسخة الإرسال أبدًا بينما ترسل نسخة أخرى من مجموعة القفل نفسها. شغّله في كل نسخة يجب أن تشارك. إن أُغلقت نسخة بشكل سيئ يُرفع القفل فورًا؛ وإن تجمدت فبعد %1 s. على هذا الحاسوب فقط، دون شبكة.</translation>
+        <translation>لنسختي NBMODES أو أكثر (مشغّلة بـ --rig-name) تتشارك هوائيًا أو مضخمًا أو نطاقًا: لا تبدأ نسخة الإرسال أبدًا بينما ترسل نسخة أخرى من مجموعة القفل نفسها. شغّله في كل نسخة يجب أن تشارك. إن أُغلقت نسخة بشكل سيئ يُرفع القفل فورًا؛ وإن تجمدت فبعد ‎%1 s. على هذا الحاسوب فقط، دون شبكة.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
@@ -20864,7 +20864,7 @@ The QSOs stay in the queue and are sent when the credentials change (turn the up
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
         <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Radio. Needs a radio that reports the ALC via CAT.</source>
-        <translation>يرسل حاملًا (ضبط) لمدة 25 s كحد أقصى ويحرك Vol TX حتى يقرأ ALC الراديو الهدف في الإعدادات › الراديو. يتطلب راديو يبلغ ALC عبر CAT.</translation>
+        <translation>يرسل حاملًا (ضبط) لمدة ‎25 s كحد أقصى ويحرك Vol TX حتى يقرأ ALC الراديو الهدف في الإعدادات › الراديو. يتطلب راديو يبلغ ALC عبر CAT.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
@@ -20912,7 +20912,7 @@ The antenna or a dummy load must be connected. You can stop at any time with Tun
 The ALC is read only with Settings › Radio › Read and display PWR and SWR.
 
 Start?</source>
-        <translation>سيرسل NBMODES حاملًا (ضبط) على %1 Hz لمدة 25 ثانية كحد أقصى ويحرك Vol TX حتى يقرأ ALC الراديو %2 %.
+        <translation>سيرسل NBMODES حاملًا (ضبط) على ‎%1 Hz لمدة 25 ثانية كحد أقصى ويحرك Vol TX حتى يقرأ ALC الراديو %2 %.
 
 يجب أن يكون الهوائي أو حمل وهمي موصولًا. يمكنك الإيقاف في أي وقت بـ «ضبط» أو «إيقاف TX».
 
@@ -20933,7 +20933,7 @@ Start?</source>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="269"/>
         <source>Done: ALC %1 % with Vol TX %2 dB.</source>
-        <translation>تم: ALC %1 % مع Vol TX %2 dB.</translation>
+        <translation>تم: ALC %1 % مع Vol TX ‎%2 dB.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="270"/>
@@ -21018,7 +21018,7 @@ Start?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4544"/>
         <source>Updated %1 UTC. Active today: %2</source>
-        <translation>حُدّث %1 UTC. النشطة اليوم: %2</translation>
+        <translation>حُدّث ‎%1 UTC. النشطة اليوم: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4550"/>
@@ -21040,7 +21040,7 @@ Start?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>How far above the noise floor a pulse must be to be removed. Lower = more pulses removed, but also the peaks of strong signals; 14 dB is the default.</source>
-        <translation>كم يجب أن تعلو النبضة فوق أرضية الضوضاء حتى تُزال. أقل = إزالة نبضات أكثر، لكن أيضًا قمم الإشارات القوية؛ 14 dB هو الافتراضي.</translation>
+        <translation>كم يجب أن تعلو النبضة فوق أرضية الضوضاء حتى تُزال. أقل = إزالة نبضات أكثر، لكن أيضًا قمم الإشارات القوية؛ ‎14 dB هو الافتراضي.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -21100,7 +21100,7 @@ Start?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Wanted %1 heard on %2 MHz %3 (HF wide listening)</source>
-        <translation>سُمع المطلوب %1 على %2 MHz %3 (الاستماع العريض لـ HF)</translation>
+        <translation>سُمع المطلوب %1 على ‎%2 MHz %3 (الاستماع العريض لـ HF)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -21110,7 +21110,7 @@ Start?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>The result is %1 ppm, a lot for an SDR (%2 Hz at this frequency). Are «shown» and «true» perhaps swapped? Use it anyway?</source>
-        <translation>النتيجة %1 ppm، كثيرة على SDR (%2 Hz عند هذا التردد). هل «المعروض» و«الحقيقي» مبدّلان ربما؟ استخدامها رغم ذلك؟</translation>
+        <translation>النتيجة %1 ppm، كثيرة على SDR (‎%2 Hz عند هذا التردد). هل «المعروض» و«الحقيقي» مبدّلان ربما؟ استخدامها رغم ذلك؟</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -21130,7 +21130,7 @@ Start?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Sends 96 kHz of I/Q around this frequency in the Linrad network format: in QMAP or MAP65 choose the network input (port 50004). For Q65 and JT65 in EME without Linrad. The SDR must cover the frequency (with a transverter set its offset in the field above, and leave the frequency offset of QMAP/MAP65 at 0; QMAP at 96000 Hz). At 192 kS/s the centre line of the SDR falls inside the output. CPU: a few percent at 2.4 MS/s, much more at 10 MS/s.</source>
-        <translation>يرسل 96 kHz من I/Q حول هذا التردد بتنسيق شبكة Linrad: اختر في QMAP أو MAP65 إدخال الشبكة (المنفذ 50004). لـ Q65 وJT65 في EME دون Linrad. يجب أن يغطي SDR التردد (مع محوّل اضبط إزاحته في الحقل أعلاه، واترك إزاحة تردد QMAP/MAP65 على 0؛ QMAP عند 96000 Hz). عند 192 kS/s يقع خط مركز SDR داخل الخرج. CPU: نسبة قليلة في المئة عند 2.4 MS/s، وأكثر بكثير عند 10 MS/s.</translation>
+        <translation>يرسل ‎96 kHz من I/Q حول هذا التردد بتنسيق شبكة Linrad: اختر في QMAP أو MAP65 إدخال الشبكة (المنفذ 50004). لـ Q65 وJT65 في EME دون Linrad. يجب أن يغطي SDR التردد (مع محوّل اضبط إزاحته في الحقل أعلاه، واترك إزاحة تردد QMAP/MAP65 على 0؛ QMAP عند ‎96000 Hz). عند 192 kS/s يقع خط مركز SDR داخل الخرج. CPU: نسبة قليلة في المئة عند 2.4 MS/s، وأكثر بكثير عند 10 MS/s.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -21140,7 +21140,7 @@ Start?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Centre of the 96 kHz sent to QMAP/MAP65 (e.g. 144.125, or 1296.065 with a transverter)</source>
-        <translation>مركز الـ 96 kHz المرسلة إلى QMAP/MAP65 (مثل 144.125، أو 1296.065 مع محوّل)</translation>
+        <translation>مركز الـ ‎96 kHz المرسلة إلى QMAP/MAP65 (مثل 144.125، أو 1296.065 مع محوّل)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
@@ -21240,11 +21240,11 @@ Start?</source>
     </message>
     <message>
         <source>Parks on the Air activators (api.pota.app), read every 90 s while this window is open</source>
-        <translation>منشّطو Parks on the Air (api.pota.app)، تُقرأ كل 90 s ما دامت هذه النافذة مفتوحة</translation>
+        <translation>منشّطو Parks on the Air (api.pota.app)، تُقرأ كل ‎90 s ما دامت هذه النافذة مفتوحة</translation>
     </message>
     <message>
         <source>POTA: %1 spots, %2 UTC</source>
-        <translation>POTA: %1 spot، %2 UTC</translation>
+        <translation>POTA: %1 spot، ‎%2 UTC</translation>
     </message>
     <message>
         <source>POTA: %1</source>
@@ -21280,11 +21280,11 @@ Start?</source>
     </message>
     <message>
         <source>TX in the free gap: no free gap of at least %1 Hz, Tx stays at %2 Hz</source>
-        <translation>TX في الفجوة الحرة: لا توجد فجوة حرة لا تقل عن %1 Hz، يبقى Tx على %2 Hz</translation>
+        <translation>TX في الفجوة الحرة: لا توجد فجوة حرة لا تقل عن ‎%1 Hz، يبقى Tx على ‎%2 Hz</translation>
     </message>
     <message>
         <source>Tx %1 Hz: middle of the free gap %2-%3 Hz (decodes of the last %4 periods)</source>
-        <translation>Tx %1 Hz: منتصف الفجوة الحرة %2-%3 Hz (فكوك آخر %4 فترات)</translation>
+        <translation>Tx ‎%1 Hz: منتصف الفجوة الحرة ‎%2-%3 Hz (فكوك آخر %4 فترات)</translation>
     </message>
     <message>
         <source>TX in the widest free gap</source>
@@ -21436,7 +21436,7 @@ Start?</source>
     </message>
     <message>
         <source>The spectrum and the decoding will start from %1 Hz (WideGraph/StartFreq in the file): change it with «Start» in the Spectrum window.</source>
-        <translation>سيبدأ الطيف وفك الترميز من %1 Hz (WideGraph/StartFreq في الملف): غيّره بـ «Start» في نافذة الطيف.</translation>
+        <translation>سيبدأ الطيف وفك الترميز من ‎%1 Hz (WideGraph/StartFreq في الملف): غيّره بـ «Start» في نافذة الطيف.</translation>
     </message>
     <message>
         <source>ALC at %1%: lower Vol TX</source>
@@ -21458,12 +21458,12 @@ Start?</source>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
         <source>The program sends no TX frequency to the rig: choose Settings › Radio › Rig “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”, and tune the rig by hand. The frequency shown and logged is the one of the pair, e.g. QO-100: RX 10489.540, TX 2400.040 MHz (rig at 432.040 MHz with a 1968 MHz up-converter).</source>
-        <translation>لا يرسل البرنامج تردد TX إلى الجهاز: اختر الإعدادات › الراديو › الجهاز «لا شيء» مع PTT DTR أو RTS على منفذ COM للجهاز (أو VOX)، وتشغيل Split «لا شيء»، واضبط الجهاز يدويًا. التردد المعروض والمسجل هو تردد الزوج، مثل QO-100: RX 10489.540، TX 2400.040 MHz (الجهاز على 432.040 MHz مع محوّل رافع 1968 MHz).</translation>
+        <translation>لا يرسل البرنامج تردد TX إلى الجهاز: اختر الإعدادات › الراديو › الجهاز «لا شيء» مع PTT DTR أو RTS على منفذ COM للجهاز (أو VOX)، وتشغيل Split «لا شيء»، واضبط الجهاز يدويًا. التردد المعروض والمسجل هو تردد الزوج، مثل QO-100: RX 10489.540، TX ‎2400.040 MHz (الجهاز على ‎432.040 MHz مع محوّل رافع ‎1968 MHz).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
         <source>Free split: the rig is only the PTT. Settings › Radio: Rig “None” and PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”. The program sends no TX frequency: tune the rig by hand so that it transmits on the uplink %1 MHz at the dial (rig dial = uplink minus the up-converter oscillator, e.g. 2400.040 − 1968 = 432.040 MHz). The frequency shown is the downlink: “OK and go to RX frequency” puts it on %2 MHz. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; transmission is refused only if the uplink falls outside the transponder.</source>
-        <translation>Split حر: الجهاز هو PTT فقط. الإعدادات › الراديو: الجهاز «لا شيء» وPTT DTR أو RTS على منفذ COM للجهاز (أو VOX)، وتشغيل Split «لا شيء». لا يرسل البرنامج تردد TX: اضبط الجهاز يدويًا ليرسل على uplink %1 MHz على القرص (قرص الجهاز = uplink ناقص مذبذب المحوّل الرافع، مثل 2400.040 − 1968 = 432.040 MHz). التردد المعروض هو downlink: «موافق وانتقل إلى تردد RX» يضعه على %2 MHz. تُسجل QSO على uplink (FREQ/BAND) مع downlink في FREQ_RX/BAND_RX؛ لا يُرفض الإرسال إلا إذا خرج uplink عن المرسل المجيب.</translation>
+        <translation>Split حر: الجهاز هو PTT فقط. الإعدادات › الراديو: الجهاز «لا شيء» وPTT DTR أو RTS على منفذ COM للجهاز (أو VOX)، وتشغيل Split «لا شيء». لا يرسل البرنامج تردد TX: اضبط الجهاز يدويًا ليرسل على uplink ‎%1 MHz على القرص (قرص الجهاز = uplink ناقص مذبذب المحوّل الرافع، مثل 2400.040 − 1968 = ‎432.040 MHz). التردد المعروض هو downlink: «موافق وانتقل إلى تردد RX» يضعه على ‎%2 MHz. تُسجل QSO على uplink (FREQ/BAND) مع downlink في FREQ_RX/BAND_RX؛ لا يُرفض الإرسال إلا إذا خرج uplink عن المرسل المجيب.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="230"/>
@@ -21477,15 +21477,15 @@ Start?</source>
     </message>
     <message>
         <source>Hold Tx Freq  %1 Hz</source>
-        <translation>تثبيت تردد Tx  %1 Hz</translation>
+        <translation>تثبيت تردد Tx  ‎%1 Hz</translation>
     </message>
     <message>
         <source>ALC at work: Vol TX lowered to %1 dB</source>
-        <translation>ALC يعمل: خُفض Vol TX إلى %1 dB</translation>
+        <translation>ALC يعمل: خُفض Vol TX إلى ‎%1 dB</translation>
     </message>
     <message>
         <source>ALC still at work with Vol TX 6 dB lower: reduce the drive or the power on the radio</source>
-        <translation>ALC ما زال يعمل مع Vol TX أقل بـ 6 dB: قلل الدفع أو القدرة في الراديو</translation>
+        <translation>ALC ما زال يعمل مع Vol TX أقل بـ ‎6 dB: قلل الدفع أو القدرة في الراديو</translation>
     </message>
     <message>
         <source>Log QSO: first confirm or cancel the open Log QSO window of %1</source>
@@ -21654,7 +21654,7 @@ Start?</source>
         <source>%1 %2: %3 km, direct %4°
 HOT A %5° · HOT B %6° · offset %7° · elevation %8°
 Best now for sporadic meteors: %9 side = HOT %10. Sent to the rotator: %11°.</source>
-        <translation>%1 %2: %3 km، مباشر %4°
+        <translation>%1 %2: ‎%3 km، مباشر %4°
 HOT A %5° · HOT B %6° · الإزاحة %7° · الارتفاع %8°
 الأفضل الآن للشهب المتفرقة: جهة %9 = HOT %10. أُرسل إلى المدوّر: %11°.</translation>
     </message>
@@ -21710,7 +21710,7 @@ HOT A %5° · HOT B %6° · الإزاحة %7° · الارتفاع %8°
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1"/>
         <source>The radio does not answer: the connection has been blocked inside the driver of its port for %1 s, so band and frequency changes cannot reach it. Unplug the radio&apos;s USB cable for a few seconds (or switch the radio off and on): NBMODES reconnects by itself.</source>
-        <translation>الراديو لا يرد: الاتصال محجوز داخل برنامج تشغيل منفذه منذ %1 s، فلا تصل إليه تغييرات النطاق والتردد. افصل كابل USB للراديو بضع ثوانٍ (أو أطفئ الراديو وشغّله): يعيد NBMODES الاتصال بنفسه.</translation>
+        <translation>الراديو لا يرد: الاتصال محجوز داخل برنامج تشغيل منفذه منذ ‎%1 s، فلا تصل إليه تغييرات النطاق والتردد. افصل كابل USB للراديو بضع ثوانٍ (أو أطفئ الراديو وشغّله): يعيد NBMODES الاتصال بنفسه.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1"/>
@@ -21750,7 +21750,7 @@ HOT A %5° · HOT B %6° · الإزاحة %7° · الارتفاع %8°
     <message>
         <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
         <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
-        <translation>اختفى منفذ الراديو %1 (فُصل كابل USB أو أُطفئ الراديو؟). يتحقق NBMODES كل 5 s ويعيد الاتصال بنفسه حالما يعود المنفذ؛ يبقى الإرسال مطفأً حتى تفعّله مجددًا.</translation>
+        <translation>اختفى منفذ الراديو %1 (فُصل كابل USB أو أُطفئ الراديو؟). يتحقق NBMODES كل ‎5 s ويعيد الاتصال بنفسه حالما يعود المنفذ؛ يبقى الإرسال مطفأً حتى تفعّله مجددًا.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
@@ -21820,17 +21820,17 @@ HOT A %5° · HOT B %6° · الإزاحة %7° · الارتفاع %8°
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1"/>
         <source>NBMODES reconnects by itself every 5 s; nothing is transmitted until the connection is back.</source>
-        <translation>يعيد NBMODES الاتصال بنفسه كل 5 s؛ لا يُرسل شيء حتى يعود الاتصال.</translation>
+        <translation>يعيد NBMODES الاتصال بنفسه كل ‎5 s؛ لا يُرسل شيء حتى يعود الاتصال.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1"/>
         <source>TCI: connected again to the SDR program after %1 s.</source>
-        <translation>TCI: عاد الاتصال ببرنامج SDR بعد %1 s.</translation>
+        <translation>TCI: عاد الاتصال ببرنامج SDR بعد ‎%1 s.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1"/>
         <source>TCI: no connection with the SDR program for %1 s. NBMODES reconnects by itself every 5 s; no transmission until it is back.</source>
-        <translation>TCI: لا اتصال ببرنامج SDR منذ %1 s. يعيد NBMODES الاتصال بنفسه كل 5 s؛ لا إرسال حتى يعود.</translation>
+        <translation>TCI: لا اتصال ببرنامج SDR منذ ‎%1 s. يعيد NBMODES الاتصال بنفسه كل ‎5 s؛ لا إرسال حتى يعود.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1"/>
@@ -21865,7 +21865,7 @@ HOT A %5° · HOT B %6° · الإزاحة %7° · الارتفاع %8°
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>No recent data: PSK Reporter last answered at %1 UTC.</source>
-        <translation>لا بيانات حديثة: آخر رد من PSK Reporter عند %1 UTC.</translation>
+        <translation>لا بيانات حديثة: آخر رد من PSK Reporter عند ‎%1 UTC.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -21891,7 +21891,7 @@ HOT A %5° · HOT B %6° · الإزاحة %7° · الارتفاع %8°
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
 Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
-        <translation>المحطات التي استقبلتك على %1 في آخر %2 دقيقة، وفق PSK Reporter (حُدّث %3 UTC).
+        <translation>المحطات التي استقبلتك على %1 في آخر %2 دقيقة، وفق PSK Reporter (حُدّث ‎%3 UTC).
 النداء وSNR بالـ dB والمسافة أو البلد وقبل كم دقيقة. ⧉ يفتح القائمة الكاملة.</translation>
     </message>
     <message>
@@ -22180,7 +22180,7 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <source>NBMODES did not respond for more than 15 s during the transmission: PTT and audio were released and Enable TX was switched off. Check the radio, then enable TX again by hand.</source>
-        <translation>لم يستجب NBMODES أكثر من 15 s أثناء الإرسال: حُرر PTT والصوت وأُطفئ «تفعيل TX». تحقق من الراديو ثم فعّل TX مجددًا يدويًا.</translation>
+        <translation>لم يستجب NBMODES أكثر من ‎15 s أثناء الإرسال: حُرر PTT والصوت وأُطفئ «تفعيل TX». تحقق من الراديو ثم فعّل TX مجددًا يدويًا.</translation>
     </message>
     <message>
         <source>Show the Mode and Band rows</source>
@@ -22200,7 +22200,7 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <source>Only short impulses (up to about 8 ms) far above the noise are blanked; a longer rise like a ping is left untouched (MSK144).</source>
-        <translation>تُمحى فقط النبضات القصيرة (حتى نحو 8 ms) العالية كثيرًا فوق الضوضاء؛ ولا يُمس الارتفاع الأطول مثل ping (MSK144).</translation>
+        <translation>تُمحى فقط النبضات القصيرة (حتى نحو ‎8 ms) العالية كثيرًا فوق الضوضاء؛ ولا يُمس الارتفاع الأطول مثل ping (MSK144).</translation>
     </message>
     <message>
         <source>FSK441: 2nd decoder (N)</source>
@@ -22216,7 +22216,7 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <source>FSK441: pings shorter than about 25 ms with the same energy over the whole band and without the 4 FSK441 tones (wideband clicks, e.g. a thermostat) are discarded before decoding, in MSHV and in «N». A click with the mouse always decodes. Each one is written in the verbose log as IMPULSO SCARTATO</source>
-        <translation>FSK441: تُستبعد قبل فك الترميز، في MSHV وفي «N»، النبضات الأقصر من نحو 25 ms ذات الطاقة المتساوية على كامل النطاق ودون نغمات FSK441 الأربع (نقرات عريضة النطاق، مثل منظم حرارة). النقر بالفأر يفك دائمًا. تُكتب كل واحدة في السجل المفصل بـ IMPULSO SCARTATO</translation>
+        <translation>FSK441: تُستبعد قبل فك الترميز، في MSHV وفي «N»، النبضات الأقصر من نحو ‎25 ms ذات الطاقة المتساوية على كامل النطاق ودون نغمات FSK441 الأربع (نقرات عريضة النطاق، مثل منظم حرارة). النقر بالفأر يفك دائمًا. تُكتب كل واحدة في السجل المفصل بـ IMPULSO SCARTATO</translation>
     </message>
     <message>
         <source>The a-priori filter; statistics and held lines are in Tools › A-priori benchmark</source>
@@ -22248,7 +22248,7 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <source>FT8, from 144 MHz</source>
-        <translation>FT8، من 144 MHz</translation>
+        <translation>FT8، من ‎144 MHz</translation>
     </message>
     <message>
         <source>Adapt the decoder to the PC</source>
@@ -22589,7 +22589,7 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="201"/>
         <source>RX dial %1 MHz → TX on %2 MHz for a 1500 Hz audio offset (%3).</source>
-        <translation>قرص RX %1 MHz ← TX على %2 MHz لإزاحة صوتية 1500 Hz (%3).</translation>
+        <translation>قرص RX ‎%1 MHz ← TX على ‎%2 MHz لإزاحة صوتية ‎1500 Hz (%3).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="203"/>
@@ -22767,7 +22767,7 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
         <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Turn it on in every instance that must take part. If an instance closes badly the lock is released at once; if it hangs, after %1 s. Only on this PC, no network.</source>
-        <translation>لنسختي NBMODES أو أكثر (مشغّلة بـ --rig-name) تتشارك هوائيًا أو مضخمًا أو نطاقًا: لا تبدأ نسخة الإرسال أبدًا بينما ترسل نسخة أخرى من مجموعة القفل نفسها. شغّله في كل نسخة يجب أن تشارك. إن أُغلقت نسخة بشكل سيئ يُرفع القفل فورًا؛ وإن تجمدت فبعد %1 s. على هذا الحاسوب فقط، دون شبكة.</translation>
+        <translation>لنسختي NBMODES أو أكثر (مشغّلة بـ --rig-name) تتشارك هوائيًا أو مضخمًا أو نطاقًا: لا تبدأ نسخة الإرسال أبدًا بينما ترسل نسخة أخرى من مجموعة القفل نفسها. شغّله في كل نسخة يجب أن تشارك. إن أُغلقت نسخة بشكل سيئ يُرفع القفل فورًا؛ وإن تجمدت فبعد ‎%1 s. على هذا الحاسوب فقط، دون شبكة.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
@@ -22834,11 +22834,11 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <source>Parks on the Air activators (api.pota.app), read every 90 s while this window is open</source>
-        <translation>منشّطو Parks on the Air (api.pota.app)، تُقرأ كل 90 s ما دامت هذه النافذة مفتوحة</translation>
+        <translation>منشّطو Parks on the Air (api.pota.app)، تُقرأ كل ‎90 s ما دامت هذه النافذة مفتوحة</translation>
     </message>
     <message>
         <source>POTA: %1 spots, %2 UTC</source>
-        <translation>POTA: %1 spot، %2 UTC</translation>
+        <translation>POTA: %1 spot، ‎%2 UTC</translation>
     </message>
     <message>
         <source>POTA: %1</source>
@@ -22874,11 +22874,11 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <source>TX in the free gap: no free gap of at least %1 Hz, Tx stays at %2 Hz</source>
-        <translation>TX في الفجوة الحرة: لا توجد فجوة حرة لا تقل عن %1 Hz، يبقى Tx على %2 Hz</translation>
+        <translation>TX في الفجوة الحرة: لا توجد فجوة حرة لا تقل عن ‎%1 Hz، يبقى Tx على ‎%2 Hz</translation>
     </message>
     <message>
         <source>Tx %1 Hz: middle of the free gap %2-%3 Hz (decodes of the last %4 periods)</source>
-        <translation>Tx %1 Hz: منتصف الفجوة الحرة %2-%3 Hz (فكوك آخر %4 فترات)</translation>
+        <translation>Tx ‎%1 Hz: منتصف الفجوة الحرة ‎%2-%3 Hz (فكوك آخر %4 فترات)</translation>
     </message>
     <message>
         <source>TX in the widest free gap</source>
@@ -23052,12 +23052,12 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
         <source>The program sends no TX frequency to the rig: choose Settings › Radio › Rig “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”, and tune the rig by hand. The frequency shown and logged is the one of the pair, e.g. QO-100: RX 10489.540, TX 2400.040 MHz (rig at 432.040 MHz with a 1968 MHz up-converter).</source>
-        <translation>لا يرسل البرنامج تردد TX إلى الجهاز: اختر الإعدادات › الراديو › الجهاز «لا شيء» مع PTT DTR أو RTS على منفذ COM للجهاز (أو VOX)، وتشغيل Split «لا شيء»، واضبط الجهاز يدويًا. التردد المعروض والمسجل هو تردد الزوج، مثل QO-100: RX 10489.540، TX 2400.040 MHz (الجهاز على 432.040 MHz مع محوّل رافع 1968 MHz).</translation>
+        <translation>لا يرسل البرنامج تردد TX إلى الجهاز: اختر الإعدادات › الراديو › الجهاز «لا شيء» مع PTT DTR أو RTS على منفذ COM للجهاز (أو VOX)، وتشغيل Split «لا شيء»، واضبط الجهاز يدويًا. التردد المعروض والمسجل هو تردد الزوج، مثل QO-100: RX 10489.540، TX ‎2400.040 MHz (الجهاز على ‎432.040 MHz مع محوّل رافع ‎1968 MHz).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
         <source>Free split: the rig is only the PTT. Settings › Radio: Rig “None” and PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”. The program sends no TX frequency: tune the rig by hand so that it transmits on the uplink %1 MHz at the dial (rig dial = uplink minus the up-converter oscillator, e.g. 2400.040 − 1968 = 432.040 MHz). The frequency shown is the downlink: “OK and go to RX frequency” puts it on %2 MHz. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; transmission is refused only if the uplink falls outside the transponder.</source>
-        <translation>Split حر: الجهاز هو PTT فقط. الإعدادات › الراديو: الجهاز «لا شيء» وPTT DTR أو RTS على منفذ COM للجهاز (أو VOX)، وتشغيل Split «لا شيء». لا يرسل البرنامج تردد TX: اضبط الجهاز يدويًا ليرسل على uplink %1 MHz على القرص (قرص الجهاز = uplink ناقص مذبذب المحوّل الرافع، مثل 2400.040 − 1968 = 432.040 MHz). التردد المعروض هو downlink: «موافق وانتقل إلى تردد RX» يضعه على %2 MHz. تُسجل QSO على uplink (FREQ/BAND) مع downlink في FREQ_RX/BAND_RX؛ لا يُرفض الإرسال إلا إذا خرج uplink عن المرسل المجيب.</translation>
+        <translation>Split حر: الجهاز هو PTT فقط. الإعدادات › الراديو: الجهاز «لا شيء» وPTT DTR أو RTS على منفذ COM للجهاز (أو VOX)، وتشغيل Split «لا شيء». لا يرسل البرنامج تردد TX: اضبط الجهاز يدويًا ليرسل على uplink ‎%1 MHz على القرص (قرص الجهاز = uplink ناقص مذبذب المحوّل الرافع، مثل 2400.040 − 1968 = ‎432.040 MHz). التردد المعروض هو downlink: «موافق وانتقل إلى تردد RX» يضعه على ‎%2 MHz. تُسجل QSO على uplink (FREQ/BAND) مع downlink في FREQ_RX/BAND_RX؛ لا يُرفض الإرسال إلا إذا خرج uplink عن المرسل المجيب.</translation>
     </message>
 </context>
 <context>
@@ -23085,7 +23085,7 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <source>Turn the main dial of the radio to 14.074 MHz.</source>
-        <translation>أدر القرص الرئيسي للراديو إلى 14.074 MHz.</translation>
+        <translation>أدر القرص الرئيسي للراديو إلى ‎14.074 MHz.</translation>
     </message>
     <message>
         <source>The frequency in the main window follows the dial within about one second.</source>
@@ -23149,7 +23149,7 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <source>Settings › Audio › Input: «USB Audio CODEC» of the radio. Listen to 14.074 MHz with the band open.</source>
-        <translation>الإعدادات › الصوت › الإدخال: «USB Audio CODEC» للراديو. استمع على 14.074 MHz والنطاق مفتوح.</translation>
+        <translation>الإعدادات › الصوت › الإدخال: «USB Audio CODEC» للراديو. استمع على ‎14.074 MHz والنطاق مفتوح.</translation>
     </message>
     <message>
         <source>The level meter at the bottom left stays between 30 and 60 dB (green); the waterfall shows the FT8 signals.</source>
@@ -23189,7 +23189,7 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <source>Mode FT8, band 20 m (14.074 MHz), F Tol at the maximum. Wait two periods.</source>
-        <translation>النمط FT8، النطاق 20 m (14.074 MHz)، F Tol في أقصاه. انتظر فترتين.</translation>
+        <translation>النمط FT8، النطاق 20 m (‎14.074 MHz)، F Tol في أقصاه. انتظر فترتين.</translation>
     </message>
     <message>
         <source>Lines appear in Band Activity within 30 seconds.</source>
@@ -23253,7 +23253,7 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <source>Settings › Radio › Split operation: «Rig», then «Fake It». Each time, transmit yourself with «Tune» with the TX frequency above 2000 Hz.</source>
-        <translation>الإعدادات › الراديو › تشغيل Split: «Rig»، ثم «Fake It». في كل مرة أرسل بنفسك بـ «ضبط» مع تردد TX فوق 2000 Hz.</translation>
+        <translation>الإعدادات › الراديو › تشغيل Split: «Rig»، ثم «Fake It». في كل مرة أرسل بنفسك بـ «ضبط» مع تردد TX فوق ‎2000 Hz.</translation>
     </message>
     <message>
         <source>«Rig»: the radio uses VFO B for TX. «Fake It»: the radio frequency moves during TX. In both cases the audio tone stays between 1500 and 2000 Hz.</source>
@@ -23297,7 +23297,7 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <source>Date: %1 UTC</source>
-        <translation>التاريخ: %1 UTC</translation>
+        <translation>التاريخ: ‎%1 UTC</translation>
     </message>
     <message>
         <source>Passed %1, failed %2, skipped %3, not done %4 (of %5)</source>
@@ -23583,7 +23583,7 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="251"/>
         <source>UDP Sink channel, I/Q 48 kHz on %1 MHz</source>
-        <translation>قناة UDP Sink، I/Q 48 kHz على %1 MHz</translation>
+        <translation>قناة UDP Sink، I/Q ‎48 kHz على ‎%1 MHz</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="261"/>
@@ -23828,7 +23828,7 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="119"/>
         <source>calls me, %1 km</source>
-        <translation>ينادون علي، %1 km</translation>
+        <translation>ينادون علي، ‎%1 km</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="119"/>
@@ -23853,12 +23853,12 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="138"/>
         <source>farthest, %1 km</source>
-        <translation>الأبعد، %1 km</translation>
+        <translation>الأبعد، ‎%1 km</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="306"/>
         <source>Receive level in MS modes: adjust Vol RX (or the radio&apos;s volume) until the noise sits at 0 dB, with the radio&apos;s AGC off</source>
-        <translation>مستوى الاستقبال في أوضاع MS: اضبط Vol RX (أو مستوى صوت الراديو) حتى تستقر الضوضاء عند 0 dB، مع إيقاف AGC للراديو</translation>
+        <translation>مستوى الاستقبال في أوضاع MS: اضبط Vol RX (أو مستوى صوت الراديو) حتى تستقر الضوضاء عند ‎0 dB، مع إيقاف AGC للراديو</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3071"/>
@@ -23928,17 +23928,17 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
         <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: مستخدمون كثيرون، كل القنوات مشغولة؛ محاولة جديدة خلال 30 s</translation>
+        <translation>KiwiSDR: مستخدمون كثيرون، كل القنوات مشغولة؛ محاولة جديدة خلال ‎30 s</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
         <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: رُفضت كلمة المرور، أو لا قناة حرة دون كلمة مرور (pwd= في File أو DLL)؛ محاولة جديدة خلال 30 s</translation>
+        <translation>KiwiSDR: رُفضت كلمة المرور، أو لا قناة حرة دون كلمة مرور (pwd= في File أو DLL)؛ محاولة جديدة خلال ‎30 s</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
         <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: المستقبل متوقف أو قيد التحديث؛ محاولة جديدة خلال 30 s</translation>
+        <translation>KiwiSDR: المستقبل متوقف أو قيد التحديث؛ محاولة جديدة خلال ‎30 s</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -23948,12 +23948,12 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
         <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: بُلغ الحد الزمني للمستقبل (%1)؛ محاولة جديدة خلال 30 s</translation>
+        <translation>KiwiSDR: بُلغ الحد الزمني للمستقبل (%1)؛ محاولة جديدة خلال ‎30 s</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
         <source>KiwiSDR: delay %1 s is too much for FT8 (above 2 s)</source>
-        <translation>KiwiSDR: تأخير %1 s كبير جدًا لـ FT8 (فوق 2 s)</translation>
+        <translation>KiwiSDR: تأخير ‎%1 s كبير جدًا لـ FT8 (فوق ‎2 s)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -23963,12 +23963,12 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
         <source>KiwiSDR: network delay %1 s is too much for FT8 (above 2 s)</source>
-        <translation>KiwiSDR: تأخير الشبكة %1 s كبير جدًا لـ FT8 (فوق 2 s)</translation>
+        <translation>KiwiSDR: تأخير الشبكة ‎%1 s كبير جدًا لـ FT8 (فوق ‎2 s)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
         <source>KiwiSDR: %1 MHz is outside the range of the receiver (0-30 MHz)</source>
-        <translation>KiwiSDR: %1 MHz خارج مدى المستقبل (0-30 MHz)</translation>
+        <translation>KiwiSDR: ‎%1 MHz خارج مدى المستقبل (0-30 MHz)</translation>
     </message>
     <message>
         <source>OOB</source>
@@ -24362,7 +24362,7 @@ Message</source>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2079"/>
         <source>Please transmit above 1000 Hz</source>
-        <translation>يرجى الإرسال فوق 1000 Hz</translation>
+        <translation>يرجى الإرسال فوق ‎1000 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2086"/>
@@ -24844,7 +24844,7 @@ Error(%2): %3</source>
         <source>Transverter offset = rig frequency - displayed frequency.
 Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <translation>إزاحة المبدّل = تردد الراديو - التردد المعروض.
-مثال: الراديو على 144 MHz لعرض 10368 MHz -&gt; الإزاحة -10224 MHz.</translation>
+مثال: الراديو على ‎144 MHz لعرض ‎10368 MHz -&gt; الإزاحة ‎-10224 MHz.</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="397"/>
@@ -24992,7 +24992,7 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="203"/>
         <source>Add %1 MHz, %2, %3</source>
-        <translation>إضافة %1 MHz، %2، %3</translation>
+        <translation>إضافة ‎%1 MHz، %2، %3</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="214"/>
@@ -28851,7 +28851,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="1"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Log the receive dial frequency (for example 144.174 MHz) instead of dial + TX audio frequency (144.176 MHz). The same value goes to the ADIF log, UDP and the online logs. Satellite and crossband QSOs keep their uplink and downlink frequencies.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;سجّل تردد قرص الاستقبال (مثل 144.174 MHz) بدل القرص + تردد صوت TX (144.176 MHz). تذهب القيمة نفسها إلى سجل ADIF وUDP والسجلات عبر الإنترنت. تحتفظ QSO الأقمار الصناعية وcrossband بترددي uplink وdownlink.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;سجّل تردد قرص الاستقبال (مثل ‎144.174 MHz) بدل القرص + تردد صوت TX (‎144.176 MHz). تذهب القيمة نفسها إلى سجل ADIF وUDP والسجلات عبر الإنترنت. تحتفظ QSO الأقمار الصناعية وcrossband بترددي uplink وdownlink.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1"/>
@@ -29138,17 +29138,17 @@ The damaged file is kept as:
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="81"/>
         <source>A-priori decodes at this level or stronger are shown at once; weaker ones wait for PSKReporter or the repeat. 30 dB = hold them all.</source>
-        <translation>فكوك الترميز المسبقة بهذا المستوى أو أقوى تُعرض فوراً؛ والأضعف تنتظر PSKReporter أو التكرار. 30 dB = حجزها كلها.</translation>
+        <translation>فكوك الترميز المسبقة بهذا المستوى أو أقوى تُعرض فوراً؛ والأضعف تنتظر PSKReporter أو التكرار. ‎30 dB = حجزها كلها.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="90"/>
         <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
-        <translation>أيضاً من 50 MHz فما فوق (6 م و4 م و2 م وما فوقها)</translation>
+        <translation>أيضاً من ‎50 MHz فما فوق (6 م و4 م و2 م وما فوقها)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="91"/>
         <source>Off by default: from 50 MHz up a-priori decodes are shown at once, as without the filter.</source>
-        <translation>متوقف افتراضياً: من 50 MHz فما فوق تظهر فكوك الترميز المسبقة فوراً، كما بدون المرشح.</translation>
+        <translation>متوقف افتراضياً: من ‎50 MHz فما فوق تظهر فكوك الترميز المسبقة فوراً، كما بدون المرشح.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="95"/>
@@ -29323,12 +29323,12 @@ The damaged file is kept as:
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="227"/>
         <source>PSKReporter: last query %1 UTC (%2), %3 calls from %4 reports covering %5 s%6 · queries %7, errors %8%9</source>
-        <translation>PSKReporter: آخر استعلام %1 UTC (%2)، %3 نداءات من %4 تقارير تغطي %5 ث%6 · الاستعلامات %7، الأخطاء %8%9</translation>
+        <translation>PSKReporter: آخر استعلام ‎%1 UTC (%2)، %3 نداءات من %4 تقارير تغطي %5 ث%6 · الاستعلامات %7، الأخطاء %8%9</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="233"/>
         <source> · next query allowed from %1 UTC</source>
-        <translation> · الاستعلام التالي مسموح من %1 UTC</translation>
+        <translation> · الاستعلام التالي مسموح من ‎%1 UTC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="234"/>
@@ -30007,7 +30007,7 @@ The damaged file is kept as:
         <location filename="../widgets/NbmHunt.cpp" line="183"/>
         <location filename="../widgets/NbmHunt.cpp" line="187"/>
         <source>Hunt W&amp;P+</source>
-        <translation>صيد W&amp;P+</translation>
+        <translation>صيد W&amp;P+‎</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="190"/>
@@ -30213,7 +30213,7 @@ The damaged file is kept as:
     <message>
         <location filename="../Audio/NbmIcomLanAudio.cpp" line="66"/>
         <source>Icom LAN audio needs the 48 kHz audio path (downsample factor 4).</source>
-        <translation>يحتاج صوت Icom LAN إلى مسار صوت 48 kHz (عامل خفض العينات 4).</translation>
+        <translation>يحتاج صوت Icom LAN إلى مسار صوت ‎48 kHz (عامل خفض العينات 4).</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLanAudio.cpp" line="71"/>
@@ -30223,7 +30223,7 @@ The damaged file is kept as:
     <message>
         <location filename="../Audio/NbmIcomLanAudio.cpp" line="90"/>
         <source>Icom LAN audio: 48 kHz from the radio</source>
-        <translation>صوت Icom LAN: 48 kHz من الراديو</translation>
+        <translation>صوت Icom LAN: ‎48 kHz من الراديو</translation>
     </message>
 </context>
 <context>
@@ -30244,7 +30244,7 @@ The damaged file is kept as:
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="24"/>
         <source>RX and TX audio over the network (48 kHz)</source>
-        <translation>صوت RX وTX عبر الشبكة (48 kHz)</translation>
+        <translation>صوت RX وTX عبر الشبكة (‎48 kHz)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="28"/>
@@ -30505,7 +30505,7 @@ The PTT goes through CAT.</source>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="102"/>
         <source>within %1 km</source>
-        <translation>ضمن %1 km</translation>
+        <translation>ضمن ‎%1 km</translation>
     </message>
     <message>
         <location filename="../widgets/NbmKstDialog.cpp" line="111"/>
@@ -31548,7 +31548,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     </message>
     <message>
         <source>No results · %1 ms</source>
-        <translation>لا نتائج · %1 ms</translation>
+        <translation>لا نتائج · ‎%1 ms</translation>
     </message>
     <message numerus="yes">
         <source>%n result(s) for “%1” · Enter opens, arrows choose, Esc closes · %2 ms</source>
@@ -31733,7 +31733,7 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     </message>
     <message>
         <source>Last 4 passes of each station: +3 dB or more is rising, -3 dB or less is fading. Only inside the same group: «answer now» and QSOs half done still come first. Not with «order of arrival».</source>
-        <translation>آخر 4 مرورات لكل محطة: +3 dB أو أكثر صاعدة، -3 dB أو أقل خافتة. داخل المجموعة نفسها فقط: «أجب الآن» وQSO الجارية تبقى أولًا. ليس مع «ترتيب الوصول».</translation>
+        <translation>آخر 4 مرورات لكل محطة: ‎+3 dB أو أكثر صاعدة، ‎-3 dB أو أقل خافتة. داخل المجموعة نفسها فقط: «أجب الآن» وQSO الجارية تبقى أولًا. ليس مع «ترتيب الوصول».</translation>
     </message>
 </context>
 <context>
@@ -32118,7 +32118,7 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="308"/>
         <source>Only short impulses (up to about 8 ms) far above the noise are blanked; a longer rise like a ping is left untouched (MSK144).</source>
-        <translation>تُطمس فقط النبضات القصيرة (حتى نحو 8 ms) المرتفعة كثيراً فوق الضوضاء؛ أما الارتفاع الأطول مثل النبضة النيزكية فيُترك دون مساس (MSK144).</translation>
+        <translation>تُطمس فقط النبضات القصيرة (حتى نحو ‎8 ms) المرتفعة كثيراً فوق الضوضاء؛ أما الارتفاع الأطول مثل النبضة النيزكية فيُترك دون مساس (MSK144).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="315"/>
@@ -32154,7 +32154,7 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="394"/>
         <source>Back to 0 dB</source>
-        <translation>العودة إلى 0 dB</translation>
+        <translation>العودة إلى ‎0 dB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="403"/>
@@ -32256,7 +32256,7 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="568"/>
         <source>Audio bandwidth shown on the display (up to 6000 Hz in all)</source>
-        <translation>عرض النطاق الصوتي المعروض على الشاشة (حتى 6000 Hz إجمالاً)</translation>
+        <translation>عرض النطاق الصوتي المعروض على الشاشة (حتى ‎6000 Hz إجمالاً)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="581"/>
@@ -32291,7 +32291,7 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="618"/>
         <source>FSK441: minimum ping strength above the noise for decoding (MSHV «S dB»: MSHV uses +1 dB, NBMODES -1 dB). Lower it (down to -2 dB) for weak pings: more pings are decoded, and also more false lines (shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines</source>
-        <translation>FSK441: أدنى قوة للنبضة (ping) فوق الضجيج لفك ترميزها («S dB» في MSHV: يستخدم MSHV +1 dB، وNBMODES -1 dB). اخفضها (حتى -2 dB) للنبضات الضعيفة: يُفك ترميز نبضات أكثر، وأيضاً أسطر خاطئة أكثر (تظهر رمادية مع ? أو ⚠، ولا تقود التسلسل التلقائي). ارفعها إذا أعطى الضجيج أسطراً كثيرة جداً</translation>
+        <translation>FSK441: أدنى قوة للنبضة (ping) فوق الضجيج لفك ترميزها («S dB» في MSHV: يستخدم MSHV ‎+1 dB، وNBMODES ‎-1 dB). اخفضها (حتى ‎-2 dB) للنبضات الضعيفة: يُفك ترميز نبضات أكثر، وأيضاً أسطر خاطئة أكثر (تظهر رمادية مع ? أو ⚠، ولا تقود التسلسل التلقائي). ارفعها إذا أعطى الضجيج أسطراً كثيرة جداً</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="623"/>
@@ -32301,7 +32301,7 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="628"/>
         <source>FSK441: short pings (up to 120 ms) also show the piece of message they carry, instead of being discarded</source>
-        <translation>FSK441: النبضات القصيرة (حتى 120 ms) تعرض أيضاً جزء الرسالة الذي تحمله بدلاً من تجاهلها</translation>
+        <translation>FSK441: النبضات القصيرة (حتى ‎120 ms) تعرض أيضاً جزء الرسالة الذي تحمله بدلاً من تجاهلها</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="648"/>
@@ -32387,7 +32387,7 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1233"/>
         <source>Session: %1 periods with pings · %2 pings, %3 decoded (%4%) · %5 lines · average %6 ms, longest %7 ms · best +%8 dB</source>
-        <translation>الجلسة: %1 فترات فيها نبضات · %2 نبضات، %3 مفكوكة (%4%) · %5 أسطر · المتوسط %6 ms، الأطول %7 ms · الأفضل +%8 dB</translation>
+        <translation>الجلسة: %1 فترات فيها نبضات · %2 نبضات، %3 مفكوكة (%4%) · %5 أسطر · المتوسط ‎%6 ms، الأطول ‎%7 ms · الأفضل ‎+%8 dB</translation>
     </message>
     <message>
         <source>coming in the next versions</source>
@@ -32438,7 +32438,7 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     </message>
     <message>
         <source>the Dec number matches the red line on the spectrum; the ms column is the ping length, S = short ping, L = long ping (1 s or more); — = ping not decoded</source>
-        <translation>رقم Dec يطابق الخط الأحمر على الطيف؛ عمود ms طول الـ ping، S = ping قصير، L = ping طويل (1 s أو أكثر)؛ — = ping لم يُفك</translation>
+        <translation>رقم Dec يطابق الخط الأحمر على الطيف؛ عمود ms طول الـ ping، S = ping قصير، L = ping طويل (‎1 s أو أكثر)؛ — = ping لم يُفك</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="628"/>
@@ -32455,7 +32455,7 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     </message>
     <message>
         <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>مفكك FSK441 ثانٍ (N)، اختياري، معطّل افتراضيًا. يعمل بعد MSHV على الصوت نفسه ويبحث عن النبضات على النغمات الأربع فقط، مع ضوضاء أهدأ ثانية في الفترة؛ وتُهمل الطقطقات عريضة النطاق. CPU: نحو 20 ms لكل فترة 30 s على حاسوب حديث، وأضعاف ذلك على القديم. الأسطر التي يجدها وحده تُعلَّم (N): تُعرض وتُسجَّل لكنها لا تقدّم التسلسل التلقائي ولا تُعد DX مسموعًا.</translation>
+        <translation>مفكك FSK441 ثانٍ (N)، اختياري، معطّل افتراضيًا. يعمل بعد MSHV على الصوت نفسه ويبحث عن النبضات على النغمات الأربع فقط، مع ضوضاء أهدأ ثانية في الفترة؛ وتُهمل الطقطقات عريضة النطاق. CPU: نحو ‎20 ms لكل فترة ‎30 s على حاسوب حديث، وأضعاف ذلك على القديم. الأسطر التي يجدها وحده تُعلَّم (N): تُعرض وتُسجَّل لكنها لا تقدّم التسلسل التلقائي ولا تُعد DX مسموعًا.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -32463,7 +32463,7 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     </message>
     <message>
         <source>FSK441: pings shorter than about 25 ms with the same energy over the whole band and without the 4 FSK441 tones (wideband clicks, e.g. a thermostat) are discarded before decoding, in MSHV and in «N». A click with the mouse always decodes. Each one is written in the verbose log as IMPULSO SCARTATO</source>
-        <translation>FSK441: تُستبعد قبل فك الترميز، في MSHV وفي «N»، النبضات الأقصر من نحو 25 ms ذات الطاقة المتساوية على كامل النطاق ودون نغمات FSK441 الأربع (نقرات عريضة النطاق، مثل منظم حرارة). النقر بالفأر يفك دائمًا. تُكتب كل واحدة في السجل المفصل بـ IMPULSO SCARTATO</translation>
+        <translation>FSK441: تُستبعد قبل فك الترميز، في MSHV وفي «N»، النبضات الأقصر من نحو ‎25 ms ذات الطاقة المتساوية على كامل النطاق ودون نغمات FSK441 الأربع (نقرات عريضة النطاق، مثل منظم حرارة). النقر بالفأر يفك دائمًا. تُكتب كل واحدة في السجل المفصل بـ IMPULSO SCARTATO</translation>
     </message>
     <message>
         <source>Blue</source>
@@ -32572,7 +32572,7 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <location filename="../widgets/NbmQo100Page.cpp" line="128"/>
         <source>downlink − 8089,500 MHz (fixed)</source>
-        <translation>الهابط − 8089,500 MHz (ثابت)</translation>
+        <translation>الهابط − ‎8089,500 MHz (ثابت)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmQo100Page.cpp" line="130"/>
@@ -32582,7 +32582,7 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <location filename="../widgets/NbmQo100Page.cpp" line="136"/>
         <source>Local oscillator of the LNB on the dish feed (usually 9750 MHz). Same value as the transverter offset of the SDR receive source.</source>
-        <translation>المذبذب المحلي لـ LNB على مغذي الطبق (عادة 9750 MHz). هي نفس قيمة إزاحة المبدّل لمصدر استقبال SDR.</translation>
+        <translation>المذبذب المحلي لـ LNB على مغذي الطبق (عادة ‎9750 MHz). هي نفس قيمة إزاحة المبدّل لمصدر استقبال SDR.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmQo100Page.cpp" line="138"/>
@@ -32803,12 +32803,12 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <location filename="../widgets/NbmQo100Page.cpp" line="378"/>
         <source>%1 · offset %2 · S/N %3 dB</source>
-        <translation>%1 · الإزاحة %2 · S/N %3 dB</translation>
+        <translation>%1 · الإزاحة %2 · S/N ‎%3 dB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmQo100Page.cpp" line="382"/>
         <source>= reception − 8089,500 MHz</source>
-        <translation>= الاستقبال − 8089,500 MHz</translation>
+        <translation>= الاستقبال − ‎8089,500 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/NbmQo100Page.cpp" line="383"/>
@@ -32839,7 +32839,7 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <location filename="../widgets/NbmQo100Page.cpp" line="394"/>
         <source>follows the dial (%1 MHz)</source>
-        <translation>يتبع القرص (%1 MHz)</translation>
+        <translation>يتبع القرص (‎%1 MHz)</translation>
     </message>
 </context>
 <context>
@@ -32991,7 +32991,7 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="349"/>
         <source>SDR input needs the 48 kHz audio path (downsample factor 4).</source>
-        <translation>يحتاج دخل SDR إلى مسار صوت 48 kHz (عامل خفض العينات 4).</translation>
+        <translation>يحتاج دخل SDR إلى مسار صوت ‎48 kHz (عامل خفض العينات 4).</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="363"/>
@@ -33036,7 +33036,7 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <location filename="../Audio/NbmSdrSoundIq.cpp" line="1"/>
         <source>the sound card &quot;%1&quot; does not accept 16-bit stereo at %2 Hz</source>
-        <translation>بطاقة الصوت «%1» لا تقبل ستيريو 16 bit عند %2 Hz</translation>
+        <translation>بطاقة الصوت «%1» لا تقبل ستيريو 16 bit عند ‎%2 Hz</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrSoundIq.cpp" line="1"/>
@@ -33693,7 +33693,7 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1116"/>
         <source>not imported, NBMODES keeps its own (MSK144 F Tol always starts from 500 Hz)</source>
-        <translation>لم تُستورد، يحتفظ NBMODES بقيمه (في MSK144 يبدأ F Tol دائماً من 500 Hz)</translation>
+        <translation>لم تُستورد، يحتفظ NBMODES بقيمه (في MSK144 يبدأ F Tol دائماً من ‎500 Hz)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1122"/>
@@ -33946,11 +33946,11 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
     </message>
     <message>
         <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
-        <translation>%1 (يبدأ NBMODES نمط MSK144 دائماً من %2 Hz)</translation>
+        <translation>%1 (يبدأ NBMODES نمط MSK144 دائماً من ‎%2 Hz)</translation>
     </message>
     <message>
         <source>the spectrum and the decoding will start from %1 Hz: change it with «Start» in the Spectrum window</source>
-        <translation>سيبدأ الطيف وفك الترميز من %1 Hz: غيّره بـ «Start» في نافذة الطيف</translation>
+        <translation>سيبدأ الطيف وفك الترميز من ‎%1 Hz: غيّره بـ «Start» في نافذة الطيف</translation>
     </message>
     <message>
         <source>same radio under another name in NBMODES: check the model, then tick it</source>
@@ -34110,7 +34110,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="88"/>
         <source>Puts in the list one channel every 2.8 kHz over the whole segment; then press Apply. Channels the decoder cannot follow in time are skipped, the status line says how many</source>
-        <translation>يضع في القائمة قناة كل 2.8 kHz على المقطع كله؛ ثم اضغط تطبيق. القنوات التي لا يستطيع مفكك الترميز متابعتها في الوقت المناسب تُتخطى، ويذكر سطر الحالة عددها</translation>
+        <translation>يضع في القائمة قناة كل ‎2.8 kHz على المقطع كله؛ ثم اضغط تطبيق. القنوات التي لا يستطيع مفكك الترميز متابعتها في الوقت المناسب تُتخطى، ويذكر سطر الحالة عددها</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
@@ -34240,7 +34240,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="552"/>
         <source>%1 channels, %2 · %3 decodes · last %4 on %5 MHz</source>
-        <translation>%1 قنوات، %2 · %3 فك ترميز · الأخير %4 على %5 MHz</translation>
+        <translation>%1 قنوات، %2 · %3 فك ترميز · الأخير %4 على ‎%5 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="554"/>
@@ -34279,7 +34279,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideModes.hpp" line="184"/>
         <source>channel %1 (%2 MHz)</source>
-        <translation>القناة %1 (%2 MHz)</translation>
+        <translation>القناة %1 (‎%2 MHz)</translation>
     </message>
     <message>
         <source>and %1 more</source>
@@ -34287,7 +34287,7 @@ File › Settings › Frequencies (click here to open it).</source>
     </message>
     <message>
         <source>Outside the SDR band (%1-%2 MHz), not decoded: %3.</source>
-        <translation>خارج نطاق SDR (%1-%2 MHz)، لم تُفك: %3.</translation>
+        <translation>خارج نطاق SDR (‎%1-%2 MHz)، لم تُفك: %3.</translation>
     </message>
     <message>
         <source>Move the SDR centre or raise its sample rate, or remove them from the list.</source>
@@ -34303,7 +34303,7 @@ File › Settings › Frequencies (click here to open it).</source>
     </message>
     <message>
         <source>With TCI the centre is the radio&apos;s DDS (NBMODES cannot move it): at %1 S/s only the channels with a dial frequency from %2 kHz below to %3 kHz above the DDS are received.</source>
-        <translation>مع TCI المركز هو DDS الراديو (لا يستطيع NBMODES تحريكه): عند %1 S/s تُستقبل فقط القنوات التي تردد قرصها من %2 kHz أسفل DDS إلى %3 kHz أعلاه.</translation>
+        <translation>مع TCI المركز هو DDS الراديو (لا يستطيع NBMODES تحريكه): عند %1 S/s تُستقبل فقط القنوات التي تردد قرصها من ‎%2 kHz أسفل DDS إلى ‎%3 kHz أعلاه.</translation>
     </message>
     <message>
         <source>With TCI the centre is the radio&apos;s DDS and NBMODES cannot move it: move the DDS on the radio, or remove them from the list.</source>
@@ -34514,7 +34514,7 @@ File › Settings › Frequencies (click here to open it).</source>
     </message>
     <message>
         <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
-        <translation>يحجز فكوك ترميز AP الضعيفة أيضاً من 50 MHz فما فوق؛ متوقف افتراضياً.</translation>
+        <translation>يحجز فكوك ترميز AP الضعيفة أيضاً من ‎50 MHz فما فوق؛ متوقف افتراضياً.</translation>
     </message>
     <message>
         <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
@@ -34978,7 +34978,7 @@ File › Settings › Frequencies (click here to open it).</source>
     </message>
     <message>
         <source>Shows the buttons of the bands from 50 MHz up.</source>
-        <translation>يعرض أزرار النطاقات من 50 MHz فأعلى.</translation>
+        <translation>يعرض أزرار النطاقات من ‎50 MHz فأعلى.</translation>
     </message>
     <message>
         <source>Choose which modes and bands to have as buttons.</source>
@@ -35098,7 +35098,7 @@ File › Settings › Frequencies (click here to open it).</source>
     </message>
     <message>
         <source>Meteor scatter: catches pings lasting fractions of a second. From 28 MHz up.</source>
-        <translation>Meteor scatter: يلتقط pings تدوم أجزاء من الثانية. من 28 MHz فأعلى.</translation>
+        <translation>Meteor scatter: يلتقط pings تدوم أجزاء من الثانية. من ‎28 MHz فأعلى.</translation>
     </message>
     <message>
         <source>Like WSPR but for long and medium waves: measures propagation, no QSOs. Can transmit by itself.</source>
@@ -35154,7 +35154,7 @@ File › Settings › Frequencies (click here to open it).</source>
     </message>
     <message>
         <source>Recovers signals that slide in frequency, from 144 MHz up.</source>
-        <translation>يستعيد الإشارات المنزلقة في التردد، من 144 MHz فأعلى.</translation>
+        <translation>يستعيد الإشارات المنزلقة في التردد، من ‎144 MHz فأعلى.</translation>
     </message>
     <message>
         <source>How far in frequency a signal may slide while it is searched.</source>
@@ -35386,7 +35386,7 @@ File › Settings › Frequencies (click here to open it).</source>
     </message>
     <message>
         <source>Message changed within 2 s of the start of a transmission: the line of the dropped message is replaced, as in JTDX.</source>
-        <translation>رسالة تغيرت خلال 2 s من بداية الإرسال: يُستبدل سطر الرسالة المتروكة، كما في JTDX.</translation>
+        <translation>رسالة تغيرت خلال ‎2 s من بداية الإرسال: يُستبدل سطر الرسالة المتروكة، كما في JTDX.</translation>
     </message>
     <message>
         <source>Writes the country prefix before the country name on the decoded lines (IT9 Sicily).</source>
@@ -36727,7 +36727,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
         <source>PC clock offset measured with NTP: %1 s.</source>
-        <translation>إزاحة ساعة الحاسوب المقيسة بـ NTP: %1 s.</translation>
+        <translation>إزاحة ساعة الحاسوب المقيسة بـ NTP: ‎%1 s.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmStationCheckLogic.hpp" line="1"/>
@@ -37062,7 +37062,7 @@ File › Settings › Frequencies (click here to open it).</source>
     </message>
     <message>
         <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
-        <translation>☰ › فك الترميز › استعادة الانحراف (من 144 MHz)</translation>
+        <translation>☰ › فك الترميز › استعادة الانحراف (من ‎144 MHz)</translation>
     </message>
     <message>
         <source>FT8/FT4 late phase</source>
@@ -37302,7 +37302,7 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
     </message>
     <message>
         <source>FT8 only, final decode, only when the level changes by 2 dB or more</source>
-        <translation>FT8 فقط، فك الترميز النهائي، عندما يتغير المستوى بـ 2 dB أو أكثر فقط</translation>
+        <translation>FT8 فقط، فك الترميز النهائي، عندما يتغير المستوى بـ ‎2 dB أو أكثر فقط</translation>
     </message>
     <message>
         <source>ZAP carriers (MSK144)</source>
@@ -37522,7 +37522,7 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
     </message>
     <message>
         <source>always: when the PC is late it removes candidates, sensitivity and cycles, and decodes up to 3000 Hz</source>
-        <translation>دائمًا: عندما يتأخر الحاسوب يزيل المرشحين والحساسية والدورات ويفك حتى 3000 Hz</translation>
+        <translation>دائمًا: عندما يتأخر الحاسوب يزيل المرشحين والحساسية والدورات ويفك حتى ‎3000 Hz</translation>
     </message>
     <message>
         <source>On</source>
@@ -37574,7 +37574,7 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
     </message>
     <message>
         <source>Drift recovery (from 144 MHz)</source>
-        <translation>استعادة الانجراف (من 144 MHz)</translation>
+        <translation>استعادة الانجراف (من ‎144 MHz)</translation>
     </message>
     <message>
         <source>☰ › Decoding › Drift recovery</source>
@@ -37582,7 +37582,7 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
     </message>
     <message>
         <source>FT8 from 144 MHz up, only in the periods when the DX is not decoded</source>
-        <translation>FT8 من 144 MHz فأعلى، فقط في الفترات التي لا يُفك فيها DX</translation>
+        <translation>FT8 من ‎144 MHz فأعلى، فقط في الفترات التي لا يُفك فيها DX</translation>
     </message>
     <message>
         <source>Recognize SuperFox in normal FT8</source>
@@ -37594,7 +37594,7 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
     </message>
     <message>
         <source>one more SuperFox decode every 30 s</source>
-        <translation>فك ترميز SuperFox إضافي كل 30 s</translation>
+        <translation>فك ترميز SuperFox إضافي كل ‎30 s</translation>
     </message>
     <message>
         <source>Already off by default on PCs with fewer than 4 threads.</source>
@@ -37938,7 +37938,7 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
     </message>
     <message>
         <source>every 30 s, only from 144 MHz up and not on QO-100</source>
-        <translation>كل 30 s، من 144 MHz فأعلى فقط وليس على QO-100</translation>
+        <translation>كل ‎30 s، من ‎144 MHz فأعلى فقط وليس على QO-100</translation>
     </message>
     <message>
         <source>Update CALL3.TXT and LoTW every day</source>
@@ -38086,7 +38086,7 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
     </message>
     <message>
         <source>a look at the processes every 10 s</source>
-        <translation>نظرة على العمليات كل 10 s</translation>
+        <translation>نظرة على العمليات كل ‎10 s</translation>
     </message>
     <message>
         <source>Recommended on an old PC: an antivirus or a browser no longer makes the decodes late.</source>
@@ -38150,12 +38150,12 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
     <message>
         <location filename="../widgets/NbmExtrasPage.cpp" line="44"/>
         <source>Adjust Vol RX automatically (level meter near 30 dB)</source>
-        <translation>ضبط Vol RX تلقائيًا (مقياس المستوى قرب 30 dB)</translation>
+        <translation>ضبط Vol RX تلقائيًا (مقياس المستوى قرب ‎30 dB)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmExtrasPage.cpp" line="46"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only while receiving: at most one 3 dB step of the Vol RX slider every two periods, when the average level stays outside 24-36 dB. Periods with transmission are ignored. Not with the TCI AGC option.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;أثناء الاستقبال فقط: خطوة واحدة على الأكثر بمقدار 3 dB لمنزلق Vol RX كل فترتين، عندما يبقى المستوى المتوسط خارج 24-36 dB. تُتجاهل فترات الإرسال. ليس مع خيار TCI AGC.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;أثناء الاستقبال فقط: خطوة واحدة على الأكثر بمقدار ‎3 dB لمنزلق Vol RX كل فترتين، عندما يبقى المستوى المتوسط خارج 24-36 dB. تُتجاهل فترات الإرسال. ليس مع خيار TCI AGC.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/NbmExtrasPage.cpp" line="50"/>
@@ -38185,7 +38185,7 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
     <message>
         <location filename="../widgets/NbmExtrasPage.cpp" line="70"/>
         <source>Start it from Tools › Calibrate ALC with Tune: it transmits a carrier (Tune) for at most 25 s and moves Vol TX. It needs a radio that reports the ALC via CAT.</source>
-        <translation>ابدأها من الأدوات › معايرة ALC بـ «ضبط»: ترسل حاملًا (ضبط) لمدة 25 s كحد أقصى وتحرك Vol TX. تتطلب راديو يبلغ ALC عبر CAT.</translation>
+        <translation>ابدأها من الأدوات › معايرة ALC بـ «ضبط»: ترسل حاملًا (ضبط) لمدة ‎25 s كحد أقصى وتحرك Vol TX. تتطلب راديو يبلغ ALC عبر CAT.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmExtrasPage.cpp" line="79"/>
@@ -38548,7 +38548,7 @@ QRG عشوائي = %QRG   الرقم التسلسلي = %N
     <message>
         <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
         <source>%QRG: the 3 kHz digits where you listen (e.g. 370 for 144.370). Empty: the kHz digits of the current frequency.</source>
-        <translation>%QRG: أرقام الـ 3 kHz حيث تستمع (مثل 370 لـ 144.370). فارغ: أرقام kHz للتردد الحالي.</translation>
+        <translation>%QRG: أرقام الـ ‎3 kHz حيث تستمع (مثل 370 لـ 144.370). فارغ: أرقام kHz للتردد الحالي.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmMsMacrosDialog.cpp" line="1"/>
@@ -38708,7 +38708,7 @@ QRG عشوائي = %QRG   الرقم التسلسلي = %N
     </message>
     <message>
         <source>The format a program receives until it asks for another one. Most TCI programs choose their own; 48000 Hz, 32-bit float, stereo is the one of ExpertSDR.</source>
-        <translation>التنسيق الذي يتلقاه البرنامج حتى يطلب آخر. معظم برامج TCI تختار تنسيقها؛ 48000 Hz، عشري 32 bit، ستيريو هو تنسيق ExpertSDR.</translation>
+        <translation>التنسيق الذي يتلقاه البرنامج حتى يطلب آخر. معظم برامج TCI تختار تنسيقها؛ ‎48000 Hz، عشري 32 bit، ستيريو هو تنسيق ExpertSDR.</translation>
     </message>
     <message>
         <source>Port %1 is not between %2 and %3.</source>
@@ -38819,11 +38819,11 @@ QRG عشوائي = %QRG   الرقم التسلسلي = %N
     </message>
     <message>
         <source>MAP65 and QMAP receive 43 kHz below and above</source>
-        <translation>يتلقى MAP65 وQMAP 43 kHz أسفل وأعلى</translation>
+        <translation>يتلقى MAP65 وQMAP ‎43 kHz أسفل وأعلى</translation>
     </message>
     <message>
         <source>Frequency on the air minus frequency of the receiver: 116 for a 144 to 28 MHz transverter. 0 = no transverter</source>
-        <translation>التردد على الهواء ناقص تردد المستقبل: 116 لمحوّل من 144 إلى 28 MHz. 0 = دون محوّل</translation>
+        <translation>التردد على الهواء ناقص تردد المستقبل: 116 لمحوّل من 144 إلى ‎28 MHz. 0 = دون محوّل</translation>
     </message>
     <message>
         <source>Transverter oscillator (0 = none)</source>
@@ -38847,7 +38847,7 @@ QRG عشوائي = %QRG   الرقم التسلسلي = %N
     </message>
     <message>
         <source>Sends 96 kHz of I/Q around the centre to MAP65 and QMAP while one of them is open, also with this window closed. It turns on by itself when you open them from here</source>
-        <translation>يرسل 96 kHz من I/Q حول المركز إلى MAP65 وQMAP ما دام أحدهما مفتوحًا، حتى مع إغلاق هذه النافذة. يُشغَّل تلقائيًا عند فتحهما من هنا</translation>
+        <translation>يرسل ‎96 kHz من I/Q حول المركز إلى MAP65 وQMAP ما دام أحدهما مفتوحًا، حتى مع إغلاق هذه النافذة. يُشغَّل تلقائيًا عند فتحهما من هنا</translation>
     </message>
     <message>
         <source>Fixed level, to measure the noise of Sun and Moon</source>
@@ -38899,7 +38899,7 @@ QRG عشوائي = %QRG   الرقم التسلسلي = %N
     </message>
     <message>
         <source>On that computer: input from the network, port %1, 96000 Hz</source>
-        <translation>على ذلك الحاسوب: الإدخال من الشبكة، المنفذ %1، 96000 Hz</translation>
+        <translation>على ذلك الحاسوب: الإدخال من الشبكة، المنفذ %1، ‎96000 Hz</translation>
     </message>
     <message>
         <source>It is open</source>
@@ -38951,7 +38951,7 @@ QRG عشوائي = %QRG   الرقم التسلسلي = %N
     </message>
     <message>
         <source>, noise %1 dB</source>
-        <translation>، الضوضاء %1 dB</translation>
+        <translation>، الضوضاء ‎%1 dB</translation>
     </message>
     <message>
         <source>, %1 packets/s</source>
@@ -38999,7 +38999,7 @@ QRG عشوائي = %QRG   الرقم التسلسلي = %N
     </message>
     <message>
         <source>Out of band: the radio is on %1. Tune it to %2, at most %3 kHz away.</source>
-        <translation>خارج النطاق: الراديو على %1. اضبطه على %2، بفارق %3 kHz على الأكثر.</translation>
+        <translation>خارج النطاق: الراديو على %1. اضبطه على %2، بفارق ‎%3 kHz على الأكثر.</translation>
     </message>
     <message>
         <source>Out of band: the receiver is on %1 and does not reach %2. Either the main reception or the HF wide listening is using it, or the transverter oscillator is missing.</source>
@@ -39063,11 +39063,11 @@ QRG عشوائي = %QRG   الرقم التسلسلي = %N
     </message>
     <message>
         <source>Keep the Main of the radio within %1 kHz of %2.</source>
-        <translation>أبقِ Main الراديو ضمن %1 kHz من %2.</translation>
+        <translation>أبقِ Main الراديو ضمن ‎%1 kHz من %2.</translation>
     </message>
     <message>
         <source>The centre is the one of the radio: tune it (DDS) within %1 kHz of %2.</source>
-        <translation>المركز هو مركز الراديو: اضبطه (DDS) ضمن %1 kHz من %2.</translation>
+        <translation>المركز هو مركز الراديو: اضبطه (DDS) ضمن ‎%1 kHz من %2.</translation>
     </message>
     <message>
         <source>Start rtl_tcp first. Without an address: this computer, port 1234.</source>
@@ -39236,7 +39236,7 @@ QRG عشوائي = %QRG   الرقم التسلسلي = %N
     <message>
         <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="215"/>
         <source>Last download: %1 UTC — %2 DXCC worked, %3 confirmed</source>
-        <translation>آخر تنزيل: %1 UTC — %2 DXCC معمول معها، %3 مؤكدة</translation>
+        <translation>آخر تنزيل: ‎%1 UTC — %2 DXCC معمول معها، %3 مؤكدة</translation>
     </message>
     <message>
         <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="218"/>
@@ -39494,7 +39494,7 @@ QRG عشوائي = %QRG   الرقم التسلسلي = %N
     </message>
     <message>
         <source>NBMODES has not responded for %1 s.</source>
-        <translation>لم يستجب NBMODES منذ %1 s.</translation>
+        <translation>لم يستجب NBMODES منذ ‎%1 s.</translation>
     </message>
     <message>
         <source>I prepared the support package in:
@@ -39709,7 +39709,7 @@ Switch the radio to receive by hand (or turn it off) now.</source>
     </message>
     <message>
         <source>Locator %1: sunrise %2 UTC, sunset %3 UTC. Now: %4.</source>
-        <translation>المربع %1: الشروق %2 UTC، الغروب %3 UTC. الآن: %4.</translation>
+        <translation>المربع %1: الشروق ‎%2 UTC، الغروب ‎%3 UTC. الآن: %4.</translation>
     </message>
     <message>
         <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
@@ -40027,19 +40027,19 @@ Switch the radio to receive by hand (or turn it off) now.</source>
     </message>
     <message>
         <source>TX signal reaches %1 Hz: above ~%2 Hz the radio&apos;s SSB filter cuts the upper tones, lower Tx Hz</source>
-        <translation>إشارة TX تبلغ %1 Hz: فوق ~%2 Hz يقص مرشح SSB للراديو النغمات العليا، اخفض Tx Hz</translation>
+        <translation>إشارة TX تبلغ ‎%1 Hz: فوق ‎~%2 Hz يقص مرشح SSB للراديو النغمات العليا، اخفض Tx Hz</translation>
     </message>
     <message>
         <source>Max Drift 0 with 15 s above 5 GHz: aircraft scatter Doppler needs Max Drift 50</source>
-        <translation>Max Drift 0 مع 15 s فوق 5 GHz: يحتاج Doppler الـ aircraft scatter إلى Max Drift 50</translation>
+        <translation>Max Drift 0 مع ‎15 s فوق 5 GHz: يحتاج Doppler الـ aircraft scatter إلى Max Drift 50</translation>
     </message>
     <message>
         <source>15 s periods are not recommended on EME: use 60 s</source>
-        <translation>لا يُنصح بفترات 15 s على EME: استخدم 60 s</translation>
+        <translation>لا يُنصح بفترات ‎15 s على EME: استخدم ‎60 s</translation>
     </message>
     <message>
         <source>F Tol %1 Hz is wide for this PC: decoding takes longer, 100-200 Hz is usually enough</source>
-        <translation>F Tol %1 Hz عريض لهذا الحاسوب: يستغرق فك الترميز وقتًا أطول، 100-200 Hz يكفي عادة</translation>
+        <translation>F Tol ‎%1 Hz عريض لهذا الحاسوب: يستغرق فك الترميز وقتًا أطول، 100-200 Hz يكفي عادة</translation>
     </message>
 </context>
 <context>
@@ -40201,7 +40201,7 @@ Switch the radio to receive by hand (or turn it off) now.</source>
     <message>
         <location filename="../widgets/NbmDecodeHistory.cpp" line="222"/>
         <source> — best signal %1 dB</source>
-        <translation> — أفضل إشارة %1 dB</translation>
+        <translation> — أفضل إشارة ‎%1 dB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecodeHistory.cpp" line="224"/>
@@ -40632,7 +40632,7 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     </message>
     <message>
         <source>Waiting for the next exchange (every 30 s while Aircraft scatter is on).</source>
-        <translation>بانتظار التبادل التالي (كل 30 s ما دام Aircraft scatter مشغّلًا).</translation>
+        <translation>بانتظار التبادل التالي (كل ‎30 s ما دام Aircraft scatter مشغّلًا).</translation>
     </message>
     <message>
         <source>(empty answer)</source>
@@ -40752,7 +40752,7 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     </message>
     <message>
         <source>Aircraft scatter works from 144 MHz up: no exchange on this band.</source>
-        <translation>يعمل Aircraft scatter من 144 MHz فأعلى: لا تبادل على هذا النطاق.</translation>
+        <translation>يعمل Aircraft scatter من ‎144 MHz فأعلى: لا تبادل على هذا النطاق.</translation>
     </message>
     <message>
         <source>Aircraft scatter is paused on QO-100: no exchange.</source>
@@ -40768,11 +40768,11 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     </message>
     <message>
         <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
-        <translation>تبادل كل 30 s. الترتيب: airplanes.live، ثم VHF e Superiori، ثم OpenSky.</translation>
+        <translation>تبادل كل ‎30 s. الترتيب: airplanes.live، ثم VHF e Superiori، ثم OpenSky.</translation>
     </message>
     <message>
         <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
-        <translation>تبادل كل 30 s. الترتيب: airplanes.live، ثم OpenSky.</translation>
+        <translation>تبادل كل ‎30 s. الترتيب: airplanes.live، ثم OpenSky.</translation>
     </message>
 </context>
 <context>

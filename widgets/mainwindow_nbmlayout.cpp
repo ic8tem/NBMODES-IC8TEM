@@ -3527,6 +3527,8 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       {
         detach (w);
         w->setParent (more);
+        // voce 764: fuori dalla riga del nominativo «Ignora» chiede il suo posto (vedi updateMainWindowControlSizes)
+        if (w == ui->ignoreButton) w->setSizePolicy (QSizePolicy::Preferred, w->sizePolicy ().verticalPolicy ());
         row2->addWidget (w);
         if (w == ui->genStdMsgsPushButton)
           {
@@ -4402,6 +4404,9 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
       key->setStyleSheet ("color: gray");
       value->setWordWrap (true);
       value->setFont (small);
+      // IC8TEM-Claude (24/12, voce 764): Rete e Audio (testo ricco) iniziano con una sigla e in arabo, ebraico e urdu
+      // finivano a sinistra, lontano dalla loro etichetta
+      if (QGuiApplication::layoutDirection () == Qt::RightToLeft) value->setAlignment (Qt::AlignRight | Qt::AlignAbsolute | Qt::AlignVCenter);
       g->addWidget (key, row, 0, Qt::AlignLeft | Qt::AlignTop);
       g->addWidget (value, row, 1, Qt::AlignTop);
       ++row;
