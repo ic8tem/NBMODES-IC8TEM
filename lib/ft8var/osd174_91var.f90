@@ -110,7 +110,7 @@ enddo
 ! Do gaussian elimination to create a generator matrix with the most reliable
 ! received bits in positions 1:K in order of decreasing reliability (more or less). 
 do id=1,K ! diagonal element indices 
-  do icol=id,K+20  ! The 20 is ad hoc - beware
+  do icol=id,N  ! IC8TEM-Claude (24/12, voce 744): fino in fondo, non piu' K+20; vedi osd174_91var_fast
     iflag=0
     if( genmrb(id,icol) .eq. 1 ) then
       iflag=1
