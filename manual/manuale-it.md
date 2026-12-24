@@ -423,6 +423,14 @@ Vedi «Registro e LoTW» nel capitolo **Impostazioni**.
 - **Pulsante «Pulisci DX» in tutte le viste** (voce 655, CE3SX): c'era solo nella vista JTDX. Sta accanto a nominativo e
   locatore del DX e svuota nominativo, locatore e rapporti; dove manca il posto diventa «× DX» o «×», col nome nel fumetto.
   **F4** e il clic destro su **Nominativo DX** fanno lo stesso. Se stai trasmettendo, il messaggio in aria finisce.
+- **Più comandi nelle viste compatta, 1024 e JTDX** (voce 741, IC8TEM), senza passare dalla vista normale:
+  - **Vista JTDX**: **Ignora** accanto a **Stop**; **Vol RX** e **AGC** in verticale accanto a **Vol TX**; in MSK144 **F Tol**,
+    **T/R** e **Sh** a destra di azimut e distanza, e **RX: entrambi / 1° / 2°** sotto i pulsanti; **◀▶** (TX nel buco libero)
+    accanto a ▲ ▼. In basso, un clic sul **nome del modo** apre l'elenco dei modi e un clic su **WD:6m** cambia i minuti del
+    watchdog (spento si legge **WD:spento**). Il tasto destro su **AutoTX** sceglie a chi rispondere dopo il tuo CQ.
+  - **Viste compatta e 1024**, nel riquadro **Comandi**: **◀▶** accanto a **Tx ← Rx**, **Sh** nella riga di Tx CQ (MSK144),
+    **Ricerca** e **Aggiungi** accanto a **Stop** e **Ignora**; nella 1024 anche **Vol RX**.
+  - In tutte le viste il **tasto destro sul pulsante della Caccia** (nella JTDX **Ricercati**) apre le sue opzioni.
 - **Linee e ora della cascata, a scelta** (voce 657, CE3SX): le linee verde (RX) e rossa (TX) possono correre lungo tutta la
   cascata, come prima, oppure stare **solo in alto**; l'ora può andare **a destra**. Si sceglie nella finestra **Spettro** col
   pulsante **Linee e ora** e, da ogni vista, in **☰ › Vista › Linee e ora del waterfall**.

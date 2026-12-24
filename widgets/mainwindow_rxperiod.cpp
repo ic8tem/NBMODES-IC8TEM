@@ -139,7 +139,8 @@ void MainWindow::nbmSyncRxPeriodCombos ()
       if (!cb) continue;
       // IC8TEM-Claude (22/12, voce 562): nella fascia della vista 1024 scritte corte. Al 125% in MSK144 mancavano 31 px e «TX
       // 2nd/even» e questa si tagliavano; le scritte intere restano nelle altre viste, la spiegazione nel suggerimento
-      bool const shortText = nbm1024On () && cb->property ("nbmRxPeriodInBar").toBool ();
+      bool const shortText = (nbm1024On () && cb->property ("nbmRxPeriodInBar").toBool ())
+        || cb->property ("nbmRxPeriodNarrow").toBool ();   // voce 741: colonna dei pulsanti della JTDX
       if (cb->property ("nbmRxPeriodShort").toBool () != shortText)
         {
           cb->setProperty ("nbmRxPeriodShort", shortText);

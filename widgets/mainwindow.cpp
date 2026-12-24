@@ -19162,6 +19162,13 @@ void MainWindow::update_watchdog_label ()
         watchdog_label.setStyleSheet ("QLabel{color: #000000; background-color: #ffff00}");
       if (m_config.watchdog() - m_idleMinutes > 1) watchdog_label.setStyleSheet ("");
     }
+  else if (nbmJtdxViewOn () && m_mode != "WSPR" && m_mode != "FST4W")
+    {
+      // IC8TEM-Claude (24/12, voce 741): nella vista JTDX i minuti si cambiano da questa scritta: spento resta, per riaccenderlo
+      watchdog_label.setText (QStringLiteral (" WD:%1 ").arg (tr ("off")));
+      watchdog_label.setStyleSheet ({});
+      watchdog_label.setVisible (true);
+    }
   else
     {
       watchdog_label.setText (QString {});
