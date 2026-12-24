@@ -2804,8 +2804,8 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <translation>ואז להמתין ל-DX ולקרוא שוב כשיפוענח</translation>
     </message>
     <message>
-        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
-        <translation>מסומן: כאשר ה-DX לא פוענח במשך התקופות שלמעלה, ה-Tx נעצר כרגיל ו-NBMODES ממתין אז ל-DX הזה (כמו לחיצה ימנית על «אפשר Tx», מסגרת כתומה): ברגע שיפוענח שוב, קוראים לו שוב למשך זמן ה-Tx watchdog לכל היותר, ואז NBMODES ממתין שוב, לכל היותר 3 פעמים. QSO שנרשם, «עצור Tx», לחיצה ימנית על «אפשר Tx», קריאה לתחנה אחרת או CQ מסיימים את ההמתנה. לא מסומן (ברירת מחדל): ה-Tx פשוט נעצר.</translation>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>מסומן: כאשר ה-DX לא פוענח במשך התקופות שלמעלה, ה-Tx נעצר כרגיל ו-NBMODES ממתין אז ל-DX הזה (כמו לחיצה ימנית על «אפשר Tx», מסגרת כתומה): ברגע שיפוענח שוב, קוראים לו שוב, עד שהוא חסר במשך אותו מספר תקופות או למשך זמן ה-Tx watchdog לכל היותר, ואז NBMODES ממתין שוב. אחרי 3 קריאות מלאות בלי QSO ההמתנה מסתיימת; קריאות שנקטעו כי ה-DX כבר לא פוענח אינן נספרות. QSO שנרשם, «עצור Tx», לחיצה ימנית על «אפשר Tx», קריאה לתחנה אחרת או CQ מסיימים את ההמתנה. לא מסומן (ברירת מחדל): ה-Tx פשוט נעצר.</translation>
     </message>
     <message>
         <source>Allow TX on the same frequency as the DX</source>
@@ -3401,6 +3401,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <location filename="../Configuration.cpp" line="1"/>
         <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
         <translation>בכניסה ל-MSK144, FSK441, JT6M, JTMS או ISCAT, NBMODES שולח לרדיו פקודה לכבות את ה-AGC (Hamlib: IC-7300, IC-9700, IC-7610 ומכשירים אחרים שמקבלים אותה). לא מסומן: מופיעה תזכורת במקום זאת, אלא אם סומן «אל תציג שוב». אותה בחירה כמו הכפתור «כבה AGC דרך CAT» בתזכורת זו.</translation>
+    </message>
+    <message>
+        <source>FT4: reply at once to late decodes too</source>
+        <translation>FT4: לענות מיד גם לפענוחים מאוחרים</translation>
+    </message>
+    <message>
+        <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
+        <translation>כאשר פענוח FT4 מגיע אחרי שתקופת ה-Tx שלך כבר התחילה. לא מסומן (ברירת מחדל): ה-Tx מתחיל עד 1.8 שנ&apos; מתחילת התקופה, ולאחר מכן ממתין לתקופת ה-Tx הבאה שלך, כעבור 15 שנ&apos;. מסומן: ה-Tx מתחיל עד כ-2.3 שנ&apos; (מעט פחות עם השהיית Tx ארוכה יותר). תחילת ההודעה חסרה: DX ששומע אותך היטב עדיין יכול לפענח אותה, חלש אולי לא. RR73 או 73 שנשלח כך חוזר במלואו בתקופת ה-Tx הבאה.</translation>
     </message>
 </context>
 <context>
@@ -22374,6 +22382,18 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>%1 in FT4: finish the QSO in progress first</source>
         <translation>%1 ב-FT4: סיים קודם את ה-QSO הנוכחי</translation>
     </message>
+    <message>
+        <source>FT4 sensitive engine: automatic</source>
+        <translation>מנוע FT4 רגיש: אוטומטי</translation>
+    </message>
+    <message>
+        <source>On by itself when FT4 decodes finish quickly on this PC, off as soon as one arrives late. Ticking or unticking the sensitive engine yourself turns this off.</source>
+        <translation>נדלק מעצמו כשפענוחי FT4 מסתיימים מהר במחשב הזה, וכבה ברגע שאחד מהם מאחר. אם תסמן את המנוע הרגיש או תבטל את סימונו בעצמך, אפשרות זו תיכבה.</translation>
+    </message>
+    <message>
+        <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
+        <translation>Wait &amp; Call כבוי: %1 נקרא במשך כל זמן ה-Tx watchdog</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36216,6 +36236,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
         <translation>ב-FT8, שורה מעל הפענוחים מציגה DX שחסר לך ונשמע ב-FT4 (DX cluster או SDR). לחיצה אחת מעבירה אליו.</translation>
+    </message>
+    <message>
+        <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
+        <translation>FT4: ‏NBMODES מפעיל בעצמו את המנוע הרגיש במחשבים מהירים ומכבה אותו כשהפענוחים מאחרים.</translation>
     </message>
 </context>
 <context>

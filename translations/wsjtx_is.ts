@@ -2804,8 +2804,8 @@ Aldrei meðan á sendingu stendur, eftir CAT-villu eða hrun, eða meðan NBMODE
         <translation>bíða svo eftir DX og kalla aftur þegar hún afkóðast</translation>
     </message>
     <message>
-        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
-        <translation>Hakað: þegar DX hefur ekki verið afkóðuð í tímabilin að ofan stöðvast Tx eins og venjulega og NBMODES bíður svo eftir þeirri DX (eins og hægrismellur á Leyfa TX, appelsínugulur rammi): um leið og hún afkóðast aftur er kallað á hana á ný í allt að tíma Tx vöktunar, svo bíður NBMODES aftur, í mesta lagi 3 sinnum. Skráð QSO, Stöðva TX, hægrismellur á Leyfa TX, kall á aðra stöð eða CQ enda biðina. Ekki hakað (sjálfgefið): Tx stöðvast bara.</translation>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>Hakað: þegar DX hefur ekki verið afkóðuð í tímabilin að ofan stöðvast Tx eins og venjulega og NBMODES bíður svo eftir þeirri DX (eins og hægrismellur á Leyfa TX, appelsínugulur rammi): um leið og hún afkóðast aftur er kallað á hana á ný, þar til hana vantar í jafnmörg tímabil eða í mesta lagi í tíma Tx vöktunar, svo bíður NBMODES aftur. Eftir 3 heil köll án QSO lýkur biðinni; köll sem rofnuðu því DX afkóðaðist ekki lengur teljast ekki með. Skráð QSO, Stöðva TX, hægrismellur á Leyfa TX, kall á aðra stöð eða CQ enda biðina. Ekki hakað (sjálfgefið): Tx stöðvast bara.</translation>
     </message>
     <message>
         <source>Allow TX on the same frequency as the DX</source>
@@ -3401,6 +3401,14 @@ Aldrei meðan á sendingu stendur, eftir CAT-villu eða hrun, eða meðan NBMODE
         <location filename="../Configuration.cpp" line="1"/>
         <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
         <translation>Þegar farið er í MSK144, FSK441, JT6M, JTMS eða ISCAT sendir NBMODES talstöðinni skipun um að slökkva á AGC (Hamlib: IC-7300, IC-9700, IC-7610 og aðrar talstöðvar sem samþykkja hana). Ekki hakað: áminning birtist í staðinn, nema „Ekki sýna aftur“ hafi verið hakað. Sami valkostur og hnappurinn „Slökkva á AGC um CAT“ í áminningunni.</translation>
+    </message>
+    <message>
+        <source>FT4: reply at once to late decodes too</source>
+        <translation>FT4: svara strax seinum afkóðunum líka</translation>
+    </message>
+    <message>
+        <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
+        <translation>Þegar FT4 afkóðun berst eftir að Tx tímabilið þitt er hafið. Ekki hakað (sjálfgefið): Tx byrjar allt að 1,8 s inn í tímabilið, síðar bíður það næsta Tx tímabils þíns, 15 s síðar. Hakað: Tx byrjar allt að um 2,3 s inn í tímabilið (aðeins minna með lengri Tx töf). Upphaf skeytisins vantar: DX sem heyrir vel í þér getur samt afkóðað það, veik kannski ekki. RR73 eða 73 sent svona er endurtekið í heild í næsta Tx tímabili.</translation>
     </message>
 </context>
 <context>
@@ -22374,6 +22382,18 @@ Kallmerki, SNR í dB, fjarlægð eða land, mínútur síðan. ⧉ opnar allan l
         <source>%1 in FT4: finish the QSO in progress first</source>
         <translation>%1 á FT4: ljúktu fyrst yfirstandandi QSO</translation>
     </message>
+    <message>
+        <source>FT4 sensitive engine: automatic</source>
+        <translation>Næm FT4 vél: sjálfvirk</translation>
+    </message>
+    <message>
+        <source>On by itself when FT4 decodes finish quickly on this PC, off as soon as one arrives late. Ticking or unticking the sensitive engine yourself turns this off.</source>
+        <translation>Kveikir á sér sjálf þegar FT4 afkóðun lýkur fljótt á þessari tölvu og slekkur um leið og ein berst seint. Ef þú hakar sjálf(ur) við næmu vélina eða afhakar hana slokknar á þessu.</translation>
+    </message>
+    <message>
+        <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
+        <translation>Slökkt á Wait &amp; Call: kallað var á %1 allan tíma Tx vöktunar</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36216,6 +36236,10 @@ Skrá › Stillingar › Tíðnir (smelltu hér til að opna það).</translatio
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
         <translation>Á FT8 sýnir lína ofan við afkóðanir DX sem þig vantar og heyrðist á FT4 (DX cluster eða SDR). Einn smellur fer þangað.</translation>
+    </message>
+    <message>
+        <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
+        <translation>FT4: NBMODES kveikir sjálft á næmu vélinni á hröðum tölvum og slekkur þegar afkóðanir berast seint.</translation>
     </message>
 </context>
 <context>

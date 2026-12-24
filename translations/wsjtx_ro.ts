@@ -2805,8 +2805,8 @@ Niciodată în timpul unei transmisii, după o eroare CAT sau un crash, sau cât
         <translation>apoi așteaptă DX-ul și cheamă din nou când e decodat</translation>
     </message>
     <message>
-        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
-        <translation>Bifat: când DX-ul nu a fost decodat în perioadele de mai sus, Tx se oprește ca de obicei și NBMODES așteaptă apoi acel DX (ca un clic dreapta pe Activează Tx, chenar portocaliu): imediat ce e decodat din nou, este chemat iar cel mult cât durează watchdog-ul Tx, apoi NBMODES așteaptă din nou, de cel mult 3 ori. Un QSO înregistrat, Oprește Tx, un clic dreapta pe Activează Tx, chemarea altei stații sau CQ încheie așteptarea. Nebifat (implicit): Tx doar se oprește.</translation>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>Bifat: când DX-ul nu a fost decodat în perioadele de mai sus, Tx se oprește ca de obicei și NBMODES așteaptă apoi acel DX (ca un clic dreapta pe Activează Tx, chenar portocaliu): imediat ce e decodat din nou, este chemat iar, până lipsește tot atâtea perioade sau cel mult cât durează watchdog-ul Tx, apoi NBMODES așteaptă din nou. După 3 chemări întregi fără QSO așteptarea se încheie; cele întrerupte pentru că DX-ul nu mai era decodat nu se numără. Un QSO înregistrat, Oprește Tx, un clic dreapta pe Activează Tx, chemarea altei stații sau CQ încheie așteptarea. Nebifat (implicit): Tx doar se oprește.</translation>
     </message>
     <message>
         <source>Allow TX on the same frequency as the DX</source>
@@ -3402,6 +3402,14 @@ Niciodată în timpul unei transmisii, după o eroare CAT sau un crash, sau cât
         <location filename="../Configuration.cpp" line="1"/>
         <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
         <translation>La trecerea în MSK144, FSK441, JT6M, JTMS sau ISCAT, NBMODES trimite radioului comanda de oprire a AGC (Hamlib: IC-7300, IC-9700, IC-7610 și alte radiouri care o acceptă). Nebifat: apare în schimb un memento, dacă nu s-a bifat «Nu mai arăta». Aceeași opțiune ca butonul «Oprește AGC prin CAT» din acel memento.</translation>
+    </message>
+    <message>
+        <source>FT4: reply at once to late decodes too</source>
+        <translation>FT4: răspunde imediat și la decodările târzii</translation>
+    </message>
+    <message>
+        <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
+        <translation>Când o decodare FT4 sosește după ce perioada ta de Tx a început. Nebifat (implicit): Tx pornește până la 1,8 s în perioadă, mai târziu așteaptă următoarea ta perioadă de Tx, peste 15 s. Bifat: Tx pornește până la circa 2,3 s (puțin mai puțin cu o întârziere Tx mai mare). Lipsește începutul mesajului: un DX care te aude bine îl poate decoda totuși, unul slab poate nu. Un RR73 sau 73 trimis așa se repetă întreg în următoarea perioadă de Tx.</translation>
     </message>
 </context>
 <context>
@@ -22377,6 +22385,18 @@ Indicativ, SNR în dB, distanță sau țară, acum câte minute. ⧉ deschide li
         <source>%1 in FT4: finish the QSO in progress first</source>
         <translation>%1 în FT4: termină întâi QSO-ul în curs</translation>
     </message>
+    <message>
+        <source>FT4 sensitive engine: automatic</source>
+        <translation>Motor sensibil FT4: automat</translation>
+    </message>
+    <message>
+        <source>On by itself when FT4 decodes finish quickly on this PC, off as soon as one arrives late. Ticking or unticking the sensitive engine yourself turns this off.</source>
+        <translation>Pornește singur când decodările FT4 se termină repede pe acest PC și se oprește imediat ce una întârzie. Dacă bifezi sau debifezi tu motorul sensibil, această opțiune se oprește.</translation>
+    </message>
+    <message>
+        <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
+        <translation>Așteaptă și cheamă oprit: %1 chemat pe toată durata watchdog-ului Tx</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36222,6 +36242,10 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
         <translation>În FT8, un rând deasupra decodărilor arată un DX dorit auzit în FT4 (DX cluster sau SDR). Un clic te duce acolo.</translation>
+    </message>
+    <message>
+        <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
+        <translation>FT4: NBMODES pornește singur motorul sensibil pe PC-urile rapide și îl oprește când decodările întârzie.</translation>
     </message>
 </context>
 <context>

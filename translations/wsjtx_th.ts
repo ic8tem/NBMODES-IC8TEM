@@ -2803,8 +2803,8 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <translation>แล้วรอ DX และเรียกอีกครั้งเมื่อถอดรหัสได้</translation>
     </message>
     <message>
-        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
-        <translation>ติ๊ก: เมื่อไม่ได้ถอดรหัส DX ตามจำนวนคาบข้างต้น Tx หยุดตามปกติ แล้ว NBMODES รอ DX นั้น (เหมือนคลิกขวาที่ «เปิดใช้ TX», กรอบสีส้ม): ทันทีที่ถอดรหัสได้อีก จะเรียกซ้ำได้นานตามเวลา Tx watchdog แล้ว NBMODES รออีก สูงสุด 3 ครั้ง การบันทึก QSO, หยุด TX, คลิกขวาที่ «เปิดใช้ TX», การเรียกสถานีอื่นหรือ CQ จะจบการรอ ไม่ติ๊ก (ค่าเริ่มต้น): Tx หยุดเฉย ๆ</translation>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>ติ๊ก: เมื่อไม่ได้ถอดรหัส DX ตามจำนวนคาบข้างต้น Tx หยุดตามปกติ แล้ว NBMODES รอ DX นั้น (เหมือนคลิกขวาที่ «เปิดใช้ TX», กรอบสีส้ม): ทันทีที่ถอดรหัสได้อีก จะเรียกซ้ำ จนกว่าจะถอดรหัสไม่ได้นานเท่าจำนวนคาบเดิม หรือนานสุดตามเวลา Tx watchdog แล้ว NBMODES รออีก หลังเรียกครบเต็มเวลา 3 ครั้งโดยไม่มี QSO การรอจะจบ การเรียกที่ถูกตัดเพราะถอดรหัส DX ไม่ได้แล้วไม่นับ การบันทึก QSO, หยุด TX, คลิกขวาที่ «เปิดใช้ TX», การเรียกสถานีอื่นหรือ CQ จะจบการรอ ไม่ติ๊ก (ค่าเริ่มต้น): Tx หยุดเฉย ๆ</translation>
     </message>
     <message>
         <source>Allow TX on the same frequency as the DX</source>
@@ -3400,6 +3400,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <location filename="../Configuration.cpp" line="1"/>
         <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
         <translation>เมื่อเข้า MSK144, FSK441, JT6M, JTMS หรือ ISCAT NBMODES ส่งคำสั่งปิด AGC ไปวิทยุ (Hamlib: IC-7300, IC-9700, IC-7610 และวิทยุอื่นที่รับ) ไม่ติ๊ก: แสดงข้อความเตือนแทน เว้นแต่ติ๊ก «ไม่ต้องแสดงอีก» ตัวเลือกเดียวกับปุ่ม «ปิด AGC ผ่าน CAT» ของข้อความนั้น</translation>
+    </message>
+    <message>
+        <source>FT4: reply at once to late decodes too</source>
+        <translation>FT4: ตอบการถอดรหัสที่มาช้าทันทีด้วย</translation>
+    </message>
+    <message>
+        <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
+        <translation>เมื่อการถอดรหัส FT4 มาถึงหลังคาบ Tx ของคุณเริ่มแล้ว ไม่ติ๊ก (ค่าเริ่มต้น): Tx เริ่มได้ถึง 1.8 วินาทีของคาบ ช้ากว่านั้นจะรอคาบ Tx ถัดไปของคุณ อีก 15 วินาที ติ๊ก: Tx เริ่มได้ถึงราว 2.3 วินาที (น้อยลงเล็กน้อยถ้าหน่วงเวลา Tx นานขึ้น) ต้นข้อความจะขาดไป: DX ที่รับคุณได้ดียังถอดรหัสได้ แต่ถ้าอ่อนอาจไม่ได้ RR73 หรือ 73 ที่ส่งแบบนี้จะส่งซ้ำทั้งข้อความในคาบ Tx ถัดไป</translation>
     </message>
 </context>
 <context>
@@ -22371,6 +22379,18 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>%1 in FT4: finish the QSO in progress first</source>
         <translation>%1 ใน FT4: จบ QSO ที่กำลังทำอยู่ก่อน</translation>
     </message>
+    <message>
+        <source>FT4 sensitive engine: automatic</source>
+        <translation>เอนจินความไวสูง FT4: อัตโนมัติ</translation>
+    </message>
+    <message>
+        <source>On by itself when FT4 decodes finish quickly on this PC, off as soon as one arrives late. Ticking or unticking the sensitive engine yourself turns this off.</source>
+        <translation>เปิดเองเมื่อการถอดรหัส FT4 บนพีซีนี้เสร็จเร็ว และปิดทันทีที่มีรายการใดมาช้า ถ้าคุณติ๊กหรือเอาติ๊กเอนจินความไวสูงออกเอง ตัวเลือกนี้จะปิด</translation>
+    </message>
+    <message>
+        <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
+        <translation>Wait &amp; Call ปิดแล้ว: เรียก %1 ครบเวลา Tx watchdog</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36210,6 +36230,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
         <translation>ขณะอยู่ใน FT8 แถวเหนือผลถอดรหัสจะแสดง DX ที่ต้องการซึ่งได้ยินใน FT4 (DX cluster หรือ SDR) คลิกเดียวไปที่นั่น</translation>
+    </message>
+    <message>
+        <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
+        <translation>FT4: NBMODES เปิดเอนจินความไวสูงเองบนพีซีที่เร็ว และปิดเมื่อการถอดรหัสมาช้า</translation>
     </message>
 </context>
 <context>

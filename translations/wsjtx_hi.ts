@@ -2804,8 +2804,8 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <translation>फिर DX की प्रतीक्षा करें और डिकोड होने पर दोबारा कॉल करें</translation>
     </message>
     <message>
-        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
-        <translation>चिह्नित: जब DX ऊपर दी गई अवधियों तक डिकोड न हो तो Tx हमेशा की तरह रुकता है और NBMODES उस DX की प्रतीक्षा करता है (Enable Tx पर राइट-क्लिक जैसा, नारंगी फ़्रेम): जैसे ही वह दोबारा डिकोड होता है, Tx watchdog समय तक उसे फिर कॉल किया जाता है, फिर NBMODES दोबारा प्रतीक्षा करता है, अधिकतम 3 बार। लॉग किया QSO, «Tx रोकें», Enable Tx पर राइट-क्लिक, किसी और स्टेशन को कॉल करना या CQ प्रतीक्षा समाप्त कर देता है। बिना चिह्न (डिफ़ॉल्ट): Tx बस रुक जाता है।</translation>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>चिह्नित: जब DX ऊपर दी गई अवधियों तक डिकोड न हो तो Tx हमेशा की तरह रुकता है और NBMODES उस DX की प्रतीक्षा करता है (Enable Tx पर राइट-क्लिक जैसा, नारंगी फ़्रेम): जैसे ही वह दोबारा डिकोड होता है, उसे फिर कॉल किया जाता है, जब तक वह उतनी ही अवधियों तक डिकोड होना बंद न हो या अधिकतम Tx watchdog समय तक, फिर NBMODES दोबारा प्रतीक्षा करता है। QSO के बिना 3 पूरी कॉल के बाद प्रतीक्षा समाप्त होती है; DX डिकोड न होने से बीच में रुकी कॉल नहीं गिनी जातीं। लॉग किया QSO, «Tx रोकें», Enable Tx पर राइट-क्लिक, किसी और स्टेशन को कॉल करना या CQ प्रतीक्षा समाप्त कर देता है। बिना चिह्न (डिफ़ॉल्ट): Tx बस रुक जाता है।</translation>
     </message>
     <message>
         <source>Allow TX on the same frequency as the DX</source>
@@ -3401,6 +3401,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <location filename="../Configuration.cpp" line="1"/>
         <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
         <translation>MSK144, FSK441, JT6M, JTMS या ISCAT में आने पर NBMODES रेडियो को AGC बंद करने का कमांड भेजता है (Hamlib: IC-7300, IC-9700, IC-7610 और अन्य रेडियो जो स्वीकार करें)। बिना चिह्न: इसके बजाय अनुस्मारक दिखता है, जब तक «फिर न दिखाएँ» चिह्नित न हो। उस अनुस्मारक के «CAT से AGC बंद करें» बटन जैसा ही विकल्प।</translation>
+    </message>
+    <message>
+        <source>FT4: reply at once to late decodes too</source>
+        <translation>FT4: देर से आए डिकोड का भी तुरंत उत्तर दें</translation>
+    </message>
+    <message>
+        <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
+        <translation>जब FT4 डिकोड आपकी Tx अवधि शुरू होने के बाद आए। बिना चिह्न (डिफ़ॉल्ट): Tx अवधि के 1.8 s तक शुरू होता है, उसके बाद 15 s बाद की आपकी अगली Tx अवधि की प्रतीक्षा करता है। चिह्नित: Tx लगभग 2.3 s तक शुरू होता है (लंबे Tx विलंब पर थोड़ा कम)। संदेश की शुरुआत छूट जाती है: आपको अच्छी तरह सुनने वाला DX उसे फिर भी डिकोड कर सकता है, कमज़ोर शायद नहीं। इस तरह भेजा RR73 या 73 अगली Tx अवधि में पूरा दोहराया जाता है।</translation>
     </message>
 </context>
 <context>
@@ -22374,6 +22382,18 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>%1 in FT4: finish the QSO in progress first</source>
         <translation>%1 FT4 में: पहले चालू QSO पूरा करें</translation>
     </message>
+    <message>
+        <source>FT4 sensitive engine: automatic</source>
+        <translation>FT4 संवेदनशील इंजन: स्वचालित</translation>
+    </message>
+    <message>
+        <source>On by itself when FT4 decodes finish quickly on this PC, off as soon as one arrives late. Ticking or unticking the sensitive engine yourself turns this off.</source>
+        <translation>इस PC पर FT4 डिकोड जल्दी पूरे हों तो अपने आप चालू होता है, कोई एक भी देर से आए तो बंद। संवेदनशील इंजन को आप स्वयं चिह्नित या अचिह्नित करें तो यह बंद हो जाता है।</translation>
+    </message>
+    <message>
+        <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
+        <translation>Wait &amp; Call बंद: %1 को पूरे Tx watchdog समय तक कॉल किया गया</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36216,6 +36236,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
         <translation>FT8 में, डिकोड के ऊपर एक पंक्ति FT4 में सुना गया ज़रूरी DX दिखाती है (DX cluster या SDR)। एक क्लिक से वहाँ जाएँ।</translation>
+    </message>
+    <message>
+        <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
+        <translation>FT4: NBMODES तेज़ PC पर संवेदनशील इंजन अपने आप चालू करता है और डिकोड देर से आने पर बंद करता है।</translation>
     </message>
 </context>
 <context>

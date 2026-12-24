@@ -2803,8 +2803,8 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <translation>그런 다음 DX를 기다렸다가 디코딩되면 다시 호출</translation>
     </message>
     <message>
-        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
-        <translation>체크: DX가 위의 주기 동안 디코딩되지 않으면 평소처럼 Tx가 멈추고 NBMODES는 그 DX를 기다립니다(Enable Tx를 오른쪽 클릭한 것과 같음, 주황색 테두리): 다시 디코딩되는 즉시 Tx 워치독 시간까지 다시 호출한 뒤 다시 기다리며, 최대 3회입니다. 기록된 QSO, Halt Tx, Enable Tx 오른쪽 클릭, 다른 국 호출 또는 CQ를 하면 대기가 끝납니다. 체크 안 함(기본값): Tx만 멈춥니다.</translation>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>체크: DX가 위의 주기 동안 디코딩되지 않으면 평소처럼 Tx가 멈추고 NBMODES는 그 DX를 기다립니다(Enable Tx를 오른쪽 클릭한 것과 같음, 주황색 테두리): 다시 디코딩되는 즉시 다시 호출하며, 같은 주기 수만큼 디코딩되지 않거나 최대 Tx 워치독 시간이 될 때까지 계속한 뒤 다시 기다립니다. QSO 없이 끝까지 3회 호출하면 대기가 끝납니다. DX가 더 이상 디코딩되지 않아 중단된 호출은 세지 않습니다. 기록된 QSO, Halt Tx, Enable Tx 오른쪽 클릭, 다른 국 호출 또는 CQ를 하면 대기가 끝납니다. 체크 안 함(기본값): Tx만 멈춥니다.</translation>
     </message>
     <message>
         <source>Allow TX on the same frequency as the DX</source>
@@ -3400,6 +3400,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <location filename="../Configuration.cpp" line="1"/>
         <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
         <translation>MSK144, FSK441, JT6M, JTMS 또는 ISCAT에 들어가면 NBMODES가 무전기에 AGC 끄기 명령을 보냅니다(Hamlib: IC-7300, IC-9700, IC-7610 및 이를 받는 기타 무전기). 체크 해제: «다시 표시하지 않음»을 체크하지 않았다면 대신 알림이 나타납니다. 그 알림의 «CAT으로 AGC 끄기» 버튼과 같은 선택입니다.</translation>
+    </message>
+    <message>
+        <source>FT4: reply at once to late decodes too</source>
+        <translation>FT4: 늦은 디코딩에도 즉시 응답</translation>
+    </message>
+    <message>
+        <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
+        <translation>FT4 디코딩이 내 Tx 주기가 시작된 뒤에 도착한 경우. 체크 안 함(기본값): 주기 시작 후 1.8초까지는 Tx를 시작하고, 더 늦으면 15초 뒤의 다음 Tx 주기를 기다립니다. 체크: 약 2.3초까지 Tx를 시작합니다(Tx 지연이 길면 조금 짧아짐). 메시지 앞부분이 빠집니다: 나를 잘 듣는 DX는 디코딩할 수 있지만 약하면 못 할 수 있습니다. 이렇게 보낸 RR73이나 73은 다음 Tx 주기에 전체를 다시 보냅니다.</translation>
     </message>
 </context>
 <context>
@@ -22371,6 +22379,18 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>%1 in FT4: finish the QSO in progress first</source>
         <translation>%1 FT4: 진행 중인 QSO를 먼저 마치세요</translation>
     </message>
+    <message>
+        <source>FT4 sensitive engine: automatic</source>
+        <translation>FT4 고감도 엔진: 자동</translation>
+    </message>
+    <message>
+        <source>On by itself when FT4 decodes finish quickly on this PC, off as soon as one arrives late. Ticking or unticking the sensitive engine yourself turns this off.</source>
+        <translation>이 PC에서 FT4 디코딩이 빨리 끝나면 저절로 켜지고, 하나라도 늦으면 꺼집니다. 고감도 엔진을 직접 체크하거나 해제하면 이 기능은 꺼집니다.</translation>
+    </message>
+    <message>
+        <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
+        <translation>Wait &amp; Call 꺼짐: Tx 워치독 시간 내내 %1 호출함</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36210,6 +36230,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
         <translation>FT8에서 디코드 위의 줄에 FT4로 들린 필요한 DX를 표시합니다 (DX cluster 또는 SDR). 한 번 클릭으로 이동합니다.</translation>
+    </message>
+    <message>
+        <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
+        <translation>FT4: 빠른 PC에서는 NBMODES가 고감도 엔진을 스스로 켜고, 디코딩이 늦으면 끕니다.</translation>
     </message>
 </context>
 <context>

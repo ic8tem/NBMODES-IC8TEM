@@ -2820,8 +2820,8 @@ Nekad raidīšanas laikā, pēc CAT kļūdas vai avārijas, vai kamēr NBMODES k
         <translation>tad gaidīt DX un izsaukt atkal, kad tas dekodēts</translation>
     </message>
     <message>
-        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
-        <translation>Atzīmēts: ja DX nav dekodēts iepriekš norādītos periodus, Tx apstājas kā parasti, un NBMODES tad gaida šo DX (kā labais klikšķis uz Iespējot Tx, oranžs rāmis): tiklīdz tas atkal dekodēts, to atkal izsauc līdz Tx sarga laikam, tad NBMODES atkal gaida, ne vairāk kā 3 reizes. Ierakstīts QSO, Apturēt Tx, labais klikšķis uz Iespējot Tx, citas stacijas izsaukšana vai CQ beidz gaidīšanu. Nav atzīmēts (noklusējums): Tx vienkārši apstājas.</translation>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>Atzīmēts: ja DX nav dekodēts iepriekš norādītos periodus, Tx apstājas kā parasti, un NBMODES tad gaida šo DX (kā labais klikšķis uz Iespējot Tx, oranžs rāmis): tiklīdz tas atkal dekodēts, to atkal izsauc, līdz tā nav tikpat daudz periodu vai ilgākais Tx sarga laiku, tad NBMODES atkal gaida. Pēc 3 pilniem izsaukumiem bez QSO gaidīšana beidzas; izsaukumi, kas pārtrūka, jo DX vairs netika dekodēts, netiek skaitīti. Ierakstīts QSO, Apturēt Tx, labais klikšķis uz Iespējot Tx, citas stacijas izsaukšana vai CQ beidz gaidīšanu. Nav atzīmēts (noklusējums): Tx vienkārši apstājas.</translation>
     </message>
     <message>
         <source>Allow TX on the same frequency as the DX</source>
@@ -3375,6 +3375,14 @@ Nekad raidīšanas laikā, pēc CAT kļūdas vai avārijas, vai kamēr NBMODES k
     <message>
         <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
         <translation>Pārejot uz MSK144, FSK441, JT6M, JTMS vai ISCAT, NBMODES nosūta radio komandu izslēgt AGC (Hamlib: IC-7300, IC-9700, IC-7610 un citi radio, kas to pieņem). Neatzīmēts: tā vietā parādās atgādinājums, ja nav atzīmēts «Vairs nerādīt». Tā pati izvēle kā šī atgādinājuma pogai.</translation>
+    </message>
+    <message>
+        <source>FT4: reply at once to late decodes too</source>
+        <translation>FT4: uzreiz atbildēt arī uz vēliem dekodējumiem</translation>
+    </message>
+    <message>
+        <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
+        <translation>Ja FT4 dekodējums pienāk pēc jūsu Tx perioda sākuma. Nav atzīmēts (noklusējums): Tx sākas līdz 1,8 s no perioda sākuma, vēlāk gaida jūsu nākamo Tx periodu, pēc 15 s. Atzīmēts: Tx sākas līdz apmēram 2,3 s (nedaudz mazāk ar garāku Tx aizkavi). Trūkst ziņojuma sākuma: DX, kas jūs labi dzird, to tomēr var dekodēt, vājš varbūt ne. Šādi nosūtīts RR73 vai 73 nākamajā Tx periodā tiek atkārtots pilnībā.</translation>
     </message>
 </context>
 <context>
@@ -22379,6 +22387,18 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
         <source>%1 in FT4: finish the QSO in progress first</source>
         <translation>%1 FT4: vispirms pabeidziet notiekošo QSO</translation>
     </message>
+    <message>
+        <source>FT4 sensitive engine: automatic</source>
+        <translation>Jutīgais FT4 dzinējs: automātiski</translation>
+    </message>
+    <message>
+        <source>On by itself when FT4 decodes finish quickly on this PC, off as soon as one arrives late. Ticking or unticking the sensitive engine yourself turns this off.</source>
+        <translation>Ieslēdzas pats, ja FT4 dekodēšana šajā datorā beidzas ātri, un izslēdzas, tiklīdz kāda nokavējas. Ja pats atzīmējat vai noņemat jutīgo dzinēju, šī iespēja izslēdzas.</translation>
+    </message>
+    <message>
+        <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
+        <translation>Wait &amp; Call izslēgts: %1 izsaukts visu Tx sarga laiku</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39231,6 +39251,10 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
         <translation>FT8 režīmā rinda virs dekodējumiem rāda vajadzīgu DX, kas dzirdēts FT4 (DX cluster vai SDR). Viens klikšķis aizved turp.</translation>
+    </message>
+    <message>
+        <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
+        <translation>FT4: ātros datoros NBMODES pats ieslēdz jutīgo dzinēju un izslēdz to, kad dekodējumi kavējas.</translation>
     </message>
 </context>
 <context>
