@@ -125,6 +125,7 @@ namespace nbm
         {"nbmActMenuRow", QT_TRANSLATE_NOOP ("NbmMenuTips", "Puts File, View, Decode and the others also next to ☰ Menu, when the window is wide enough for all of them."), nullptr, false, false},   // voce 568
         {"nbmActModeBandRows", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows or hides the Mode and Band rows; hidden, the blue bar has the Mode and Band lists."), nullptr, false, false},
         {"nbmActSmallMore", QT_TRANSLATE_NOOP ("NbmMenuTips", "Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before."), nullptr, false, false},   // voce 740
+        {"nbmActTightLines", QT_TRANSLATE_NOOP ("NbmMenuTips", "Less space between one decode and the next: more lines in every view."), nullptr, false, false},   // voce 740
         {"nbmActTxCallsMe", QT_TRANSLATE_NOOP ("NbmMenuTips", "Shows under the TX box the stations that are calling you."), nullptr, false, false},
         {"nbmMenuAppearance", QT_TRANSLATE_NOOP ("NbmMenuTips", "Themes, colours and waterfall drawing. Decoding does not change."), nullptr, false, false},
         {"nbmMenuTheme", QT_TRANSLATE_NOOP ("NbmMenuTips", "Colours of the whole program. Changes at once, without restart."), nullptr, true, false},

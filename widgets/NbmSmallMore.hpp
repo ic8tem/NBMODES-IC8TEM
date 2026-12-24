@@ -39,6 +39,15 @@ namespace nbm
       return n > 6 ? 6 : n;
     }
 
+    // idea D: «Righe piu' fitte» (ogni schermo, spenta di serie): 7/8 dell'altezza di sempre, mai sotto 14 px e mai piu' alta
+    inline char const * tightKey () {return "NBM/Layout/TightLines";}
+
+    inline int tightLine (int lineSpacing)
+    {
+      int const h = (lineSpacing * 7 + 4) / 8;
+      return h >= 14 ? h : lineSpacing < 14 ? lineSpacing : 14;
+    }
+
     // idea A: righe Modo e Banda. In automatico sullo schermo piccolo sempre nascoste (tendine nella barra blu)
     inline bool rowsShown (headerfit::rows::Choice c, int windowWidth, bool smallMore)
     {

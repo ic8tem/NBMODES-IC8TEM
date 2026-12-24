@@ -46,6 +46,16 @@ private slots:
     QCOMPARE (extraRows (60, 14.), 4);
     QCOMPARE (extraRows (400, 14.), 6);
   }
+
+  // idea D: righe piu' fitte
+  void tightLine ()
+  {
+    using nbm::smallmore::tightLine;
+    QCOMPARE (tightLine (16), 14);
+    QCOMPARE (tightLine (24), 21);
+    QCOMPARE (tightLine (14), 14);   // gia' fitta: uguale
+    QCOMPARE (tightLine (12), 12);   // mai piu' alta di prima
+  }
 };
 
 QTEST_APPLESS_MAIN (TestNbmSmallMore)

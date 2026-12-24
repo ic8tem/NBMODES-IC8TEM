@@ -135,6 +135,10 @@ public:
   // fissa prima di creare la finestra, vale per i pannelli creati dopo
   static void setNbmMaxLines (int lines) {s_nbmMaxLines = lines;}
   static int nbmMaxLines () {return s_nbmMaxLines;}
+  // IC8TEM-Claude (24/12, voce 740, idea D): righe piu' fitte in tutti i pannelli (14 px invece di 16 col carattere di serie).
+  // Dopo un cambio nbmLineHeights rifa' le righe gia' scritte
+  static void setNbmTightLines (bool on) {s_nbmTightLines = on;}
+  void nbmLineHeights ();
   // IC8TEM-Claude (22/12, voce 650, Luca IZ5MMT, Maurizio IU1MJS e Carmelo IT9RWB; IC8TEM: «le decodifiche a video restano»):
   // il cambio di profilo completo ricrea la finestra; il documento delle righe (testo, colori, segni) passa intero a quella nuova.
   // nbmTakeLines: al massimo maxLines righe, le piu' nuove; nullptr = pannello vuoto; il documento diventa di chi chiama.
@@ -248,6 +252,7 @@ private:
   // IC8TEM-Claude (7/12, stile JTDX): carattere di controllo della prossima riga e riga compattata
   int m_nbmMarkerAt {-1};
   static inline int s_nbmMaxLines {5000};   // voce 481 A14
+  static inline bool s_nbmTightLines {false};   // voce 740
   static constexpr int nbmMarkerColumn {42};   // IC8TEM-Claude (8/12): pallino delle righe stile JTDX dopo 42 caratteri
   QColor m_nbmMarkerBg;
   int m_nbmCompact {0};

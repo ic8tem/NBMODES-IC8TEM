@@ -1693,7 +1693,8 @@ namespace
   // con la barra orizzontale (le decodifiche non vanno a capo). Serve quando l'operatore sceglie dal menu
   // la banda a tutta altezza e la riga intera col suo carattere grande non entra. Mai sotto il minimo
   // vero del pannello (testata).
-  int nbmBandPaneMinWidth (DisplayText * browser, QWidget * pane, bool relaxed = false)
+  // slack (24/12, voce 740): pixel che il pannello stretto puo' togliere alla testata, mai alla riga
+  int nbmBandPaneMinWidth (DisplayText * browser, QWidget * pane, bool relaxed = false, int slack = 0)
   {
     QFontMetrics const fm {browser->contentFont ()};
     int const sb = browser->verticalScrollBar () ? browser->verticalScrollBar ()->sizeHint ().width ()
@@ -1701,7 +1702,7 @@ namespace
     int const line = fm.horizontalAdvance (relaxed ? QStringLiteral ("000000 -20  0.2 1500 ~  CQ")
                                                    : QStringLiteral ("000000 -20  0.2 1500 ~  CQ IK0ABC JN61  "))
         + sb + 2 * browser->frameWidth () + 2 * int (browser->document ()->documentMargin ()) + 8;
-    return std::max (line, pane ? pane->minimumSizeHint ().width () : 0);
+    return std::max (line, pane ? pane->minimumSizeHint ().width () - slack : 0);
   }
 
   // IC8TEM-Claude (13/12, IC8TEM: «memorizza che non ci siamo», schermata della vista normale a 1803x925 con Courier New
@@ -13440,7 +13441,8 @@ void MainWindow::nbmFitMainArrangement ()
     }
   int const handle = sp->handleWidth ();
   int const bandMin = nbmBandPaneMinWidth (ui->decodedTextBrowser, sp->widget (0));
-  int const bandNarrowMin = std::min (bandMin, nbmBandPaneMinWidth (ui->decodedTextBrowser, sp->widget (0), true));
+  int const bandNarrowMin = std::min (bandMin, nbmBandPaneMinWidth (ui->decodedTextBrowser, sp->widget (0), true,
+                                                                       nbmSmallMore () ? 4 : 0));   // voce 740: in greco a 1024 mancava 1 px
   // IC8TEM-Claude (13/12, IC8TEM: «memorizza che non ci siamo»): con pallino e paese (vedi nbmBandPaneColsWidth)
   int const bandGood = std::max (bandMin, nbmBandPaneColsWidth (ui->decodedTextBrowser, nbmBandColsGood));
   int const bandWide = std::max (bandGood, nbmBandPaneColsWidth (ui->decodedTextBrowser, nbmBandColsMax));
@@ -13738,7 +13740,9 @@ void MainWindow::nbmFitMainArrangement ()
       // vince la scheda piu' bassa che entra (Tx1-Tx6 in griglia 2x3, volumi accanto ai pulsanti grandi se c'e' posto):
       // l'altezza avanzata va alle decodifiche. A pari altezza resta l'ordine di prima
       if (mk.mshvView) std::stable_sort (v.begin (), v.end (), lowerFirst);
-      else if (lowCard) std::stable_sort (v.begin (), v.end (), lowerNoGrid);   // voce 523
+      // voce 740: sullo schermo piccolo anche nella vista normale: in ucraino a 1024 l'altezza liberata dalle righe
+      // Modo e Banda andava alla scheda piu' alta e le decodifiche scendevano da 11 a 7 righe
+      else if (lowCard || nbmSmallMore ()) std::stable_sort (v.begin (), v.end (), lowerNoGrid);   // voce 523
       for (int i : v) order.push_back ({i, false});
     }
   auto okE = [&] (Entry const& e, int m) {
@@ -14730,7 +14734,7 @@ void MainWindow::nbmSetMainArrangement (bool right, bool column)
       box->setVisible (!hidden);   // il cambio di genitore lo nasconde
       mk.qsoRight = right;
       if (auto * band = sp->widget (0))
-        band->setMinimumWidth (right ? nbmBandPaneMinWidth (ui->decodedTextBrowser, band, mk.bandNarrow) : 0);
+        band->setMinimumWidth (right ? nbmBandPaneMinWidth (ui->decodedTextBrowser, band, mk.bandNarrow, nbmSmallMore () ? 4 : 0) : 0);
       auto const after = right ? mk.sizesRight : mk.sizesLeft;
       if (after.size () == 2 && after[0] > 0 && after[1] > 0)
         sp->setSizes (after);

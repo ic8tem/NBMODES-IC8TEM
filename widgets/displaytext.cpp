@@ -1,5 +1,6 @@
 #include "NbmAddressedToMe.hpp"
 #include "displaytext.h"
+#include "NbmSmallMore.hpp"
 #include "NbmJtdxLine.hpp"
 #include "NbmJtdxHighlight.hpp"
 #include "NbmBandLineFit.hpp"
@@ -719,7 +720,9 @@ void DisplayText::nbmFitWholeLines ()
     {
       // altezza vera di una riga: da un paragrafo di una riga sola fra gli ultimi (se no quella del carattere)
       int lh = QFontMetrics {char_font_}.lineSpacing ();
-      if (auto * dl = document ()->documentLayout ())
+      // voce 740: con le righe fitte blockBoundingRect da' ancora l'altezza naturale della riga, non il passo vero
+      if (s_nbmTightLines) lh = nbm::smallmore::tightLine (lh);
+      else if (auto * dl = document ()->documentLayout ())
         {
           int n = 0;
           for (auto b = document ()->lastBlock (); b.isValid () && n < 8; b = b.previous (), ++n)
@@ -873,6 +876,34 @@ bool DisplayText::viewportEvent (QEvent * e)
   return QTextEdit::viewportEvent (e);
 }
 
+// IC8TEM-Claude (24/12, voce 740, idea D): altezza fissa della riga; lo spazio in meno e' quello fra una riga e l'altra
+static QTextBlockFormat nbmTightFormat (QFont const& font)
+{
+  QTextBlockFormat f;
+  f.setLineHeight (nbm::smallmore::tightLine (QFontMetrics {font}.lineSpacing ()), QTextBlockFormat::FixedHeight);
+  return f;
+}
+
+void DisplayText::nbmLineHeights ()
+{
+  bool const live = !stickyScrollEnabled () || following_live_activity_;
+  auto * const bar = verticalScrollBar ();
+  auto const anchor = cursorForPosition (QPoint {1, 1});
+  int const offset = cursorRect (anchor).top ();
+  QTextCursor cursor {document ()};
+  cursor.select (QTextCursor::Document);
+  if (s_nbmTightLines) cursor.mergeBlockFormat (nbmTightFormat (char_font_));
+  else
+    {
+      QTextBlockFormat f;
+      f.setLineHeight (0, QTextBlockFormat::SingleHeight);
+      cursor.mergeBlockFormat (f);
+    }
+  nbmFitWholeLines ();
+  if (live) bar->setValue (decodesFromTop () ? bar->minimum () : bar->maximum ());
+  else bar->setValue (bar->value () + cursorRect (anchor).top () - offset);   // chi rilegge resta sulla stessa riga
+}
+
 void DisplayText::setContentFont(QFont const& font)
 {
   auto const preserve_view = stickyScrollEnabled () && !following_live_activity_;
@@ -893,6 +924,7 @@ void DisplayText::setContentFont(QFont const& font)
   QTextCharFormat char_format;
   char_format.setFont (char_font_);
   cursor.mergeCharFormat (char_format);
+  if (s_nbmTightLines) cursor.mergeBlockFormat (nbmTightFormat (char_font_));   // voce 740: l'altezza segue il carattere
   cursor.clearSelection ();
   cursor.movePosition (QTextCursor::End);
 
@@ -1185,6 +1217,7 @@ int DisplayText::nbmPutLines (QTextDocument * lines, QString const& separator)
   lines->setMaximumBlockCount (s_nbmMaxLines);
   // il profilo nuovo puo' avere un altro carattere; se e' lo stesso non si tocca (il grassetto delle righe resta)
   if (before.family () != char_font_.family () || before.pointSizeF () != char_font_.pointSizeF ()) setContentFont (char_font_);
+  else if (s_nbmTightLines) nbmLineHeights ();   // voce 740
   nbmReadableOn (lines->property ("nbmBase").value<QColor> ());
   following_live_activity_ = true;
   if (!separator.isEmpty ())
@@ -1272,6 +1305,7 @@ void DisplayText::insertText(QString const& text, QColor bg, QColor fg
   format.setFont (char_font_);
   format.clearBackground ();
   block_format.clearBackground ();
+  if (s_nbmTightLines) block_format.merge (nbmTightFormat (char_font_));   // voce 740
   // IC8TEM-Claude (8/12, IC8TEM: immagine di JTDX 2.2.160 rc9, «copia questo come impilaggio delle righe, dei
   // caratteri e dei colori»): nelle righe stile JTDX lo sfondo copre la riga solo fino al carattere di controllo;
   // carattere di controllo e paese restano sul fondo del pannello. Le altre righe colorano tutto il blocco.

@@ -6,6 +6,7 @@
 #include "Logger.hpp"
 #include "NbmSmallMore.hpp"
 #include "NbmTheme.hpp"
+#include "displaytext.h"
 #include <QAction>
 #include <QMenu>
 #include <QSettings>
@@ -30,5 +31,20 @@ void MainWindow::nbmSmallMoreSetup ()
       nbmSmallMoreApply ();
     });
   ui->menuView->addAction (act);
+
+  // idea D: su ogni schermo, spenta di serie
+  bool const tight = m_settings->value (QString::fromLatin1 (nbm::smallmore::tightKey ()), false).toBool ();
+  DisplayText::setNbmTightLines (tight);
+  auto * lines = new QAction {tr ("Closer lines"), this};
+  lines->setObjectName (QStringLiteral ("nbmActTightLines"));
+  lines->setCheckable (true);
+  lines->setChecked (tight);
+  connect (lines, &QAction::toggled, this, [this] (bool on) {
+      m_settings->setValue (QString::fromLatin1 (nbm::smallmore::tightKey ()), on);
+      LOG_INFO ("Righe piu' fitte nelle decodifiche: " << (on ? "accese" : "spente"));
+      DisplayText::setNbmTightLines (on);
+      for (auto * t : findChildren<DisplayText *> ()) t->nbmLineHeights ();
+    });
+  ui->menuView->addAction (lines);
   QTimer::singleShot (0, this, [this] {nbmLegendPlace ();});   // a finestra costruita
 }
