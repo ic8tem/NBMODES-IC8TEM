@@ -407,11 +407,10 @@ void MainWindow::nbmFt4Check (QString const& file)
         ui->dxCallEntry->setText (QStringLiteral ("K1ABC"));
         m_QSOProgress = ROGER_REPORT;
         m_auto = true;
-        press (Qt::LeftButton);
-        // subito dopo il clic: poi la prova senza TX spegne m_auto da sola
-        QTimer::singleShot (30, this, [=] {
-            check (QStringLiteral ("clic a meta' QSO: Abilita TX e modo come prima"), m_mode == "FT8" && m_auto, now ());
-          });
+        // il clic si chiama qui, senza passare dal mouse: fra il mouse e la sua risposta la prova senza TX a volte spegneva
+        // m_auto da sola, il QSO non risultava in corso e la prova falliva a caso (voce 766)
+        nbmFt4Click ();
+        check (QStringLiteral ("clic a meta' QSO: Abilita TX e modo come prima"), m_mode == "FT8" && m_auto, now ());
       }
          << [=] {
         check (QStringLiteral ("clic a meta' QSO: resta tutto fermo"), m_mode == "FT8" && dial () == *start && m_hisCall == "K1ABC" && shown (), now ());
