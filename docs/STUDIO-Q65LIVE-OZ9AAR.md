@@ -17,6 +17,10 @@ Pagine consultate il 24/12/2026.
   lista ha messaggi doppi che si bloccano a vicenda, e il 120F parte con larghezze da segnale stretto (idea 2, letti nel codice).
 - Vuole Windows 10 o 11, .NET 8, almeno 4 core e 8 GB [1]: sui PC vecchi dei nostri utenti non gira.
 
+> **Aggiunta del 24/12 (sessione generale), idea 2 provata.** I messaggi doppi della lista Q65 non si bloccano a vicenda:
+> `q65_decode_fullaplist` tiene il primo a pari punteggio (`llh>maxllh`) e la riga esce. Il limite del 120F invece era vero ed è
+> corretto con la voce 777: partire solo dalle larghezze di C, D ed E perdeva i segnali stretti, quindi si sommano.
+
 ## 1. Scheda
 
 | Voce | Dato | Fonte |
