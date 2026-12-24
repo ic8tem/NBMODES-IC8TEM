@@ -22394,6 +22394,30 @@ Kallesignal, SNR i dB, avstand eller land, minutter siden. ⧉ åpner hele liste
         <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
         <translation>Wait &amp; Call av: %1 kalt i hele Tx-vakthundens tid</translation>
     </message>
+    <message>
+        <source>After a QSO go back to CQ by itself (Q65)</source>
+        <translation>Gå selv tilbake til CQ etter en QSO (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, if you were calling CQ, after the QSO Enable Tx comes back on with CQ. Transmits. Halt Tx stops it and the Tx watchdog keeps counting</source>
+        <translation>I Q65: hvis du kalte CQ, slås Aktiver Tx på igjen med CQ etter QSO-en. Programmet sender av seg selv. Stopp Tx stopper det, og Tx-vakthunden teller videre</translation>
+    </message>
+    <message>
+        <source>Clear the DX call and Tx1-Tx5 after the QSO (Q65)</source>
+        <translation>Tøm DX-kallesignal og Tx1-Tx5 etter QSO (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, once the QSO is in the log and closed with 73, the call, the locator and Tx1-Tx5 are cleared by themselves</source>
+        <translation>I Q65: når QSO-en er i loggen og avsluttet med 73, tømmes kallesignal, lokator og Tx1-Tx5 av seg selv</translation>
+    </message>
+    <message>
+        <source>%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself</source>
+        <translation>%1 kaller deg: dobbeltklikk for å svare, eller velg «%2», så svarer NBMODES selv</translation>
+    </message>
+    <message>
+        <source>More decodes on the small screen</source>
+        <translation>Flere dekodinger på den lille skjermen</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36241,6 +36265,10 @@ Fil › Innstillinger › Frekvenser (klikk her for å åpne det).</translation>
         <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
         <translation>FT4: NBMODES slår selv på den følsomme motoren på raske PC-er, og av når dekodinger kommer sent.</translation>
     </message>
+    <message>
+        <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
+        <translation>Færre knapperader, lavere fossefall og bredere lister. Dine egne valg beholdes; fjern krysset for å gå tilbake til det forrige oppsettet.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -38266,6 +38294,10 @@ Endringen lagres når du trykker OK i Innstillinger; Avbryt lar alt være som de
         <location filename="../widgets/NbmExtrasPage.cpp" line="177"/>
         <source>none</source>
         <translation>ingen</translation>
+    </message>
+    <message>
+        <source>Automatic (hidden on this small screen)</source>
+        <translation>Automatisk (skjult på denne lille skjermen)</translation>
     </message>
 </context>
 <context>

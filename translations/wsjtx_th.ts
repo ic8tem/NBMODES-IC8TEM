@@ -22391,6 +22391,30 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
         <translation>Wait &amp; Call ปิดแล้ว: เรียก %1 ครบเวลา Tx watchdog</translation>
     </message>
+    <message>
+        <source>After a QSO go back to CQ by itself (Q65)</source>
+        <translation>หลัง QSO กลับไป CQ เอง (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, if you were calling CQ, after the QSO Enable Tx comes back on with CQ. Transmits. Halt Tx stops it and the Tx watchdog keeps counting</source>
+        <translation>ใน Q65 ถ้าคุณกำลังเรียก CQ อยู่ หลัง QSO «เปิดใช้ TX» จะเปิดอีกครั้งพร้อม CQ โปรแกรมส่งออกอากาศเอง «หยุด TX» จะหยุดได้ และ Watchdog ของ Tx ยังนับต่อ</translation>
+    </message>
+    <message>
+        <source>Clear the DX call and Tx1-Tx5 after the QSO (Q65)</source>
+        <translation>ล้างสัญญาณเรียกขาน DX และ Tx1-Tx5 หลัง QSO (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, once the QSO is in the log and closed with 73, the call, the locator and Tx1-Tx5 are cleared by themselves</source>
+        <translation>ใน Q65 เมื่อ QSO อยู่ใน log และปิดด้วย 73 แล้ว สัญญาณเรียกขาน locator และ Tx1-Tx5 จะล้างเอง</translation>
+    </message>
+    <message>
+        <source>%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself</source>
+        <translation>%1 กำลังเรียกคุณ: ดับเบิลคลิกเพื่อตอบ หรือเลือก «%2» ให้ NBMODES ตอบเอง</translation>
+    </message>
+    <message>
+        <source>More decodes on the small screen</source>
+        <translation>ถอดรหัสได้มากบรรทัดขึ้นบนจอเล็ก</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36235,6 +36259,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
         <translation>FT4: NBMODES เปิดเอนจินความไวสูงเองบนพีซีที่เร็ว และปิดเมื่อการถอดรหัสมาช้า</translation>
     </message>
+    <message>
+        <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
+        <translation>แถวปุ่มน้อยลง วอเตอร์ฟอลล์เตี้ยลง และรายการกว้างขึ้น ตัวเลือกของคุณยังอยู่ เอาติ๊กออกเพื่อกลับไปใช้การจัดวางเดิม</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -38260,6 +38288,10 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <location filename="../widgets/NbmExtrasPage.cpp" line="177"/>
         <source>none</source>
         <translation>ไม่มี</translation>
+    </message>
+    <message>
+        <source>Automatic (hidden on this small screen)</source>
+        <translation>อัตโนมัติ (ซ่อนบนจอเล็กนี้)</translation>
     </message>
 </context>
 <context>

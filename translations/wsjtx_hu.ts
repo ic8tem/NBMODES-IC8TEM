@@ -22718,6 +22718,30 @@ Amíg a fájl nincs meg, a dekódolás nem indul el.</translation>
         <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
         <translation>Wait &amp; Call kikapcsolva: %1 hívva a Tx watchdog teljes idejéig</translation>
     </message>
+    <message>
+        <source>After a QSO go back to CQ by itself (Q65)</source>
+        <translation>QSO után magától vissza CQ-ra (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, if you were calling CQ, after the QSO Enable Tx comes back on with CQ. Transmits. Halt Tx stops it and the Tx watchdog keeps counting</source>
+        <translation>Q65-ben, ha CQ-t hívtál, a QSO után a TX engedélyezése CQ-val újra bekapcsol. A program magától ad. A TX leállítása megállítja, a Tx watchdog tovább számol</translation>
+    </message>
+    <message>
+        <source>Clear the DX call and Tx1-Tx5 after the QSO (Q65)</source>
+        <translation>DX hívójel és Tx1-Tx5 törlése a QSO után (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, once the QSO is in the log and closed with 73, the call, the locator and Tx1-Tx5 are cleared by themselves</source>
+        <translation>Q65-ben, ha a QSO a naplóban van és 73-mal lezárult, a hívójel, a lokátor és a Tx1-Tx5 magától törlődik</translation>
+    </message>
+    <message>
+        <source>%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself</source>
+        <translation>%1 hív téged: válaszhoz kattints duplán, vagy válaszd ezt: «%2», és az NBMODES magától válaszol</translation>
+    </message>
+    <message>
+        <source>More decodes on the small screen</source>
+        <translation>Több dekódolás a kis képernyőn</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -37028,6 +37052,10 @@ Kapcsolja most kézzel vételre a rádiót (vagy kapcsolja ki).</translation>
         <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
         <translation>Alapból ki. A Fájl, Nézet, Dekódolás és a többi menü a ☰ Menü mellett is megjelenik a kék sávban, a normál és a JTDX nézetben. Ha nem fér el mind, csak a ☰ Menü marad.</translation>
     </message>
+    <message>
+        <source>Automatic (hidden on this small screen)</source>
+        <translation>Automatikus (rejtett ezen a kis képernyőn)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsSearch</name>
@@ -39695,6 +39723,10 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
     <message>
         <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
         <translation>FT4: az NBMODES gyors PC-n magától bekapcsolja az érzékeny motort, és kikapcsolja, ha a dekódolások késnek.</translation>
+    </message>
+    <message>
+        <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
+        <translation>Kevesebb gombsor, alacsonyabb vízesés és szélesebb listák. A saját választásaid megmaradnak; a korábbi elrendezéshez vedd ki a pipát.</translation>
     </message>
 </context>
 <context>

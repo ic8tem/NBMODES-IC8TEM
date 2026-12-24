@@ -22397,6 +22397,30 @@ Indicativ, SNR în dB, distanță sau țară, acum câte minute. ⧉ deschide li
         <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
         <translation>Așteaptă și cheamă oprit: %1 chemat pe toată durata watchdog-ului Tx</translation>
     </message>
+    <message>
+        <source>After a QSO go back to CQ by itself (Q65)</source>
+        <translation>După un QSO revine singur la CQ (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, if you were calling CQ, after the QSO Enable Tx comes back on with CQ. Transmits. Halt Tx stops it and the Tx watchdog keeps counting</source>
+        <translation>În Q65, dacă chemai CQ, după QSO Activează Tx pornește din nou cu CQ. Programul emite singur. Oprește Tx îl oprește, iar watchdog-ul Tx numără în continuare</translation>
+    </message>
+    <message>
+        <source>Clear the DX call and Tx1-Tx5 after the QSO (Q65)</source>
+        <translation>Șterge indicativul DX și Tx1-Tx5 după QSO (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, once the QSO is in the log and closed with 73, the call, the locator and Tx1-Tx5 are cleared by themselves</source>
+        <translation>În Q65, când QSO-ul este în log și încheiat cu 73, indicativul, locatorul și Tx1-Tx5 se șterg singure</translation>
+    </message>
+    <message>
+        <source>%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself</source>
+        <translation>%1 te cheamă: dublu clic pentru a răspunde, sau alege «%2» ca NBMODES să răspundă singur</translation>
+    </message>
+    <message>
+        <source>More decodes on the small screen</source>
+        <translation>Mai multe decodări pe ecranul mic</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36247,6 +36271,10 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
         <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
         <translation>FT4: NBMODES pornește singur motorul sensibil pe PC-urile rapide și îl oprește când decodările întârzie.</translation>
     </message>
+    <message>
+        <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
+        <translation>Mai puține rânduri de butoane, cascadă mai joasă și liste mai late. Alegerile tale rămân; debifează pentru a reveni la aranjamentul de dinainte.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -38272,6 +38300,10 @@ Schimbarea se salvează când apeși OK în Setări; Anulează lasă totul cum e
         <location filename="../widgets/NbmExtrasPage.cpp" line="177"/>
         <source>none</source>
         <translation>niciunul</translation>
+    </message>
+    <message>
+        <source>Automatic (hidden on this small screen)</source>
+        <translation>Automat (ascunse pe acest ecran mic)</translation>
     </message>
 </context>
 <context>

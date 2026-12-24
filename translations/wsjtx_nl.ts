@@ -22394,6 +22394,30 @@ Call, SNR in dB, afstand of land, minuten geleden. ⧉ opent de volledige lijst.
         <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
         <translation>Wait &amp; Call uit: %1 de hele TX-watchdogtijd aangeroepen</translation>
     </message>
+    <message>
+        <source>After a QSO go back to CQ by itself (Q65)</source>
+        <translation>Na een QSO vanzelf terug naar CQ (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, if you were calling CQ, after the QSO Enable Tx comes back on with CQ. Transmits. Halt Tx stops it and the Tx watchdog keeps counting</source>
+        <translation>In Q65: als je CQ riep, gaat TX inschakelen na de QSO weer aan met CQ. Het programma zendt vanzelf. TX stoppen stopt het en de Tx-watchdog telt door</translation>
+    </message>
+    <message>
+        <source>Clear the DX call and Tx1-Tx5 after the QSO (Q65)</source>
+        <translation>DX-roepnaam en Tx1-Tx5 wissen na de QSO (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, once the QSO is in the log and closed with 73, the call, the locator and Tx1-Tx5 are cleared by themselves</source>
+        <translation>In Q65: zodra de QSO in het log staat en met 73 is afgesloten, worden roepnaam, locator en Tx1-Tx5 vanzelf gewist</translation>
+    </message>
+    <message>
+        <source>%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself</source>
+        <translation>%1 roept je: dubbelklik om te antwoorden, of kies «%2» om NBMODES zelf te laten antwoorden</translation>
+    </message>
+    <message>
+        <source>More decodes on the small screen</source>
+        <translation>Meer decodes op het kleine scherm</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36241,6 +36265,10 @@ Bestand › Instellingen › Frequenties (klik hier om het te openen).</translat
         <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
         <translation>FT4: NBMODES zet de gevoelige engine op snelle pc&apos;s zelf aan, en uit als decodes te laat komen.</translation>
     </message>
+    <message>
+        <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
+        <translation>Minder knoppenrijen, lagere waterval en bredere lijsten. Je eigen keuzes blijven; vink uit om terug te gaan naar de vorige indeling.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -38266,6 +38294,10 @@ De wijziging wordt opgeslagen als je op OK drukt in de Instellingen; Annuleren l
         <location filename="../widgets/NbmExtrasPage.cpp" line="177"/>
         <source>none</source>
         <translation>geen</translation>
+    </message>
+    <message>
+        <source>Automatic (hidden on this small screen)</source>
+        <translation>Automatisch (verborgen op dit kleine scherm)</translation>
     </message>
 </context>
 <context>

@@ -24245,6 +24245,10 @@ Nominativo, SNR in dB, distanza o paese, minuti fa. ⧉ apre l&apos;elenco compl
         <source>%1 in FT4: finish the QSO in progress first</source>
         <translation>%1 in FT4: prima finisci il QSO in corso</translation>
     </message>
+    <message>
+        <source>More decodes on the small screen</source>
+        <translation>Più decodifiche sullo schermo piccolo</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -39340,6 +39344,10 @@ Metti subito la radio in ricezione a mano (o spegnila).</translation>
         <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
         <translation>Spenta di serie. File, Vista, Decodifica e le altre anche accanto a ☰ Menu nella barra blu, nelle viste normale e JTDX. Se non ci stanno tutte, resta solo ☰ Menu.</translation>
     </message>
+    <message>
+        <source>Automatic (hidden on this small screen)</source>
+        <translation>Automatico (nascoste su questo schermo piccolo)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsSearch</name>
@@ -42325,6 +42333,10 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
         <translation>In FT8 una riga sopra le decodifiche mostra un DX che ti interessa sentito in FT4 (DX cluster o SDR). Un clic e ci vai.</translation>
+    </message>
+    <message>
+        <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
+        <translation>Meno righe di pulsanti, spettro più basso ed elenchi più larghi. Le tue scelte restano; togli la spunta per tornare alla disposizione di prima.</translation>
     </message>
 </context>
 <context>

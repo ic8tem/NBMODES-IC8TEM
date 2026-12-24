@@ -22524,6 +22524,30 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
         <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
         <translation>Wait &amp; Call väljas: %1 kutsutud kogu Tx valvetaimeri aja</translation>
     </message>
+    <message>
+        <source>After a QSO go back to CQ by itself (Q65)</source>
+        <translation>Pärast QSO-t ise CQ-le tagasi (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, if you were calling CQ, after the QSO Enable Tx comes back on with CQ. Transmits. Halt Tx stops it and the Tx watchdog keeps counting</source>
+        <translation>Q65-s: kui kutsusid CQ-d, lülitub Luba Tx pärast QSO-t CQ-ga uuesti sisse. Programm saadab ise. Peata Tx lõpetab selle ja Tx valvetaimer loeb edasi</translation>
+    </message>
+    <message>
+        <source>Clear the DX call and Tx1-Tx5 after the QSO (Q65)</source>
+        <translation>Tühjenda DX-i kutsung ja Tx1-Tx5 pärast QSO-t (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, once the QSO is in the log and closed with 73, the call, the locator and Tx1-Tx5 are cleared by themselves</source>
+        <translation>Q65-s: kui QSO on logis ja 73-ga lõpetatud, tühjenevad kutsung, lokaator ja Tx1-Tx5 ise</translation>
+    </message>
+    <message>
+        <source>%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself</source>
+        <translation>%1 kutsub sind: vastamiseks topeltklõpsa või vali «%2», et NBMODES vastaks ise</translation>
+    </message>
+    <message>
+        <source>More decodes on the small screen</source>
+        <translation>Rohkem dekodeeringuid väikesel ekraanil</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36896,6 +36920,10 @@ Lülita raadio kohe käsitsi vastuvõtule (või lülita see välja).</translatio
         <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
         <translation>Vaikimisi väljas. Fail, Vaade, Dekodeeri ja teised ka ☰ Menüü kõrval sinisel ribal, tavavaates ja JTDX-vaates. Kui kõik ei mahu, jääb ainult ☰ Menüü.</translation>
     </message>
+    <message>
+        <source>Automatic (hidden on this small screen)</source>
+        <translation>Automaatne (sellel väikesel ekraanil peidetud)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsSearch</name>
@@ -39563,6 +39591,10 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
     <message>
         <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
         <translation>FT4: NBMODES lülitab kiirete arvutite puhul tundliku mootori ise sisse ja hiliste dekodeeringute korral välja.</translation>
+    </message>
+    <message>
+        <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
+        <translation>Vähem nupuridu, madalam juga ja laiemad loendid. Sinu enda valikud jäävad; eelmise paigutuse taastamiseks eemalda märge.</translation>
     </message>
 </context>
 <context>

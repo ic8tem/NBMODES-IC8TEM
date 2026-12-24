@@ -22394,6 +22394,30 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
         <translation>Wait &amp; Call כבוי: %1 נקרא במשך כל זמן ה-Tx watchdog</translation>
     </message>
+    <message>
+        <source>After a QSO go back to CQ by itself (Q65)</source>
+        <translation>לחזור לבד ל-CQ אחרי QSO ‏(Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, if you were calling CQ, after the QSO Enable Tx comes back on with CQ. Transmits. Halt Tx stops it and the Tx watchdog keeps counting</source>
+        <translation>ב-Q65, אם קראת CQ, אחרי ה-QSO «אפשר Tx» נדלק שוב עם CQ. התוכנה משדרת מעצמה. «עצור Tx» עוצר זאת וה-Watchdog Tx ממשיך לספור</translation>
+    </message>
+    <message>
+        <source>Clear the DX call and Tx1-Tx5 after the QSO (Q65)</source>
+        <translation>נקה את אות הקריאה של ה-DX ואת Tx1-Tx5 אחרי ה-QSO ‏(Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, once the QSO is in the log and closed with 73, the call, the locator and Tx1-Tx5 are cleared by themselves</source>
+        <translation>ב-Q65, כשה-QSO ביומן ונסגר ב-73, אות הקריאה, הלוקייטור ו-Tx1-Tx5 מתנקים מעצמם</translation>
+    </message>
+    <message>
+        <source>%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself</source>
+        <translation>%1 קורא לך: לחיצה כפולה כדי לענות, או בחר «%2» כדי ש-NBMODES יענה מעצמו</translation>
+    </message>
+    <message>
+        <source>More decodes on the small screen</source>
+        <translation>יותר פענוחים במסך הקטן</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36241,6 +36265,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
         <translation>FT4: ‏NBMODES מפעיל בעצמו את המנוע הרגיש במחשבים מהירים ומכבה אותו כשהפענוחים מאחרים.</translation>
     </message>
+    <message>
+        <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
+        <translation>פחות שורות כפתורים, מפל נמוך יותר ורשימות רחבות יותר. הבחירות שלך נשמרות; בטל את הסימון כדי לחזור לפריסה הקודמת.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -38266,6 +38294,10 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <location filename="../widgets/NbmExtrasPage.cpp" line="177"/>
         <source>none</source>
         <translation>אין</translation>
+    </message>
+    <message>
+        <source>Automatic (hidden on this small screen)</source>
+        <translation>אוטומטי (מוסתר במסך קטן זה)</translation>
     </message>
 </context>
 <context>

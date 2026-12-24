@@ -22397,6 +22397,30 @@ Značka, SNR v dB, vzdálenost nebo země, před kolika minutami. ⧉ otevře ce
         <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
         <translation>Wait &amp; Call vypnuto: %1 volán po celou dobu hlídače Tx</translation>
     </message>
+    <message>
+        <source>After a QSO go back to CQ by itself (Q65)</source>
+        <translation>Po QSO se samo vrátit k CQ (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, if you were calling CQ, after the QSO Enable Tx comes back on with CQ. Transmits. Halt Tx stops it and the Tx watchdog keeps counting</source>
+        <translation>V Q65, pokud jste volali CQ, se po QSO Povolit Tx znovu zapne s CQ. Vysílá samo. Zastavit Tx to ukončí a hlídač Tx počítá dál</translation>
+    </message>
+    <message>
+        <source>Clear the DX call and Tx1-Tx5 after the QSO (Q65)</source>
+        <translation>Po QSO vymazat značku DX a Tx1-Tx5 (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, once the QSO is in the log and closed with 73, the call, the locator and Tx1-Tx5 are cleared by themselves</source>
+        <translation>V Q65, jakmile je QSO v logu a ukončené 73, značka, lokátor a Tx1-Tx5 se samy vymažou</translation>
+    </message>
+    <message>
+        <source>%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself</source>
+        <translation>%1 vás volá: odpovězte dvojklikem, nebo zvolte «%2» a NBMODES odpoví sám</translation>
+    </message>
+    <message>
+        <source>More decodes on the small screen</source>
+        <translation>Více dekódování na malé obrazovce</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36247,6 +36271,10 @@ Soubor › Nastavení › Frekvence (kliknutím sem je otevřete).</translation>
         <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
         <translation>FT4: NBMODES na rychlých PC sám zapne citlivé jádro a vypne ho, když dekódování přicházejí pozdě.</translation>
     </message>
+    <message>
+        <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
+        <translation>Méně řad tlačítek, nižší vodopád a širší seznamy. Vaše volby zůstanou; zrušením zaškrtnutí se vrátí předchozí rozložení.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -38272,6 +38300,10 @@ Změna se uloží po stisku OK v Nastavení; Zrušit ponechá vše, jak bylo.</t
         <location filename="../widgets/NbmExtrasPage.cpp" line="177"/>
         <source>none</source>
         <translation>žádné</translation>
+    </message>
+    <message>
+        <source>Automatic (hidden on this small screen)</source>
+        <translation>Automaticky (skryté na této malé obrazovce)</translation>
     </message>
 </context>
 <context>

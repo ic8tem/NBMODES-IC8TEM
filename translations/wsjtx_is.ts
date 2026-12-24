@@ -22394,6 +22394,30 @@ Kallmerki, SNR í dB, fjarlægð eða land, mínútur síðan. ⧉ opnar allan l
         <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
         <translation>Slökkt á Wait &amp; Call: kallað var á %1 allan tíma Tx vöktunar</translation>
     </message>
+    <message>
+        <source>After a QSO go back to CQ by itself (Q65)</source>
+        <translation>Fara sjálfkrafa aftur í CQ eftir QSO (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, if you were calling CQ, after the QSO Enable Tx comes back on with CQ. Transmits. Halt Tx stops it and the Tx watchdog keeps counting</source>
+        <translation>Í Q65, ef þú varst að kalla CQ, kviknar aftur á Leyfa TX með CQ eftir QSO. Forritið sendir af sjálfu sér. Stöðva TX stöðvar það og Tx vöktun telur áfram</translation>
+    </message>
+    <message>
+        <source>Clear the DX call and Tx1-Tx5 after the QSO (Q65)</source>
+        <translation>Hreinsa DX kallmerki og Tx1-Tx5 eftir QSO (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, once the QSO is in the log and closed with 73, the call, the locator and Tx1-Tx5 are cleared by themselves</source>
+        <translation>Í Q65, þegar QSO er í loggnum og lokið með 73, hreinsast kallmerki, reitur og Tx1-Tx5 sjálfkrafa</translation>
+    </message>
+    <message>
+        <source>%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself</source>
+        <translation>%1 kallar á þig: tvísmelltu til að svara, eða veldu «%2» svo NBMODES svari sjálft</translation>
+    </message>
+    <message>
+        <source>More decodes on the small screen</source>
+        <translation>Fleiri afkóðanir á litla skjánum</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36241,6 +36265,10 @@ Skrá › Stillingar › Tíðnir (smelltu hér til að opna það).</translatio
         <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
         <translation>FT4: NBMODES kveikir sjálft á næmu vélinni á hröðum tölvum og slekkur þegar afkóðanir berast seint.</translation>
     </message>
+    <message>
+        <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
+        <translation>Færri hnapparaðir, lægri fossafall og breiðari listar. Þitt eigið val helst; afhakaðu til að fá fyrra útlit aftur.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -38266,6 +38294,10 @@ Breytingin er vistuð þegar þú ýtir á OK í Stillingum; Hætta við skilur 
         <location filename="../widgets/NbmExtrasPage.cpp" line="177"/>
         <source>none</source>
         <translation>engin</translation>
+    </message>
+    <message>
+        <source>Automatic (hidden on this small screen)</source>
+        <translation>Sjálfvirkt (falið á þessum litla skjá)</translation>
     </message>
 </context>
 <context>

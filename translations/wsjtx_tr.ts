@@ -22518,6 +22518,30 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
         <translation>Wait &amp; Call kapalı: %1 tüm TX bekçi süresi boyunca çağrıldı</translation>
     </message>
+    <message>
+        <source>After a QSO go back to CQ by itself (Q65)</source>
+        <translation>QSO&apos;dan sonra kendiliğinden CQ&apos;ya dön (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, if you were calling CQ, after the QSO Enable Tx comes back on with CQ. Transmits. Halt Tx stops it and the Tx watchdog keeps counting</source>
+        <translation>Q65&apos;te CQ çağırıyorsanız QSO&apos;dan sonra TX Etkinleştir CQ ile yeniden açılır. Program kendiliğinden gönderim yapar. TX&apos;i Durdur bunu durdurur, Tx bekçi zamanlayıcısı saymayı sürdürür</translation>
+    </message>
+    <message>
+        <source>Clear the DX call and Tx1-Tx5 after the QSO (Q65)</source>
+        <translation>QSO&apos;dan sonra DX çağrısını ve Tx1-Tx5&apos;i temizle (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, once the QSO is in the log and closed with 73, the call, the locator and Tx1-Tx5 are cleared by themselves</source>
+        <translation>Q65&apos;te QSO loga girip 73 ile kapanınca çağrı işareti, lokatör ve Tx1-Tx5 kendiliğinden temizlenir</translation>
+    </message>
+    <message>
+        <source>%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself</source>
+        <translation>%1 sizi çağırıyor: yanıtlamak için çift tıklayın ya da NBMODES&apos;in kendisi yanıtlaması için «%2» seçin</translation>
+    </message>
+    <message>
+        <source>More decodes on the small screen</source>
+        <translation>Küçük ekranda daha çok çözüm</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36861,6 +36885,10 @@ Telsizi şimdi elle alışa geçirin (veya kapatın).</translation>
         <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
         <translation>Varsayılan olarak kapalı. Dosya, Görünüm, Kod Çöz ve diğerleri, normal ve JTDX görünümlerinde mavi çubukta ☰ Menü&apos;nün yanında da yer alır. Hepsi sığmazsa yalnızca ☰ Menü kalır.</translation>
     </message>
+    <message>
+        <source>Automatic (hidden on this small screen)</source>
+        <translation>Otomatik (bu küçük ekranda gizli)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsSearch</name>
@@ -39528,6 +39556,10 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
     <message>
         <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
         <translation>FT4: NBMODES hızlı bilgisayarlarda hassas motoru kendisi açar, çözümler geç gelince kapatır.</translation>
+    </message>
+    <message>
+        <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
+        <translation>Daha az düğme satırı, daha alçak şelale ve daha geniş listeler. Kendi seçimleriniz kalır; önceki düzene dönmek için işareti kaldırın.</translation>
     </message>
 </context>
 <context>

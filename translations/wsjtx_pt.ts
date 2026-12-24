@@ -22520,6 +22520,30 @@ Enquanto o ficheiro não voltar, a descodificação não arranca.</translation>
         <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
         <translation>Wait &amp; Call desligado: %1 chamado durante todo o tempo do watchdog de TX</translation>
     </message>
+    <message>
+        <source>After a QSO go back to CQ by itself (Q65)</source>
+        <translation>Após um QSO voltar sozinho ao CQ (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, if you were calling CQ, after the QSO Enable Tx comes back on with CQ. Transmits. Halt Tx stops it and the Tx watchdog keeps counting</source>
+        <translation>Em Q65, se estava a chamar CQ, após o QSO Ligar Tx volta a ligar-se com CQ. Transmite sozinho. Parar Tx interrompe-o e o watchdog Tx continua a contar</translation>
+    </message>
+    <message>
+        <source>Clear the DX call and Tx1-Tx5 after the QSO (Q65)</source>
+        <translation>Limpar o indicativo DX e Tx1-Tx5 após o QSO (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, once the QSO is in the log and closed with 73, the call, the locator and Tx1-Tx5 are cleared by themselves</source>
+        <translation>Em Q65, quando o QSO está no log e fechado com 73, o indicativo, o locator e Tx1-Tx5 limpam-se sozinhos</translation>
+    </message>
+    <message>
+        <source>%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself</source>
+        <translation>%1 está a chamá-lo: duplo clique para responder, ou escolha «%2» para o NBMODES responder sozinho</translation>
+    </message>
+    <message>
+        <source>More decodes on the small screen</source>
+        <translation>Mais descodificações no ecrã pequeno</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36923,6 +36947,10 @@ Passe o rádio para receção à mão (ou desligue-o) agora.</translation>
         <source>Off by default. File, View, Decode and the others also next to ☰ Menu in the blue bar, in the normal and JTDX views. If they do not all fit, only ☰ Menu stays.</source>
         <translation>Desligado por predefinição. Ficheiro, Ver, Descodificar e os outros também ao lado de ☰ Menu na barra azul, nas vistas normal e JTDX. Se não couberem todos, fica só ☰ Menu.</translation>
     </message>
+    <message>
+        <source>Automatic (hidden on this small screen)</source>
+        <translation>Automático (ocultas neste ecrã pequeno)</translation>
+    </message>
 </context>
 <context>
     <name>nbm::SettingsSearch</name>
@@ -39590,6 +39618,10 @@ O meu sufixo = %O   Sufixo dele = %H   Número separador + o meu sufixo = %SO   
     <message>
         <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
         <translation>FT4: o NBMODES liga sozinho o motor sensível nos PC rápidos e desliga-o quando as descodificações chegam tarde.</translation>
+    </message>
+    <message>
+        <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
+        <translation>Menos filas de botões, cascata mais baixa e listas mais largas. As suas escolhas mantêm-se; desmarque para voltar à disposição anterior.</translation>
     </message>
 </context>
 <context>

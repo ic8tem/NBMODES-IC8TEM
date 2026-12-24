@@ -22394,6 +22394,30 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
         <translation>Wait &amp; Call بند: %1 کو پورے TX watchdog وقت تک پکارا گیا</translation>
     </message>
+    <message>
+        <source>After a QSO go back to CQ by itself (Q65)</source>
+        <translation>QSO کے بعد خود CQ پر واپس جائیں (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, if you were calling CQ, after the QSO Enable Tx comes back on with CQ. Transmits. Halt Tx stops it and the Tx watchdog keeps counting</source>
+        <translation>Q65 میں، اگر آپ CQ پکار رہے تھے تو QSO کے بعد «TX فعال کریں» CQ کے ساتھ دوبارہ چالو ہو جاتا ہے۔ پروگرام خود نشر کرتا ہے۔ «TX روکیں» اسے روکتا ہے اور Tx واچ ڈاگ گنتا رہتا ہے</translation>
+    </message>
+    <message>
+        <source>Clear the DX call and Tx1-Tx5 after the QSO (Q65)</source>
+        <translation>QSO کے بعد DX کال اور Tx1-Tx5 صاف کریں (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, once the QSO is in the log and closed with 73, the call, the locator and Tx1-Tx5 are cleared by themselves</source>
+        <translation>Q65 میں، QSO لاگ میں آ کر 73 سے مکمل ہو جائے تو کال، لوکیٹر اور Tx1-Tx5 خود صاف ہو جاتے ہیں</translation>
+    </message>
+    <message>
+        <source>%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself</source>
+        <translation>%1 آپ کو پکار رہا ہے: جواب کے لیے ڈبل کلک کریں، یا «%2» چنیں تاکہ NBMODES خود جواب دے</translation>
+    </message>
+    <message>
+        <source>More decodes on the small screen</source>
+        <translation>چھوٹی اسکرین پر زیادہ ڈی کوڈ</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36241,6 +36265,10 @@ File › Settings › Frequencies سے آتی ہے (اسے کھولنے کے ل�
         <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
         <translation>FT4: تیز PC پر NBMODES حساس انجن خود چالو کرتا ہے اور ڈی کوڈ دیر سے آئیں تو بند کر دیتا ہے۔</translation>
     </message>
+    <message>
+        <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
+        <translation>بٹنوں کی کم قطاریں، نیچا واٹرفال اور چوڑی فہرستیں۔ آپ کی اپنی پسند برقرار رہتی ہے؛ پہلی ترتیب پر واپسی کے لیے ٹک ہٹائیں۔</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -38266,6 +38294,10 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <location filename="../widgets/NbmExtrasPage.cpp" line="177"/>
         <source>none</source>
         <translation>کوئی نہیں</translation>
+    </message>
+    <message>
+        <source>Automatic (hidden on this small screen)</source>
+        <translation>خودکار (اس چھوٹی اسکرین پر چھپا)</translation>
     </message>
 </context>
 <context>

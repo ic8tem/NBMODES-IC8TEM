@@ -22394,6 +22394,30 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
         <translation>Wait &amp; Call ανενεργό: ο %1 κλήθηκε για όλο τον χρόνο του watchdog Tx</translation>
     </message>
+    <message>
+        <source>After a QSO go back to CQ by itself (Q65)</source>
+        <translation>Μετά από QSO αυτόματη επιστροφή στο CQ (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, if you were calling CQ, after the QSO Enable Tx comes back on with CQ. Transmits. Halt Tx stops it and the Tx watchdog keeps counting</source>
+        <translation>Στο Q65, αν καλούσατε CQ, μετά το QSO η Ενεργοποίηση TX ανάβει ξανά με CQ. Το πρόγραμμα εκπέμπει μόνο του. Η Διακοπή TX το σταματά και ο επιτηρητής Tx συνεχίζει να μετρά</translation>
+    </message>
+    <message>
+        <source>Clear the DX call and Tx1-Tx5 after the QSO (Q65)</source>
+        <translation>Καθαρισμός διακριτικού DX και Tx1-Tx5 μετά το QSO (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, once the QSO is in the log and closed with 73, the call, the locator and Tx1-Tx5 are cleared by themselves</source>
+        <translation>Στο Q65, όταν το QSO είναι στο log και έχει κλείσει με 73, το διακριτικό, ο locator και τα Tx1-Tx5 καθαρίζονται μόνα τους</translation>
+    </message>
+    <message>
+        <source>%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself</source>
+        <translation>Σας καλεί ο %1: διπλό κλικ για απάντηση, ή επιλέξτε «%2» για να απαντά μόνο του το NBMODES</translation>
+    </message>
+    <message>
+        <source>More decodes on the small screen</source>
+        <translation>Περισσότερες αποκωδικοποιήσεις στη μικρή οθόνη</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36241,6 +36265,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
         <translation>FT4: το NBMODES ανάβει μόνο του την ευαίσθητη μηχανή σε γρήγορους υπολογιστές και τη σβήνει όταν οι αποκωδικοποιήσεις αργούν.</translation>
     </message>
+    <message>
+        <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
+        <translation>Λιγότερες σειρές κουμπιών, χαμηλότερος καταρράκτης και φαρδύτερες λίστες. Οι επιλογές σας μένουν· αποεπιλέξτε το για την προηγούμενη διάταξη.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -38266,6 +38294,10 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <location filename="../widgets/NbmExtrasPage.cpp" line="177"/>
         <source>none</source>
         <translation>καμία</translation>
+    </message>
+    <message>
+        <source>Automatic (hidden on this small screen)</source>
+        <translation>Αυτόματα (κρυφές σε αυτή τη μικρή οθόνη)</translation>
     </message>
 </context>
 <context>

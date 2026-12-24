@@ -22391,6 +22391,30 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
         <translation>Wait &amp; Call 꺼짐: Tx 워치독 시간 내내 %1 호출함</translation>
     </message>
+    <message>
+        <source>After a QSO go back to CQ by itself (Q65)</source>
+        <translation>QSO 후 자동으로 CQ로 복귀 (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, if you were calling CQ, after the QSO Enable Tx comes back on with CQ. Transmits. Halt Tx stops it and the Tx watchdog keeps counting</source>
+        <translation>Q65에서 CQ를 호출하고 있었다면 QSO 후 Enable Tx가 CQ로 다시 켜집니다. 프로그램이 스스로 송신합니다. Halt Tx로 멈추며 Tx 워치독은 계속 셉니다</translation>
+    </message>
+    <message>
+        <source>Clear the DX call and Tx1-Tx5 after the QSO (Q65)</source>
+        <translation>QSO 후 DX 호출부호와 Tx1-Tx5 지우기 (Q65)</translation>
+    </message>
+    <message>
+        <source>In Q65, once the QSO is in the log and closed with 73, the call, the locator and Tx1-Tx5 are cleared by themselves</source>
+        <translation>Q65에서 QSO가 로그에 기록되고 73으로 끝나면 호출부호, 로케이터, Tx1-Tx5가 저절로 지워집니다</translation>
+    </message>
+    <message>
+        <source>%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself</source>
+        <translation>%1이(가) 호출 중: 응답하려면 두 번 클릭하거나, «%2»를 선택하면 NBMODES가 스스로 응답합니다</translation>
+    </message>
+    <message>
+        <source>More decodes on the small screen</source>
+        <translation>작은 화면에서 디코딩 더 많이 보기</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36235,6 +36259,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
         <translation>FT4: 빠른 PC에서는 NBMODES가 고감도 엔진을 스스로 켜고, 디코딩이 늦으면 끕니다.</translation>
     </message>
+    <message>
+        <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
+        <translation>버튼 줄은 줄이고 워터폴은 낮추고 목록은 넓힙니다. 직접 고른 설정은 유지됩니다. 이전 배치로 돌아가려면 체크를 해제하십시오.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -38260,6 +38288,10 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
         <location filename="../widgets/NbmExtrasPage.cpp" line="177"/>
         <source>none</source>
         <translation>없음</translation>
+    </message>
+    <message>
+        <source>Automatic (hidden on this small screen)</source>
+        <translation>자동(이 작은 화면에서는 숨김)</translation>
     </message>
 </context>
 <context>
