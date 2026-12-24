@@ -935,7 +935,7 @@ In the 15 new languages 2388 original WSJT-X texts have been translated, with tw
 
 ## Q65 and JT65 off by default
 
-Q65 and JT65 have not yet been tested on the air with NBMODES, so they are off by default. In the Mode menu, in the buttons and in the drop-down lists they are shown with a padlock and in grey. On a click a window explains why and offers **Enable anyway (experimental)** or **Cancel**. The unlock stays saved and can be removed in *Settings › General › Modes not yet tested on the air*. For Q65 there are also the **Q65 presets by use** (at the bottom of the Decode menu), less RAM in long periods and the serial Multi Answer in Q65 Pile-up. See the **EME** chapter.
+**Since 1.15.0 Q65 and JT65 are always enabled**, like the other modes: no padlock and no window. From 1.9.0 to 1.14.0 they had to be unlocked. For Q65 there are also the **Q65 presets by use** (at the bottom of the Decode menu), less RAM in long periods and the serial Multi Answer in Q65 Pile-up. See the **EME** chapter.
 
 ## Ideas from Decodium
 
@@ -2606,7 +2606,7 @@ At the bottom of the **Display** box there are also:
 - **Country prefix beside the name** (off by default): the decoded lines show the country prefix before the country name (for example «IT9 Sicily»).
 - **Menu tooltips** (on by default): the explanations that appear when the pointer rests on a menu item.
 
-**Modes not yet tested on the air.** The boxes **Enable Q65 (experimental)**, **Enable JT65 (experimental)** and **Enable JTTY (experimental)** (since 1.12.0) are off by default: Q65, JT65 and JTTY have not yet been tried on the air with NBMODES. Ticking them lets you choose the mode; unticking them brings the block back (and if you were using that mode, it goes back to FT8 after OK).
+**Modes not yet tested on the air.** The box **Enable JTTY (experimental)** (since 1.12.0) is off by default: JTTY has not yet been tried on the air with NBMODES. Ticking it lets you choose the mode; unticking it brings the block back (and if you were using that mode, it goes back to FT8 after OK). Q65 and JT65 are always enabled since 1.15.0.
 
 ### Behavior: when NBMODES stops calling
 
@@ -4298,7 +4298,7 @@ send the verbose log to ic8tem@gmail.com.
 
 # EME
 
-> **Q65 and JT65 are off by default** (since 1.9.0): they have not been tested on the air with NBMODES yet. Their entries are visible, greyed out with a padlock; a click opens a window that explains why and offers **Enable anyway (experimental)**. The unlock stays saved and can be removed or set again in **Settings › General › Modes not yet tested on the air**. If the saved mode is locked at startup, NBMODES starts in FT8. On-air tests are welcome: write to ic8tem@gmail.com or support the project on [Ko-fi](https://ko-fi.com/ic8tem).
+> **Q65 and JT65 are always enabled** (since 1.15.0): choose them like any other mode. Up to 1.14.0 they had to be unlocked first. Reports from the air are welcome: write to ic8tem@gmail.com or support the project on [Ko-fi](https://ko-fi.com/ic8tem).
 
 Q65 is by K1JT, G4WJS, K9AN and Nico Palermo IV3NWV (QRA codes); JT65 is by K1JT (2003).
 
@@ -4317,9 +4317,8 @@ In the mode strip there is the **EME** pill. One click leaves only the **Q65** a
 It is for whoever runs an EME DXpedition and receives many callers.
 
 1. **Decode › Q65 Pile-up (EME DXpedition)** (in WSJT-X it was Ctrl+right-click on the Q65 button).
-2. If Q65 is locked, the unlock window appears first.
-3. The **«Queues and lists»** card takes the title **«Q65 Pile-up»** and shows the callers.
-4. **Click** on a caller = answer with Tx3 (R + locator); **Ctrl+click** = remove from the list; **#** = has copied you.
+2. The **«Queues and lists»** card takes the title **«Q65 Pile-up»** and shows the callers.
+3. **Click** on a caller = answer with Tx3 (R + locator); **Ctrl+click** = remove from the list; **#** = has copied you.
 
 To hear more weak callers together turn on «Q65 multiple FTOL» as well, here below.
 
@@ -4478,7 +4477,7 @@ aircraft filters.
 
 ### Q65 for aircraft scatter
 
-**Accessories › Aircraft scatter ▸ Q65 for aircraft scatter (15B, Max Drift 50)** sets up Q65 in one click (Q65 must be unlocked).
+**Accessories › Aircraft scatter ▸ Q65 for aircraft scatter (15B, Max Drift 50)** sets up Q65 in one click.
 
 > **Old PCs**: the aircraft calculation for the KST chat users runs in a separate thread, at low priority, one batch at a time. Turn aircraft scatter off when you do not need it: the network reading and that calculation stop.
 
@@ -6127,7 +6126,7 @@ Check these causes, from the most frequent:
 | **After a CAT error** | radio reconnected, TX off | turn Enable Tx on again (see above) |
 | **Crossband or QO-100** | «Crossband: transmission refused» box | the text says what is missing: for example «Split Operation» off with a crossband pair, or «Free split» with a radio via CAT instead of Rig «None» |
 | **Lock between instances** | line `TX BLOCCATA DA ISTANZA` in the log (in the JTDX view also the status bar) | with **Tools › Lock TX between instances…** on, another NBMODES of the same group is transmitting: TX starts as soon as the other one finishes |
-| **Q65, JT65 or JTTY** | grey button with a padlock | modes not yet tested on the air, off by default: on the click choose «Enable anyway (experimental)», or Settings › General › «Modes not yet tested on the air» |
+| **JTTY** | grey button with a padlock | mode not yet tested on the air, off by default: on the click choose «Enable anyway (experimental)», or Settings › General › «Modes not yet tested on the air» |
 
 > **Common mistake.** Thinking that TX is «stuck» when it is only waiting for the call lock: with a right click on **Enable Tx** (orange frame) NBMODES waits until the DX is decoded and only then calls. The **[Wait and Pounce manual](manual_wp-en.html)** explains the difference well.
 

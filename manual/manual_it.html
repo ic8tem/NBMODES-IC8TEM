@@ -2357,8 +2357,8 @@ larga</strong> e «Icom LAN» nel capitolo
 <strong>Impostazioni</strong>.</p>
 <h2 id="q65-e-jt65"><a name="q65-e-jt65"></a><span class="header-section-number">2.17</span> Q65
 e JT65</h2>
-<p>Q65 e JT65 restano sperimentali e spenti di serie (voce 558,
-DK5EW).</p>
+<p>Dalla 1.15.0 Q65 e JT65 sono sempre abilitati (voci 558, DK5EW, e
+774).</p>
 <ul>
 <li><strong>I dB del Q65 erano sbagliati</strong> (aveva ragione MSHV):
 errore medio nelle prove da 2,4 a 1,0 dB, con F Tol 1000 da 9,2 a 1,0.
@@ -3540,16 +3540,12 @@ ufficiale</strong> su GitHub, con pacchetti per Windows a 64 e 32 bit,
 macOS e Linux.</p>
 <h2 id="q65-e-jt65-spenti-di-serie"><a name="q65-e-jt65-spenti-di-serie"></a><span
 class="header-section-number">6.1</span> Q65 e JT65 spenti di serie</h2>
-<p>Q65 e JT65 non sono ancora stati collaudati in aria con NBMODES,
-quindi di serie sono spenti. Nel menu Modo, nei pulsanti e nelle tendine
-si vedono con un lucchetto e in grigio. Al clic una finestra spiega il
-motivo e offre <strong>Abilita comunque (sperimentale)</strong> o
-<strong>Annulla</strong>. Lo sblocco resta salvato e si toglie in
-<em>Impostazioni › Generale › Modi non ancora collaudati in aria</em>.
-Per Q65 sono arrivate anche le <strong>Preimpostazioni Q65 per
-uso</strong> (in fondo al menu Decodifica), meno RAM nei periodi lunghi
-e il Multi Answer seriale nel Q65 Pile-up. Vedi il capitolo
-<strong>EME</strong>.</p>
+<p><strong>Dalla 1.15.0 Q65 e JT65 sono sempre abilitati</strong>, come
+gli altri modi: niente lucchetto e niente finestra. Dalla 1.9.0 alla
+1.14.0 andavano sbloccati. Per Q65 sono arrivate anche le
+<strong>Preimpostazioni Q65 per uso</strong> (in fondo al menu
+Decodifica), meno RAM nei periodi lunghi e il Multi Answer seriale nel
+Q65 Pile-up. Vedi il capitolo <strong>EME</strong>.</p>
 <h2 id="idee-da-decodium"><a name="idee-da-decodium"></a><span class="header-section-number">6.2</span>
 Idee da Decodium</h2>
 <p>Dallo studio di Decodium (IU8LMC), riscritte per NBMODES:</p>
@@ -7070,13 +7066,12 @@ paese (per esempio «IT9 Sicilia»).</li>
 <li><strong>Fumetti dei menu</strong> (accesa di serie): mostra le
 spiegazioni quando il puntatore si ferma su una voce di menu.</li>
 </ul>
-<p><strong>Modi non ancora collaudati in aria.</strong> Le caselle
-<strong>Abilita Q65 (sperimentale)</strong>, <strong>Abilita JT65
-(sperimentale)</strong> e <strong>Abilita JTTY (sperimentale)</strong>
-(dalla 1.12.0) sono spente di serie: Q65, JT65 e JTTY non sono ancora
-stati provati in aria con NBMODES. Spuntandole il modo si può scegliere;
-togliendo la spunta torna il blocco (e se stavi usando quel modo si
-torna a FT8 dopo OK).</p>
+<p><strong>Modi non ancora collaudati in aria.</strong> La casella
+<strong>Abilita JTTY (sperimentale)</strong> (dalla 1.12.0) è spenta di
+serie: JTTY non è ancora stato provato in aria con NBMODES. Spuntandola
+il modo si può scegliere; togliendo la spunta torna il blocco (e se
+stavi usando quel modo si torna a FT8 dopo OK). Q65 e JT65 sono sempre
+abilitati dalla 1.15.0.</p>
 <h3 id="comportamento-quando-nbmodes-smette-di-chiamare"><a name="comportamento-quando-nbmodes-smette-di-chiamare"></a><span
 class="header-section-number">14.4.1</span> Comportamento: quando
 NBMODES smette di chiamare</h3>
@@ -11196,14 +11191,10 @@ da cercare). Se la finestra scatta o compare «JTTY receive audio was
 lost», manda il registro verboso a ic8tem@gmail.com.</p>
 <h1 id="eme"><a name="eme"></a><span class="header-section-number">23</span> EME</h1>
 <blockquote>
-<p><strong>Q65 e JT65 sono spenti di serie</strong> (dalla 1.9.0): non
-sono ancora stati collaudati in aria con NBMODES. Le voci si vedono, con
-un lucchetto e in grigio; al clic una finestra spiega perché e offre
-<strong>Abilita comunque (sperimentale)</strong>. Lo sblocco resta
-salvato e si toglie o rimette in <strong>Impostazioni › Generale › Modi
-non ancora collaudati in aria</strong>. Se all’avvio il modo salvato è
-bloccato, NBMODES parte in FT8. Le prove in aria sono benvenute: scrivi
-a ic8tem@gmail.com o sostieni il progetto su <a
+<p><strong>Q65 e JT65 sono sempre abilitati</strong> (dalla 1.15.0): si
+scelgono come ogni altro modo. Fino alla 1.14.0 andavano prima
+sbloccati. I riscontri dall’aria sono benvenuti: scrivi a
+ic8tem@gmail.com o sostieni il progetto su <a
 href="https://ko-fi.com/ic8tem">Ko-fi</a>.</p>
 </blockquote>
 <p>Q65 è di K1JT, G4WJS, K9AN e Nico Palermo IV3NWV (codici QRA); JT65 è
@@ -11239,7 +11230,6 @@ EME)</h2>
 <ol style="list-style-type: decimal">
 <li><strong>Decodifica › Q65 Pile-up (DXpedition EME)</strong> (in
 WSJT-X era Ctrl+clic destro sul pulsante Q65).</li>
-<li>Se Q65 è bloccato compare prima la finestra di sblocco.</li>
 <li>La scheda <strong>«Code e liste»</strong> prende il titolo
 <strong>«Q65 Pile-up»</strong> e mostra i chiamanti.</li>
 <li><strong>Clic</strong> su un chiamante = rispondi con Tx3 (R +
@@ -11641,8 +11631,7 @@ NBMODES lo dice.</p>
 class="header-section-number">24.1.8</span> Q65 per l’aircraft
 scatter</h3>
 <p><strong>Accessori › Aircraft scatter ▸ Q65 per aircraft scatter (15B,
-Max Drift 50)</strong> prepara Q65 in un clic (Q65 deve essere
-sbloccato).</p>
+Max Drift 50)</strong> prepara Q65 in un clic.</p>
 <blockquote>
 <p><strong>PC vecchi</strong>: il calcolo degli aerei per gli utenti
 della chat KST gira in un thread a parte, a bassa priorità, un lotto
@@ -14879,9 +14868,9 @@ acceso, un altro NBMODES dello stesso gruppo sta trasmettendo: la TX
 parte appena l’altro finisce</td>
 </tr>
 <tr>
-<td><strong>Q65, JT65 o JTTY</strong></td>
+<td><strong>JTTY</strong></td>
 <td>pulsante grigio col lucchetto</td>
-<td>modi non ancora collaudati in aria, spenti di serie: al clic scegli
+<td>modo non ancora collaudato in aria, spento di serie: al clic scegli
 «Abilita comunque (sperimentale)», oppure Impostazioni › Generale ›
 «Modi non ancora collaudati in aria»</td>
 </tr>

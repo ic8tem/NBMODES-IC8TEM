@@ -260,7 +260,6 @@ void MainWindow::nbmV655Check (QString const& file)
           if (m_nbmMaAct && m_nbmMaAct->isChecked ()) m_nbmMaAct->setChecked (false);
           act (QStringLiteral ("nbmActViewNormal"));
           theme (QStringLiteral ("Chiaro"));
-          m_nbmExpQ65 = true;   // voce 270: Q65 e' bloccato di serie e il suo avviso fermerebbe la prova
           mode (ui->actionFT8);
         };
       settle ();

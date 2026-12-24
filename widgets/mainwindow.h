@@ -481,8 +481,6 @@ private:
   bool nbmExpLocked (QString const& mode) const;
   QString nbmExpLockedTip (QString const& mode) const;
   void nbmExpRecheckCurrentMode ();
-  bool m_nbmExpQ65 {false};                              // sbloccato (copia di MultiSettings/NbmModoSperimentaleQ65)
-  bool m_nbmExpJT65 {false};                             // sbloccato (copia di MultiSettings/NbmModoSperimentaleJT65)
   bool m_nbmExpJTTY {false};                             // voce 544: sbloccato (MultiSettings/NbmModoSperimentaleJTTY)
   int m_nbmExpQuiet {0};                                 // >0: richieste di programmi/automatismi, niente popup
   int m_nbmExpBypass {0};                                // >0: cambio di modo fatto dal collaudo automatico, senza blocco

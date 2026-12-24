@@ -3468,14 +3468,10 @@ macOS and Linux.</p>
 <h2 id="q65-and-jt65-off-by-default"><a name="q65-and-jt65-off-by-default"></a><span
 class="header-section-number">6.1</span> Q65 and JT65 off by
 default</h2>
-<p>Q65 and JT65 have not yet been tested on the air with NBMODES, so
-they are off by default. In the Mode menu, in the buttons and in the
-drop-down lists they are shown with a padlock and in grey. On a click a
-window explains why and offers <strong>Enable anyway
-(experimental)</strong> or <strong>Cancel</strong>. The unlock stays
-saved and can be removed in <em>Settings › General › Modes not yet
-tested on the air</em>. For Q65 there are also the <strong>Q65 presets
-by use</strong> (at the bottom of the Decode menu), less RAM in long
+<p><strong>Since 1.15.0 Q65 and JT65 are always enabled</strong>, like
+the other modes: no padlock and no window. From 1.9.0 to 1.14.0 they had
+to be unlocked. For Q65 there are also the <strong>Q65 presets by
+use</strong> (at the bottom of the Decode menu), less RAM in long
 periods and the serial Multi Answer in Q65 Pile-up. See the
 <strong>EME</strong> chapter.</p>
 <h2 id="ideas-from-decodium"><a name="ideas-from-decodium"></a><span
@@ -6971,13 +6967,12 @@ example «IT9 Sicily»).</li>
 <li><strong>Menu tooltips</strong> (on by default): the explanations
 that appear when the pointer rests on a menu item.</li>
 </ul>
-<p><strong>Modes not yet tested on the air.</strong> The boxes
-<strong>Enable Q65 (experimental)</strong>, <strong>Enable JT65
-(experimental)</strong> and <strong>Enable JTTY (experimental)</strong>
-(since 1.12.0) are off by default: Q65, JT65 and JTTY have not yet been
-tried on the air with NBMODES. Ticking them lets you choose the mode;
-unticking them brings the block back (and if you were using that mode,
-it goes back to FT8 after OK).</p>
+<p><strong>Modes not yet tested on the air.</strong> The box
+<strong>Enable JTTY (experimental)</strong> (since 1.12.0) is off by
+default: JTTY has not yet been tried on the air with NBMODES. Ticking it
+lets you choose the mode; unticking it brings the block back (and if you
+were using that mode, it goes back to FT8 after OK). Q65 and JT65 are
+always enabled since 1.15.0.</p>
 <h3 id="behavior-when-nbmodes-stops-calling"><a name="behavior-when-nbmodes-stops-calling"></a><span
 class="header-section-number">14.4.1</span> Behavior: when NBMODES stops
 calling</h3>
@@ -11110,15 +11105,10 @@ through. On a PC with 2 slow cores keep the waterfall width narrow
 lost» appears, send the verbose log to ic8tem@gmail.com.</p>
 <h1 id="eme"><a name="eme"></a><span class="header-section-number">23</span> EME</h1>
 <blockquote>
-<p><strong>Q65 and JT65 are off by default</strong> (since 1.9.0): they
-have not been tested on the air with NBMODES yet. Their entries are
-visible, greyed out with a padlock; a click opens a window that explains
-why and offers <strong>Enable anyway (experimental)</strong>. The unlock
-stays saved and can be removed or set again in <strong>Settings ›
-General › Modes not yet tested on the air</strong>. If the saved mode is
-locked at startup, NBMODES starts in FT8. On-air tests are welcome:
-write to ic8tem@gmail.com or support the project on <a
-href="https://ko-fi.com/ic8tem">Ko-fi</a>.</p>
+<p><strong>Q65 and JT65 are always enabled</strong> (since 1.15.0):
+choose them like any other mode. Up to 1.14.0 they had to be unlocked
+first. Reports from the air are welcome: write to ic8tem@gmail.com or
+support the project on <a href="https://ko-fi.com/ic8tem">Ko-fi</a>.</p>
 </blockquote>
 <p>Q65 is by K1JT, G4WJS, K9AN and Nico Palermo IV3NWV (QRA codes); JT65
 is by K1JT (2003).</p>
@@ -11153,7 +11143,6 @@ callers.</p>
 <ol style="list-style-type: decimal">
 <li><strong>Decode › Q65 Pile-up (EME DXpedition)</strong> (in WSJT-X it
 was Ctrl+right-click on the Q65 button).</li>
-<li>If Q65 is locked, the unlock window appears first.</li>
 <li>The <strong>«Queues and lists»</strong> card takes the title
 <strong>«Q65 Pile-up»</strong> and shows the callers.</li>
 <li><strong>Click</strong> on a caller = answer with Tx3 (R + locator);
@@ -11553,8 +11542,7 @@ next 15 minutes NBMODES says so.</p>
 class="header-section-number">24.1.8</span> Q65 for aircraft
 scatter</h3>
 <p><strong>Accessories › Aircraft scatter ▸ Q65 for aircraft scatter
-(15B, Max Drift 50)</strong> sets up Q65 in one click (Q65 must be
-unlocked).</p>
+(15B, Max Drift 50)</strong> sets up Q65 in one click.</p>
 <blockquote>
 <p><strong>Old PCs</strong>: the aircraft calculation for the KST chat
 users runs in a separate thread, at low priority, one batch at a time.
@@ -14735,9 +14723,9 @@ NBMODES of the same group is transmitting: TX starts as soon as the
 other one finishes</td>
 </tr>
 <tr>
-<td><strong>Q65, JT65 or JTTY</strong></td>
+<td><strong>JTTY</strong></td>
 <td>grey button with a padlock</td>
-<td>modes not yet tested on the air, off by default: on the click choose
+<td>mode not yet tested on the air, off by default: on the click choose
 «Enable anyway (experimental)», or Settings › General › «Modes not yet
 tested on the air»</td>
 </tr>

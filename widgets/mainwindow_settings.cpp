@@ -388,8 +388,6 @@ void MainWindow::readSettings()
   nbmExpLoad ();
   {
     nbm::expmodes::Unlocked u;
-    u.q65 = m_nbmExpQ65;
-    u.jt65 = m_nbmExpJT65;
     u.jtty = m_nbmExpJTTY;   // voce 544
     auto const start = nbm::expmodes::startupMode (m_mode, u);
     if (start != m_mode && !m_automated_test)   // prove automatiche (WAV di ctest): come prima
