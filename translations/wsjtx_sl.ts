@@ -6404,7 +6404,7 @@ Napaka: %2 - %3</translation>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1328"/>
         <source>&amp;Lookup</source>
-        <translation>&amp;Poišči</translation>
+        <translation>Po&amp;išči</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1344"/>
