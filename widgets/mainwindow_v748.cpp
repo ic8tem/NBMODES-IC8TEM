@@ -11,15 +11,14 @@
 #include <QAction>
 #include <QCoreApplication>
 #include <QDateTime>
-#include <QFile>
 #include <QLabel>
 #include <QMenu>
 #include <QMouseEvent>
-#include <QTextStream>
 #include <QTimer>
 
 #include "Logger.hpp"
 #include "NbmBandVisibility.hpp"
+#include "NbmCheckReport.hpp"
 #include "NbmCluster.hpp"
 #include "Configuration.hpp"
 #include "NbmFt4Alert.hpp"
@@ -434,21 +433,22 @@ void MainWindow::nbmFt4Check (QString const& file)
         check (QStringLiteral ("in FT4 niente avvisi"), !shown (), now ());
       };
   auto next = std::make_shared<std::function<void (int)>> ();
-  *next = [this, file, steps, next, st] (int i) {
+  // ogni passo parte a radio ferma, non solo a tempo: a PC carico la conferma del CAT finto arriva anche dopo piu' di un secondo
+  auto waits = std::make_shared<int> (0);
+  *next = [this, file, steps, next, st, waits] (int i) {
+      if (nbmSpotSettling () && ++*waits < 200)
+        {
+          QTimer::singleShot (100, this, [next, i] {(*next) (i);});
+          return;
+        }
+      *waits = 0;
       if (i < steps->size ())
         {
           (*steps)[i] ();
           QTimer::singleShot (1300, this, [next, i] {(*next) (i + 1);});
           return;
         }
-      st->lines << QStringLiteral ("errori: %1").arg (st->errors);
-      QFile f {file};
-      if (f.open (QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text))
-        {
-          QTextStream ts {&f};
-          ts.setCodec ("UTF-8");
-          for (auto const& l : st->lines) ts << l << '\n';
-        }
+      nbm::writeCheckReport (file, st->lines, st->errors);
       LOG_INFO ("Prova voce 748 scritta in " << file.toStdString ());
       QCoreApplication::exit (st->errors ? 1 : 0);
     };

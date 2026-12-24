@@ -8,14 +8,14 @@
 
 #include <QCoreApplication>
 #include <QDateTime>
-#include <QFile>
 #include <QMouseEvent>
 #include <QTableWidget>
-#include <QTextStream>
 #include <QTimer>
 
 #include "Logger.hpp"
 #include "Configuration.hpp"
+#include "RigFrequencyChangePolicy.hpp"
+#include "NbmCheckReport.hpp"
 #include "NbmCluster.hpp"
 #include "NbmFt4Alert.hpp"
 #include "NbmPota.hpp"
@@ -44,6 +44,51 @@ auto MainWindow::nbmSpotDial (double kHz, QString const& mode, int& audio) const
   double dial = 0;
   nbmClusterDial (kHz, mode == QLatin1String ("FT4") ? "FT4" : "FT8", dial, audio);
   return Frequency (qRound64 (dial));
+}
+
+// Il doppio clic e' arrivato prima della conferma del CAT. La TX si accende solo a radio arrivata, come sempre. Si lascia
+// perdere se intanto cambiano frequenza, modo o nominativo, se parte altro, con Halt TX, o dopo 5 s senza conferma
+void MainWindow::nbmSpotCallWhenTuned (Frequency dial, QString const& dx, std::function<void ()> call)
+{
+  nbmSpotCallCancel ();
+  auto * timer = new QTimer {this};
+  timer->setObjectName (QStringLiteral ("nbmSpotCallWait"));
+  auto const mode = m_mode;
+  auto const since = QDateTime::currentMSecsSinceEpoch ();
+  connect (timer, &QTimer::timeout, this, [this, dial, dx, call, mode, since, timer] {
+      auto const drop = [&] (char const * why) {
+          LOG_INFO ("DX cluster: chiamata a " << dx << " lasciata: " << why);
+          nbmSpotCallCancel ();
+        };
+      if (m_operatingFrequency.rx () != dial || m_mode != mode || ui->dxCallEntry->text () != dx) return drop ("frequenza, modo o DX cambiati");
+      if (m_auto || RigFrequencyChangePolicy::nominal_qsy_locked (rigFrequencyActivity ())) return drop ("TX o Tune accesi nel frattempo");
+      if (!m_operatingFrequency.snapshot ().pendingRx)
+        {
+          LOG_INFO ("DX cluster: radio arrivata, chiamo " << dx);
+          auto const go = call;   // cancel toglie il timer, e con lui questa funzione
+          nbmSpotCallCancel ();
+          go ();
+          return;
+        }
+      if (QDateTime::currentMSecsSinceEpoch () - since > 5000) drop ("la radio non ha confermato la frequenza in 5 s");
+    });
+  timer->start (50);
+}
+
+void MainWindow::nbmSpotCallCancel ()
+{
+  if (auto * timer = findChild<QTimer *> (QStringLiteral ("nbmSpotCallWait"), Qt::FindDirectChildrenOnly))
+    {
+      timer->stop ();
+      timer->setObjectName (QString {});
+      timer->deleteLater ();
+    }
+}
+
+bool MainWindow::nbmSpotSettling () const
+{
+  auto const f = m_operatingFrequency.snapshot ();
+  return f.pendingRx || f.pendingTx || findChild<QTimer *> (QStringLiteral ("nbmSpotCallWait"), Qt::FindDirectChildrenOnly);
 }
 
 // NBM_SPOT_CHECK=<file> (ctest test_wsjtx_spot_mode): spot finti nella tabella del cluster, clic veri. Scrive OK/ERRORE nel
@@ -88,7 +133,6 @@ void MainWindow::nbmSpotCheck (QString const& file)
                                type == QEvent::MouseButtonRelease ? Qt::NoButton : Qt::LeftButton, Qt::NoModifier};
                 QCoreApplication::sendEvent (t->viewport (), &e);
               }
-            st->tx = st->tx || m_auto;   // subito: poi la prova senza TX lo spegne da sola
             return;
           }
       check (QStringLiteral ("riga di %1 nella tabella").arg (dx), false);
@@ -100,14 +144,15 @@ void MainWindow::nbmSpotCheck (QString const& file)
     };
   auto twice = [this, click, send] (char const * dx) {
       click (dx);
-      // con la radio che non ha ancora confermato il primo clic la seconda richiesta e' rifiutata: qui si aspetta la conferma
-      auto second = std::make_shared<std::function<void (int)>> ();
-      *second = [this, send, dx, second] (int left) {
-          if (left && m_operatingFrequency.snapshot ().pendingRx) QTimer::singleShot (50, this, [second, left] {(*second) (left - 1);});
-          else send (dx, {QEvent::MouseButtonDblClick, QEvent::MouseButtonRelease});
-        };
-      QTimer::singleShot (250, this, [second] {(*second) (30);});
+      QTimer::singleShot (250, this, [send, dx] {send (dx, {QEvent::MouseButtonDblClick, QEvent::MouseButtonRelease});});
     };
+  // il doppio clic intero subito, con la radio che non ha certo ancora risposto
+  auto fast = [click, send] (char const * dx) {
+      click (dx);
+      send (dx, {QEvent::MouseButtonDblClick, QEvent::MouseButtonRelease});
+    };
+  // Abilita TX acceso anche per un momento: poi la prova senza TX lo spegne da sola
+  connect (ui->autoButton, &QPushButton::toggled, this, [st] (bool on) {st->tx = st->tx || on;});
   // voce 766: la nota RX giusta e la nota TX ferma dov'era prima del clic
   auto notes = [this, st] (int rx) {return ui->RxFreqSpinBox->value () == rx && ui->TxFreqSpinBox->value () == st->txNote;};
   auto quiet = [this] {if (m_auto) auto_tx_mode (false);};
@@ -197,6 +242,28 @@ void MainWindow::nbmSpotCheck (QString const& file)
       }
         << [=] {
         check (QStringLiteral ("Telnet, gia' in FT8: dial di lavoro e nota sul DX"), at ("FT8", 14074000, "VP8LP") && notes (900) && !m_auto);
+        fast ("FT4GL");
+      }
+        << [=] {
+        check (QStringLiteral ("doppio clic con la radio ancora in viaggio: si chiama appena arriva"), at ("FT8", 28074000, "FT4GL") && notes (1800) && st->tx);
+        quiet ();
+        click ("P5DX");
+        nbmClusterRefresh ();   // uno spot nuovo fra i due clic
+        QTimer::singleShot (100, this, [send] {send ("P5DX", {QEvent::MouseButtonDblClick, QEvent::MouseButtonRelease});});
+      }
+        << [=] {
+        check (QStringLiteral ("tabella rifatta fra i due clic: il doppio clic resta"), at ("FT8", 14074000, "P5DX") && st->tx);
+        quiet ();
+        fast ("FT4GL");
+        on_stopTxButton_clicked ();
+      }
+        << [=] {
+        check (QStringLiteral ("Halt TX mentre si aspetta la radio: niente chiamata"), at ("FT8", 28074000, "FT4GL") && !st->tx);
+        fast ("P5DX");
+        ui->dxCallEntry->setText (QStringLiteral ("K1ABC"));
+      }
+        << [=] {
+        check (QStringLiteral ("altro DX mentre si aspetta la radio: niente chiamata"), at ("FT8", 14074000, "K1ABC") && !st->tx);
         click ("ZL9A");
       }
         << [] {}
@@ -223,7 +290,6 @@ void MainWindow::nbmSpotCheck (QString const& file)
         << [=] {
         st->tx = false;
         if (auto * w = findChild<nbm::TelnetWindow *> ()) Q_EMIT w->spotActivated (spot ("VP8LP", 14074.9, "FT8", "GD18"));
-        st->tx = m_auto;
       }
         << [] {}
         << [=] {
@@ -234,7 +300,7 @@ void MainWindow::nbmSpotCheck (QString const& file)
         click ("ZL9A");
       }
         << [] {}
-        << [=] {check (QStringLiteral ("con Abilita TX acceso: si spegne e si va"), at ("FT4", 50318000, "ZL9A") && !st->tx);};
+        << [=] {check (QStringLiteral ("con Abilita TX acceso: si spegne e si va"), at ("FT4", 50318000, "ZL9A") && !st->tx && !m_auto);};
   steps << [this] {QTimer::singleShot (0, this, [this] {ui->actionMSK144->trigger ();});}
         << [] {}
         << [=] {twice ("BS7H");}
@@ -243,21 +309,22 @@ void MainWindow::nbmSpotCheck (QString const& file)
         quiet ();
       };
   auto next = std::make_shared<std::function<void (int)>> ();
-  *next = [this, file, steps, next, st] (int i) {
+  // ogni passo parte a radio ferma, non solo a tempo: a PC carico la conferma del CAT finto arriva anche dopo piu' di un secondo
+  auto waits = std::make_shared<int> (0);
+  *next = [this, file, steps, next, st, waits] (int i) {
+      if (nbmSpotSettling () && ++*waits < 200)
+        {
+          QTimer::singleShot (100, this, [next, i] {(*next) (i);});
+          return;
+        }
+      *waits = 0;
       if (i < steps.size ())
         {
           steps[i] ();
           QTimer::singleShot (1000, this, [next, i] {(*next) (i + 1);});
           return;
         }
-      st->lines << QStringLiteral ("errori: %1").arg (st->errors);
-      QFile f {file};
-      if (f.open (QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text))
-        {
-          QTextStream ts {&f};
-          ts.setCodec ("UTF-8");
-          for (auto const& l : st->lines) ts << l << '\n';
-        }
+      nbm::writeCheckReport (file, st->lines, st->errors);
       LOG_INFO ("Prova voce 765 scritta in " << file.toStdString ());
       QCoreApplication::exit (st->errors ? 1 : 0);
     };

@@ -18211,6 +18211,7 @@ void MainWindow::nbmClusterWindow ()
       auto const dx = table->item (row, 2)->text ();
       auto const grid = table->item (row, 3)->text ();
       if (dx == changing->dx && (changing->busy || QDateTime::currentMSecsSinceEpoch () < changing->untilMs)) return;
+      nbmSpotCallCancel ();   // un clic nuovo prende il posto della chiamata che aspettava la radio
       LOG_INFO ("DX cluster: QSY " << kHz << " kHz su " << dx << (call ? " e chiamata" : ""));
       auto const mode = it->data (Qt::UserRole).toString ();
       // IC8TEM-Claude (24/12, voce 765): spot FT4 mentre si e' in FT8 (o il contrario): frequenza e modo insieme, mai la TX.
@@ -18255,9 +18256,21 @@ void MainWindow::nbmClusterWindow ()
       // IC8TEM-Claude (17/12, voce 459, IC8TEM: «Cambia e spegni TX»): il clic (solo QSY) con Abilita TX acceso lo
       // spegne; il doppio clic chiama di proposito il DX nuovo (Tx1 rigenerato), ma con un messaggio in aria aspetta la
       // fine del periodo (prima nominativo e messaggi cambiavano in aria e la radio restava sulla banda vecchia)
-      if (call && !RigFrequencyChangePolicy::nominal_qsy_locked (rigFrequencyActivity ())) {apply (); return;}
+      if (call && !RigFrequencyChangePolicy::nominal_qsy_locked (rigFrequencyActivity ()))
+        {
+          // IC8TEM-Claude (24/12, giro 31): il primo clic ha gia' chiesto questa frequenza e la radio non ha ancora confermato.
+          // La seconda richiesta era rifiutata e il doppio clic non chiamava: ora si chiama appena la radio c'e'
+          int audio = 0;
+          auto const dial = nbmSpotDial (kHz, mode, audio);
+          if (m_operatingFrequency.snapshot ().pendingRx && m_operatingFrequency.rx () == dial) nbmSpotCallWhenTuned (dial, dx, apply);
+          else apply ();
+          return;
+        }
       nbmSpotQsy (QStringLiteral ("DX cluster"), dx + QStringLiteral (" ") + QString::number (kHz, 'f', 1) + QStringLiteral (" kHz"), apply);
     };
+  connect (table, &QTableWidget::cellPressed, table, [table] (int, int) {
+      table->setProperty ("nbmPressedMs", QDateTime::currentMSecsSinceEpoch ());   // giro 31: vedi nbmClusterRefresh
+    });
   connect (table, &QTableWidget::cellClicked, this, [qsy] (int r, int) {qsy (r, false);});
   connect (table, &QTableWidget::cellDoubleClicked, this, [qsy] (int r, int) {qsy (r, true);});
   auto * hint = new QLabel {tr ("Click = QSY and DX call · double click = QSY and call · row colours as the decodes (JTDX)")
@@ -18308,6 +18321,14 @@ void MainWindow::nbmClusterRefresh ()
   if (!m_nbmClusterWin) return;
   auto * table = m_nbmClusterWin->findChild<QTableWidget *> ("nbmClusterTable");
   if (!table) return;
+  // IC8TEM-Claude (24/12, giro 31): rifacendo la tabella fra i due clic Qt perde la riga premuta e il doppio clic diventa un
+  // clic singolo (con molti spot si rifa' ogni 1,5 s). Finche' puo' arrivare il secondo clic si rimanda al giro dopo
+  if (QDateTime::currentMSecsSinceEpoch () - table->property ("nbmPressedMs").toLongLong () < QApplication::doubleClickInterval () + 100)
+    if (auto * t = m_nbmClusterWin->findChild<QTimer *> ("nbmClusterRefreshTimer"))
+      {
+        if (!t->isActive ()) t->start ();
+        return;
+      }
   auto const bands = m_settings->value ("NBM/Cluster/Bands", QStringList {"6m", "4m", "2m", "70cm", "23cm"}).toStringList ().replaceInStrings (" ", "");   // voce 154
   auto const modes = m_settings->value ("NBM/Cluster/Modes", QStringList {"FT8", "MSK144", "Q65", "CW/SSB"}).toStringList ();
   bool const onlyNew = m_settings->value ("NBM/Cluster/OnlyNew", false).toBool ();

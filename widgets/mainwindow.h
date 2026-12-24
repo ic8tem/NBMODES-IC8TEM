@@ -2573,6 +2573,10 @@ private:
   void nbmFt4Refresh ();
   void nbmFt4Click ();
   void nbmFt4Check (QString const& file);         // prova senza schermo (ctest test_wsjtx_ft4_alert)
+  // voce 766, giro 31: doppio clic su uno spot mentre la radio ci sta ancora andando: si chiama appena conferma
+  void nbmSpotCallWhenTuned (Frequency dial, QString const& dx, std::function<void ()> call);
+  void nbmSpotCallCancel ();
+  bool nbmSpotSettling () const;                   // radio o chiamata in attesa di conferma (solo per le prove)
   void nbmSpotCheck (QString const& file);        // voce 765, prova senza schermo (ctest test_wsjtx_spot_mode)
   void nbmV655Check (QString const& file);         // voci 655-658, prova senza schermo (ctest test_wsjtx_tx1_*)
   void nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const& borrow);   // voce 405, punto 5
