@@ -22418,6 +22418,10 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>More decodes on the small screen</source>
         <translation>יותר פענוחים במסך הקטן</translation>
     </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>שורות צפופות יותר</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36268,6 +36272,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
         <translation>פחות שורות כפתורים, מפל נמוך יותר ורשימות רחבות יותר. הבחירות שלך נשמרות; בטל את הסימון כדי לחזור לפריסה הקודמת.</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>פחות רווח בין פענוח לפענוח: יותר שורות בכל תצוגה.</translation>
     </message>
 </context>
 <context>

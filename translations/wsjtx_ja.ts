@@ -23584,6 +23584,10 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <source>More decodes on the small screen</source>
         <translation>小さい画面でデコードを多く表示</translation>
     </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>行間を詰める</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40726,6 +40730,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
         <translation>ボタンの行を減らし、ウォーターフォールを低く、リストを広くします。自分で選んだ設定は残ります。チェックを外すと以前の配置に戻ります。</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>デコード同士の間隔を狭くし、すべての表示で行数を増やします。</translation>
     </message>
 </context>
 <context>

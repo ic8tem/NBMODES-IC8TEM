@@ -22551,6 +22551,10 @@ Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
         <source>More decodes on the small screen</source>
         <translation>Više dekodiranja na malom zaslonu</translation>
     </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>Gušći redci</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39590,6 +39594,10 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
     <message>
         <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
         <translation>Manje redaka gumba, niži vodopad i širi popisi. Vaši odabiri ostaju; maknite oznaku za povratak na prijašnji raspored.</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>Manje prostora između dekodiranja: više redaka u svim prikazima.</translation>
     </message>
 </context>
 <context>

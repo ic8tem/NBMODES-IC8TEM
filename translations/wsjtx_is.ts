@@ -22418,6 +22418,10 @@ Kallmerki, SNR í dB, fjarlægð eða land, mínútur síðan. ⧉ opnar allan l
         <source>More decodes on the small screen</source>
         <translation>Fleiri afkóðanir á litla skjánum</translation>
     </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>Þéttari línur</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36268,6 +36272,10 @@ Skrá › Stillingar › Tíðnir (smelltu hér til að opna það).</translatio
     <message>
         <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
         <translation>Færri hnapparaðir, lægri fossafall og breiðari listar. Þitt eigið val helst; afhakaðu til að fá fyrra útlit aftur.</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>Minna bil á milli afkóðana: fleiri línur í öllum sýnum.</translation>
     </message>
 </context>
 <context>

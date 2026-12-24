@@ -22763,6 +22763,10 @@ Until the file is back, decoding does not start.</source>
         <source>More decodes on the small screen</source>
         <translation>Больше декодирований на маленьком экране</translation>
     </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>Более плотные строки</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39774,6 +39778,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
         <translation>Меньше рядов кнопок, ниже водопад и шире списки. Ваши настройки сохраняются; снимите отметку, чтобы вернуть прежнее расположение.</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>Меньше расстояние между декодированиями: больше строк во всех видах.</translation>
     </message>
 </context>
 <context>

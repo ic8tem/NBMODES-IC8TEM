@@ -22925,6 +22925,10 @@ Fins que no torni el fitxer, la descodificació no arrenca.</translation>
         <source>More decodes on the small screen</source>
         <translation>Més descodificacions a la pantalla petita</translation>
     </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>Línies més juntes</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40011,6 +40015,10 @@ El meu sufix = %O   El seu sufix = %H   Numeral separador + el meu sufix = %SO  
     <message>
         <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
         <translation>Menys files de botons, cascada més baixa i llistes més amples. Les teves tries es mantenen; desmarca-ho per tornar a la disposició d&apos;abans.</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>Menys espai entre una descodificació i la següent: més línies a totes les vistes.</translation>
     </message>
 </context>
 <context>

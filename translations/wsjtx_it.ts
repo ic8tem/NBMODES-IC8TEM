@@ -24249,6 +24249,10 @@ Nominativo, SNR in dB, distanza o paese, minuti fa. ⧉ apre l&apos;elenco compl
         <source>More decodes on the small screen</source>
         <translation>Più decodifiche sullo schermo piccolo</translation>
     </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>Righe più fitte</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -42337,6 +42341,10 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
     <message>
         <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
         <translation>Meno righe di pulsanti, spettro più basso ed elenchi più larghi. Le tue scelte restano; togli la spunta per tornare alla disposizione di prima.</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>Meno spazio fra una decodifica e l&apos;altra: più righe in tutte le viste.</translation>
     </message>
 </context>
 <context>

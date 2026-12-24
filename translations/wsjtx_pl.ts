@@ -23079,6 +23079,10 @@ Dopóki plik nie wróci, dekodowanie się nie uruchomi.</translation>
         <source>More decodes on the small screen</source>
         <translation>Więcej dekodowań na małym ekranie</translation>
     </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>Ciaśniejsze wiersze</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40135,6 +40139,10 @@ Mój sufiks = %O   Jego sufiks = %H   Cyfra rozdzielająca + mój sufiks = %SO  
     <message>
         <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
         <translation>Mniej rzędów przycisków, niższy wodospad i szersze listy. Twoje własne ustawienia zostają; odznacz, aby wrócić do poprzedniego układu.</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>Mniej miejsca między dekodowaniami: więcej wierszy w każdym widoku.</translation>
     </message>
 </context>
 <context>

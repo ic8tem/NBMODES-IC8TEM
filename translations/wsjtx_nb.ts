@@ -22418,6 +22418,10 @@ Kallesignal, SNR i dB, avstand eller land, minutter siden. ⧉ åpner hele liste
         <source>More decodes on the small screen</source>
         <translation>Flere dekodinger på den lille skjermen</translation>
     </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>Tettere linjer</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36268,6 +36272,10 @@ Fil › Innstillinger › Frekvenser (klikk her for å åpne det).</translation>
     <message>
         <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
         <translation>Færre knapperader, lavere fossefall og bredere lister. Dine egne valg beholdes; fjern krysset for å gå tilbake til det forrige oppsettet.</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>Mindre avstand mellom dekodingene: flere linjer i alle visninger.</translation>
     </message>
 </context>
 <context>

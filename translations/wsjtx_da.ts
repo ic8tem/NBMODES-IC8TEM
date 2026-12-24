@@ -23711,6 +23711,10 @@ Indtil filen er tilbage, starter dekodningen ikke.</translation>
         <source>More decodes on the small screen</source>
         <translation>Flere dekodninger på den lille skærm</translation>
     </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>Tættere linjer</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40861,6 +40865,10 @@ Mit suffiks = %O   Hans suffiks = %H   Adskillende tal + mit suffiks = %SO   Ads
     <message>
         <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
         <translation>Færre rækker med knapper, lavere vandfald og bredere lister. Dine egne valg bevares; fjern markeringen for at gå tilbage til det tidligere layout.</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>Mindre afstand mellem dekodningerne: flere linjer i alle visninger.</translation>
     </message>
 </context>
 <context>

@@ -22544,6 +22544,10 @@ Enquanto o ficheiro não voltar, a descodificação não arranca.</translation>
         <source>More decodes on the small screen</source>
         <translation>Mais descodificações no ecrã pequeno</translation>
     </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>Linhas mais juntas</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39622,6 +39626,10 @@ O meu sufixo = %O   Sufixo dele = %H   Número separador + o meu sufixo = %SO   
     <message>
         <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
         <translation>Menos filas de botões, cascata mais baixa e listas mais largas. As suas escolhas mantêm-se; desmarque para voltar à disposição anterior.</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>Menos espaço entre uma descodificação e a seguinte: mais linhas em todas as vistas.</translation>
     </message>
 </context>
 <context>

@@ -22421,6 +22421,10 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>More decodes on the small screen</source>
         <translation>Daugiau dekodavimų mažame ekrane</translation>
     </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>Glaudesnės eilutės</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36274,6 +36278,10 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
     <message>
         <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
         <translation>Mažiau mygtukų eilučių, žemesnis krioklys ir platesni sąrašai. Jūsų pasirinkimai lieka; nuimkite žymę, kad grįžtumėte prie ankstesnio išdėstymo.</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>Mažiau vietos tarp dekodavimų: daugiau eilučių visuose rodiniuose.</translation>
     </message>
 </context>
 <context>

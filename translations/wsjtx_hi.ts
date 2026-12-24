@@ -22418,6 +22418,10 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>More decodes on the small screen</source>
         <translation>छोटी स्क्रीन पर अधिक डिकोड</translation>
     </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>अधिक पास-पास पंक्तियाँ</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36268,6 +36272,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
         <translation>बटनों की कम पंक्तियाँ, नीचा वॉटरफ़ॉल और चौड़ी सूचियाँ। आपकी अपनी पसंद बनी रहती है; पहले वाले लेआउट के लिए चिह्न हटाएँ।</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>एक डिकोड और अगले के बीच कम जगह: हर दृश्य में अधिक पंक्तियाँ।</translation>
     </message>
 </context>
 <context>

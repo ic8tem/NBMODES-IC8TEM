@@ -22415,6 +22415,10 @@ Tanda panggil, SNR dalam dB, jarak atau negara, berapa menit lalu. ⧉ membuka d
         <source>More decodes on the small screen</source>
         <translation>Lebih banyak dekode di layar kecil</translation>
     </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>Baris lebih rapat</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36262,6 +36266,10 @@ File › Pengaturan › Frekuensi (klik di sini untuk membukanya).</translation>
     <message>
         <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
         <translation>Baris tombol lebih sedikit, waterfall lebih rendah dan daftar lebih lebar. Pilihan Anda tetap; hapus centang untuk kembali ke tata letak sebelumnya.</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>Jarak antar dekode lebih kecil: lebih banyak baris di semua tampilan.</translation>
     </message>
 </context>
 <context>

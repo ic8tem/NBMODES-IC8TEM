@@ -22983,6 +22983,10 @@ Solange die Datei fehlt, startet die Dekodierung nicht.</translation>
         <source>More decodes on the small screen</source>
         <translation>Mehr Dekodierungen auf dem kleinen Bildschirm</translation>
     </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>Engere Zeilen</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40036,6 +40040,10 @@ Mein Suffix = %O   Sein Suffix = %H   Trennziffer + mein Suffix = %SO   Trennzif
     <message>
         <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
         <translation>Weniger Tastenreihen, niedrigerer Wasserfall und breitere Listen. Ihre eigenen Einstellungen bleiben; Haken entfernen, um zur vorherigen Anordnung zurückzukehren.</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>Weniger Abstand zwischen den Dekodierungen: mehr Zeilen in jeder Ansicht.</translation>
     </message>
 </context>
 <context>

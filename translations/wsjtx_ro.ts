@@ -22421,6 +22421,10 @@ Indicativ, SNR în dB, distanță sau țară, acum câte minute. ⧉ deschide li
         <source>More decodes on the small screen</source>
         <translation>Mai multe decodări pe ecranul mic</translation>
     </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>Rânduri mai apropiate</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36274,6 +36278,10 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
     <message>
         <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
         <translation>Mai puține rânduri de butoane, cascadă mai joasă și liste mai late. Alegerile tale rămân; debifează pentru a reveni la aranjamentul de dinainte.</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>Mai puțin spațiu între o decodare și următoarea: mai multe rânduri în toate vizualizările.</translation>
     </message>
 </context>
 <context>

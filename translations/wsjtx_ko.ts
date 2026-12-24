@@ -22415,6 +22415,10 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>More decodes on the small screen</source>
         <translation>작은 화면에서 디코딩 더 많이 보기</translation>
     </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>줄 간격 좁게</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36262,6 +36266,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
         <translation>버튼 줄은 줄이고 워터폴은 낮추고 목록은 넓힙니다. 직접 고른 설정은 유지됩니다. 이전 배치로 돌아가려면 체크를 해제하십시오.</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>디코드 사이의 간격을 줄여 모든 보기에서 더 많은 줄을 표시합니다.</translation>
     </message>
 </context>
 <context>

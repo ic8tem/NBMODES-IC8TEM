@@ -22418,6 +22418,10 @@ Call, SNR in dB, afstand of land, minuten geleden. ⧉ opent de volledige lijst.
         <source>More decodes on the small screen</source>
         <translation>Meer decodes op het kleine scherm</translation>
     </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>Regels dichter op elkaar</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36268,6 +36272,10 @@ Bestand › Instellingen › Frequenties (klik hier om het te openen).</translat
     <message>
         <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
         <translation>Minder knoppenrijen, lagere waterval en bredere lijsten. Je eigen keuzes blijven; vink uit om terug te gaan naar de vorige indeling.</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>Minder ruimte tussen de decodes: meer regels in elke weergave.</translation>
     </message>
 </context>
 <context>

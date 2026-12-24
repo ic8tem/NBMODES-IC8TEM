@@ -22742,6 +22742,10 @@ Amíg a fájl nincs meg, a dekódolás nem indul el.</translation>
         <source>More decodes on the small screen</source>
         <translation>Több dekódolás a kis képernyőn</translation>
     </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>Sűrűbb sorok</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39727,6 +39731,10 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
     <message>
         <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
         <translation>Kevesebb gombsor, alacsonyabb vízesés és szélesebb listák. A saját választásaid megmaradnak; a korábbi elrendezéshez vedd ki a pipát.</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>Kevesebb hely a dekódolások között: több sor minden nézetben.</translation>
     </message>
 </context>
 <context>

@@ -22548,6 +22548,10 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
         <source>More decodes on the small screen</source>
         <translation>Rohkem dekodeeringuid väikesel ekraanil</translation>
     </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>Tihedamad read</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39595,6 +39599,10 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
     <message>
         <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
         <translation>Vähem nupuridu, madalam juga ja laiemad loendid. Sinu enda valikud jäävad; eelmise paigutuse taastamiseks eemalda märge.</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>Vähem ruumi dekodeeringute vahel: rohkem ridu igas vaates.</translation>
     </message>
 </context>
 <context>

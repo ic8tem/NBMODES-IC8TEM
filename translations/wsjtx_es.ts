@@ -23719,6 +23719,10 @@ Hasta que el archivo vuelva, la decodificación no arranca.</translation>
         <source>More decodes on the small screen</source>
         <translation>Más decodificaciones en la pantalla pequeña</translation>
     </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>Líneas más juntas</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40917,6 +40921,10 @@ Mi sufijo = %O   Su sufijo = %H   Número separador + mi sufijo = %SO   Número 
     <message>
         <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
         <translation>Menos filas de botones, cascada más baja y listas más anchas. Sus propias elecciones se conservan; desmárquelo para volver a la disposición anterior.</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>Menos espacio entre una decodificación y la siguiente: más líneas en todas las vistas.</translation>
     </message>
 </context>
 <context>

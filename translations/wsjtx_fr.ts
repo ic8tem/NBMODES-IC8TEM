@@ -22541,6 +22541,10 @@ Tant que le fichier n&apos;est pas revenu, le décodage ne démarre pas.</transl
         <source>More decodes on the small screen</source>
         <translation>Plus de décodages sur le petit écran</translation>
     </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>Lignes plus serrées</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39581,6 +39585,10 @@ Mon suffixe = %O   Son suffixe = %H   Chiffre séparateur + mon suffixe = %SO   
     <message>
         <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
         <translation>Moins de rangées de boutons, waterfall plus bas et listes plus larges. Vos propres choix restent ; décochez pour revenir à la disposition d&apos;avant.</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>Moins d&apos;espace entre un décodage et le suivant : plus de lignes dans toutes les vues.</translation>
     </message>
 </context>
 <context>

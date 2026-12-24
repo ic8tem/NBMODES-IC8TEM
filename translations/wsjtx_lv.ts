@@ -22423,6 +22423,10 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
         <source>More decodes on the small screen</source>
         <translation>Vairāk dekodējumu mazajā ekrānā</translation>
     </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>Ciešākas rindas</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39287,6 +39291,10 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
     <message>
         <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
         <translation>Mazāk pogu rindu, zemāks ūdenskritums un platāki saraksti. Jūsu izvēles paliek; noņemiet atzīmi, lai atgrieztos pie iepriekšējā izkārtojuma.</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>Mazāk vietas starp dekodējumiem: vairāk rindu visos skatos.</translation>
     </message>
 </context>
 <context>

@@ -22542,6 +22542,10 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <source>More decodes on the small screen</source>
         <translation>Küçük ekranda daha çok çözüm</translation>
     </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>Daha sık satırlar</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39560,6 +39564,10 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
     <message>
         <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
         <translation>Daha az düğme satırı, daha alçak şelale ve daha geniş listeler. Kendi seçimleriniz kalır; önceki düzene dönmek için işareti kaldırın.</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>Çözümler arasında daha az boşluk: her görünümde daha çok satır.</translation>
     </message>
 </context>
 <context>

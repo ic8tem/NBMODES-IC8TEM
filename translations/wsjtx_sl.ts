@@ -22020,6 +22020,10 @@ Klicni znak, SNR v dB, razdalja ali država, pred koliko minutami. ⧉ odpre cel
         <source>More decodes on the small screen</source>
         <translation>Več dekodiranj na majhnem zaslonu</translation>
     </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>Gostejše vrstice</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -39534,6 +39538,10 @@ Moja pripona = %O   Njegova pripona = %H   Ločilna števka + moja pripona = %SO
     <message>
         <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
         <translation>Manj vrstic gumbov, nižji slap in širši seznami. Vaše izbire ostanejo; za prejšnjo razporeditev odstranite kljukico.</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>Manj prostora med dekodiranji: več vrstic v vseh pogledih.</translation>
     </message>
 </context>
 <context>

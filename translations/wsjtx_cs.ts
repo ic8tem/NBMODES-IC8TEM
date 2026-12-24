@@ -22421,6 +22421,10 @@ Značka, SNR v dB, vzdálenost nebo země, před kolika minutami. ⧉ otevře ce
         <source>More decodes on the small screen</source>
         <translation>Více dekódování na malé obrazovce</translation>
     </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>Hustší řádky</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36274,6 +36278,10 @@ Soubor › Nastavení › Frekvence (kliknutím sem je otevřete).</translation>
     <message>
         <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
         <translation>Méně řad tlačítek, nižší vodopád a širší seznamy. Vaše volby zůstanou; zrušením zaškrtnutí se vrátí předchozí rozložení.</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>Méně místa mezi dekódováními: více řádků ve všech zobrazeních.</translation>
     </message>
 </context>
 <context>

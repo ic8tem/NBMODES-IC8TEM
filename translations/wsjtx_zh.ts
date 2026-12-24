@@ -23490,6 +23490,10 @@ Until the file is back, decoding does not start.</source>
         <source>More decodes on the small screen</source>
         <translation>小屏幕上显示更多解码</translation>
     </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>行距更紧</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40585,6 +40589,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
         <translation>按钮行更少，瀑布图更矮，列表更宽。您自己的选择保持不变；取消勾选可恢复以前的布局。</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>解码行之间的间距更小：所有视图中显示更多行。</translation>
     </message>
 </context>
 <context>

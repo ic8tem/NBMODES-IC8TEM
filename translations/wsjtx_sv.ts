@@ -22534,6 +22534,10 @@ Tills filen är tillbaka startar inte avkodningen.</translation>
         <source>More decodes on the small screen</source>
         <translation>Fler avkodningar på den lilla skärmen</translation>
     </message>
+    <message>
+        <source>Closer lines</source>
+        <translation>Tätare rader</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39545,6 +39549,10 @@ Mitt suffix = %O   Hans suffix = %H   Skiljesiffra + mitt suffix = %SO   Skiljes
     <message>
         <source>Fewer rows of buttons, lower waterfall and wider lists. Your own choices stay; untick to go back to the layout of before.</source>
         <translation>Färre knapprader, lägre vattenfall och bredare listor. Dina egna val behålls; avmarkera för att gå tillbaka till den tidigare layouten.</translation>
+    </message>
+    <message>
+        <source>Less space between one decode and the next: more lines in every view.</source>
+        <translation>Mindre avstånd mellan avkodningarna: fler rader i alla vyer.</translation>
     </message>
 </context>
 <context>
