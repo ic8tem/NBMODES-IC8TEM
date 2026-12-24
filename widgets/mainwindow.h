@@ -1047,7 +1047,7 @@ private:
   void nbmMaSkipTx1 ();
   QAction * nbmSkipTx1Action ();
   // IC8TEM-Claude (22/12, voce 655, CE3SX): «Pulisci DX» in ogni vista
-  QWidget * nbmBuildDxHead ();
+  void nbmBuildDxClear ();   // voce 767: la «×» nella casella del nominativo
   void nbmClearDx (char const * where);
   bool nbmMaReleaseDx (QString const& call);
   // IC8TEM-Claude (5/12, Tx1 dal clic destro): «Chiama con il locatore (Tx1)» / «Chiama col rapporto (Tx2)»

@@ -3805,7 +3805,7 @@ Esempio: sei **IK0NHT** (JN61) e in 20 m FT8 senti `CQ K1ABC FN42`.
 
 ## Togliere il DX: «Pulisci DX»
 
-**Pulisci DX** sta accanto a nominativo e locatore del DX, in ogni vista (dalla 1.13.0). Dove il posto è poco il pulsante è più corto, «× DX» o solo «×»: il fumetto dice il nome. Svuota **nominativo**, **locatore** e **rapporti** e si torna al CQ (Tx6; in Hound al Tx1). Il tasto **F4** e il **clic destro su Nominativo DX** fanno lo stesso.
+**Pulisci DX** è la **«×»** dentro la casella del nominativo DX, a destra, uguale in ogni vista (dalla 1.14.0; nella 1.13.0 era un pulsante sopra il locatore). Nella vista JTDX c'è anche fra i comandi. Svuota **nominativo**, **locatore**, **rapporti** e i messaggi **Tx1-Tx5** e si torna al CQ (Tx6; in Hound al Tx1). Non accende mai la trasmissione. Un Tx5 tenuto da te resta, a meno che non nomini la stazione tolta. Il tasto **F4** e il **clic destro su Nominativo DX** fanno lo stesso.
 
 - **Se un QSO era in corso**, Abilita TX si spegne. Un messaggio già in aria finisce, non si taglia a metà. Per fermare subito la trasmissione c'è **Esc**, che pulisce anche il DX.
 - **Con la Multi Answer a uno slot** la stazione viene lasciata e si passa alla prossima in coda; se ti richiama rientra come tutte. **Con più slot** i QSO negli slot vanno avanti: il pulsante svuota solo la casella.

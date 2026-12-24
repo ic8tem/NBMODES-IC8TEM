@@ -1485,7 +1485,7 @@ if (WSJT_ENABLE_TESTS)
   endforeach ()
   set_tests_properties (test_wsjtx_tx1_tx1 PROPERTIES FIXTURES_SETUP tx1_saltato)
   set_tests_properties (test_wsjtx_tx1_riavvio PROPERTIES FIXTURES_REQUIRED tx1_saltato)
-  # IC8TEM-Claude (22/12, voce 655, CE3SX): «Pulisci DX» in ogni vista e tema, con le misure di ogni vista, a 1024x705
+  # IC8TEM-Claude (22/12, voce 655, CE3SX; 24/12, voce 767): la «×» del DX in ogni vista e tema, con le misure di ogni vista, a 1024x705
   # (1024x768 meno barra delle applicazioni e titolo) in tedesco e in scala 125%; trasmissione in corso e Multi Answer
   foreach (_nbm_cdx IN ITEMS "viste;;1;it" "1024;1024x705;1;de" "125;819x564;1.25;it")
     list (GET _nbm_cdx 0 _nbm_cdx_name)

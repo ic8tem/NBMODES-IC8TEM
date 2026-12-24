@@ -71,6 +71,7 @@
 #include "NbmCompactBarFit.hpp"
 #include "NbmGridSnap.hpp"
 #include "NbmView1024.hpp"
+#include "NbmBoxClear.hpp"
 #include "NbmWaitPounce.hpp"
 #include "NbmWheelGuard.hpp"
 
@@ -418,20 +419,18 @@ void MainWindow::nbm1024Enter ()
   ui->DX_Call_Button->setText (tr ("DX"));
   {
     QFontMetrics const fm {ui->dxCallEntry->font ()};
-    resize (ui->dxCallEntry, fm.horizontalAdvance (QStringLiteral ("IK0NHT/PM")) + 12, -1);
+    resize (ui->dxCallEntry, fm.horizontalAdvance (QStringLiteral ("IK0NHT/PM")) + 12 + nbm::BoxClear::room (), -1);   // voce 767: con la «×»
     resize (ui->dxGridEntry, fm.horizontalAdvance (QStringLiteral ("JN61AB")) + 12, -1);
   }
   resize (ui->DX_Call_Button, -1, txH);
   resize (ui->dxCallEntry, -1, txH);
   resize (ui->dxGridEntry, -1, txH);
-  resize (findChild<QWidget *> (QStringLiteral ("nbmClearDx")), -1, txH);
   resize (findChild<QWidget *> (QStringLiteral ("nbmPeriodBarTop")), -1, 16);
   resize (dxW, -1, -1);   // voce 562: solo per rimettere uscendo le misure che cambia nbm1024Arrange
   resize (bw, -1, -1);
   if (auto * dg = qobject_cast<QGridLayout *> (dxW->layout ()))
     {
-      // voce 655: dopo il locatore «Pulisci DX» (nbmDxHead, con l'etichetta «Locatore» nascosta)
-      QWidget * const row[] {ui->DX_Call_Button, ui->dxCallEntry, ui->dxGridEntry, findChild<QWidget *> (QStringLiteral ("nbmDxHead")), ui->labAz};
+      QWidget * const row[] {ui->DX_Call_Button, ui->dxCallEntry, ui->dxGridEntry, ui->label_4, ui->labAz};   // «Locatore» e' nascosta
       for (auto * w : row) if (w) dg->removeWidget (w);
       for (int c = 0; c < 5; ++c) dg->setColumnStretch (c, c == 1 || c == 2 ? 1 : 0);
       for (int i = 0; i < 5; ++i) if (row[i]) dg->addWidget (row[i], 0, i);
@@ -804,9 +803,8 @@ bool MainWindow::nbm1024FitDx ()
   if (at < 0 || dxW->width () <= 0) return false;
   auto const m = g->contentsMargins ();
   int need = m.left () + m.right () + ui->labAz->sizeHint ().width ();
-  for (QWidget * w : {static_cast<QWidget *> (ui->DX_Call_Button), static_cast<QWidget *> (ui->dxCallEntry), static_cast<QWidget *> (ui->dxGridEntry),
-                      findChild<QWidget *> (QStringLiteral ("nbmClearDx"))})
-    if (w) need += std::max (w->minimumWidth (), w->minimumSizeHint ().width ()) + std::max (0, g->horizontalSpacing ());
+  for (QWidget * w : {static_cast<QWidget *> (ui->DX_Call_Button), static_cast<QWidget *> (ui->dxCallEntry), static_cast<QWidget *> (ui->dxGridEntry)})
+    need += std::max (w->minimumWidth (), w->minimumSizeHint ().width ()) + std::max (0, g->horizontalSpacing ());
   bool const below = need > dxW->width () && !ui->labAz->text ().isEmpty ();
   int r = 0, c = 0, rs = 0, cs = 0;
   g->getItemPosition (at, &r, &c, &rs, &cs);
@@ -1018,7 +1016,7 @@ void MainWindow::nbm1024Check (QString const& file)
              && m_nbm1024->vol && m_nbm1024->vol->isVisible () && m_nbm1024->vol->width () >= m_nbm1024->vol->minimumSizeHint ().width (),
              m_nbm1024->belowOn ? QStringLiteral ("con Vol TX sulla riga dei secondi") : QStringLiteral ("con Vol TX nella fascia"));
       // comandi: visibili, dentro la finestra, scritta intera, nessuno sopra un altro
-      QList<QWidget *> must {ui->DX_Call_Button, ui->dxCallEntry, ui->dxGridEntry, findChild<QWidget *> (QStringLiteral ("nbmClearDx")), ui->autoButton, ui->stopTxButton, ui->monitorButton,
+      QList<QWidget *> must {ui->DX_Call_Button, ui->dxCallEntry, ui->dxGridEntry, ui->autoButton, ui->stopTxButton, ui->monitorButton,
                              ui->logQSOButton, m_nbm1024->more, ui->txb1, ui->txb2, ui->txb3, ui->txb4, ui->txb5, ui->txb6,
                              ui->tx1, ui->tx2, ui->tx3, ui->tx4, ui->tx5, ui->tx6, findChild<QWidget *> (QStringLiteral ("nbmG19Auto"))};
       bad.clear ();

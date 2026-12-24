@@ -5,42 +5,29 @@
 #include "ui_mainwindow.h"
 
 #include <QAction>
-#include <QGridLayout>
-#include <QHBoxLayout>
 #include <QSettings>
 #include <QSignalBlocker>
 #include <QTimer>
 
 #include "Configuration.hpp"
 #include "Logger.hpp"
-#include "widgets/NbmFitButton.hpp"
+#include "widgets/NbmBoxClear.hpp"
 #include "widgets/NbmTx1Choice.hpp"
 
 // ---- voce 655: «Pulisci DX» in ogni vista ----
 
-// Felipe CE3SX: «Clear dx ? Only with esc keyboard? Need a button for that please». C'era solo nella vista JTDX. Ora sta sopra il
-// campo del locatore, a destra della scritta «Locatore»: il pezzo intero va con il blocco del DX in vista normale, Classica, MSHV,
-// compatta e 1024 (la JTDX prende solo l'etichetta: il suo pulsante e' fra i comandi). Dove il nome non ci sta: «× DX» o «×»
-QWidget * MainWindow::nbmBuildDxHead ()
+// Felipe CE3SX: «Clear dx ? Only with esc keyboard? Need a button for that please». C'era solo nella vista JTDX.
+// IC8TEM-Claude (24/12, voce 767, IC8TEM: «in tutte le gui serve un pulsante di cancella il call dalla casella preposta», foto di
+// DK5EW): stava sopra il locatore e dove il posto mancava diceva «× DX» o «×»: sembrava del locatore, e chi l'aveva davanti non
+// l'ha riconosciuto. Lo stesso pulsante ora e' la «×» dentro la casella del nominativo, uguale in ogni vista. Nella JTDX resta
+// anche «Pulisci DX» fra i comandi, come in JTDX
+void MainWindow::nbmBuildDxClear ()
 {
-  auto * grid = ui->DXCall_gridLayout;
-  auto * head = new QWidget {ui->DX_controls_widget};
-  head->setObjectName (QStringLiteral ("nbmDxHead"));
-  head->setSizePolicy (QSizePolicy::Preferred, QSizePolicy::Fixed);
-  auto * row = new QHBoxLayout {head};
-  row->setContentsMargins (0, 0, 0, 0);
-  row->setSpacing (0);   // l'etichetta ha gia' il suo margine
-  grid->removeWidget (ui->label_4);
-  row->addWidget (ui->label_4);
-  row->addStretch (1);
-  auto * clear = new nbm::FitButton {{tr ("Clear DX"), QStringLiteral ("× DX"), QStringLiteral ("×")}, head};
+  auto * clear = new nbm::BoxClear {ui->dxCallEntry};
   clear->setObjectName (QStringLiteral ("nbmClearDx"));
-  clear->setToolTip (tr ("Clear DX") + QLatin1Char ('\n') + tr ("Empty DX callsign and grid and the reports: the QSO starts over"));
-  connect (clear, &QPushButton::clicked, this, [this] {nbmClearDx ("pulsante");});
-  row->addWidget (clear);
-  grid->addWidget (head, 0, 1);
-  setTabOrder (ui->dxGridEntry, clear);
-  return head;
+  clear->setAccessibleName (tr ("Clear DX"));
+  clear->setToolTip (tr ("Clear DX") + QStringLiteral (" (F4)\n") + tr ("Empty DX callsign and grid and the reports: the QSO starts over"));
+  connect (clear, &QAbstractButton::clicked, this, [this] {nbmClearDx ("la x della casella");});
 }
 
 // stesso effetto da ogni vista, da F4 e dal clic destro su «Nominativo DX»: via nominativo, locatore (anche scritto da solo:
@@ -55,6 +42,8 @@ void MainWindow::nbmClearDx (char const * where)
   if (nbmMaReleaseDx (dx)) m_QSOProgress = CALLING;
   clearDX ();
   ui->dxGridEntry->clear ();
+  // voce 767: un Tx5 tenuto dall'operatore resta, ma non se chiama la stazione appena tolta
+  if (!dx.isEmpty () && nbm::box::callsStation (ui->tx5->currentText (), dx)) ui->tx5->setCurrentText (QString {});
 }
 
 // ---- voce 658: Tx1 saltato resta saltato (come «SkipTx1» di JTDX) ----
