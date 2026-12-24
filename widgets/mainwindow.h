@@ -2561,6 +2561,8 @@ private:
   void nbmDxTune (QString const& source, double rf, int audio, QString const& call, QString const& mode,
                   QString const& grid = QString {});
   void nbmClusterDial (double kHz, char const * mode, double& dialHz, int& audio) const;
+  // voce 766: dove va la radio per uno spot nel modo in corso, e la nota RX (0 = resta quella che c'e')
+  Frequency nbmSpotDial (double kHz, QString const& mode, int& audio) const;
   // voce 765: vero = lo spot e' dell'altro modo fra FT8 e FT4 e ci pensa nbmDxTune
   bool nbmSpotOtherMode (QString const& source, double kHz, QString const& dx, QString const& grid, QString const& mode);
   int nbmDxFlags (QString const& call, QString const& grid, double rfHz, QString const& mode, QString * band, QString * country) const;

@@ -136,6 +136,32 @@ class TestNbmFt4Alert final : public QObject
     QCOMPARE (audio, 0);
   }
 
+  // voce 766: il DX resta udibile anche fuori dalle frequenze di lavoro
+  Q_SLOT void spotOutsideList ()
+  {
+    QList<double> const dials {14.074e6, 14.090e6};
+    struct Row {double rf, now, dial; int audio;};
+    for (auto const& r : {Row {14.0753e6, 7.074e6, 14.074e6, 1300},     // in lista
+                          Row {14.0740e6, 7.074e6, 14.074e6, 0},        // solo la dial: nota com'era
+                          Row {14.0741e6, 7.074e6, 14.074e6, 0},
+                          Row {14.0950e6, 7.074e6, 14.095e6, 0},        // kHz tondo: dial annunciata
+                          Row {14.0950e6, 14.0935e6, 14.095e6, 0},
+                          Row {14.0952e6, 7.074e6, 14.094e6, 1200},
+                          Row {14.0953e6, 7.074e6, 14.095e6, 300},
+                          Row {14.0955e6, 7.074e6, 14.095e6, 500},
+                          Row {14.0959e6, 7.074e6, 14.095e6, 900},
+                          Row {14.0952e6, 14.0935e6, 14.0935e6, 1700},  // gia' in banda audio: ferma
+                          Row {14.0952e6, 14.0951e6, 14.094e6, 1200},   // troppo in basso
+                          Row {14.0952e6, 14.0920e6, 14.094e6, 1200}})  // troppo in alto
+      {
+        double dial = 0;
+        int audio = -1;
+        spotDial (r.rf, dials, r.now, dial, audio);
+        QCOMPARE (dial, r.dial);
+        QCOMPARE (audio, r.audio);
+      }
+  }
+
   Q_SLOT void onlyInPlainFt8 ()
   {
     Place p;

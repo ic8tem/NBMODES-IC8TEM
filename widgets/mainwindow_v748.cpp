@@ -220,7 +220,7 @@ void MainWindow::nbmClusterDial (double kHz, char const * mode, double& dialHz, 
   // frequency_list (), non il modello: quello e' filtrato sul modo in corso e le frequenze dell'altro non ci sono
   for (auto const& item : m_config.frequencies ()->frequency_list ())
     if (item.mode_ == wanted) dials << double (item.frequency_);
-  nbm::ft4alert::splitRf (kHz * 1000., dials, dialHz, audio);
+  nbm::ft4alert::spotDial (kHz * 1000., dials, double (m_operatingFrequency.rx ()), dialHz, audio);
 }
 
 // DX cluster: solo gli spot che dicono FT4, solo le bande scelte nella finestra del cluster e non tolte dalle pillole

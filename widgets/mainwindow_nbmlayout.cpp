@@ -18227,11 +18227,14 @@ void MainWindow::nbmClusterWindow ()
         }
       auto apply = [this, kHz, dx, grid, call, mode] {
           // QSY rifiutato (TX o Tune): niente nominativo e soprattutto niente Abilita TX sulla banda vecchia
-          if (!requestNominalFrequencyChange (Frequency (qRound64 (kHz * 1000.0)), FrequencyRequestOrigin::User))
+          int audio = 0;
+          auto const dial = nbmSpotDial (kHz, mode, audio);   // voce 766: in FT8 e FT4 dial di lavoro e nota sul DX
+          if (!requestNominalFrequencyChange (dial, FrequencyRequestOrigin::User))
             {
               LOG_INFO ("DX cluster: QSY verso " << dx << " rifiutato, niente nominativo ne' TX");
               return;
             }
+          if (audio > 0) ui->RxFreqSpinBox->setValue (audio);
           ui->dxCallEntry->setText (dx);
           if (!grid.isEmpty ()) ui->dxGridEntry->setText (grid);
           genStdMsgs (m_rpt);
