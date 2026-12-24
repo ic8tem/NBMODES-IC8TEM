@@ -111,7 +111,7 @@ Senza questi numeri non si può dire se la somma va bene su un PC con 2 core e 4
 
 ## Dove sono i dati
 
-Tutto resta sul PC, in `C:/Users/IC8TEM/Documents/NBMODES-build/bench-v761`:
+Tutto resta sul PC, in `NBMODES-build/bench-v761`:
 
 - `prova/`: sorgenti e programmi (`somma.f90`, `nbm_somma.f90`, `innesto.js`, `collega.sh`);
 - `wav/`: registrazioni copiate e simulate; `dump/`: candidati salvati; `ris/`: righe lette e risultati delle somme;
