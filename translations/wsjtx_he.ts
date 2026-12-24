@@ -1570,7 +1570,7 @@
     <message>
         <location filename="../Configuration.cpp" line="3763"/>
         <source>Transverter offset = rig frequency - displayed frequency. Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
-        <translation>היסט Transverter = תדר הרדיו - התדר המוצג. דוגמה: רדיו ב-144 MHz כדי להציג 10368 MHz -&gt; היסט -10224 MHz.</translation>
+        <translation>היסט Transverter = תדר הרדיו - התדר המוצג. דוגמה: רדיו ב-‎144 MHz כדי להציג ‎10368 MHz -&gt; היסט ‎-10224 MHz.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3768"/>
@@ -1580,17 +1580,17 @@
     <message>
         <location filename="../Configuration.cpp" line="3793"/>
         <source>%1: with this offset the rig would go below 0 Hz at %2 MHz: check the sign.</source>
-        <translation>%1: עם היסט זה הרדיו ירד מתחת ל-0 Hz ב-%2 MHz: בדוק את הסימן.</translation>
+        <translation>%1: עם היסט זה הרדיו ירד מתחת ל-‎0 Hz ב-‎%2 MHz: בדוק את הסימן.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3796"/>
         <source>%1: to display %2 MHz the rig will go to %3 MHz.</source>
-        <translation>%1: כדי להציג %2 MHz הרדיו יעבור ל-%3 MHz.</translation>
+        <translation>%1: כדי להציג ‎%2 MHz הרדיו יעבור ל-‎%3 MHz.</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3799"/>
         <source>%1: to display %2 MHz the rig will go to %3 MHz (TX %4 MHz).</source>
-        <translation>%1: כדי להציג %2 MHz הרדיו יעבור ל-%3 MHz (TX %4 MHz).</translation>
+        <translation>%1: כדי להציג ‎%2 MHz הרדיו יעבור ל-‎%3 MHz (TX ‎%4 MHz).</translation>
     </message>
     <message>
         <location filename="../Configuration.cpp" line="3829"/>
@@ -2021,7 +2021,7 @@ Apply them?</source>
         <translation>הגדרות עובדות:
 %1
 
-תדר שנקרא מהרדיו: %2 MHz
+תדר שנקרא מהרדיו: ‎%2 MHz
 
 להחיל אותן?</translation>
     </message>
@@ -2581,7 +2581,7 @@ Hamlib שהוחזר ישמש לאחר הפעלה מחדש</translation>
     <message>
         <location filename="../Configuration.cpp" line="2819"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;With a TCI radio (SunSDR/ExpertSDR) NBMODES slowly adjusts the receiver gain (AGC gain) so that the input level stays near 30 dB on the level meter. Only while receiving, at most one 3 dB step every two periods, within 20 dB of the value found at start; the original value is restored when the option is turned off or the radio is closed.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;עם רדיו TCI (SunSDR/ExpertSDR) NBMODES מכוון לאט את הגבר המקלט (הגבר AGC) כך שרמת הכניסה תישאר קרוב ל-30 dB במד הרמה. רק בזמן קליטה, לכל היותר צעד אחד של 3 dB כל שתי תקופות, בטווח של 20 dB מהערך שנמצא בהתחלה; הערך המקורי משוחזר כשמכבים את האפשרות או סוגרים את הרדיו.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;עם רדיו TCI (SunSDR/ExpertSDR) NBMODES מכוון לאט את הגבר המקלט (הגבר AGC) כך שרמת הכניסה תישאר קרוב ל-‎30 dB במד הרמה. רק בזמן קליטה, לכל היותר צעד אחד של ‎3 dB כל שתי תקופות, בטווח של ‎20 dB מהערך שנמצא בהתחלה; הערך המקורי משוחזר כשמכבים את האפשרות או סוגרים את הרדיו.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Latitude:</source>
@@ -2654,11 +2654,11 @@ Hamlib שהוחזר ישמש לאחר הפעלה מחדש</translation>
     </message>
     <message>
         <source>Connecting to the radio: %1 (%2 s)</source>
-        <translation>מתחבר לרדיו: %1 (%2 s)</translation>
+        <translation>מתחבר לרדיו: %1 (‎%2 s)</translation>
     </message>
     <message>
         <source>Radio connected in %1 s (longest step: %2, %3 s)</source>
-        <translation>הרדיו מחובר תוך %1 s (השלב הארוך ביותר: %2, %3 s)</translation>
+        <translation>הרדיו מחובר תוך ‎%1 s (השלב הארוך ביותר: %2, ‎%3 s)</translation>
     </message>
     <message>
         <source>Switching off the radio at closing is not enabled.</source>
@@ -2745,7 +2745,7 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     <message>
         <location filename="../Configuration.cpp" line="1"/>
         <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>מפענח FSK441 שני (N), אופציונלי, כבוי כברירת מחדל. הוא רץ אחרי MSHV על אותו שמע ומחפש פינגים ב-4 הטונים בלבד, עם הרעש של השנייה השקטה ביותר בתקופה; קליקים רחבי-פס נזרקים. CPU: כ-20 ms לתקופה של 30 s במחשב חדש, פי כמה במחשב ישן. שורות שנמצאו רק על ידו מסומנות (N): הן מוצגות ונרשמות, אך אינן מקדמות את הרצף האוטומטי ואינן נחשבות כ-DX שנשמע.</translation>
+        <translation>מפענח FSK441 שני (N), אופציונלי, כבוי כברירת מחדל. הוא רץ אחרי MSHV על אותו שמע ומחפש פינגים ב-4 הטונים בלבד, עם הרעש של השנייה השקטה ביותר בתקופה; קליקים רחבי-פס נזרקים. CPU: כ-‎20 ms לתקופה של ‎30 s במחשב חדש, פי כמה במחשב ישן. שורות שנמצאו רק על ידו מסומנות (N): הן מוצגות ונרשמות, אך אינן מקדמות את הרצף האוטומטי ואינן נחשבות כ-DX שנשמע.</translation>
     </message>
     <message>
         <source>Halt Tx when SWR stays above</source>
@@ -2838,11 +2838,11 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     </message>
     <message>
         <source>Audio at 12 kHz</source>
-        <translation>שמע ב-12 kHz</translation>
+        <translation>שמע ב-‎12 kHz</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Ask the SDR program for TCI audio at 12000 Hz instead of 48000 Hz: four times less data and no down-sampling filter, useful on slow PCs. If the SDR program does not accept it, NBMODES keeps working at 48000 Hz. Applies the next time the TCI audio starts.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;בקש מתוכנת ה-SDR שמע TCI ב-12000 Hz במקום 48000 Hz: פי ארבעה פחות נתונים וללא מסנן הורדת דגימה, שימושי במחשבים איטיים. אם תוכנת ה-SDR לא מקבלת זאת, NBMODES ממשיך לעבוד ב-48000 Hz. חל בפעם הבאה ששמע ה-TCI מתחיל.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;בקש מתוכנת ה-SDR שמע TCI ב-‎12000 Hz במקום ‎48000 Hz: פי ארבעה פחות נתונים וללא מסנן הורדת דגימה, שימושי במחשבים איטיים. אם תוכנת ה-SDR לא מקבלת זאת, NBMODES ממשיך לעבוד ב-‎48000 Hz. חל בפעם הבאה ששמע ה-TCI מתחיל.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>TCI server for other programs</source>
@@ -4743,7 +4743,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="118"/>
         <source>Synthetic audio fixture must be %1 Hz for downsample factor %2; found %3 Hz.</source>
-        <translation>מתקן השמע הסינתטי חייב להיות %1 Hz עבור מקדם דגימה מופחתת %2; נמצא %3 Hz.</translation>
+        <translation>מתקן השמע הסינתטי חייב להיות ‎%1 Hz עבור מקדם דגימה מופחתת %2; נמצא ‎%3 Hz.</translation>
     </message>
     <message>
         <location filename="../Audio/FixtureAudioInput.cpp" line="128"/>
@@ -5301,7 +5301,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="357"/>
         <source>The FT8 capture is not 48 kHz mono signed 16-bit little-endian PCM.</source>
-        <translation>לכידת ה-FT8 אינה PCM של 48 kHz מונו, 16 סיביות עם סימן, little-endian.</translation>
+        <translation>לכידת ה-FT8 אינה PCM של ‎48 kHz מונו, 16 סיביות עם סימן, little-endian.</translation>
     </message>
     <message>
         <location filename="../Ft8TxLoopbackTestController.cpp" line="363"/>
@@ -5775,7 +5775,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="216"/>
         <source>Icom LAN: the radio refused the frequency %1 Hz</source>
-        <translation>Icom LAN: הרדיו דחה את התדר %1 Hz</translation>
+        <translation>Icom LAN: הרדיו דחה את התדר ‎%1 Hz</translation>
     </message>
     <message>
         <location filename="../Transceiver/IcomLanTransceiver.cpp" line="283"/>
@@ -6235,7 +6235,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="734"/>
         <source>The JTTY capture is not 48 kHz mono signed 16-bit little-endian PCM.</source>
-        <translation>לכידת ה-JTTY אינה PCM של 48 kHz מונו, 16 סיביות עם סימן, little-endian.</translation>
+        <translation>לכידת ה-JTTY אינה PCM של ‎48 kHz מונו, 16 סיביות עם סימן, little-endian.</translation>
     </message>
     <message>
         <location filename="../JttyTxLoopbackTestController.cpp" line="744"/>
@@ -6417,7 +6417,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="784"/>
         <source>Unable to configure the %1-%2 Hz waterfall decode range.</source>
-        <translation>לא ניתן להגדיר את טווח הפענוח %1-%2 Hz במפל.</translation>
+        <translation>לא ניתן להגדיר את טווח הפענוח ‎%1-%2 Hz במפל.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="791"/>
@@ -6432,7 +6432,7 @@ Error: %2 - %3</source>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="815"/>
         <source>FT8 scheduling requires the 12 kHz reference fixture.</source>
-        <translation>תזמון FT8 דורש את מדגם הייחוס של 12 kHz.</translation>
+        <translation>תזמון FT8 דורש את מדגם הייחוס של ‎12 kHz.</translation>
     </message>
     <message>
         <location filename="../LiveAudioTestController.cpp" line="822"/>
@@ -7580,7 +7580,7 @@ Not available to nonstandard callsign holders.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1600"/>
         <source>Decode other Hounds calling above 1000 Hz audio offset</source>
-        <translation>פענח Hounds אחרים הקוראים מעל היסט שמע של 1000 Hz</translation>
+        <translation>פענח Hounds אחרים הקוראים מעל היסט שמע של ‎1000 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1603"/>
@@ -7815,12 +7815,12 @@ When not checked you can view the calibration results.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1932"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Signal report: Signal-to-noise ratio in 2500 Hz reference bandwidth (dB).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;דוח אות: יחס אות לרעש ברוחב פס ייחוס של 2500 Hz (dB).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;דוח אות: יחס אות לרעש ברוחב פס ייחוס של ‎2500 Hz (dB).&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1935"/>
         <source>Signal report: Signal-to-noise ratio in 2500 Hz reference bandwidth (dB).</source>
-        <translation>דוח אות: יחס אות לרעש ברוחב פס ייחוס של 2500 Hz (dB).</translation>
+        <translation>דוח אות: יחס אות לרעש ברוחב פס ייחוס של ‎2500 Hz (dB).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="1941"/>
@@ -7854,7 +7854,7 @@ When not checked you can view the calibration results.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2013"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 15 s and Submode C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;עבור ל-T/R 15 s ולתת-מצב C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;עבור ל-T/R ‎15 s ולתת-מצב C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2016"/>
@@ -7864,7 +7864,7 @@ When not checked you can view the calibration results.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2029"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 15 s and Submode A.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;עבור ל-T/R 15 s ולתת-מצב A.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;עבור ל-T/R ‎15 s ולתת-מצב A.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2032"/>
@@ -7874,7 +7874,7 @@ When not checked you can view the calibration results.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2045"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 30 s and Submode B.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;עבור ל-T/R 30 s ולתת-מצב B.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;עבור ל-T/R ‎30 s ולתת-מצב B.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2048"/>
@@ -7884,7 +7884,7 @@ When not checked you can view the calibration results.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2061"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 60 s and Submode C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;עבור ל-T/R 60 s ולתת-מצב C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;עבור ל-T/R ‎60 s ולתת-מצב C.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2064"/>
@@ -7894,7 +7894,7 @@ When not checked you can view the calibration results.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2077"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 60 s and Submode D.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;עבור ל-T/R 60 s ולתת-מצב D.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;עבור ל-T/R ‎60 s ולתת-מצב D.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2080"/>
@@ -7904,7 +7904,7 @@ When not checked you can view the calibration results.</source>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2093"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Switch to T/R 60 s and Submode E.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;עבור ל-T/R 60 s ולתת-מצב E.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;עבור ל-T/R ‎60 s ולתת-מצב E.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.ui" line="2096"/>
@@ -9956,14 +9956,14 @@ Double-click to reset to the standard 73 message</source>
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F6       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;פתח את הקובץ הבא בתיקייה (Alt: החלף מצב תגובה ל-CQ)&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F6 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;פענח את כל הקבצים הנותרים בתיקייה&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;F7       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;הצג את חלון ממוצע הודעות&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F11      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;הורד את תדר ה-Rx ב-1 Hz&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;הורד תדרי Rx ו-Tx זהים ב-1 Hz&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;הורד את תדר ה-Tx ב-60 Hz (FT8) או ב-90 Hz (FT4)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;הורד את תדר החוגה ב-1000 Hz&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F12      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;העלה את תדר ה-Rx ב-1 Hz&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;העלה תדרי Rx ו-Tx זהים ב-1 Hz&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;העלה את תדר ה-Tx ב-60 Hz (FT8) או ב-90 Hz (FT4)&lt;/td&gt;&lt;/tr&gt;
-  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;העלה את תדר החוגה ב-1000 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F11      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;הורד את תדר ה-Rx ב-‎1 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;הורד תדרי Rx ו-Tx זהים ב-‎1 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;הורד את תדר ה-Tx ב-‎60 Hz (FT8) או ב-‎90 Hz (FT4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+F11 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;הורד את תדר החוגה ב-‎1000 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;F12      &lt;/b&gt;&lt;/td&gt;&lt;td&gt;העלה את תדר ה-Rx ב-‎1 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;העלה תדרי Rx ו-Tx זהים ב-‎1 Hz&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Shift+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;העלה את תדר ה-Tx ב-‎60 Hz (FT8) או ב-‎90 Hz (FT4)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctrl+Shift+F12 &lt;/b&gt;&lt;/td&gt;&lt;td&gt;העלה את תדר החוגה ב-‎1000 Hz&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+1-6  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;קבע את השידור הנוכחי למספר זה בלשונית 1&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Ctl+1-6  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;קבע את השידור הבא למספר זה בלשונית 1&lt;/td&gt;&lt;/tr&gt;
   &lt;tr&gt;&lt;td&gt;&lt;b&gt;Alt+A    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;נקה את התחנות הפעילות עבור QMAP&lt;/td&gt;&lt;/tr&gt;
@@ -10133,8 +10133,8 @@ Double-click to reset to the standard 73 message</source>
   &lt;tr&gt;
     &lt;td align="right"&gt;תדר החוגה:&lt;/td&gt;
     &lt;td&gt;&lt;b&gt;סובב את גלגלת העכבר&lt;/b&gt; כדי לשנות את ערכי ה-kHz, או:&lt;br/&gt;
-        &lt;b&gt;לחיצה ימנית&lt;/b&gt; מעלה את התדר ב-1 kHz.&lt;br/&gt;
-        &lt;b&gt;לחיצה שמאלית&lt;/b&gt; מורידה את התדר ב-1 kHz.&lt;br/&gt;
+        &lt;b&gt;לחיצה ימנית&lt;/b&gt; מעלה את התדר ב-‎1 kHz.&lt;br/&gt;
+        &lt;b&gt;לחיצה שמאלית&lt;/b&gt; מורידה את התדר ב-‎1 kHz.&lt;br/&gt;
         סמן העכבר חייב להיות מעל מחוון תדר החוגה.
     &lt;/td&gt;
   &lt;/tr&gt;
@@ -11135,7 +11135,7 @@ WSJT-X לא יפעל במצב Fox
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10064"/>
         <source>FT8 Activity: %1 is not an allowed mode on %2 MHz (rules: %3)</source>
-        <translation>FT8 Activity: %1 אינו מצב מותר ב-%2 MHz (כללים: %3)</translation>
+        <translation>FT8 Activity: %1 אינו מצב מותר ב-‎%2 MHz (כללים: %3)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10402"/>
@@ -11736,7 +11736,7 @@ Change CQ: None to another option.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13633"/>
         <source>Rx %1 Hz would put the dial at %2 MHz, outside the radio&apos;s range; Rx was not changed (check Ignore range to allow it).</source>
-        <translation>Rx %1 Hz היה מציב את החוגה על %2 MHz, מחוץ לטווח הרדיו; Rx לא שונה (סמן התעלם מהטווח כדי לאפשר זאת).</translation>
+        <translation>Rx ‎%1 Hz היה מציב את החוגה על ‎%2 MHz, מחוץ לטווח הרדיו; Rx לא שונה (סמן התעלם מהטווח כדי לאפשר זאת).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="13786"/>
@@ -12458,7 +12458,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="283"/>
         <source>Updated %1 UTC</source>
-        <translation>עודכן %1 UTC</translation>
+        <translation>עודכן ‎%1 UTC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="283"/>
@@ -12498,7 +12498,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="314"/>
         <source>Or go back to %1 MHz, the last frequency the radio accepted.</source>
-        <translation>או חזור ל-%1 MHz, התדר האחרון שהרדיו קיבל.</translation>
+        <translation>או חזור ל-‎%1 MHz, התדר האחרון שהרדיו קיבל.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="329"/>
@@ -12508,12 +12508,12 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="334"/>
         <source>Back to %1 MHz</source>
-        <translation>חזרה ל-%1 MHz</translation>
+        <translation>חזרה ל-‎%1 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="336"/>
         <source>Retry %1 MHz</source>
-        <translation>נסה שוב %1 MHz</translation>
+        <translation>נסה שוב ‎%1 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="337"/>
@@ -12546,7 +12546,7 @@ Check your antenna</source>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="142"/>
         <source>The rig is not on the TX frequency of the pair (%1 MHz) or the uplink is outside the transponder. Check that the rig/CAT can transmit on a different band in split, the transverter offsets and Tools › Crossband RX/TX.</source>
-        <translation>המכשיר אינו על תדר ה-TX של הזוג (%1 MHz) או שה-uplink מחוץ למשדר-המשיב. בדוק שהמכשיר/CAT יכולים לשדר בפס אחר ב-split, את היסטי ה-transverter ואת כלים › Crossband RX/TX.</translation>
+        <translation>המכשיר אינו על תדר ה-TX של הזוג (‎%1 MHz) או שה-uplink מחוץ למשדר-המשיב. בדוק שהמכשיר/CAT יכולים לשדר בפס אחר ב-split, את היסטי ה-transverter ואת כלים › Crossband RX/TX.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="146"/>
@@ -12571,16 +12571,16 @@ RX (downlink) at the audio offset: %1 MHz
 TX (uplink) at the audio offset: %2 MHz
 TX dial sent to the rig: %3 MHz%4%5</source>
         <translation>צמד crossband פעיל.
-RX (downlink) בהיסט השמע: %1 MHz
-TX (uplink) בהיסט השמע: %2 MHz
-חוגת TX שנשלחה לרדיו: %3 MHz%4%5</translation>
+RX (downlink) בהיסט השמע: ‎%1 MHz
+TX (uplink) בהיסט השמע: ‎%2 MHz
+חוגת TX שנשלחה לרדיו: ‎%3 MHz%4%5</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="211"/>
         <source>
 RX correction: %1 Hz</source>
         <translation>
-תיקון RX: %1 Hz</translation>
+תיקון RX: ‎%1 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_crossband.cpp" line="212"/>
@@ -12839,13 +12839,13 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1888"/>
         <source>Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Left click on a digit lowers it by one, right click raises it.</source>
-        <translation>תדר החוגה — סובב כאן את גלגלת העכבר כדי לשנות אותו: מעל ספרה הוא משנה את הספרה הזו, במקום אחר ±1 kHz. לחיצה שמאלית על ספרה מורידה אותה באחד, לחיצה ימנית מעלה אותה.</translation>
+        <translation>תדר החוגה — סובב כאן את גלגלת העכבר כדי לשנות אותו: מעל ספרה הוא משנה את הספרה הזו, במקום אחר ‎±1 kHz. לחיצה שמאלית על ספרה מורידה אותה באחד, לחיצה ימנית מעלה אותה.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1910"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2035"/>
         <source>%1 UTC · %2 · %3 s</source>
-        <translation>%1 UTC · %2 · %3 ש&apos;</translation>
+        <translation>‎%1 UTC · %2 · %3 ש&apos;</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1910"/>
@@ -12936,12 +12936,12 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2399"/>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6014"/>
         <source>Hunt W&amp;&amp;P+</source>
-        <translation>Hunt W&amp;&amp;P+</translation>
+        <translation>Hunt W&amp;&amp;P+‎</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2402"/>
         <source>Hunt W&amp;P+ (from WSJT-Z): Pounce, priority queue, Auto Call Next, Auto CQ, Auto Answer. Off = NBMODES behaves as before</source>
-        <translation>Hunt W&amp;P+ (מתוך WSJT-Z): Pounce, תור עדיפויות, Auto Call Next, Auto CQ, Auto Answer. כבוי = NBMODES מתנהג כמו קודם</translation>
+        <translation>Hunt W&amp;P+‎ (מתוך WSJT-Z): Pounce, תור עדיפויות, Auto Call Next, Auto CQ, Auto Answer. כבוי = NBMODES מתנהג כמו קודם</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2421"/>
@@ -12951,7 +12951,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2425"/>
         <source>Hunt W&amp;P+ options</source>
-        <translation>אפשרויות ציד W&amp;P+</translation>
+        <translation>אפשרויות ציד W&amp;P+‎</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2464"/>
@@ -13028,7 +13028,7 @@ Double-click: back to the automatic width.</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2861"/>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="292"/>
         <source>Drift recovery (from 144 MHz)</source>
-        <translation>שחזור drift (מ-144 MHz)</translation>
+        <translation>שחזור drift (מ-‎144 MHz)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2869"/>
@@ -13038,7 +13038,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2872"/>
         <source>FT8, from 144 MHz up: when the DX (or, without a DX call, a signal near the RX frequency) is not decoded, NBMODES looks for a linear drift up to ±%1 Hz/s, corrects it and decodes again. Lines recovered this way end with &quot;d&quot;. Method of MadModem by IZ6NNH.</source>
-        <translation>FT8, מ-144 MHz ומעלה: כאשר ה-DX (או, ללא DX call, אות קרוב לתדר ה-RX) אינו מפוענח, NBMODES מחפש סחיפה ליניארית של עד ±%1 Hz/s, מתקן אותה ומפענח שוב. שורות ששוחזרו כך מסתיימות ב-"d". השיטה של MadModem מאת IZ6NNH.</translation>
+        <translation>FT8, מ-‎144 MHz ומעלה: כאשר ה-DX (או, ללא DX call, אות קרוב לתדר ה-RX) אינו מפוענח, NBMODES מחפש סחיפה ליניארית של עד ‎±%1 Hz/s, מתקן אותה ומפענח שוב. שורות ששוחזרו כך מסתיימות ב-"d". השיטה של MadModem מאת IZ6NNH.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2901"/>
@@ -13100,7 +13100,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2972"/>
         <source>A station worked on any HF band (1.8-28 MHz) counts as worked on all HF bands; the same for 50 MHz and up. Used by Hide/Ignore worked before and by the new-call colours. From 50 MHz up a station that is a new DXCC or a new locator on this band is never counted as worked. 8 m (40 MHz) stays band by band.</source>
-        <translation>תחנה שנעבדה בפס HF כלשהו (1.8-28 MHz) נחשבת כנעבדה בכל פסי ה-HF; כך גם ל-50 MHz ומעלה. משמש את הסתר/התעלם מנעבדו בעבר ואת צבעי אות הקריאה החדש. מ-50 MHz ומעלה, תחנה שהיא DXCC חדש או לוקטור חדש בפס זה לעולם אינה נחשבת כנעבדה. 8 m (40 MHz) נשאר פס אחר פס.</translation>
+        <translation>תחנה שנעבדה בפס HF כלשהו (1.8-28 MHz) נחשבת כנעבדה בכל פסי ה-HF; כך גם ל-‎50 MHz ומעלה. משמש את הסתר/התעלם מנעבדו בעבר ואת צבעי אות הקריאה החדש. מ-‎50 MHz ומעלה, תחנה שהיא DXCC חדש או לוקטור חדש בפס זה לעולם אינה נחשבת כנעבדה. 8 m (‎40 MHz) נשאר פס אחר פס.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="2993"/>
@@ -13203,7 +13203,7 @@ Double-click: back to the automatic width.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3125"/>
         <source>from 144 MHz up · max ±%1 Hz/s · quadratic dechirp</source>
-        <translation>מ-144 MHz ומעלה · מקס&apos; ±%1 Hz/s · dechirp ריבועי</translation>
+        <translation>מ-‎144 MHz ומעלה · מקס&apos; ‎±%1 Hz/s · dechirp ריבועי</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3130"/>
@@ -13908,7 +13908,7 @@ There is never an average between different pings or periods.</source>
 NBMODES can turn it off via CAT (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept the AGC command), or turn it off on the radio (Icom: AGC → OFF, by holding AGC). Then adjust Vol RX until the noise sits at 0 dB on the bar.</source>
         <translation>במצבי MS ה-AGC של הרדיו חייב להיות כבוי: הוא דוחס את ה-pings ומעלה את הרעש.
 
-NBMODES יכול לכבות אותו דרך CAT (Hamlib: IC-7300, IC-9700, IC-7610 ומכשירי רדיו אחרים שמקבלים את פקודת ה-AGC), או שתכבה אותו ברדיו (Icom: AGC → OFF, בלחיצה ממושכת על AGC). לאחר מכן כוונן את Vol RX עד שהרעש יעמוד על 0 dB בפס המחוון.</translation>
+NBMODES יכול לכבות אותו דרך CAT (Hamlib: IC-7300, IC-9700, IC-7610 ומכשירי רדיו אחרים שמקבלים את פקודת ה-AGC), או שתכבה אותו ברדיו (Icom: AGC → OFF, בלחיצה ממושכת על AGC). לאחר מכן כוונן את Vol RX עד שהרעש יעמוד על ‎0 dB בפס המחוון.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5170"/>
@@ -13928,7 +13928,7 @@ NBMODES יכול לכבות אותו דרך CAT (Hamlib: IC-7300, IC-9700, IC-76
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5192"/>
         <source>RX frequency · %1 Hz</source>
-        <translation>תדר RX · %1 Hz</translation>
+        <translation>תדר RX · ‎%1 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5256"/>
@@ -13940,12 +13940,12 @@ NBMODES יכול לכבות אותו דרך CAT (Hamlib: IC-7300, IC-9700, IC-76
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5268"/>
         <source>RX %1 · TX %2 MHz · at the radio %3</source>
-        <translation>RX %1 · TX %2 MHz · ברדיו %3</translation>
+        <translation>RX %1 · TX ‎%2 MHz · ברדיו %3</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5276"/>
         <source>multiple FTOL ±%1 Hz</source>
-        <translation>FTOL מרובה ±%1 Hz</translation>
+        <translation>FTOL מרובה ‎±%1 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5276"/>
@@ -14001,7 +14001,7 @@ NBMODES יכול לכבות אותו דרך CAT (Hamlib: IC-7300, IC-9700, IC-76
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5338"/>
         <source>delay %1 ms</source>
-        <translation>השהיה %1 ms</translation>
+        <translation>השהיה ‎%1 ms</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5345"/>
@@ -14149,7 +14149,7 @@ NBMODES יכול לכבות אותו דרך CAT (Hamlib: IC-7300, IC-9700, IC-76
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6017"/>
         <source>Hunt W&amp;&amp;P+ options…</source>
-        <translation>אפשרויות Hunt W&amp;&amp;P+…</translation>
+        <translation>אפשרויות Hunt W&amp;&amp;P+‎…</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="6023"/>
@@ -14488,7 +14488,7 @@ NBMODES יכול לכבות אותו דרך CAT (Hamlib: IC-7300, IC-9700, IC-76
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7925"/>
         <source>%1/%2 slots · queue %3 · %4 dB/slot</source>
-        <translation>%1/%2 חריצים · תור %3 · %4 dB/חריץ</translation>
+        <translation>%1/%2 חריצים · תור %3 · ‎%4 dB/חריץ</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="7946"/>
@@ -14695,7 +14695,7 @@ The log is not changed.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10070"/>
         <source>Worked before since %1 UTC</source>
-        <translation>נעבד בעבר מאז %1 UTC</translation>
+        <translation>נעבד בעבר מאז ‎%1 UTC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10074"/>
@@ -14770,7 +14770,7 @@ The log is not changed.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10171"/>
         <source>%1: «%2» does not accept 48 kHz 16 bit</source>
-        <translation>%1: «%2» לא מקבל 48 kHz 16 bit</translation>
+        <translation>%1: «%2» לא מקבל ‎48 kHz 16 bit</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="10172"/>
@@ -15789,7 +15789,7 @@ QSO שנקראו: %2
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12233"/>
         <source>add the signal (%1 dB)</source>
-        <translation>הוסף את האות (%1 dB)</translation>
+        <translation>הוסף את האות (‎%1 dB)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12242"/>
@@ -16021,7 +16021,7 @@ QSO שנקראו: %2
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12592"/>
         <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
-        <translation>מ-144 MHz ומעלה, עם הלוקטור של ה-DX: מיקומי מטוסים מ-airplanes.live (OpenSky כגיבוי) והתראה כשמטוס חוצה את הנפח המשותף.</translation>
+        <translation>מ-‎144 MHz ומעלה, עם הלוקטור של ה-DX: מיקומי מטוסים מ-airplanes.live (OpenSky כגיבוי) והתראה כשמטוס חוצה את הנפח המשותף.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12601"/>
@@ -16187,7 +16187,7 @@ QSO שנקראו: %2
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12914"/>
         <source>Message for ON4KST, chat 144 MHz:</source>
-        <translation>הודעה ל-ON4KST, צ&apos;אט 144 MHz:</translation>
+        <translation>הודעה ל-ON4KST, צ&apos;אט ‎144 MHz:</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12918"/>
@@ -16393,12 +16393,12 @@ QSO שנקראו: %2
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13448"/>
         <source>SDRs listed here are controlled directly by NBMODES-IC8TEM; all other SDRs through SDRangel (separate program, not included). The SDRplay API, the FTDI D3XX driver (Icom USB I/Q package) and ExtIO DLLs are not included: install them from &lt;a href=&quot;https://www.sdrplay.com/api/&quot;&gt;sdrplay.com&lt;/a&gt; and from the makers&apos; sites. Example for 144 MHz with a 28 MHz transverter: center 28.350 MHz, offset 116 MHz.</source>
-        <translation>מכשירי ה-SDR הרשומים כאן נשלטים ישירות על ידי NBMODES-IC8TEM; כל שאר ה-SDR דרך SDRangel (תוכנה נפרדת, לא כלולה). ה-SDRplay API, מנהל ההתקן FTDI D3XX (חבילת Icom USB I/Q) וקובצי ExtIO DLL אינם כלולים: התקן אותם מ-&lt;a href="https://www.sdrplay.com/api/"&gt;sdrplay.com&lt;/a&gt; ומאתרי היצרנים. דוגמה ל-144 MHz עם transverter של 28 MHz: מרכז 28.350 MHz, היסט 116 MHz.</translation>
+        <translation>מכשירי ה-SDR הרשומים כאן נשלטים ישירות על ידי NBMODES-IC8TEM; כל שאר ה-SDR דרך SDRangel (תוכנה נפרדת, לא כלולה). ה-SDRplay API, מנהל ההתקן FTDI D3XX (חבילת Icom USB I/Q) וקובצי ExtIO DLL אינם כלולים: התקן אותם מ-&lt;a href="https://www.sdrplay.com/api/"&gt;sdrplay.com&lt;/a&gt; ומאתרי היצרנים. דוגמה ל-‎144 MHz עם transverter של ‎28 MHz: מרכז ‎28.350 MHz, היסט ‎116 MHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13599"/>
         <source>MS display, second channel: %1 MHz %2</source>
-        <translation>תצוגת MS, ערוץ שני: %1 MHz %2</translation>
+        <translation>תצוגת MS, ערוץ שני: ‎%1 MHz %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="13641"/>
@@ -16560,7 +16560,7 @@ delivered %2 s (avg %3 s)</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14084"/>
         <source>Recommended: Wednesday, 17:00–21:00 UTC (the FT8 Activity evening). Other days and times are allowed.</source>
-        <translation>מומלץ: יום רביעי, 17:00–21:00 UTC (ערב הפעילות של FT8). ימים ושעות אחרים מותרים.</translation>
+        <translation>מומלץ: יום רביעי, 17:00–21:‎00 UTC (ערב הפעילות של FT8). ימים ושעות אחרים מותרים.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14092"/>
@@ -16580,7 +16580,7 @@ delivered %2 s (avg %3 s)</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14099"/>
         <source>Recommended: Wednesday 17:00–21:00 UTC</source>
-        <translation>מומלץ: יום רביעי 17:00–21:00 UTC</translation>
+        <translation>מומלץ: יום רביעי 17:00–21:‎00 UTC</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14106"/>
@@ -16591,7 +16591,7 @@ delivered %2 s (avg %3 s)</source>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="14109"/>
         <source>Band rules: FT8/FT4 on 144 and 432 MHz; free mode on 1296 MHz.
 At the end time (or when you close the program) you are asked whether you want the ADIF extract of the log to send: you choose where to save it and it opens.</source>
-        <translation>כללי פסים: FT8/FT4 ב-144 וב-432 MHz; מצב חופשי ב-1296 MHz.
+        <translation>כללי פסים: FT8/FT4 ב-144 וב-‎432 MHz; מצב חופשי ב-‎1296 MHz.
 בשעת הסיום (או כשאתה סוגר את התוכנה) תישאל אם ברצונך לשלוח את קטע ה-ADIF של היומן: אתה בוחר היכן לשמור אותו והוא נפתח.</translation>
     </message>
     <message>
@@ -17088,7 +17088,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15455"/>
         <source>The KST chat is meant for 50 MHz and up, plus 160 and 80 m (Low Band room); on the other HF bands it stays off to save resources.</source>
-        <translation>צ'אט KST מיועד ל-50 MHz ומעלה, וגם ל-160 ו-80 m (חדר Low Band); בשאר פסי ה-HF הוא נשאר כבוי כדי לחסוך משאבים.</translation>
+        <translation>צ'אט KST מיועד ל-‎50 MHz ומעלה, וגם ל-160 ו-80 m (חדר Low Band); בשאר פסי ה-HF הוא נשאר כבוי כדי לחסוך משאבים.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15467"/>
@@ -17115,7 +17115,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15546"/>
         <source>Room used from 50 MHz up. On 160 and 80 m the chat goes to the Low Band room by itself.</source>
-        <translation>חדר בשימוש מ-50 MHz ומעלה. ב-160 וב-80 מ&apos; הצ&apos;אט עובר מעצמו לחדר Low Band.</translation>
+        <translation>חדר בשימוש מ-‎50 MHz ומעלה. ב-160 וב-80 מ&apos; הצ&apos;אט עובר מעצמו לחדר Low Band.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15551"/>
@@ -17207,7 +17207,7 @@ At the end time (or when you close the program) you are asked whether you want t
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15800"/>
         <source>EME is for 50 MHz and up.</source>
-        <translation>EME מיועד ל-50 MHz ומעלה.</translation>
+        <translation>EME מיועד ל-‎50 MHz ומעלה.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="15807"/>
@@ -17480,7 +17480,7 @@ Click: select · right click: close, repeat, back to queue</source>
 %3 dB · %4 Hz%5%6
 Click: select · right click: answer now, remove</source>
         <translation>בתור, מיקום %1: %2
-%3 dB · %4 Hz%5%6
+‎%3 dB · ‎%4 Hz%5%6
 לחיצה: בחר · לחיצה ימנית: ענה עכשיו, הסר</translation>
     </message>
     <message>
@@ -17496,7 +17496,7 @@ Click: select · right click: answer now, remove</source>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="748"/>
         <source>&lt;b style=&apos;color:#1F6FD1&apos;&gt;Multi Answer active&lt;/b&gt; · %1 slots of %2 in use · in queue &lt;b&gt;%3&lt;/b&gt; · QSOs in this session %4 · power per slot %5 dB</source>
-        <translation>&lt;b style='color:#1F6FD1'&gt;Multi Answer פעיל&lt;/b&gt; · %1 חריצים מתוך %2 בשימוש · בתור &lt;b&gt;%3&lt;/b&gt; · QSO בהפעלה זו %4 · הספק לכל חריץ %5 dB</translation>
+        <translation>&lt;b style='color:#1F6FD1'&gt;Multi Answer פעיל&lt;/b&gt; · %1 חריצים מתוך %2 בשימוש · בתור &lt;b&gt;%3&lt;/b&gt; · QSO בהפעלה זו %4 · הספק לכל חריץ ‎%5 dB</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_multianswer.cpp" line="751"/>
@@ -17711,7 +17711,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     </message>
     <message>
         <source>Hunt W&amp;P+</source>
-        <translation>ציד W&amp;P+</translation>
+        <translation>ציד W&amp;P+‎</translation>
     </message>
     <message>
         <source>Confine to a start/end time window</source>
@@ -18018,7 +18018,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="200"/>
         <source>Replies to my CQ are answered even from stations already in the log, on this band or on other bands (the hide/ignore worked-before filters do not drop them). Hunting the CQs of others does not change. Same option as in the Hunt W&amp;P+ options (⚙).</source>
-        <translation>עונים לתשובות ל-CQ שלי גם מתחנות שכבר ביומן, בפס זה או בפסים אחרים (מסנני הסתר/התעלם מנעבדו בעבר אינם מסננים אותן). הציד אחר ה-CQ של אחרים לא משתנה. אותה אפשרות כמו באפשרויות ציד W&amp;P+ (⚙).</translation>
+        <translation>עונים לתשובות ל-CQ שלי גם מתחנות שכבר ביומן, בפס זה או בפסים אחרים (מסנני הסתר/התעלם מנעבדו בעבר אינם מסננים אותן). הציד אחר ה-CQ של אחרים לא משתנה. אותה אפשרות כמו באפשרויות ציד W&amp;P+‎ (⚙).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_waitpounce.cpp" line="249"/>
@@ -18295,7 +18295,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="201"/>
         <source>RX dial %1 MHz → TX on %2 MHz for a 1500 Hz audio offset (%3).</source>
-        <translation>חוגת RX %1 MHz → TX ב-%2 MHz עבור היסט שמע של 1500 Hz (%3).</translation>
+        <translation>חוגת RX ‎%1 MHz → TX ב-‎%2 MHz עבור היסט שמע של ‎1500 Hz (%3).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="203"/>
@@ -18348,7 +18348,7 @@ is already in CALL3.TXT, do you wish to replace it?</source>
     </message>
     <message>
         <source>Turn off Hunt W&amp;P+ before changing profile</source>
-        <translation>כבה את ציד W&amp;P+ לפני החלפת פרופיל</translation>
+        <translation>כבה את ציד W&amp;P+‎ לפני החלפת פרופיל</translation>
     </message>
     <message>
         <source>Turn off the call lock before changing profile</source>
@@ -18578,7 +18578,7 @@ This cannot be undone.</source>
     </message>
     <message>
         <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
-        <translation>גם מ-50 MHz ומעלה (6 מ&apos;, 4 מ&apos;, 2 מ&apos; ומעלה)</translation>
+        <translation>גם מ-‎50 MHz ומעלה (6 מ&apos;, 4 מ&apos;, 2 מ&apos; ומעלה)</translation>
     </message>
     <message>
         <source>AP parameters…</source>
@@ -18590,7 +18590,7 @@ This cannot be undone.</source>
     </message>
     <message>
         <source>Also from 50 MHz up</source>
-        <translation>גם מ-50 MHz ומעלה</translation>
+        <translation>גם מ-‎50 MHz ומעלה</translation>
     </message>
     <message>
         <source>6 m, 4 m, 2 m and above</source>
@@ -18648,7 +18648,7 @@ This cannot be undone.</source>
     <message>
         <location filename="../widgets/mainwindow_txswitch.cpp" line="361"/>
         <source>TX in %1 s</source>
-        <translation>TX בעוד %1 s</translation>
+        <translation>TX בעוד ‎%1 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1880"/>
@@ -18732,7 +18732,7 @@ This cannot be undone.</source>
     <message>
         <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
         <source>The radio is on %1 MHz, outside every amateur band: transmission, Multi Answer and Hunt stopped. Go back to a band and turn them on again.</source>
-        <translation>הרדיו על %1 MHz, מחוץ לכל פס חובבים: השידור, Multi Answer והציד הופסקו. חזור לפס והפעל אותם שוב.</translation>
+        <translation>הרדיו על ‎%1 MHz, מחוץ לכל פס חובבים: השידור, Multi Answer והציד הופסקו. חזור לפס והפעל אותם שוב.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
@@ -18855,7 +18855,7 @@ This cannot be undone.</source>
     </message>
     <message>
         <source>FSK441: QSY to %1 MHz (%2)</source>
-        <translation>FSK441: QSY ל-%1 MHz (%2)</translation>
+        <translation>FSK441: QSY ל-‎%1 MHz (%2)</translation>
     </message>
     <message>
         <source>FSK441 DF ±%1 Hz</source>
@@ -18997,7 +18997,7 @@ This cannot be undone.</source>
     </message>
     <message>
         <source> · F Tol %1 Hz: 100 Hz decodes faster</source>
-        <translation> · F Tol %1 Hz: ‏100 Hz מפענח מהר יותר</translation>
+        <translation> · F Tol ‎%1 Hz: ‏100 Hz מפענח מהר יותר</translation>
     </message>
     <message>
         <source> · Max Drift %1: use 0 unless the signal drifts (aircraft scatter)</source>
@@ -19031,12 +19031,12 @@ This cannot be undone.</source>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="0"/>
         <source>The radio has not confirmed %1 MHz (%2).</source>
-        <translation>הרדיו לא אישר %1 MHz (%2).</translation>
+        <translation>הרדיו לא אישר ‎%1 MHz (%2).</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="0"/>
         <source>The radio did not go to %1 MHz (%2): it is still on %3 MHz.</source>
-        <translation>הרדיו לא עבר ל-%1 MHz (%2): הוא עדיין על %3 MHz.</translation>
+        <translation>הרדיו לא עבר ל-‎%1 MHz (%2): הוא עדיין על ‎%3 MHz.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_band.cpp" line="0"/>
@@ -19056,12 +19056,12 @@ This cannot be undone.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15413"/>
         <source>Tx not started: the Tx dial %1 MHz is %2 kHz away from the Rx dial %3 MHz (limit %4 kHz). The Tx frequency has been sent again; check Split Operation (Settings › Radio) and VFO B on the rig</source>
-        <translation>Tx לא התחיל: חוגת ה-Tx ‏%1 MHz רחוקה %2 kHz מחוגת ה-Rx ‏%3 MHz (מגבלה %4 kHz). תדר ה-Tx נשלח שוב; בדוק את פעולת Split (הגדרות › רדיו) ואת VFO B במכשיר</translation>
+        <translation>Tx לא התחיל: חוגת ה-Tx ‏%1 MHz רחוקה ‎%2 kHz מחוגת ה-Rx ‏%3 MHz (מגבלה ‎%4 kHz). תדר ה-Tx נשלח שוב; בדוק את פעולת Split (הגדרות › רדיו) ואת VFO B במכשיר</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="15415"/>
         <source>Tx not started: the Tx dial %1 MHz is %2 kHz away from the Rx dial %3 MHz (limit %4 kHz). Check Split Operation (Settings › Radio) and VFO B on the rig</source>
-        <translation>Tx לא התחיל: חוגת ה-Tx ‏%1 MHz רחוקה %2 kHz מחוגת ה-Rx ‏%3 MHz (מגבלה %4 kHz). בדוק את פעולת Split (הגדרות › רדיו) ואת VFO B במכשיר</translation>
+        <translation>Tx לא התחיל: חוגת ה-Tx ‏%1 MHz רחוקה ‎%2 kHz מחוגת ה-Rx ‏%3 MHz (מגבלה ‎%4 kHz). בדוק את פעולת Split (הגדרות › רדיו) ואת VFO B במכשיר</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="16127"/>
@@ -19081,12 +19081,12 @@ This cannot be undone.</source>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10672"/>
         <source>Tx not started: at %1 s there is no time left in this period; the whole message goes out in the next Tx period</source>
-        <translation>Tx לא התחיל: ב-%1 s לא נותר זמן בתקופה זו; ההודעה המלאה תשודר בתקופת ה-Tx הבאה</translation>
+        <translation>Tx לא התחיל: ב-‎%1 s לא נותר זמן בתקופה זו; ההודעה המלאה תשודר בתקופת ה-Tx הבאה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="10712"/>
         <source>Tx started late, %1 s into the period: this round will hardly be decoded, the whole message goes out in the next Tx period</source>
-        <translation>Tx התחיל באיחור, %1 s אל תוך התקופה: הסבב הזה כמעט לא יפוענח, ההודעה המלאה תשודר בתקופת ה-Tx הבאה</translation>
+        <translation>Tx התחיל באיחור, ‎%1 s אל תוך התקופה: הסבב הזה כמעט לא יפוענח, ההודעה המלאה תשודר בתקופת ה-Tx הבאה</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_txswitch.cpp" line="225"/>
@@ -19162,7 +19162,7 @@ Two copies on the same port mix their data in the program that receives them. NB
     </message>
     <message>
         <source>After the first minute it tries every 30 s.</source>
-        <translation>אחרי הדקה הראשונה הוא מנסה כל 30 s.</translation>
+        <translation>אחרי הדקה הראשונה הוא מנסה כל ‎30 s.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="5418"/>
@@ -19175,7 +19175,7 @@ Two copies on the same port mix their data in the program that receives them. NB
     </message>
     <message>
         <source>Audio arrives from %1, but it has been silent for %2 s and nothing can be decoded. Check the radio (on, squelch open), the cable, the input (the right one, not muted), and that Vol RX and AGC are not at minimum.</source>
-        <translation>שמע מגיע מ-%1, אך הוא שקט כבר %2 s ולא ניתן לפענח דבר. בדוק את הרדיו (דולק, squelch פתוח), את הכבל, את הקלט (הנכון, לא מושתק), ושה-Vol RX וה-AGC אינם במינימום.</translation>
+        <translation>שמע מגיע מ-%1, אך הוא שקט כבר ‎%2 s ולא ניתן לפענח דבר. בדוק את הרדיו (דולק, squelch פתוח), את הכבל, את הקלט (הנכון, לא מושתק), ושה-Vol RX וה-AGC אינם במינימום.</translation>
     </message>
     <message>
         <source>Also check the system settings, Privacy › Microphone: programs must be allowed to use it.</source>
@@ -19365,7 +19365,7 @@ Later: you will be asked again at the next start.</source>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="1"/>
         <source>no data for 60 s</source>
-        <translation>אין נתונים במשך 60 s</translation>
+        <translation>אין נתונים במשך ‎60 s</translation>
     </message>
     <message>
         <location filename="../widgets/NbmUpdater.cpp" line="1"/>
@@ -19432,7 +19432,7 @@ Nothing was written to the log: please run the import again.</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="846"/>
         <source>Dial frequency — turn the mouse wheel here to change it: over a digit it changes that digit, elsewhere ±1 kHz. Click on the upper half of a digit to raise it by one, on the lower half to lower it (right click raises it). Click beside the digits to type the frequency.</source>
-        <translation>תדר החוגה — סובב כאן את גלגלת העכבר כדי לשנות אותו: מעל ספרה זה משנה את אותה ספרה, במקום אחר ±1 kHz. לחיצה על החצי העליון של ספרה מעלה אותה באחד, על החצי התחתון מורידה אותה (לחיצה ימנית מעלה). לחץ לצד הספרות כדי להקליד את התדר.</translation>
+        <translation>תדר החוגה — סובב כאן את גלגלת העכבר כדי לשנות אותו: מעל ספרה זה משנה את אותה ספרה, במקום אחר ‎±1 kHz. לחיצה על החצי העליון של ספרה מעלה אותה באחד, על החצי התחתון מורידה אותה (לחיצה ימנית מעלה). לחץ לצד הספרות כדי להקליד את התדר.</translation>
     </message>
     <message>
         <source>Dial frequency</source>
@@ -19483,7 +19483,7 @@ Full duplex: הקליטה והפענוח נמשכים בזמן השידור</tra
     </message>
     <message>
         <source>Next pass %1-%2 UTC, up to %3°.</source>
-        <translation>המעבר הבא %1-%2 UTC, עד %3°.</translation>
+        <translation>המעבר הבא ‎%1-%2 UTC, עד %3°.</translation>
     </message>
     <message>
         <source>No pass in the next two days.</source>
@@ -19507,7 +19507,7 @@ Full duplex: הקליטה והפענוח נמשכים בזמן השידור</tra
     </message>
     <message>
         <source>With the Doppler correction your signal would leave the uplink of the satellite (145.935-145.995 MHz). Use a TX audio frequency between %1 and %2 Hz, or move the RX dial.</source>
-        <translation>עם תיקון ה-Doppler האות שלך היה יוצא מה-uplink של הלוויין (145.935-145.995 MHz). השתמש בתדר שמע TX בין %1 ל-%2 Hz, או הזז את חוגת ה-RX.</translation>
+        <translation>עם תיקון ה-Doppler האות שלך היה יוצא מה-uplink של הלוויין (145.935-145.995 MHz). השתמש בתדר שמע TX בין %1 ל-‎%2 Hz, או הזז את חוגת ה-RX.</translation>
     </message>
     <message>
         <source>no orbital data</source>
@@ -19547,7 +19547,7 @@ Full duplex: הקליטה והפענוח נמשכים בזמן השידור</tra
     </message>
     <message>
         <source>RS-44: elevation %1°, azimuth %2°, distance %3 km</source>
-        <translation>RS-44: הגבהה %1°, אזימוט %2°, מרחק %3 km</translation>
+        <translation>RS-44: הגבהה %1°, אזימוט %2°, מרחק ‎%3 km</translation>
     </message>
     <message>
         <source>Doppler applied: RX %1 Hz, TX %2 Hz</source>
@@ -19555,7 +19555,7 @@ Full duplex: הקליטה והפענוח נמשכים בזמן השידור</tra
     </message>
     <message>
         <source>This pass ends at %1 UTC, up to %2° at %3</source>
-        <translation>מעבר זה מסתיים ב-%1 UTC, עד %2° ב-%3</translation>
+        <translation>מעבר זה מסתיים ב-‎%1 UTC, עד %2° ב-%3</translation>
     </message>
     <message>
         <source>Your locator has only 4 characters: with 6 the Doppler is more accurate</source>
@@ -19571,23 +19571,23 @@ Full duplex: הקליטה והפענוח נמשכים בזמן השידור</tra
     </message>
     <message>
         <source>RS-44 below the horizon · next pass %1-%2 UTC, up to %3°, from azimuth %4°</source>
-        <translation>RS-44 מתחת לאופק · המעבר הבא %1-%2 UTC, עד %3°, מאזימוט %4°</translation>
+        <translation>RS-44 מתחת לאופק · המעבר הבא ‎%1-%2 UTC, עד %3°, מאזימוט %4°</translation>
     </message>
     <message>
         <source>RS-44 below the horizon · next pass %1-%2 UTC, up to %3°</source>
-        <translation>RS-44 מתחת לאופק · המעבר הבא %1-%2 UTC, עד %3°</translation>
+        <translation>RS-44 מתחת לאופק · המעבר הבא ‎%1-%2 UTC, עד %3°</translation>
     </message>
     <message>
         <source>RS-44 below the horizon · %1-%2 UTC, %3°</source>
-        <translation>RS-44 מתחת לאופק · %1-%2 UTC, ‏%3°</translation>
+        <translation>RS-44 מתחת לאופק · ‎%1-%2 UTC, ‏%3°</translation>
     </message>
     <message>
         <source>RS-44 at %1 UTC, %2°</source>
-        <translation>RS-44 ב-%1 UTC, ‏%2°</translation>
+        <translation>RS-44 ב-‎%1 UTC, ‏%2°</translation>
     </message>
     <message>
         <source>until %1 UTC</source>
-        <translation>עד %1 UTC</translation>
+        <translation>עד ‎%1 UTC</translation>
     </message>
     <message>
         <source>up to %1°</source>
@@ -19611,7 +19611,7 @@ Full duplex: הקליטה והפענוח נמשכים בזמן השידור</tra
     </message>
     <message>
         <source>RS-44 satellite in FT4: receive on 435.612 MHz in USB, transmit on 145.993 MHz in LSB, with the Doppler correction</source>
-        <translation>לוויין RS-44 ב-FT4: קליטה ב-435.612 MHz ב-USB, שידור ב-145.993 MHz ב-LSB, עם תיקון Doppler</translation>
+        <translation>לוויין RS-44 ב-FT4: קליטה ב-‎435.612 MHz ב-USB, שידור ב-‎145.993 MHz ב-LSB, עם תיקון Doppler</translation>
     </message>
     <message>
         <source>Max elevation</source>
@@ -19623,7 +19623,7 @@ Full duplex: הקליטה והפענוח נמשכים בזמן השידור</tra
     </message>
     <message>
         <source>The SDR if it covers 435 MHz, otherwise the radio</source>
-        <translation>ה-SDR אם הוא מכסה 435 MHz, אחרת הרדיו</translation>
+        <translation>ה-SDR אם הוא מכסה ‎435 MHz, אחרת הרדיו</translation>
     </message>
     <message>
         <source>The SDR, with the 70 cm antenna straight on it (no converter)</source>
@@ -19655,11 +19655,11 @@ Full duplex: הקליטה והפענוח נמשכים בזמן השידור</tra
     </message>
     <message>
         <source>Above the horizon: elevation %1°, azimuth %2°, distance %3 km</source>
-        <translation>מעל האופק: הגבהה %1°, אזימוט %2°, מרחק %3 km</translation>
+        <translation>מעל האופק: הגבהה %1°, אזימוט %2°, מרחק ‎%3 km</translation>
     </message>
     <message>
         <source>Below the horizon: elevation %1°, azimuth %2°, distance %3 km</source>
-        <translation>מתחת לאופק: הגבהה %1°, אזימוט %2°, מרחק %3 km</translation>
+        <translation>מתחת לאופק: הגבהה %1°, אזימוט %2°, מרחק ‎%3 km</translation>
     </message>
     <message>
         <source>The CAT of this radio cannot set the mode of the transmit VFO: put it in LSB by hand and choose Settings › Radio › Mode “None”</source>
@@ -19703,7 +19703,7 @@ Full duplex: הקליטה והפענוח נמשכים בזמן השידור</tra
     </message>
     <message>
         <source>my echo %1 Hz</source>
-        <translation>ההד שלי %1 Hz</translation>
+        <translation>ההד שלי ‎%1 Hz</translation>
     </message>
     <message>
         <source>my echo</source>
@@ -19847,7 +19847,7 @@ Keywords work in both windows even when this is off, except for the lines for yo
         <source>Wait and Pounce, Best S+P and Hunt W&amp;P+ do not call the stations hidden by these filters (countries, grids, continents, only new).
 Off: they can also call stations you do not see in Band Activity.
 Stations calling you, the current DX, the hunt queue, the automatic call of the Wanted, the call lock and the «always pass» words do not change.</source>
-        <translation>Wait and Pounce, Best S+P וציד W&amp;P+ אינם קוראים לתחנות שמסננים אלה מסתירים (מדינות, לוקטורים, יבשות, חדשים בלבד).
+        <translation>Wait and Pounce, Best S+P וציד W&amp;P+‎ אינם קוראים לתחנות שמסננים אלה מסתירים (מדינות, לוקטורים, יבשות, חדשים בלבד).
 כבוי: הם יכולים לקרוא גם לתחנות שאינך רואה בפעילות בפס.
 תחנות שקוראות לך, ה-DX הנוכחי, תור הציד, הקריאה האוטומטית של ה-Wanted, נעילת הקריאה ומילות &quot;תמיד להעביר&quot; אינן משתנות.</translation>
     </message>
@@ -19861,7 +19861,7 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
     </message>
     <message>
         <source>paused below 144 MHz</source>
-        <translation>מושהה מתחת ל-144 MHz</translation>
+        <translation>מושהה מתחת ל-‎144 MHz</translation>
     </message>
     <message>
         <source>paused on QO-100</source>
@@ -19869,15 +19869,15 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
     </message>
     <message>
         <source>Paused: on this band the aircraft calculation is not needed. It starts again by itself from 144 MHz up.</source>
-        <translation>מושהה: בפס זה חישוב המטוסים אינו נדרש. הוא יתחיל שוב מעצמו מ-144 MHz ומעלה.</translation>
+        <translation>מושהה: בפס זה חישוב המטוסים אינו נדרש. הוא יתחיל שוב מעצמו מ-‎144 MHz ומעלה.</translation>
     </message>
     <message>
         <source>Paused: on QO-100 the aircraft calculation is not needed. It starts again by itself on the other bands from 144 MHz up.</source>
-        <translation>מושהה: ב-QO-100 חישוב המטוסים אינו נדרש. הוא יתחיל שוב מעצמו בפסים האחרים מ-144 MHz ומעלה.</translation>
+        <translation>מושהה: ב-QO-100 חישוב המטוסים אינו נדרש. הוא יתחיל שוב מעצמו בפסים האחרים מ-‎144 MHz ומעלה.</translation>
     </message>
     <message>
         <source>The aircraft calculation works from 144 MHz up and not on QO-100: on this band there are no windows to send.</source>
-        <translation>חישוב המטוסים פועל מ-144 MHz ומעלה ולא ב-QO-100: בפס זה אין חלונות לשלוח.</translation>
+        <translation>חישוב המטוסים פועל מ-‎144 MHz ומעלה ולא ב-QO-100: בפס זה אין חלונות לשלוח.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_reti.cpp" line="1"/>
@@ -19943,7 +19943,7 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>SDR I/Q stream, updated every 2 s. Green: samples arriving at the right rate, from the right centre. Yellow: starting, waiting for the centre (dds) from the server, or irregular stream. Red: the SDR is not being received.</source>
-        <translation>זרם I/Q מה-SDR, מתעדכן כל 2 s. ירוק: דגימות מגיעות בקצב הנכון, מהמרכז הנכון. צהוב: מתחיל, ממתין למרכז (dds) מהשרת, או זרם לא סדיר. אדום: ה-SDR אינו נקלט.</translation>
+        <translation>זרם I/Q מה-SDR, מתעדכן כל ‎2 s. ירוק: דגימות מגיעות בקצב הנכון, מהמרכז הנכון. צהוב: מתחיל, ממתין למרכז (dds) מהשרת, או זרם לא סדיר. אדום: ה-SDR אינו נקלט.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -19963,7 +19963,7 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>second channel %1 MHz</source>
-        <translation>ערוץ שני %1 MHz</translation>
+        <translation>ערוץ שני ‎%1 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -19973,7 +19973,7 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>%1 kS/s, centre %2 MHz</source>
-        <translation>%1 kS/s, מרכז %2 MHz</translation>
+        <translation>%1 kS/s, מרכז ‎%2 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -20043,7 +20043,7 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
         <source>S+R %1 · S only %2 · R only %3 (%4, from %5 UTC)</source>
-        <translation>S+R ‏%1 · S בלבד %2 · R בלבד %3 (%4, מ-%5 UTC)</translation>
+        <translation>S+R ‏%1 · S בלבד %2 · R בלבד %3 (%4, מ-‎%5 UTC)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -20063,7 +20063,7 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
         <source>Previous 15 minutes (%1 UTC)</source>
-        <translation>15 הדקות הקודמות (%1 UTC)</translation>
+        <translation>15 הדקות הקודמות (‎%1 UTC)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -20088,7 +20088,7 @@ Stations calling you, the current DX, the hunt queue, the automatic call of the 
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
         <source>For comparing the two receivers later. Only with File › Save › Save all, like the radio WAV. About 360 kB every 15 s.</source>
-        <translation>להשוואת שני המקלטים בהמשך. רק עם קובץ › שמירה › שמור הכל, כמו ה-WAV של הרדיו. כ-360 kB כל 15 s.</translation>
+        <translation>להשוואת שני המקלטים בהמשך. רק עם קובץ › שמירה › שמור הכל, כמו ה-WAV של הרדיו. כ-360 kB כל ‎15 s.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v450.cpp" line="1"/>
@@ -20143,7 +20143,7 @@ If it keeps happening, create the support package (Help menu) and send it to IC8
     <message>
         <location filename="../widgets/mainwindow_v496.cpp" line="1"/>
         <source>The decoder did not start: new attempt in %1 s</source>
-        <translation>המפענח לא התחיל: ניסיון חדש בעוד %1 s</translation>
+        <translation>המפענח לא התחיל: ניסיון חדש בעוד ‎%1 s</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1"/>
@@ -20473,7 +20473,7 @@ The QSOs stay in the queue and are sent when the credentials change (turn the up
     </message>
     <message>
         <source>The correction goes on in small steps, one per period, up to %1 s.</source>
-        <translation>התיקון מתקדם בצעדים קטנים, אחד לתקופה, עד %1 s.</translation>
+        <translation>התיקון מתקדם בצעדים קטנים, אחד לתקופה, עד ‎%1 s.</translation>
     </message>
     <message>
         <source>Clock correction removed</source>
@@ -20489,7 +20489,7 @@ The QSOs stay in the queue and are sent when the credentials change (turn the up
     </message>
     <message>
         <source>Clock correction %1 s</source>
-        <translation>תיקון שעון %1 s</translation>
+        <translation>תיקון שעון ‎%1 s</translation>
     </message>
     <message>
         <source>It starts at the beginning of the next period (never while transmitting).</source>
@@ -20505,15 +20505,15 @@ The QSOs stay in the queue and are sent when the credentials change (turn the up
     </message>
     <message>
         <source>⚠ PC clock ahead %1 s: NBMODES corrects 3 s, the most it can</source>
-        <translation>⚠ שעון המחשב מקדים %1 s: NBMODES מתקן 3 s, המקסימום האפשרי</translation>
+        <translation>⚠ שעון המחשב מקדים ‎%1 s: NBMODES מתקן ‎3 s, המקסימום האפשרי</translation>
     </message>
     <message>
         <source>⚠ PC clock behind %1 s: NBMODES corrects 3 s, the most it can</source>
-        <translation>⚠ שעון המחשב מאחר %1 s: NBMODES מתקן 3 s, המקסימום האפשרי</translation>
+        <translation>⚠ שעון המחשב מאחר ‎%1 s: NBMODES מתקן ‎3 s, המקסימום האפשרי</translation>
     </message>
     <message>
         <source>NBMODES corrects at most ±3 s.</source>
-        <translation>NBMODES מתקן לכל היותר ±3 s.</translation>
+        <translation>NBMODES מתקן לכל היותר ‎±3 s.</translation>
     </message>
     <message>
         <source>Fix the Windows time: Settings › Date &amp; time › Sync now (on Windows 7: Date and Time › Internet Time › Update now).</source>
@@ -20521,11 +20521,11 @@ The QSOs stay in the queue and are sent when the credentials change (turn the up
     </message>
     <message>
         <source>PC clock ahead %1 s: corrected %2 s</source>
-        <translation>שעון המחשב מקדים %1 s: תוקן %2 s</translation>
+        <translation>שעון המחשב מקדים ‎%1 s: תוקן ‎%2 s</translation>
     </message>
     <message>
         <source>PC clock behind %1 s: corrected %2 s</source>
-        <translation>שעון המחשב מאחר %1 s: תוקן %2 s</translation>
+        <translation>שעון המחשב מאחר ‎%1 s: תוקן ‎%2 s</translation>
     </message>
     <message>
         <source>Close: it comes back only if the measure changes</source>
@@ -20553,15 +20553,15 @@ The QSOs stay in the queue and are sent when the credentials change (turn the up
     </message>
     <message>
         <source>FT8 and FT4 need the clock within ±0.5 s.</source>
-        <translation>FT8 ו-FT4 דורשים שעון בדיוק של ±0.5 s.</translation>
+        <translation>FT8 ו-FT4 דורשים שעון בדיוק של ‎±0.5 s.</translation>
     </message>
     <message>
         <source>From now on NBMODES uses PC time %1 s to receive, transmit and timestamp the decodes; the Windows clock is not changed.</source>
-        <translation>מעתה NBMODES משתמש בשעון המחשב %1 s כדי לקלוט, לשדר ולחתום זמן על הפענוחים; שעון Windows אינו משתנה.</translation>
+        <translation>מעתה NBMODES משתמש בשעון המחשב ‎%1 s כדי לקלוט, לשדר ולחתום זמן על הפענוחים; שעון Windows אינו משתנה.</translation>
     </message>
     <message>
         <source>Remove correction (%1 s)</source>
-        <translation>הסר תיקון (%1 s)</translation>
+        <translation>הסר תיקון (‎%1 s)</translation>
     </message>
     <message>
         <source>NTP server...</source>
@@ -20669,7 +20669,7 @@ The QSOs stay in the queue and are sent when the credentials change (turn the up
     </message>
     <message>
         <source>Q65 %1 s, submode %2, F Tol %3 Hz, Max Drift %4, Tx %5 Hz%6. The radio frequency is not changed.</source>
-        <translation>Q65 %1 s, תת-מצב %2, F Tol %3 Hz, Max Drift %4, Tx %5 Hz%6. תדר הרדיו אינו משתנה.</translation>
+        <translation>Q65 ‎%1 s, תת-מצב %2, F Tol ‎%3 Hz, Max Drift %4, Tx ‎%5 Hz%6. תדר הרדיו אינו משתנה.</translation>
     </message>
     <message>
         <source>, Decode after EME delay</source>
@@ -20719,7 +20719,7 @@ The QSOs stay in the queue and are sent when the credentials change (turn the up
     <message>
         <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
         <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Turn it on in every instance that must take part. If an instance closes badly the lock is released at once; if it hangs, after %1 s. Only on this PC, no network.</source>
-        <translation>עבור שני מופעי NBMODES או יותר (שהופעלו עם --rig-name) שחולקים אנטנה, מגבר או פס: מופע לעולם לא מתחיל לשדר בזמן שמופע אחר מאותה קבוצת נעילה משדר. הפעל זאת בכל מופע שצריך להשתתף. אם מופע נסגר באופן לא תקין הנעילה משתחררת מיד; אם הוא נתקע, אחרי %1 s. רק במחשב זה, בלי רשת.</translation>
+        <translation>עבור שני מופעי NBMODES או יותר (שהופעלו עם --rig-name) שחולקים אנטנה, מגבר או פס: מופע לעולם לא מתחיל לשדר בזמן שמופע אחר מאותה קבוצת נעילה משדר. הפעל זאת בכל מופע שצריך להשתתף. אם מופע נסגר באופן לא תקין הנעילה משתחררת מיד; אם הוא נתקע, אחרי ‎%1 s. רק במחשב זה, בלי רשת.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
@@ -20856,7 +20856,7 @@ The QSOs stay in the queue and are sent when the credentials change (turn the up
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="47"/>
         <source>Transmits a carrier (Tune) for at most 25 s and moves Vol TX until the radio&apos;s ALC reads the target of Settings › Radio. Needs a radio that reports the ALC via CAT.</source>
-        <translation>משדר נושא (כוונון) למשך לכל היותר 25 s ומזיז את Vol TX עד שה-ALC של הרדיו קורא את היעד שבהגדרות › רדיו. דורש רדיו שמדווח ALC דרך CAT.</translation>
+        <translation>משדר נושא (כוונון) למשך לכל היותר ‎25 s ומזיז את Vol TX עד שה-ALC של הרדיו קורא את היעד שבהגדרות › רדיו. דורש רדיו שמדווח ALC דרך CAT.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_decodium.cpp" line="63"/>
@@ -20904,7 +20904,7 @@ The antenna or a dummy load must be connected. You can stop at any time with Tun
 The ALC is read only with Settings › Radio › Read and display PWR and SWR.
 
 Start?</source>
-        <translation>NBMODES ישדר נושא (כוונון) על %1 Hz למשך לכל היותר 25 שניות ויזיז את Vol TX עד שה-ALC של הרדיו יקרא %2 %.
+        <translation>NBMODES ישדר נושא (כוונון) על ‎%1 Hz למשך לכל היותר 25 שניות ויזיז את Vol TX עד שה-ALC של הרדיו יקרא %2 %.
 
 האנטנה או עומס דמה חייבים להיות מחוברים. ניתן לעצור בכל עת עם «כוונון» או «עצור Tx».
 
@@ -21010,7 +21010,7 @@ Start?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4544"/>
         <source>Updated %1 UTC. Active today: %2</source>
-        <translation>עודכן %1 UTC. פעילים היום: %2</translation>
+        <translation>עודכן ‎%1 UTC. פעילים היום: %2</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="4550"/>
@@ -21032,7 +21032,7 @@ Start?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>How far above the noise floor a pulse must be to be removed. Lower = more pulses removed, but also the peaks of strong signals; 14 dB is the default.</source>
-        <translation>כמה מעל רצפת הרעש פולס צריך להיות כדי להיות מוסר. נמוך יותר = יותר פולסים מוסרים, אך גם שיאים של אותות חזקים; 14 dB הוא ברירת המחדל.</translation>
+        <translation>כמה מעל רצפת הרעש פולס צריך להיות כדי להיות מוסר. נמוך יותר = יותר פולסים מוסרים, אך גם שיאים של אותות חזקים; ‎14 dB הוא ברירת המחדל.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -21092,7 +21092,7 @@ Start?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Wanted %1 heard on %2 MHz %3 (HF wide listening)</source>
-        <translation>Wanted ‏%1 נשמע ב-%2 MHz ‏%3 (האזנה רחבה ל-HF)</translation>
+        <translation>Wanted ‏%1 נשמע ב-‎%2 MHz ‏%3 (האזנה רחבה ל-HF)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -21102,7 +21102,7 @@ Start?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>The result is %1 ppm, a lot for an SDR (%2 Hz at this frequency). Are «shown» and «true» perhaps swapped? Use it anyway?</source>
-        <translation>התוצאה היא %1 ppm, הרבה עבור SDR‏ (%2 Hz בתדר זה). אולי «המוצג» ו«האמיתי» הוחלפו? להשתמש בה בכל זאת?</translation>
+        <translation>התוצאה היא %1 ppm, הרבה עבור SDR‏ (‎%2 Hz בתדר זה). אולי «המוצג» ו«האמיתי» הוחלפו? להשתמש בה בכל זאת?</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -21122,7 +21122,7 @@ Start?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Sends 96 kHz of I/Q around this frequency in the Linrad network format: in QMAP or MAP65 choose the network input (port 50004). For Q65 and JT65 in EME without Linrad. The SDR must cover the frequency (with a transverter set its offset in the field above, and leave the frequency offset of QMAP/MAP65 at 0; QMAP at 96000 Hz). At 192 kS/s the centre line of the SDR falls inside the output. CPU: a few percent at 2.4 MS/s, much more at 10 MS/s.</source>
-        <translation>שולח 96 kHz של I/Q סביב תדר זה בפורמט רשת Linrad: ב-QMAP או MAP65 בחר את קלט הרשת (יציאה 50004). ל-Q65 ו-JT65 ב-EME בלי Linrad. ה-SDR חייב לכסות את התדר (עם transverter קבע את ההיסט שלו בשדה שלמעלה, והשאר את היסט התדר של QMAP/MAP65 על 0; QMAP ב-96000 Hz). ב-192 kS/s קו המרכז של ה-SDR נופל בתוך היציאה. CPU: כמה אחוזים ב-2.4 MS/s, הרבה יותר ב-10 MS/s.</translation>
+        <translation>שולח ‎96 kHz של I/Q סביב תדר זה בפורמט רשת Linrad: ב-QMAP או MAP65 בחר את קלט הרשת (יציאה 50004). ל-Q65 ו-JT65 ב-EME בלי Linrad. ה-SDR חייב לכסות את התדר (עם transverter קבע את ההיסט שלו בשדה שלמעלה, והשאר את היסט התדר של QMAP/MAP65 על 0; QMAP ב-‎96000 Hz). ב-192 kS/s קו המרכז של ה-SDR נופל בתוך היציאה. CPU: כמה אחוזים ב-2.4 MS/s, הרבה יותר ב-10 MS/s.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -21132,7 +21132,7 @@ Start?</source>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Centre of the 96 kHz sent to QMAP/MAP65 (e.g. 144.125, or 1296.065 with a transverter)</source>
-        <translation>מרכז 96 kHz שנשלח ל-QMAP/MAP65 (למשל 144.125, או 1296.065 עם transverter)</translation>
+        <translation>מרכז ‎96 kHz שנשלח ל-QMAP/MAP65 (למשל 144.125, או 1296.065 עם transverter)</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_profili.cpp" line="1"/>
@@ -21232,7 +21232,7 @@ Start?</source>
     </message>
     <message>
         <source>Parks on the Air activators (api.pota.app), read every 90 s while this window is open</source>
-        <translation>מפעילי Parks on the Air ‏(api.pota.app), נקראים כל 90 s בזמן שחלון זה פתוח</translation>
+        <translation>מפעילי Parks on the Air ‏(api.pota.app), נקראים כל ‎90 s בזמן שחלון זה פתוח</translation>
     </message>
     <message>
         <source>POTA: %1 spots, %2 UTC</source>
@@ -21272,11 +21272,11 @@ Start?</source>
     </message>
     <message>
         <source>TX in the free gap: no free gap of at least %1 Hz, Tx stays at %2 Hz</source>
-        <translation>TX במרווח הפנוי: אין מרווח פנוי של לפחות %1 Hz, ה-Tx נשאר ב-%2 Hz</translation>
+        <translation>TX במרווח הפנוי: אין מרווח פנוי של לפחות ‎%1 Hz, ה-Tx נשאר ב-‎%2 Hz</translation>
     </message>
     <message>
         <source>Tx %1 Hz: middle of the free gap %2-%3 Hz (decodes of the last %4 periods)</source>
-        <translation>Tx ‏%1 Hz: אמצע המרווח הפנוי %2-%3 Hz (פענוחים של %4 התקופות האחרונות)</translation>
+        <translation>Tx ‏%1 Hz: אמצע המרווח הפנוי ‎%2-%3 Hz (פענוחים של %4 התקופות האחרונות)</translation>
     </message>
     <message>
         <source>TX in the widest free gap</source>
@@ -21284,7 +21284,7 @@ Start?</source>
     </message>
     <message>
         <source>Moves the Tx frequency to the middle of the widest free stretch between 250 and 2950 Hz, looking at the decodes of the last 4 periods (FT8, FT4). Only when you ask: never by itself.</source>
-        <translation>מזיז את תדר ה-Tx לאמצע הקטע הפנוי הרחב ביותר בין 250 ל-2950 Hz, לפי הפענוחים של 4 התקופות האחרונות (FT8, FT4). רק כשאתה מבקש: לעולם לא מעצמו.</translation>
+        <translation>מזיז את תדר ה-Tx לאמצע הקטע הפנוי הרחב ביותר בין 250 ל-‎2950 Hz, לפי הפענוחים של 4 התקופות האחרונות (FT8, FT4). רק כשאתה מבקש: לעולם לא מעצמו.</translation>
     </message>
     <message>
         <source>Tx in the widest free gap (Ctrl+Shift+T)</source>
@@ -21428,7 +21428,7 @@ Start?</source>
     </message>
     <message>
         <source>The spectrum and the decoding will start from %1 Hz (WideGraph/StartFreq in the file): change it with «Start» in the Spectrum window.</source>
-        <translation>הספקטרום והפענוח יתחילו מ-%1 Hz ‏(WideGraph/StartFreq בקובץ): שנה זאת עם «Start» בחלון הספקטרום.</translation>
+        <translation>הספקטרום והפענוח יתחילו מ-‎%1 Hz ‏(WideGraph/StartFreq בקובץ): שנה זאת עם «Start» בחלון הספקטרום.</translation>
     </message>
     <message>
         <source>ALC at %1%: lower Vol TX</source>
@@ -21450,12 +21450,12 @@ Start?</source>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
         <source>The program sends no TX frequency to the rig: choose Settings › Radio › Rig “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”, and tune the rig by hand. The frequency shown and logged is the one of the pair, e.g. QO-100: RX 10489.540, TX 2400.040 MHz (rig at 432.040 MHz with a 1968 MHz up-converter).</source>
-        <translation>התוכנה אינה שולחת תדר TX למכשיר: בחר הגדרות › רדיו › מכשיר &quot;None&quot; עם PTT מסוג DTR או RTS ביציאת ה-COM של המכשיר (או VOX), פעולת Split ‏&quot;None&quot;, וכוון את המכשיר ידנית. התדר המוצג והנרשם הוא של הצמד, למשל QO-100: ‏RX 10489.540, TX 2400.040 MHz (המכשיר ב-432.040 MHz עם ממיר עלייה של 1968 MHz).</translation>
+        <translation>התוכנה אינה שולחת תדר TX למכשיר: בחר הגדרות › רדיו › מכשיר &quot;None&quot; עם PTT מסוג DTR או RTS ביציאת ה-COM של המכשיר (או VOX), פעולת Split ‏&quot;None&quot;, וכוון את המכשיר ידנית. התדר המוצג והנרשם הוא של הצמד, למשל QO-100: ‏RX 10489.540, TX ‎2400.040 MHz (המכשיר ב-‎432.040 MHz עם ממיר עלייה של ‎1968 MHz).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
         <source>Free split: the rig is only the PTT. Settings › Radio: Rig “None” and PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”. The program sends no TX frequency: tune the rig by hand so that it transmits on the uplink %1 MHz at the dial (rig dial = uplink minus the up-converter oscillator, e.g. 2400.040 − 1968 = 432.040 MHz). The frequency shown is the downlink: “OK and go to RX frequency” puts it on %2 MHz. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; transmission is refused only if the uplink falls outside the transponder.</source>
-        <translation>split חופשי: המכשיר הוא רק ה-PTT. הגדרות › רדיו: מכשיר &quot;None&quot; ו-PTT מסוג DTR או RTS ביציאת ה-COM של המכשיר (או VOX), פעולת Split ‏&quot;None&quot;. התוכנה אינה שולחת תדר TX: כוון את המכשיר ידנית כך שישדר ב-uplink ‏%1 MHz בחוגה (חוגת המכשיר = uplink פחות מתנד ממיר העלייה, למשל 2400.040 − 1968 = 432.040 MHz). התדר המוצג הוא ה-downlink: «אישור ועבור לתדר RX» מציב אותו ב-%2 MHz. ה-QSO נרשם ב-uplink ‏(FREQ/BAND) עם ה-downlink ב-FREQ_RX/BAND_RX; השידור נדחה רק אם ה-uplink נופל מחוץ לטרנספונדר.</translation>
+        <translation>split חופשי: המכשיר הוא רק ה-PTT. הגדרות › רדיו: מכשיר &quot;None&quot; ו-PTT מסוג DTR או RTS ביציאת ה-COM של המכשיר (או VOX), פעולת Split ‏&quot;None&quot;. התוכנה אינה שולחת תדר TX: כוון את המכשיר ידנית כך שישדר ב-uplink ‏%1 MHz בחוגה (חוגת המכשיר = uplink פחות מתנד ממיר העלייה, למשל 2400.040 − 1968 = ‎432.040 MHz). התדר המוצג הוא ה-downlink: «אישור ועבור לתדר RX» מציב אותו ב-‎%2 MHz. ה-QSO נרשם ב-uplink ‏(FREQ/BAND) עם ה-downlink ב-FREQ_RX/BAND_RX; השידור נדחה רק אם ה-uplink נופל מחוץ לטרנספונדר.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmnew.cpp" line="230"/>
@@ -21469,15 +21469,15 @@ Start?</source>
     </message>
     <message>
         <source>Hold Tx Freq  %1 Hz</source>
-        <translation>החזק תדר Tx  %1 Hz</translation>
+        <translation>החזק תדר Tx  ‎%1 Hz</translation>
     </message>
     <message>
         <source>ALC at work: Vol TX lowered to %1 dB</source>
-        <translation>ALC בפעולה: Vol TX הונמך ל-%1 dB</translation>
+        <translation>ALC בפעולה: Vol TX הונמך ל-‎%1 dB</translation>
     </message>
     <message>
         <source>ALC still at work with Vol TX 6 dB lower: reduce the drive or the power on the radio</source>
-        <translation>ה-ALC עדיין פועל עם Vol TX נמוך ב-6 dB: הפחת את ההנעה או את ההספק ברדיו</translation>
+        <translation>ה-ALC עדיין פועל עם Vol TX נמוך ב-‎6 dB: הפחת את ההנעה או את ההספק ברדיו</translation>
     </message>
     <message>
         <source>Log QSO: first confirm or cancel the open Log QSO window of %1</source>
@@ -21702,7 +21702,7 @@ HOT A ‏%5° · HOT B ‏%6° · היסט %7° · הגבהה %8°
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1"/>
         <source>The radio does not answer: the connection has been blocked inside the driver of its port for %1 s, so band and frequency changes cannot reach it. Unplug the radio&apos;s USB cable for a few seconds (or switch the radio off and on): NBMODES reconnects by itself.</source>
-        <translation>הרדיו אינו עונה: החיבור חסום בתוך מנהל ההתקן של היציאה שלו כבר %1 s, ולכן שינויי פס ותדר לא יכולים להגיע אליו. נתק את כבל ה-USB של הרדיו לכמה שניות (או כבה והדלק את הרדיו): NBMODES מתחבר מחדש בעצמו.</translation>
+        <translation>הרדיו אינו עונה: החיבור חסום בתוך מנהל ההתקן של היציאה שלו כבר ‎%1 s, ולכן שינויי פס ותדר לא יכולים להגיע אליו. נתק את כבל ה-USB של הרדיו לכמה שניות (או כבה והדלק את הרדיו): NBMODES מתחבר מחדש בעצמו.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1"/>
@@ -21742,7 +21742,7 @@ HOT A ‏%5° · HOT B ‏%6° · היסט %7° · הגבהה %8°
     <message>
         <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
         <source>The radio&apos;s port %1 has disappeared (USB cable unplugged, or radio switched off?). NBMODES checks every 5 s and reconnects by itself as soon as the port is back; transmission stays off until you enable it again.</source>
-        <translation>יציאת הרדיו %1 נעלמה (כבל USB נותק, או הרדיו כובה?). NBMODES בודק כל 5 s ומתחבר מחדש בעצמו ברגע שהיציאה חוזרת; השידור נשאר כבוי עד שתפעיל אותו שוב.</translation>
+        <translation>יציאת הרדיו %1 נעלמה (כבל USB נותק, או הרדיו כובה?). NBMODES בודק כל ‎5 s ומתחבר מחדש בעצמו ברגע שהיציאה חוזרת; השידור נשאר כבוי עד שתפעיל אותו שוב.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_v499.cpp" line="1"/>
@@ -21812,17 +21812,17 @@ HOT A ‏%5° · HOT B ‏%6° · היסט %7° · הגבהה %8°
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1"/>
         <source>NBMODES reconnects by itself every 5 s; nothing is transmitted until the connection is back.</source>
-        <translation>NBMODES מתחבר מחדש בעצמו כל 5 s; שום דבר לא משודר עד שהחיבור חוזר.</translation>
+        <translation>NBMODES מתחבר מחדש בעצמו כל ‎5 s; שום דבר לא משודר עד שהחיבור חוזר.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1"/>
         <source>TCI: connected again to the SDR program after %1 s.</source>
-        <translation>TCI: מחובר שוב לתוכנת ה-SDR אחרי %1 s.</translation>
+        <translation>TCI: מחובר שוב לתוכנת ה-SDR אחרי ‎%1 s.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1"/>
         <source>TCI: no connection with the SDR program for %1 s. NBMODES reconnects by itself every 5 s; no transmission until it is back.</source>
-        <translation>TCI: אין חיבור לתוכנת ה-SDR כבר %1 s. NBMODES מתחבר מחדש בעצמו כל 5 s; אין שידור עד שהוא חוזר.</translation>
+        <translation>TCI: אין חיבור לתוכנת ה-SDR כבר ‎%1 s. NBMODES מתחבר מחדש בעצמו כל ‎5 s; אין שידור עד שהוא חוזר.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow.cpp" line="1"/>
@@ -21857,7 +21857,7 @@ HOT A ‏%5° · HOT B ‏%6° · היסט %7° · הגבהה %8°
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>No recent data: PSK Reporter last answered at %1 UTC.</source>
-        <translation>אין נתונים עדכניים: PSK Reporter ענה לאחרונה ב-%1 UTC.</translation>
+        <translation>אין נתונים עדכניים: PSK Reporter ענה לאחרונה ב-‎%1 UTC.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
@@ -21883,7 +21883,7 @@ HOT A ‏%5° · HOT B ‏%6° · היסט %7° · הגבהה %8°
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="1"/>
         <source>Stations that received you on %1 in the last %2 minutes, according to PSK Reporter (updated %3 UTC).
 Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.</source>
-        <translation>תחנות שקלטו אותך ב-%1 ב-%2 הדקות האחרונות, לפי PSK Reporter (עודכן %3 UTC).
+        <translation>תחנות שקלטו אותך ב-%1 ב-%2 הדקות האחרונות, לפי PSK Reporter (עודכן ‎%3 UTC).
 אות קריאה, SNR ב-dB, מרחק או מדינה, לפני כמה דקות. ⧉ פותח את הרשימה המלאה.</translation>
     </message>
     <message>
@@ -22168,7 +22168,7 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <source>NBMODES did not respond for more than 15 s during the transmission: PTT and audio were released and Enable TX was switched off. Check the radio, then enable TX again by hand.</source>
-        <translation>NBMODES לא הגיב יותר מ-15 s במהלך השידור: PTT ושמע שוחררו ו-«אפשר Tx» כובה. בדוק את הרדיו, ואז הפעל TX שוב ידנית.</translation>
+        <translation>NBMODES לא הגיב יותר מ-‎15 s במהלך השידור: PTT ושמע שוחררו ו-«אפשר Tx» כובה. בדוק את הרדיו, ואז הפעל TX שוב ידנית.</translation>
     </message>
     <message>
         <source>Show the Mode and Band rows</source>
@@ -22188,7 +22188,7 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <source>Only short impulses (up to about 8 ms) far above the noise are blanked; a longer rise like a ping is left untouched (MSK144).</source>
-        <translation>רק פולסים קצרים (עד כ-8 ms) הרבה מעל הרעש מוחשכים; עלייה ארוכה יותר כמו פינג נשארת ללא שינוי (MSK144).</translation>
+        <translation>רק פולסים קצרים (עד כ-‎8 ms) הרבה מעל הרעש מוחשכים; עלייה ארוכה יותר כמו פינג נשארת ללא שינוי (MSK144).</translation>
     </message>
     <message>
         <source>FSK441: 2nd decoder (N)</source>
@@ -22204,7 +22204,7 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <source>FSK441: pings shorter than about 25 ms with the same energy over the whole band and without the 4 FSK441 tones (wideband clicks, e.g. a thermostat) are discarded before decoding, in MSHV and in «N». A click with the mouse always decodes. Each one is written in the verbose log as IMPULSO SCARTATO</source>
-        <translation>FSK441: פינגים קצרים מכ-25 ms עם אותה אנרגיה על כל הפס וללא 4 טוני ה-FSK441 (קליקים רחבי-פס, למשל תרמוסטט) נזרקים לפני הפענוח, ב-MSHV וב-«N». קליק בעכבר תמיד מפענח. כל אחד נרשם ביומן המפורט בתור IMPULSO SCARTATO</translation>
+        <translation>FSK441: פינגים קצרים מכ-‎25 ms עם אותה אנרגיה על כל הפס וללא 4 טוני ה-FSK441 (קליקים רחבי-פס, למשל תרמוסטט) נזרקים לפני הפענוח, ב-MSHV וב-«N». קליק בעכבר תמיד מפענח. כל אחד נרשם ביומן המפורט בתור IMPULSO SCARTATO</translation>
     </message>
     <message>
         <source>The a-priori filter; statistics and held lines are in Tools › A-priori benchmark</source>
@@ -22236,7 +22236,7 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <source>FT8, from 144 MHz</source>
-        <translation>FT8, מ-144 MHz</translation>
+        <translation>FT8, מ-‎144 MHz</translation>
     </message>
     <message>
         <source>Adapt the decoder to the PC</source>
@@ -22577,7 +22577,7 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="201"/>
         <source>RX dial %1 MHz → TX on %2 MHz for a 1500 Hz audio offset (%3).</source>
-        <translation>חוגת RX %1 MHz → TX ב-%2 MHz עבור היסט שמע של 1500 Hz (%3).</translation>
+        <translation>חוגת RX ‎%1 MHz → TX ב-‎%2 MHz עבור היסט שמע של ‎1500 Hz (%3).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="203"/>
@@ -22755,7 +22755,7 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
         <source>For two or more NBMODES instances (started with --rig-name) that share an antenna, an amplifier or a band: an instance never starts transmitting while another instance of the same lock group is transmitting. Turn it on in every instance that must take part. If an instance closes badly the lock is released at once; if it hangs, after %1 s. Only on this PC, no network.</source>
-        <translation>עבור שני מופעי NBMODES או יותר (שהופעלו עם --rig-name) שחולקים אנטנה, מגבר או פס: מופע לעולם לא מתחיל לשדר בזמן שמופע אחר מאותה קבוצת נעילה משדר. הפעל זאת בכל מופע שצריך להשתתף. אם מופע נסגר באופן לא תקין הנעילה משתחררת מיד; אם הוא נתקע, אחרי %1 s. רק במחשב זה, בלי רשת.</translation>
+        <translation>עבור שני מופעי NBMODES או יותר (שהופעלו עם --rig-name) שחולקים אנטנה, מגבר או פס: מופע לעולם לא מתחיל לשדר בזמן שמופע אחר מאותה קבוצת נעילה משדר. הפעל זאת בכל מופע שצריך להשתתף. אם מופע נסגר באופן לא תקין הנעילה משתחררת מיד; אם הוא נתקע, אחרי ‎%1 s. רק במחשב זה, בלי רשת.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_txlock.cpp" line="1"/>
@@ -22822,7 +22822,7 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <source>Parks on the Air activators (api.pota.app), read every 90 s while this window is open</source>
-        <translation>מפעילי Parks on the Air ‏(api.pota.app), נקראים כל 90 s בזמן שחלון זה פתוח</translation>
+        <translation>מפעילי Parks on the Air ‏(api.pota.app), נקראים כל ‎90 s בזמן שחלון זה פתוח</translation>
     </message>
     <message>
         <source>POTA: %1 spots, %2 UTC</source>
@@ -22862,11 +22862,11 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <source>TX in the free gap: no free gap of at least %1 Hz, Tx stays at %2 Hz</source>
-        <translation>TX במרווח הפנוי: אין מרווח פנוי של לפחות %1 Hz, ה-Tx נשאר ב-%2 Hz</translation>
+        <translation>TX במרווח הפנוי: אין מרווח פנוי של לפחות ‎%1 Hz, ה-Tx נשאר ב-‎%2 Hz</translation>
     </message>
     <message>
         <source>Tx %1 Hz: middle of the free gap %2-%3 Hz (decodes of the last %4 periods)</source>
-        <translation>Tx ‏%1 Hz: אמצע המרווח הפנוי %2-%3 Hz (פענוחים של %4 התקופות האחרונות)</translation>
+        <translation>Tx ‏%1 Hz: אמצע המרווח הפנוי ‎%2-%3 Hz (פענוחים של %4 התקופות האחרונות)</translation>
     </message>
     <message>
         <source>TX in the widest free gap</source>
@@ -22874,7 +22874,7 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <source>Moves the Tx frequency to the middle of the widest free stretch between 250 and 2950 Hz, looking at the decodes of the last 4 periods (FT8, FT4). Only when you ask: never by itself.</source>
-        <translation>מזיז את תדר ה-Tx לאמצע הקטע הפנוי הרחב ביותר בין 250 ל-2950 Hz, לפי הפענוחים של 4 התקופות האחרונות (FT8, FT4). רק כשאתה מבקש: לעולם לא מעצמו.</translation>
+        <translation>מזיז את תדר ה-Tx לאמצע הקטע הפנוי הרחב ביותר בין 250 ל-‎2950 Hz, לפי הפענוחים של 4 התקופות האחרונות (FT8, FT4). רק כשאתה מבקש: לעולם לא מעצמו.</translation>
     </message>
     <message>
         <source>Tx in the widest free gap (Ctrl+Shift+T)</source>
@@ -23040,12 +23040,12 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
         <source>The program sends no TX frequency to the rig: choose Settings › Radio › Rig “None” with PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”, and tune the rig by hand. The frequency shown and logged is the one of the pair, e.g. QO-100: RX 10489.540, TX 2400.040 MHz (rig at 432.040 MHz with a 1968 MHz up-converter).</source>
-        <translation>התוכנה אינה שולחת תדר TX למכשיר: בחר הגדרות › רדיו › מכשיר &quot;None&quot; עם PTT מסוג DTR או RTS ביציאת ה-COM של המכשיר (או VOX), פעולת Split ‏&quot;None&quot;, וכוון את המכשיר ידנית. התדר המוצג והנרשם הוא של הצמד, למשל QO-100: ‏RX 10489.540, TX 2400.040 MHz (המכשיר ב-432.040 MHz עם ממיר עלייה של 1968 MHz).</translation>
+        <translation>התוכנה אינה שולחת תדר TX למכשיר: בחר הגדרות › רדיו › מכשיר &quot;None&quot; עם PTT מסוג DTR או RTS ביציאת ה-COM של המכשיר (או VOX), פעולת Split ‏&quot;None&quot;, וכוון את המכשיר ידנית. התדר המוצג והנרשם הוא של הצמד, למשל QO-100: ‏RX 10489.540, TX ‎2400.040 MHz (המכשיר ב-‎432.040 MHz עם ממיר עלייה של ‎1968 MHz).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmCrossbandDialog.cpp" line="0"/>
         <source>Free split: the rig is only the PTT. Settings › Radio: Rig “None” and PTT DTR or RTS on the rig&apos;s COM port (or VOX), Split operation “None”. The program sends no TX frequency: tune the rig by hand so that it transmits on the uplink %1 MHz at the dial (rig dial = uplink minus the up-converter oscillator, e.g. 2400.040 − 1968 = 432.040 MHz). The frequency shown is the downlink: “OK and go to RX frequency” puts it on %2 MHz. The QSO is logged on the uplink (FREQ/BAND) with the downlink in FREQ_RX/BAND_RX; transmission is refused only if the uplink falls outside the transponder.</source>
-        <translation>split חופשי: המכשיר הוא רק ה-PTT. הגדרות › רדיו: מכשיר &quot;None&quot; ו-PTT מסוג DTR או RTS ביציאת ה-COM של המכשיר (או VOX), פעולת Split ‏&quot;None&quot;. התוכנה אינה שולחת תדר TX: כוון את המכשיר ידנית כך שישדר ב-uplink ‏%1 MHz בחוגה (חוגת המכשיר = uplink פחות מתנד ממיר העלייה, למשל 2400.040 − 1968 = 432.040 MHz). התדר המוצג הוא ה-downlink: «אישור ועבור לתדר RX» מציב אותו ב-%2 MHz. ה-QSO נרשם ב-uplink ‏(FREQ/BAND) עם ה-downlink ב-FREQ_RX/BAND_RX; השידור נדחה רק אם ה-uplink נופל מחוץ לטרנספונדר.</translation>
+        <translation>split חופשי: המכשיר הוא רק ה-PTT. הגדרות › רדיו: מכשיר &quot;None&quot; ו-PTT מסוג DTR או RTS ביציאת ה-COM של המכשיר (או VOX), פעולת Split ‏&quot;None&quot;. התוכנה אינה שולחת תדר TX: כוון את המכשיר ידנית כך שישדר ב-uplink ‏%1 MHz בחוגה (חוגת המכשיר = uplink פחות מתנד ממיר העלייה, למשל 2400.040 − 1968 = ‎432.040 MHz). התדר המוצג הוא ה-downlink: «אישור ועבור לתדר RX» מציב אותו ב-‎%2 MHz. ה-QSO נרשם ב-uplink ‏(FREQ/BAND) עם ה-downlink ב-FREQ_RX/BAND_RX; השידור נדחה רק אם ה-uplink נופל מחוץ לטרנספונדר.</translation>
     </message>
 </context>
 <context>
@@ -23073,7 +23073,7 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <source>Turn the main dial of the radio to 14.074 MHz.</source>
-        <translation>סובב את החוגה הראשית של הרדיו ל-14.074 MHz.</translation>
+        <translation>סובב את החוגה הראשית של הרדיו ל-‎14.074 MHz.</translation>
     </message>
     <message>
         <source>The frequency in the main window follows the dial within about one second.</source>
@@ -23137,11 +23137,11 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <source>Settings › Audio › Input: «USB Audio CODEC» of the radio. Listen to 14.074 MHz with the band open.</source>
-        <translation>הגדרות › שמע › קלט: «USB Audio CODEC» של הרדיו. האזן ל-14.074 MHz כשהפס פתוח.</translation>
+        <translation>הגדרות › שמע › קלט: «USB Audio CODEC» של הרדיו. האזן ל-‎14.074 MHz כשהפס פתוח.</translation>
     </message>
     <message>
         <source>The level meter at the bottom left stays between 30 and 60 dB (green); the waterfall shows the FT8 signals.</source>
-        <translation>מד הרמה בתחתית משמאל נשאר בין 30 ל-60 dB (ירוק); המפל מציג את אותות ה-FT8.</translation>
+        <translation>מד הרמה בתחתית משמאל נשאר בין 30 ל-‎60 dB (ירוק); המפל מציג את אותות ה-FT8.</translation>
     </message>
     <message>
         <source>Tune at low power into a dummy load</source>
@@ -23177,7 +23177,7 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <source>Mode FT8, band 20 m (14.074 MHz), F Tol at the maximum. Wait two periods.</source>
-        <translation>מצב FT8, פס 20 m (14.074 MHz), F Tol במקסימום. המתן שתי תקופות.</translation>
+        <translation>מצב FT8, פס 20 m (‎14.074 MHz), F Tol במקסימום. המתן שתי תקופות.</translation>
     </message>
     <message>
         <source>Lines appear in Band Activity within 30 seconds.</source>
@@ -23241,11 +23241,11 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <source>Settings › Radio › Split operation: «Rig», then «Fake It». Each time, transmit yourself with «Tune» with the TX frequency above 2000 Hz.</source>
-        <translation>הגדרות › רדיו › פעולת Split: ‏«Rig», ואז «Fake It». בכל פעם, שדר בעצמך עם «כוונון» כשתדר ה-TX מעל 2000 Hz.</translation>
+        <translation>הגדרות › רדיו › פעולת Split: ‏«Rig», ואז «Fake It». בכל פעם, שדר בעצמך עם «כוונון» כשתדר ה-TX מעל ‎2000 Hz.</translation>
     </message>
     <message>
         <source>«Rig»: the radio uses VFO B for TX. «Fake It»: the radio frequency moves during TX. In both cases the audio tone stays between 1500 and 2000 Hz.</source>
-        <translation>«Rig»: הרדיו משתמש ב-VFO B ל-TX. «Fake It»: תדר הרדיו זז בזמן TX. בשני המקרים טון השמע נשאר בין 1500 ל-2000 Hz.</translation>
+        <translation>«Rig»: הרדיו משתמש ב-VFO B ל-TX. «Fake It»: תדר הרדיו זז בזמן TX. בשני המקרים טון השמע נשאר בין 1500 ל-‎2000 Hz.</translation>
     </message>
     <message>
         <source>Frequency after a band change</source>
@@ -23285,7 +23285,7 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     </message>
     <message>
         <source>Date: %1 UTC</source>
-        <translation>תאריך: %1 UTC</translation>
+        <translation>תאריך: ‎%1 UTC</translation>
     </message>
     <message>
         <source>Passed %1, failed %2, skipped %3, not done %4 (of %5)</source>
@@ -23571,7 +23571,7 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="251"/>
         <source>UDP Sink channel, I/Q 48 kHz on %1 MHz</source>
-        <translation>ערוץ UDP Sink, I/Q 48 kHz ב-%1 MHz</translation>
+        <translation>ערוץ UDP Sink, I/Q ‎48 kHz ב-‎%1 MHz</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrAngel.cpp" line="261"/>
@@ -23846,7 +23846,7 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="306"/>
         <source>Receive level in MS modes: adjust Vol RX (or the radio&apos;s volume) until the noise sits at 0 dB, with the radio&apos;s AGC off</source>
-        <translation>רמת הקליטה במצבי MS: כוונן את Vol RX (או את עוצמת הרדיו) עד שהרעש עומד על 0 dB, כשה-AGC של הרדיו כבוי</translation>
+        <translation>רמת הקליטה במצבי MS: כוונן את Vol RX (או את עוצמת הרדיו) עד שהרעש עומד על ‎0 dB, כשה-AGC של הרדיו כבוי</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="3071"/>
@@ -23916,17 +23916,17 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
         <source>KiwiSDR: too many users, all channels are busy; new attempt in 30 s</source>
-        <translation>KiwiSDR: יותר מדי משתמשים, כל הערוצים תפוסים; ניסיון חדש בעוד 30 s</translation>
+        <translation>KiwiSDR: יותר מדי משתמשים, כל הערוצים תפוסים; ניסיון חדש בעוד ‎30 s</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
         <source>KiwiSDR: password refused, or no free channel without password (pwd= in File or DLL); new attempt in 30 s</source>
-        <translation>KiwiSDR: הסיסמה נדחתה, או שאין ערוץ פנוי ללא סיסמה (pwd= ב-File או DLL); ניסיון חדש בעוד 30 s</translation>
+        <translation>KiwiSDR: הסיסמה נדחתה, או שאין ערוץ פנוי ללא סיסמה (pwd= ב-File או DLL); ניסיון חדש בעוד ‎30 s</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
         <source>KiwiSDR: the receiver is down or being updated; new attempt in 30 s</source>
-        <translation>KiwiSDR: המקלט מושבת או מתעדכן; ניסיון חדש בעוד 30 s</translation>
+        <translation>KiwiSDR: המקלט מושבת או מתעדכן; ניסיון חדש בעוד ‎30 s</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -23936,12 +23936,12 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
         <source>KiwiSDR: time limit of the receiver reached (%1); new attempt in 30 s</source>
-        <translation>KiwiSDR: הגיעה מגבלת הזמן של המקלט (%1); ניסיון חדש בעוד 30 s</translation>
+        <translation>KiwiSDR: הגיעה מגבלת הזמן של המקלט (%1); ניסיון חדש בעוד ‎30 s</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
         <source>KiwiSDR: delay %1 s is too much for FT8 (above 2 s)</source>
-        <translation>KiwiSDR: השהיה %1 s גדולה מדי ל-FT8 (מעל 2 s)</translation>
+        <translation>KiwiSDR: השהיה ‎%1 s גדולה מדי ל-FT8 (מעל ‎2 s)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
@@ -23951,12 +23951,12 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
         <source>KiwiSDR: network delay %1 s is too much for FT8 (above 2 s)</source>
-        <translation>KiwiSDR: השהיית רשת %1 s גדולה מדי ל-FT8 (מעל 2 s)</translation>
+        <translation>KiwiSDR: השהיית רשת ‎%1 s גדולה מדי ל-FT8 (מעל ‎2 s)</translation>
     </message>
     <message>
         <location filename="../Audio/NbmKiwiIq.cpp" line="1"/>
         <source>KiwiSDR: %1 MHz is outside the range of the receiver (0-30 MHz)</source>
-        <translation>KiwiSDR: %1 MHz מחוץ לטווח המקלט (0-30 MHz)</translation>
+        <translation>KiwiSDR: ‎%1 MHz מחוץ לטווח המקלט (0-30 MHz)</translation>
     </message>
     <message>
         <source>OOB</source>
@@ -24350,7 +24350,7 @@ Message</source>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2079"/>
         <source>Please transmit above 1000 Hz</source>
-        <translation>נא לשדר מעל 1000 Hz</translation>
+        <translation>נא לשדר מעל ‎1000 Hz</translation>
     </message>
     <message>
         <location filename="../widgets/QSYMessageCreator.ui" line="2086"/>
@@ -24832,7 +24832,7 @@ Error(%2): %3</source>
         <source>Transverter offset = rig frequency - displayed frequency.
 Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
         <translation>היסט Transverter = תדר הרדיו - התדר המוצג.
-דוגמה: רדיו ב-144 MHz כדי להציג 10368 MHz -&gt; היסט -10224 MHz.</translation>
+דוגמה: רדיו ב-‎144 MHz כדי להציג ‎10368 MHz -&gt; היסט ‎-10224 MHz.</translation>
     </message>
     <message>
         <location filename="../models/StationList.cpp" line="397"/>
@@ -24980,7 +24980,7 @@ Example: rig on 144 MHz to display 10368 MHz -&gt; offset -10224 MHz.</source>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="203"/>
         <source>Add %1 MHz, %2, %3</source>
-        <translation>הוסף %1 MHz, %2, %3</translation>
+        <translation>הוסף ‎%1 MHz, %2, %3</translation>
     </message>
     <message>
         <location filename="../widgets/SuggestedFrequenciesDialog.cpp" line="214"/>
@@ -28839,7 +28839,7 @@ Right click for insert and delete options.</source>
     <message>
         <location filename="../Configuration.ui" line="1"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Log the receive dial frequency (for example 144.174 MHz) instead of dial + TX audio frequency (144.176 MHz). The same value goes to the ADIF log, UDP and the online logs. Satellite and crossband QSOs keep their uplink and downlink frequencies.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;רשום ביומן את תדר חוגת הקליטה (למשל 144.174 MHz) במקום חוגה + תדר שמע TX ‏(144.176 MHz). אותו ערך נכנס ליומן ה-ADIF, ל-UDP ולרישומים המקוונים. QSO של לוויין ו-crossband שומרים את תדרי ה-uplink וה-downlink שלהם.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;רשום ביומן את תדר חוגת הקליטה (למשל ‎144.174 MHz) במקום חוגה + תדר שמע TX ‏(‎144.176 MHz). אותו ערך נכנס ליומן ה-ADIF, ל-UDP ולרישומים המקוונים. QSO של לוויין ו-crossband שומרים את תדרי ה-uplink וה-downlink שלהם.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../Configuration.ui" line="1"/>
@@ -29126,17 +29126,17 @@ The damaged file is kept as:
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="81"/>
         <source>A-priori decodes at this level or stronger are shown at once; weaker ones wait for PSKReporter or the repeat. 30 dB = hold them all.</source>
-        <translation>פענוחים עם ידע מוקדם ברמה זו או חזקים יותר מוצגים מיד; חלשים יותר ממתינים ל-PSKReporter או לחזרה. 30 dB = החזק את כולם.</translation>
+        <translation>פענוחים עם ידע מוקדם ברמה זו או חזקים יותר מוצגים מיד; חלשים יותר ממתינים ל-PSKReporter או לחזרה. ‎30 dB = החזק את כולם.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="90"/>
         <source>Also from 50 MHz up (6 m, 4 m, 2 m and above)</source>
-        <translation>גם מ-50 MHz ומעלה (6 מ&apos;, 4 מ&apos;, 2 מ&apos; ומעלה)</translation>
+        <translation>גם מ-‎50 MHz ומעלה (6 מ&apos;, 4 מ&apos;, 2 מ&apos; ומעלה)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="91"/>
         <source>Off by default: from 50 MHz up a-priori decodes are shown at once, as without the filter.</source>
-        <translation>כבוי כברירת מחדל: מ-50 MHz ומעלה פענוחי a priori מוצגים מיד, כמו בלי המסנן.</translation>
+        <translation>כבוי כברירת מחדל: מ-‎50 MHz ומעלה פענוחי a priori מוצגים מיד, כמו בלי המסנן.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="95"/>
@@ -29311,12 +29311,12 @@ The damaged file is kept as:
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="227"/>
         <source>PSKReporter: last query %1 UTC (%2), %3 calls from %4 reports covering %5 s%6 · queries %7, errors %8%9</source>
-        <translation>PSKReporter: שאילתה אחרונה %1 UTC ‏(%2), %3 אותות קריאה מתוך %4 דיווחים המכסים %5 ש'%6 · שאילתות %7, שגיאות %8%9</translation>
+        <translation>PSKReporter: שאילתה אחרונה ‎%1 UTC ‏(%2), %3 אותות קריאה מתוך %4 דיווחים המכסים %5 ש'%6 · שאילתות %7, שגיאות %8%9</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="233"/>
         <source> · next query allowed from %1 UTC</source>
-        <translation> · השאילתה הבאה מותרת מ-%1 UTC</translation>
+        <translation> · השאילתה הבאה מותרת מ-‎%1 UTC</translation>
     </message>
     <message>
         <location filename="../widgets/NbmApBenchmark.cpp" line="234"/>
@@ -29995,7 +29995,7 @@ The damaged file is kept as:
         <location filename="../widgets/NbmHunt.cpp" line="183"/>
         <location filename="../widgets/NbmHunt.cpp" line="187"/>
         <source>Hunt W&amp;P+</source>
-        <translation>ציד W&amp;P+</translation>
+        <translation>ציד W&amp;P+‎</translation>
     </message>
     <message>
         <location filename="../widgets/NbmHunt.cpp" line="190"/>
@@ -30201,7 +30201,7 @@ The damaged file is kept as:
     <message>
         <location filename="../Audio/NbmIcomLanAudio.cpp" line="66"/>
         <source>Icom LAN audio needs the 48 kHz audio path (downsample factor 4).</source>
-        <translation>שמע Icom LAN דורש את נתיב השמע של 48 kHz (מקדם דילול 4).</translation>
+        <translation>שמע Icom LAN דורש את נתיב השמע של ‎48 kHz (מקדם דילול 4).</translation>
     </message>
     <message>
         <location filename="../Audio/NbmIcomLanAudio.cpp" line="71"/>
@@ -30211,7 +30211,7 @@ The damaged file is kept as:
     <message>
         <location filename="../Audio/NbmIcomLanAudio.cpp" line="90"/>
         <source>Icom LAN audio: 48 kHz from the radio</source>
-        <translation>שמע Icom LAN: 48 kHz מהרדיו</translation>
+        <translation>שמע Icom LAN: ‎48 kHz מהרדיו</translation>
     </message>
 </context>
 <context>
@@ -30232,7 +30232,7 @@ The damaged file is kept as:
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="24"/>
         <source>RX and TX audio over the network (48 kHz)</source>
-        <translation>שמע RX ו-TX ברשת (48 kHz)</translation>
+        <translation>שמע RX ו-TX ברשת (‎48 kHz)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmIcomLanSettings.cpp" line="28"/>
@@ -31536,7 +31536,7 @@ Shown in red when it is not a valid date: then nothing is filtered</source>
     </message>
     <message>
         <source>No results · %1 ms</source>
-        <translation>אין תוצאות · %1 ms</translation>
+        <translation>אין תוצאות · ‎%1 ms</translation>
     </message>
     <message numerus="yes">
         <source>%n result(s) for “%1” · Enter opens, arrows choose, Esc closes · %2 ms</source>
@@ -31717,7 +31717,7 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     </message>
     <message>
         <source>Last 4 passes of each station: +3 dB or more is rising, -3 dB or less is fading. Only inside the same group: «answer now» and QSOs half done still come first. Not with «order of arrival».</source>
-        <translation>4 המעברים האחרונים של כל תחנה: +3 dB ומעלה עולה, -3 dB ומטה דועך. רק בתוך אותה קבוצה: «ענה עכשיו» ו-QSO גמורים למחצה עדיין קודמים. לא עם «סדר ההגעה».</translation>
+        <translation>4 המעברים האחרונים של כל תחנה: ‎+3 dB ומעלה עולה, ‎-3 dB ומטה דועך. רק בתוך אותה קבוצה: «ענה עכשיו» ו-QSO גמורים למחצה עדיין קודמים. לא עם «סדר ההגעה».</translation>
     </message>
 </context>
 <context>
@@ -32102,7 +32102,7 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="308"/>
         <source>Only short impulses (up to about 8 ms) far above the noise are blanked; a longer rise like a ping is left untouched (MSK144).</source>
-        <translation>רק פולסים קצרים (עד כ-8 ms) הרחק מעל הרעש מושתקים; עלייה ארוכה יותר כמו פינג נשארת ללא שינוי (MSK144).</translation>
+        <translation>רק פולסים קצרים (עד כ-‎8 ms) הרחק מעל הרעש מושתקים; עלייה ארוכה יותר כמו פינג נשארת ללא שינוי (MSK144).</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="315"/>
@@ -32138,7 +32138,7 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="394"/>
         <source>Back to 0 dB</source>
-        <translation>חזרה ל-0 dB</translation>
+        <translation>חזרה ל-‎0 dB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="403"/>
@@ -32240,7 +32240,7 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="568"/>
         <source>Audio bandwidth shown on the display (up to 6000 Hz in all)</source>
-        <translation>רוחב פס השמע המוצג בתצוגה (עד 6000 Hz בסך הכול)</translation>
+        <translation>רוחב פס השמע המוצג בתצוגה (עד ‎6000 Hz בסך הכול)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="581"/>
@@ -32275,7 +32275,7 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="618"/>
         <source>FSK441: minimum ping strength above the noise for decoding (MSHV «S dB»: MSHV uses +1 dB, NBMODES -1 dB). Lower it (down to -2 dB) for weak pings: more pings are decoded, and also more false lines (shown grey with ? or ⚠, they do not drive the auto-sequence). Raise it if noise gives too many lines</source>
-        <translation>FSK441: עוצמת פינג מינימלית מעל הרעש לצורך פענוח («S dB» של MSHV: MSHV משתמש ב-+1 dB ו-NBMODES ב--1 dB). הורד אותה (עד -2 dB) לפינגים חלשים: מפוענחים יותר פינגים, וגם יותר שורות שגויות (מוצגות באפור עם ? או ⚠, הן אינן מפעילות את הרצף האוטומטי). העלה אותה אם הרעש נותן יותר מדי שורות</translation>
+        <translation>FSK441: עוצמת פינג מינימלית מעל הרעש לצורך פענוח («S dB» של MSHV: MSHV משתמש ב-+1 dB ו-NBMODES ב--1 dB). הורד אותה (עד ‎-2 dB) לפינגים חלשים: מפוענחים יותר פינגים, וגם יותר שורות שגויות (מוצגות באפור עם ? או ⚠, הן אינן מפעילות את הרצף האוטומטי). העלה אותה אם הרעש נותן יותר מדי שורות</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="623"/>
@@ -32285,7 +32285,7 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="628"/>
         <source>FSK441: short pings (up to 120 ms) also show the piece of message they carry, instead of being discarded</source>
-        <translation>FSK441: גם פינגים קצרים (עד 120 ms) מציגים את חלק ההודעה שהם נושאים, במקום להיזרק</translation>
+        <translation>FSK441: גם פינגים קצרים (עד ‎120 ms) מציגים את חלק ההודעה שהם נושאים, במקום להיזרק</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="648"/>
@@ -32371,7 +32371,7 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="1233"/>
         <source>Session: %1 periods with pings · %2 pings, %3 decoded (%4%) · %5 lines · average %6 ms, longest %7 ms · best +%8 dB</source>
-        <translation>סשן: %1 תקופות עם פינגים · %2 פינגים, %3 פוענחו (%4%) · %5 שורות · ממוצע %6 ms, הארוך ביותר %7 ms · הטוב ביותר +%8 dB</translation>
+        <translation>סשן: %1 תקופות עם פינגים · %2 פינגים, %3 פוענחו (%4%) · %5 שורות · ממוצע ‎%6 ms, הארוך ביותר ‎%7 ms · הטוב ביותר ‎+%8 dB</translation>
     </message>
     <message>
         <source>coming in the next versions</source>
@@ -32422,7 +32422,7 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     </message>
     <message>
         <source>the Dec number matches the red line on the spectrum; the ms column is the ping length, S = short ping, L = long ping (1 s or more); — = ping not decoded</source>
-        <translation>מספר ה-Dec תואם את הקו האדום בספקטרום; עמודת ה-ms היא אורך הפינג, S = פינג קצר, L = פינג ארוך (1 s או יותר); — = הפינג לא פוענח</translation>
+        <translation>מספר ה-Dec תואם את הקו האדום בספקטרום; עמודת ה-ms היא אורך הפינג, S = פינג קצר, L = פינג ארוך (‎1 s או יותר); — = הפינג לא פוענח</translation>
     </message>
     <message>
         <location filename="../widgets/NbmPingDisplay.cpp" line="628"/>
@@ -32439,7 +32439,7 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     </message>
     <message>
         <source>Second FSK441 decoder (N), optional, off by default. It runs after MSHV on the same audio and looks for pings on the 4 tones only, with the noise of the quietest second of the period; wideband clicks are discarded. CPU: about 20 ms per 30 s period on a recent PC, a few times more on an old one. Lines found only by it are marked (N): they are shown and logged, but they do not advance the auto-sequence and do not count as the DX heard.</source>
-        <translation>מפענח FSK441 שני (N), אופציונלי, כבוי כברירת מחדל. הוא רץ אחרי MSHV על אותו שמע ומחפש פינגים ב-4 הטונים בלבד, עם הרעש של השנייה השקטה ביותר בתקופה; קליקים רחבי-פס נזרקים. CPU: כ-20 ms לתקופה של 30 s במחשב חדש, פי כמה במחשב ישן. שורות שנמצאו רק על ידו מסומנות (N): הן מוצגות ונרשמות, אך אינן מקדמות את הרצף האוטומטי ואינן נחשבות כ-DX שנשמע.</translation>
+        <translation>מפענח FSK441 שני (N), אופציונלי, כבוי כברירת מחדל. הוא רץ אחרי MSHV על אותו שמע ומחפש פינגים ב-4 הטונים בלבד, עם הרעש של השנייה השקטה ביותר בתקופה; קליקים רחבי-פס נזרקים. CPU: כ-‎20 ms לתקופה של ‎30 s במחשב חדש, פי כמה במחשב ישן. שורות שנמצאו רק על ידו מסומנות (N): הן מוצגות ונרשמות, אך אינן מקדמות את הרצף האוטומטי ואינן נחשבות כ-DX שנשמע.</translation>
     </message>
     <message>
         <source>No clicks</source>
@@ -32447,7 +32447,7 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     </message>
     <message>
         <source>FSK441: pings shorter than about 25 ms with the same energy over the whole band and without the 4 FSK441 tones (wideband clicks, e.g. a thermostat) are discarded before decoding, in MSHV and in «N». A click with the mouse always decodes. Each one is written in the verbose log as IMPULSO SCARTATO</source>
-        <translation>FSK441: פינגים קצרים מכ-25 ms עם אותה אנרגיה על כל הפס וללא 4 טוני ה-FSK441 (קליקים רחבי-פס, למשל תרמוסטט) נזרקים לפני הפענוח, ב-MSHV וב-«N». קליק בעכבר תמיד מפענח. כל אחד נרשם ביומן המפורט בתור IMPULSO SCARTATO</translation>
+        <translation>FSK441: פינגים קצרים מכ-‎25 ms עם אותה אנרגיה על כל הפס וללא 4 טוני ה-FSK441 (קליקים רחבי-פס, למשל תרמוסטט) נזרקים לפני הפענוח, ב-MSHV וב-«N». קליק בעכבר תמיד מפענח. כל אחד נרשם ביומן המפורט בתור IMPULSO SCARTATO</translation>
     </message>
     <message>
         <source>Blue</source>
@@ -32556,7 +32556,7 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <location filename="../widgets/NbmQo100Page.cpp" line="128"/>
         <source>downlink − 8089,500 MHz (fixed)</source>
-        <translation>downlink − 8089,500 MHz (קבוע)</translation>
+        <translation>downlink − ‎8089,500 MHz (קבוע)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmQo100Page.cpp" line="130"/>
@@ -32566,7 +32566,7 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <location filename="../widgets/NbmQo100Page.cpp" line="136"/>
         <source>Local oscillator of the LNB on the dish feed (usually 9750 MHz). Same value as the transverter offset of the SDR receive source.</source>
-        <translation>המתנד המקומי של ה-LNB שעל מזין הצלחת (בדרך כלל 9750 MHz). אותו ערך כמו היסט ה-Transverter של מקור SDR לקליטה.</translation>
+        <translation>המתנד המקומי של ה-LNB שעל מזין הצלחת (בדרך כלל ‎9750 MHz). אותו ערך כמו היסט ה-Transverter של מקור SDR לקליטה.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmQo100Page.cpp" line="138"/>
@@ -32787,12 +32787,12 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <location filename="../widgets/NbmQo100Page.cpp" line="378"/>
         <source>%1 · offset %2 · S/N %3 dB</source>
-        <translation>%1 · היסט %2 · S/N %3 dB</translation>
+        <translation>%1 · היסט %2 · S/N ‎%3 dB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmQo100Page.cpp" line="382"/>
         <source>= reception − 8089,500 MHz</source>
-        <translation>= קליטה − 8089,500 MHz</translation>
+        <translation>= קליטה − ‎8089,500 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/NbmQo100Page.cpp" line="383"/>
@@ -32823,7 +32823,7 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <location filename="../widgets/NbmQo100Page.cpp" line="394"/>
         <source>follows the dial (%1 MHz)</source>
-        <translation>עוקב אחר החוגה (%1 MHz)</translation>
+        <translation>עוקב אחר החוגה (‎%1 MHz)</translation>
     </message>
 </context>
 <context>
@@ -32975,7 +32975,7 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="349"/>
         <source>SDR input needs the 48 kHz audio path (downsample factor 4).</source>
-        <translation>כניסת SDR דורשת את נתיב השמע של 48 kHz (מקדם דילול 4).</translation>
+        <translation>כניסת SDR דורשת את נתיב השמע של ‎48 kHz (מקדם דילול 4).</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrInput.cpp" line="363"/>
@@ -33020,7 +33020,7 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <location filename="../Audio/NbmSdrSoundIq.cpp" line="1"/>
         <source>the sound card &quot;%1&quot; does not accept 16-bit stereo at %2 Hz</source>
-        <translation>כרטיס הקול &quot;%1&quot; אינו מקבל סטריאו 16 סיביות ב-%2 Hz</translation>
+        <translation>כרטיס הקול &quot;%1&quot; אינו מקבל סטריאו 16 סיביות ב-‎%2 Hz</translation>
     </message>
     <message>
         <location filename="../Audio/NbmSdrSoundIq.cpp" line="1"/>
@@ -33669,7 +33669,7 @@ Separate: they go only into an ADIF file of their own, one per Multi Answer sess
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1116"/>
         <source>not imported, NBMODES keeps its own (MSK144 F Tol always starts from 500 Hz)</source>
-        <translation>לא יובאו, NBMODES שומר את שלו (ב-MSK144 ה-F Tol מתחיל תמיד מ-500 Hz)</translation>
+        <translation>לא יובאו, NBMODES שומר את שלו (ב-MSK144 ה-F Tol מתחיל תמיד מ-‎500 Hz)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmSettingsImport.cpp" line="1122"/>
@@ -33922,11 +33922,11 @@ The radio is reconnected when you press OK: check the PTT before transmitting.</
     </message>
     <message>
         <source>%1 (NBMODES always starts MSK144 from %2 Hz)</source>
-        <translation>%1 (NBMODES מתחיל תמיד את MSK144 מ-%2 Hz)</translation>
+        <translation>%1 (NBMODES מתחיל תמיד את MSK144 מ-‎%2 Hz)</translation>
     </message>
     <message>
         <source>the spectrum and the decoding will start from %1 Hz: change it with «Start» in the Spectrum window</source>
-        <translation>הספקטרום והפענוח יתחילו מ-%1 Hz: שנה זאת עם «Start» בחלון הספקטרום</translation>
+        <translation>הספקטרום והפענוח יתחילו מ-‎%1 Hz: שנה זאת עם «Start» בחלון הספקטרום</translation>
     </message>
     <message>
         <source>same radio under another name in NBMODES: check the model, then tick it</source>
@@ -34086,7 +34086,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="88"/>
         <source>Puts in the list one channel every 2.8 kHz over the whole segment; then press Apply. Channels the decoder cannot follow in time are skipped, the status line says how many</source>
-        <translation>מכניס לרשימה ערוץ אחד כל 2.8 kHz על פני כל המקטע; ואז לחץ החל. ערוצים שהמפענח אינו מספיק לעקוב אחריהם בזמן מדולגים, ושורת המצב מציינת כמה</translation>
+        <translation>מכניס לרשימה ערוץ אחד כל ‎2.8 kHz על פני כל המקטע; ואז לחץ החל. ערוצים שהמפענח אינו מספיק לעקוב אחריהם בזמן מדולגים, ושורת המצב מציינת כמה</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="100"/>
@@ -34216,7 +34216,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="552"/>
         <source>%1 channels, %2 · %3 decodes · last %4 on %5 MHz</source>
-        <translation>%1 ערוצים, %2 · %3 פענוחים · אחרון %4 ב-%5 MHz</translation>
+        <translation>%1 ערוצים, %2 · %3 פענוחים · אחרון %4 ב-‎%5 MHz</translation>
     </message>
     <message>
         <location filename="../widgets/NbmWideWatch.cpp" line="554"/>
@@ -34255,7 +34255,7 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <location filename="../widgets/NbmWideModes.hpp" line="184"/>
         <source>channel %1 (%2 MHz)</source>
-        <translation>ערוץ %1 (%2 MHz)</translation>
+        <translation>ערוץ %1 (‎%2 MHz)</translation>
     </message>
     <message>
         <source>and %1 more</source>
@@ -34263,7 +34263,7 @@ File › Settings › Frequencies (click here to open it).</source>
     </message>
     <message>
         <source>Outside the SDR band (%1-%2 MHz), not decoded: %3.</source>
-        <translation>מחוץ לפס ה-SDR ‏(%1-%2 MHz), לא מפוענח: %3.</translation>
+        <translation>מחוץ לפס ה-SDR ‏(‎%1-%2 MHz), לא מפוענח: %3.</translation>
     </message>
     <message>
         <source>Move the SDR centre or raise its sample rate, or remove them from the list.</source>
@@ -34279,7 +34279,7 @@ File › Settings › Frequencies (click here to open it).</source>
     </message>
     <message>
         <source>With TCI the centre is the radio&apos;s DDS (NBMODES cannot move it): at %1 S/s only the channels with a dial frequency from %2 kHz below to %3 kHz above the DDS are received.</source>
-        <translation>עם TCI המרכז הוא ה-DDS של הרדיו (NBMODES אינו יכול להזיז אותו): ב-%1 S/s נקלטים רק הערוצים שתדר החוגה שלהם מ-%2 kHz מתחת ועד %3 kHz מעל ה-DDS.</translation>
+        <translation>עם TCI המרכז הוא ה-DDS של הרדיו (NBMODES אינו יכול להזיז אותו): ב-%1 S/s נקלטים רק הערוצים שתדר החוגה שלהם מ-‎%2 kHz מתחת ועד ‎%3 kHz מעל ה-DDS.</translation>
     </message>
     <message>
         <source>With TCI the centre is the radio&apos;s DDS and NBMODES cannot move it: move the DDS on the radio, or remove them from the list.</source>
@@ -34490,7 +34490,7 @@ File › Settings › Frequencies (click here to open it).</source>
     </message>
     <message>
         <source>Holds the weak AP decodes also from 50 MHz up; off by default.</source>
-        <translation>מחזיק את פענוחי ה-AP החלשים גם מ-50 MHz ומעלה; כבוי כברירת מחדל.</translation>
+        <translation>מחזיק את פענוחי ה-AP החלשים גם מ-‎50 MHz ומעלה; כבוי כברירת מחדל.</translation>
     </message>
     <message>
         <source>Opens the receive options, with the level in dB below which AP decodes are held.</source>
@@ -34954,7 +34954,7 @@ File › Settings › Frequencies (click here to open it).</source>
     </message>
     <message>
         <source>Shows the buttons of the bands from 50 MHz up.</source>
-        <translation>מציג את כפתורי הפסים מ-50 MHz ומעלה.</translation>
+        <translation>מציג את כפתורי הפסים מ-‎50 MHz ומעלה.</translation>
     </message>
     <message>
         <source>Choose which modes and bands to have as buttons.</source>
@@ -35074,7 +35074,7 @@ File › Settings › Frequencies (click here to open it).</source>
     </message>
     <message>
         <source>Meteor scatter: catches pings lasting fractions of a second. From 28 MHz up.</source>
-        <translation>Meteor scatter: תופס פינגים שנמשכים שברירי שנייה. מ-28 MHz ומעלה.</translation>
+        <translation>Meteor scatter: תופס פינגים שנמשכים שברירי שנייה. מ-‎28 MHz ומעלה.</translation>
     </message>
     <message>
         <source>Like WSPR but for long and medium waves: measures propagation, no QSOs. Can transmit by itself.</source>
@@ -35130,7 +35130,7 @@ File › Settings › Frequencies (click here to open it).</source>
     </message>
     <message>
         <source>Recovers signals that slide in frequency, from 144 MHz up.</source>
-        <translation>משחזר אותות שגולשים בתדר, מ-144 MHz ומעלה.</translation>
+        <translation>משחזר אותות שגולשים בתדר, מ-‎144 MHz ומעלה.</translation>
     </message>
     <message>
         <source>How far in frequency a signal may slide while it is searched.</source>
@@ -35362,7 +35362,7 @@ File › Settings › Frequencies (click here to open it).</source>
     </message>
     <message>
         <source>Message changed within 2 s of the start of a transmission: the line of the dropped message is replaced, as in JTDX.</source>
-        <translation>הודעה שהשתנתה בתוך 2 s מתחילת שידור: השורה של ההודעה שננטשה מוחלפת, כמו ב-JTDX.</translation>
+        <translation>הודעה שהשתנתה בתוך ‎2 s מתחילת שידור: השורה של ההודעה שננטשה מוחלפת, כמו ב-JTDX.</translation>
     </message>
     <message>
         <source>Writes the country prefix before the country name on the decoded lines (IT9 Sicily).</source>
@@ -37038,7 +37038,7 @@ File › Settings › Frequencies (click here to open it).</source>
     </message>
     <message>
         <source>☰ › Decoding › Drift recovery (from 144 MHz)</source>
-        <translation>☰ › פענוח › שחזור drift (מ-144 MHz)</translation>
+        <translation>☰ › פענוח › שחזור drift (מ-‎144 MHz)</translation>
     </message>
     <message>
         <source>FT8/FT4 late phase</source>
@@ -37278,7 +37278,7 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
     </message>
     <message>
         <source>FT8 only, final decode, only when the level changes by 2 dB or more</source>
-        <translation>FT8 בלבד, פענוח סופי, רק כאשר הרמה משתנה ב-2 dB או יותר</translation>
+        <translation>FT8 בלבד, פענוח סופי, רק כאשר הרמה משתנה ב-‎2 dB או יותר</translation>
     </message>
     <message>
         <source>ZAP carriers (MSK144)</source>
@@ -37498,7 +37498,7 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
     </message>
     <message>
         <source>always: when the PC is late it removes candidates, sensitivity and cycles, and decodes up to 3000 Hz</source>
-        <translation>תמיד: כשהמחשב מאחר הוא מסיר מועמדים, רגישות ומחזורים, ומפענח עד 3000 Hz</translation>
+        <translation>תמיד: כשהמחשב מאחר הוא מסיר מועמדים, רגישות ומחזורים, ומפענח עד ‎3000 Hz</translation>
     </message>
     <message>
         <source>On</source>
@@ -37550,7 +37550,7 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
     </message>
     <message>
         <source>Drift recovery (from 144 MHz)</source>
-        <translation>שחזור סחיפה (מ-144 MHz)</translation>
+        <translation>שחזור סחיפה (מ-‎144 MHz)</translation>
     </message>
     <message>
         <source>☰ › Decoding › Drift recovery</source>
@@ -37558,7 +37558,7 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
     </message>
     <message>
         <source>FT8 from 144 MHz up, only in the periods when the DX is not decoded</source>
-        <translation>FT8 מ-144 MHz ומעלה, רק בתקופות שבהן ה-DX לא מפוענח</translation>
+        <translation>FT8 מ-‎144 MHz ומעלה, רק בתקופות שבהן ה-DX לא מפוענח</translation>
     </message>
     <message>
         <source>Recognize SuperFox in normal FT8</source>
@@ -37570,7 +37570,7 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
     </message>
     <message>
         <source>one more SuperFox decode every 30 s</source>
-        <translation>עוד פענוח SuperFox אחד כל 30 s</translation>
+        <translation>עוד פענוח SuperFox אחד כל ‎30 s</translation>
     </message>
     <message>
         <source>Already off by default on PCs with fewer than 4 threads.</source>
@@ -37914,7 +37914,7 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
     </message>
     <message>
         <source>every 30 s, only from 144 MHz up and not on QO-100</source>
-        <translation>כל 30 s, רק מ-144 MHz ומעלה ולא ב-QO-100</translation>
+        <translation>כל ‎30 s, רק מ-‎144 MHz ומעלה ולא ב-QO-100</translation>
     </message>
     <message>
         <source>Update CALL3.TXT and LoTW every day</source>
@@ -38062,7 +38062,7 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
     </message>
     <message>
         <source>a look at the processes every 10 s</source>
-        <translation>מבט על התהליכים כל 10 s</translation>
+        <translation>מבט על התהליכים כל ‎10 s</translation>
     </message>
     <message>
         <source>Recommended on an old PC: an antivirus or a browser no longer makes the decodes late.</source>
@@ -38126,12 +38126,12 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
     <message>
         <location filename="../widgets/NbmExtrasPage.cpp" line="44"/>
         <source>Adjust Vol RX automatically (level meter near 30 dB)</source>
-        <translation>כוון את Vol RX אוטומטית (מד הרמה ליד 30 dB)</translation>
+        <translation>כוון את Vol RX אוטומטית (מד הרמה ליד ‎30 dB)</translation>
     </message>
     <message>
         <location filename="../widgets/NbmExtrasPage.cpp" line="46"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Only while receiving: at most one 3 dB step of the Vol RX slider every two periods, when the average level stays outside 24-36 dB. Periods with transmission are ignored. Not with the TCI AGC option.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;רק בזמן קליטה: לכל היותר צעד אחד של 3 dB במחוון Vol RX כל שתי תקופות, כאשר הרמה הממוצעת נשארת מחוץ ל-24-36 dB. תקופות עם שידור מתעלמים מהן. לא עם אפשרות TCI AGC.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;רק בזמן קליטה: לכל היותר צעד אחד של ‎3 dB במחוון Vol RX כל שתי תקופות, כאשר הרמה הממוצעת נשארת מחוץ ל-24-36 dB. תקופות עם שידור מתעלמים מהן. לא עם אפשרות TCI AGC.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../widgets/NbmExtrasPage.cpp" line="50"/>
@@ -38161,7 +38161,7 @@ The change is saved when you press OK in the Settings; Cancel leaves everything 
     <message>
         <location filename="../widgets/NbmExtrasPage.cpp" line="70"/>
         <source>Start it from Tools › Calibrate ALC with Tune: it transmits a carrier (Tune) for at most 25 s and moves Vol TX. It needs a radio that reports the ALC via CAT.</source>
-        <translation>הפעל אותו מכלים › כייל ALC עם «כוונון»: הוא משדר נושא (כוונון) למשך לכל היותר 25 s ומזיז את Vol TX. הוא דורש רדיו שמדווח ALC דרך CAT.</translation>
+        <translation>הפעל אותו מכלים › כייל ALC עם «כוונון»: הוא משדר נושא (כוונון) למשך לכל היותר ‎25 s ומזיז את Vol TX. הוא דורש רדיו שמדווח ALC דרך CAT.</translation>
     </message>
     <message>
         <location filename="../widgets/NbmExtrasPage.cpp" line="79"/>
@@ -38684,7 +38684,7 @@ QRG אקראי = %QRG   מספר סידורי = %N
     </message>
     <message>
         <source>The format a program receives until it asks for another one. Most TCI programs choose their own; 48000 Hz, 32-bit float, stereo is the one of ExpertSDR.</source>
-        <translation>הפורמט שתוכנה מקבלת עד שהיא מבקשת אחר. רוב תוכנות ה-TCI בוחרות בעצמן; 48000 Hz, float 32 סיביות, stereo הוא הפורמט של ExpertSDR.</translation>
+        <translation>הפורמט שתוכנה מקבלת עד שהיא מבקשת אחר. רוב תוכנות ה-TCI בוחרות בעצמן; ‎48000 Hz, float 32 סיביות, stereo הוא הפורמט של ExpertSDR.</translation>
     </message>
     <message>
         <source>Port %1 is not between %2 and %3.</source>
@@ -38795,11 +38795,11 @@ QRG אקראי = %QRG   מספר סידורי = %N
     </message>
     <message>
         <source>MAP65 and QMAP receive 43 kHz below and above</source>
-        <translation>MAP65 ו-QMAP קולטים 43 kHz מתחת ומעל</translation>
+        <translation>MAP65 ו-QMAP קולטים ‎43 kHz מתחת ומעל</translation>
     </message>
     <message>
         <source>Frequency on the air minus frequency of the receiver: 116 for a 144 to 28 MHz transverter. 0 = no transverter</source>
-        <translation>תדר באוויר פחות תדר המקלט: 116 עבור transverter מ-144 ל-28 MHz. ‏0 = בלי transverter</translation>
+        <translation>תדר באוויר פחות תדר המקלט: 116 עבור transverter מ-144 ל-‎28 MHz. ‏0 = בלי transverter</translation>
     </message>
     <message>
         <source>Transverter oscillator (0 = none)</source>
@@ -38823,7 +38823,7 @@ QRG אקראי = %QRG   מספר סידורי = %N
     </message>
     <message>
         <source>Sends 96 kHz of I/Q around the centre to MAP65 and QMAP while one of them is open, also with this window closed. It turns on by itself when you open them from here</source>
-        <translation>שולח 96 kHz של I/Q סביב המרכז ל-MAP65 ול-QMAP בזמן שאחד מהם פתוח, גם כשחלון זה סגור. הוא נדלק מעצמו כשאתה פותח אותם מכאן</translation>
+        <translation>שולח ‎96 kHz של I/Q סביב המרכז ל-MAP65 ול-QMAP בזמן שאחד מהם פתוח, גם כשחלון זה סגור. הוא נדלק מעצמו כשאתה פותח אותם מכאן</translation>
     </message>
     <message>
         <source>Fixed level, to measure the noise of Sun and Moon</source>
@@ -38927,7 +38927,7 @@ QRG אקראי = %QRG   מספר סידורי = %N
     </message>
     <message>
         <source>, noise %1 dB</source>
-        <translation>, רעש %1 dB</translation>
+        <translation>, רעש ‎%1 dB</translation>
     </message>
     <message>
         <source>, %1 packets/s</source>
@@ -38975,7 +38975,7 @@ QRG אקראי = %QRG   מספר סידורי = %N
     </message>
     <message>
         <source>Out of band: the radio is on %1. Tune it to %2, at most %3 kHz away.</source>
-        <translation>מחוץ לפס: הרדיו על %1. כוון אותו ל-%2, לכל היותר %3 kHz ממנו.</translation>
+        <translation>מחוץ לפס: הרדיו על %1. כוון אותו ל-%2, לכל היותר ‎%3 kHz ממנו.</translation>
     </message>
     <message>
         <source>Out of band: the receiver is on %1 and does not reach %2. Either the main reception or the HF wide listening is using it, or the transverter oscillator is missing.</source>
@@ -39035,15 +39035,15 @@ QRG אקראי = %QRG   מספר סידורי = %N
     </message>
     <message>
         <source>By itself the IC-7610 receives only HF and 50 MHz: for this band write the transverter oscillator below.</source>
-        <translation>בעצמו IC-7610 קולט רק HF ו-50 MHz: לפס זה כתוב למטה את מתנד ה-transverter.</translation>
+        <translation>בעצמו IC-7610 קולט רק HF ו-‎50 MHz: לפס זה כתוב למטה את מתנד ה-transverter.</translation>
     </message>
     <message>
         <source>Keep the Main of the radio within %1 kHz of %2.</source>
-        <translation>שמור את ה-Main של הרדיו בטווח %1 kHz מ-%2.</translation>
+        <translation>שמור את ה-Main של הרדיו בטווח ‎%1 kHz מ-%2.</translation>
     </message>
     <message>
         <source>The centre is the one of the radio: tune it (DDS) within %1 kHz of %2.</source>
-        <translation>המרכז הוא זה של הרדיו: כוון אותו (DDS) בטווח %1 kHz מ-%2.</translation>
+        <translation>המרכז הוא זה של הרדיו: כוון אותו (DDS) בטווח ‎%1 kHz מ-%2.</translation>
     </message>
     <message>
         <source>Start rtl_tcp first. Without an address: this computer, port 1234.</source>
@@ -39212,7 +39212,7 @@ QRG אקראי = %QRG   מספר סידורי = %N
     <message>
         <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="215"/>
         <source>Last download: %1 UTC — %2 DXCC worked, %3 confirmed</source>
-        <translation>הורדה אחרונה: %1 UTC — ‏%2 DXCC נעבדו, %3 אושרו</translation>
+        <translation>הורדה אחרונה: ‎%1 UTC — ‏%2 DXCC נעבדו, %3 אושרו</translation>
     </message>
     <message>
         <location filename="../widgets/NbmClubLogDxccFetch.cpp" line="218"/>
@@ -39470,7 +39470,7 @@ QRG אקראי = %QRG   מספר סידורי = %N
     </message>
     <message>
         <source>NBMODES has not responded for %1 s.</source>
-        <translation>NBMODES אינו מגיב כבר %1 s.</translation>
+        <translation>NBMODES אינו מגיב כבר ‎%1 s.</translation>
     </message>
     <message>
         <source>I prepared the support package in:
@@ -39685,7 +39685,7 @@ Switch the radio to receive by hand (or turn it off) now.</source>
     </message>
     <message>
         <source>Locator %1: sunrise %2 UTC, sunset %3 UTC. Now: %4.</source>
-        <translation>לוקטור %1: זריחה %2 UTC, שקיעה %3 UTC. כעת: %4.</translation>
+        <translation>לוקטור %1: זריחה ‎%2 UTC, שקיעה ‎%3 UTC. כעת: %4.</translation>
     </message>
     <message>
         <source>Set your locator in Settings › General: it is needed for sunrise and sunset.</source>
@@ -39999,19 +39999,19 @@ Switch the radio to receive by hand (or turn it off) now.</source>
     </message>
     <message>
         <source>TX signal reaches %1 Hz: above ~%2 Hz the radio&apos;s SSB filter cuts the upper tones, lower Tx Hz</source>
-        <translation>אות ה-TX מגיע ל-%1 Hz: מעל ~%2 Hz מסנן ה-SSB של הרדיו חותך את הטונים העליונים, הנמך את Tx Hz</translation>
+        <translation>אות ה-TX מגיע ל-‎%1 Hz: מעל ‎~%2 Hz מסנן ה-SSB של הרדיו חותך את הטונים העליונים, הנמך את Tx Hz</translation>
     </message>
     <message>
         <source>Max Drift 0 with 15 s above 5 GHz: aircraft scatter Doppler needs Max Drift 50</source>
-        <translation>Max Drift 0 עם 15 s מעל 5 GHz: ‏Doppler של aircraft scatter דורש Max Drift 50</translation>
+        <translation>Max Drift 0 עם ‎15 s מעל 5 GHz: ‏Doppler של aircraft scatter דורש Max Drift 50</translation>
     </message>
     <message>
         <source>15 s periods are not recommended on EME: use 60 s</source>
-        <translation>תקופות של 15 s אינן מומלצות ב-EME: השתמש ב-60 s</translation>
+        <translation>תקופות של ‎15 s אינן מומלצות ב-EME: השתמש ב-‎60 s</translation>
     </message>
     <message>
         <source>F Tol %1 Hz is wide for this PC: decoding takes longer, 100-200 Hz is usually enough</source>
-        <translation>F Tol %1 Hz רחב למחשב זה: הפענוח לוקח יותר זמן, בדרך כלל 100-200 Hz מספיקים</translation>
+        <translation>F Tol ‎%1 Hz רחב למחשב זה: הפענוח לוקח יותר זמן, בדרך כלל 100-200 Hz מספיקים</translation>
     </message>
 </context>
 <context>
@@ -40173,7 +40173,7 @@ Switch the radio to receive by hand (or turn it off) now.</source>
     <message>
         <location filename="../widgets/NbmDecodeHistory.cpp" line="222"/>
         <source> — best signal %1 dB</source>
-        <translation> — אות מיטבי %1 dB</translation>
+        <translation> — אות מיטבי ‎%1 dB</translation>
     </message>
     <message>
         <location filename="../widgets/NbmDecodeHistory.cpp" line="224"/>
@@ -40604,7 +40604,7 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     </message>
     <message>
         <source>Waiting for the next exchange (every 30 s while Aircraft scatter is on).</source>
-        <translation>ממתין לחילופין הבאים (כל 30 s בזמן ש-Aircraft scatter פעיל).</translation>
+        <translation>ממתין לחילופין הבאים (כל ‎30 s בזמן ש-Aircraft scatter פעיל).</translation>
     </message>
     <message>
         <source>(empty answer)</source>
@@ -40724,7 +40724,7 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     </message>
     <message>
         <source>Aircraft scatter works from 144 MHz up: no exchange on this band.</source>
-        <translation>Aircraft scatter פועל מ-144 MHz ומעלה: אין חילופין בפס זה.</translation>
+        <translation>Aircraft scatter פועל מ-‎144 MHz ומעלה: אין חילופין בפס זה.</translation>
     </message>
     <message>
         <source>Aircraft scatter is paused on QO-100: no exchange.</source>
@@ -40740,11 +40740,11 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     </message>
     <message>
         <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
-        <translation>חילופין כל 30 s. סדר: airplanes.live, אחר כך VHF e Superiori, אחר כך OpenSky.</translation>
+        <translation>חילופין כל ‎30 s. סדר: airplanes.live, אחר כך VHF e Superiori, אחר כך OpenSky.</translation>
     </message>
     <message>
         <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
-        <translation>חילופין כל 30 s. סדר: airplanes.live, אחר כך OpenSky.</translation>
+        <translation>חילופין כל ‎30 s. סדר: airplanes.live, אחר כך OpenSky.</translation>
     </message>
 </context>
 <context>

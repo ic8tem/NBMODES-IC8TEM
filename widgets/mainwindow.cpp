@@ -3754,8 +3754,11 @@ void MainWindow::updateMainWindowControlSizes()
       // hint on its parent or reserving space from the message editors.
       button->setMinimumWidth (compactButtonSize (button).width ());
       button->setMaximumWidth (QWIDGETSIZE_MAX);
-      button->setSizePolicy (QSizePolicy::Ignored, button->sizePolicy ().verticalPolicy ());
-      ui->lookup_control_layout->setStretchFactor (button, 1);
+      // IC8TEM-Claude (24/12, voce 764, controllo a video in ebraico): «Ignora» sta fra i comandi, non piu' nella riga del
+      // nominativo: con «Ignored» il layout gli dava 0 px e, da destra a sinistra, copriva «Cancella»
+      bool const callRow = ui->lookup_control_layout->indexOf (button) >= 0;
+      button->setSizePolicy (callRow ? QSizePolicy::Ignored : QSizePolicy::Preferred, button->sizePolicy ().verticalPolicy ());
+      if (callRow) ui->lookup_control_layout->setStretchFactor (button, 1);
     }
 #endif
   for (auto * button : {static_cast<QPushButton *> (ui->txb1),
@@ -3846,8 +3849,11 @@ void MainWindow::updateMainWindowControlSizes()
     }
   for (auto const& row : rows)
     {
-      row.control->setFixedWidth (commonRowWidth - row.label->sizeHint ().width ()
-                                  - formControlSpacing);
+      int width = commonRowWidth - row.label->sizeHint ().width () - formControlSpacing;
+      // IC8TEM-Claude (24/12, voce 764, controllo a video): con le etichette corte (ebraico) si leggeva «1500 H»
+      if (row.control == ui->TxFreqSpinBox || row.control == ui->RxFreqSpinBox)
+        width = qMax (width, row.control->fontMetrics ().horizontalAdvance (QStringLiteral ("5000") + ui->TxFreqSpinBox->suffix ()) + 38);
+      row.control->setFixedWidth (width);
     }
 
   {

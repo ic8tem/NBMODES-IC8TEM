@@ -84,7 +84,10 @@ namespace nbm
         add (day == today ? tr ("Today, first start (%1)").arg (date) : locale ().dayName (day.dayOfWeek ()) + ' ' + date,
              inibackup::dailyPath (ini_, day));
       }
-    for (int c = 0; c < 3; ++c) list_->resizeColumnToContents (c);
+    int width = 40;   // cornice e barra di scorrimento
+    for (int c = 0; c < 4; ++c) {list_->resizeColumnToContents (c); width += list_->columnWidth (c);}
+    // IC8TEM-Claude (24/12, voce 739, controllo a video): la finestra nasceva stretta e la radio restava fuori vista
+    list_->setMinimumWidth (qBound (380, width, 640));
     refresh ();
   }
 
