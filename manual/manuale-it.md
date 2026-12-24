@@ -424,6 +424,7 @@ Vedi «Registro e LoTW» nel capitolo **Impostazioni**.
 - **Pulsante «Pulisci DX» in tutte le viste** (voce 655, CE3SX): c'era solo nella vista JTDX. Sta accanto a nominativo e
   locatore del DX e svuota nominativo, locatore e rapporti; dove manca il posto diventa «× DX» o «×», col nome nel fumetto.
   **F4** e il clic destro su **Nominativo DX** fanno lo stesso. Se stai trasmettendo, il messaggio in aria finisce.
+- **GitHub e ♥ Ko-fi** (IC8TEM, dalla 1.14.0): accanto al titolo di **Attività di banda**, in ogni vista, e nel menu **Aiuto**. Aprono nel browser la pagina del programma e quella per offrire un caffè.
 - **Più decodifiche sugli schermi piccoli** (voce 740, IC8TEM, dalla 1.14.0): vedi «Più decodifiche sugli schermi piccoli».
 - **Più comandi nelle viste compatta, 1024 e JTDX** (voce 741, IC8TEM), senza passare dalla vista normale:
   - **Vista JTDX**: **Ignora** accanto a **Stop**; **Vol RX** e **AGC** in verticale accanto a **Vol TX**; in MSK144 **F Tol**,

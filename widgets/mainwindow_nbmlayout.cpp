@@ -2611,6 +2611,35 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           nbm::bypass::mirror (bp, ui->cbBypass);
           hl->insertSpacing (hl->count () - 2, 8);   // prima dello spazio e di «Cancella»
           hl->insertWidget (hl->count () - 2, bp);
+          // IC8TEM-Claude (24/12, IC8TEM: «inserisci quelli in tutte le GUI»): GitHub e Ko-fi stanno qui perche' questa testata
+          // c'e' in ogni vista. Aprono la pagina nel browser con le voci del menu Aiuto (nbmActGithub, nbmActKofi)
+          auto * links = new QWidget {head};
+          links->setObjectName (QStringLiteral ("nbmPanelLinks"));
+          links->setMinimumWidth (1);   // non allargano mai la colonna: se non c'e' posto si nascondono
+          auto * ll = new QHBoxLayout {links};
+          ll->setContentsMargins (0, 0, 0, 0);
+          ll->setSpacing (4);
+          QToolButton * kofi = nullptr;
+          for (auto const& d : {QPair<QString, QString> {QStringLiteral ("GitHub"), QStringLiteral ("https://github.com/ic8tem/NBMODES-IC8TEM")},
+                                QPair<QString, QString> {QStringLiteral ("♥ Ko-fi"), QStringLiteral ("https://ko-fi.com/ic8tem")}})
+            {
+              auto * b = new QToolButton {links};
+              b->setText (d.first);
+              b->setToolTip (d.second);
+              b->setAccessibleName (d.first);
+              b->setCursor (Qt::PointingHandCursor);
+              b->setFocusPolicy (Qt::NoFocus);
+              b->setAutoRaise (true);
+              b->setStyleSheet (QStringLiteral ("QToolButton {border: none; background: transparent; padding: 1px 4px; color: #1F6FD1;}"
+                                                "QToolButton:hover {text-decoration: underline;}"));
+              bool const git = !kofi && ll->count () == 0;
+              connect (b, &QToolButton::clicked, this, [this, git] {
+                  if (auto * a = findChild<QAction *> (git ? QStringLiteral ("nbmActGithub") : QStringLiteral ("nbmActKofi"))) a->trigger ();
+                });
+              ll->addWidget (b);
+              if (!git) {kofi = b; b->setStyleSheet (QString {b->styleSheet ()}.replace (QStringLiteral ("#1F6FD1"), QStringLiteral ("#D6336C")));}
+            }
+          hl->insertWidget (hl->count () - 3, links);
           // nel pannello stretto (vista normale a 1024x768: «Attivita' di Ba») cede prima il rapporto delle
           // decodifiche, poi «Cancella» si accorcia in «✕»: titolo e «Bypass» restano interi
           auto * title = h.title;
@@ -2622,7 +2651,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
           QString const statSample = tr ("%1 · avg DT %4 s\ndelivered %2 s (avg %3 s)")
             .arg (tr ("%1 decodes (%2 shown)").arg (888).arg (888))
             .arg (QStringLiteral ("-88.8"), QStringLiteral ("-88.8"), QStringLiteral ("-8.88"));
-          auto * fitHead = new NbmArrangeWatch {[head, rows, row = hl, title, bp, clr, stat, full, statSample] {
+          auto * fitHead = new NbmArrangeWatch {[head, rows, row = hl, title, bp, clr, stat, full, statSample, links, kofi] {
               auto const * hl = head->layout ();   // voce 539: margini di rows (12/12 come prima), spaziatura della riga
               auto const spacing = row->spacing ();
               auto const width = [] (QString const& text, QWidget const * b) {return b->fontMetrics ().horizontalAdvance (text);};
@@ -2638,8 +2667,26 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
               int const title_want = std::min (title_full_w, 20 * title->fontMetrics ().averageCharWidth ());
               // il «Bypass» della testata non c'e' nella vista JTDX (resta quello dei comandi): niente spazio per lui
               int const bypass_w = bp->isHidden () ? 0 : bp->sizeHint ().width () + 8;
-              int const others = hl->contentsMargins ().left () + hl->contentsMargins ().right ()
+              int const base = hl->contentsMargins ().left () + hl->contentsMargins ().right ()
                   + bypass_w + width (full, clr) + frame + 8 + 4 * spacing;
+              // GitHub e Ko-fi: con poco posto «♥ Ko-fi» diventa «♥»; se il titolo resterebbe corto si nascondono (menu Aiuto)
+              QString const heart = QStringLiteral ("♥"), kofiFull = QStringLiteral ("♥ Ko-fi");
+              int const linksNow = links->layout ()->sizeHint ().width () + spacing;
+              int const linksShort = linksNow - width (kofi->text (), kofi) + width (heart, kofi);
+              int const linksFull = linksShort - width (heart, kofi) + width (kofiFull, kofi);
+              int const statRoom = !stat || stat->text ().isEmpty () ? 0
+                : 16 + std::max (QFontMetrics {stat->font ()}.size (0, stat->text ()).width (), QFontMetrics {stat->font ()}.size (0, statSample).width ());
+              int const free = head->width () - base - title_want;
+              bool const linksOn = free + width (full, clr) - width (QStringLiteral ("✕"), clr) >= linksShort;
+              // il nome intero solo se non manda a capo il rapporto delle decodifiche
+              bool const linksWide = free >= linksFull && (free < linksShort + statRoom || free >= linksFull + statRoom);
+              if (linksOn)
+                {
+                  QString const kt = linksWide ? kofiFull : heart;
+                  if (kofi->text () != kt) kofi->setText (kt);
+                }
+              if (links->isHidden () == linksOn) links->setVisible (linksOn);
+              int const others = base + (linksOn ? (linksWide ? linksFull : linksShort) : 0);
               int const need = others + title_want;
               QString const text = head->width () >= need ? full : QStringLiteral ("✕");
               if (clr->text () != text) clr->setText (text);

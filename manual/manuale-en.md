@@ -1979,6 +1979,8 @@ there, then that text comes back:
 - **A click on the notice** opens **Last notices**: the last 20, with the UTC time. The same list is in **☰ › Help › Last notices**.
 - No sound. The red boxes at the top («No receive audio» and the like) do not change.
 
+Since 1.14.0 **GitHub** and **♥ Ko-fi** are next to the title of **Band Activity**, in every view, and in the **Help** menu: they open the page of the program and the one to buy a coffee in the browser.
+
 ### More commands in the compact, 1024 and JTDX views
 
 Since 1.14.0 (item 741) there is no need to go back to the normal view for these:
