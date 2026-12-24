@@ -2591,6 +2591,13 @@ private:
   void nbmQsoDoneTick ();
   nbm::qsodone::Final m_nbmDone;
   QString m_nbmDoneBand;
+  // voce 770 (DK5EW, widgets/mainwindow_v770.cpp): dopo il QSO si torna al CQ, a scelta (spento di serie)
+  QAction * nbmCqAfterQsoAction ();
+  void nbmQsoDoneCqSent ();
+  void nbmQsoDoneStop ();
+  void nbmQsoDoneCq (nbm::qsodone::Now n);
+  bool m_nbmCqRun {false};        // sto chiamando CQ in Q65
+  Frequency m_nbmCqRunDial {0};
   void nbmV655Check (QString const& file);         // voci 655-658, prova senza schermo (ctest test_wsjtx_tx1_*)
   void nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const& borrow);   // voce 405, punto 5
   void nbmApplyInstanceLook (bool on);

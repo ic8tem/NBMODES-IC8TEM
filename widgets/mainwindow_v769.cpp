@@ -38,12 +38,15 @@ QAction * MainWindow::nbmClearAfterQsoAction ()
 void MainWindow::nbmQsoDoneFinalSent (QStringList const& words)
 {
   if (m_mode != "Q65" || m_hisCall.isEmpty ()) return;
+  bool const cq = m_nbmCqRun || (m_nbmDone.cq && m_nbmDone.call == m_hisCall);
   m_nbmDone = {};
   m_nbmDone.call = m_hisCall;
   m_nbmDone.my73 = !words.contains (QStringLiteral ("RR73"));
   m_nbmDone.trPeriod = m_TRperiod;
   m_nbmDone.startMs = qt_truncate_date_time_to (QDateTime::currentDateTimeUtc (), qRound (m_TRperiod * 1000.0)).toMSecsSinceEpoch ();
+  m_nbmDone.cq = cq;
   m_nbmDoneBand = nominalRxBand ();
+  m_nbmCqRun = false;
 }
 
 void MainWindow::nbmQsoDoneHeard (QString const& message)
@@ -102,4 +105,5 @@ void MainWindow::nbmQsoDoneTick ()
 
   n.enabled = m_settings->value (clearKey, true).toBool ();
   if (nbm::qsodone::clearNow (m_nbmDone, n)) nbmQsoDoneClear ();
+  nbmQsoDoneCq (n);   // voce 770
 }

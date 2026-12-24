@@ -3811,6 +3811,10 @@ Esempio: sei **IK0NHT** (JN61) e in 20 m FT8 senti `CQ K1ABC FN42`.
 
 Dalla 1.14.0, in Q65, quando il QSO è **nel log** e chiuso, nominativo, locatore e messaggi Tx1-Tx5 si vuotano da soli: subito se ricevi il 73, altrimenti dopo un periodo di ascolto senza altre sue richieste. Se la stazione ripete **R+rapporto** non ha ricevuto il tuo messaggio finale: resta tutto com'è e lo puoi ripetere. Con la finestra Log QSO ancora aperta si aspetta il tuo OK. Si toglie da **☰ › Automatismi › Svuota nominativo DX e Tx1-Tx5 a fine QSO (Q65)**.
 
+## Q65: restare in CQ dopo un QSO
+
+Dopo un QSO Abilita TX si spegne. Con **☰ › Automatismi › Dopo un QSO torna al CQ da solo (Q65)** (dalla 1.14.0, spenta di serie), se stavi chiamando CQ si riaccende sul CQ: subito se ricevi il 73, altrimenti dopo un periodo di ascolto. **Trasmette da solo: resta alla radio.** Halt TX, il watchdog, un guasto o un cambio di frequenza lo fermano. Se il DX ripete R+rapporto non riparte: decidi tu.
+
 ## Togliere il DX: «Pulisci DX»
 
 **Pulisci DX** è la **«×»** dentro la casella del nominativo DX, a destra, uguale in ogni vista (dalla 1.14.0; nella 1.13.0 era un pulsante sopra il locatore). Nella vista JTDX c'è anche fra i comandi. Svuota **nominativo**, **locatore**, **rapporti** e i messaggi **Tx1-Tx5** e si torna al CQ (Tx6; in Hound al Tx1). Non accende mai la trasmissione. Un Tx5 tenuto da te resta, a meno che non nomini la stazione tolta. Il tasto **F4** e il **clic destro su Nominativo DX** fanno lo stesso.

@@ -158,6 +158,41 @@ void MainWindow::nbmQ65Check (QString const& file)
         nbmClearAfterQsoAction ()->setChecked (true);
         m_nbmDone = {};
       }};
+  // voce 770: chiamavo CQ, QSO finito
+  auto fromCq = [=] (bool wanted) {
+      nbmCqAfterQsoAction ()->setChecked (wanted);
+      cq ();
+      m_nbmMaHalt = false;   // Abilita TX premuto dall'operatore
+      nbmQsoDoneCqSent ();
+      bool const run = m_nbmCqRun;
+      auto_tx_mode (false);
+      closed (true, 0);
+      m_nbmDone.cq = run;    // closed () rifa' il segno da capo e la TX intanto si e' spenta
+      nbmQsoDoneHeard (QStringLiteral ("IC8TEM DK5EW 73"));
+    };
+  *steps << Step {now, [=] {
+        fromCq (false);
+        nbmQsoDoneTick ();
+        check (QStringLiteral ("«torna al CQ» spento, com'e' di serie: la TX resta spenta"), !m_auto && empty ());
+        fromCq (true);
+        nbmQsoDoneTick ();
+        check (QStringLiteral ("«torna al CQ» acceso: Abilita TX sul CQ"), m_auto && m_ntx == 6 && selectedTxMessage ().startsWith ("CQ ") && empty ());
+        fromCq (true);
+        on_stopTxButton_clicked ();
+        nbmQsoDoneTick ();
+        check (QStringLiteral ("Halt TX dopo il QSO: la TX resta spenta"), !m_auto);
+        fromCq (true);
+        tx_watchdog (true);
+        nbmQsoDoneTick ();
+        check (QStringLiteral ("watchdog: la TX resta spenta"), !m_auto);
+        tx_watchdog (false);
+        fromCq (true);
+        m_nbmCqRunDial += 20000;
+        nbmQsoDoneTick ();
+        check (QStringLiteral ("frequenza cambiata: la TX resta spenta"), !m_auto);
+        nbmCqAfterQsoAction ()->setChecked (false);
+        m_nbmDone = {};
+      }};
   auto next = std::make_shared<std::function<void (int)>> ();
   auto waits = std::make_shared<int> (0);
   *next = [this, file, steps, next, st, waits, check] (int i) {
