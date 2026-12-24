@@ -11342,7 +11342,8 @@ void MainWindow::nbmApplyCompactSide (bool on)
                 int v = now > m.rightCol->minimumWidth () + 4 ? now : 0;
                 // voce 562: nella vista 1024 la larghezza di serie non e' il minimo ma una riga di Frequenza RX: li' vale quella
                 // (se no, stretta al minimo, la colonna tornava larga da sola)
-                if (int const std1024 = nbm1024RightWidth (sz.value (0) + now)) v = std::abs (now - std1024) <= 4 ? 0 : now;
+                if (int const std1024 = nbmCompactRightWidth (sz.value (0) + now))   // voce 740: anche nella compatta dello schermo piccolo
+                  v = std::abs (now - std1024) <= 4 ? 0 : now;
                 if (v == user) return;
                 user = v;
                 // nel .ini una volta sola a trascinamento finito (il divisore e' opaco: un segnale a ogni pixel)
@@ -11548,7 +11549,7 @@ void MainWindow::nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const
           // voce 562 (IK5AEQ): ora l'operatore lo apre da «Altro…» o dalla scritta «Attivi e non visibili qui»: F Tol, T/R,
           // Rapporto, Tx/Rx Hz e CQ selettivo non si potevano cambiare senza uscire dalla vista. Li' la scheda Multi Answer
           // non c'e' mai, quindi il riquadro si apre anche a Multi Answer accesa
-          bool const want = nbm::macardshow::compactCommands (m.g19, m.g19CmdInner, fox, pileup, ftx, m_nbmMaOn, m_nbmMaCardShown && !nbm1024On ())
+          bool const want = nbm::macardshow::compactCommands (m.g19, m.g19CmdInner, fox, pileup, ftx, m_nbmMaOn, nbmMaCardWanted () && !nbm1024On ())
               && (!nbm1024On () || nbm1024CommandsOpen ());
           if (m.g19Cmd->isHidden () == want)
             {
@@ -11934,8 +11935,8 @@ void MainWindow::nbmCompactLowFit ()
   bool const fox = m_config.special_op_id () == SpecOp::FOX;
   bool const pileup = m_mode == "Q65" && m_config.special_op_id () == SpecOp::Q65_PILEUP;
   bool const ftx = m_mode == "FT8" || m_mode == "FT4";
-  bool const card = nbm::macardshow::compactCard (true, fox, pileup, ftx, m_nbmMaCardShown);
-  bool const commands = mk.g19Cmd && nbm::macardshow::compactCommands (true, mk.g19CmdInner, fox, pileup, ftx, m_nbmMaOn, m_nbmMaCardShown);
+  bool const card = nbm::macardshow::compactCard (true, fox, pileup, ftx, nbmMaCardWanted ());
+  bool const commands = mk.g19Cmd && nbm::macardshow::compactCommands (true, mk.g19CmdInner, fox, pileup, ftx, m_nbmMaOn, nbmMaCardWanted ());
 
   low::In in;
   int const head = rh->height () - ui->decodedTextBrowser2->height ();
@@ -11987,6 +11988,10 @@ void MainWindow::nbmCompactLowFit ()
       int const comfy = std::min ({full, minH + 3 * (fontMetrics ().height () + 8), areaH - rxMore});
       in.cmd = rs + std::max (minH, comfy);
       in.cmdMin = rs + minH;
+      // voce 740, idea C: lo spazio della scheda Multi Answer chiusa va alle righe di Frequenza RX, non al riquadro Comandi,
+      // che tiene la sua altezza comoda
+      if (!card && ftx && !m_nbmMaOn && nbmSmallMore () && !nbm1024On ())
+        in.rxRows += nbm::smallmore::extraRows (low::avail (0, in) - low::need (0, in), in.rowPx);
     }
 
   int const step = low::plan (mk.lowStep, in);
@@ -12074,7 +12079,7 @@ void MainWindow::nbmRefreshCompactMa ()
   bool const fox = m_config.special_op_id () == SpecOp::FOX;
   bool const pileup = m_mode == "Q65" && m_config.special_op_id () == SpecOp::Q65_PILEUP;
   bool const ftx = m_mode == "FT8" || m_mode == "FT4";
-  bool const show = nbm::macardshow::compactCard (mk.g19, fox, pileup, ftx, m_nbmMaCardShown)   // voce 524: o nascosta
+  bool const show = nbm::macardshow::compactCard (mk.g19, fox, pileup, ftx, nbmMaCardWanted ())   // voce 524: o nascosta
     && (m_nbmMaOn || mk.lowStep < 3);   // voce 583: finestra bassa, la scheda spenta cede il posto ai comandi
   // voci 405 e 424: Blocca Freq TX solo nei modi che ce l'hanno, Vol TX diventa Pwr TX in WSPR
   if (mk.g19Hold) mk.g19Hold->setVisible (mk.g19 && !ui->cbHoldTxFreq->isHidden ());
@@ -13275,7 +13280,7 @@ void MainWindow::nbmFitMainArrangement ()
               QWidget * const band = sp->widget (0);
               int const bandMin = !band ? 100 : band->minimumWidth () > 0 ? band->minimumWidth () : band->minimumSizeHint ().width ();
               int user = narrowWin ? mk.g19UserWNarrow : mk.g19UserW;
-              if (user <= 0) user = nbm1024RightWidth (tot);   // voce 562: nella 1024 una riga intera di Frequenza RX (0 = altra vista)
+              if (user <= 0) user = nbmCompactRightWidth (tot);   // voce 562: nella 1024 una riga intera di Frequenza RX (0 = altra vista)
               int const fit = std::max (w, std::min (std::max (w, user), tot - bandMin));
               if (s[1] != fit) sp->setSizes ({std::max (tot - fit, 100), fit});
             }
@@ -14653,6 +14658,22 @@ void MainWindow::nbmLegendPlace ()
   else to->insertWidget (0, mk.ntpClock);
   mk.ntpClock->show ();
   bars->refitHeader ();
+}
+
+// voce 740, idea C: nella compatta dello schermo piccolo Attivita' di banda si ferma a una riga intera (60 caratteri) e il
+// resto va a Frequenza RX, che ne mostrava 53. Nella 1024 e nella finestra stretta (sotto 900 px) come prima
+int MainWindow::nbmCompactRightWidth (int total)
+{
+  if (int const w = nbm1024RightWidth (total)) return w;
+  if (!nbmSmallMore () || nbm1024On () || width () < 900 || !m_nbmMock || !m_nbmMock->rightCol) return 0;
+  return nbm::smallmore::rightWidth (total, nbmBandPaneColsWidth (ui->decodedTextBrowser, nbmBandColsMax), m_nbmMock->rightCol->minimumWidth ());
+}
+
+bool MainWindow::nbmMaCardWanted () const
+{
+  bool const small = m_nbmMock && m_nbmMock->g19 && nbmSmallMore ();
+  return nbm::smallmore::maCardWanted (m_nbmMaCardShown, small && m_settings->contains (QString::fromLatin1 (nbm::macardshow::settingsKey ())),
+                                       m_nbmMaOn, small);
 }
 
 // voce 740: la voce di menu e' cambiata. Le scelte fatte a mano (righe, divisori, scheda Multi Answer) non si toccano

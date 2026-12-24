@@ -2364,6 +2364,8 @@ private:
   bool nbmSmallMore () const;             // voce 740: schermo piccolo e «Piu' decodifiche sullo schermo piccolo» acceso
   void nbmSmallMoreSetup ();
   void nbmSmallMoreApply ();              // dopo un cambio della voce di menu
+  int nbmCompactRightWidth (int total);   // voce 740: larghezza di serie della colonna destra della compatta (0 = il minimo)
+  bool nbmMaCardWanted () const;          // voce 740: la scheda Multi Answer si vuole vedere in questa vista
   void nbmLegendPlace ();                 // legenda in basso e scarto NTP (in basso o nella barra blu)
   void nbmApplyMenuRow ();                 // voce 568
   QPointer<QAction> m_nbmMenuRowAct;       // Vista › Voci del menu in orizzontale

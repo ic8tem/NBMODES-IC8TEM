@@ -19,6 +19,33 @@ private slots:
     QVERIFY (rowsShown (Choice::Show, 1024, true));          // la scelta a mano vince sempre
     QVERIFY (!rowsShown (Choice::Hide, 1920, false));
   }
+
+  // idea C: scheda Multi Answer chiusa finche' non serve, e colonna destra con lo spazio che la banda non usa
+  void maCard ()
+  {
+    using nbm::smallmore::maCardWanted;
+    QVERIFY (!maCardWanted (true, false, false, true));   // mai scelta e Multi Answer spenta: chiusa
+    QVERIFY (maCardWanted (true, false, true, true));     // Multi Answer accesa: si apre
+    QVERIFY (maCardWanted (true, true, false, true));     // mostrata a mano: resta
+    QVERIFY (!maCardWanted (false, true, true, true));    // nascosta a mano: resta nascosta
+    QVERIFY (maCardWanted (true, false, false, false));   // schermo grande: come prima
+  }
+
+  void rightWidth ()
+  {
+    using nbm::smallmore::rightWidth;
+    QCOMPARE (rightWidth (1320, 500, 390), 820);
+    QCOMPARE (rightWidth (850, 500, 390), 0);    // non ci sta: il minimo, come prima
+    QCOMPARE (rightWidth (1320, 0, 390), 0);
+  }
+
+  void extraRows ()
+  {
+    using nbm::smallmore::extraRows;
+    QCOMPARE (extraRows (-30, 14.), 0);
+    QCOMPARE (extraRows (60, 14.), 4);
+    QCOMPARE (extraRows (400, 14.), 6);
+  }
 };
 
 QTEST_APPLESS_MAIN (TestNbmSmallMore)

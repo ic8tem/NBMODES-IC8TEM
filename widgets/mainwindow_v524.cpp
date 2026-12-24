@@ -59,7 +59,10 @@ void MainWindow::nbmMaCardSet (bool shown, char const * from)
         QSignalBlocker b {t.data ()};
         t->setChecked (shown);
       }
-  if (shown == m_nbmMaCardShown) return;
+  // voce 740: nella compatta dello schermo piccolo la scheda sta chiusa finche' non la si sceglie: la scelta si salva anche
+  // se il valore e' quello di serie
+  bool const first = nbmMaCardWanted () != shown;
+  if (shown == m_nbmMaCardShown && !first) return;
   m_nbmMaCardShown = shown;
   m_settings->setValue (QString::fromLatin1 (nbm::macardshow::settingsKey ()), shown);
   LOG_INFO ("Scheda Multi Answer " << (shown ? "mostrata " : "nascosta ") << from << " (Multi Answer "
@@ -132,6 +135,19 @@ void MainWindow::nbmMaCardSync ()
   bool const tick = nbm::macardshow::listsTick (fox, pileup);
   for (auto const& t : m_nbmMaCardTicks)
     if (t && t->property ("nbmLists").toBool () && t->isHidden () == tick) t->setVisible (tick);
+  // voce 740: menu e casella dicono quello che si vede davvero (scheda chiusa di serie nella compatta dello schermo piccolo)
+  bool const wanted = nbmMaCardWanted ();
+  if (m_nbmMaCardAct && m_nbmMaCardAct->isChecked () != wanted)
+    {
+      QSignalBlocker b {m_nbmMaCardAct.data ()};
+      m_nbmMaCardAct->setChecked (wanted);
+    }
+  for (auto const& t : m_nbmMaCardTicks)
+    if (t && t->isChecked () != wanted)
+      {
+        QSignalBlocker b {t.data ()};
+        t->setChecked (wanted);
+      }
   bool const on = nbm::macardshow::badge (m_nbmMaOn, m_nbmMaCardShown, fox, pileup);
   if (m_nbmMaCardBarBtn && m_nbmMaCardBarBtn->isHidden () == on) m_nbmMaCardBarBtn->setVisible (on);
   if (m_nbmMaCardHeaderBtn && m_nbmMaCardHeaderBtn->isHidden () == on)

@@ -17,6 +17,28 @@ namespace nbm
     // idea B: quota di Attivita' di banda trascinata a mano nella vista MSHV, in millesimi (assente o 0 = automatica)
     inline char const * mshvBandKey () {return "NBM/Layout/MshvBandUserShare";}
 
+    // idea C: vista compatta. La scheda Multi Answer sta chiusa finche' non serve: si apre con la Multi Answer accesa o dal
+    // menu. Se l'operatore l'ha gia' mostrata o nascosta a mano (chiave salvata) vale la sua scelta
+    inline bool maCardWanted (bool shown, bool chosen, bool maOn, bool smallMore)
+    {
+      return shown && (!smallMore || chosen || maOn);
+    }
+
+    // idea C: larghezza di serie della colonna destra: quello che resta oltre una riga intera di Attivita' di banda. 0 = il
+    // minimo, come prima
+    inline int rightWidth (int total, int bandLine, int rightMin)
+    {
+      return bandLine > 0 && total - bandLine > rightMin ? total - bandLine : 0;
+    }
+
+    // idea C: righe in piu' per Frequenza RX con l'altezza che avanza (al massimo il doppio delle 5 di sempre, piu' una)
+    inline int extraRows (int spare, double rowPx)
+    {
+      if (spare <= 0 || rowPx <= 0) return 0;
+      int const n = int (spare / rowPx);
+      return n > 6 ? 6 : n;
+    }
+
     // idea A: righe Modo e Banda. In automatico sullo schermo piccolo sempre nascoste (tendine nella barra blu)
     inline bool rowsShown (headerfit::rows::Choice c, int windowWidth, bool smallMore)
     {
