@@ -2611,6 +2611,16 @@ MainWindow::MainWindow(QDir const& temp_directory,
     connect (adapt, &QAction::triggered, this, [this] { nbm::showHostAdaptation (this, m_settings, true); });
     ui->menuHelp->addSeparator ();
     ui->menuHelp->addAction (adapt);
+    // GitHub e Ko-fi (IC8TEM 24/12): aprono la pagina nel browser
+    auto link = [this] (QString const& text, char const * name, QString const& url) {
+      auto * a = new QAction {text, this};
+      a->setObjectName (QString::fromLatin1 (name));
+      a->setToolTip (url);
+      connect (a, &QAction::triggered, this, [url] { QDesktopServices::openUrl (QUrl {url}); });
+      ui->menuHelp->addAction (a);
+    };
+    link (QStringLiteral ("GitHub"), "nbmActGithub", QStringLiteral ("https://github.com/ic8tem/NBMODES-IC8TEM"));
+    link (QString::fromUtf8 ("\xE2\x99\xA5 Ko-fi"), "nbmActKofi", QStringLiteral ("https://ko-fi.com/ic8tem"));
     QTimer::singleShot (1500, this, [this] { if (m_valid && isVisible ()) nbm::showHostAdaptation (this, m_settings); });
   }
 
