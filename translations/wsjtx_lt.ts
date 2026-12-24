@@ -2805,8 +2805,8 @@ Niekada siuntimo metu, po CAT klaidos ar gedimo arba kol NBMODES dalijasi radiju
         <translation>tada laukti DX ir šaukti vėl, kai dekoduotas</translation>
     </message>
     <message>
-        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
-        <translation>Pažymėta: kai DX nedekoduotas nurodytą periodų skaičių, Tx sustoja kaip įprastai, o NBMODES toliau laukia to DX (kaip dešiniuoju spustelėjus „Įjungti Tx“, oranžinis rėmelis): vos vėl dekodavus, jis vėl šaukiamas iki Tx sargybinio laiko, tada NBMODES vėl laukia, daugiausiai 3 kartus. Įrašytas QSO, „Stabdyti Tx“, dešinysis spustelėjimas ant „Įjungti Tx“, kitos stoties šaukimas ar CQ baigia laukimą. Nepažymėta (numatyta): Tx tiesiog sustoja.</translation>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>Pažymėta: kai DX nedekoduotas nurodytą periodų skaičių, Tx sustoja kaip įprastai, o NBMODES toliau laukia to DX (kaip dešiniuoju spustelėjus „Įjungti Tx“, oranžinis rėmelis): vos vėl dekodavus, jis vėl šaukiamas, kol jo nebus tiek pat periodų arba ilgiausiai Tx sargybinio laiką, tada NBMODES vėl laukia. Po 3 pilnų šaukimų be QSO laukimas baigiasi; šaukimai, nutrūkę, nes DX nebebuvo dekoduojamas, neskaičiuojami. Įrašytas QSO, „Stabdyti Tx“, dešinysis spustelėjimas ant „Įjungti Tx“, kitos stoties šaukimas ar CQ baigia laukimą. Nepažymėta (numatyta): Tx tiesiog sustoja.</translation>
     </message>
     <message>
         <source>Allow TX on the same frequency as the DX</source>
@@ -3402,6 +3402,14 @@ Niekada siuntimo metu, po CAT klaidos ar gedimo arba kol NBMODES dalijasi radiju
         <location filename="../Configuration.cpp" line="1"/>
         <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
         <translation>Įjungus MSK144, FSK441, JT6M, JTMS ar ISCAT, NBMODES siunčia radijui komandą išjungti AGC (Hamlib: IC-7300, IC-9700, IC-7610 ir kiti ją priimantys radijai). Nepažymėta: vietoj to rodomas priminimas, nebent buvo pažymėta „Daugiau nerodyti“. Tas pats pasirinkimas kaip priminimo mygtukas „Išjungti AGC per CAT“.</translation>
+    </message>
+    <message>
+        <source>FT4: reply at once to late decodes too</source>
+        <translation>FT4: iškart atsakyti ir į vėlyvus dekodavimus</translation>
+    </message>
+    <message>
+        <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
+        <translation>Kai FT4 dekodavimas gaunamas jau prasidėjus jūsų Tx periodui. Nepažymėta (numatyta): Tx pradedamas iki 1,8 s nuo periodo pradžios, vėliau laukiama kito jūsų Tx periodo, po 15 s. Pažymėta: Tx pradedamas iki maždaug 2,3 s (šiek tiek mažiau, jei Tx delsa ilgesnė). Trūksta pranešimo pradžios: gerai jus girdintis DX vis tiek gali jį dekoduoti, silpnas gal ir ne. Taip išsiųstas RR73 ar 73 kitame Tx periode pakartojamas visas.</translation>
     </message>
 </context>
 <context>
@@ -22377,6 +22385,18 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>%1 in FT4: finish the QSO in progress first</source>
         <translation>%1 FT4: pirmiausia užbaikite vykstantį QSO</translation>
     </message>
+    <message>
+        <source>FT4 sensitive engine: automatic</source>
+        <translation>Jautrusis FT4 variklis: automatinis</translation>
+    </message>
+    <message>
+        <source>On by itself when FT4 decodes finish quickly on this PC, off as soon as one arrives late. Ticking or unticking the sensitive engine yourself turns this off.</source>
+        <translation>Įsijungia pats, kai FT4 dekodavimas šiame kompiuteryje baigiasi greitai, ir išsijungia, kai tik kuris nors vėluoja. Jei jautrųjį variklį pažymite ar atžymite patys, tai išsijungia.</translation>
+    </message>
+    <message>
+        <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
+        <translation>Wait &amp; Call išjungtas: %1 šauktas visą Tx sargybinio laiką</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36222,6 +36242,10 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
         <translation>FT8 režimu eilutė virš dekodavimų rodo reikalingą DX, girdėtą FT4 (DX cluster arba SDR). Vienas spustelėjimas ten nuveda.</translation>
+    </message>
+    <message>
+        <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
+        <translation>FT4: greituose kompiuteriuose NBMODES pats įjungia jautrųjį variklį ir išjungia, kai dekodavimai vėluoja.</translation>
     </message>
 </context>
 <context>

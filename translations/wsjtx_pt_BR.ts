@@ -2817,8 +2817,8 @@ Nunca durante uma transmissão, após um erro de CAT ou uma falha, ou enquanto o
         <translation>depois aguardar o DX e chamar de novo quando decodificado</translation>
     </message>
     <message>
-        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
-        <translation>Marcado: quando o DX não foi decodificado pelos períodos acima, a Tx para como de costume e o NBMODES então aguarda esse DX (como clique direito em Iniciar Tx, moldura laranja): assim que é decodificado de novo é chamado novamente até o tempo do watchdog de Tx, depois o NBMODES aguarda de novo, no máximo 3 vezes. Um QSO registrado, Interromper Tx, um clique direito em Iniciar Tx, chamar outra estação ou CQ encerra a espera. Desmarcado (padrão): a Tx simplesmente para.</translation>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>Marcado: quando o DX não foi decodificado pelos períodos acima, a Tx para como de costume e o NBMODES então aguarda esse DX (como clique direito em Iniciar Tx, moldura laranja): assim que é decodificado de novo é chamado novamente, até faltar pelos mesmos períodos ou no máximo pelo tempo do watchdog de Tx, depois o NBMODES aguarda de novo. Após 3 chamadas completas sem QSO a espera termina; as interrompidas porque o DX deixou de ser decodificado não contam. Um QSO registrado, Interromper Tx, um clique direito em Iniciar Tx, chamar outra estação ou CQ encerra a espera. Desmarcado (padrão): a Tx simplesmente para.</translation>
     </message>
     <message>
         <source>Allow TX on the same frequency as the DX</source>
@@ -3372,6 +3372,14 @@ Nunca durante uma transmissão, após um erro de CAT ou uma falha, ou enquanto o
     <message>
         <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
         <translation>Ao entrar em MSK144, FSK441, JT6M, JTMS ou ISCAT, o NBMODES envia ao rádio o comando para desligar o AGC (Hamlib: IC-7300, IC-9700, IC-7610 e outros rádios que o aceitam). Desmarcado: aparece um lembrete, a menos que «Não mostrar novamente» esteja marcado. É a mesma opção do botão desse lembrete.</translation>
+    </message>
+    <message>
+        <source>FT4: reply at once to late decodes too</source>
+        <translation>FT4: responder logo também às tardias</translation>
+    </message>
+    <message>
+        <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
+        <translation>Quando uma decodificação FT4 chega com o seu período de Tx já iniciado. Desmarcado (padrão): a Tx começa até 1,8 s dentro do período; depois disso aguarda o seu próximo período de Tx, 15 s depois. Marcado: a Tx começa até cerca de 2,3 s (um pouco menos com um atraso de Tx maior). Falta o início da mensagem: um DX que ouve você bem ainda pode decodificá-la, um fraco talvez não. Um RR73 ou 73 enviado assim é repetido por inteiro no período de Tx seguinte.</translation>
     </message>
 </context>
 <context>
@@ -22506,6 +22514,18 @@ Até o arquivo voltar, a decodificação não começa.</translation>
         <source>%1 in FT4: finish the QSO in progress first</source>
         <translation>%1 em FT4: termine primeiro o QSO em andamento</translation>
     </message>
+    <message>
+        <source>FT4 sensitive engine: automatic</source>
+        <translation>Motor sensível FT4: automático</translation>
+    </message>
+    <message>
+        <source>On by itself when FT4 decodes finish quickly on this PC, off as soon as one arrives late. Ticking or unticking the sensitive engine yourself turns this off.</source>
+        <translation>Liga sozinho quando as decodificações FT4 terminam rápido neste PC e desliga assim que uma chega tarde. Se você marcar ou desmarcar o motor sensível, esta opção desliga.</translation>
+    </message>
+    <message>
+        <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
+        <translation>Wait &amp; Call desligado: %1 chamado durante todo o tempo do watchdog de Tx</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39557,6 +39577,10 @@ Meu sufixo = %O   Sufixo dele = %H   Numeral separador + meu sufixo = %SO   Nume
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
         <translation>Em FT8, uma linha acima das decodificações mostra um DX que interessa ouvido em FT4 (DX cluster ou SDR). Um clique vai até lá.</translation>
+    </message>
+    <message>
+        <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
+        <translation>FT4: o NBMODES liga sozinho o motor sensível nos PCs rápidos e o desliga quando as decodificações chegam tarde.</translation>
     </message>
 </context>
 <context>

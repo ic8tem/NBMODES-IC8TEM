@@ -2849,8 +2849,8 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <translation>その後 DX を待ち、デコードされたら再び呼ぶ</translation>
     </message>
     <message>
-        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
-        <translation>チェック: DX が上記の周期数デコードされないと通常どおり送信が止まり、その後 NBMODES はその DX を待ちます(送信許可の右クリックと同様、オレンジ枠): 再びデコードされるとすぐに送信ウォッチドッグの時間まで呼び、その後また待ちます、最大3回。QSO のログ、送信停止、送信許可の右クリック、別の局や CQ を呼ぶと待機は終わります。チェックなし(既定): 送信は単に止まります。</translation>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>チェック: DX が上記の周期数デコードされないと通常どおり送信が止まり、その後 NBMODES はその DX を待ちます(送信許可の右クリックと同様、オレンジ枠): 再びデコードされるとすぐに呼び、同じ周期数デコードされなくなるか、最長で送信ウォッチドッグの時間まで続け、その後また待ちます。QSO にならないまま最後まで3回呼ぶと待機は終わります。DX がデコードされなくなって途中で止まった呼び出しは数えません。QSO のログ、送信停止、送信許可の右クリック、別の局や CQ を呼ぶと待機は終わります。チェックなし(既定): 送信は単に止まります。</translation>
     </message>
     <message>
         <source>Allow TX on the same frequency as the DX</source>
@@ -3404,6 +3404,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
     <message>
         <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
         <translation>MSK144, FSK441, JT6M, JTMS、ISCAT に切り替えると、NBMODES は無線機に AGC をオフにするコマンドを送ります(Hamlib: IC-7300, IC-9700, IC-7610 など対応する無線機)。チェックなし: 代わりに通知が表示されます(«今後表示しない» をチェックした場合を除く)。その通知のボタンと同じ設定です。</translation>
+    </message>
+    <message>
+        <source>FT4: reply at once to late decodes too</source>
+        <translation>FT4: 遅いデコードにもすぐ応答</translation>
+    </message>
+    <message>
+        <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
+        <translation>FT4 のデコードが自分の送信周期の開始後に届いた場合。チェックなし(既定): 周期開始から 1.8 秒までは送信を始め、それより遅いと 15 秒後の次の送信周期を待ちます。チェック: 約 2.3 秒まで送信を始めます(送信遅延が長いと少し短くなります)。メッセージの先頭が欠けます: こちらがよく聞こえる DX ならデコードできますが、弱いとできないことがあります。こうして送った RR73 や 73 は次の送信周期で全体をもう一度送ります。</translation>
     </message>
 </context>
 <context>
@@ -23540,6 +23548,18 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <source>%1 in FT4: finish the QSO in progress first</source>
         <translation>%1 は FT4: 先に進行中の QSO を終えてください</translation>
     </message>
+    <message>
+        <source>FT4 sensitive engine: automatic</source>
+        <translation>FT4 高感度エンジン: 自動</translation>
+    </message>
+    <message>
+        <source>On by itself when FT4 decodes finish quickly on this PC, off as soon as one arrives late. Ticking or unticking the sensitive engine yourself turns this off.</source>
+        <translation>この PC で FT4 のデコードが早く終わると自動でオン、1つでも遅れるとオフになります。高感度エンジンのチェックを自分で変えると、この機能はオフになります。</translation>
+    </message>
+    <message>
+        <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
+        <translation>Wait &amp; Call オフ: %1 を送信ウォッチドッグの時間いっぱい呼びました</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40670,6 +40690,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
         <translation>FT8 中、デコードの上の行に FT4 で聞こえた必要な DX を表示します (DX cluster または SDR)。1 クリックで移動します。</translation>
+    </message>
+    <message>
+        <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
+        <translation>FT4: 速い PC では NBMODES が高感度エンジンを自動でオンにし、デコードが遅れるとオフにします。</translation>
     </message>
 </context>
 <context>

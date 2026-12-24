@@ -2804,8 +2804,8 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <translation>پھر DX کا انتظار کریں اور ڈی کوڈ ہوتے ہی دوبارہ پکاریں</translation>
     </message>
     <message>
-        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
-        <translation>ٹک: جب DX اوپر دیے پیریڈز تک ڈی کوڈ نہ ہو تو TX حسب معمول رکتا ہے اور NBMODES اس DX کا انتظار کرتا ہے (TX فعال کریں پر دائیں کلک کی طرح، نارنجی چوکھٹا): دوبارہ ڈی کوڈ ہوتے ہی TX watchdog وقت تک پکارا جاتا ہے، پھر NBMODES دوبارہ انتظار کرتا ہے، زیادہ سے زیادہ 3 بار۔ لاگ شدہ QSO، TX روکیں، TX فعال کریں پر دائیں کلک، کسی اور اسٹیشن یا CQ کو پکارنا انتظار ختم کرتا ہے۔ ٹک نہ ہو (طے شدہ): TX بس رک جاتا ہے۔</translation>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>ٹک: جب DX اوپر دیے پیریڈز تک ڈی کوڈ نہ ہو تو TX حسب معمول رکتا ہے اور NBMODES اس DX کا انتظار کرتا ہے (TX فعال کریں پر دائیں کلک کی طرح، نارنجی چوکھٹا): دوبارہ ڈی کوڈ ہوتے ہی دوبارہ پکارا جاتا ہے، جب تک وہ اتنے ہی پیریڈز غائب نہ رہے یا زیادہ سے زیادہ TX watchdog وقت تک، پھر NBMODES دوبارہ انتظار کرتا ہے۔ QSO کے بغیر 3 مکمل پکاروں کے بعد انتظار ختم ہو جاتا ہے؛ DX کے ڈی کوڈ نہ ہونے سے کٹ جانے والی پکاریں شمار نہیں ہوتیں۔ لاگ شدہ QSO، TX روکیں، TX فعال کریں پر دائیں کلک، کسی اور اسٹیشن یا CQ کو پکارنا انتظار ختم کرتا ہے۔ ٹک نہ ہو (طے شدہ): TX بس رک جاتا ہے۔</translation>
     </message>
     <message>
         <source>Allow TX on the same frequency as the DX</source>
@@ -3401,6 +3401,14 @@ Never during a transmission, after a CAT error or a crash, or while NBMODES shar
         <location filename="../Configuration.cpp" line="1"/>
         <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
         <translation>MSK144, FSK441, JT6M, JTMS یا ISCAT میں داخل ہوتے وقت NBMODES ریڈیو کو AGC بند کرنے کا حکم بھیجتا ہے (Hamlib: IC-7300, IC-9700, IC-7610 اور دوسرے ریڈیو جو قبول کرتے ہیں)۔ ٹک نہ ہو: اس کے بجائے یاد دہانی آتی ہے، جب تک «دوبارہ نہ دکھائیں» ٹک نہ ہو۔ وہی انتخاب جو اس یاد دہانی کے «CAT سے AGC آف کریں» بٹن کا ہے۔</translation>
+    </message>
+    <message>
+        <source>FT4: reply at once to late decodes too</source>
+        <translation>FT4: دیر سے آنے والے ڈی کوڈ کا بھی فوراً جواب دیں</translation>
+    </message>
+    <message>
+        <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
+        <translation>جب FT4 ڈی کوڈ آپ کا TX پیریڈ شروع ہونے کے بعد آئے۔ ٹک نہ ہو (طے شدہ): TX پیریڈ کے 1.8 سیکنڈ تک شروع ہوتا ہے، اس کے بعد 15 سیکنڈ بعد آپ کے اگلے TX پیریڈ کا انتظار کرتا ہے۔ ٹک ہو: TX تقریباً 2.3 سیکنڈ تک شروع ہوتا ہے (TX تاخیر زیادہ ہو تو کچھ کم)۔ پیغام کا آغاز رہ جاتا ہے: آپ کو اچھی طرح سننے والا DX اسے پھر بھی ڈی کوڈ کر سکتا ہے، کمزور شاید نہیں۔ اس طرح بھیجا گیا RR73 یا 73 اگلے TX پیریڈ میں پورا دہرایا جاتا ہے۔</translation>
     </message>
 </context>
 <context>
@@ -22374,6 +22382,18 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>%1 in FT4: finish the QSO in progress first</source>
         <translation>%1 FT4 میں: پہلے جاری QSO مکمل کریں</translation>
     </message>
+    <message>
+        <source>FT4 sensitive engine: automatic</source>
+        <translation>FT4 حساس انجن: خودکار</translation>
+    </message>
+    <message>
+        <source>On by itself when FT4 decodes finish quickly on this PC, off as soon as one arrives late. Ticking or unticking the sensitive engine yourself turns this off.</source>
+        <translation>جب اس PC پر FT4 ڈی کوڈ جلد مکمل ہوں تو خود چالو ہوتا ہے، کوئی ایک بھی دیر سے آئے تو بند۔ حساس انجن کو آپ خود ٹک کریں یا ٹک ہٹائیں تو یہ بند ہو جاتا ہے۔</translation>
+    </message>
+    <message>
+        <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
+        <translation>Wait &amp; Call بند: %1 کو پورے TX watchdog وقت تک پکارا گیا</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36216,6 +36236,10 @@ File › Settings › Frequencies سے آتی ہے (اسے کھولنے کے ل�
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
         <translation>FT8 میں ڈیکوڈ کے اوپر ایک سطر FT4 میں سنا گیا مطلوبہ DX دکھاتی ہے (DX cluster یا SDR)۔ ایک کلک وہاں لے جاتا ہے۔</translation>
+    </message>
+    <message>
+        <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
+        <translation>FT4: تیز PC پر NBMODES حساس انجن خود چالو کرتا ہے اور ڈی کوڈ دیر سے آئیں تو بند کر دیتا ہے۔</translation>
     </message>
 </context>
 <context>

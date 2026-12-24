@@ -2805,8 +2805,8 @@ Nikdy počas vysielania, po chybe CAT alebo páde, ani keď NBMODES zdieľa rád
         <translation>potom čakať na DX a volať znova, keď je dekódovaný</translation>
     </message>
     <message>
-        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again for up to the Tx watchdog time, then NBMODES waits again, at most 3 times. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
-        <translation>Zaškrtnuté: keď DX nebol dekódovaný počas uvedených periód, TX sa zastaví ako zvyčajne a NBMODES potom na ten DX čaká (ako pravý klik na Povoliť TX, oranžový rámik): hneď ako je znova dekódovaný, volá sa znova najviac po čas watchdogu TX, potom NBMODES opäť čaká, najviac 3-krát. Zalogované QSO, Zastaviť TX, pravý klik na Povoliť TX, volanie inej stanice alebo CQ čakanie ukončí. Nezaškrtnuté (predvolené): TX sa len zastaví.</translation>
+        <source>Ticked: when the DX has not been decoded for the periods above, Tx stops as usual and NBMODES then waits for that DX (like right-click on Enable Tx, orange frame): as soon as it is decoded again it is called again, until it is not decoded for the same number of periods or for up to the Tx watchdog time, then NBMODES waits again. After 3 whole calls without a QSO the wait ends; calls cut short because the DX was no longer decoded do not count. A logged QSO, Halt Tx, a right-click on Enable Tx, calling another station or CQ ends the wait. Not ticked (default): Tx just stops.</source>
+        <translation>Zaškrtnuté: keď DX nebol dekódovaný počas uvedených periód, TX sa zastaví ako zvyčajne a NBMODES potom na ten DX čaká (ako pravý klik na Povoliť TX, oranžový rámik): hneď ako je znova dekódovaný, volá sa znova, kým nechýba rovnaký počet periód alebo najviac po čas watchdogu TX, potom NBMODES opäť čaká. Po 3 celých volaniach bez QSO sa čakanie skončí; volania prerušené preto, že DX už nebol dekódovaný, sa nepočítajú. Zalogované QSO, Zastaviť TX, pravý klik na Povoliť TX, volanie inej stanice alebo CQ čakanie ukončí. Nezaškrtnuté (predvolené): TX sa len zastaví.</translation>
     </message>
     <message>
         <source>Allow TX on the same frequency as the DX</source>
@@ -3402,6 +3402,14 @@ Nikdy počas vysielania, po chybe CAT alebo páde, ani keď NBMODES zdieľa rád
         <location filename="../Configuration.cpp" line="1"/>
         <source>Entering MSK144, FSK441, JT6M, JTMS or ISCAT, NBMODES sends the radio the command to turn the AGC off (Hamlib: IC-7300, IC-9700, IC-7610 and other radios that accept it). Unticked: a reminder appears instead, unless «Don&apos;t show again» was ticked. Same choice as the «Turn AGC off via CAT» button of that reminder.</source>
         <translation>Pri vstupe do MSK144, FSK441, JT6M, JTMS alebo ISCAT NBMODES pošle rádiu príkaz na vypnutie AGC (Hamlib: IC-7300, IC-9700, IC-7610 a iné rádiá, ktoré ho prijímajú). Nezaškrtnuté: namiesto toho sa zobrazí pripomienka, ak nebolo zaškrtnuté „Viac nezobrazovať“. Rovnaká voľba ako tlačidlo „Vypnúť AGC cez CAT“ tej pripomienky.</translation>
+    </message>
+    <message>
+        <source>FT4: reply at once to late decodes too</source>
+        <translation>FT4: odpovedať hneď aj na neskoré dekódovania</translation>
+    </message>
+    <message>
+        <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
+        <translation>Keď dekódovanie FT4 príde až po začiatku vašej periódy TX. Nezaškrtnuté (predvolené): TX začne do 1,8 s od začiatku periódy, neskôr čaká na vašu ďalšiu periódu TX, o 15 s neskôr. Zaškrtnuté: TX začne asi do 2,3 s (o niečo menej pri dlhšom oneskorení TX). Začiatok správy chýba: DX, ktorý vás počuje dobre, ju aj tak môže dekódovať, slabý možno nie. Takto odoslané RR73 alebo 73 sa v ďalšej perióde TX zopakuje celé.</translation>
     </message>
 </context>
 <context>
@@ -22377,6 +22385,18 @@ Značka, SNR v dB, vzdialenosť alebo krajina, pred koľkými minútami. ⧉ otv
         <source>%1 in FT4: finish the QSO in progress first</source>
         <translation>%1 vo FT4: najprv dokončite prebiehajúce QSO</translation>
     </message>
+    <message>
+        <source>FT4 sensitive engine: automatic</source>
+        <translation>Citlivé jadro FT4: automaticky</translation>
+    </message>
+    <message>
+        <source>On by itself when FT4 decodes finish quickly on this PC, off as soon as one arrives late. Ticking or unticking the sensitive engine yourself turns this off.</source>
+        <translation>Zapne sa samo, keď dekódovania FT4 na tomto PC končia rýchlo, a vypne sa, len čo niektoré príde neskoro. Ak citlivé jadro zaškrtnete alebo odškrtnete sami, táto voľba sa vypne.</translation>
+    </message>
+    <message>
+        <source>Wait &amp; Call off: %1 called for the whole Tx watchdog time</source>
+        <translation>Wait &amp; Call vypnuté: %1 volaný po celý čas watchdogu TX</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36222,6 +36242,10 @@ Súbor › Nastavenia › Frekvencie (kliknutím ich otvoríte).</translation>
     <message>
         <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
         <translation>Vo FT8 riadok nad dekódmi ukáže potrebné DX počuté vo FT4 (DX cluster alebo SDR). Jeden klik vás tam prenesie.</translation>
+    </message>
+    <message>
+        <source>FT4: NBMODES turns the sensitive engine on by itself on fast PCs, and off when decodes arrive late.</source>
+        <translation>FT4: NBMODES na rýchlych PC sám zapne citlivé jadro a vypne ho, keď dekódovania meškajú.</translation>
     </message>
 </context>
 <context>
