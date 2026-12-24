@@ -22358,6 +22358,22 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>DX</source>
         <translation>DX</translation>
     </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>DX σε FT4 ενώ είστε σε FT8</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>κλικ: μετάβαση σε FT4</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>Ένα κλικ αλλάζει μαζί συχνότητα και mode· η Ενεργοποίηση TX δεν ανάβει ποτέ. Δεξί κλικ: απόκρυψη του σταθμού για 30 λεπτά.</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>%1 σε FT4: ολοκληρώστε πρώτα το τρέχον QSO</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36196,6 +36212,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>Χρησιμοποιεί το log άλλου προγράμματος για το «ήδη δουλεμένο»: το αρχείο μόνο διαβάζεται, δεν αντιγράφεται τίποτα.</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>Σε FT8, μια γραμμή πάνω από τις αποκωδικοποιήσεις δείχνει DX που σας λείπει σε FT4 (DX cluster ή SDR). Ένα κλικ πάει εκεί.</translation>
     </message>
 </context>
 <context>

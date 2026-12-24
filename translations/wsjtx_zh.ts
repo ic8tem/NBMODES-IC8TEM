@@ -23430,6 +23430,22 @@ Until the file is back, decoding does not start.</source>
         <source>Light or full FT8 decoder…</source>
         <translation>轻量或完整 FT8 解码器…</translation>
     </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>在 FT8 时提示 FT4 的 DX</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>点击：以 FT4 前往</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>单击一次同时切换频率和模式；绝不会打开“启用发射”。右键：隐藏此电台 30 分钟。</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>%1 在 FT4：请先完成当前 QSO</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40509,6 +40525,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
         <translation>慢速电脑：轻量解码器的工作量约为四分之一，解码约少 5%。</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>在 FT8 时，解码上方的一行显示在 FT4 中听到的所需 DX（DX cluster 或 SDR）。单击即可前往。</translation>
     </message>
 </context>
 <context>

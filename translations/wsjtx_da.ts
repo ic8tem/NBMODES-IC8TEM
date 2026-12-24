@@ -23651,6 +23651,22 @@ Indtil filen er tilbage, starter dekodningen ikke.</translation>
         <source>Light or full FT8 decoder…</source>
         <translation>Let eller fuld FT8-dekoder…</translation>
     </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>DX i FT4 under FT8</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>klik: gå dertil i FT4</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>Ét klik skifter frekvens og mode samtidig; Aktiver Tx slås aldrig til. Højreklik: skjul denne station i 30 minutter.</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>%1 i FT4: afslut først den igangværende QSO</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40785,6 +40801,10 @@ Mit suffiks = %O   Hans suffiks = %H   Adskillende tal + mit suffiks = %SO   Ads
     <message>
         <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
         <translation>Langsom pc: med den lette omkring en fjerdedel af arbejdet og omkring 5 % færre dekodninger.</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>I FT8 viser en linje over dekodningerne et ønsket DX hørt i FT4 (DX cluster eller SDR). Ét klik går dertil.</translation>
     </message>
 </context>
 <context>

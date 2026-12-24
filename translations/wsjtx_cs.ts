@@ -22361,6 +22361,22 @@ Značka, SNR v dB, vzdálenost nebo země, před kolika minutami. ⧉ otevře ce
         <source>DX</source>
         <translation>DX</translation>
     </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>DX ve FT4 během FT8</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>klik: přejít na něj ve FT4</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>Jeden klik změní frekvenci i mód najednou; Povolit Tx se nikdy nezapne. Pravý klik: skrýt tuto stanici na 30 minut.</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>%1 ve FT4: nejprve dokončete probíhající QSO</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36202,6 +36218,10 @@ Soubor › Nastavení › Frekvence (kliknutím sem je otevřete).</translation>
     <message>
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>Použije log jiného programu pro „již navázané“: soubor se jen čte, nic se nekopíruje.</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>Ve FT8 řádek nad dekódy ukáže potřebné DX slyšené ve FT4 (DX cluster nebo SDR). Jeden klik vás tam přenese.</translation>
     </message>
 </context>
 <context>

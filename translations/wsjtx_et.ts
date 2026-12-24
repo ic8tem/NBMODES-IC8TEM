@@ -22488,6 +22488,22 @@ Kuni faili pole, dekodeerimine ei käivitu.</translation>
         <source>Light or full FT8 decoder…</source>
         <translation>Kerge või täielik FT8 dekooder…</translation>
     </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>DX FT4-s, kui oled FT8-s</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>klõps: mine sinna FT4-s</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>Üks klõps vahetab korraga sageduse ja režiimi; „Luba Tx“ ei lülitu kunagi sisse. Paremklõps: peida see jaam 30 minutiks.</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>%1 FT4-s: lõpeta enne käimasolev QSO</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39519,6 +39535,10 @@ Minu sufiks = %O   Tema sufiks = %H   Eraldav number + minu sufiks = %SO   Erald
     <message>
         <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
         <translation>Aeglane arvuti: kergega umbes veerand tööst ja umbes 5% vähem dekodeeringuid.</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>FT8-s näitab rida dekodeeringute kohal vajalikku DX-i, mida kuuldi FT4-s (DX cluster või SDR). Üks klõps viib sinna.</translation>
     </message>
 </context>
 <context>

@@ -22703,6 +22703,22 @@ Until the file is back, decoding does not start.</source>
         <source>Light or full FT8 decoder…</source>
         <translation>Лёгкий или полный декодер FT8…</translation>
     </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>DX в FT4 во время работы в FT8</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>щелчок: перейти туда в FT4</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>Один щелчок меняет частоту и режим вместе; «Разреш. TX» никогда не включается. Правый щелчок: скрыть эту станцию на 30 минут.</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>%1 в FT4: сначала завершите текущее QSO</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39698,6 +39714,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
         <translation>Медленный ПК: с лёгким примерно четверть работы и примерно на 5 % меньше декодирований.</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>В FT8 строка над декодами показывает нужный DX, услышанный в FT4 (DX cluster или SDR). Один щелчок — и вы там.</translation>
     </message>
 </context>
 <context>

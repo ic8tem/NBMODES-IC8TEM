@@ -22355,6 +22355,22 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>DX</source>
         <translation>DX</translation>
     </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>FT8 중 FT4의 DX</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>클릭: FT4로 이동</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>한 번 클릭으로 주파수와 모드를 함께 바꿉니다. Enable Tx는 절대 켜지지 않습니다. 오른쪽 클릭: 이 국을 30분간 숨깁니다.</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>%1 FT4: 진행 중인 QSO를 먼저 마치세요</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36190,6 +36206,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>다른 프로그램의 로그를 기교신 확인에 사용합니다: 파일은 읽기만 하며 복사하지 않습니다.</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>FT8에서 디코드 위의 줄에 FT4로 들린 필요한 DX를 표시합니다 (DX cluster 또는 SDR). 한 번 클릭으로 이동합니다.</translation>
     </message>
 </context>
 <context>

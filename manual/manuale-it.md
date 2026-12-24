@@ -5759,6 +5759,12 @@ nel campo scrivi qualcosa che non è una frequenza né un modo, la riga di stato
   la radio va sul DX nel suo modo (FT8 o FT4), mai in trasmissione; con Abilita TX acceso o in Fox/Hound non si muove e
   lo dice. Tasto destro: spot, sempre con la finestra di conferma. Niente suoni e niente spot automatici. Nella colonna
   **Nuovo** dei DX sentiti ora può comparire anche «modo».
+- **DX in FT4 mentre sei in FT8** (nuovo nella 1.14.0): non serve tenere aperta questa finestra. Se una stazione che ti
+  interessa (DXCC nuovo, banda nuova, spedizione, Ricercato) si sente in FT4, sopra le decodifiche compare una riga con
+  nominativo, banda e motivo. Arriva da questo ascolto o dal DX cluster: del cluster contano solo gli spot che dicono FT4,
+  sulle bande scelte nella sua finestra. **Un clic** cambia insieme frequenza e modo; non trasmette e non accende **Abilita
+  TX**. A metà QSO non si muove niente e te lo dice. **Tasto destro**: nasconde quella stazione per 30 minuti. Si spegne in
+  Accessori › Chat & Cluster › **DX in FT4 mentre si è in FT8**.
 - **Doppio clic** su una riga: la radio va su quella frequenza e il nominativo va in **Nominativo DX**. Se **Abilita TX**
   è acceso, dalla 1.11.0 il cambio di banda lo spegne («Spot …: Abilita TX spento prima del QSY»): così non parte il
   messaggio vecchio sulla banda nuova. Se un messaggio è già in aria finisce il suo periodo, poi si cambia banda. Vale

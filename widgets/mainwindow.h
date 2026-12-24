@@ -193,6 +193,7 @@ namespace nbm {namespace station {struct Context;}}   // IC8TEM-Claude (10/12, v
 namespace nbm {namespace txlock {class Shared;}}      // IC8TEM-Claude (10/12, voce 212)
 namespace nbm {class Qo100View;}   // IC8TEM-Claude (9/12, QO-100)
 namespace nbm {class SatStrip;}    // IC8TEM-Claude (22/12, voce 659)
+namespace nbm {namespace ft4alert {class Watch;}}   // voce 748
 namespace nbm {struct Rs44;}       // IC8TEM-Claude (22/12, voce 660)
 namespace nbm {class MissedCqWindow;}   // IC8TEM-Claude (10/12, voce 183)
 namespace nbm {namespace dxped {enum class Choice;}}   // IC8TEM-Claude (16/12, voce 402)
@@ -2550,6 +2551,20 @@ private:
   int nbmCompactLowSnap (int room, int minH) const;
   int nbmG19CommandsMin (int full) const;
   void nbmCompactLowCheck (QString const& file);   // prova senza schermo (ctest test_wsjtx_compact_low_*)
+  // IC8TEM-Claude (24/12, voce 748): DX che interessa in FT4 mentre si e' in FT8 (widgets/mainwindow_v748.cpp)
+  QString nbmDxCountry (QString const& call, double rfHz, QString const& mode, QString * band, bool * newDxcc, bool * newBand,
+                        bool * newMode) const;
+  bool nbmDxWanted (QString const& call, QString const& grid) const;
+  bool nbmDxExpedition (QString const& call, QString const& grid, QString const& band, QString const& mode) const;
+  void nbmDxTune (QString const& source, double rf, int audio, QString const& call, QString const& mode);
+  int nbmDxFlags (QString const& call, QString const& grid, double rfHz, QString const& mode, QString * band, QString * country) const;
+  void nbmFt4Setup ();
+  bool nbmFt4Place () const;
+  void nbmFt4FromWide (QString utc, double dialHz, int audioHz, int db, QString message, QString mode);
+  void nbmFt4FromCluster (nbm::ClusterSpot const& spot);
+  void nbmFt4Refresh ();
+  void nbmFt4Click ();
+  void nbmFt4Check (QString const& file);         // prova senza schermo (ctest test_wsjtx_ft4_alert)
   void nbmV655Check (QString const& file);         // voci 655-658, prova senza schermo (ctest test_wsjtx_tx1_*)
   void nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const& borrow);   // voce 405, punto 5
   void nbmApplyInstanceLook (bool on);
@@ -3862,6 +3877,8 @@ private:
   bool nbmAdifReserveFlush (QString const& why);
   void nbmAdifReserveTimer ();
   QTimer * m_nbmAdifReserveTimer {nullptr};
+  std::shared_ptr<nbm::ft4alert::Watch> m_nbmFt4;   // voce 748
+  QPointer<nbm::SatStrip> m_nbmFt4Strip;
   bool is77BitMode () const;
   void cease_auto_Tx_after_QSO ();
   Q_SLOT void ARRL_Digi_Display();

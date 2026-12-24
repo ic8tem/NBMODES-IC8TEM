@@ -22358,6 +22358,22 @@ Kallmerki, SNR í dB, fjarlægð eða land, mínútur síðan. ⧉ opnar allan l
         <source>DX</source>
         <translation>DX</translation>
     </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>DX á FT4 meðan á FT8 stendur</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>smella: fara þangað á FT4</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>Einn smellur skiptir um tíðni og ham í einu; Leyfa TX kviknar aldrei. Hægrismella: fela þessa stöð í 30 mínútur.</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>%1 á FT4: ljúktu fyrst yfirstandandi QSO</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36196,6 +36212,10 @@ Skrá › Stillingar › Tíðnir (smelltu hér til að opna það).</translatio
     <message>
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>Notar logg annars forrits fyrir áður unnið: skráin er aðeins lesin, ekkert afritað.</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>Á FT8 sýnir lína ofan við afkóðanir DX sem þig vantar og heyrðist á FT4 (DX cluster eða SDR). Einn smellur fer þangað.</translation>
     </message>
 </context>
 <context>

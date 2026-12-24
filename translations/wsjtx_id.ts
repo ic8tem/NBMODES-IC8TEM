@@ -22355,6 +22355,22 @@ Tanda panggil, SNR dalam dB, jarak atau negara, berapa menit lalu. ⧉ membuka d
         <source>DX</source>
         <translation>DX</translation>
     </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>DX di FT4 saat di FT8</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>klik: ke sana di FT4</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>Satu klik mengubah frekuensi dan mode sekaligus; Aktifkan Tx tidak pernah dinyalakan. Klik kanan: sembunyikan stasiun ini selama 30 menit.</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>%1 di FT4: selesaikan dulu QSO yang berjalan</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36190,6 +36206,10 @@ File › Pengaturan › Frekuensi (klik di sini untuk membukanya).</translation>
     <message>
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>Memakai log program lain untuk sudah-dikontak: file hanya dibaca, tidak ada yang disalin.</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>Di FT8, satu baris di atas dekode menampilkan DX yang Anda perlukan di FT4 (DX cluster atau SDR). Satu klik langsung ke sana.</translation>
     </message>
 </context>
 <context>

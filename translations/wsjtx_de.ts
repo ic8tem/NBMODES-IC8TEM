@@ -22923,6 +22923,22 @@ Solange die Datei fehlt, startet die Dekodierung nicht.</translation>
         <source>Light or full FT8 decoder…</source>
         <translation>Leichter oder voller FT8-Decoder…</translation>
     </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>DX in FT4 während FT8</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>Klick: in FT4 dorthin</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>Ein Klick wechselt Frequenz und Betriebsart zusammen; „Tx aktivieren“ wird nie eingeschaltet. Rechtsklick: diese Station 30 Minuten ausblenden.</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>%1 in FT4: zuerst das laufende QSO beenden</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39960,6 +39976,10 @@ Mein Suffix = %O   Sein Suffix = %H   Trennziffer + mein Suffix = %SO   Trennzif
     <message>
         <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
         <translation>Langsamer PC: mit dem leichten etwa ein Viertel der Arbeit und etwa 5 % weniger Dekodierungen.</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>In FT8 zeigt eine Zeile über den Dekodierungen ein gesuchtes DX, das in FT4 gehört wurde (DX-Cluster oder SDR). Ein Klick führt hin.</translation>
     </message>
 </context>
 <context>

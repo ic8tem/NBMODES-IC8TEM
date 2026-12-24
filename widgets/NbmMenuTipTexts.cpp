@@ -267,6 +267,7 @@ namespace nbm
         {"nbmActCluster", QT_TRANSLATE_NOOP ("NbmMenuTips", "DX spots in real time. Double click: the radio goes to the frequency."), nullptr, false, false},
         {"nbmActClusterSettings", QT_TRANSLATE_NOOP ("NbmMenuTips", "Cluster address, login and filters."), nullptr, false, false},
         {"nbmActTelnet", QT_TRANSLATE_NOOP ("NbmMenuTips", "The cluster as plain text, where you can type commands."), nullptr, false, false},
+        {"nbmActFt4Alert", QT_TRANSLATE_NOOP ("NbmMenuTips", "While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there."), nullptr, false, false},
         {"nbmActKst", QT_TRANSLATE_NOOP ("NbmMenuTips", "ON4KST chat to arrange contacts on VHF, UHF, microwaves, 6 m and low bands."), nullptr, false, false},
         {"nbmActKstSettings", QT_TRANSLATE_NOOP ("NbmMenuTips", "Callsign, password and room of the KST chat."), nullptr, false, false},
         {"nbmMenuWindows", QT_TRANSLATE_NOOP ("NbmMenuTips", "Separate windows with lists and graphs."), nullptr, false, false},

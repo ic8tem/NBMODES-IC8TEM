@@ -22865,6 +22865,22 @@ Fins que no torni el fitxer, la descodificació no arrenca.</translation>
         <source>Light or full FT8 decoder…</source>
         <translation>Descodificador FT8 lleuger o complet…</translation>
     </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>DX en FT4 mentre s&apos;és en FT8</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>clic: anar-hi en FT4</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>Un clic canvia alhora la freqüència i el mode; Activa TX no s&apos;encén mai. Clic dret: amaga aquesta estació durant 30 minuts.</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>%1 en FT4: primer acaba el QSO en curs</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39935,6 +39951,10 @@ El meu sufix = %O   El seu sufix = %H   Numeral separador + el meu sufix = %SO  
     <message>
         <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
         <translation>PC lent: amb el lleuger, aproximadament un quart de la feina i un 5 % menys de descodificacions.</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>En FT8, una línia sobre les descodificacions mostra un DX que et cal sentit en FT4 (DX cluster o SDR). Un clic hi va.</translation>
     </message>
 </context>
 <context>

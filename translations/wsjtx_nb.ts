@@ -22358,6 +22358,22 @@ Kallesignal, SNR i dB, avstand eller land, minutter siden. ⧉ åpner hele liste
         <source>DX</source>
         <translation>DX</translation>
     </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>DX i FT4 mens du er i FT8</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>klikk: gå dit i FT4</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>Ett klikk bytter frekvens og modus samtidig; Aktiver Tx slås aldri på. Høyreklikk: skjul denne stasjonen i 30 minutter.</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>%1 i FT4: fullfør pågående QSO først</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36196,6 +36212,10 @@ Fil › Innstillinger › Frekvenser (klikk her for å åpne det).</translation>
     <message>
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>Bruker loggen til et annet program for kontaktet-før: filen leses bare, ingenting kopieres.</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>I FT8 viser en linje over dekodingene et ønsket DX hørt i FT4 (DX cluster eller SDR). Ett klikk går dit.</translation>
     </message>
 </context>
 <context>

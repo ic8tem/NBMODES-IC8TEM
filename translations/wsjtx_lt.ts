@@ -22361,6 +22361,22 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>DX</source>
         <translation>DX</translation>
     </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>DX FT4, kai dirbama FT8</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>spustelėkite: eiti ten FT4</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>Vienas spustelėjimas kartu pakeičia dažnį ir režimą; „Įjungti Tx“ niekada neįsijungia. Dešinysis: slėpti šią stotį 30 minučių.</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>%1 FT4: pirmiausia užbaikite vykstantį QSO</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36202,6 +36218,10 @@ Failas › Nustatymai › Dažniai (spustelėkite čia, kad atidarytumėte).</tr
     <message>
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>Žymėjimui „jau dirbta“ naudoja kitos programos žurnalą: failas tik skaitomas, niekas nekopijuojama.</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>FT8 režimu eilutė virš dekodavimų rodo reikalingą DX, girdėtą FT4 (DX cluster arba SDR). Vienas spustelėjimas ten nuveda.</translation>
     </message>
 </context>
 <context>

@@ -22358,6 +22358,22 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>DX</source>
         <translation>DX</translation>
     </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>DX ב-FT4 בזמן FT8</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>לחיצה: מעבר אליו ב-FT4</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>לחיצה אחת מחליפה יחד תדר ואופן; „אפשר Tx” לעולם לא נדלק. לחיצה ימנית: הסתרת התחנה ל-‎30 דקות.</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>%1 ב-FT4: סיים קודם את ה-QSO הנוכחי</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36196,6 +36212,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>משתמש ביומן של תוכנה אחרת עבור «נעבד בעבר»: הקובץ נקרא בלבד, שום דבר לא מועתק.</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>ב-FT8, שורה מעל הפענוחים מציגה DX שחסר לך ונשמע ב-FT4 (DX cluster או SDR). לחיצה אחת מעבירה אליו.</translation>
     </message>
 </context>
 <context>

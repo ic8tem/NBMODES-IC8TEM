@@ -22682,6 +22682,22 @@ Amíg a fájl nincs meg, a dekódolás nem indul el.</translation>
         <source>Light or full FT8 decoder…</source>
         <translation>Könnyű vagy teljes FT8-dekóder…</translation>
     </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>DX FT4-ben FT8 közben</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>kattintás: odamegy FT4-ben</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>Egy kattintás együtt váltja a frekvenciát és az üzemmódot; a TX engedélyezése soha nem kapcsol be. Jobb kattintás: az állomás elrejtése 30 percre.</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>%1 FT4-ben: előbb fejezze be a folyó QSO-t</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39651,6 +39667,10 @@ Saját szuffix = %O   Az ő szuffixe = %H   Elválasztó szám + saját szuffix 
     <message>
         <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
         <translation>Lassú PC: a könnyűvel a munka kb. negyede és kb. 5%-kal kevesebb dekódolás.</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>FT8-ban a dekódolások feletti sor mutatja az FT4-ben hallott, hiányzó DX-et (DX cluster vagy SDR). Egy kattintás odavisz.</translation>
     </message>
 </context>
 <context>

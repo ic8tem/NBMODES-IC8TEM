@@ -24196,6 +24196,22 @@ Nominativo, SNR in dB, distanza o paese, minuti fa. ⧉ apre l&apos;elenco compl
         <source>Light or full FT8 decoder…</source>
         <translation>Decoder FT8 leggero o pieno…</translation>
     </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>DX in FT4 mentre si è in FT8</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>clic: vai lì in FT4</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>Un clic cambia insieme frequenza e modo; Abilita TX non si accende mai. Tasto destro: nasconde questa stazione per 30 minuti.</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>%1 in FT4: prima finisci il QSO in corso</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -42268,6 +42284,10 @@ Mio suffisso = %O   Suo suffisso = %H   Cifra + mio suffisso = %SO   Cifra + suo
     <message>
         <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
         <translation>PC lento: con quello leggero circa un quarto del lavoro e circa il 5% di decodifiche in meno.</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>In FT8 una riga sopra le decodifiche mostra un DX che ti interessa sentito in FT4 (DX cluster o SDR). Un clic e ci vai.</translation>
     </message>
 </context>
 <context>

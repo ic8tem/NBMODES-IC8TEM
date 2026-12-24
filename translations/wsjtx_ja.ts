@@ -23524,6 +23524,22 @@ NBMODESを再インストールしてください: パッケージをダウン�
         <source>Light or full FT8 decoder…</source>
         <translation>軽量またはフルの FT8 デコーダー…</translation>
     </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>FT8 運用中の FT4 の DX</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>クリック: FT4 でそこへ移動</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>1 クリックで周波数とモードを同時に変更します。送信許可は決してオンになりません。右クリック: この局を 30 分間隠します。</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>%1 は FT4: 先に進行中の QSO を終えてください</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -40650,6 +40666,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
         <translation>遅い PC 向け: 軽量では処理量が約 4 分の 1、デコードは約 5% 減ります。</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>FT8 中、デコードの上の行に FT4 で聞こえた必要な DX を表示します (DX cluster または SDR)。1 クリックで移動します。</translation>
     </message>
 </context>
 <context>

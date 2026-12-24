@@ -22358,6 +22358,22 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>DX</source>
         <translation>DX</translation>
     </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>FT8 में रहते हुए FT4 का DX</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>क्लिक: FT4 में वहाँ जाएँ</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>एक क्लिक से फ़्रीक्वेंसी और मोड साथ बदलते हैं; Enable Tx कभी चालू नहीं होता। राइट क्लिक: इस स्टेशन को 30 मिनट छिपाएँ।</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>%1 FT4 में: पहले चालू QSO पूरा करें</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36196,6 +36212,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>worked before के लिए दूसरे प्रोग्राम का लॉग उपयोग करता है: फ़ाइल केवल पढ़ी जाती है, कुछ कॉपी नहीं होता।</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>FT8 में, डिकोड के ऊपर एक पंक्ति FT4 में सुना गया ज़रूरी DX दिखाती है (DX cluster या SDR)। एक क्लिक से वहाँ जाएँ।</translation>
     </message>
 </context>
 <context>
