@@ -148,6 +148,18 @@ class TestNbmFt4Alert final : public QObject
     {auto q = p; q.on = false; QVERIFY (!canShow (q));}
   }
 
+  // voce 765: spot preso dal cluster, dal POTA o dal Telnet
+  Q_SLOT void takeSpot ()
+  {
+    QCOMPARE (take ("FT4", "FT8"), Take::ChangeMode);
+    QCOMPARE (take ("FT8", "FT4"), Take::ChangeMode);
+    for (char const * m : {"FT8", "FT4", "Q65", "MSK144"}) QCOMPARE (take (m, m), Take::SameMode);
+    QCOMPARE (take ("FSK441", "MSK144"), Take::SameMode);
+    // con gli altri modi solo la frequenza, mai la TX
+    for (char const * m : {"Q65", "MSK144", "CW/SSB", "WSPR", ""}) QCOMPARE (take (m, "FT8"), Take::FrequencyOnly);
+    for (char const * m : {"Q65", "MSK144", "JTTY"}) QCOMPARE (take ("FT4", m), Take::FrequencyOnly);
+  }
+
   // a meta' QSO il clic non cambia niente
   Q_SLOT void clickRules ()
   {

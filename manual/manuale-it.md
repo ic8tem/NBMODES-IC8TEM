@@ -5051,6 +5051,9 @@ riparte da capo.
   righe POTA hanno lo sfondo verde.
 - **Clic** su uno spot = QSY e DX call; **doppio clic** = QSY e chiamata. Con uno spot in CW o SSB il doppio clic fa solo
   QSY e nominativo, mai la TX automatica.
+- Se lo spot dice **FT4** e sei in FT8 (o il contrario), anche con un solo clic cambiano insieme frequenza e modo, e la
+  trasmissione resta spenta: per chiamare scegli Tx1 e accendi Abilita TX. Con uno spot di un altro modo ancora (per esempio Q65)
+  cambia solo la frequenza e la trasmissione non parte. In Fox/Hound la radio non si muove.
 - Pulsanti **Spot manuale…**, **Comando cluster…**, **Impostazioni**, **Collega/Scollega** e (dalla 1.11.0)
   **Telnet / comandi…**.
 
@@ -5061,7 +5064,7 @@ così come arriva, sulla stessa connessione della tabella: utile per dare comand
 
 - Casella **Comando:** con la storia dei comandi dati, pulsante **Invia**.
 - **Ferma scorrimento**, **Copia**, **Pulisci**, **Connetti**/**Scollega**; restano le ultime 1000 righe.
-- Doppio clic su una riga «DX de»: QSY e nominativo, mai la trasmissione.
+- Doppio clic su una riga «DX de»: QSY e nominativo, mai la trasmissione. Fra FT8 e FT4 cambia anche il modo.
 - La password non compare mai. La password salvata parte solo quando il server la chiede davvero; una riga segreta
   scritta senza collegamento non parte e lo dice («(non inviata: non collegato)»).
 

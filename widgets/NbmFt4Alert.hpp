@@ -54,6 +54,17 @@ namespace nbm
       if (audio < 200) audio = 0;   // sotto i 200 Hz la nota non e' buona: resta quella di prima
     }
 
+    // IC8TEM-Claude (24/12, voce 765): uno spot preso dall'operatore (tabella del cluster, POTA, Telnet). Fra FT8 e FT4 si
+    // cambia anche il modo; con un altro modo si va solo sulla frequenza e la TX non si accende: partirebbe nel modo sbagliato
+    enum class Take {SameMode, ChangeMode, FrequencyOnly};
+    inline Take take (QString const& spotMode, QString const& mode)
+    {
+      // FSK441 e' una pillola di MSK144: il modo del programma resta MSK144
+      if (spotMode == mode || (spotMode == QLatin1String ("FSK441") && mode == QLatin1String ("MSK144"))) return Take::SameMode;
+      auto const ft = [] (QString const& m) {return m == QLatin1String ("FT8") || m == QLatin1String ("FT4");};
+      return ft (spotMode) && ft (mode) ? Take::ChangeMode : Take::FrequencyOnly;
+    }
+
     // Quando la riga si puo' vedere: solo in FT8, mai in Fox/Hound (il modo non si cambia) ne' con la radio di un altro
     // NBMODES o la riga di un satellite
     struct Place {QString mode; bool foxHound {false}, listenOnly {false}, satellite {false}, on {true};};
