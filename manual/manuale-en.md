@@ -1979,7 +1979,46 @@ there, then that text comes back:
 - **A click on the notice** opens **Last notices**: the last 20, with the UTC time. The same list is in **☰ › Help › Last notices**.
 - No sound. The red boxes at the top («No receive audio» and the like) do not change.
 
+### More commands in the compact, 1024 and JTDX views
+
+Since 1.14.0 (item 741) there is no need to go back to the normal view for these:
+
+- **JTDX view**: **Ignore** next to **Stop**; vertical **RX volume** and **AGC** next to the TX volume; in MSK144 **F Tol**,
+  **T/R** and **Sh** to the right of azimuth and distance, and the RX periods under the buttons; **◀▶** (TX into the free gap)
+  next to ▲ ▼. At the bottom, a click on the **mode name** opens the list of modes and a click on **WD** changes the minutes of
+  the watchdog. A right click on **AutoTX** chooses who gets the answer after your CQ.
+- **Compact and 1024 views**, in the **Commands** box: **◀▶**, **Sh** (MSK144), **Lookup** and **Add**; in the 1024 view the RX
+  volume too.
+- In every view a **right click on the Hunt button** opens its options.
+
 ## Normal view arrangement and small screens
+
+### More decodes on small screens (item 740, from 1.14)
+
+With the small screen setting (automatic below 1600×900, so 1024×768 and 1366×768 too, or chosen by you) the controls take less
+room and the decodes more. Nothing changes on large screens.
+
+- **Normal view**: the Mode and Band rows are replaced by the two lists in the blue bar, and the strip at the bottom goes away.
+  The NTP clock moves to the blue bar; if the window is narrower than 1100 pixels, clock and profile are next to the title of
+  Rx Frequency. **⚑ Report a problem** stays in the **Help** menu.
+- **MSHV view**: the spectrum is lower and Band Activity a little wider.
+- **Compact view**: Rx Frequency is wider and taller; the box with Multi Answer and «Who hears me» opens when Multi Answer is on.
+
+| Lines of Band Activity / Rx Frequency | 1024×768, before | after | 1366×768, before | after |
+|---|---|---|---|---|
+| Normal view | 10 / 10 | 37 / 6 | 30 / 6 | 37 / 11 |
+| MSHV view | 26 / 5 | 28 / 7 | 24 / 6 | 28 / 9 |
+| Compact view | 37 / 7 | 37 / 10 | 37 / 7 | 37 / 10 |
+
+The numbers change a little with the font and the language. The 1024 and JTDX views stay as they were.
+
+**Your choices stay**: dividers you moved, Mode and Band rows shown by hand and open boxes do not change, not even when updating.
+The height of the spectrum in the MSHV view is always set by the program. To go back to the previous arrangement untick
+**☰ › View › More decodes on the small screen**: it applies at once.
+
+**Closer lines.** **☰ › View › Closer lines** removes space between one decode and the next: about 20% more lines, in every view and
+on every screen, with the same font. It is off by default, because the lines touch each other more; it applies at once, to the
+lines already written too.
 
 **View › Main window arrangement** offers three choices for the normal view:
 
@@ -3394,6 +3433,18 @@ Example: you are **IK0NHT** (JN61) and on 20 m FT8 you hear `CQ K1ABC FN42`.
 
 **Send 73 after RR73** (*Accessories › FT8/FT4*, on by default). When it is on, a 73 goes out after the DX's RR73, as usual. When it is off (as in MSHV) the QSO is logged at the RR73 and transmission stops without the 73. It applies to FT8, FT4, FT2 and Q65, not to the special activities and not with Multi Answer.
 
+## Who answers your CQ: automatic or by hand
+
+**Auto Seq** carries on a QSO that has already started; who gets the answer to your CQ is decided by the **«CQ:»** list, in every mode, Q65 included. With **«CQ: None»** (the default) you choose with a double click. With **«CQ: First»**, or one of the other choices, NBMODES answers by itself. Since 1.14.0, if somebody calls you while you are calling CQ with «CQ: None», the status line tells you.
+
+## Q65: the boxes are cleared after the QSO
+
+Since 1.14.0, in Q65, when the QSO is **in the log** and closed, callsign, locator and messages Tx1-Tx5 are cleared by themselves: at once if you receive 73, otherwise after one receive period with no further requests. If the station repeats **R+report** it has not received your final message: everything stays and you can repeat it. While the Log QSO window is still open, your OK is awaited. To turn it off: **☰ › Automation › Clear the DX call and Tx1-Tx5 after the QSO (Q65)**.
+
+## Q65: staying in CQ after a QSO
+
+After a QSO Enable Tx goes off. With **☰ › Automation › After a QSO go back to CQ by itself (Q65)** (since 1.14.0, off by default), if you were calling CQ it comes back on with CQ: at once if you receive 73, otherwise after one receive period. **It transmits by itself: stay at the radio.** Halt Tx, the watchdog, a fault or a change of frequency stop it. If the DX repeats R+report it does not start again: you decide.
+
 ## Removing the DX: «Clear DX»
 
 **Clear DX** is the **«×»** inside the DX callsign box, on the right, the same in every view (since 1.14.0; in 1.13.0 it was a button above the locator). In the JTDX view it is among the commands too. It empties **callsign**, **locator**, **reports** and the messages **Tx1-Tx5** and goes back to the CQ (Tx6; in Hound to Tx1). It never starts a transmission. A Tx5 you chose to keep stays, unless it names the station you removed. The **F4** key and a **right-click on DX Call** do the same.
@@ -4490,6 +4541,10 @@ answer.
 - **Command:** box with the history of the commands given, **Send** button.
 - **Stop scrolling**, **Copy**, **Clear**, **Connect**/**Disconnect**; the last 1000 lines are kept.
 - Double click on a «DX de» line: QSY and callsign, never transmission.
+- Since 1.14.0 a spot changes **mode and frequency together** between FT8 and FT4, in the table, in the POTA lines and here. If
+  the mode changes, transmission stays off: to call, choose Tx1 and turn on Enable Tx. In FT8 and FT4 the radio goes to the
+  working frequency and the RX tone to the DX: for a spot at 14,075.3 kHz, dial 14,074 and tone 1300. The TX tone does not change.
+  With a double click Enable Tx comes on only when the radio has confirmed the frequency; Halt Tx or another click cancel the call.
 - The password never appears. The saved password is sent only when the server really asks for it; a secret line typed
   without a connection is not sent, and it says so («(not sent: not connected)»).
 
