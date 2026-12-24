@@ -2967,6 +2967,14 @@ TCI-client1 e TCI-client2 ricordano ciascuna il proprio indirizzo.</translation>
         <translation>FT8/FT4: se chiami il DX sulla sua frequenza e lui risponde a un&apos;altra stazione, la TX non si ferma (di serie). Non spuntata: la TX si ferma, come in WSJT-X e JTDX, per non coprire quel QSO. Fox/Hound, contest, Caccia e Multi Answer tengono lo stop.</translation>
     </message>
     <message>
+        <source>FT4: reply at once to late decodes too</source>
+        <translation>FT4: rispondi subito anche alle decodifiche tardive</translation>
+    </message>
+    <message>
+        <source>When an FT4 decode arrives after your Tx period has already started. Not ticked (default): Tx starts up to 1.8 s into the period, later it waits for your next Tx period, 15 s later. Ticked: Tx starts up to about 2.3 s into the period (a little less with a longer Tx delay). The start of the message is missing: a DX who hears you well can still decode it, a weak one may not. An RR73 or 73 sent this way is repeated whole in the next Tx period.</source>
+        <translation>Quando una decodifica FT4 arriva a periodo di TX già iniziato. Non spuntata (di serie): la TX parte entro 1,8 s dall&apos;inizio del periodo, oltre aspetta il tuo prossimo periodo di TX, 15 s dopo. Spuntata: la TX parte entro circa 2,3 s (un po&apos; meno con un ritardo TX più lungo). L&apos;inizio del messaggio manca: un DX che ti sente bene lo decodifica ancora, uno debole può perderlo. Un RR73 o 73 partito così si ripete intero al periodo di TX dopo.</translation>
+    </message>
+    <message>
         <source>Pause while the DX works another station</source>
         <translation>Pausa mentre il DX lavora un&apos;altra stazione</translation>
     </message>

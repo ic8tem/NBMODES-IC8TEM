@@ -1900,6 +1900,7 @@ private:
   nbm::txswitch::PendingLog m_nbmTxSwitchPending;   // RR73/73 cambiato in aria: si registra a fine periodo di TX
   bool m_nbmTxSwitchSignoffCut {false};   // voce 555: RR73/73 messo in aria troppo tardi: il primo che conta e' quello intero dopo
   qint64 m_nbmTxClickPeriod {-1};         // voce 555: periodo (FT8) in cui l'operatore ha cliccato: la TX parte anche oltre 4,5 s
+  bool m_nbmTxStartedCut {false};         // voce 747: TX FT4 partita oltre 1,8 s con la casella: un RR73/73 non chiude il QSO
   bool m_nbmTxStartedLate {false};        // voce 555: questa TX e' partita dal clic oltre il limite: non conta come trasmessa
   void nbmTxNoteClick (char const * what);
   // IC8TEM-Claude (22/12, voce 521): TX rimandata da un doppio clic tardivo, «TX in N s» su Abilita TX (mainwindow_txswitch.cpp)

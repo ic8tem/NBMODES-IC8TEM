@@ -10912,8 +10912,9 @@ void MainWindow::rx_frequency_activity_cleared ()
 // (105 simboli da 48 ms, inizio a 0,3 s): a 1,8 s mancano 4 Costas e ~27 di dati (54 bit). Prima 2,5 s e 1,25 s.
 double MainWindow::nbmTxLateLimitS () const
 {
-  double const decodable = m_mode == "FT4" ? 1.8 : 4.5;
-  return std::min (decodable, (m_TRperiod > 0 ? m_TRperiod : 15.0) / 2.0);
+  // voce 747: in FT4 decide l'operatore (NBM/Ft4ReplyLate, spenta di serie = 1,8 s)
+  bool const ft4Late = m_mode == "FT4" && m_settings->value ("NBM/Ft4ReplyLate", false).toBool ();
+  return nbm::txswitch::lateStartLimitS (m_mode, m_TRperiod, ft4Late, m_config.txDelay ());
 }
 
 bool MainWindow::nbmTxTooLate (double fTR) const
@@ -11225,6 +11226,11 @@ void MainWindow::guiUpdate()
       g_iptt = 1;
       nbmTxDeferEnd ("TX partita");   // voce 521
       m_nbmTxStartedLate = nbmLateClick;   // voce 555
+      m_nbmTxStartedCut = !m_tune && SpecOp::FOX != m_specOp   // voce 747 (senza limite, come nbmTxTooLate)
+        && nbm::txswitch::startedCut (m_mode, fTR * m_TRperiod, m_TRperiod);
+      if (m_nbmTxStartedCut)
+        LOG_INFO ("TX FT4 PARTITA TARDI (casella accesa): " << QString::number (fTR * m_TRperiod, 'f', 1).toStdString ()
+                  << " s dall'inizio del periodo; un RR73/73 si ripete intero al prossimo periodo di TX");
       m_nbmTxClickPeriod = -1;
       if (nbmLateClick)
         {
@@ -11630,7 +11636,7 @@ void MainWindow::guiUpdate()
       }
     else if (nbmInAirBefore) nbmTxSwitchCancelHeld ();   // entra l'onda della MA: l'RR73 in attesa non e' finito
     bool const nbmSignoffCut = (m_mode == "FT8" || m_mode == "FT4")
-      && nbm::txswitch::signoffCutNow (is_73, nbmInAirBefore, nbmSwitch, m_nbmTxStartedLate, m_nbmTxSwitchSignoffCut);
+      && nbm::txswitch::signoffCutNow (is_73, nbmInAirBefore, nbmSwitch, m_nbmTxStartedLate || m_nbmTxStartedCut, m_nbmTxSwitchSignoffCut);
     if (nbmSignoffCut) is_73 = false;
     m_sentFirst73 = is_73
       && (m_nbmTxSwitchSignoffCut || !message_is_73 (m_lastMessageType, m_lastMessageSent.split (' ', SkipEmptyParts)));

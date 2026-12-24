@@ -287,6 +287,32 @@ private Q_SLOTS:
     QCOMPARE (startDecision ("FT4", 2.5, lim4, true, sw), Start::Wait);
   }
 
+  // Voce 747: in FT4 la casella sposta il limite della partenza a TX ferma; di serie, e in FT8, non cambia niente
+  void ft4LateReplyIsTheOperatorsChoice ()
+  {
+    QCOMPARE (lateStartLimitS ("FT4", 7.5, false, 0.2), 1.8);
+    QCOMPARE (lateStartLimitS ("FT8", 15., false, 0.2), 4.5);
+    QCOMPARE (lateStartLimitS ("FT8", 15., true, 0.2), 4.5);
+    double const late = lateStartLimitS ("FT4", 7.5, true, 0.2);
+    QVERIFY (late > 1.8);
+    QVERIFY (late + 0.1 + 0.2 <= kFt4LateAudioS + 1e-9);   // l'audio esce entro il punto misurato
+    QCOMPARE (startDecision ("FT4", 2.0, 1.8, false, 0.7), Start::Wait);
+    QCOMPARE (startDecision ("FT4", 2.0, late, false, 0.7), Start::Normal);
+    QCOMPARE (startDecision ("FT4", late + 0.05, late, false, 0.7), Start::Wait);
+    QCOMPARE (startDecision ("FT4", late + 0.05, late, true, 0.7), Start::Wait);
+    // ritardo TX lungo: si accorcia, ma mai sotto il limite di sempre; valori assurdi non lo allungano
+    QVERIFY (lateStartLimitS ("FT4", 7.5, true, 0.3) < late);
+    QCOMPARE (lateStartLimitS ("FT4", 7.5, true, 1.5), 1.8);
+    QVERIFY (lateStartLimitS ("FT4", 7.5, true, -1.) <= kFt4LateAudioS);
+    QCOMPARE (lateStartLimitS ("FT4", 0., false, 0.2), 1.8);   // periodo non ancora noto
+    QCOMPARE (lateStartLimitS ("FT4", 3., true, 0.2), 1.5);
+    // oltre 1,8 s un RR73/73 non chiude il QSO; entro, o in FT8, come prima
+    QVERIFY (!startedCut ("FT4", 1.8, 7.5));
+    QVERIFY (startedCut ("FT4", 2.0, 7.5));
+    QVERIFY (!startedCut ("FT8", 6.0, 15.));
+    QVERIFY (signoffCutNow (true, false, Kind::Same, startedCut ("FT4", 2.0, 7.5), false));
+  }
+
   // Voce 555: un RR73/73 partito o cambiato troppo tardi non chiude il QSO, nemmeno se dopo cambia solo la frequenza
   void lateStartedSignoffDoesNotCount ()
   {

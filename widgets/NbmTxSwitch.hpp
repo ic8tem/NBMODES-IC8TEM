@@ -213,6 +213,27 @@ namespace nbm
       return qBound (0.1, 0.1 + bufferS, 1.0);
     }
 
+    // Voce 747 (IC8TEM: «Decide l'operatore»): fino a che secondo una TX ferma puo' ancora partire nel suo periodo. In FT4 di
+    // serie 1,8 s come prima; con la casella «FT4: rispondi subito anche alle decodifiche tardive» fino a dove chi ascolta
+    // decodifica ancora il messaggio senza l'inizio (misure in docs/STUDIO-745-747.md). kFt4LateAudioS e' quando esce l'audio:
+    // si toglie il giro di guiUpdate e il ritardo TX. Il buffer audio sposta il segnale (DT), non ne taglia altro
+    double constexpr kFt4LateAudioS = 2.6;
+
+    inline double lateStartLimitS (QString const& mode, double periodS, bool ft4ReplyLate, double txDelayS)
+    {
+      double limit = mode == QLatin1String ("FT4") ? 1.8 : 4.5;
+      if (ft4ReplyLate && mode == QLatin1String ("FT4"))
+        limit = std::max (limit, kFt4LateAudioS - 0.1 - std::max (0.0, txDelayS));   // mai meno di prima
+      return std::min (limit, (periodS > 0. ? periodS : 15.) / 2.);
+    }
+
+    // Partita oltre il limite di serie grazie alla casella: un DX debole puo' non decodificarla. Il messaggio conta come
+    // trasmesso, ma un RR73/73 no (signoffCutNow): al periodo dopo riparte intero e solo allora chiude il QSO
+    inline bool startedCut (QString const& mode, double t, double periodS)
+    {
+      return mode == QLatin1String ("FT4") && t > lateStartLimitS (mode, periodS, false, 0.);
+    }
+
     // Voce 555 (seguito), IC8TEM 22/12: partenza a TX FERMA dal clic dell'operatore in FT8, limite dei 4,5 s «Toglierlo del
     // tutto» (sostituisce per il clic la decisione del 6/12). Le partenze automatiche (sequenza, Multi Answer, W2, Caccia)
     // e FT4 restano col loro limite (limitS = nbmTxLateLimitS).

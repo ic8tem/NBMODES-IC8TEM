@@ -211,7 +211,7 @@ nbm::txswitch::Kind MainWindow::nbmTxSwitchInAir (QString const& previous, int c
   double const t = nbmTxSwitchNowS ();
   auto d = nbm::txswitch::decide (m_mode, oldTones, newTones, t, nbm::txswitch::Who::Operator);
   if (d.kind == nbm::txswitch::Kind::Same) return d.kind;
-  if (m_nbmTxStartedLate) d.kind = nbm::txswitch::Kind::Late;   // TX partita tardi dal clic: l'inizio manca comunque
+  if (m_nbmTxStartedLate || m_nbmTxStartedCut) d.kind = nbm::txswitch::Kind::Late;   // TX partita tardi (clic, casella FT4): l'inizio manca comunque
   if (!m_nbmTxSwitchInAir)   // i cambi della fase tardiva hanno gia' la loro riga (nbmTxSwitchLate)
     LOG_INFO ("CAMBIO TX IN CORSA: «" << old.toStdString () << "» -> «" << next.toStdString () << "» a "
               << QString::number (t, 'f', 2).toStdString () << " s (buffer audio compreso), primo simbolo diverso " << d.diff
