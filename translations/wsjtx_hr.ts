@@ -22491,6 +22491,22 @@ Dok se datoteka ne vrati, dekodiranje se ne pokreće.</translation>
         <source>Light or full FT8 decoder…</source>
         <translation>Lagani ili puni FT8 dekoder…</translation>
     </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>DX u FT4 dok ste u FT8</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>klik: idi tamo u FT4</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>Jedan klik mijenja frekvenciju i mod zajedno; Omogući TX se nikad ne uključuje. Desni klik: sakrij ovu postaju 30 minuta.</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>%1 u FT4: prvo završite QSO u tijeku</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39514,6 +39530,10 @@ Moj sufiks = %O   Njegov sufiks = %H   Razdjelni broj + moj sufiks = %SO   Razdj
     <message>
         <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
         <translation>Sporo računalo: s laganim oko četvrtine posla i oko 5 % manje dekodiranja.</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>U FT8 redak iznad dekodiranja pokazuje DX koji trebate, a čuje se u FT4 (DX cluster ili SDR). Jedan klik vodi tamo.</translation>
     </message>
 </context>
 <context>

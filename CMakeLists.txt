@@ -1519,6 +1519,16 @@ if (WSJT_ENABLE_TESTS)
       set_property (TEST test_wsjtx_${_nbm_ce3sx_name} APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
     endif ()
   endforeach ()
+  # IC8TEM-Claude (24/12, voce 748): DX in FT4 mentre si e' in FT8: la riga in ogni vista, un clic cambia modo e frequenza, mai la TX
+  add_test (NAME test_wsjtx_ft4_alert COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-FT4)
+  set_tests_properties (test_wsjtx_ft4_alert PROPERTIES
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=1;NBM_FT4_CHECK=${CMAKE_BINARY_DIR}/ft4-avviso.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_ft4_alert"
+    LABELS "gui;integration"
+    PROCESSORS 1
+    TIMEOUT 300)
+  if (WIN32)
+    set_property (TEST test_wsjtx_ft4_alert APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+  endif ()
   # IC8TEM-Claude (22/12, voce 554, IW1ACL): spazio nella vista normale con le misure di Linux (Breeze) e del Mac, simulate
   # con NBM_UI_LIKE, e con quelle di Windows: niente riga delle bande vuota, campi schiacciati, comandi tagliati, barre di
   # scorrimento o vuoti nella scheda, e un minimo di righe in Frequenza RX

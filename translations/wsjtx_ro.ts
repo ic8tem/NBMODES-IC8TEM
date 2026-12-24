@@ -22361,6 +22361,22 @@ Indicativ, SNR în dB, distanță sau țară, acum câte minute. ⧉ deschide li
         <source>DX</source>
         <translation>DX</translation>
     </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>DX în FT4 în timp ce ești în FT8</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>clic: mergi acolo în FT4</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>Un clic schimbă împreună frecvența și modul; Activează Tx nu se pornește niciodată. Clic dreapta: ascunde această stație 30 de minute.</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>%1 în FT4: termină întâi QSO-ul în curs</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36202,6 +36218,10 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
     <message>
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>Folosește jurnalul altui program pentru lucrat-înainte: fișierul este doar citit, nu se copiază nimic.</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>În FT8, un rând deasupra decodărilor arată un DX dorit auzit în FT4 (DX cluster sau SDR). Un clic te duce acolo.</translation>
     </message>
 </context>
 <context>

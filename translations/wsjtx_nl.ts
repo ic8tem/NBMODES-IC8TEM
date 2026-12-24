@@ -22358,6 +22358,22 @@ Call, SNR in dB, afstand of land, minuten geleden. ⧉ opent de volledige lijst.
         <source>DX</source>
         <translation>DX</translation>
     </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>DX in FT4 tijdens FT8</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>klik: erheen in FT4</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>Eén klik wijzigt frequentie en mode tegelijk; TX inschakelen gaat nooit aan. Rechtsklik: dit station 30 minuten verbergen.</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>%1 in FT4: maak eerst het lopende QSO af</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36196,6 +36212,10 @@ Bestand › Instellingen › Frequenties (klik hier om het te openen).</translat
     <message>
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>Gebruikt het log van een ander programma voor al gewerkt: het bestand wordt alleen gelezen, er wordt niets gekopieerd.</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>In FT8 toont een regel boven de decodes een gezocht DX dat in FT4 is gehoord (DX cluster of SDR). Eén klik gaat erheen.</translation>
     </message>
 </context>
 <context>

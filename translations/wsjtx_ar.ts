@@ -22370,6 +22370,22 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
         <source>DX</source>
         <translation>DX</translation>
     </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>DX في FT4 أثناء العمل على FT8</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>نقرة: انتقل إليه في FT4</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>نقرة واحدة تغيّر التردد والنمط معًا؛ لا يُشغَّل «تفعيل TX» أبدًا. نقرة يمنى: إخفاء هذه المحطة ‎30 دقيقة.</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>‏%1 في FT4: أنهِ QSO الجاري أولًا</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -36220,6 +36236,10 @@ File › Settings › Frequencies (click here to open it).</source>
     <message>
         <source>Uses the log of another program for worked before: the file is only read, nothing is copied.</source>
         <translation>يستخدم سجل برنامج آخر لـ «سبق العمل معها»: يُقرأ الملف فقط ولا يُنسخ شيء.</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>أثناء FT8 يعرض سطر فوق فكّ التشفير DX تحتاجه سُمع في FT4 (DX cluster أو SDR). نقرة واحدة تنقلك إليه.</translation>
     </message>
 </context>
 <context>

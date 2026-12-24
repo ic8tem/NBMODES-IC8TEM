@@ -22363,6 +22363,22 @@ Kamēr faila nav, dekodēšana nesākas.</translation>
         <source>Light or full FT8 decoder…</source>
         <translation>Vieglais vai pilnais FT8 dekoderis…</translation>
     </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>DX FT4, strādājot FT8</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>klikšķis: doties turp FT4</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>Viens klikšķis reizē maina frekvenci un režīmu; „Iespējot Tx” nekad neieslēdzas. Labais klikšķis: paslēpt šo staciju uz 30 minūtēm.</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>%1 FT4: vispirms pabeidziet notiekošo QSO</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39211,6 +39227,10 @@ Mans sufikss = %O   Viņa sufikss = %H   Atdalošais cipars + mans sufikss = %SO
     <message>
         <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
         <translation>Lēns dators: ar vieglo apmēram ceturtdaļa darba un apmēram par 5 % mazāk dekodējumu.</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>FT8 režīmā rinda virs dekodējumiem rāda vajadzīgu DX, kas dzirdēts FT4 (DX cluster vai SDR). Viens klikšķis aizved turp.</translation>
     </message>
 </context>
 <context>

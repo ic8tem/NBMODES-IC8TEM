@@ -21960,6 +21960,22 @@ Klicni znak, SNR v dB, razdalja ali država, pred koliko minutami. ⧉ odpre cel
         <source>Light or full FT8 decoder…</source>
         <translation>Lahki ali polni dekoder FT8…</translation>
     </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>DX v FT4 med delom v FT8</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>klik: pojdi tja v FT4</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>En klik hkrati spremeni frekvenco in način; Omogoči TX se nikoli ne vklopi. Desni klik: skrij to postajo za 30 minut.</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>%1 v FT4: najprej končajte QSO v teku</translation>
+    </message>
 </context>
 <context>
     <name>NbmMsMacrosDialog</name>
@@ -39458,6 +39474,10 @@ Moja pripona = %O   Njegova pripona = %H   Ločilna števka + moja pripona = %SO
     <message>
         <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
         <translation>Počasen računalnik: z lahkim približno četrtina dela in približno 5 % manj dekodiranj.</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>V FT8 vrstica nad dekodiranji pokaže želeni DX, slišan v FT4 (DX cluster ali SDR). En klik vas pelje tja.</translation>
     </message>
 </context>
 <context>

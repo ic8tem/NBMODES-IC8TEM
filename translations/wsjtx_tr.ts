@@ -22482,6 +22482,22 @@ Dosya geri gelene kadar kod çözme başlamaz.</translation>
         <source>Light or full FT8 decoder…</source>
         <translation>Hafif veya tam FT8 çözücü…</translation>
     </message>
+    <message>
+        <source>DX in FT4 while in FT8</source>
+        <translation>FT8&apos;deyken FT4&apos;teki DX</translation>
+    </message>
+    <message>
+        <source>click: go there in FT4</source>
+        <translation>tık: FT4&apos;te oraya git</translation>
+    </message>
+    <message>
+        <source>One click changes frequency and mode together; Enable Tx is never turned on. Right click: hide this station for 30 minutes.</source>
+        <translation>Tek tık frekansı ve modu birlikte değiştirir; TX Etkinleştir hiçbir zaman açılmaz. Sağ tık: bu istasyonu 30 dakika gizle.</translation>
+    </message>
+    <message>
+        <source>%1 in FT4: finish the QSO in progress first</source>
+        <translation>%1 FT4&apos;te: önce süren QSO&apos;yu bitirin</translation>
+    </message>
 </context>
 <context>
     <name>MessageAveraging</name>
@@ -39484,6 +39500,10 @@ Sonekim = %O   Onun soneki = %H   Ayırıcı rakam + sonekim = %SO   Ayırıcı 
     <message>
         <source>Slow PC: about a quarter of the work and about 5% fewer decodes with the light one.</source>
         <translation>Yavaş PC: hafif olanla işin yaklaşık dörtte biri ve yaklaşık yüzde 5 daha az çözüm.</translation>
+    </message>
+    <message>
+        <source>While in FT8, a line above the decodes shows a DX you need heard in FT4 (DX cluster or SDR). One click goes there.</source>
+        <translation>FT8&apos;deyken çözümlerin üstündeki satır, FT4&apos;te duyulan gerekli DX&apos;i gösterir (DX cluster veya SDR). Tek tık oraya götürür.</translation>
     </message>
 </context>
 <context>
