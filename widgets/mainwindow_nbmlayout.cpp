@@ -20061,6 +20061,20 @@ void MainWindow::nbmAircraftDrift ()
   fill ();
   dlg->resize (620, 300);
   dlg->show ();
+  if (!qEnvironmentVariableIsSet ("NBM_TEST_GUI")) return;
+  // banco senza foto: quello che c'e' nella finestra, e il pulsante premuto come farebbe l'operatore
+  LOG_INFO ("Deriva, prova: " << head->text () << " | " << set->text () << (set->isVisible () ? "" : " (nascosto)"));
+  for (int r = 0; r < table->rowCount (); ++r)
+    {
+      QStringList line;
+      for (int c = 0; c < table->columnCount (); ++c) line << table->item (r, c)->text ();
+      LOG_INFO ("Deriva, prova, riga: " << line.join (" | "));
+    }
+  if (qgetenv ("NBM_AS_DEMO") == "drift" && set->isVisible () && set->isEnabled ())
+    {
+      set->click ();
+      LOG_INFO ("Deriva, prova: Max Drift ora " << ui->sbMaxDrift->value () << (set->isEnabled () ? ", pulsante ancora attivo" : ", pulsante spento"));
+    }
 }
 
 // ---------------------------------------------------------------- P2: finestre per famiglia di modi
