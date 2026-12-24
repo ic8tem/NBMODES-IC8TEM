@@ -1,6 +1,6 @@
 # Studio JTDX 2.2.160-rc9 (voce 760, 23/12/2026)
 
-Richiesta di IC8TEM: «reverse engineering jtdx 2.2.160 rc9». È solo uno studio: il programma non è cambiato.
+Richiesta di IC8TEM: «reverse engineering jtdx 2.2.160 rc9». È solo uno studio, con una misura fatta il 24/12: il programma non è cambiato.
 
 ## In breve
 
@@ -10,6 +10,8 @@ Richiesta di IC8TEM: «reverse engineering jtdx 2.2.160 rc9». È solo uno studi
   (già ricostruita nella voce 439) e un filtro dei falsi più severo.
 - Il filtro dei falsi **non va copiato**: sul nostro ALL.TXT avrebbe tolto quasi solo stazioni vere.
 - Nel decoder FT4 non si vede niente di nuovo.
+- **Misura del 24/12**: le due idee della rc9 da provare, copiate così come sono, non convengono. Conviene invece un'idea nostra
+  nata da lì: il riequilibrio dei toni come tentativo in più. Vedi «Misura delle prime due idee».
 
 ## Che cosa è stato guardato
 
@@ -24,8 +26,8 @@ Il costo è una stima per un PC con 2 core e 4 GB, non una misura, salvo dove è
 
 | Funzione | Che cosa fa la rc9 | NBMODES ce l'ha già | Guadagno atteso | Costo CPU e RAM | Rischio | Consiglio |
 |---|---|---|---|---|---|---|
-| Sottrazione FT8 secondo l'SNR | Sceglie fra sei filtri secondo la forza del segnale (soglie −8 e +2 dB, oppure 13 e 23 dB) | No: un filtro solo (`NFILT1`=4000) | Forse qualche debole accanto ai forti; da misurare | CPU quasi uguale se si tiene la nostra somma scorrevole; RAM minima | Medio: cambia tutte le passate dopo la prima | **1. Provarla, spenta di serie** |
-| Riequilibrio degli otto toni | Corregge già da un rapporto di 1,1 su una copia, e riprova con quella il messaggio atteso (FT8SD) | In parte: solo sopra 1,5 e senza secondo tentativo | Forse qualche risposta attesa in più con filtri radio storti | CPU bassa, solo sui candidati provati; RAM minima | Medio: ogni tentativo in più può dare un falso | **2. Provarlo, spento di serie** |
+| Sottrazione FT8 secondo l'SNR | Sceglie fra sei filtri secondo la forza del segnale (soglie −8 e +2 dB, oppure 13 e 23 dB) | No: un filtro solo (`NFILT1`=4000) | Forse qualche debole accanto ai forti; da misurare | CPU quasi uguale se si tiene la nostra somma scorrevole; RAM minima | Medio: cambia tutte le passate dopo la prima | **1. Provata il 24/12: circa pari, no** |
+| Riequilibrio degli otto toni | Corregge già da un rapporto di 1,1 su una copia, e riprova con quella il messaggio atteso (FT8SD) | In parte: solo sopra 1,5 e senza secondo tentativo | Forse qualche risposta attesa in più con filtri radio storti | CPU bassa, solo sui candidati provati; RAM minima | Medio: ogni tentativo in più può dare un falso | **2. Provato il 24/12: com'è nella rc9 no; come tentativo in più sì** |
 | Controllo dei nominativi non standard | `chknstdcall` guarda forma e caratteri mentre apre il messaggio | Non trovata una funzione uguale; i CQ di tipo 4 hanno già un controllo | Qualche falso strano in meno | Quasi zero | Nominativi speciali veri scartati | **3. Usarlo solo per segnare la riga, dopo averlo letto tutto** |
 | CQ deboli fuori elenco | Toglie il CQ se il nominativo non è in ALLCALL7 e l'SNR è sotto −22, o sotto −20 con DT fuori da −0,8/+1,0 | No; il controllo sul locatore (`lchkcall`) è calcolato ma nei CQ non è usato | Molto piccolo (misura sotto) | Quasi zero | **Alto: toglie stazioni vere** | **4. Mai togliere; al più un «?» se mai sentito prima** |
 | Tolta delle portanti | Cerca una portante dentro il segnale e la toglie | Sì, voce 439, spenta | Solo con portanti vere | Già misurato: vedi `DECODIFICA-MODI.md` | Accesa sempre perde: −78/+78 righe e un falso | **5. Lasciarla spenta; riprovarla su WAV con portanti vere** |
@@ -56,8 +58,13 @@ locatore non si può ricostruire da lì.
 
 ## Fatti letti nel binario
 
-- Sottrazione (`0x4bbfd0`): riceve l'SNR e usa sei tabelle di filtro diverse. Un'opzione della finestra cambia il gruppo di soglie.
-- Toni (`0x433dc1`): somma per tono, confronto col più basso, soglie 1,1 e 1,5. FT8SD è chiamato due volte
+- Sottrazione (`0x4bbfd0`): riceve l'SNR e sceglie la finestra del filtro così (L = campioni per lato, FFT 153600):
+  - AGCc spento (come di serie da noi): messaggio già decodificato entro 45 Hz → Welch 1350, L=58; sotto 13 dB → cos² 4000, L=78;
+    da 13 a 23 dB → HFT70 a cima piatta 5500, L=113; sopra 23 dB → Welch 1350, L=121.
+  - AGCc acceso: sopra +2 dB → cos² 3890, L=119; sopra −8 → cos² 3920, L=119; altrimenti cos² 3700, L=105.
+  - La correzione ai bordi è una sola per tutti, quella del filtro 4000.
+- Toni (`0x433dc1`): somma per tono, confronto col più basso, soglie 1,1 e 1,5. Sopra 1,5 corregge i simboli complessi (con la
+  radice del rapporto); i valori s8 restano com'erano. Sopra 1,1 corregge una copia di s8, usata per i messaggi attesi. FT8SD è chiamato due volte
   (`0x457a40`, poi `0x4582d1` se il primo non riesce).
 - Falsi (`chkfalse8`, `0x4ebe10`): riceve anche SNR, DT e modo; fa tre volte il controllo descritto in tabella.
 - `chknstdcall` (`0x5109a0`): è chiamata da `packjt77`.
@@ -65,11 +72,8 @@ locatore non si può ricostruire da lì.
 
 ## Ipotesi, da non dare per certe
 
-- Larghezza di ogni filtro della sottrazione: nel codice che li prepara ci sono 3700, 3890, 3920, 4000 e 5500, ma l'abbinamento
-  alle soglie non è dimostrato.
-- L'opzione che cambia le soglie sembra l'AGC del decoder (AGCc).
+- Da quale audio la rc9 calcola il livello di rumore per l'SNR della sottrazione. Nella prova è usato il periodo intero.
 - La sottrazione secondo l'SNR è nuova rispetto a NBMODES; che manchi anche nella 2.2.159 pubblica non è verificato.
-- I guadagni delle righe 1 e 2 sono attese, non misure.
 
 ## Prove già fatte, non ripetute oggi
 
@@ -81,7 +85,52 @@ locatore non si può ricostruire da lì.
 
 Tabelle dei locatori di `chkgrid` una per una, soglie intere, `chknstdcall` nel dettaglio, decoder della rc10 e di JTDX_contest.
 
-## Se si va avanti
+## Misura delle prime due idee (24/12)
 
-Prima 1, poi 2, ognuna da sola e spenta di serie. Banco: stessi WAV con e senza, righe perse e guadagnate, falsi, tempo con 2 thread.
-Si accende solo se guadagna righe vere senza falsi in più. MSHV resta sempre acceso; Decodium non c'entra.
+Decoder di prova a parte, in `NBMODES-build/bench-rc9-ft8`. Con le prove spente dà le stesse righe del decoder di oggi. «Oggi» è il
+decoder principale. «Nuove» e «perse» sono righe rispetto a oggi; «oltre» sono le nuove che non trovano né la fase tardiva
+né la tardiva con Bessel. File: 169 di GitHub (`gh`, 4246 righe), `ft8-vere` (1022) e `ft8-banda` (977).
+
+| Modo | ft8-vere | ft8-banda | gh | Oltre (somma) | CPU |
+|---|---|---|---|---|---|
+| Idea 1, sottrazione rc9 | 0 / −2 | +3 / 0 | +13 / −12 | 10 | +4 % |
+| Idea 2, toni come nella rc9 | 0 / 0 | 0 / 0 | 0 / 0 | 0 | 0-3 % |
+| 1 e 2 insieme | 0 / −2 | +3 / 0 | +13 / −12 | 10 | – |
+| Bessel al posto della metrica di oggi | +10 / −21 | +7 / 0 | +46 / −102 | 0 | – |
+| Nostra: toni da 1,1 e Bessel, al posto | +18 / −36 | +10 / −7 | +142 / −118 | 107 | +9-18 % |
+| Nostra: toni da 1,1 senza Bessel, al posto | +25 / −21 | +6 / −8 | +159 / −67 | 131 | – |
+| **Nostra: toni da 1,1 come tentativo in più (1, 2 e 3 simboli)** | **+21 / 0** | **+6 / 0** | **+110 / −2** | **96** | +27-34 % |
+| Come sopra, solo 2 e 3 simboli | +19 / 0 | +6 / 0 | +99 / −3 | 86 | +14-24 % |
+
+Le quattro righe «nostre» sono **un'idea nostra e non della rc9**: la rc9 usa i toni corretti da 1,1 solo per i messaggi attesi.
+Guadagno e merito sono del riequilibrio, non di Bessel. Righe nuove con entrambi i nominativi in ALLCALL7, tentativo in più: 16 su 21
+in `ft8-vere` e 55 su 110 in `gh`.
+
+**False.** Il tentativo in più non ne aggiunge nessuna dove la verità è nota: rumore (100 file), registrazioni al contrario (40),
+`ft8-banda`, 500 file sintetici (qui +8 righe, tutte vere) e 100 giri di prova con nominativo impostato. La fusione con Bessel ne dà una (`fade-20`).
+Sulle registrazioni vere la verità non è nota: delle 92 righe «oltre» di `ft8-vere` e `gh`, 59 sono di stazioni sentite alla stessa
+frequenza in un altro periodo, 25 di stazioni sentite altrove, 8 senza conferma ma con nominativi e locatori coerenti.
+
+**Con il nominativo impostato (AP).** Nessuna falsa nuova in nessun modo; nei messaggi attesi ce n'è una che esce già oggi.
+
+| Modo | Righe vere nuove, 30 giri «me» | Righe vere nuove, 41 giri «qso» | Messaggi attesi (a9), 40 giri |
+|---|---|---|---|
+| Idea 1 | 2 a1, 1 normale | 3 a1 | 0 |
+| Idea 2 | 0 | 0 | una persa |
+| Bessel al posto | 4 a1, 3 normali | 5 a1, 1 a3, 5 normali | 0 |
+| Tentativo in più | 6 normali | 1 a3, 8 normali | 0 |
+
+Lo stesso segnale può contare in più giri. Bessel quindi aiuta un poco le righe AP, quasi tutte CQ (a1), ma non i messaggi attesi.
+La seconda prova sui messaggi attesi, cioè l'idea 2 com'è nella rc9, non porta niente.
+
+**CPU.** 20 file (10 `ft8-vere`, 10 `ft8-banda`), due giri a modi alternati, un processo per volta, nessuna compilazione in corso all'inizio e alla fine, tempo
+migliore dei due. Oggi: 3,36 s e 2,69 s per file. Nella tabella ci sono i due aumenti, `ft8-banda` e `ft8-vere`. Su un PC vecchio non è
+stato misurato.
+
+## Raccomandazione
+
+- Idea 1 e idea 2 come nella rc9: **no**.
+- Riequilibrio dei toni da 1,1 come tentativo in più: **sì, da proporre**, all'inizio spento di serie. Meglio la forma con
+  2 e 3 simboli: 124 righe in più invece di 137, ma con un aumento di CPU più basso, che conta sui PC vecchi. Prima di accenderlo va
+  misurato il tempo su un PC con 2 core.
+- Le metriche di oggi, la fase tardiva e MSHV restano come sono.
