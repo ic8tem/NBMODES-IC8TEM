@@ -14,13 +14,10 @@ subroutine decode174_91(llr,Keff,maxosd,norder,apmask,message91,cw,ntype,nharder
    integer nrw(M),ncw
    integer Nm(7,M)
    integer Mn(3,N)  ! 3 checks per bit
-   integer synd(M)
    real tov(3,N)
-   real toc(7,M)
-   real tanhtoc(7,M)
+   integer nslot(7,M)
    real zn(N),zsum(N),zsave(N,3)
    real llr(N)
-   real Tmn
 
    include "ldpc_174_91_c_parity.f90"
 
@@ -36,41 +33,22 @@ subroutine decode174_91(llr,Keff,maxosd,norder,apmask,message91,cw,ntype,nharder
       nosd=0
    endif
 
-   toc=0
    tov=0
-   tanhtoc=0
-! initialize messages to checks
-   do j=1,M
-      do i=1,nrw(j)
-         toc(i,j)=llr((Nm(i,j)))
-      enddo
-   enddo
+   call nbm_bp174_slots(Mn,Nm,nrw,nslot)
 
    ncnt=0
    nclast=0
    zsum=0.0
    do iter=0,maxiterations
 ! Update bit log likelihood ratios (tov=0 in iteration 0).
-      do i=1,N
-         if( apmask(i) .ne. 1 ) then
-            zn(i)=llr(i)+sum(tov(1:ncw,i))
-         else
-            zn(i)=llr(i)
-         endif
-      enddo
+      call nbm_bp174_bits(llr,apmask,tov,zn)   ! lib/nbm_bp174.f90
       zsum=zsum+zn
       if(iter.gt.0 .and. iter.le.maxosd) then
          zsave(:,iter)=zsum
       endif
 
 ! Check to see if we have a codeword (check before we do any iteration).
-      cw=0
-      where( zn .gt. 0. ) cw=1
-      ncheck=0
-      do i=1,M
-         synd(i)=sum(cw(Nm(1:nrw(i),i)))
-         if( mod(synd(i),2) .ne. 0 ) ncheck=ncheck+1
-      enddo
+      call nbm_bp174_syndrome(zn,Nm,nrw,cw,ncheck)
       if( ncheck .eq. 0 ) then ! we have a codeword - if crc is good, return it
          m96=0
          m96(1:77)=cw(1:77)
@@ -104,33 +82,7 @@ subroutine decode174_91(llr,Keff,maxosd,norder,apmask,message91,cw,ntype,nharder
       endif
       nclast=ncheck
 
-! Send messages from bits to check nodes
-      do j=1,M
-         do i=1,nrw(j)
-            ibj=Nm(i,j)
-            toc(i,j)=zn(ibj)
-            do kk=1,ncw ! subtract off what the bit had received from the check
-               if( Mn(kk,ibj) .eq. j ) then
-                  toc(i,j)=toc(i,j)-tov(kk,ibj)
-               endif
-            enddo
-         enddo
-      enddo
-
-! send messages from check nodes to variable nodes
-      do i=1,M
-         tanhtoc(1:7,i)=tanh(-toc(1:7,i)/2)
-      enddo
-
-      do j=1,N
-         do i=1,ncw
-            ichk=Mn(i,j)  ! Mn(:,j) are the checks that include bit j
-            Tmn=product(tanhtoc(1:nrw(ichk),ichk),mask=Nm(1:nrw(ichk),ichk).ne.j)
-            call platanh(-Tmn,y)
-!      y=atanh(-Tmn)
-            tov(i,j)=2*y
-         enddo
-      enddo
+      call nbm_bp174_checks(Nm,nrw,nslot,zn,tov)   ! lib/nbm_bp174.f90
 
    enddo   ! bp iterations
 
