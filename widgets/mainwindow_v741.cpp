@@ -151,7 +151,18 @@ void MainWindow::nbmV741Commands (QWidget * in, std::function<QWidget * (QWidget
   nbmV741HuntMenu (in->findChild<QPushButton *> (QStringLiteral ("nbmG19CmdHunt")));
   // Sh sulla riga di «Tx CQ», subito sopra F Tol: nessuna riga in piu'. E' la casella vera, il modo la mostra e la nasconde
   if (auto * h = qobject_cast<QBoxLayout *> (layoutOf (v, ui->cbCQTx)))
-    if (take (ui->cbShMsgs)) h->addWidget (ui->cbShMsgs);
+    // centrata: senza allineamento la sua altezza massima (18 px) valeva per tutta la riga e schiacciava «Rientro CQ» (giro 37)
+    if (take (ui->cbShMsgs)) h->addWidget (ui->cbShMsgs, 0, Qt::AlignVCenter);
+  // F Tol e T/R prima del Watchdog: a 1024x768 in MSK144 erano l'ultima riga, sotto il bordo del riquadro (giro 37). Nei modi
+  // senza F Tol e T/R (FT8, FT4) la riga e' vuota e non cambia niente
+  {
+    auto rowOf = [v] (QWidget * w) {
+        for (int i = 0; i < v->count (); ++i) if (layoutOf (v->itemAt (i)->layout (), w)) return i;
+        return -1;
+      };
+    int const tol = rowOf (ui->sbFtol), wd = rowOf (in->findChild<QSpinBox *> (QStringLiteral ("nbmG19CmdWatchdog")));
+    if (wd >= 0 && tol > wd) v->insertLayout (wd, v->takeAt (tol)->layout ());
+  }
   // Ricerca e Aggiungi sulla riga di Stop e Ignora: una riga in piu' toglieva una riga a Frequenza RX. Sono i pulsanti veri, cosi'
   // vale anche il loro tasto destro (QRZ.com, hamqth.com)
   auto * stop = in->findChild<QPushButton *> (QStringLiteral ("nbmG19CmdStop"));
