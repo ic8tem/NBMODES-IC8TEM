@@ -7429,6 +7429,11 @@ Errore (%2):%3</translation>
 <context>
     <name>MainWindow</name>
     <message>
+        <location filename="../widgets/mainwindow_v768.cpp"/>
+        <source>%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself</source>
+        <translation>%1 ti chiama: doppio clic per rispondere, oppure scegli «%2» e NBMODES risponde da solo</translation>
+    </message>
+    <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="8406"/>
         <source>The audio also comes from TCI: it will be back by itself.</source>
         <translation>Anche l&apos;audio arriva dal TCI: torna da solo.</translation>

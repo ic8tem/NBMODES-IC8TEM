@@ -1,0 +1,130 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// IC8TEM-Claude (24/12, voce 768, DK5EW in Q65: «A station calls me but software is not taking station automatically»). La
+// risposta automatica in Q65 funziona, ma solo con la tendina «CQ:» diversa da «CQ: nessuno», come in ogni altro modo e in
+// WSJT-X. «Auto Seq» acceso da solo non basta, e il programma non lo diceva. Qui l'avviso e la prova nel programma vero.
+#include "mainwindow.h"
+#include "ui_mainwindow.h"
+#include "NbmCheckReport.hpp"
+#include "NbmWaitPounce.hpp"
+#include "Logger.hpp"
+#include "AutoRespondPeriod.hpp"
+#include "Decoder/decodedtext.h"
+#include "qt_helpers.hpp"
+
+#include <functional>
+#include <memory>
+
+extern bool filtered;
+extern bool ignored;
+
+// chiamo CQ, mi rispondono e la scelta e' «CQ: nessuno»: si dice perche' il programma non parte. Al massimo ogni 10 minuti
+void MainWindow::nbmCqNoneNote (DecodedText const& decode, bool diskData)
+{
+  if (diskData || !m_auto || m_ntx != 6 || CALLING != m_QSOProgress || filtered || ignored || m_nbmMaOn
+      || SpecOp::FOX == m_specOp || SpecOp::HOUND == m_specOp || AutoRespondPolicy::None != autoRespondPolicy ()
+      || !nbm::shown (ui->cbAutoSeq) || !ui->cbAutoSeq->isEnabled () || !ui->cbAutoSeq->isChecked ()
+      || !nbm::wp::respondAvailable (ui->respondComboBox, ui->actionSWL_Mode->isChecked ())
+      || !isDirectAutoRespondCandidate (decode, m_config.my_callsign ())) return;
+  QString call, grid;
+  decode.deCallAndGrid (call, grid);
+  LOG_INFO ("CQ: " << call.toStdString () << " mi chiama, ma la scelta e' «CQ: nessuno»: risponde l'operatore");
+  qint64 const now = QDateTime::currentMSecsSinceEpoch ();
+  if (m_nbmCqNoneNoteMs && now - m_nbmCqNoneNoteMs < 600000) return;
+  m_nbmCqNoneNoteMs = now;
+  nbmRefuse (tr ("%1 is calling you: double-click to answer, or choose «%2» to have NBMODES answer by itself")
+             .arg (call, ui->respondComboBox->itemText (ui->respondComboBox->findData (static_cast<int> (AutoRespondPolicy::First)))), 10000);
+}
+
+// NBM_Q65_CHECK=<file> (ctest test_wsjtx_q65_qso): QSO in Q65 con righe come le scrive il decoder, senza mai trasmettere
+// (NBM_TEST_NO_TX). Scrive OK/ERRORE nel file ed esce con 1 se c'e' un errore
+void MainWindow::nbmQ65Check (QString const& file)
+{
+  struct State {QStringList lines; int errors {0}; QDateTime since;};
+  auto st = std::make_shared<State> ();
+  auto check = [this, st] (QString const& what, bool ok) {
+      if (!ok) ++st->errors;
+      st->lines << (ok ? QStringLiteral ("OK     ") : QStringLiteral ("ERRORE ")) + what
+        + QStringLiteral (": %1-%2, DX «%3» %4, Tx%5 «%6», Abilita TX %7").arg (m_mode).arg (m_TRperiod)
+          .arg (ui->dxCallEntry->text (), ui->dxGridEntry->text ()).arg (m_ntx).arg (selectedTxMessage (), m_auto ? "acceso" : "spento");
+    };
+  auto start = [this] {
+      return qt_truncate_date_time_to (QDateTime::fromMSecsSinceEpoch (nbmDecodeClockMs (), Qt::UTC), m_TRperiod * 1.e3);
+    };
+  auto line = [start] (QString const& message) {
+      return DecodedText {start ().toString (QStringLiteral ("hhmmss")) + QStringLiteral ("  -9  0.0 1500 :  ") + message.leftJustified (37) + QStringLiteral (" q0 ")};
+    };
+  auto policy = [this] (AutoRespondPolicy p) {ui->respondComboBox->setCurrentIndex (ui->respondComboBox->findData (static_cast<int> (p)));};
+  auto cq = [this] {
+      ui->cbAutoSeq->setChecked (true);
+      auto_tx_mode (false);
+      clearDX ();
+      ui->dxGridEntry->clear ();
+      selectTx6Message ();
+      auto_tx_mode (true);
+    };
+  auto calls = [this, line, start] (QString const& message) {
+      filtered = ignored = false;
+      auto const d = line (message);
+      nbmCqNoneNote (d, false);
+      updateRespondTarget (d, d.string (), false, start (), false);
+    };
+  struct Step {std::function<bool ()> ready; std::function<void ()> run;};
+  auto steps = std::make_shared<QList<Step>> ();
+  auto now = [] {return true;};
+  // il prossimo periodo in cui si ascolta, col programma che lo ha gia' visto cominciare
+  auto listening = [this] {
+      double const s = std::fmod (nbmDecodeClockMs () / 1000.0, 2.0 * m_TRperiod);
+      return s > (m_txFirst ? m_TRperiod : 0.0) + 1.0 && s < (m_txFirst ? 2.0 : 1.0) * m_TRperiod - 2.0;
+    };
+  *steps << Step {now, [=] {
+        nbmDropAlerts (true);
+        m_config.set_my_station (QStringLiteral ("IC8TEM"), QStringLiteral ("JN70"));
+        nbmProfApplyStation ();
+        if (m_nbmMaAct && m_nbmMaAct->isChecked ()) m_nbmMaAct->setChecked (false);
+        m_nbmExpQ65 = true;   // voce 270: il suo avviso fermerebbe la prova
+        ui->actionQ65->trigger ();
+      }}
+         << Step {now, [=] {ui->sbTR->setValue (15);}}
+         << Step {now, [=] {policy (AutoRespondPolicy::None);}}
+         << Step {listening, [=] {cq ();}}   // a modo e periodo gia' cambiati: il cambio spegne la TX
+         << Step {listening, [=] {
+        check (QStringLiteral ("Q65, si chiama CQ"), m_mode == "Q65" && m_TRperiod == 15 && m_auto && m_ntx == 6 && selectedTxMessage ().startsWith ("CQ "));
+        m_nbmCqNoneNoteMs = 0;
+        calls (QStringLiteral ("IC8TEM DK5EW JN48"));
+        check (QStringLiteral ("«CQ: nessuno»: non risponde da solo"), m_auto && m_ntx == 6 && m_hisCall.isEmpty ());
+        check (QStringLiteral ("«CQ: nessuno»: e lo dice"), m_nbmCqNoneNoteMs > 0);
+        policy (AutoRespondPolicy::First);
+        cq ();
+      }}
+         << Step {listening, [=] {
+        m_nbmCqNoneNoteMs = 0;
+        calls (QStringLiteral ("IK0NHT DK5EW JN48"));
+        check (QStringLiteral ("«CQ: primo»: chi chiama un altro non conta"), m_ntx == 6 && m_hisCall.isEmpty ());
+        calls (QStringLiteral ("IC8TEM DK5EW JN48"));
+        check (QStringLiteral ("«CQ: primo»: risponde da solo"), m_auto && m_hisCall == "DK5EW" && m_hisGrid == "JN48" && m_ntx == 2
+               && selectedTxMessage ().startsWith ("DK5EW IC8TEM ") && !m_nbmCqNoneNoteMs);
+        auto_sequence (line (QStringLiteral ("IC8TEM DK5EW R-12")), 25, 50);
+        check (QStringLiteral ("al suo R+rapporto"), m_auto && m_ntx == 4);
+      }};
+  auto next = std::make_shared<std::function<void (int)>> ();
+  auto waits = std::make_shared<int> (0);
+  *next = [this, file, steps, next, st, waits, check] (int i) {
+      if (i < steps->size ())
+        {
+          if ((nbmSpotSettling () || !steps->at (i).ready ()) && ++*waits < 600)
+            {
+              QTimer::singleShot (100, this, [next, i] {(*next) (i);});
+              return;
+            }
+          if (*waits >= 600) check (QStringLiteral ("passo %1 mai pronto").arg (i), false);
+          *waits = 0;
+          steps->at (i).run ();
+          QTimer::singleShot (1300, this, [next, i] {(*next) (i + 1);});
+          return;
+        }
+      auto_tx_mode (false);
+      nbm::writeCheckReport (file, st->lines, st->errors);
+      QCoreApplication::exit (st->errors ? 1 : 0);
+    };
+  (*next) (0);
+}

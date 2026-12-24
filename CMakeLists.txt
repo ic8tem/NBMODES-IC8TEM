@@ -1539,6 +1539,16 @@ if (WSJT_ENABLE_TESTS)
   if (WIN32)
     set_property (TEST test_wsjtx_spot_mode APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
   endif ()
+  # IC8TEM-Claude (24/12, voci 768-770, DK5EW): QSO in Q65 con righe come le scrive il decoder: risposta automatica, fine del QSO
+  add_test (NAME test_wsjtx_q65_qso COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-Q65QSO)
+  set_tests_properties (test_wsjtx_q65_qso PROPERTIES
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=1;NBM_Q65_CHECK=${CMAKE_BINARY_DIR}/q65-qso.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_q65_qso"
+    LABELS "gui;integration"
+    PROCESSORS 1
+    TIMEOUT 300)
+  if (WIN32)
+    set_property (TEST test_wsjtx_q65_qso APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+  endif ()
   # IC8TEM-Claude (22/12, voce 554, IW1ACL): spazio nella vista normale con le misure di Linux (Breeze) e del Mac, simulate
   # con NBM_UI_LIKE, e con quelle di Windows: niente riga delle bande vuota, campi schiacciati, comandi tagliati, barre di
   # scorrimento o vuoti nella scheda, e un minimo di righe in Frequenza RX

@@ -3803,6 +3803,10 @@ Esempio: sei **IK0NHT** (JN61) e in 20 m FT8 senti `CQ K1ABC FN42`.
 
 **Invia 73 dopo RR73** (*Accessori › FT8/FT4*, accesa di serie; a video la voce può comparire in inglese, «Send 73 after RR73»). Accesa, dopo l'RR73 del DX parte un 73, come al solito. Spenta (come in MSHV) il QSO si registra all'RR73 e la trasmissione si ferma senza il 73. Vale in FT8, FT4, FT2 e Q65, non nelle attività speciali e non con la Multi Answer.
 
+## Chi risponde al CQ: automatico o a mano
+
+**Auto Seq** manda avanti un QSO già cominciato; chi risponde al tuo CQ lo decide la tendina **«CQ:»**, in ogni modo, anche in Q65. Con **«CQ: nessuno»** (di serie) lo scegli tu con un doppio clic. Con **«CQ: il primo»**, o una delle altre scelte, NBMODES risponde da solo. Dalla 1.14.0, se qualcuno ti chiama mentre fai CQ con «CQ: nessuno», la riga di stato te lo dice.
+
 ## Togliere il DX: «Pulisci DX»
 
 **Pulisci DX** è la **«×»** dentro la casella del nominativo DX, a destra, uguale in ogni vista (dalla 1.14.0; nella 1.13.0 era un pulsante sopra il locatore). Nella vista JTDX c'è anche fra i comandi. Svuota **nominativo**, **locatore**, **rapporti** e i messaggi **Tx1-Tx5** e si torna al CQ (Tx6; in Hound al Tx1). Non accende mai la trasmissione. Un Tx5 tenuto da te resta, a meno che non nomini la stazione tolta. Il tasto **F4** e il **clic destro su Nominativo DX** fanno lo stesso.

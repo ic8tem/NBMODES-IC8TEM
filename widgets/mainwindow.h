@@ -2578,6 +2578,10 @@ private:
   void nbmSpotCallCancel ();
   bool nbmSpotSettling () const;                   // radio o chiamata in attesa di conferma (solo per le prove)
   void nbmSpotCheck (QString const& file);        // voce 765, prova senza schermo (ctest test_wsjtx_spot_mode)
+  // voce 768 (DK5EW, widgets/mainwindow_v768.cpp): chiamo CQ, mi rispondono e la scelta e' «CQ: nessuno»
+  void nbmCqNoneNote (DecodedText const& decode, bool diskData);
+  void nbmQ65Check (QString const& file);         // prova senza schermo (ctest test_wsjtx_q65_qso)
+  qint64 m_nbmCqNoneNoteMs {0};
   void nbmV655Check (QString const& file);         // voci 655-658, prova senza schermo (ctest test_wsjtx_tx1_*)
   void nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const& borrow);   // voce 405, punto 5
   void nbmApplyInstanceLook (bool on);

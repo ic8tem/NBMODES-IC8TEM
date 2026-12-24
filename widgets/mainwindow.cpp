@@ -10464,6 +10464,7 @@ void MainWindow::readFromStdout()                             //readFromStdout
                 ig.bypass = ui->cbBypass->isChecked ();
                 ignored = nbm::wp::ignoredForAutoAnswer (ig);
               }
+            nbmCqNoneNote (decodedtext0, decodeContext.diskData);   // voce 768: prima, la risposta cambia Tx6
             updateRespondTarget(decodedtext0, text, pounce, decodeContext.sequenceStart,
                                 decodeContext.diskData, same ? &classification : nullptr);
           }
