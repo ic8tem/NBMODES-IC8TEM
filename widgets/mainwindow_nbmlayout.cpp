@@ -19566,6 +19566,7 @@ void MainWindow::nbmAircraftPoll ()
           // annullato: basta letture dal disco (il terreno letto a meta' si butta qui sotto)
           env.elevM = [lt, &cancel] (double la, double lo) {return cancel.load () ? 0.0 : lt->elevationM (la, lo);};
           env.antennaM = antennaM;
+          env.cancel = &cancel;
           lt->refresh ();                      // LIVETROPOVHF puo' aver scaricato riquadri nel frattempo
           if (terrain->serial != lt->serial ())
             {
@@ -19585,7 +19586,7 @@ void MainWindow::nbmAircraftPoll ()
       if (cancel.load ()) terrain->read.clear ();
       return out;
       };
-      st->pathJob.start (work, [this, st, me, dx, n = planes.size ()] (nbm::aircraft::PathWindowsJob::Result const& result) {
+      st->pathJob.start (work, [this, st, me, dx, computedAt = now, n = planes.size ()] (nbm::aircraft::PathWindowsJob::Result const& result) {
       st->busy = false;
       auto const now = QDateTime::currentDateTimeUtc ();
       st->lastOk = now;                        // un calcolo lungo non e' una fonte che tace: niente passaggio alla riserva
@@ -19594,6 +19595,7 @@ void MainWindow::nbmAircraftPoll ()
       if (!same (me, nbm::GeoPoint::fromLocator (m_config.my_grid ())) || !same (dx, nbm::GeoPoint::fromLocator (ui->dxGridEntry->text ())))
         {
           LOG_INFO ("Aircraft scatter: DX cambiato durante il calcolo, finestre scartate");
+          st->windows.clear ();                // nemmeno quelle del DX di prima
           return;
         }
       st->windows = result.windows;
@@ -19628,9 +19630,8 @@ void MainWindow::nbmAircraftPoll ()
       int const lead = m_settings->value ("NBM/AS/AlertLeadS", 60).toInt ();
       for (auto const& w : st->windows)
         {
-          auto const in = now.secsTo (w.start);
           auto const key = w.ac.flight + '|' + ui->dxCallEntry->text () + '|' + w.start.toString ("hhmm");
-          if (in >= 0 && in <= lead && !st->alerted.contains (key)
+          if (nbm::aircraft::alertDue (w, computedAt, now, lead) && !st->alerted.contains (key)
               && (!st->mutedUntil.isValid () || now > st->mutedUntil))
             {
               st->alerted.insert (key);

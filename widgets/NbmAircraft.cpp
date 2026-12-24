@@ -75,12 +75,13 @@ namespace nbm
   QVector<double> const& AsTerrain::steps ()
   {
     // 250 m vicino alla stazione, poi piu' largo; il terreno oltre 200 km non puo' coprire un aereo in quota
-    static QVector<double> const s = [] {
+    // mai distrutta: all'uscita un thread di lavoro puo' starla ancora leggendo
+    static auto const * const s = new QVector<double> ([] {
         QVector<double> v;
         for (double x = 0.25; x < 200.0; x += (x < 20.0 ? 0.25 : x < 60.0 ? 0.5 : 1.0)) v << x;
         return v;
-      } ();
-    return s;
+      } ());
+    return *s;
   }
 
   void AsTerrain::clear ()
@@ -100,9 +101,9 @@ namespace nbm
     recent_ = 1 - recent_;                     // via quella usata meno di recente: cambia il DX, la mia resta
     auto& s = site_[recent_];
     s = Site {};
-    s.at = station;
-    s.at.valid = true;
     s.groundM = std::max (0.0, elevM (station.lat, station.lon));
+    s.at = station;                            // per ultimo: se la lettura fallisce il posto resta libero
+    s.at.valid = true;
     return s;
   }
 
@@ -125,8 +126,10 @@ namespace nbm
         auto& g = s.dirs[dir];
         if (g.isEmpty ())
           {
-            g.reserve (xs.size ());
-            for (double x : xs) g << qint16 (std::lround (std::min (32767.0, ground (double (dir) / perDegree, x))));
+            QVector<qint16> read;              // a parte: un'eccezione a meta' non lascia una direzione corta
+            read.reserve (xs.size ());
+            for (double x : xs) read << qint16 (std::lround (std::min (32767.0, ground (double (dir) / perDegree, x))));
+            g = read;
           }
         for (int i = 0; i < xs.size () && xs[i] < d; ++i)
           if (hides (g[i], xs[i])) return false;
@@ -301,6 +304,13 @@ namespace nbm
       }
     }
 
+    bool alertDue (AsWindow const& w, QDateTime const& computedAt, QDateTime const& now, int leadS)
+    {
+      auto const in = now.secsTo (w.start);
+      if (in >= 0) return in <= leadS;
+      return w.start >= computedAt && now < w.start.addSecs (w.durationS);
+    }
+
     void setPrefilter (bool on) {prefilterFlag () = on;}
     bool prefilter () {return prefilterFlag ();}
 
@@ -399,6 +409,7 @@ namespace nbm
       auto const dxV = ecef (dx.lat, dx.lon, 0.0);
       for (auto const& a : planes)
         {
+          if (e.cancel && e.cancel->load ()) return {};
           if (a.altFt < 5000.0 || a.gsKt < 60.0) continue;   // solo aerei in volo di crociera o in salita
           double const kmPerS = a.gsKt * 1.852 / 3600.0;
           // un orizzonte per stazione: il raggio si piega soprattutto negli strati bassi vicino a ciascuna antenna

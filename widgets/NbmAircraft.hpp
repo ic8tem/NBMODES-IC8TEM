@@ -88,6 +88,7 @@ namespace nbm
     std::function<double (GeoPoint const& station, double stationM, double planeM)> kFor;
     std::function<double (double lat, double lon)> elevM;  // quota del terreno (m), vuota = terra liscia
     double antennaM {10.0};                                // antenna sopra il terreno
+    std::atomic_bool const* cancel {nullptr};              // vero = windows () si ferma all'aereo dopo (risultato da buttare)
     AsTerrain * terrain {nullptr};                         // terreno gia' letto, da un giro all'altro; vuoto = solo per questo giro
   };
 
@@ -124,6 +125,9 @@ namespace nbm
     // in nbmSetupAircraft (NBM/AS/Prefilter, vero di serie). Misure in docs/V19-PROCESSO-ESTERNO.md.
     bool mayGiveWindow (GeoPoint const& me, GeoPoint const& dx, Aircraft const& a, int horizonS, double corridorKm,
                         double horizonKm);
+    // IC8TEM-Claude (24/12, revisione): avviso per una finestra che comincia entro leadS secondi, o che e' cominciata
+    // mentre si calcolava (computedAt = ora di partenza del calcolo) e non e' ancora finita
+    bool alertDue (AsWindow const& w, QDateTime const& computedAt, QDateTime const& now, int leadS);
     void setPrefilter (bool on);
     bool prefilter ();
 

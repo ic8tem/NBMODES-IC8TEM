@@ -126,6 +126,54 @@ private slots:
     QCOMPARE (count (16.8, 16.9), 0);     // monte davanti al corrispondente
   }
 
+  // un'eccezione a meta' lettura non lascia una direzione corta (il giro dopo leggerebbe oltre la fine)
+  void brokenReadIsRetried ()
+  {
+    nbm::GeoPoint const me {41.0, 10.0, true};
+    auto const p = nbm::aircraft::destination (me, 33.1, 250.0);
+    int left = 100;
+    nbm::AsTerrain t;
+    nbm::AsTerrain::Elevation const broken = [&left] (double, double) {if (--left == 0) throw std::bad_alloc {}; return 0.0;};
+    QVERIFY_EXCEPTION_THROWN (t.clearPath (me, p, 10000.0, 10.0, 4.0 / 3.0, broken), std::bad_alloc);
+    int reads = 0;
+    QVERIFY (t.clearPath (me, p, 10000.0, 10.0, 4.0 / 3.0, [&reads] (double, double) {++reads; return 0.0;}));
+    QVERIFY (reads > 500);
+  }
+
+  // l'avviso vale anche per la finestra cominciata durante il calcolo, non per quelle gia' vecchie o finite
+  void alertAfterSlowCalc ()
+  {
+    auto const t0 = QDateTime {QDate {2026, 12, 24}, QTime {9, 0}, Qt::UTC};
+    nbm::AsWindow w;
+    w.durationS = 60;
+    auto due = [&] (int startS, int nowS) {w.start = t0.addSecs (startS); return nbm::aircraft::alertDue (w, t0, t0.addSecs (nowS), 60);};
+    QVERIFY (due (0, 0));
+    QVERIFY (due (0, 4));                      // aereo gia' sul percorso, calcolo di 4 s
+    QVERIFY (due (3, 4));
+    QVERIFY (due (64, 4));
+    QVERIFY (!due (65, 4));
+    QVERIFY (!due (-10, 4));
+    QVERIFY (!due (0, 60));                    // gia' finita
+  }
+
+  // annullato: ci si ferma
+  void cancelStops ()
+  {
+    nbm::GeoPoint const me {41.0, 10.0, true}, dx {41.0, 17.0, true};
+    nbm::Aircraft a;
+    a.altFt = 36000.0;
+    a.gsKt = 430.0;
+    a.lat = 40.6;
+    a.lon = 13.5;
+    auto const now = QDateTime {QDate {2026, 12, 24}, QTime {9, 0}, Qt::UTC};
+    std::atomic_bool stop {false};
+    nbm::AsEnvironment env;
+    env.cancel = &stop;
+    QCOMPARE (nbm::aircraft::windows (me, dx, {a}, now, 900, 25.0, &env).size (), 1);
+    stop = true;
+    QCOMPARE (nbm::aircraft::windows (me, dx, {a}, now, 900, 25.0, &env).size (), 0);
+  }
+
   // il terreno si legge una volta: al secondo giro niente letture, e cambiando DX resta il mio
   void terrainIsReused ()
   {
