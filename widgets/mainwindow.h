@@ -2361,6 +2361,10 @@ private:
   bool nbmViewHasModeBandRows () const;   // la vista normale (in alto o a colonna): JTDX, compatta e MSHV non le hanno
   bool nbmJtdxViewOn () const;   // voce 478: vista JTDX (ha la sua barra di stato)
   void nbmModeBandRowsSetup ();
+  bool nbmSmallMore () const;             // voce 740: schermo piccolo e «Piu' decodifiche sullo schermo piccolo» acceso
+  void nbmSmallMoreSetup ();
+  void nbmSmallMoreApply ();              // dopo un cambio della voce di menu
+  void nbmLegendPlace ();                 // legenda in basso e scarto NTP (in basso o nella barra blu)
   void nbmApplyMenuRow ();                 // voce 568
   QPointer<QAction> m_nbmMenuRowAct;       // Vista › Voci del menu in orizzontale
   void nbmApplySdrConfig (bool restart);

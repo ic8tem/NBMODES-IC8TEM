@@ -199,6 +199,7 @@
 #include "../NbmAddressCheck.hpp"   // IC8TEM-Claude (9/12, voce 105)
 #include "NbmKstDialog.hpp"
 #include "NbmStrips.hpp"
+#include "NbmSmallMore.hpp"
 #include "NbmTheme.hpp"
 #include "NbmScreenFit.hpp"   // voce 561, seguito: finestra Filtri sugli schermi bassi
 #include "Audio/RxGain.hpp"
@@ -639,6 +640,10 @@ struct MainWindow::NbmMockup
   QList<QPointer<QWidget>> normalAside;
   QPointer<QWidget> legendNormal;
   QPointer<QWidget> legendWspr;
+  bool volUnder {false};                   // voce 740: nella scheda stretta i volumi sotto Tx6 (nbmVolsUnderTx)
+  int txStackAlign {0};                    // ... e l'allineamento di Tx1-Tx6 da rimettere uscendo
+  QPointer<QWidget> txUnder;               // ... il riquadro che li tiene con Tx1-Tx6
+  QPointer<QLabel> ntpClock;               // voce 740: scarto NTP, nella legenda o nella barra blu
   QPointer<QWidget> wsprHeardCard;
   QPointer<QLabel> wsprHeardText;
   QPointer<QWidget> cycleCard;
@@ -2563,6 +2568,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
                   int need = hl->contentsMargins ().left () + hl->contentsMargins ().right () + title->sizeHint ().width ()
                       + 16 + cols->sizeHint ().width () + 8;
                   if (auto * clr = head->findChild<QToolButton *> ("nbmPanelErase")) need += 8 + clr->sizeHint ().width ();
+                  if (auto * slot = head->findChild<QWidget *> ("nbmRxHeadSlot"); slot && !slot->isHidden ()) need += 8 + slot->sizeHint ().width ();   // voce 740
                   bool const show = head->width () >= need;
                   if (cols->isHidden () == show) cols->setVisible (show);
                 });
@@ -3292,7 +3298,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         if (m.volRow && m.volRow2 && m.volTxGrp)
           {
             // voce 320: anche sotto Tx1-Tx6 (scheda stretta): in fila i quattro volumi chiedevano 594 px
-            bool const split = m.volLevel >= 2 && (m.volWant == 1 || m.volWant == 3)
+            bool const split = m.volLevel >= 2 && (m.volWant == 1 || m.volWant == 3) && !m.volUnder   // voce 740: gia' uno per riga
                 && !(wide && (!m.msBar || m.msBar->isHidden ()));   // (nei modi MS c'e' anche la barra di livello, ~230 px: due righe); in colonna ogni volume ha gia' la sua riga
             bool const inRow2 = m.volRow2->indexOf (m.volTxGrp) >= 0;
             if (split != inRow2)
@@ -4858,6 +4864,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
     // orologio UTC in basso a destra con lo scarto dal server NTP (tasto destro: scegli il server)
     auto * clock = new QLabel {legend};
     clock->setObjectName ("nbmClock");
+    mk.ntpClock = clock;
     clock->setContextMenuPolicy (Qt::CustomContextMenu);
     clock->setToolTip (tr ("UTC time of this PC and its offset from the NTP server (right click: clock correction and server)"));
     l->addWidget (clock);
@@ -4886,7 +4893,13 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         if (clock->styleSheet () != css) clock->setStyleSheet (css);
         // IC8TEM-Claude (12/12, voce 397 C10, IC8TEM: «Timer inutili»): testo e fumetto solo se cambiano (lo scarto
         // si misura ogni 10 minuti; prima ogni secondo si rimettevano uguali, con un evento di cambio del fumetto)
-        if (clock->text () != t) clock->setText (t);
+        if (clock->text () != t)
+          {
+            clock->setText (t);
+            // voce 740: nella barra blu cambia lo spazio per gli altri pezzi
+            if (clock->parentWidget () != m_nbmMock->legendNormal)
+              if (auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ())) bars->refitHeader ();
+          }
         auto const tip = ntp->valid () ? tr ("PC clock offset from %1: %2 s (positive = PC ahead). FT8 needs it within ±0.5 s.")
                                             .arg (ntp->usedServer ().isEmpty () ? ntp->server () : ntp->usedServer ()).arg (ntp->offsetSeconds (), 0, 'f', 3)
                                          : tr ("NTP server %1: %2").arg (ntp->server (), ntp->error ().isEmpty () ? tr ("waiting") : ntp->error ());
@@ -5724,7 +5737,7 @@ void MainWindow::nbmBuildMockupLayout (nbm::TopBars * bars)
         // voce 320: anche con i volumi sotto Tx1-Tx6 (scheda stretta) restano sotto i volumi: prima questo controllo
         // li rimetteva nella riga 3 ogni mezzo secondo e la riga tornava larga 685 px
         if (m_nbmMock && m_nbmMock->volW && m_nbmMock->infoRowLayout)   // voce 111
-          nbmPlaceSideExtra (*m_nbmMock, m_nbmMock->infoRowLayout->indexOf (m_nbmMock->volW) >= 0
+          nbmPlaceSideExtra (*m_nbmMock, m_nbmMock->volUnder || m_nbmMock->infoRowLayout->indexOf (m_nbmMock->volW) >= 0   // voce 740
                                          || (m_nbmMock->upperV && m_nbmMock->upperV->indexOf (m_nbmMock->volW) >= 0)
                                          || (m_nbmMock->volsCardSlot && m_nbmMock->volsCardSlot->indexOf (m_nbmMock->volW) >= 0));   // voce 523
         if (m_nbmWatchdogSpin && !m_nbmWatchdogSpin->hasFocus () && m_nbmWatchdogSpin->value () != m_config.watchdog ())
@@ -10483,7 +10496,7 @@ void MainWindow::nbmApplyCompact (bool on)
   mk.compactBar->setVisible (bar);
   if (auto * bl = mk.compactBar->layout ()) bl->setSpacing (on ? 6 : 10);   // voce 60: mezzo schermo, riga piu' fitta
   // IC8TEM-Claude (8/12, vista JTDX): niente legenda e colonna destra stretta anche li' (la barra dei menu resta)
-  if (mk.legendNormal) mk.legendNormal->setVisible (!bar && !mk.jtdxView && !mk.wspr);
+  nbmLegendPlace ();
   if (mk.legendWspr) mk.legendWspr->setVisible (!bar && !mk.jtdxView && mk.wspr);
 
   // colonna destra stretta: senza la colonna delle schede; «Code e liste» (Multi Answer) sotto i comandi
@@ -12881,6 +12894,7 @@ void MainWindow::nbmFitMainArrangement ()
       || !m_nbmMock->rightLayout || !m_nbmMock->leftLayout) return;
   auto& mk = *m_nbmMock;
   if (mk.fitBusy) return;
+  if (nbmSmallMore ()) nbmLegendPlace ();   // voce 740: sopra o sotto i 1100 px
   // IC8TEM-Claude (19/12, voce 538, DK5EW): una passata lenta si scrive nel registro verboso, con la misura della finestra:
   // nel log del 19/12 il thread principale restava fermo secondi durante il ridimensionamento e non si sapeva dove
   QElapsedTimer fitClock;
@@ -13397,6 +13411,7 @@ void MainWindow::nbmFitMainArrangement ()
         }
       nbmSetCardCompact (wasCompact);
       if (mk.setTall) mk.setTall (wasTall);
+      if (wasCompact >= 4) nbmSetCardCompact (wasCompact);   // voce 740
       nbmPlaceTxRows (wasColumn);
       if (mk.placeVolRows) mk.placeVolRows ();   // 13/12 (revisione): una riga o due dipende da Tx1-Tx6 in colonna o in griglia
       if (wasOverflow && mk.setOverflow) mk.setOverflow (true);
@@ -13904,6 +13919,7 @@ void MainWindow::nbmFitMainArrangement ()
       left->setUpdatesEnabled (false);
       nbmSetCardCompact (compact);
       if (mk.setTall) mk.setTall (tall);
+      if (compact >= 4) nbmSetCardCompact (compact);   // voce 740: il posto dei volumi dipende anche dalla variante
       left->setUpdatesEnabled (true);
     }
   if (overflow != mk.overflow && mk.setOverflow) mk.setOverflow (overflow);
@@ -14268,6 +14284,75 @@ QList<QWidget *> MainWindow::nbmCmdOrder () const
           ui->logQSOButton, ui->EraseButton, ui->ignoreButton, ui->ClrAvgButton, ui->sbEchoAvg};
 }
 
+// IC8TEM-Claude (24/12, voce 740): a 1024x768 la scheda stretta era alta 537 px e vinceva la classica (10 righe per pannello).
+// Accanto a frequenza, orologio e DX in colonna, sotto Tx6 restavano ~100 px vuoti: li' vanno i volumi, uno per riga, e il
+// Watchdog TX. W&P, Caccia e Locatori restano sotto, su una riga. Uscendo tutto torna com'era
+template <typename Mockup>   // NbmMockup e' privata di MainWindow
+static void nbmVolsUnderTx (Mockup& mk, QWidget * stack, bool on)
+{
+  if (on == mk.volUnder || !mk.infoRowLayout || !mk.upperV || !mk.volW || !mk.volRow) return;
+  auto * vol = mk.volW.data ();
+  auto * volV = qobject_cast<QVBoxLayout *> (vol->layout ());
+  if (!volV) return;
+  bool const volHidden = vol->isHidden (), exHidden = !mk.sideExtra || mk.sideExtra->isHidden (), stackHidden = stack->isHidden ();
+  if (on)
+    {
+      int const at = mk.infoRowLayout->indexOf (stack);
+      if (at < 0 || mk.upperV->indexOf (vol) < 0) return;
+      int const stretch = mk.infoRowLayout->stretch (at);
+      mk.txStackAlign = int (mk.infoRowLayout->itemAt (at)->alignment ());
+      if (!mk.txUnder)
+        {
+          mk.txUnder = new QWidget {mk.infoRowW};
+          mk.txUnder->setObjectName (QStringLiteral ("nbmTxUnder"));
+          auto * l = new QVBoxLayout {mk.txUnder};
+          l->setContentsMargins (0, 0, 0, 0);
+          l->setSpacing (4);
+        }
+      auto * l = qobject_cast<QVBoxLayout *> (mk.txUnder->layout ());
+      mk.infoRowLayout->removeWidget (stack);
+      mk.infoRowLayout->insertWidget (at, mk.txUnder, stretch);
+      mk.upperV->removeWidget (vol);
+      l->addWidget (stack, 0);
+      l->addWidget (vol, 0);
+      l->addStretch (1);
+      if (mk.sideExtra)
+        {
+          volV->removeWidget (mk.sideExtra);
+          mk.upperV->insertWidget (mk.upperV->indexOf (mk.infoRowW) + 1, mk.sideExtra, 0);
+        }
+      mk.volRow->setDirection (QBoxLayout::TopToBottom);
+      mk.txUnder->show ();
+    }
+  else
+    {
+      auto * l = mk.txUnder ? mk.txUnder->layout () : nullptr;
+      int const at = mk.infoRowLayout->indexOf (mk.txUnder);
+      if (!l || at < 0) return;
+      int const stretch = mk.infoRowLayout->stretch (at);
+      l->removeWidget (stack);
+      l->removeWidget (vol);
+      while (auto * it = l->takeAt (0)) delete it;   // il riempitivo
+      mk.infoRowLayout->removeWidget (mk.txUnder);
+      mk.infoRowLayout->insertWidget (at, stack, stretch, Qt::Alignment (QFlag (mk.txStackAlign)));
+      mk.txUnder->hide ();
+      if (mk.sideExtra)
+        {
+          mk.upperV->removeWidget (mk.sideExtra);
+          volV->addWidget (mk.sideExtra);
+        }
+      mk.upperV->insertWidget (mk.upperV->indexOf (mk.infoRowW) + 1, vol, 0);   // il posto della scheda stretta (want 3)
+      mk.volRow->setDirection (QBoxLayout::LeftToRight);
+    }
+  stack->setVisible (!stackHidden);
+  vol->setVisible (!volHidden);
+  if (mk.sideExtra) mk.sideExtra->setVisible (!exHidden);
+  mk.volUnder = on;
+  mk.volRow->invalidate ();
+  mk.infoRowLayout->invalidate ();
+  mk.upperV->invalidate ();
+}
+
 void MainWindow::nbmSetCardCompact (int level)
 {
   // IC8TEM-Claude (4/12, layout 1.3.13): scheda dei comandi piu' stretta senza togliere nulla
@@ -14299,7 +14384,10 @@ void MainWindow::nbmSetCardCompact (int level)
   //       (mk.volsAside, deciso in nbmFitMainArrangement); vale per ogni compattazione, la scheda si misura senza volumi
   int const want = mk.volsAsideOk () ? 4
                  : mk.msCard.side ? 0 : level >= 4 ? 3 : (level < 1 && !mk.compactView) ? 0 : (mk.wspr || !mk.infoRowLayout ? 1 : 2);
-  int const now = mk.bigRow->indexOf (vol) >= 0 ? 0
+  // voce 740: schermo piccolo, scheda stretta con frequenza, orologio e DX in colonna: volumi sotto Tx6
+  bool const under = want == 3 && mk.tall == 0 && nbmSmallMore ();
+  if (!under) nbmVolsUnderTx (mk, ui->controls_stack_widget, false);
+  int const now = mk.volUnder ? 3 : mk.bigRow->indexOf (vol) >= 0 ? 0
                 : (mk.infoRowLayout && mk.infoRowLayout->indexOf (vol) >= 0) ? 2
                 : (mk.upperV && mk.upperV->indexOf (vol) >= 0) ? 3
                 : (mk.volsCardSlot && mk.volsCardSlot->indexOf (vol) >= 0) ? 4 : 1;
@@ -14351,6 +14439,7 @@ void MainWindow::nbmSetCardCompact (int level)
       if (mk.upperV) mk.upperV->invalidate ();
       if (mk.volsCardSlot) mk.volsCardSlot->invalidate ();
     }
+  if (under) nbmVolsUnderTx (mk, ui->controls_stack_widget, true);
   // vista compatta: i campi Tx1-Tx6 sono stretti, la larghezza che avanza va ai cursori dei volumi
   if (want == 2 && mk.infoRowLayout) mk.infoRowLayout->setStretchFactor (vol, mk.compactView ? 1 : 0);
   // IC8TEM-Claude (19/12, voce 523): nella colonna gli spazi fissi fra i volumi (14 px dopo la barra MS, 10 fra un volume e
@@ -14363,19 +14452,19 @@ void MainWindow::nbmSetCardCompact (int level)
           {
             QSize const h = s->sizeHint ();
             int const len = std::max (h.width (), h.height ());
-            if (want == 4 && len > 0 && !mk.volGaps.contains (s))
+            if ((want == 4 || mk.volUnder) && len > 0 && !mk.volGaps.contains (s))
               {
                 mk.volGaps.insert (s, len);
                 s->changeSize (0, 0, QSizePolicy::Minimum, QSizePolicy::Fixed);
               }
-            else if (want != 4 && mk.volGaps.contains (s))
+            else if (want != 4 && !mk.volUnder && mk.volGaps.contains (s))
               {
                 int const was = mk.volGaps.value (s);
                 if (vert) s->changeSize (0, was, QSizePolicy::Minimum, QSizePolicy::Fixed);
                 else s->changeSize (was, 0, QSizePolicy::Fixed, QSizePolicy::Minimum);
               }
           }
-      if (want != 4) mk.volGaps.clear ();
+      if (want != 4 && !mk.volUnder) mk.volGaps.clear ();
       mk.volRow->invalidate ();
     }
   // Vol TX sulla seconda riga dei volumi (dipende anche dalla variante della scheda, setTall: vedi placeVolRows)
@@ -14463,7 +14552,7 @@ void MainWindow::nbmSetCardCompact (int level)
     // righe (tre di Tx e quella di Tx CQ). A 1256/1280 resta la 1, con i volumi su una riga come approvato
     bool const msWideLevel = mk.mshvView && !mk.compactView && !mk.jtdxView && !mk.msCard.side && !mk.wspr;
     // voce 523: anche nella scheda «Volumi e TX» della colonna Stato (circa 14 px in meno per volume: la scheda entra prima)
-    bool const oneLine = (want == 2 && mk.mshvView && !mk.compactView && !(msWideLevel && level == 2)) || want == 4;
+    bool const oneLine = (want == 2 && mk.mshvView && !mk.compactView && !(msWideLevel && level == 2)) || want == 4 || mk.volUnder;
     auto const d = oneLine ? QBoxLayout::LeftToRight : QBoxLayout::TopToBottom;
     for (auto const& c : mk.volLabelCols)
       if (c && c->direction () != d)
@@ -14498,6 +14587,63 @@ void MainWindow::nbmSetCardCompact (int level)
   if (want != 4 && mk.wrapSideWd) mk.wrapSideWd (false);   // IC8TEM-Claude (19/12, voce 536, IK0NHT): fuori dalla colonna Watchdog TX non va a capo
   if ((want == 3 || rowsFit) && mk.placeVolRows) mk.placeVolRows ();   // 13/12: i comandi appena arrivati sotto i volumi (scheda stretta)
   mk.qsoCard->updateGeometry ();
+}
+
+// IC8TEM-Claude (24/12, voce 740, idea A): sullo schermo piccolo la vista normale non ha la legenda in basso (31 px alle
+// decodifiche). «Segnala problema» resta nel menu Aiuto; lo scarto NTP, col suo menu del tasto destro, va nella barra blu.
+// Sotto i 1100 px la barra blu e' gia' piena (l'orologio mandava «☰ Menu» nel «»»): li' orologio e pulsante del profilo
+// (nbmProfRefresh) stanno nella testata di Frequenza RX
+void MainWindow::nbmLegendPlace ()
+{
+  if (!m_nbmMock || !m_nbmMock->legendNormal) return;
+  auto& mk = *m_nbmMock;
+  bool const normal = !mk.compactView && !mk.mshvView && !mk.jtdxView && !mk.wspr;
+  bool const more = nbmSmallMore ();
+  mk.legendNormal->setVisible (normal && !more);
+  auto * bars = qobject_cast<nbm::TopBars *> (m_nbmBars.data ());
+  if (!mk.ntpClock || !bars) return;
+  auto * head = mk.rhCols ? mk.rhCols->parentWidget () : nullptr;
+  auto * slot = head ? head->findChild<QWidget *> (QStringLiteral ("nbmRxHeadSlot")) : nullptr;
+  bool const inHead = normal && more && head && width () < nbm::headerfit::rows::autoWidth;
+  if (inHead && !slot)
+    if (auto * hl = qobject_cast<QHBoxLayout *> (head->layout ()))
+      {
+        slot = new QWidget {head};
+        slot->setObjectName (QStringLiteral ("nbmRxHeadSlot"));
+        auto * sl = new QHBoxLayout {slot};
+        sl->setContentsMargins (0, 0, 0, 0);
+        sl->setSpacing (6);
+        auto * erase = head->findChild<QToolButton *> (QStringLiteral ("nbmPanelErase"));
+        if (erase) slot->setMaximumHeight (erase->sizeHint ().height ());   // la testata non cresce
+        hl->insertWidget (erase ? hl->indexOf (erase) : -1, slot);
+      }
+  if (slot && slot->isHidden () == inHead)
+    {
+      slot->setVisible (inHead);
+      nbmProfRefresh ();   // il pulsante del profilo segue
+    }
+  QWidget * const home = inHead && slot ? slot : normal && more ? bars->headerRight () : mk.legendNormal.data ();
+  if (mk.ntpClock->parentWidget () == home) return;
+  auto * from = mk.ntpClock->parentWidget () ? mk.ntpClock->parentWidget ()->layout () : nullptr;
+  auto * to = qobject_cast<QBoxLayout *> (home->layout ());
+  if (!to) return;
+  if (from) from->removeWidget (mk.ntpClock);
+  if (home == mk.legendNormal) to->addWidget (mk.ntpClock);
+  else to->insertWidget (0, mk.ntpClock);
+  mk.ntpClock->show ();
+  bars->refitHeader ();
+}
+
+// voce 740: la voce di menu e' cambiata. Le scelte fatte a mano (righe, divisori, scheda Multi Answer) non si toccano
+void MainWindow::nbmSmallMoreApply ()
+{
+  if (!m_nbmMock) return;
+  nbmLegendPlace ();
+  nbmApplyModeBandRows ();
+  m_nbmMock->narrowPushW = -1;   // le larghezze si rifanno
+  m_nbmMock->fitKey.clear ();    // e anche le misure della scheda (i volumi cambiano posto)
+  nbmRefreshMockup ();
+  nbmFitMainArrangementSoon ();
 }
 
 void MainWindow::nbmSetMainArrangement (bool right, bool column)
@@ -16582,7 +16728,7 @@ void MainWindow::nbmRefreshWspr ()
       ui->pbTxNext->setMinimumWidth (ui->pbTxNext->fontMetrics ().horizontalAdvance (ui->pbTxNext->text ()) + 48);
       ui->outAttenuation->setMinimumWidth (wspr ? 80 : 90);   // IC8TEM-Claude (4/12, layout 1.3.12 corretto): 90 come all'avvio, non 120
       if (mk.jtdxView) ui->outAttenuation->setMinimumWidth (0);   // voce 162: nella vista JTDX e' il cursore verticale corto accanto allo strumento
-      if (mk.legendNormal) mk.legendNormal->setVisible (!wspr);
+      nbmLegendPlace ();   // voce 740
       if (auto * bp = findChild<QAbstractButton *> (QStringLiteral ("nbmPanelBypass"))) bp->setVisible (!mk.jtdxView && !mk.wspr);   // voce 399: in WSPR niente filtri
       if (mk.legendWspr) mk.legendWspr->setVisible (wspr);
       // IC8TEM-Claude (6/12, vista compatta): in WSPR la colonna delle schede torna (ciclo, TX, salti di banda)

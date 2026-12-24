@@ -749,6 +749,30 @@ void MainWindow::nbmProfRefresh ()
           lb->setVisible (bottom);
         }
     }
+  // voce 740: schermo piccolo senza legenda e finestra stretta: il pulsante sta nella testata di Frequenza RX
+  if (auto * slot = findChild<QWidget *> (QStringLiteral ("nbmRxHeadSlot")))
+    if (auto * l = qobject_cast<QHBoxLayout *> (slot->layout ()))
+      {
+        auto * rb = slot->findChild<QToolButton *> (QStringLiteral ("nbmProfRxBtn"));
+        bool const here = bottom && !slot->isHidden ();
+        if (!rb && here)
+          {
+            rb = new QToolButton {slot};
+            rb->setObjectName (QStringLiteral ("nbmProfRxBtn"));
+            rb->setPopupMode (QToolButton::InstantPopup);
+            rb->setMenu (m_nbmProfBtn->menu ());
+            rb->setFocusPolicy (Qt::NoFocus);
+            rb->setAutoRaise (true);
+            rb->setStyleSheet (m_nbmProfBtn->styleSheet ());
+            l->insertWidget (0, rb);
+          }
+        if (rb)
+          {
+            rb->setText (m_nbmProfBtn->text ());
+            rb->setToolTip (m_nbmProfBtn->toolTip ());
+            rb->setVisible (here);
+          }
+      }
   // la fascia in basso della vista compatta (e MSHV) non e' la barra di stato: li' un secondo pulsante, stesso menu
   if (m_nbmProfBtn)
     if (auto * foot = findChild<QWidget *> (QStringLiteral ("nbmCompactFoot")))

@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // NBMODES-IC8TEM, voci 230-237: scheda «Varie» delle Impostazioni. Vedi NbmExtrasPage.hpp.
 #include "NbmExtrasPage.hpp"
+#include "NbmSmallMore.hpp"
+#include "NbmTheme.hpp"
 
 #include <algorithm>
 
@@ -33,7 +35,8 @@ namespace nbm
       auto * f = new QFormLayout {g};
       modeBandRows_ = new QComboBox {g};
       modeBandRows_->setObjectName (QStringLiteral ("nbmModeBandRowsChoice"));
-      modeBandRows_->addItem (tr ("Automatic (hidden below 1100 px of window width)"), QStringLiteral ("auto"));
+      modeBandRows_->addItem (nbm::isSmallScreen () && settings_->value (nbm::smallmore::settingsKey (), true).toBool ()
+                              ? tr ("Automatic (hidden on this small screen)") : tr ("Automatic (hidden below 1100 px of window width)"), QStringLiteral ("auto"));
       modeBandRows_->addItem (tr ("Always shown"), QStringLiteral ("show"));
       modeBandRows_->addItem (tr ("Always hidden"), QStringLiteral ("hide"));
       modeBandRows_->setToolTip (tr ("<html><head/><body><p>The Mode and Band rows under the blue bar at the top (normal view).</p>"

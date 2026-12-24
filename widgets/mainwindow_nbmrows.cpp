@@ -16,6 +16,7 @@
 #include "Logger.hpp"
 #include "models/Bands.hpp"
 #include "widgets/NbmHeaderFit.hpp"
+#include "widgets/NbmSmallMore.hpp"
 #include "widgets/NbmStrips.hpp"
 #include <QAbstractItemView>
 #include <QAction>
@@ -35,7 +36,8 @@
 bool MainWindow::nbmModeBandRowsOn () const
 {
   using namespace nbm::headerfit;
-  return rows::shown (rows::choiceFrom (m_settings->value ("NBM/Layout/ModeBandRows").toString ()), width ());
+  // voce 740: sullo schermo piccolo in automatico sempre nascoste
+  return nbm::smallmore::rowsShown (rows::choiceFrom (m_settings->value ("NBM/Layout/ModeBandRows").toString ()), width (), nbmSmallMore ());
 }
 
 void MainWindow::nbmModeBandRowsSetup ()
@@ -53,6 +55,7 @@ void MainWindow::nbmModeBandRowsSetup ()
       nbmApplyModeBandRows ();
     });
   ui->menuView->addAction (act);
+  nbmSmallMoreSetup ();   // voce 740
   // IC8TEM-Claude (22/12, voce 568, IK0NHT; approvata da IC8TEM): le voci di «☰» in orizzontale. Facoltativa, spenta di serie
   auto * row = new QAction {tr ("Menu entries in a row (if there is room)"), this};
   m_nbmMenuRowAct = row;
