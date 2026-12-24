@@ -499,38 +499,50 @@ class="toc-section-number">17.1</span> Before you start</a></li>
 id="toc-answering-a-cq-step-by-step"><span
 class="toc-section-number">17.2</span> Answering a CQ, step by
 step</a></li>
+<li><a href="#who-answers-your-cq-automatic-or-by-hand"
+id="toc-who-answers-your-cq-automatic-or-by-hand"><span
+class="toc-section-number">17.3</span> Who answers your CQ: automatic or
+by hand</a></li>
+<li><a href="#q65-the-boxes-are-cleared-after-the-qso"
+id="toc-q65-the-boxes-are-cleared-after-the-qso"><span
+class="toc-section-number">17.4</span> Q65: the boxes are cleared after
+the QSO</a></li>
+<li><a href="#q65-staying-in-cq-after-a-qso"
+id="toc-q65-staying-in-cq-after-a-qso"><span
+class="toc-section-number">17.5</span> Q65: staying in CQ after a
+QSO</a></li>
 <li><a href="#removing-the-dx-clear-dx"
 id="toc-removing-the-dx-clear-dx"><span
-class="toc-section-number">17.3</span> Removing the DX: «Clear
+class="toc-section-number">17.6</span> Removing the DX: «Clear
 DX»</a></li>
 <li><a href="#calling-cq-step-by-step"
 id="toc-calling-cq-step-by-step"><span
-class="toc-section-number">17.4</span> Calling CQ, step by step</a></li>
+class="toc-section-number">17.7</span> Calling CQ, step by step</a></li>
 <li><a href="#double-click-start-from-tx1-or-from-the-report"
 id="toc-double-click-start-from-tx1-or-from-the-report"><span
-class="toc-section-number">17.5</span> Double-click: start from Tx1 or
+class="toc-section-number">17.8</span> Double-click: start from Tx1 or
 from the report?</a></li>
 <li><a href="#when-transmission-starts"
 id="toc-when-transmission-starts"><span
-class="toc-section-number">17.6</span> When transmission starts</a></li>
+class="toc-section-number">17.9</span> When transmission starts</a></li>
 <li><a href="#auto-sequence-the-extra-rules"
 id="toc-auto-sequence-the-extra-rules"><span
-class="toc-section-number">17.7</span> Auto-sequence: the extra
+class="toc-section-number">17.10</span> Auto-sequence: the extra
 rules</a></li>
 <li><a href="#logging-the-qso" id="toc-logging-the-qso"><span
-class="toc-section-number">17.8</span> Logging the QSO</a></li>
+class="toc-section-number">17.11</span> Logging the QSO</a></li>
 <li><a href="#wanted-and-dxpedition"
 id="toc-wanted-and-dxpedition"><span
-class="toc-section-number">17.9</span> Wanted and DXpedition</a></li>
+class="toc-section-number">17.12</span> Wanted and DXpedition</a></li>
 <li><a href="#automatic-hound-and-superfox"
 id="toc-automatic-hound-and-superfox"><span
-class="toc-section-number">17.10</span> Automatic Hound and
+class="toc-section-number">17.13</span> Automatic Hound and
 SuperFox</a></li>
 <li><a href="#common-mistakes-in-qsos"
 id="toc-common-mistakes-in-qsos"><span
-class="toc-section-number">17.11</span> Common mistakes in QSOs</a></li>
+class="toc-section-number">17.14</span> Common mistakes in QSOs</a></li>
 <li><a href="#tips-for-old-pcs-3" id="toc-tips-for-old-pcs-3"><span
-class="toc-section-number">17.12</span> Tips for old PCs</a></li>
+class="toc-section-number">17.15</span> Tips for old PCs</a></li>
 </ul></li>
 <li><a href="#multi-answer-1" id="toc-multi-answer-1"><span
 class="toc-section-number">18</span> Multi Answer</a>
@@ -1106,7 +1118,7 @@ explained in «Slow PCs: the decoder adapts by itself».</p>
 class="header-section-number">1.4</span> CPU, GPU and RAM
 optimizations</h2>
 <p>NBMODES-IC8TEM is designed for old PCs too: Windows 7, 4 GB of RAM, 2
-cores. These are the optimizations measured from 1.9.0 to 1.13.0.</p>
+cores. These are the optimizations measured from 1.9.0 to 1.14.0.</p>
 <h3 id="cpu"><a name="cpu"></a><span class="header-section-number">1.4.1</span> CPU</h3>
 <table>
 <colgroup>
@@ -1176,6 +1188,11 @@ cores. These are the optimizations measured from 1.9.0 to 1.13.0.</p>
 <td>1.13.0</td>
 <td>Program start-up</td>
 <td>20.4 → 15.6 s of CPU</td>
+</tr>
+<tr>
+<td>1.14.0</td>
+<td>FT8 decoder with 2 threads, same lines found</td>
+<td>4.78 → 1.88 s (−61%)</td>
 </tr>
 </tbody>
 </table>
@@ -1493,8 +1510,9 @@ spare.</li>
 <li>Leave <strong>View › Text with FreeType (less CPU, after
 restart)</strong> ticked (Windows only, on by default since 1.10.0): it
 draws the characters with much less CPU.</li>
-<li>Leave the <strong>Sensitive engine (experimental)</strong> off: in
-FT4 it costs about 45% more CPU.</li>
+<li>Do not switch the <strong>Sensitive engine (experimental)</strong>
+on yourself: in FT4 it costs about 45% more CPU. By itself it comes on
+only if the PC is fast.</li>
 <li>Look at <strong>Help › Resources (RAM and CPU)…</strong> now and
 then: it shows how much memory and processor NBMODES uses.</li>
 <li>Close other heavy programs (a browser with many tabs) while you are
@@ -1612,16 +1630,21 @@ tooltips</strong> (on by default).</li>
 «Display» box, <strong>Language (requires restart):</strong> field, or
 at start-up with <code>--language &lt;code&gt;</code> (for example
 <code>nbmodes.exe --language it</code>), which takes precedence. There
-are 37 translation files (English has two, American and British);
+are 38 translation files (English has two, American and British);
 Arabic, Hebrew and Urdu are read from right to left. The standard
-buttons (OK, Cancel, Yes, No) are translated where Qt has the
-translation.</li>
+buttons (OK, Cancel, Yes, No) are translated in every language (since
+1.14 also in Swedish, Estonian, Norwegian, Romanian, Greek, Lithuanian,
+Hindi, Indonesian, Icelandic, Thai, Urdu and Slovenian).</li>
 <li>If you use another language the names change, but the position of
 the commands stays the same.</li>
 <li>In the 15 languages added last (Arabic, Czech, Greek, Hebrew, Hindi,
 Indonesian, Icelandic, Korean, Lithuanian, Norwegian, Dutch, Romanian,
 Slovak, Thai, Urdu) the original WSJT-X texts are also translated since
 1.10.0; some new NBMODES windows stay in English, and the manual is the
+English one.</li>
+<li>Since 1.14 there is also <strong>Slovenian</strong>, for the whole
+program. It is a machine translation not yet checked by a Slovenian
+amateur: if you find a wrong term, write to IC8TEM. The manual is the
 English one.</li>
 </ul>
 <h2 id="how-to-read-the-what-is-new-chapters"><a name="how-to-read-the-what-is-new-chapters"></a><span
@@ -2978,9 +3001,10 @@ spectrum drawing › Automatic (GPU if suitable)</strong> it tries the GPU
 again after 7 days (a new driver may have fixed the fault); with
 <strong>Always with the GPU</strong> it stays on the GPU.</li>
 <li><strong>Panel history</strong> (item 481): on PCs with 4 GB of RAM
-or less the decode panels keep the last 2000 lines, so memory does not
-grow in long sessions; in the 32-bit version always 2000. On the other
-PCs the history stays as it was.</li>
+or less the decode panels keep the last 1000 lines (2000 up to 1.13), so
+memory does not grow in long sessions; in the 32-bit version with more
+than 4 GB they are 2000. On the other PCs the history stays as it was.
+ALL.TXT always has every line.</li>
 <li><strong>Faster CALL3.TXT</strong> (item 486): it is read in a
 fraction of a second, the late phase does not keep a second copy of it
 in memory, and the file is saved at most once an hour and on
@@ -5430,9 +5454,104 @@ notices</strong>: the last 20, with the UTC time. The same list is in
 <li>No sound. The red boxes at the top («No receive audio» and the like)
 do not change.</li>
 </ul>
+<h3 id="more-commands-in-the-compact-1024-and-jtdx-views"><a name="more-commands-in-the-compact-1024-and-jtdx-views"></a><span
+class="header-section-number">13.4.1</span> More commands in the
+compact, 1024 and JTDX views</h3>
+<p>Since 1.14.0 (item 741) there is no need to go back to the normal
+view for these:</p>
+<ul>
+<li><strong>JTDX view</strong>: <strong>Ignore</strong> next to
+<strong>Stop</strong>; vertical <strong>RX volume</strong> and
+<strong>AGC</strong> next to the TX volume; in MSK144 <strong>F
+Tol</strong>, <strong>T/R</strong> and <strong>Sh</strong> to the right
+of azimuth and distance, and the RX periods under the buttons;
+<strong>◀▶</strong> (TX into the free gap) next to ▲ ▼. At the bottom, a
+click on the <strong>mode name</strong> opens the list of modes and a
+click on <strong>WD</strong> changes the minutes of the watchdog. A
+right click on <strong>AutoTX</strong> chooses who gets the answer after
+your CQ.</li>
+<li><strong>Compact and 1024 views</strong>, in the
+<strong>Commands</strong> box: <strong>◀▶</strong>, <strong>Sh</strong>
+(MSK144), <strong>Lookup</strong> and <strong>Add</strong>; in the 1024
+view the RX volume too.</li>
+<li>In every view a <strong>right click on the Hunt button</strong>
+opens its options.</li>
+</ul>
 <h2 id="normal-view-arrangement-and-small-screens"><a name="normal-view-arrangement-and-small-screens"></a><span
 class="header-section-number">13.5</span> Normal view arrangement and
 small screens</h2>
+<h3 id="more-decodes-on-small-screens-item-740-from-1.14"><a name="more-decodes-on-small-screens-item-740-from-1.14"></a><span
+class="header-section-number">13.5.1</span> More decodes on small
+screens (item 740, from 1.14)</h3>
+<p>With the small screen setting (automatic below 1600×900, so 1024×768
+and 1366×768 too, or chosen by you) the controls take less room and the
+decodes more. Nothing changes on large screens.</p>
+<ul>
+<li><strong>Normal view</strong>: the Mode and Band rows are replaced by
+the two lists in the blue bar, and the strip at the bottom goes away.
+The NTP clock moves to the blue bar; if the window is narrower than 1100
+pixels, clock and profile are next to the title of Rx Frequency.
+<strong>⚑ Report a problem</strong> stays in the <strong>Help</strong>
+menu.</li>
+<li><strong>MSHV view</strong>: the spectrum is lower and Band Activity
+a little wider.</li>
+<li><strong>Compact view</strong>: Rx Frequency is wider and taller; the
+box with Multi Answer and «Who hears me» opens when Multi Answer is
+on.</li>
+</ul>
+<table>
+<colgroup>
+<col width="20%" />
+<col width="20%" />
+<col width="20%" />
+<col width="20%" />
+<col width="20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Lines of Band Activity / Rx Frequency</th>
+<th>1024×768, before</th>
+<th>after</th>
+<th>1366×768, before</th>
+<th>after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Normal view</td>
+<td>10 / 10</td>
+<td>37 / 6</td>
+<td>30 / 6</td>
+<td>37 / 11</td>
+</tr>
+<tr>
+<td>MSHV view</td>
+<td>26 / 5</td>
+<td>28 / 7</td>
+<td>24 / 6</td>
+<td>28 / 9</td>
+</tr>
+<tr>
+<td>Compact view</td>
+<td>37 / 7</td>
+<td>37 / 10</td>
+<td>37 / 7</td>
+<td>37 / 10</td>
+</tr>
+</tbody>
+</table>
+<p>The numbers change a little with the font and the language. The 1024
+and JTDX views stay as they were.</p>
+<p><strong>Your choices stay</strong>: dividers you moved, Mode and Band
+rows shown by hand and open boxes do not change, not even when updating.
+The height of the spectrum in the MSHV view is always set by the
+program. To go back to the previous arrangement untick <strong>☰ › View
+› More decodes on the small screen</strong>: it applies at once.</p>
+<p><strong>Closer lines.</strong> <strong>☰ › View › Closer
+lines</strong> removes space between one decode and the next: about 20%
+more lines, in every view and on every screen, with the same font. It is
+off by default, because the lines touch each other more; it applies at
+once, to the lines already written too.</p>
 <p><strong>View › Main window arrangement</strong> offers three choices
 for the normal view:</p>
 <ul>
@@ -5447,7 +5566,7 @@ closest one that fits and writes it to the log («Disposizione finestra»
 line). If you choose it while you are in another view (compact, MSHV,
 JTDX), the choice is saved and applies when you go back to the normal
 view.</p>
-<h3 id="small-screen"><a name="small-screen"></a><span class="header-section-number">13.5.1</span>
+<h3 id="small-screen"><a name="small-screen"></a><span class="header-section-number">13.5.2</span>
 Small screen</h3>
 <p>For screens smaller than 1600×900, in <strong>File › Settings ›
 General</strong>, <strong>Display</strong> box, there is <strong>Screen
@@ -5464,7 +5583,7 @@ one is <strong>MS Shell Dlg 2 at 10 points</strong> (in 1.10.0; before
 it was 8 points and hard to read). The choice applies from the next
 start.</p>
 <h3 id="the-spectrum-on-43-monitors-and-narrow-windows"><a name="the-spectrum-on-43-monitors-and-narrow-windows"></a><span
-class="header-section-number">13.5.2</span> The spectrum on 4:3 monitors
+class="header-section-number">13.5.3</span> The spectrum on 4:3 monitors
 and narrow windows</h3>
 <p>Since 1.11.0 the <strong>Spectrum</strong> window (the waterfall) can
 be made much narrower:</p>
@@ -5496,6 +5615,18 @@ window (it becomes «⋯» where there is little room); the same list opens
 with a <strong>right-click on the header</strong> and, from every view,
 with <strong>☰ › View › Waterfall lines and time</strong>. The choice
 is saved at once.</p>
+<p><strong>Callsigns above the signals in FT8 and FT4 (item 737, from
+1.14).</strong> It is the last entry of the same list, off by default.
+When it is on, every line shown in Band Activity puts the callsign of
+the sending station on its signal, at the bottom of the waterfall: green
+for a CQ, red for a station calling you, grey for the others. A
+<strong>double-click</strong> on the callsign is the same as a
+double-click on its line; a single click chooses the frequency, as
+always. If two callsigns do not fit, the more important one stays: first
+who calls you, then the CQs. Lines hidden by the filters and lines with
+«?» have no callsign. Each one goes away shortly after the station is no
+longer decoded, and all of them go away if you change band, mode or
+radio frequency.</p>
 <table>
 <colgroup>
 <col width="50%" />
@@ -5549,7 +5680,7 @@ change it with «Start» in the Spectrum window.»</p>
 view, put the Spectrum under the main window, 1024 pixels wide: with
 Bins/Pixel 4 you see the whole FT8 band from 0 to 3000 Hz.</p>
 <h3 id="tips-for-old-pcs-1"><a name="tips-for-old-pcs-1"></a><span
-class="header-section-number">13.5.3</span> Tips for old PCs</h3>
+class="header-section-number">13.5.4</span> Tips for old PCs</h3>
 <ul>
 <li><strong>View › Text with FreeType (less CPU, after restart)</strong>
 (Windows only) is on by default: the characters are drawn with FreeType,
@@ -5562,10 +5693,10 @@ and, if needed, <strong>Bands and modes on the right</strong> or the
 <li>The cards of the right column can be closed with a click on the
 title: when closed they take up less space and leave more rows to the
 others.</li>
-<li>Since 1.11.0, on PCs with 4 GB of RAM or less (and always in the
-32-bit version) the decode panels keep the last <strong>2000
-lines</strong> instead of 5000, so memory does not grow in long
-sessions. The detailed log writes at start how many lines it keeps.</li>
+<li>Since 1.14, on PCs with 4 GB of RAM or less the decode panels keep
+the last <strong>1000 lines</strong> instead of 5000 (2000 in the 32-bit
+version with more memory), so memory does not grow in long sessions. The
+detailed log writes at start how many lines it keeps.</li>
 <li>With the window minimized NBMODES does not update the commands that
 cannot be seen; when you open it again it catches up within half a
 second.</li>
@@ -7655,6 +7786,13 @@ itself to what you chose.</p>
 Where it is</h3>
 <p><strong>Decode › PC power</strong>:</p>
 <ul>
+<li><strong>Light or full FT8 decoder…</strong> (since 1.14): the light
+one uses 1 cycle and the «Use low thresholds» sensitivity, about a
+quarter of the work, with about 5% fewer decodes on a crowded band
+(measured on recordings). The full one is the default. At the first
+installation, on PCs with 2 cores and 4 GB, NBMODES asks this by itself,
+once: if you close the notice the full one stays. Those who update do
+not see the question, but find the item here.</li>
 <li><strong>Adapt the decoder to the PC’s power</strong>: on by default.
 Leave it on.</li>
 <li><strong>FT8 candidate thinning (CL)</strong> ▸ <strong>Automatic
@@ -7759,7 +7897,16 @@ FT8 and FT4 give exactly the same lines as before.</p>
 Where it is</h3>
 <p>Listening block › <strong>More…</strong> › <strong>Sensitive engine
 (experimental)</strong>, or <strong>☰ › Decode › Sensitive engine
-(experimental)</strong>. It is <strong>off by default</strong>.</p>
+(experimental)</strong>.</p>
+<p>Since 1.14 it is <strong>automatic</strong> by default, and the
+measured time decides, not the name of the processor. It comes on after
+8 FT4 decodes in a row finished within 0.7 seconds. It goes off as soon
+as one arrives late (over 2 seconds), or after two in a row over 1.5
+seconds; it then takes twice as many to come back, so it does not
+flicker. It needs the <strong>Deep</strong> depth.</p>
+<p>If you set or clear the tick yourself, your choice holds. To go back
+to automatic: <strong>☰ › Decode › PC power › FT4 sensitive engine:
+automatic</strong>.</p>
 <h3 id="how-it-works-2"><a name="how-it-works-2"></a><span
 class="header-section-number">15.5.3</span> How it works</h3>
 <ul>
@@ -8997,16 +9144,49 @@ on by default). When it is on, a 73 goes out after the DX’s RR73, as
 usual. When it is off (as in MSHV) the QSO is logged at the RR73 and
 transmission stops without the 73. It applies to FT8, FT4, FT2 and Q65,
 not to the special activities and not with Multi Answer.</p>
+<h2 id="who-answers-your-cq-automatic-or-by-hand"><a name="who-answers-your-cq-automatic-or-by-hand"></a><span
+class="header-section-number">17.3</span> Who answers your CQ: automatic
+or by hand</h2>
+<p><strong>Auto Seq</strong> carries on a QSO that has already started;
+who gets the answer to your CQ is decided by the <strong>«CQ:»</strong>
+list, in every mode, Q65 included. With <strong>«CQ: None»</strong> (the
+default) you choose with a double click. With <strong>«CQ:
+First»</strong>, or one of the other choices, NBMODES answers by itself.
+Since 1.14.0, if somebody calls you while you are calling CQ with «CQ:
+None», the status line tells you.</p>
+<h2 id="q65-the-boxes-are-cleared-after-the-qso"><a name="q65-the-boxes-are-cleared-after-the-qso"></a><span
+class="header-section-number">17.4</span> Q65: the boxes are cleared
+after the QSO</h2>
+<p>Since 1.14.0, in Q65, when the QSO is <strong>in the log</strong> and
+closed, callsign, locator and messages Tx1-Tx5 are cleared by
+themselves: at once if you receive 73, otherwise after one receive
+period with no further requests. If the station repeats
+<strong>R+report</strong> it has not received your final message:
+everything stays and you can repeat it. While the Log QSO window is
+still open, your OK is awaited. To turn it off: <strong>☰ › Automation
+› Clear the DX call and Tx1-Tx5 after the QSO (Q65)</strong>.</p>
+<h2 id="q65-staying-in-cq-after-a-qso"><a name="q65-staying-in-cq-after-a-qso"></a><span
+class="header-section-number">17.5</span> Q65: staying in CQ after a
+QSO</h2>
+<p>After a QSO Enable Tx goes off. With <strong>☰ › Automation › After
+a QSO go back to CQ by itself (Q65)</strong> (since 1.14.0, off by
+default), if you were calling CQ it comes back on with CQ: at once if
+you receive 73, otherwise after one receive period. <strong>It transmits
+by itself: stay at the radio.</strong> Halt Tx, the watchdog, a fault or
+a change of frequency stop it. If the DX repeats R+report it does not
+start again: you decide.</p>
 <h2 id="removing-the-dx-clear-dx"><a name="removing-the-dx-clear-dx"></a><span
-class="header-section-number">17.3</span> Removing the DX: «Clear
+class="header-section-number">17.6</span> Removing the DX: «Clear
 DX»</h2>
-<p><strong>Clear DX</strong> is next to the DX callsign and locator, in
-every view (since 1.13.0). Where there is little room the button is
-shorter, «× DX» or just «×»: the tooltip gives its name. It empties
-<strong>callsign</strong>, <strong>locator</strong> and
-<strong>reports</strong> and goes back to the CQ (Tx6; in Hound to Tx1).
-The <strong>F4</strong> key and a <strong>right-click on DX
-Call</strong> do the same.</p>
+<p><strong>Clear DX</strong> is the <strong>«×»</strong> inside the DX
+callsign box, on the right, the same in every view (since 1.14.0; in
+1.13.0 it was a button above the locator). In the JTDX view it is among
+the commands too. It empties <strong>callsign</strong>,
+<strong>locator</strong>, <strong>reports</strong> and the messages
+<strong>Tx1-Tx5</strong> and goes back to the CQ (Tx6; in Hound to Tx1).
+It never starts a transmission. A Tx5 you chose to keep stays, unless it
+names the station you removed. The <strong>F4</strong> key and a
+<strong>right-click on DX Call</strong> do the same.</p>
 <ul>
 <li><strong>If a QSO was in progress</strong>, Enable Tx is turned off.
 A message already on the air is completed, not cut in the middle. To
@@ -9020,7 +9200,7 @@ QSOs in the slots go on: the button only empties the box.</li>
 window.</li>
 </ul>
 <h2 id="calling-cq-step-by-step"><a name="calling-cq-step-by-step"></a><span
-class="header-section-number">17.4</span> Calling CQ, step by step</h2>
+class="header-section-number">17.7</span> Calling CQ, step by step</h2>
 <ol style="list-style-type: decimal">
 <li>Click the <strong>Tx6</strong> button (the message
 <code>CQ IK0NHT JN61</code>).</li>
@@ -9041,7 +9221,7 @@ time.</li>
 made by the <strong>«CQ:»</strong> drop-down (see «Auto-sequence: the
 extra rules»).</p>
 <h2 id="double-click-start-from-tx1-or-from-the-report"><a name="double-click-start-from-tx1-or-from-the-report"></a><span
-class="header-section-number">17.5</span> Double-click: start from Tx1
+class="header-section-number">17.8</span> Double-click: start from Tx1
 or from the report?</h2>
 <p>A double-click on a decode prepares the QSO. You can choose how to
 start:</p>
@@ -9103,7 +9283,7 @@ already in their basic form when one of them also has a slash (for
 example <code>/P</code>). In these cases the QSO stops at the
 report.</p>
 <h2 id="when-transmission-starts"><a name="when-transmission-starts"></a><span
-class="header-section-number">17.6</span> When transmission starts</h2>
+class="header-section-number">17.9</span> When transmission starts</h2>
 <p><strong>In FT8 your click starts TX at once</strong>, at any second,
 if it is your transmit period: a double click on a station, a message
 (Tx1–Tx6) or <strong>Enable Tx</strong>. Past 4.5 s the status bar says
@@ -9198,7 +9378,7 @@ decoded. If it is too late, the status bar shows «Tx message not
 changed: … it goes out in the next Tx period» and the new message goes
 out on the next round.</p>
 <h2 id="auto-sequence-the-extra-rules"><a name="auto-sequence-the-extra-rules"></a><span
-class="header-section-number">17.7</span> Auto-sequence: the extra
+class="header-section-number">17.10</span> Auto-sequence: the extra
 rules</h2>
 <p>The auto-sequence works as in WSJT-X. NBMODES adds these rules.</p>
 <p><strong>It follows who answers (W2, like JTDX).</strong> You are
@@ -9242,8 +9422,8 @@ answer W9XYZ. With Multi Answer on, this item works like <strong>CQ:
 First</strong> (Multi Answer decides). The other items of the drop-down
 («CQ: None», «CQ: First», «CQ: Max Dist», «CQ: Max dB», «CQ: Min dB»)
 are explained in the W&amp;P manual.</p>
-<h2 id="logging-the-qso"><a name="logging-the-qso"></a><span class="header-section-number">17.8</span>
-Logging the QSO</h2>
+<h2 id="logging-the-qso"><a name="logging-the-qso"></a><span
+class="header-section-number">17.11</span> Logging the QSO</h2>
 <p><strong>Your RR73 logs at once.</strong> When your
 <strong>RR73</strong> goes out (usually when you are the one calling
 CQ), the QSO goes into the log <strong>at once</strong>, without waiting
@@ -9283,7 +9463,7 @@ and in the same mode, is logged automatically <strong>only once within
 The <strong>Log QSO</strong> button always logs: if you really want a
 second QSO, press it yourself.</p>
 <h2 id="wanted-and-dxpedition"><a name="wanted-and-dxpedition"></a><span
-class="header-section-number">17.9</span> Wanted and DXpedition</h2>
+class="header-section-number">17.12</span> Wanted and DXpedition</h2>
 <p><strong>Accessories › FT8/FT4 › Wanted (W&amp;P) and DXpedition
 lists…</strong> opens the «Wanted and DXpedition» window. One entry per
 line:</p>
@@ -9314,7 +9494,7 @@ calendar once a day (about 12 KB)</strong> and <strong>Update
 now</strong>. Off by default.</li>
 </ul>
 <h2 id="automatic-hound-and-superfox"><a name="automatic-hound-and-superfox"></a><span
-class="header-section-number">17.10</span> Automatic Hound and
+class="header-section-number">17.13</span> Automatic Hound and
 SuperFox</h2>
 <p><strong>☰ › Automation › DXpedition (Fox/Hound) › Automatic Hound
 when a Fox is heard</strong> (on by default).</p>
@@ -9387,7 +9567,7 @@ Hyper-Threading); with fewer it is off. On a PC with 2 cores switch it
 on only if you are expecting a SuperFox.</p>
 </blockquote>
 <h2 id="common-mistakes-in-qsos"><a name="common-mistakes-in-qsos"></a><span
-class="header-section-number">17.11</span> Common mistakes in QSOs</h2>
+class="header-section-number">17.14</span> Common mistakes in QSOs</h2>
 <ul>
 <li><strong>TX does not start after the double-click.</strong> Look at
 the status bar: if it says «Tx not started», you were past about 11 s
@@ -9410,7 +9590,7 @@ is the W2 rule: look at the <code>W2</code> lines in the detailed log.
 If you do not want it, switch it off in the Multi Answer options.</li>
 </ul>
 <h2 id="tips-for-old-pcs-3"><a name="tips-for-old-pcs-3"></a><span
-class="header-section-number">17.12</span> Tips for old PCs</h2>
+class="header-section-number">17.15</span> Tips for old PCs</h2>
 <ul>
 <li>On slow PCs decoding finishes later. Double-click as soon as the
 line appears: in FT8 TX starts at once, but past about 5 s that round
@@ -11510,6 +11690,14 @@ given, <strong>Send</strong> button.</li>
 lines are kept.</li>
 <li>Double click on a «DX de» line: QSY and callsign, never
 transmission.</li>
+<li>Since 1.14.0 a spot changes <strong>mode and frequency
+together</strong> between FT8 and FT4, in the table, in the POTA lines
+and here. If the mode changes, transmission stays off: to call, choose
+Tx1 and turn on Enable Tx. In FT8 and FT4 the radio goes to the working
+frequency and the RX tone to the DX: for a spot at 14,075.3 kHz, dial
+14,074 and tone 1300. The TX tone does not change. With a double click
+Enable Tx comes on only when the radio has confirmed the frequency; Halt
+Tx or another click cancel the call.</li>
 <li>The password never appears. The saved password is sent only when the
 server really asks for it; a secret line typed without a connection is
 not sent, and it says so («(not sent: not connected)»).</li>
@@ -13619,6 +13807,14 @@ copy of the last healthy settings file (<code>.ini.lastgood</code>). If
 at start the file is empty, cut or damaged, it puts the copy back, keeps
 the damaged one with a name ending in
 <code>.rovinato-&lt;date&gt;</code> and warns you.</li>
+<li><strong>Settings of the past days</strong> (item 739, from 1.14):
+NBMODES keeps a copy of the settings for each of the last 7 days you
+used it. With <strong>☰ › File › Settings of the past days…</strong>
+choose the day and press <strong>Go back to this day…</strong>: NBMODES
+closes, and when you open it again you find the radio, audio, profiles
+and options of that day. The log and ALL.TXT are not touched. The
+settings you had before stay in the same list, so you can go back to
+those too.</li>
 </ul>
 <h3 id="memory-radio-and-log"><a name="memory-radio-and-log"></a><span
 class="header-section-number">28.5.3</span> Memory, radio and log</h3>
@@ -14439,11 +14635,11 @@ Automatic (only when the PC is at its limit)</strong>. On a very slow PC
 you can fix it at 40 % (in the tests: 13 % less time for 0.2 % fewer
 lines).</li>
 <li>Do not turn on the <strong>Sensitive engine (experimental)</strong>
-(«More…» panel of the listening block): it is off by default and in FT4
-it costs about 45 % more CPU. If you turn it on and the PC cannot cope,
-it pauses by itself: in the log the line «Motore sensibile sospeso»
-(«sensitive engine paused») appears (in the JTDX view the status bar
-also says so with « · sensitive engine paused»).</li>
+(«More…» panel of the listening block): by itself it comes on only on
+fast PCs, and in FT4 it costs about 45 % more CPU. If you turn it on and
+the PC cannot cope, it pauses by itself: in the log the line «Motore
+sensibile sospeso» («sensitive engine paused») appears (in the JTDX view
+the status bar also says so with « · sensitive engine paused»).</li>
 <li>Leave <strong>View › Text with FreeType (less CPU, after
 restart)</strong> on (Windows only, on by default): it draws the
 characters with much less CPU.</li>
@@ -15374,16 +15570,17 @@ stays compatible (IC8TEM’s decision, 8/12).</li>
 <li><strong>LDPC and superldpc parameters</strong> (item 391, 12/12).
 Different numbers were tried for FT8, FT4 and MSK144 on synthetic and
 real WAV files. Result: by default <strong>nothing changes</strong>.
-From this came the <strong>Sensitive engine (experimental)</strong>, off
-by default, in the <strong>“More…”</strong> panel of the listening
-block. It retries only what the other decoders did not find: in FT4 with
-one more OSD pass (up to 1.13.0 also in FT8, with superldpc). Its lines
-come out with “?”. On slow PCs it switches itself off when the
-adaptation to the PC has to lighten the decoder, and comes back when the
-PC can cope. The engine code is IC8TEM’s. <strong>Not taken:</strong>
-OSD on MSK144 (it gave false lines on real pings), more BP iterations
-(no gain), different LLR scaling (more true lines, but also new false
-lines).</li>
+From this came the <strong>Sensitive engine (experimental)</strong>, in
+the <strong>“More…”</strong> panel of the listening block. It retries
+only what the other decoders did not find: in FT4 with one more OSD pass
+(up to 1.13.0 also in FT8, with superldpc). Its lines come out with “?”.
+By default NBMODES decides from the measured time: on when FT4 decodes
+finish quickly, off when one arrives late. Your own choice always holds;
+to go back: ☰ › Decode › PC power › <strong>FT4 sensitive engine:
+automatic</strong>. The engine code is IC8TEM’s. <strong>Not
+taken:</strong> OSD on MSK144 (it gave false lines on real pings), more
+BP iterations (no gain), different LLR scaling (more true lines, but
+also new false lines).</li>
 </ol>
 <h3 id="compound-callsigns-study-of-jtdx-and-mshv"><a name="compound-callsigns-study-of-jtdx-and-mshv"></a><span
 class="header-section-number">31.4.7</span> Compound callsigns: study of
