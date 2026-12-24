@@ -11,6 +11,7 @@
 #include <QList>
 #include <QString>
 #include <QStringList>
+#include <atomic>
 #include <functional>
 #include <memory>
 
@@ -54,6 +55,38 @@ namespace nbm
 
     private:
       void start ();
+      struct Impl;
+      std::unique_ptr<Impl> d_;
+    };
+
+    // IC8TEM-Claude (24/12, IC8TEM: «porta le correzioni nella 1.14 di nbmodes», revisione): finestre verso il DX in
+    // un thread di lavoro. Corrette le quote, il primo giro verso un DX nuovo legge da 11 a 30 mila pagine sparse dei
+    // riquadri del terreno: fino a 3,2 s di finestra ferma sul PC di sviluppo, di piu' con un disco rigido lento.
+    // Pool proprio a un thread: un lotto KST lungo non ritarda l'avviso, e i lavori girano uno dopo l'altro, quindi
+    // cio' che solo loro toccano (riquadri e terreno gia' letti) non ha bisogno di mutex.
+    class PathWindowsJob
+    {
+    public:
+      struct Result
+      {
+        QList<AsWindow> windows;
+        QString note;                          // modello usato, per il registro
+        int ms {0};                            // calcolo nel thread di lavoro
+      };
+      using Work = std::function<Result (std::atomic_bool const& cancel)>;   // nel thread di lavoro
+      using Done = std::function<void (Result const&)>;                      // nel thread di chi ha creato il lavoro
+
+      PathWindowsJob ();
+      ~PathWindowsJob ();                      // come cancel ()
+      PathWindowsJob (PathWindowsJob const&) = delete;
+      PathWindowsJob & operator = (PathWindowsJob const&) = delete;
+
+      void start (Work work, Done done);       // un lavoro ancora in corso si annulla
+      void cancel ();                          // done non arriva piu'
+      bool running () const;
+      static bool waitForDone (int ms = -1);   // per le prove
+
+    private:
       struct Impl;
       std::unique_ptr<Impl> d_;
     };

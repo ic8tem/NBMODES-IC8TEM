@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "NbmLiveTropo.hpp"
+#include <atomic>
 
 #include <QDir>
 #include <QFile>
@@ -103,7 +104,7 @@ namespace nbm
 
   quint64 LiveTropoData::nextSerial ()
   {
-    static quint64 n = 0;
+    static std::atomic<quint64> n {0};          // oggetti creati nella finestra, refresh () nel thread di lavoro
     return ++n;
   }
 

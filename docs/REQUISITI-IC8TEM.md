@@ -1090,6 +1090,9 @@ Brevi, FATTE il 24/12 (aircraft scatter con i dati di LIVETROPOVHF):
   prima su 12 casi con terreno vero: diverso lo 0,06% dei secondi di finestra, mai piu' di 10 s di fila. Con 100 aerei da
   circa 0,9-1,9 s a 0,14 s per giro (0,3-0,5 s il primo giro con un DX nuovo). Prove test_nbm_livetropo (terrainIsReused,
   terrainEdgeIsExact, terrainHeights, tilesAlternate, newTileIsSeen: riquadri scaricati a programma aperto).
+  Revisione nella 1.14 (24/12): il primo giro verso un DX nuovo legge 11-30 mila pagine sparse dei riquadri, fino a 3,2 s
+  di finestra ferma; ora le finestre verso il DX si calcolano in un thread di lavoro (`PathWindowsJob`). Prove:
+  `test_nbm_aircraft_async` (pathSameAsInline, pathCancelAndRestart), `test_nbm_aircraft_prefilter` (sameWindowsWithTwoK).
 
 Brevi, FATTE il 10/12 sera (voce 145, ramo `v145-filtri-ms`), segnalazione di IC8TEM («l'esclusione dei filtri, ad esempio DL, OK, HB9 ecc., credo che non funzioni in MSK: da me le stazioni passano comunque»):
 - la finestra Filtri, quando e' accesa, nei modi MS esclude i paesi (DXCC si'/no) anche in MSK144, solo dalla vista (Attivita' di banda), come in FT8;

@@ -279,6 +279,71 @@ private Q_SLOTS:
     QCOMPARE (aircraft::GridWindowsJob::batches (), 0);
     QCOMPARE (readyCalls, 0);
   }
+
+  // ---- PathWindowsJob (24/12): finestre verso il DX in un thread di lavoro
+  void pathSameAsInline ()
+  {
+    auto const planes = planesFor (me_, 80, 60);
+    auto const me = me_, dx = GeoPoint::fromLocator ("JN54");
+    auto const now = now_;
+    auto * const gui = QThread::currentThread ();
+    bool other = false;
+    int calls = 0;
+    aircraft::PathWindowsJob::Result got;
+    aircraft::PathWindowsJob job;
+    job.start ([=, &other] (std::atomic_bool const&) {
+        other = QThread::currentThread () != gui;
+        aircraft::PathWindowsJob::Result r;
+        r.windows = aircraft::windows (me, dx, planes, now, 900, 25.0);
+        r.note = "prova";
+        return r;
+      }, [&] (aircraft::PathWindowsJob::Result const& r) {++calls; got = r;});
+    QVERIFY (job.running ());
+    QTRY_COMPARE_WITH_TIMEOUT (calls, 1, 30000);
+    QVERIFY (other);
+    QVERIFY (!job.running ());
+    QCOMPARE (got.note, QString {"prova"});
+    auto const inlineW = aircraft::windows (me, dx, planes, now, 900, 25.0);
+    QVERIFY (!inlineW.isEmpty ());
+    QVERIFY (sameWindows (got.windows, inlineW));
+  }
+
+  // annullato o distrutto col lavoro in corso: il lavoro se ne accorge, nessuna chiamata; il successivo parte dopo
+  void pathCancelAndRestart ()
+  {
+    std::atomic<int> active {0}, most {0}, begun {0};
+    int first = 0, second = 0;
+    auto slow = [&] (std::atomic_bool const& cancel) {
+        ++begun;
+        most = qMax (most.load (), ++active);
+        for (int i = 0; i < 3000 && !cancel; ++i) QThread::msleep (10);
+        QThread::msleep (50);
+        --active;
+        return aircraft::PathWindowsJob::Result {};
+      };
+    auto quick = [&] (std::atomic_bool const&) {
+        most = qMax (most.load (), ++active);
+        --active;
+        return aircraft::PathWindowsJob::Result {};
+      };
+    {
+      aircraft::PathWindowsJob job;
+      job.start (slow, [&] (aircraft::PathWindowsJob::Result const&) {++first;});
+      QTRY_COMPARE (begun.load (), 1);
+      job.cancel ();
+      QVERIFY (!job.running ());
+      job.start (quick, [&] (aircraft::PathWindowsJob::Result const&) {++second;});
+      QTRY_COMPARE_WITH_TIMEOUT (second, 1, 10000);
+      QVERIFY (!job.running ());
+      job.start (slow, [&] (aircraft::PathWindowsJob::Result const&) {++first;});
+      QTRY_COMPARE (begun.load (), 2);
+    }
+    QVERIFY (aircraft::PathWindowsJob::waitForDone (10000));
+    QTest::qWait (100);
+    QCOMPARE (first, 0);
+    QCOMPARE (second, 1);
+    QCOMPARE (most.load (), 1);
+  }
 };
 
 QTEST_GUILESS_MAIN (TestNbmAircraftAsync)
