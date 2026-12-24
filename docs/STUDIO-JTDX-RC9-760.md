@@ -111,7 +111,7 @@ in `ft8-vere` e 55 su 110 in `gh`.
 Sulle registrazioni vere la verità non è nota: delle 92 righe «oltre» di `ft8-vere` e `gh`, 59 sono di stazioni sentite alla stessa
 frequenza in un altro periodo, 25 di stazioni sentite altrove, 8 senza conferma ma con nominativi e locatori coerenti.
 
-**Con il nominativo impostato (AP).** Nessuna falsa in nessun modo.
+**Con il nominativo impostato (AP).** Nessuna falsa nuova in nessun modo; nei messaggi attesi ce n'è una che esce già oggi.
 
 | Modo | Righe vere nuove, 30 giri «me» | Righe vere nuove, 41 giri «qso» | Messaggi attesi (a9), 40 giri |
 |---|---|---|---|
@@ -123,7 +123,7 @@ frequenza in un altro periodo, 25 di stazioni sentite altrove, 8 senza conferma 
 Lo stesso segnale può contare in più giri. Bessel quindi aiuta un poco le righe AP, quasi tutte CQ (a1), ma non i messaggi attesi.
 La seconda prova sui messaggi attesi, cioè l'idea 2 com'è nella rc9, non porta niente.
 
-**CPU.** 20 file (10 `ft8-vere`, 10 `ft8-banda`), due giri a modi alternati, un processo per volta, PC senza compilazioni in corso, tempo
+**CPU.** 20 file (10 `ft8-vere`, 10 `ft8-banda`), due giri a modi alternati, un processo per volta, nessuna compilazione in corso all'inizio e alla fine, tempo
 migliore dei due. Oggi: 3,36 s e 2,69 s per file. Nella tabella ci sono i due aumenti, `ft8-banda` e `ft8-vere`. Su un PC vecchio non è
 stato misurato.
 
