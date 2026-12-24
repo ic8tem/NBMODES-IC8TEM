@@ -134,6 +134,7 @@
 #include "NbmOtherAdifDialog.hpp"   // voce 560
 #include "NbmSettingsImport.hpp"   // IC8TEM-Claude (4/12, import impostazioni)
 #include "NbmSupportBundle.hpp"    // IC8TEM-Claude (10/12, voce 153): Aiuto › Crea pacchetto per l'assistenza
+#include "NbmFt4Alert.hpp"          // voce 765: spot dell'altro modo
 #include "NbmPota.hpp"              // IC8TEM-Claude (10/12, voce 154): spot POTA nella finestra del cluster
 #include <QFileDialog>
 #include <memory>
@@ -18139,7 +18140,10 @@ void MainWindow::nbmClusterWindow ()
         if (m_nbmSpots[i].size () > 8 && m_nbmSpots[i][8].toString () == QLatin1String {"POTA"}) m_nbmSpots.removeAt (i);
       for (auto const& p : list)
         m_nbmSpots.append (QVariantList {p.spot.utc, p.spot.kHz, p.spot.dx, p.spot.grid, p.spot.comment, p.spot.spotter,
-                                         p.spot.band (), nbm::pota::modeKey (p.mode), QStringLiteral ("POTA")});
+                                         p.spot.band (),
+                                         // voce 765: FT4 resta scritto (il filtro lo conta con FT8), se no il clic andava in FT8
+                                         p.mode.toUpper () == QLatin1String ("FT4") ? QStringLiteral ("FT4") : nbm::pota::modeKey (p.mode),
+                                         QStringLiteral ("POTA")});
       std::stable_sort (m_nbmSpots.begin (), m_nbmSpots.end (), [] (QVariantList const& a, QVariantList const& b) {
           return a[0].toDateTime () > b[0].toDateTime ();
         });
@@ -18195,15 +18199,33 @@ void MainWindow::nbmClusterWindow ()
   refreshTimer->setSingleShot (true);
   refreshTimer->setInterval (1500);
   connect (refreshTimer, &QTimer::timeout, this, [this] {nbmClusterRefresh ();});
-  auto qsy = [this, table] (int row, bool call) {
+  // voce 765: il primo clic di un doppio clic cambia modo, il resto del doppio clic sullo stesso DX non deve fare altro (se
+  // no: TX, o la frequenza spostata di nuovo). Il cambio di modo puo' fermare il programma per secondi e intanto la tabella
+  // si rifa': il tempo si conta da quando il programma torna libero
+  struct Changing {QString dx; bool busy {false}; qint64 untilMs {0};};
+  auto changing = std::make_shared<Changing> ();
+  auto qsy = [this, table, changing] (int row, bool call) {
       auto * it = table->item (row, 0);
       if (!it) return;
       auto const kHz = table->item (row, 1)->text ().toDouble ();
       auto const dx = table->item (row, 2)->text ();
       auto const grid = table->item (row, 3)->text ();
+      if (dx == changing->dx && (changing->busy || QDateTime::currentMSecsSinceEpoch () < changing->untilMs)) return;
       LOG_INFO ("DX cluster: QSY " << kHz << " kHz su " << dx << (call ? " e chiamata" : ""));
-      bool const voice = it->data (Qt::UserRole).toString () == QLatin1String {"CW/SSB"};
-      auto apply = [this, kHz, dx, grid, call, voice] {
+      auto const mode = it->data (Qt::UserRole).toString ();
+      // IC8TEM-Claude (24/12, voce 765): spot FT4 mentre si e' in FT8 (o il contrario): frequenza e modo insieme, mai la TX.
+      // Prima cambiava solo la frequenza e il doppio clic chiamava in FT8 sul segmento FT4
+      if (nbmSpotOtherMode (QStringLiteral ("DX cluster"), kHz, dx, grid, mode))
+        {
+          changing->dx = dx;
+          changing->busy = true;
+          QTimer::singleShot (200, table, [changing] {
+              changing->busy = false;
+              changing->untilMs = QDateTime::currentMSecsSinceEpoch () + QApplication::doubleClickInterval ();
+            });
+          return;
+        }
+      auto apply = [this, kHz, dx, grid, call, mode] {
           // QSY rifiutato (TX o Tune): niente nominativo e soprattutto niente Abilita TX sulla banda vecchia
           if (!requestNominalFrequencyChange (Frequency (qRound64 (kHz * 1000.0)), FrequencyRequestOrigin::User))
             {
@@ -18215,9 +18237,10 @@ void MainWindow::nbmClusterWindow ()
           genStdMsgs (m_rpt);
           // IC8TEM-Claude (10/12, voce 154, revisione): spot in SSB o CW (quasi tutti i POTA, con il pulsante HF): il doppio
           // clic fa solo QSY e nominativo, mai la TX automatica in un modo digitale sopra una stazione in fonia
-          if (call && voice)
+          // voce 765: lo stesso con ogni altro modo che non e' quello in corso (per esempio uno spot Q65 in FT8)
+          if (call && nbm::ft4alert::take (mode, m_mode) != nbm::ft4alert::Take::SameMode)
             {
-              LOG_INFO ("DX cluster: spot CW/SSB, niente TX automatica");
+              LOG_INFO ("DX cluster: spot " << mode << " mentre il modo e' " << m_mode << ", niente TX automatica");
               return;
             }
           if (call)
@@ -18287,7 +18310,7 @@ void MainWindow::nbmClusterRefresh ()
   bool const onlyNew = m_settings->value ("NBM/Cluster/OnlyNew", false).toBool ();
   bool const potaOn = m_settings->value ("NBM/Cluster/Pota", false).toBool ();   // voce 154
   // voce 154: righe preparate prima e messe in tabella in un colpo solo (prima insertRow una alla volta)
-  struct Row {QStringList cells; QString modeKey; QString spotter; bool isPota, isNew, countryB4, gridB4, hasGrid;};
+  struct Row {QStringList cells; QString mode; QString spotter; bool isPota, isNew, countryB4, gridB4, hasGrid;};
   QList<Row> rows;
   for (auto const& s : m_nbmSpots)
     {
@@ -18318,7 +18341,7 @@ void MainWindow::nbmClusterRefresh ()
       bool const lotw = m_config.lotw_users ().user (dx);
       rows.append ({QStringList {s[0].toDateTime ().toString ("hh:mm"), QString::number (s[1].toDouble (), 'f', 1), dx, grid,
                                  s[4].toString (), isPota ? QStringLiteral ("POTA") : s[5].toString (), lotw ? QString {"LoTW ●"} : QString {}},
-                    modeKey, s[5].toString (), isPota, isNew, countryB4, gridB4, !grid.isEmpty ()});
+                    mode, s[5].toString (), isPota, isNew, countryB4, gridB4, !grid.isEmpty ()});
     }
   table->setUpdatesEnabled (false);
   table->setRowCount (0);
@@ -18329,7 +18352,7 @@ void MainWindow::nbmClusterRefresh ()
       for (int c = 0; c < row.cells.size (); ++c)
         {
           auto * it = new QTableWidgetItem {row.cells[c]};
-          if (c == 0) it->setData (Qt::UserRole, row.modeKey);   // voce 154: doppio clic senza TX sugli spot CW/SSB
+          if (c == 0) it->setData (Qt::UserRole, row.mode);   // voce 154: doppio clic senza TX sugli spot CW/SSB; voce 765: il modo vero, anche FT4
           if (c == 2 || row.isNew)
             {
               QFont f = it->font ();

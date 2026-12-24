@@ -87,7 +87,8 @@ bool MainWindow::nbmDxExpedition (QString const& call, QString const& grid, QStr
 }
 
 // La radio su un DX, col suo modo: doppio clic dell'ascolto a banda larga e clic sulla riga FT4
-void MainWindow::nbmDxTune (QString const& source, double rf, int audio, QString const& call, QString const& mode)
+void MainWindow::nbmDxTune (QString const& source, double rf, int audio, QString const& call, QString const& mode,
+                            QString const& grid)
 {
   LOG_INFO (source.toStdString () << ": QSY " << qint64 (rf) << " Hz, " << call << " " << mode);
   // IC8TEM-Claude (16/12, voce 62 / T3): un DX sentito in FT4 mentre la radio e' in FT8 (o il contrario): si cambia
@@ -112,7 +113,7 @@ void MainWindow::nbmDxTune (QString const& source, double rf, int audio, QString
           showStatusRefusal (tr ("%1 is in %2: the radio does not move in Fox/Hound mode").arg (call, mode));
           return;
         }
-      nbmSpotQsy (source, what, [this, source, rf, audio, call, mode] {
+      nbmSpotQsy (source, what, [this, source, rf, audio, call, mode, grid] {
           if (m_specOp == SpecOp::FOX || m_specOp == SpecOp::HOUND) return;
           if (RigFrequencyChangePolicy::nominal_qsy_locked (rigFrequencyActivity ()))
             {
@@ -121,10 +122,14 @@ void MainWindow::nbmDxTune (QString const& source, double rf, int audio, QString
             }
           LOG_INFO (source.toStdString () << ": cambio di modo " << m_mode << " -> " << mode << " per " << call);
           requestModeChange ({mode, ModeEntry::RetunePolicy::Explicit, Frequency (qRound64 (rf)), false, true});
-          QTimer::singleShot (150, this, [this, audio, call, mode] {
+          QTimer::singleShot (150, this, [this, audio, call, mode, grid] {
               if (m_mode != mode) return;
               if (audio > 0) ui->RxFreqSpinBox->setValue (audio);
-              if (!call.isEmpty ()) ui->dxCallEntry->setText (call);
+              if (call.isEmpty ()) return;
+              ui->dxCallEntry->setText (call);
+              // voce 765: locatore dello spot, e messaggi per questo DX (se no restavano quelli della stazione di prima)
+              if (!grid.isEmpty ()) ui->dxGridEntry->setText (grid);
+              genStdMsgs (m_rpt);
             });
         });
       activateWindow ();
@@ -207,6 +212,17 @@ void MainWindow::nbmFt4FromWide (QString, double dialHz, int audioHz, int, QStri
   nbmFt4Refresh ();
 }
 
+// Frequenza di uno spot del cluster -> dial e nota, con le frequenze di lavoro di FT8 o FT4
+void MainWindow::nbmClusterDial (double kHz, char const * mode, double& dialHz, int& audio) const
+{
+  auto const wanted = qstrcmp (mode, "FT4") ? Modes::FT8 : Modes::FT4;
+  QList<double> dials;
+  // frequency_list (), non il modello: quello e' filtrato sul modo in corso e le frequenze dell'altro non ci sono
+  for (auto const& item : m_config.frequencies ()->frequency_list ())
+    if (item.mode_ == wanted) dials << double (item.frequency_);
+  nbm::ft4alert::splitRf (kHz * 1000., dials, dialHz, audio);
+}
+
 // DX cluster: solo gli spot che dicono FT4, solo le bande scelte nella finestra del cluster e non tolte dalle pillole
 void MainWindow::nbmFt4FromCluster (nbm::ClusterSpot const& s)
 {
@@ -221,11 +237,7 @@ void MainWindow::nbmFt4FromCluster (nbm::ClusterSpot const& s)
   d.grid = s.grid;
   d.spotter = s.spotter.isEmpty () ? QStringLiteral ("?") : s.spotter;
   d.flags = nbmDxFlags (d.call, d.grid, s.kHz * 1000., QStringLiteral ("FT4"), &d.band, &d.country);
-  QList<double> dials;
-  // frequency_list (), non il modello: quello e' filtrato sul modo in corso (FT8) e le frequenze FT4 non ci sono
-  for (auto const& item : m_config.frequencies ()->frequency_list ())
-    if (item.mode_ == Modes::FT4) dials << double (item.frequency_);
-  nbm::ft4alert::splitRf (s.kHz * 1000., dials, d.dialHz, d.audio);
+  nbmClusterDial (s.kHz, "FT4", d.dialHz, d.audio);
   qint64 const now = QDateTime::currentMSecsSinceEpoch ();
   d.atMs = s.utc.isValid () ? qMin (now, s.utc.toMSecsSinceEpoch ()) : now;
   m_nbmFt4->offer (d, now);

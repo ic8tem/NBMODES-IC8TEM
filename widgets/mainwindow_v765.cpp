@@ -1,0 +1,196 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// IC8TEM-Claude (24/12, voce 765): uno spot che dice FT4 preso mentre si e' in FT8 (o il contrario). Nella tabella del DX
+// cluster, dove stanno anche i POTA, il doppio clic spostava solo la frequenza e accendeva Abilita TX: si chiamava in FT8 sul
+// segmento FT4. La finestra Telnet spostava anche lei solo la frequenza. Ora frequenza e modo cambiano insieme per la strada
+// di nbmDxTune (mainwindow_v748.cpp). Le regole sono in NbmFt4Alert.hpp (test_nbm_ft4_alert); in fondo la prova nel programma.
+#include "mainwindow.h"
+#include "ui_mainwindow.h"
+
+#include <QCoreApplication>
+#include <QDateTime>
+#include <QFile>
+#include <QMouseEvent>
+#include <QTableWidget>
+#include <QTextStream>
+#include <QTimer>
+
+#include "Logger.hpp"
+#include "Configuration.hpp"
+#include "NbmCluster.hpp"
+#include "NbmFt4Alert.hpp"
+#include "NbmPota.hpp"
+#include "NbmTelnetWindow.hpp"
+
+// Mai la TX: dopo il cambio di modo la accende l'operatore, i messaggi sono gia' quelli del DX nuovo
+bool MainWindow::nbmSpotOtherMode (QString const& source, double kHz, QString const& dx, QString const& grid, QString const& mode)
+{
+  if (nbm::ft4alert::take (mode, m_mode) != nbm::ft4alert::Take::ChangeMode) return false;
+  if (m_config.rig_listen_only ()) return false;   // la radio la comanda un altro NBMODES: anche il modo resta il suo
+  double dial = 0;
+  int audio = 0;
+  nbmClusterDial (kHz, mode == QLatin1String ("FT4") ? "FT4" : "FT8", dial, audio);
+  nbmDxTune (source, dial, audio, dx, mode, grid);
+  return true;
+}
+
+// NBM_SPOT_CHECK=<file> (ctest test_wsjtx_spot_mode): spot finti nella tabella del cluster, clic veri. Scrive OK/ERRORE nel
+// file ed esce con 1 se c'e' un errore. Con NBM_TEST_NO_TX la TX non parte; se Abilita TX si accende si legge subito dopo il clic
+void MainWindow::nbmSpotCheck (QString const& file)
+{
+  struct State {QStringList lines; int errors {0}; bool tx {false};};
+  auto st = std::make_shared<State> ();
+  auto now = [this, st] {
+      return QStringLiteral ("modo %1, %2 Hz, nota %3, DX «%4» %5, Abilita TX %6, Tx1 «%7»").arg (m_mode)
+        .arg (qint64 (displayedDialFrequency ())).arg (ui->RxFreqSpinBox->value ()).arg (ui->dxCallEntry->text (), ui->dxGridEntry->text (),
+             st->tx ? QStringLiteral ("acceso dal clic") : QStringLiteral ("spento"), ui->tx1->text ());
+    };
+  auto check = [st, now] (QString const& what, bool ok) {
+      if (!ok) ++st->errors;
+      st->lines << (ok ? QStringLiteral ("OK     ") : QStringLiteral ("ERRORE ")) + what + QStringLiteral (": ") + now ();
+    };
+  auto at = [this] (char const * mode, qint64 dial, char const * dx) {
+      return m_mode == QLatin1String (mode) && qint64 (displayedDialFrequency ()) == dial && ui->dxCallEntry->text () == QLatin1String (dx);
+    };
+  auto spot = [this] (char const * dx, double kHz, char const * comment, char const * grid) {
+      nbm::ClusterSpot s;
+      s.utc = QDateTime::currentDateTimeUtc ();
+      s.kHz = kHz;
+      s.dx = QString::fromLatin1 (dx);
+      s.grid = QString::fromLatin1 (grid);
+      s.comment = QString::fromLatin1 (comment);
+      s.spotter = QStringLiteral ("IZ0AAA");
+      return s;
+    };
+  // clic vero sulla riga: premi e rilascia; il doppio clic arriva 250 ms dopo, come da un mouse
+  auto send = [this, st, check] (char const * dx, QList<QEvent::Type> const& types) {
+      auto * t = m_nbmClusterWin ? m_nbmClusterWin->findChild<QTableWidget *> ("nbmClusterTable") : nullptr;
+      for (int r = 0; t && r < t->rowCount (); ++r)
+        if (t->item (r, 2)->text () == QLatin1String (dx))
+          {
+            t->scrollToItem (t->item (r, 2));
+            QPoint const c = t->visualItemRect (t->item (r, 2)).center ();
+            for (auto type : types)
+              {
+                QMouseEvent e {type, c, t->viewport ()->mapToGlobal (c), Qt::LeftButton,
+                               type == QEvent::MouseButtonRelease ? Qt::NoButton : Qt::LeftButton, Qt::NoModifier};
+                QCoreApplication::sendEvent (t->viewport (), &e);
+              }
+            st->tx = st->tx || m_auto;   // subito: poi la prova senza TX lo spegne da sola
+            return;
+          }
+      check (QStringLiteral ("riga di %1 nella tabella").arg (dx), false);
+    };
+  auto click = [st, send] (char const * dx) {
+      st->tx = false;
+      send (dx, {QEvent::MouseButtonPress, QEvent::MouseButtonRelease});
+    };
+  auto twice = [this, click, send] (char const * dx) {
+      click (dx);
+      QTimer::singleShot (250, this, [send, dx] {send (dx, {QEvent::MouseButtonDblClick, QEvent::MouseButtonRelease});});
+    };
+  auto quiet = [this] {if (m_auto) auto_tx_mode (false);};
+  QList<std::function<void ()>> steps;
+  steps << [this] {
+        nbmDropAlerts (true);
+        m_settings->setValue ("NBM/Cluster/Bands", QStringList {"HF", "6m"});
+        m_settings->setValue ("NBM/Cluster/Modes", QStringList {"FT8", "MSK144", "Q65", "CW/SSB"});
+        m_settings->setValue ("NBM/Cluster/OnlyNew", false);
+        m_settings->setValue ("NBM/Cluster/Pota", true);
+        QTimer::singleShot (0, this, [this] {ui->actionFT8->trigger ();});
+      }
+        << [this] {requestNominalFrequencyChange (Frequency (14074000), FrequencyRequestOrigin::User);}
+        << [=] {
+        nbmClusterWindow ();
+        for (auto const& s : {spot ("3Y0J", 14081.2, "FT4 -10 dB", "JD15"), spot ("VP8LP", 14074.9, "FT8 -12 dB", "GD18"),
+                              spot ("P5DX", 14075.3, "FT8 -15 dB", ""), spot ("ZL9A", 50319.5, "FT4", ""), spot ("KH8Q", 50305.0, "Q65-30A", ""),
+                              spot ("T31EU", 14020.0, "CW", "")})
+          Q_EMIT m_nbmCluster->spot (s);
+        if (auto * feed = m_nbmClusterWin->findChild<nbm::PotaFeed *> ("nbmPotaFeed"))
+          {
+            nbm::pota::Spot p;
+            p.spot = spot ("K4SWL", 7048.7, "US-0001", "EM85");
+            p.mode = QStringLiteral ("FT4");
+            Q_EMIT feed->spots ({p});
+          }
+        nbmClusterRefresh ();
+      }
+        << [=] {check (QStringLiteral ("partenza"), m_mode == "FT8" && qint64 (displayedDialFrequency ()) == 14074000); twice ("3Y0J");}
+        << [] {}
+        << [=] {
+        check (QStringLiteral ("FT8, doppio clic su FT4: modo e frequenza insieme, niente TX"), at ("FT4", 14080000, "3Y0J") && !st->tx
+               && ui->RxFreqSpinBox->value () == 1200 && ui->dxGridEntry->text () == "JD15" && ui->tx1->text ().contains ("3Y0J"));
+        twice ("3Y0J");
+      }
+        << [=] {
+        check (QStringLiteral ("gia' in FT4, doppio clic su FT4: QSY e chiamata come prima"), at ("FT4", 14081200, "3Y0J") && st->tx && ui->txrb1->isChecked ());
+        quiet ();
+        twice ("VP8LP");
+      }
+        << [] {}
+        << [=] {
+        check (QStringLiteral ("FT4, doppio clic su FT8: modo e frequenza insieme, niente TX"), at ("FT8", 14074000, "VP8LP") && !st->tx
+               && ui->RxFreqSpinBox->value () == 900 && ui->tx1->text ().contains ("VP8LP"));
+        twice ("P5DX");
+      }
+        << [=] {
+        check (QStringLiteral ("gia' in FT8, doppio clic su FT8: QSY e chiamata come prima"), at ("FT8", 14075300, "P5DX") && st->tx && ui->txrb1->isChecked ());
+        quiet ();
+        click ("ZL9A");
+      }
+        << [] {}
+        << [=] {
+        check (QStringLiteral ("FT8, un clic su FT4: modo e frequenza insieme, niente TX"), at ("FT4", 50318000, "ZL9A") && !st->tx
+               && ui->RxFreqSpinBox->value () == 1500);
+        twice ("KH8Q");
+      }
+        << [=] {
+        check (QStringLiteral ("FT4, doppio clic su Q65: solo la frequenza, niente TX nel modo sbagliato"), at ("FT4", 50305000, "KH8Q") && !st->tx);
+        quiet ();
+        twice ("T31EU");
+      }
+        << [=] {
+        check (QStringLiteral ("doppio clic su CW: solo la frequenza, niente TX, come prima"), at ("FT4", 14020000, "T31EU") && !st->tx);
+        QTimer::singleShot (0, this, [this] {ui->actionFT8->trigger ();});
+      }
+        << [=] {twice ("K4SWL");}
+        << [] {}
+        << [=] {
+        check (QStringLiteral ("FT8, doppio clic su un POTA in FT4: modo cambiato, niente TX"), m_mode == "FT4" && ui->dxCallEntry->text () == "K4SWL" && !st->tx);
+        nbmTelnetWindow ();
+      }
+        << [=] {
+        st->tx = false;
+        if (auto * w = findChild<nbm::TelnetWindow *> ()) Q_EMIT w->spotActivated (spot ("VP8LP", 14074.9, "FT8", "GD18"));
+        st->tx = m_auto;
+      }
+        << [] {}
+        << [=] {
+        check (QStringLiteral ("Telnet, FT4 e spot FT8: modo e frequenza insieme, niente TX"), at ("FT8", 14074000, "VP8LP") && !st->tx
+               && ui->dxGridEntry->text () == "GD18");
+        // Abilita TX acceso su un'altra stazione: si spegne prima di cambiare modo
+        m_auto = true;
+        click ("ZL9A");
+      }
+        << [] {}
+        << [=] {check (QStringLiteral ("con Abilita TX acceso: si spegne e si va"), at ("FT4", 50318000, "ZL9A") && !st->tx);};
+  auto next = std::make_shared<std::function<void (int)>> ();
+  *next = [this, file, steps, next, st] (int i) {
+      if (i < steps.size ())
+        {
+          steps[i] ();
+          QTimer::singleShot (1000, this, [next, i] {(*next) (i + 1);});
+          return;
+        }
+      st->lines << QStringLiteral ("errori: %1").arg (st->errors);
+      QFile f {file};
+      if (f.open (QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text))
+        {
+          QTextStream ts {&f};
+          ts.setCodec ("UTF-8");
+          for (auto const& l : st->lines) ts << l << '\n';
+        }
+      LOG_INFO ("Prova voce 765 scritta in " << file.toStdString ());
+      QCoreApplication::exit (st->errors ? 1 : 0);
+    };
+  (*next) (0);
+}

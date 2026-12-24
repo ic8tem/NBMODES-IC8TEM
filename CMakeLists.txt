@@ -1529,6 +1529,16 @@ if (WSJT_ENABLE_TESTS)
   if (WIN32)
     set_property (TEST test_wsjtx_ft4_alert APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
   endif ()
+  # IC8TEM-Claude (24/12, voce 765): spot FT4 preso in FT8 e il contrario (tabella del cluster, POTA, Telnet), mai la TX nel modo sbagliato
+  add_test (NAME test_wsjtx_spot_mode COMMAND $<TARGET_FILE:wsjtx> --test-mode --rig-name CTEST-SPOT)
+  set_tests_properties (test_wsjtx_spot_mode PROPERTIES
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;NBM_TEST_GUI=1;NBM_TEST_NO_TX=1;NBM_SMALL_SCREEN=1;NBM_SPOT_CHECK=${CMAKE_BINARY_DIR}/spot-modo.txt;WSJT_QMAP_SHARED_MEMORY_KEY=mem_qmap-test_wsjtx_spot_mode"
+    LABELS "gui;integration"
+    PROCESSORS 1
+    TIMEOUT 300)
+  if (WIN32)
+    set_property (TEST test_wsjtx_spot_mode APPEND PROPERTY ENVIRONMENT "QT_QPA_FONTDIR=C:/Windows/Fonts")
+  endif ()
   # IC8TEM-Claude (22/12, voce 554, IW1ACL): spazio nella vista normale con le misure di Linux (Breeze) e del Mac, simulate
   # con NBM_UI_LIKE, e con quelle di Windows: niente riga delle bande vuota, campi schiacciati, comandi tagliati, barre di
   # scorrimento o vuoti nella scheda, e un minimo di righe in Frequenza RX

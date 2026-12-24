@@ -2558,7 +2558,11 @@ private:
                         bool * newMode) const;
   bool nbmDxWanted (QString const& call, QString const& grid) const;
   bool nbmDxExpedition (QString const& call, QString const& grid, QString const& band, QString const& mode) const;
-  void nbmDxTune (QString const& source, double rf, int audio, QString const& call, QString const& mode);
+  void nbmDxTune (QString const& source, double rf, int audio, QString const& call, QString const& mode,
+                  QString const& grid = QString {});
+  void nbmClusterDial (double kHz, char const * mode, double& dialHz, int& audio) const;
+  // voce 765: vero = lo spot e' dell'altro modo fra FT8 e FT4 e ci pensa nbmDxTune
+  bool nbmSpotOtherMode (QString const& source, double kHz, QString const& dx, QString const& grid, QString const& mode);
   int nbmDxFlags (QString const& call, QString const& grid, double rfHz, QString const& mode, QString * band, QString * country) const;
   void nbmFt4Setup ();
   bool nbmFt4Place () const;
@@ -2567,6 +2571,7 @@ private:
   void nbmFt4Refresh ();
   void nbmFt4Click ();
   void nbmFt4Check (QString const& file);         // prova senza schermo (ctest test_wsjtx_ft4_alert)
+  void nbmSpotCheck (QString const& file);        // voce 765, prova senza schermo (ctest test_wsjtx_spot_mode)
   void nbmV655Check (QString const& file);         // voci 655-658, prova senza schermo (ctest test_wsjtx_tx1_*)
   void nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const& borrow);   // voce 405, punto 5
   void nbmApplyInstanceLook (bool on);
