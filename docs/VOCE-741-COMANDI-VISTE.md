@@ -1,7 +1,8 @@
 # Voce 741: comandi che mancano nelle viste (24/12)
 
 IC8TEM: portare nelle viste JTDX, MSHV e compatta i comandi che oggi ci sono solo nella vista normale. Questo è l'elenco
-da cui scegliere. **Il programma non è cambiato.**
+da cui scegliere. **IC8TEM ha scelto: «Sì, tutti e 12» (1-11 e 13).** Fatti il 24/12 in `widgets/mainwindow_v741.cpp`; le tabelle qui
+sotto dicono com'era prima.
 
 Come è fatto: il programma aperto in modalità di prova, una vista dopo l'altra a 1900x1000 in FT8 e MSK144, e l'elenco dei
 comandi che si vedono davvero (strumento `NBM_INV`, `widgets/NbmViewInventory.cpp`). FT4 non è stato guardato a parte;

@@ -2604,6 +2604,14 @@ private:
   void nbmQsoDoneCq (nbm::qsodone::Now n);
   bool m_nbmCqRun {false};        // sto chiamando CQ in Q65
   Frequency m_nbmCqRunDial {0};
+  // IC8TEM-Claude (24/12, voce 741): i comandi che mancavano nelle viste (widgets/mainwindow_v741.cpp)
+  void nbmV741Jtdx (std::function<QWidget * (QWidget *)> const& borrow, QComboBox * modes);
+  void nbmV741Commands (QWidget * in, std::function<QWidget * (QWidget *)> const& take);
+  QPushButton * nbmV741TxGap (QWidget * parent, char const * name);
+  void nbmV741HuntMenu (QWidget * w);
+  void nbmV741ModeMenu (QComboBox * modes);
+  void nbmV741WatchdogMenu ();
+  void nbmV741Check (QString const& file);         // prova senza schermo (ctest test_wsjtx_comandi_viste)
   void nbmV655Check (QString const& file);         // voci 655-658, prova senza schermo (ctest test_wsjtx_tx1_*)
   void nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const& borrow);   // voce 405, punto 5
   void nbmApplyInstanceLook (bool on);

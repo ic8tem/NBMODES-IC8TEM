@@ -10230,6 +10230,7 @@ void MainWindow::nbmApplyJtdxLayout (bool on)
         mk.jtdxSyncs << maTight;
         for (int ms : {100, 400}) QTimer::singleShot (ms, this, maTight);
       }
+      nbmV741Jtdx (borrow, mk.compactMode);   // voce 741: i comandi che stavano solo nella vista normale o nel menu
       if (!mk.jtdxSyncTimer)
         {
           mk.jtdxSyncTimer = new QTimer {this};
@@ -11802,6 +11803,7 @@ void MainWindow::nbmG19BuildCommands (std::function<QWidget * (QWidget *)> const
     g->setColumnStretch (1, 1);
     g->setColumnStretch (3, 1);
   }
+  nbmV741Commands (in, take);   // voce 741: Sh, Ricerca e Aggiungi, ◀▶, Vol RX nella 1024
   v->addStretch (1);
 
   mk.g19Cmd->setWidget (in);
