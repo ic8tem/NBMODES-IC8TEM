@@ -454,6 +454,7 @@ void MainWindow::nbmMenuTree ()
                         ui->actionKeyboard_shortcuts, ui->actionSpecial_mouse_commands,
                         ui->actionShort_list_of_add_on_prefixes_and_suffixes, SEP,
                         act ("nbmActAdaptComputer"), act ("nbmActResources"), act ("nbmActUpdates"), act ("nbmActNotices"), act ("nbmActReport"), act ("nbmActSupportBundle"), act ("nbmActSplashAgain"), SEP,
+                        act ("nbmActGithub"), act ("nbmActKofi"), SEP,
                         ui->actionCopyright_Notice, ui->actionTrademark_Policy, SEP,
                         ui->actionAbout});
 
