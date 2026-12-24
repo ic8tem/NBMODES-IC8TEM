@@ -146,6 +146,7 @@
 #include "widgets/NbmFullProfiles.hpp"   // IC8TEM-Claude 22/12, voce 650: --config e --rig-name
 #include "widgets/NbmIqPrograms.hpp"   // voce 650: riavvio se la radio di prima resta bloccata
 #include "widgets/MessageBox.hpp"       // last to avoid nasty MS macro definitions
+#include "widgets/NbmAircraftAsync.hpp"
 
 extern "C" {
   // Fortran procedures we need
@@ -2590,7 +2591,9 @@ int main(int argc, char *argv[])
       // una copia avviata subito dopo accorcerebbe gli stessi file. ~QApplication aspettava gia' questo thread
       // Voce 652: con lei tutti i lavori in sottofondo, e non piu' senza limite: uno fermo (disco di rete o iCloud che non
       // risponde, portachiavi del Mac) teneva acceso NBMODES senza finestre. Qui ~QApplication li aspettava gia'
-      bool const poolDone = QThreadPool::globalInstance ()->waitForDone (nbm::closing::kPoolWaitMs);
+      bool const poolDone = QThreadPool::globalInstance ()->waitForDone (nbm::closing::kPoolWaitMs)
+        // IC8TEM-Claude (24/12): anche il calcolo degli aerei verso il DX, gia' annullato: puo' essere fermo su un disco lento
+        && nbm::aircraft::PathWindowsJob::waitForDone (nbm::closing::kPoolWaitMs);
 
       // IC8TEM-Claude (18/12, voce 499, IC8TEM: «Copia di sicurezza»): dopo l'ultimo salvataggio della chiusura, se il
       // .ini e' sano diventa la copia di sicurezza (durante la sessione lo fa MainWindow una volta al minuto)

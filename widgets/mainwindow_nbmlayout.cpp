@@ -19208,6 +19208,11 @@ namespace
     QNetworkAccessManager * net {nullptr};
     QTimer * timer {nullptr};
     QList<nbm::Aircraft> planes;
+    // IC8TEM-Claude (24/12, revisione): terreno gia' letto attorno alle due stazioni e dati LIVETROPOVHF da cui viene.
+    // Lo tocca solo il thread di lavoro (un lavoro alla volta), che ne tiene una copia del puntatore
+    struct Terrain {nbm::AsTerrain read; quint64 serial {0};};
+    std::shared_ptr<Terrain> terrain {std::make_shared<Terrain> ()};
+    nbm::aircraft::PathWindowsJob pathJob;     // finestre verso il DX
     QList<nbm::AsWindow> windows;
     QDateTime lastOk;
     QDateTime mutedUntil;
@@ -19441,6 +19446,11 @@ void MainWindow::nbmAircraftStop ()
       st->reply.clear ();
       st->busy = false;
     }
+  if (st->pathJob.running ())
+    {
+      st->pathJob.cancel ();
+      st->busy = false;
+    }
   st->kstJob->cancel ();
   bool const had = !st->planes.isEmpty () || !st->windows.isEmpty ();
   st->planes.clear ();
@@ -19571,11 +19581,11 @@ void MainWindow::nbmAircraftPoll ()
   if (demo) return;
   if (st->busy || !nbmAircraftActive ()) return;   // voce 603: banda cambiata, o altro giro partito, con l'avviso aperto
   st->busy = true;
-  auto finish = [this, st, me, dx, mid] (QList<nbm::Aircraft> const& planes, bool ok) {
-      st->busy = false;
+  auto finish = [this, st, me, dx] (QList<nbm::Aircraft> const& planes, bool ok) {
       auto const now = QDateTime::currentDateTimeUtc ();
       if (!ok)
         {
+          st->busy = false;
           if (!st->lastOk.isValid ()) st->lastOk = now;   // conta i 2 minuti dal primo errore
           return;
         }
@@ -19583,20 +19593,59 @@ void MainWindow::nbmAircraftPoll ()
       st->planes = planes;
       ++st->planesGen;   // voce 19: la cache delle righe KST si rifà con gli aerei nuovi
       // G4 popup 3: quote del terreno e rifrazione dai dati di LIVETROPOVHF, se l'utente ha detto si'
+      std::shared_ptr<nbm::LiveTropoData> const lt = m_settings->value ("NBM/AS/LtUse", false).toBool () ? m_nbmLt : nullptr;
+      double const antennaM = m_settings->value ("NBM/AS/AntennaM", 10.0).toDouble ();
+      double const corridor = m_settings->value ("NBM/AS/CorridorKm", 25.0).toDouble ();
+      auto const terrain = st->terrain;
+      // nel thread di lavoro: solo copie e puntatori condivisi, niente finestra e niente impostazioni
+      auto work = [lt, terrain, antennaM, corridor, me, dx, planes, now] (std::atomic_bool const& cancel) {
+      nbm::aircraft::PathWindowsJob::Result out;
       nbm::AsEnvironment env;
-      QString envNote {"terra liscia, k 4/3"};
-      if (m_nbmLt && m_settings->value ("NBM/AS/LtUse", false).toBool ())
+      out.note = "terra liscia, k 4/3";
+      if (lt)
         {
-          QString detail;
-          double const k = m_nbmLt->kFactor (mid.lat, mid.lon, now, &detail);
-          if (!std::isnan (k)) env.k = k;
-          auto * lt = m_nbmLt.get ();
-          env.elevM = [lt] (double la, double lo) {return lt->elevationM (la, lo);};
-          env.antennaM = m_settings->value ("NBM/AS/AntennaM", 10.0).toDouble ();
-          envNote = QString {"terreno LIVETROPOVHF (antenna %1 m), %2"}.arg (env.antennaM)
-            .arg (std::isnan (k) ? QStringLiteral ("k 4/3 (GFS assente)") : detail);
+          // IC8TEM-Claude (24/12, IC8TEM: «Sì, correggi K»): un profilo GFS per stazione e un k per quota d'aereo,
+          // invece di un solo k dal primo chilometro a meta' percorso
+          auto const pMe = lt->profile (me.lat, me.lon, now), pDx = lt->profile (dx.lat, dx.lon, now);
+          env.kFor = [pMe, pDx, me] (nbm::GeoPoint const& st, double stM, double acM) {
+              return (st.lat == me.lat && st.lon == me.lon ? pMe : pDx).kFor (stM, acM);
+            };
+          // annullato: basta letture dal disco (il terreno letto a meta' si butta qui sotto)
+          env.elevM = [lt, &cancel] (double la, double lo) {return cancel.load () ? 0.0 : lt->elevationM (la, lo);};
+          env.antennaM = antennaM;
+          env.cancel = &cancel;
+          lt->refresh ();                      // LIVETROPOVHF puo' aver scaricato riquadri nel frattempo
+          if (terrain->serial != lt->serial ())
+            {
+              terrain->read.clear ();
+              terrain->serial = lt->serial ();
+            }
+          env.terrain = &terrain->read;
+          auto kNote = [&env] (QString const& who, nbm::GeoPoint const& st, nbm::RefractivityProfile const& p) {
+              double const k = p.kFor (nbm::aircraft::antennaAslM (st, env), 10000.0);
+              return std::isnan (k) ? who + " k 4/3 (GFS assente o scaduto)"
+                                    : QString {"%1 k %2 a 10 km (%3)"}.arg (who).arg (k, 0, 'f', 2).arg (p.detail);
+            };
+          out.note = QString {"terreno LIVETROPOVHF (antenna %1 m), %2"}.arg (env.antennaM)
+            .arg (kNote ("QTH", me, pMe) + ", " + kNote ("DX", dx, pDx));
         }
-      st->windows = nbm::aircraft::windows (me, dx, planes, now, 900, m_settings->value ("NBM/AS/CorridorKm", 25.0).toDouble (), &env);
+      out.windows = nbm::aircraft::windows (me, dx, planes, now, 900, corridor, &env);
+      if (cancel.load ()) terrain->read.clear ();
+      return out;
+      };
+      st->pathJob.start (work, [this, st, me, dx, computedAt = now, n = planes.size ()] (nbm::aircraft::PathWindowsJob::Result const& result) {
+      st->busy = false;
+      auto const now = QDateTime::currentDateTimeUtc ();
+      st->lastOk = now;                        // un calcolo lungo non e' una fonte che tace: niente passaggio alla riserva
+      // cambiato il DX (o il mio locatore) durante il calcolo: queste finestre non sono per lui
+      auto const same = [] (nbm::GeoPoint const& a, nbm::GeoPoint const& b) {return a.valid == b.valid && a.lat == b.lat && a.lon == b.lon;};
+      if (!same (me, nbm::GeoPoint::fromLocator (m_config.my_grid ())) || !same (dx, nbm::GeoPoint::fromLocator (ui->dxGridEntry->text ())))
+        {
+          LOG_INFO ("Aircraft scatter: DX cambiato durante il calcolo, finestre scartate");
+          st->windows.clear ();                // nemmeno quelle del DX di prima
+          return;
+        }
+      st->windows = result.windows;
       // #5/#7: maschera — scarta le finestre con angolo di arrivo troppo alto (aereo troppo alto),
       // sotto l'orizzonte, o con l'aereo oltre una quota massima (lo scatter rende al meglio a ~3 gradi)
       {
@@ -19617,8 +19666,8 @@ void MainWindow::nbmAircraftPoll ()
                     << " finestre su " << st->windows.size () << " (angolo>" << maxAngle << " / sotto orizzonte / quota)");
         st->windows = keep;
       }
-      LOG_INFO ("Aircraft scatter: modello " << envNote.toStdString ());
-      LOG_INFO ("Aircraft scatter: " << planes.size () << " aerei, " << st->windows.size () << " finestre verso " << ui->dxGridEntry->text ());
+      LOG_INFO ("Aircraft scatter: modello " << result.note.toStdString () << ", calcolo di " << result.ms << " ms nel thread di lavoro");
+      LOG_INFO ("Aircraft scatter: " << n << " aerei, " << st->windows.size () << " finestre verso " << ui->dxGridEntry->text ());
       if (auto * w = nbm::AirDataWindow::find (this))   // voce 409: «usato: finestra hh:mm:ss» nella tabella di controllo
         {
           QHash<QString, QDateTime> byHex;
@@ -19628,9 +19677,8 @@ void MainWindow::nbmAircraftPoll ()
       int const lead = m_settings->value ("NBM/AS/AlertLeadS", 60).toInt ();
       for (auto const& w : st->windows)
         {
-          auto const in = now.secsTo (w.start);
           auto const key = w.ac.flight + '|' + ui->dxCallEntry->text () + '|' + w.start.toString ("hhmm");
-          if (in >= 0 && in <= lead && !st->alerted.contains (key)
+          if (nbm::aircraft::alertDue (w, computedAt, now, lead) && !st->alerted.contains (key)
               && (!st->mutedUntil.isValid () || now > st->mutedUntil))
             {
               st->alerted.insert (key);
@@ -19638,6 +19686,7 @@ void MainWindow::nbmAircraftPoll ()
               break;
             }
         }
+      });
     };
   QNetworkRequest req;
   req.setHeader (QNetworkRequest::UserAgentHeader, QString {"NBMODES-IC8TEM/%1"}.arg (NBM_VERSION_STR));

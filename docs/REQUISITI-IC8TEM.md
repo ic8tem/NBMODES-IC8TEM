@@ -1077,6 +1077,23 @@ Versioni da assegnare. Stato verificato il 2/12 sul commit f0789a1 (1.0.3). Stes
 - Log verboso (8/12): «tronca il log verboso a 1 giorno quello attuale, e gli altri li metti a riposo. nel menù file
   metti una opzione per la formazione del log verboso» (voce 75).
 
+Brevi, FATTE il 24/12 (aircraft scatter con i dati di LIVETROPOVHF):
+- Quote del terreno («Correggi l'errore»): le righe dei riquadri .q16 vanno da nord a sud; la riga calcolata era negativa, la
+  quota sempre 0 e nessun monte copriva mai un aereo. Prove test_nbm_livetropo (northToSouth, edges, mountainHidesPlane).
+- Fattore k («Sì, correggi K»): non piu' dal solo primo chilometro a meta' percorso, ma da un raggio seguito strato per strato
+  sul profilo GFS fino alla quota dell'aereo, uno per ciascuna stazione. Punto GFS fino a 3,6 gradi (griglia di 5), corsa
+  scaduta da oltre 6 ore = 4/3. Costo: circa 20 ms ogni 30 s («sto cercando di rendere snello il programma»). Usare gli strati
+  solo con i condotti previsti non fa risparmiare (il file GFS va letto comunque) ed e' meno preciso. Prove
+  test_nbm_livetropo (k..., gfsProfile, windowsPerStation, lineOfSightUsesK, elevationUsesMyK).
+- Controllo del terreno piu' leggero («ok procedi»): `nbm::AsTerrain` legge il terreno una volta per direzione (0,25 gradi) e lo
+  riusa per tutti gli aerei; dove le due direzioni ai lati non sono d'accordo legge quella vera. Confronto con il calcolo di
+  prima su 12 casi con terreno vero: diverso lo 0,06% dei secondi di finestra, mai piu' di 10 s di fila. Con 100 aerei da
+  circa 0,9-1,9 s a 0,14 s per giro (0,3-0,5 s il primo giro con un DX nuovo). Prove test_nbm_livetropo (terrainIsReused,
+  terrainEdgeIsExact, terrainHeights, tilesAlternate, newTileIsSeen: riquadri scaricati a programma aperto).
+  Revisione nella 1.14 (24/12): il primo giro verso un DX nuovo legge 11-30 mila pagine sparse dei riquadri, fino a 3,2 s
+  di finestra ferma; ora le finestre verso il DX si calcolano in un thread di lavoro (`PathWindowsJob`). Prove:
+  `test_nbm_aircraft_async` (pathSameAsInline, pathCancelAndRestart), `test_nbm_aircraft_prefilter` (sameWindowsWithTwoK).
+
 Brevi, FATTE il 10/12 sera (voce 145, ramo `v145-filtri-ms`), segnalazione di IC8TEM («l'esclusione dei filtri, ad esempio DL, OK, HB9 ecc., credo che non funzioni in MSK: da me le stazioni passano comunque»):
 - la finestra Filtri, quando e' accesa, nei modi MS esclude i paesi (DXCC si'/no) anche in MSK144, solo dalla vista (Attivita' di banda), come in FT8;
 - passano sempre le righe per me e del DX in corso, le righe dubbie (voce 74), le righe tardive e i modi a caratteri (FSK441/JTMS/ISCAT/JT6M);

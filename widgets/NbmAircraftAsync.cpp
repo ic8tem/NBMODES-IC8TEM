@@ -190,5 +190,64 @@ namespace nbm
     int GridWindowsJob::maxParallel () {return gMaxActive.load ();}
     bool GridWindowsJob::waitForDone (int ms) {return pool ()->waitForDone (ms);}
     void GridWindowsJob::resetCounters () {gBatches = 0; gCancelled = 0; gMaxActive = 0;}
+
+    // ---------------------------------------------------------------- finestre verso il DX (24/12)
+    namespace
+    {
+      QThreadPool * pathPool ()
+      {
+        static QThreadPool p;
+        static bool const once = [] {
+            p.setMaxThreadCount (1);
+            nbm::applySafeStack (&p);
+            p.setExpiryTimeout (10000);
+            return true;
+          } ();
+        (void) once;
+        return &p;
+      }
+    }
+
+    struct PathWindowsJob::Impl
+    {
+      QObject context;                         // padrone dei watcher: muore col lavoro, quindi niente chiamate dopo
+      std::shared_ptr<std::atomic_bool> cancel;   // vuoto = nessun lavoro in corso
+    };
+
+    PathWindowsJob::PathWindowsJob () : d_ {new Impl} {}
+    PathWindowsJob::~PathWindowsJob () {cancel ();}
+    bool PathWindowsJob::running () const {return bool (d_->cancel);}
+    bool PathWindowsJob::waitForDone (int ms) {return pathPool ()->waitForDone (ms);}
+
+    void PathWindowsJob::cancel ()
+    {
+      if (d_->cancel) d_->cancel->store (true);
+      d_->cancel.reset ();
+    }
+
+    void PathWindowsJob::start (Work work, Done done)
+    {
+      cancel ();
+      auto const token = std::make_shared<std::atomic_bool> (false);
+      d_->cancel = token;
+      auto * watcher = new QFutureWatcher<Result> {&d_->context};
+      QObject::connect (watcher, &QFutureWatcherBase::finished, &d_->context, [this, watcher, token, done] {
+          watcher->deleteLater ();
+          if (token->load ()) return;          // annullato, o sostituito da un lavoro piu' nuovo
+          d_->cancel.reset ();
+          Result failed;
+          failed.note = "calcolo non riuscito";
+          done (nbm::safeResult (*watcher, failed, "Finestre degli aerei verso il DX"));
+        });
+      watcher->setFuture (QtConcurrent::run (pathPool (), [work, token] {
+          if (token->load ()) return Result {};
+          QThread::currentThread ()->setPriority (QThread::LowPriority);
+          QElapsedTimer clock;
+          clock.start ();
+          auto out = work (*token);
+          out.ms = int (clock.elapsed ());
+          return out;
+        }));
+    }
   }
 }

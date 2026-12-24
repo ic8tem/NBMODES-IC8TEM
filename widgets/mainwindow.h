@@ -2478,7 +2478,8 @@ private:
   std::vector<DecodedText> m_nbmWantedCands;
   void nbmSdrAngelFailed (QStringList const& lines, QString const& logPath);   // G4 popup 9
   QPointer<QDialog> m_nbmAngelDlg;
-  std::unique_ptr<nbm::LiveTropoData> m_nbmLt;
+  // condiviso col thread di lavoro (24/12): qui si usa solo dir (), il resto si legge solo la'
+  std::shared_ptr<nbm::LiveTropoData> m_nbmLt;
   // IC8TEM-Claude (22/12, voce 628): domanda sui dati di LIVETROPOVHF gia' fatta in questa sessione, anche se e' ancora aperta
   bool m_nbmLtAskedNow {false};
   void nbmAircraftAlert (QVariant const& window);

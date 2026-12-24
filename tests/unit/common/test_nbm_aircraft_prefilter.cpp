@@ -124,6 +124,29 @@ private Q_SLOTS:
     qInfo ("%s: %d finestre", qPrintable (dxGrid), int (full.size ()));
     QVERIFY2 (sameWindows (full, fast), qPrintable (QString {"%1 finestre senza prefiltro, %2 con"}.arg (full.size ()).arg (fast.size ())));
   }
+
+  // IC8TEM-Claude (24/12, revisione): k diverso per stazione (profili GFS). Con l'orizzonte piu' vicino dei due il
+  // prefiltro scarterebbe aerei che danno finestre: serve il piu' lontano
+  void sameWindowsWithTwoK ()
+  {
+    auto const me = GeoPoint::fromLocator ("JN70CN"), dx = GeoPoint::fromLocator ("JN45");
+    auto const now = QDateTime {QDate {2026, 12, 9}, QTime {4, 0}, Qt::UTC};
+    auto const mid = aircraft::destination (me, aircraft::bearingDeg (me, dx), aircraft::distanceKm (me, dx) / 2);
+    auto const planes = fakePlanes (190, 300, mid.lat - 2.0, 4.0, mid.lon - 3.0, 6.0);
+    int total = 0;
+    for (bool const swap : {false, true})
+      {
+        AsEnvironment env;
+        env.kFor = [me, swap] (GeoPoint const& s, double, double) {return ((s.lat == me.lat && s.lon == me.lon) != swap) ? 1.1 : 2.6;};
+        aircraft::setPrefilter (false);
+        auto const full = aircraft::windows (me, dx, planes, now, 900, 25.0, &env);
+        aircraft::setPrefilter (true);
+        auto const fast = aircraft::windows (me, dx, planes, now, 900, 25.0, &env);
+        QVERIFY2 (sameWindows (full, fast), qPrintable (QString {"%1 senza prefiltro, %2 con"}.arg (full.size ()).arg (fast.size ())));
+        total += full.size ();
+      }
+    QVERIFY (total > 0);
+  }
 };
 
 QTEST_GUILESS_MAIN (TestNbmAircraftPrefilter)

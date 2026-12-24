@@ -297,14 +297,15 @@ void MainWindow::nbmAutoTestLiveTropo ()
   auto const me = nbm::GeoPoint::fromLocator (m_config.my_grid ());
   if (!me.valid) {nbmAutoTestLine ("AVVISO", "LIVETROPOVHF: locatore della stazione mancante"); return;}
   nbm::LiveTropoData lt (dir);
-  QString detail;
-  double const k = lt.kFactor (me.lat, me.lon, QDateTime::currentDateTimeUtc (), &detail);
+  auto const prof = lt.profile (me.lat, me.lon, QDateTime::currentDateTimeUtc ());
   nbmAutoTestLine ("INFO", QString {"quota del terreno al QTH %1: %2 m"}.arg (m_config.my_grid ()).arg (lt.elevationM (me.lat, me.lon), 0, 'f', 0));
-  nbmAutoTestLine (std::isnan (k) ? "AVVISO" : "OK", std::isnan (k) ? QStringLiteral ("fattore k: GFS assente o non vicino") : "fattore k: " + detail);
   nbm::AsEnvironment env;
-  if (!std::isnan (k)) env.k = k;
+  env.kFor = [prof] (nbm::GeoPoint const&, double stM, double acM) {return prof.kFor (stM, acM);};
   env.elevM = [&lt] (double la, double lo) {return lt.elevationM (la, lo);};
   env.antennaM = m_settings->value ("NBM/AS/AntennaM", 10.0).toDouble ();
+  double const k = prof.kFor (nbm::aircraft::antennaAslM (me, env), 10000.0);
+  nbmAutoTestLine (std::isnan (k) ? "AVVISO" : "OK", std::isnan (k) ? QStringLiteral ("fattore k: GFS assente, scaduto o non vicino")
+                   : QString {"fattore k: %1 verso un aereo a 10 km, %2"}.arg (k, 0, 'f', 2).arg (prof.detail));
   QStringList dirs;
   for (int az = 0; az < 360; az += 45)
     {
