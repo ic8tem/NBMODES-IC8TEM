@@ -21,6 +21,21 @@ Pagine consultate il 24/12/2026.
 > `q65_decode_fullaplist` tiene il primo a pari punteggio (`llh>maxllh`) e la riga esce. Il limite del 120F invece era vero ed è
 > corretto con la voce 777: partire solo dalle larghezze di C, D ed E perdeva i segnali stretti, quindi si sommano.
 
+### Cosa prendiamo (25/12)
+
+Solo idee: il codice si scrive da zero e OZ9AAR è citato nel README, in `PROVENIENZA.md` e in `COLLABORATORI.md`.
+
+| Voce | Idea | Stato |
+|---|---|---|
+| 777 | Q65-120F: larghezze anche per i segnali larghi | fatta, nella 1.15.0; provata al simulatore, non in aria |
+| 778 | Echo: SNR giusto anche con echi forti | in lavorazione |
+| 779 | Banco del Q65 con registrazioni vere | in lavorazione |
+| 780 | Q65 anche sopra i 3000 Hz | in lavorazione |
+| 781 | «FTOL multiplo» consigliato in EME | piano pronto, si misura col banco della 779; se non conviene non si fa |
+| — | Messaggi doppi della lista Q65 | chiusa: da noi non è un difetto |
+
+Che cosa resta fuori, e perché, è in fondo alla sezione 4.
+
 ## 1. Scheda
 
 | Voce | Dato | Fonte |

@@ -106,6 +106,7 @@ Idee per singole voci, solo l'idea e nessuna riga copiata (voce 417; lo stato di
 | 212: blocco della TX fra istanze | WS-Hub | WA1HCO |
 | T4: controlli dei nominativi | VKVSkimmer | F5VKV |
 | 443 (16/12): FREQ_RX del log con l'audio RX, frequenza TX nella finestra Log QSO (le etichette RX/TX nel waterfall c'erano già); 404 (da fare): il resto | WSJT-X modificato per il QO-100 (GPLv3) | PA1HD; se un giorno si copia codice, citare PA1HD e DG2YCB anche nel sorgente, in Informazioni e nel README |
+| 777 (24/12, nella 1.15.0): Q65-120F con le larghezze dei segnali larghi, aggiunte a quelle di prima. In lavorazione dal 25/12: 778 (Echo, SNR giusto con echi forti), 779 (banco del Q65 con registrazioni vere), 780 (Q65 sopra i 3000 Hz), 781 («FTOL multiplo» consigliato in EME, solo se le misure lo confermano). Studio in `STUDIO-Q65LIVE-OZ9AAR.md` | Q65Live 0.1.3 (GPLv3): pagine e sorgenti letti, nessuna riga copiata | OZ9AAR |
 
 ## 4. Librerie e programmi esterni
 
