@@ -72,6 +72,80 @@ namespace nbm
     return "medium";
   }
 
+  QVector<double> const& AsTerrain::steps ()
+  {
+    // 250 m vicino alla stazione, poi piu' largo; il terreno oltre 200 km non puo' coprire un aereo in quota
+    static QVector<double> const s = [] {
+        QVector<double> v;
+        for (double x = 0.25; x < 200.0; x += (x < 20.0 ? 0.25 : x < 60.0 ? 0.5 : 1.0)) v << x;
+        return v;
+      } ();
+    return s;
+  }
+
+  void AsTerrain::clear ()
+  {
+    site_[0] = Site {};
+    site_[1] = Site {};
+  }
+
+  AsTerrain::Site & AsTerrain::site (GeoPoint const& station, Elevation const& elevM)
+  {
+    for (int i = 0; i < 2; ++i)
+      if (site_[i].at.valid && site_[i].at.lat == station.lat && site_[i].at.lon == station.lon)
+        {
+          recent_ = i;
+          return site_[i];
+        }
+    recent_ = 1 - recent_;                     // via quella usata meno di recente: cambia il DX, la mia resta
+    auto& s = site_[recent_];
+    s = Site {};
+    s.at = station;
+    s.at.valid = true;
+    s.groundM = std::max (0.0, elevM (station.lat, station.lon));
+    return s;
+  }
+
+  bool AsTerrain::clearPath (GeoPoint const& station, GeoPoint const& plane, double planeAltM, double antennaM, double k,
+                             Elevation const& elevM)
+  {
+    double const d = aircraft::distanceKm (station, plane);
+    if (!elevM || d < 0.5) return true;
+    auto& s = site (station, elevM);
+    auto const& xs = steps ();
+    double const h1 = s.groundM + antennaM;                    // m
+    double const slope = (planeAltM - h1) / d;                 // m per km, retta antenna-aereo
+    double const curv = 1000.0 / (2.0 * kR * k);               // m per km^2, la terra equivalente si alza in mezzo
+    auto ground = [&] (double brg, double x) {
+        auto const p = aircraft::destination (station, brg, x);
+        return std::max (0.0, elevM (p.lat, p.lon));
+      };
+    auto hides = [&] (double g, double x) {return g + curv * x * (d - x) > h1 + slope * x;};
+    auto clearAt = [&] (int dir) {
+        auto& g = s.dirs[dir];
+        if (g.isEmpty ())
+          {
+            g.reserve (xs.size ());
+            for (double x : xs) g << qint16 (std::lround (std::min (32767.0, ground (double (dir) / perDegree, x))));
+          }
+        for (int i = 0; i < xs.size () && xs[i] < d; ++i)
+          if (hides (g[i], xs[i])) return false;
+        return true;
+      };
+    double const brg = aircraft::bearingDeg (station, plane);
+    int const left = int (brg * perDegree) % (360 * perDegree), right = (left + 1) % (360 * perDegree);
+    bool const clear = clearAt (left);
+    if (clear == clearAt (right)) return clear;
+    // le due direzioni memorizzate ai lati non sono d'accordo: bordo di un monte, si legge la direzione vera
+    ++exact_;
+    for (double x : xs)
+      {
+        if (x >= d) break;
+        if (hides (ground (brg, x), x)) return false;
+      }
+    return true;
+  }
+
   namespace aircraft
   {
     QList<Aircraft> parseAirplanesLive (QByteArray const& json)
@@ -197,25 +271,25 @@ namespace nbm
       return std::sqrt (2.0 * kReff * h);
     }
 
+    double antennaAslM (GeoPoint const& station, AsEnvironment const& env)
+    {
+      return (env.elevM ? std::max (0.0, env.elevM (station.lat, station.lon)) : 0.0) + env.antennaM;
+    }
+
+    // IC8TEM-Claude (24/12, IC8TEM: "Si', correggi K"): il k dipende dalla stazione e dalla quota dell'aereo
+    double effectiveK (GeoPoint const& station, double planeAltM, AsEnvironment const& env)
+    {
+      if (!env.kFor) return env.k;
+      double const k = env.kFor (station, antennaAslM (station, env), planeAltM);
+      return std::isnan (k) ? env.k : k;
+    }
+
     bool lineOfSight (GeoPoint const& station, GeoPoint const& plane, double planeAltM, AsEnvironment const& env)
     {
       if (!env.elevM) return true;
-      double const d = distanceKm (station, plane);
-      if (d < 0.5) return true;
-      double const reff = kR * env.k;
-      double const h1 = std::max (0.0, env.elevM (station.lat, station.lon)) + env.antennaM;   // m
-      double const brg = bearingDeg (station, plane);
-      // passo di 250 m vicino alla stazione, poi piu' largo; il terreno oltre 200 km non puo' coprire un aereo in quota
-      double const reach = std::min (d, 200.0);
-      for (double x = 0.25; x < reach; x += (x < 20.0 ? 0.25 : x < 60.0 ? 0.5 : 1.0))
-        {
-          auto const p = destination (station, brg, x);
-          double const ground = std::max (0.0, env.elevM (p.lat, p.lon));
-          double const bulge = x * (d - x) / (2.0 * reff) * 1000.0;           // m
-          double const ray = h1 + (planeAltM - h1) * x / d;
-          if (ground + bulge > ray) return false;
-        }
-      return true;
+      AsTerrain once;
+      return (env.terrain ? *env.terrain : once)
+        .clearPath (station, plane, planeAltM, env.antennaM, effectiveK (station, planeAltM, env), env.elevM);
     }
 
     namespace
@@ -315,19 +389,26 @@ namespace nbm
       bool const pre = prefilter ();
       AsEnvironment const flat;
       AsEnvironment const& e = env ? *env : flat;
-      double const reffK = kR * e.k;
       QList<AsWindow> out;
       if (!me.valid || !dx.valid) return out;
       double const path = distanceKm (me, dx);
       if (path < 50.0) return out;
+      AsTerrain once;
+      auto& terrain = e.terrain ? *e.terrain : once;
       auto const meV = ecef (me.lat, me.lon, 0.0);
       auto const dxV = ecef (dx.lat, dx.lon, 0.0);
       for (auto const& a : planes)
         {
           if (a.altFt < 5000.0 || a.gsKt < 60.0) continue;   // solo aerei in volo di crociera o in salita
           double const kmPerS = a.gsKt * 1.852 / 3600.0;
-          double const hor = std::sqrt (2.0 * reffK * std::max (0.0, a.altFt * 0.3048 / 1000.0));
-          if (pre && !mayGiveWindow (me, dx, a, horizonS, corridorKm, hor)) continue;   // voce 19
+          // un orizzonte per stazione: il raggio si piega soprattutto negli strati bassi vicino a ciascuna antenna
+          double const acAltM = a.altFt * 0.3048;
+          double const kMe = effectiveK (me, acAltM, e), kDx = effectiveK (dx, acAltM, e);
+          double const reffMe = kR * kMe, reffDx = kR * kDx;
+          double const horMe = std::sqrt (2.0 * reffMe * std::max (0.0, acAltM / 1000.0));
+          double const horDx = std::sqrt (2.0 * reffDx * std::max (0.0, acAltM / 1000.0));
+          // voce 19: al prefiltro va l'orizzonte piu' lontano dei due, cosi' non scarta mai un aereo che darebbe finestre
+          if (pre && !mayGiveWindow (me, dx, a, horizonS, corridorKm, std::max (horMe, horDx))) continue;
           GeoPoint const start {a.lat, a.lon, true};
           int inside = -1;
           int losAt = -1;
@@ -349,7 +430,7 @@ namespace nbm
               auto const pm = destination (start, a.trackDeg, kmPerS * mid);
               w.azimuth = bearingDeg (me, pm);
               double const d = distanceKm (me, pm);
-              w.elevation = deg (std::atan2 (altKm - d * d / (2.0 * reffK), d));
+              w.elevation = deg (std::atan2 (altKm - d * d / (2.0 * reffMe), d));
               out << w;
             };
           for (int t = 0; t <= horizonS; ++t)
@@ -358,14 +439,14 @@ namespace nbm
               double const d1 = distanceKm (me, p), d2 = distanceKm (dx, p);
               double const xt = std::fabs (crossTrackKm (me, dx, p));
               double const at = alongTrackKm (me, dx, p);
-              bool ok = d1 < hor && d2 < hor && xt < corridorKm && at > 0.0 && at < path;
+              bool ok = d1 < horMe && d2 < horDx && xt < corridorKm && at > 0.0 && at < path;
               if (ok && e.elevM)
                 {
                   // terreno: si ricontrolla ogni 10 s (l'aereo fa 2-3 km), in mezzo vale l'ultimo esito
                   if (t - losAt >= 10 || losAt < 0)
                     {
-                      double const altM = a.altFt * 0.3048;
-                      losOk = lineOfSight (me, p, altM, e) && lineOfSight (dx, p, altM, e);
+                      losOk = terrain.clearPath (me, p, acAltM, e.antennaM, kMe, e.elevM)
+                        && terrain.clearPath (dx, p, acAltM, e.antennaM, kDx, e.elevM);
                       losAt = t;
                     }
                   ok = losOk;

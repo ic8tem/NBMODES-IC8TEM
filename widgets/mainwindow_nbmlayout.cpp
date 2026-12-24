@@ -19161,6 +19161,8 @@ namespace
     QNetworkAccessManager * net {nullptr};
     QTimer * timer {nullptr};
     QList<nbm::Aircraft> planes;
+    nbm::AsTerrain terrain;                    // terreno gia' letto attorno alle due stazioni
+    quint64 terrainSerial {0};                 // dati LIVETROPOVHF da cui viene
     QList<nbm::AsWindow> windows;
     QDateTime lastOk;
     QDateTime mutedUntil;
@@ -19524,7 +19526,7 @@ void MainWindow::nbmAircraftPoll ()
   if (demo) return;
   if (st->busy || !nbmAircraftActive ()) return;   // voce 603: banda cambiata, o altro giro partito, con l'avviso aperto
   st->busy = true;
-  auto finish = [this, st, me, dx, mid] (QList<nbm::Aircraft> const& planes, bool ok) {
+  auto finish = [this, st, me, dx] (QList<nbm::Aircraft> const& planes, bool ok) {
       st->busy = false;
       auto const now = QDateTime::currentDateTimeUtc ();
       if (!ok)
@@ -19540,14 +19542,29 @@ void MainWindow::nbmAircraftPoll ()
       QString envNote {"terra liscia, k 4/3"};
       if (m_nbmLt && m_settings->value ("NBM/AS/LtUse", false).toBool ())
         {
-          QString detail;
-          double const k = m_nbmLt->kFactor (mid.lat, mid.lon, now, &detail);
-          if (!std::isnan (k)) env.k = k;
+          // IC8TEM-Claude (24/12, IC8TEM: «Sì, correggi K»): un profilo GFS per stazione e un k per quota d'aereo,
+          // invece di un solo k dal primo chilometro a meta' percorso
+          auto const pMe = m_nbmLt->profile (me.lat, me.lon, now), pDx = m_nbmLt->profile (dx.lat, dx.lon, now);
+          env.kFor = [pMe, pDx, me] (nbm::GeoPoint const& st, double stM, double acM) {
+              return (st.lat == me.lat && st.lon == me.lon ? pMe : pDx).kFor (stM, acM);
+            };
           auto * lt = m_nbmLt.get ();
           env.elevM = [lt] (double la, double lo) {return lt->elevationM (la, lo);};
           env.antennaM = m_settings->value ("NBM/AS/AntennaM", 10.0).toDouble ();
+          lt->refresh ();                      // LIVETROPOVHF puo' aver scaricato riquadri nel frattempo
+          if (st->terrainSerial != lt->serial ())
+            {
+              st->terrain.clear ();
+              st->terrainSerial = lt->serial ();
+            }
+          env.terrain = &st->terrain;
+          auto kNote = [&env] (QString const& who, nbm::GeoPoint const& st, nbm::RefractivityProfile const& p) {
+              double const k = p.kFor (nbm::aircraft::antennaAslM (st, env), 10000.0);
+              return std::isnan (k) ? who + " k 4/3 (GFS assente o scaduto)"
+                                    : QString {"%1 k %2 a 10 km (%3)"}.arg (who).arg (k, 0, 'f', 2).arg (p.detail);
+            };
           envNote = QString {"terreno LIVETROPOVHF (antenna %1 m), %2"}.arg (env.antennaM)
-            .arg (std::isnan (k) ? QStringLiteral ("k 4/3 (GFS assente)") : detail);
+            .arg (kNote ("QTH", me, pMe) + ", " + kNote ("DX", dx, pDx));
         }
       st->windows = nbm::aircraft::windows (me, dx, planes, now, 900, m_settings->value ("NBM/AS/CorridorKm", 25.0).toDouble (), &env);
       // #5/#7: maschera — scarta le finestre con angolo di arrivo troppo alto (aereo troppo alto),

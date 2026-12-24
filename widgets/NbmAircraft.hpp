@@ -12,6 +12,7 @@
 #include <QList>
 #include <QString>
 #include <QStringList>
+#include <QVector>
 #include <atomic>
 #include <functional>
 
@@ -49,16 +50,53 @@ namespace nbm
     double elevation {0.0};
   };
 
+  // IC8TEM-Claude (24/12, IC8TEM: «ok procedi», «sto cercando di rendere snello il programma»): terreno attorno alle
+  // stazioni, letto una volta per direzione (passi di 0,25 gradi) e riusato per tutti gli aerei. Prima ogni controllo
+  // rileggeva 300 quote: con 100 aerei oltre un milione di letture e circa 4 s ogni 30 s nel filo dell'interfaccia.
+  // Tiene due stazioni, la mia e il corrispondente: al massimo 1 MB ciascuna, di solito molto meno.
+  class AsTerrain
+  {
+  public:
+    using Elevation = std::function<double (double lat, double lon)>;
+    // vista libera tra l'antenna (suolo + antennaM) e l'aereo, con il fattore k dato
+    bool clearPath (GeoPoint const& station, GeoPoint const& plane, double planeAltM, double antennaM, double k,
+                    Elevation const& elevM);
+    void clear ();
+    int directions () const {return site_[0].dirs.size () + site_[1].dirs.size ();}   // per le prove
+    int exactChecks () const {return exact_;}
+
+  private:
+    struct Site
+    {
+      GeoPoint at;                             // valid = posto occupato
+      double groundM {0.0};
+      QHash<int, QVector<qint16>> dirs;        // direzione -> quote (m) alle distanze di steps ()
+    };
+    static int constexpr perDegree = 4;        // direzioni memorizzate per grado
+    static QVector<double> const& steps ();
+    Site & site (GeoPoint const& station, Elevation const& elevM);
+    Site site_[2];
+    int recent_ {0};
+    int exact_ {0};
+  };
+
   // G4 popup 3: dati di LIVETROPOVHF (quote del terreno Copernicus e rifrazione dal GFS); senza, terra 4/3 liscia
   struct AsEnvironment
   {
-    double k {4.0 / 3.0};                                  // fattore del raggio terrestre equivalente
+    double k {4.0 / 3.0};                                  // fattore del raggio terrestre equivalente, se manca kFor
+    // k per una stazione e una quota d'aereo (m s.l.m.), dal raggio seguito strato per strato; vuota o NaN = k
+    std::function<double (GeoPoint const& station, double stationM, double planeM)> kFor;
     std::function<double (double lat, double lon)> elevM;  // quota del terreno (m), vuota = terra liscia
     double antennaM {10.0};                                // antenna sopra il terreno
+    AsTerrain * terrain {nullptr};                         // terreno gia' letto, da un giro all'altro; vuoto = solo per questo giro
   };
 
   namespace aircraft
   {
+    // quota dell'antenna (m s.l.m.) e k tra una stazione e un aereo a quella quota
+    double antennaAslM (GeoPoint const& station, AsEnvironment const& env);
+    double effectiveK (GeoPoint const& station, double planeAltM, AsEnvironment const& env);
+
     // JSON di airplanes.live (v2: {"ac":[{"hex","flight","t","lat","lon","alt_baro","gs","track"}]})
     QList<Aircraft> parseAirplanesLive (QByteArray const& json);
     // JSON di OpenSky /api/states/all ({"states":[[icao24, callsign, ..., lon(5), lat(6), baro_alt m(7), on_ground(8), velocity m/s(9), track(10)...]]})
