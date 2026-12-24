@@ -464,7 +464,10 @@ void MainWindow::nbmV741Check (QString const& file)
               auto * note = child ("nbmHiddenNote");
               check (w + QStringLiteral (": niente avviso per F Tol e T/R"), !note || note->isHidden ());
               auto * box = child ("nbmJtdxMs");
-              int const free = box ? box->x () - ui->labAz->x () - ui->labAz->fontMetrics ().horizontalAdvance (QStringLiteral ("Az: 325   B: 300   El: 10   12345 km")) : -1;
+              int const az = ui->labAz->fontMetrics ().horizontalAdvance (QStringLiteral ("Az: 325   B: 300   El: 10   12345 km"));
+              // in arabo, ebraico e urdu la vista e' specchiata: azimut a destra, F Tol a sinistra
+              int const free = !box ? -1 : isRightToLeft () ? ui->labAz->geometry ().right () - az - box->geometry ().right ()
+                                                            : box->x () - ui->labAz->x () - az;
               check (w + QStringLiteral (": posto fra azimut e F Tol, %1 px").arg (free), free >= 0);
               return;
             }
