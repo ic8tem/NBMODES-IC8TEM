@@ -120,7 +120,7 @@ subroutine osd174_91_fast(llr,k,apmask,ndeep,message91,cw,nhardmin,dmin)
    do id=1,k
       iw=(id-1)/64+1
       ib=mod(id-1,64)
-      do icol=id,k+20   ! the pivot search limit of osd174_91_slow
+      do icol=id,N   ! IC8TEM-Claude (24/12, voce 744): fino in fondo, non piu' k+20; vedi osd174_91var_fast
          if(btest(cols(iw,icol),ib)) then
             if(icol.ne.id) then
                s=cols(:,id)
@@ -366,7 +366,7 @@ subroutine osd174_91_slow(llr,k,apmask,ndeep,message91,cw,nhardmin,dmin)
 ! Do gaussian elimination to create a generator matrix with the most reliable
 ! received bits in positions 1:k in order of decreasing reliability (more or less).
    do id=1,k ! diagonal element indices
-      do icol=id,k+20  ! The 20 is ad hoc - beware
+      do icol=id,N  ! IC8TEM-Claude (24/12, voce 744): fino in fondo, non piu' k+20; vedi osd174_91var_fast
          iflag=0
          if( genmrb(id,icol) .eq. 1 ) then
             iflag=1

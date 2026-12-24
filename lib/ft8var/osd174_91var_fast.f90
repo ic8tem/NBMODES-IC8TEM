@@ -25,13 +25,13 @@ subroutine osd174_91var_fast(llr,apmask,ndeep,message77,cw,nhardmin,dmin, &
   logical, save :: lfirst=.true.
   integer(int64) cols(2,N),rows(4,K),s(2),mk,x,c0(4),hd(4),nx0(4),nxbest(4),e(4),ap(2),m(4),scr(K),es,w,tmask
   integer indx(N),indices(N),cnt(K)
-  integer i,j,c,id,iw,ib,icol,itmp,b,jw,cstart,nord,ntau,nwork,ia,i1,i2,lastkey,inext,ip,key,ekey,in1,in2,npairs
+  integer i,j,c,id,iw,ib,icol,itmp,b,jw,nord,ntau,nwork,ia,i1,i2,lastkey,inext,ip,key,ekey,in1,in2,npairs
   integer ckey(K),pkey(NPAIR),nxt(NPAIR),head(0:NHASH-1)
   integer*1 pi1(NPAIR),pi2(NPAIR)
   real absrx(N),absr(N),d1,dd
   integer*1 hdb(N),decoded(K)
   integer nbadcrc
-  logical lpre1,lpre2,lmiss
+  logical lpre1,lpre2
 
   !$omp critical(first_osd)
   if(lfirst) then
@@ -60,19 +60,14 @@ subroutine osd174_91var_fast(llr,apmask,ndeep,message77,cw,nhardmin,dmin, &
 
 ! Eliminazione di Gauss: «riga ii = riga ii + riga id» diventa, per ogni colonna con 1 nella riga id,
 ! «colonna + colonna pivot senza il bit id».  Le colonne gia' ridotte a un solo 1 non cambiano piu'.
-  lmiss=.false.
-  cstart=0
+! Il pivot si cerca fino all'ultima colonna: la matrice ha rango 91, quindi c'e' sempre.  WSJT-X si ferma a
+! K+20 e in un caso raro il pivot manca: i primi 91 posti non sono piu' una base e la distanza e' sbagliata.
   do id=1,K
     iw=(id-1)/64+1
     ib=mod(id-1,64)
-    do icol=id,K+20
+    do icol=id,N-1
       if(btest(cols(iw,icol),ib)) exit
     enddo
-    if(icol.gt.K+20) then
-      if(.not.lmiss) cstart=id
-      lmiss=.true.
-      cycle
-    endif
     if(icol.ne.id) then
       s=cols(:,id)
       cols(:,id)=cols(:,icol)
@@ -83,9 +78,7 @@ subroutine osd174_91var_fast(llr,apmask,ndeep,message77,cw,nhardmin,dmin, &
     endif
     s=cols(:,id)
     s(iw)=ibclr(s(iw),ib)
-    c=id
-    if(lmiss) c=cstart
-    do j=c,N
+    do j=id,N
       mk=-iand(shiftr(cols(iw,j),ib),1_int64)
       cols(1,j)=ieor(cols(1,j),iand(mk,s(1)))
       cols(2,j)=ieor(cols(2,j),iand(mk,s(2)))
