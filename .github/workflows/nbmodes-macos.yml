@@ -22,7 +22,7 @@ on:
     inputs:
       version:
         description: "versione mostrata dal programma (es. 1.9.0)"
-        default: "1.14.0"
+        default: "1.15.0"
       hamlib_branch:
         description: "ramo/etichetta di Hamlib"
         default: "4.7.2"
@@ -46,7 +46,7 @@ jobs:
     # senza cache la Qt si compila da sorgente: sul runner Intel ci vuole parecchio (vedi build-macos.yml)
     timeout-minutes: 360
     env:
-      NBM_VERSION: ${{ inputs.version || '1.14.0' }}
+      NBM_VERSION: ${{ inputs.version || '1.15.0' }}
       HAMLIB_BRANCH: ${{ inputs.hamlib_branch || '4.7.2' }}
       ARCH: ${{ matrix.arch }}
       RUNNER: ${{ matrix.runner }}

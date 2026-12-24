@@ -1,9 +1,11 @@
 #ifndef NBM_EXPERIMENTAL_MODES_HPP
 #define NBM_EXPERIMENTAL_MODES_HPP
 // IC8TEM-Claude (11/12, voce 270, IC8TEM: «dato che non è mai avvenuto un collaudo in q65 jt65, questi modi restano
-// spenti, e si avvisa con fumetto e popup se l'operatore li vuole abilitare»): prima release ufficiale 1.9.0. Q65 e
-// JT65 si vedono ma sono bloccati finche' l'operatore non li sblocca (popup o Impostazioni); lo sblocco resta nel .ini
-// in MultiSettings/NbmModoSperimentaleQ65 e MultiSettings/NbmModoSperimentaleJT65, separati (vedi settingsKey). Namespace nbm::expmodes (non nbm::exp: dentro
+// spenti, e si avvisa con fumetto e popup se l'operatore li vuole abilitare»): prima release ufficiale 1.9.0.
+// IC8TEM-Claude (24/12, voce 774, IC8TEM: «1.15 mi serve che q65 jt65 siano abilitati»): Q65 e JT65 sono modi come gli
+// altri, sempre liberi. Le loro chiavi vecchie (MultiSettings/NbmModoSperimentaleQ65 e JT65) non si leggono piu': l'OK
+// delle Impostazioni vi scriveva «falso», quindi cambiare solo il valore di serie li lasciava bloccati a chi aggiorna.
+// Resta col lucchetto solo JTTY, finche' l'operatore non lo sblocca (popup o Impostazioni). Namespace nbm::expmodes (non nbm::exp: dentro
 // namespace nbm nasconderebbe la funzione exp () della libreria matematica). Qui solo le decisioni, senza Qt Widgets, cosi'
 // si provano in tests/unit/common/test_nbm_experimental_modes.cpp.
 #include <QString>
@@ -16,11 +18,11 @@ namespace nbm
     // modi non ancora collaudati in aria.
     // IC8TEM-Claude (20/12, voce 544, IC8TEM per IZ5MMT e I2SVA: «Sì, riaccendilo»): anche JTTY, tolto il 29/11 (D6)
     // e tornato come modo sperimentale: chiave MultiSettings/NbmModoSperimentaleJTTY
-    inline QStringList modes () {return {QStringLiteral ("Q65"), QStringLiteral ("JT65"), QStringLiteral ("JTTY")};}
+    inline QStringList modes () {return {QStringLiteral ("JTTY")};}
 
     inline bool isExperimental (QString const& mode)
     {
-      return mode == QLatin1String ("Q65") || mode == QLatin1String ("JT65") || mode == QLatin1String ("JTTY");
+      return mode == QLatin1String ("JTTY");
     }
 
     // chiave del .ini: vera = sbloccato dall'operatore.
@@ -37,23 +39,17 @@ namespace nbm
 
     struct Unlocked
     {
-      bool q65 {false};    // di serie spenti
-      bool jt65 {false};
-      bool jtty {false};   // voce 544
+      bool jtty {false};   // voce 544, di serie spento
     };
 
     inline bool isLocked (QString const& mode, Unlocked const& u)
     {
-      if (mode == QLatin1String ("Q65")) return !u.q65;
-      if (mode == QLatin1String ("JT65")) return !u.jt65;
       if (mode == QLatin1String ("JTTY")) return !u.jtty;
       return false;
     }
 
     inline Unlocked withUnlocked (Unlocked u, QString const& mode, bool on = true)
     {
-      if (mode == QLatin1String ("Q65")) u.q65 = on;
-      if (mode == QLatin1String ("JT65")) u.jt65 = on;
       if (mode == QLatin1String ("JTTY")) u.jtty = on;
       return u;
     }

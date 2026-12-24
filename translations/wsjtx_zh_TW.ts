@@ -563,8 +563,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.</source>
-        <translation>線上服務(使用但未隨附):PSKReporter(N1DQ)、Club Log、QRZ.com、HamQTH、DX Summit、DM4X 叢集與其他 DX 叢集、ON4KST 聊天室、LoTW(ARRL)、eQSL、來自 airplanes.live 與 OpenSky 的飛機資料。</translation>
+        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from adsb.fi and OpenSky.</source>
+        <translation>線上服務(使用但未隨附):PSKReporter(N1DQ)、Club Log、QRZ.com、HamQTH、DX Summit、DM4X 叢集與其他 DX 叢集、ON4KST 聊天室、LoTW(ARRL)、eQSL、來自 adsb.fi 與 OpenSky 的飛機資料。</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -15034,8 +15034,8 @@ The source was opened read-only.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12592"/>
-        <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
-        <translation>144 MHz 以上,需有 DX 的網格定位:飛機位置來自 airplanes.live(OpenSky 為備援),並在飛機穿越共同空域時提醒。</translation>
+        <source>From 144 MHz up, with the DX locator: aircraft positions from adsb.fi (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
+        <translation>144 MHz 以上,需有 DX 的網格定位:飛機位置來自 adsb.fi(OpenSky 為備援),並在飛機穿越共同空域時提醒。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12601"/>
@@ -15083,8 +15083,8 @@ The source was opened read-only.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12671"/>
-        <source>airplanes.live has not answered for 2 minutes.</source>
-        <translation>airplanes.live 已 2 分鐘沒有回應。</translation>
+        <source>adsb.fi has not answered for 2 minutes.</source>
+        <translation>adsb.fi 已 2 分鐘沒有回應。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12672"/>
@@ -23183,6 +23183,46 @@ Until the file is back, decoding does not start.</source>
     <message>
         <source>Closer lines</source>
         <translation>行距更緊</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes</source>
+        <translation>飛機散射:每次通過的漂移</translation>
+    </message>
+    <message>
+        <source>Drift up to %1 Hz/s (144) · %2 Hz/s (432)</source>
+        <translation>漂移最大 %1 Hz/s (144) · %2 Hz/s (432)</translation>
+    </message>
+    <message>
+        <source>Q65-%1: the signal moves by up to %2 Hz in one transmission. Suggested Max Drift: %3</source>
+        <translation>Q65-%1:訊號在一次發射中最多移動 %2 Hz。建議 Max Drift:%3</translation>
+    </message>
+    <message>
+        <source>Set Max Drift %1</source>
+        <translation>將 Max Drift 設為 %1</translation>
+    </message>
+    <message>
+        <source>With Max Drift other than 0, Q65 only searches around your RX frequency (F Tol).</source>
+        <translation>Max Drift 不為 0 時,Q65 只在您的 RX 頻率附近 (F Tol) 搜尋。</translation>
+    </message>
+    <message>
+        <source>Max Drift set to %1 (it was %2)</source>
+        <translation>Max Drift 已設為 %1(原為 %2)</translation>
+    </message>
+    <message>
+        <source>Drift (Hz/s)</source>
+        <translation>漂移 (Hz/s)</translation>
+    </message>
+    <message>
+        <source>Shift in one transmission (Hz)</source>
+        <translation>一次發射中的移動 (Hz)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes (Q65)…</source>
+        <translation>飛機散射:每次通過的漂移 (Q65)…</translation>
+    </message>
+    <message>
+        <source>Doppler (Hz)</source>
+        <translation>都卜勒 (Hz)</translation>
     </message>
 </context>
 <context>
@@ -38129,8 +38169,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>飛機資料</translation>
     </message>
     <message>
-        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
-        <translation>飛機資料:與 airplanes.live、VHF e Superiori 及 OpenSky 交換</translation>
+        <source>Aircraft data: exchange with adsb.fi, VHF e Superiori and OpenSky</source>
+        <translation>飛機資料:與 adsb.fi、VHF e Superiori 及 OpenSky 交換</translation>
     </message>
     <message>
         <source>Service</source>
@@ -38201,8 +38241,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>收到的文字</translation>
     </message>
     <message>
-        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
-        <translation>airplanes.live 與 OpenSky 使用 HTTPS:資料加密傳輸,但程式以明文(純 JSON)讀取。VHF e Superiori 使用 HTTP:完全不加密。唯一無法讀取的項目是 OpenSky 存取權杖;權杖、密碼與機密在此一律隱藏。</translation>
+        <source>adsb.fi and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>adsb.fi 與 OpenSky 使用 HTTPS:資料加密傳輸,但程式以明文(純 JSON)讀取。VHF e Superiori 使用 HTTP:完全不加密。唯一無法讀取的項目是 OpenSky 存取權杖;權杖、密碼與機密在此一律隱藏。</translation>
     </message>
     <message>
         <source>Only used</source>
@@ -38309,8 +38349,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>缺少</translation>
     </message>
     <message>
-        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
-        <translation>僅作為備援使用:airplanes.live 2 分鐘未回應時使用,之後才是 OpenSky。密碼只保存在系統金鑰圈中,絕不存在設定或日誌中。&lt;br&gt;&lt;b&gt;警告:&lt;/b&gt;此伺服器使用未加密的 HTTP,因此密碼在網路上以可讀形式傳輸。請勿使用您在其他地方使用的密碼。</translation>
+        <source>Used only as a reserve: when adsb.fi has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>僅作為備援使用:adsb.fi 2 分鐘未回應時使用,之後才是 OpenSky。密碼只保存在系統金鑰圈中,絕不存在設定或日誌中。&lt;br&gt;&lt;b&gt;警告:&lt;/b&gt;此伺服器使用未加密的 HTTP,因此密碼在網路上以可讀形式傳輸。請勿使用您在其他地方使用的密碼。</translation>
     </message>
     <message>
         <source>Import .feed file…</source>
@@ -38365,12 +38405,12 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>缺少 DX 網格:輸入 DX 網格之前不交換。</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
-        <translation>每 30 秒交換一次。順序:airplanes.live,然後 VHF e Superiori,然後 OpenSky。</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then VHF e Superiori, then OpenSky.</source>
+        <translation>每 30 秒交換一次。順序:adsb.fi,然後 VHF e Superiori,然後 OpenSky。</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
-        <translation>每 30 秒交換一次。順序:airplanes.live,然後 OpenSky。</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then OpenSky.</source>
+        <translation>每 30 秒交換一次。順序:adsb.fi,然後 OpenSky。</translation>
     </message>
     <message>
         <source>Aircraft scatter works from 144 MHz up: no exchange on this band.</source>
@@ -40318,6 +40358,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Less space between one decode and the next: more lines in every view.</source>
         <translation>解碼行之間的間距更小：所有檢視中顯示更多行。</translation>
+    </message>
+    <message>
+        <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
+        <translation>每次飛機通過時訊號移動有多快,以及 Q65 需要多大的 Max Drift。</translation>
     </message>
 </context>
 <context>

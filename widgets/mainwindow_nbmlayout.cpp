@@ -272,6 +272,7 @@
 #include "NbmPercentGrid.hpp"   // voce 406
 #include <QScopeGuard>
 #include <QTableWidget>
+#include "widgets/NbmQ65Presets.hpp"
 #include <QHeaderView>
 #include <QTreeWidget>
 #include <QInputDialog>
@@ -19208,6 +19209,11 @@ namespace
     QNetworkAccessManager * net {nullptr};
     QTimer * timer {nullptr};
     QList<nbm::Aircraft> planes;
+    // IC8TEM-Claude (24/12, revisione): terreno gia' letto attorno alle due stazioni e dati LIVETROPOVHF da cui viene.
+    // Lo tocca solo il thread di lavoro (un lavoro alla volta), che ne tiene una copia del puntatore
+    struct Terrain {nbm::AsTerrain read; quint64 serial {0};};
+    std::shared_ptr<Terrain> terrain {std::make_shared<Terrain> ()};
+    nbm::aircraft::PathWindowsJob pathJob;     // finestre verso il DX
     QList<nbm::AsWindow> windows;
     QDateTime lastOk;
     QDateTime mutedUntil;
@@ -19341,6 +19347,11 @@ void MainWindow::nbmSetupAircraft ()
   kst->setObjectName (QStringLiteral ("nbmActAircraftKst"));
   connect (kst, &QAction::triggered, this, [this] {nbmAircraftKst ();});
   m_nbmAircraftMenu->addAction (kst);
+  // IC8TEM-Claude (24/12, voce 776, IC8TEM: «in q65 permetti pure la valutazione delle derive per airscatter»)
+  auto * drift = new QAction {tr ("Aircraft scatter: drift of the passes (Q65)…"), this};
+  drift->setObjectName (QStringLiteral ("nbmActAircraftDrift"));
+  connect (drift, &QAction::triggered, this, [this] {nbmAircraftDrift ();});
+  m_nbmAircraftMenu->addAction (drift);
   auto * opt = new QAction {tr ("Aircraft scatter options…"), this};   // #5/#7 maschera a linguette
   opt->setObjectName (QStringLiteral ("nbmActAircraftOptions"));
   connect (opt, &QAction::triggered, this, [this] {nbmAircraftOptions ();});
@@ -19385,6 +19396,7 @@ void MainWindow::nbmSetupAircraft ()
         ui->dxCallEntry->setText ("I4XYZ");
         ui->dxGridEntry->setText ("JN54");
         if (qgetenv ("NBM_AS_DEMO") == "kst") nbmAircraftKst ();
+        else if (qgetenv ("NBM_AS_DEMO") == "drift") nbmAircraftDrift ();
         else if (qgetenv ("NBM_AS_DEMO") == "fallback")
           {
             st->lastOk = QDateTime::currentDateTimeUtc ().addSecs (-180);
@@ -19409,7 +19421,7 @@ void MainWindow::nbmAircraftMenuText ()
   auto * act = findChild<QAction *> (QStringLiteral ("nbmActAircraft"));
   if (!st || !act) return;
   auto text = tr ("Aircraft scatter (ADS-B windows to the DX)");
-  auto tip = tr ("From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) "
+  auto tip = tr ("From 144 MHz up, with the DX locator: aircraft positions from adsb.fi (OpenSky as backup) "
                  "and an alert when a plane crosses the common volume.");
   if (act->isChecked () && st->band == nbm::AircraftBand::Below2m)
     {
@@ -19439,6 +19451,11 @@ void MainWindow::nbmAircraftStop ()
       r->abort ();
       r->deleteLater ();
       st->reply.clear ();
+      st->busy = false;
+    }
+  if (st->pathJob.running ())
+    {
+      st->pathJob.cancel ();
       st->busy = false;
     }
   st->kstJob->cancel ();
@@ -19493,7 +19510,7 @@ void MainWindow::nbmAircraftPoll ()
   auto const path = nbm::aircraft::distanceKm (me, dx);
   auto const mid = nbm::aircraft::destination (me, nbm::aircraft::bearingDeg (me, dx), path / 2);
   auto const now = QDateTime::currentDateTimeUtc ();
-  // IC8TEM-Claude (16/12, voce 409, IC8TEM: VHF e Superiori «di riserva»): airplanes.live non risponde da 2 minuti ->
+  // IC8TEM-Claude (16/12, voce 409, IC8TEM: VHF e Superiori «di riserva»): adsb.fi non risponde da 2 minuti ->
   // VHF e Superiori, se il file .feed e' stato importato; poi, se tace anche quello per 2 minuti, OpenSky come prima
   auto const vrs = nbm::airdata::vrsAccess (m_settings);
   if (st->useVrs && !vrs.ready ())   // fonte tolta mentre era in uso: si passa a OpenSky come se tacesse
@@ -19505,15 +19522,15 @@ void MainWindow::nbmAircraftPoll ()
     {
       st->useVrs = true;
       st->lastOk = now;   // due minuti anche per la riserva
-      LOG_INFO ("Aircraft scatter: airplanes.live non risponde da 2 minuti, passo a VHF e Superiori");
+      LOG_INFO ("Aircraft scatter: adsb.fi non risponde da 2 minuti, passo a VHF e Superiori");
     }
-  // G4 popup 4: airplanes.live non risponde da 2 minuti -> OpenSky
+  // G4 popup 4: adsb.fi non risponde da 2 minuti -> OpenSky
   if (!st->useOpenSky && st->lastOk.isValid () && st->lastOk.secsTo (now) >= 120)
     {
       if (st->useVrs) LOG_INFO ("Aircraft scatter: anche VHF e Superiori non risponde da 2 minuti");
       st->useVrs = false;
       st->useOpenSky = true;
-      LOG_INFO ("Aircraft scatter: airplanes.live non risponde da 2 minuti, passo a OpenSky");
+      LOG_INFO ("Aircraft scatter: adsb.fi non risponde da 2 minuti, passo a OpenSky");
       if (!st->toldFallback)
         {
           st->toldFallback = true;
@@ -19523,7 +19540,7 @@ void MainWindow::nbmAircraftPoll ()
           auto * title = new QLabel {QString {"⚠ "} + tr ("Aircraft source not available"), &dlg};
           title->setObjectName ("nbmCardTitle");
           v->addWidget (title);
-          v->addWidget (new QLabel {tr ("airplanes.live has not answered for 2 minutes."), &dlg});
+          v->addWidget (new QLabel {tr ("adsb.fi has not answered for 2 minutes."), &dlg});
           auto * t = new QLabel {tr ("I continue with OpenSky anonymously (reduced limits). With OAuth2 credentials "
                                      "(client ID and secret) the limits go up."), &dlg};
           t->setWordWrap (true);
@@ -19571,11 +19588,11 @@ void MainWindow::nbmAircraftPoll ()
   if (demo) return;
   if (st->busy || !nbmAircraftActive ()) return;   // voce 603: banda cambiata, o altro giro partito, con l'avviso aperto
   st->busy = true;
-  auto finish = [this, st, me, dx, mid] (QList<nbm::Aircraft> const& planes, bool ok) {
-      st->busy = false;
+  auto finish = [this, st, me, dx] (QList<nbm::Aircraft> const& planes, bool ok) {
       auto const now = QDateTime::currentDateTimeUtc ();
       if (!ok)
         {
+          st->busy = false;
           if (!st->lastOk.isValid ()) st->lastOk = now;   // conta i 2 minuti dal primo errore
           return;
         }
@@ -19583,20 +19600,59 @@ void MainWindow::nbmAircraftPoll ()
       st->planes = planes;
       ++st->planesGen;   // voce 19: la cache delle righe KST si rifà con gli aerei nuovi
       // G4 popup 3: quote del terreno e rifrazione dai dati di LIVETROPOVHF, se l'utente ha detto si'
+      std::shared_ptr<nbm::LiveTropoData> const lt = m_settings->value ("NBM/AS/LtUse", false).toBool () ? m_nbmLt : nullptr;
+      double const antennaM = m_settings->value ("NBM/AS/AntennaM", 10.0).toDouble ();
+      double const corridor = m_settings->value ("NBM/AS/CorridorKm", 25.0).toDouble ();
+      auto const terrain = st->terrain;
+      // nel thread di lavoro: solo copie e puntatori condivisi, niente finestra e niente impostazioni
+      auto work = [lt, terrain, antennaM, corridor, me, dx, planes, now] (std::atomic_bool const& cancel) {
+      nbm::aircraft::PathWindowsJob::Result out;
       nbm::AsEnvironment env;
-      QString envNote {"terra liscia, k 4/3"};
-      if (m_nbmLt && m_settings->value ("NBM/AS/LtUse", false).toBool ())
+      out.note = "terra liscia, k 4/3";
+      if (lt)
         {
-          QString detail;
-          double const k = m_nbmLt->kFactor (mid.lat, mid.lon, now, &detail);
-          if (!std::isnan (k)) env.k = k;
-          auto * lt = m_nbmLt.get ();
-          env.elevM = [lt] (double la, double lo) {return lt->elevationM (la, lo);};
-          env.antennaM = m_settings->value ("NBM/AS/AntennaM", 10.0).toDouble ();
-          envNote = QString {"terreno LIVETROPOVHF (antenna %1 m), %2"}.arg (env.antennaM)
-            .arg (std::isnan (k) ? QStringLiteral ("k 4/3 (GFS assente)") : detail);
+          // IC8TEM-Claude (24/12, IC8TEM: «Sì, correggi K»): un profilo GFS per stazione e un k per quota d'aereo,
+          // invece di un solo k dal primo chilometro a meta' percorso
+          auto const pMe = lt->profile (me.lat, me.lon, now), pDx = lt->profile (dx.lat, dx.lon, now);
+          env.kFor = [pMe, pDx, me] (nbm::GeoPoint const& st, double stM, double acM) {
+              return (st.lat == me.lat && st.lon == me.lon ? pMe : pDx).kFor (stM, acM);
+            };
+          // annullato: basta letture dal disco (il terreno letto a meta' si butta qui sotto)
+          env.elevM = [lt, &cancel] (double la, double lo) {return cancel.load () ? 0.0 : lt->elevationM (la, lo);};
+          env.antennaM = antennaM;
+          env.cancel = &cancel;
+          lt->refresh ();                      // LIVETROPOVHF puo' aver scaricato riquadri nel frattempo
+          if (terrain->serial != lt->serial ())
+            {
+              terrain->read.clear ();
+              terrain->serial = lt->serial ();
+            }
+          env.terrain = &terrain->read;
+          auto kNote = [&env] (QString const& who, nbm::GeoPoint const& st, nbm::RefractivityProfile const& p) {
+              double const k = p.kFor (nbm::aircraft::antennaAslM (st, env), 10000.0);
+              return std::isnan (k) ? who + " k 4/3 (GFS assente o scaduto)"
+                                    : QString {"%1 k %2 a 10 km (%3)"}.arg (who).arg (k, 0, 'f', 2).arg (p.detail);
+            };
+          out.note = QString {"terreno LIVETROPOVHF (antenna %1 m), %2"}.arg (env.antennaM)
+            .arg (kNote ("QTH", me, pMe) + ", " + kNote ("DX", dx, pDx));
         }
-      st->windows = nbm::aircraft::windows (me, dx, planes, now, 900, m_settings->value ("NBM/AS/CorridorKm", 25.0).toDouble (), &env);
+      out.windows = nbm::aircraft::windows (me, dx, planes, now, 900, corridor, &env);
+      if (cancel.load ()) terrain->read.clear ();
+      return out;
+      };
+      st->pathJob.start (work, [this, st, me, dx, computedAt = now, n = planes.size ()] (nbm::aircraft::PathWindowsJob::Result const& result) {
+      st->busy = false;
+      auto const now = QDateTime::currentDateTimeUtc ();
+      st->lastOk = now;                        // un calcolo lungo non e' una fonte che tace: niente passaggio alla riserva
+      // cambiato il DX (o il mio locatore) durante il calcolo: queste finestre non sono per lui
+      auto const same = [] (nbm::GeoPoint const& a, nbm::GeoPoint const& b) {return a.valid == b.valid && a.lat == b.lat && a.lon == b.lon;};
+      if (!same (me, nbm::GeoPoint::fromLocator (m_config.my_grid ())) || !same (dx, nbm::GeoPoint::fromLocator (ui->dxGridEntry->text ())))
+        {
+          LOG_INFO ("Aircraft scatter: DX cambiato durante il calcolo, finestre scartate");
+          st->windows.clear ();                // nemmeno quelle del DX di prima
+          return;
+        }
+      st->windows = result.windows;
       // #5/#7: maschera — scarta le finestre con angolo di arrivo troppo alto (aereo troppo alto),
       // sotto l'orizzonte, o con l'aereo oltre una quota massima (lo scatter rende al meglio a ~3 gradi)
       {
@@ -19617,8 +19673,8 @@ void MainWindow::nbmAircraftPoll ()
                     << " finestre su " << st->windows.size () << " (angolo>" << maxAngle << " / sotto orizzonte / quota)");
         st->windows = keep;
       }
-      LOG_INFO ("Aircraft scatter: modello " << envNote.toStdString ());
-      LOG_INFO ("Aircraft scatter: " << planes.size () << " aerei, " << st->windows.size () << " finestre verso " << ui->dxGridEntry->text ());
+      LOG_INFO ("Aircraft scatter: modello " << result.note.toStdString () << ", calcolo di " << result.ms << " ms nel thread di lavoro");
+      LOG_INFO ("Aircraft scatter: " << n << " aerei, " << st->windows.size () << " finestre verso " << ui->dxGridEntry->text ());
       if (auto * w = nbm::AirDataWindow::find (this))   // voce 409: «usato: finestra hh:mm:ss» nella tabella di controllo
         {
           QHash<QString, QDateTime> byHex;
@@ -19628,9 +19684,8 @@ void MainWindow::nbmAircraftPoll ()
       int const lead = m_settings->value ("NBM/AS/AlertLeadS", 60).toInt ();
       for (auto const& w : st->windows)
         {
-          auto const in = now.secsTo (w.start);
           auto const key = w.ac.flight + '|' + ui->dxCallEntry->text () + '|' + w.start.toString ("hhmm");
-          if (in >= 0 && in <= lead && !st->alerted.contains (key)
+          if (nbm::aircraft::alertDue (w, computedAt, now, lead) && !st->alerted.contains (key)
               && (!st->mutedUntil.isValid () || now > st->mutedUntil))
             {
               st->alerted.insert (key);
@@ -19638,6 +19693,7 @@ void MainWindow::nbmAircraftPoll ()
               break;
             }
         }
+      });
     };
   QNetworkRequest req;
   req.setHeader (QNetworkRequest::UserAgentHeader, QString {"NBMODES-IC8TEM/%1"}.arg (NBM_VERSION_STR));
@@ -19655,16 +19711,18 @@ void MainWindow::nbmAircraftPoll ()
   if (!st->useOpenSky && !st->useVrs)
     {
       int const nm = qBound (50, int (path / 2 / 1.852 + 60), 250);
-      req.setUrl (QUrl {QString {"https://api.airplanes.live/v2/point/%1/%2/%3"}.arg (mid.lat, 0, 'f', 4).arg (mid.lon, 0, 'f', 4).arg (nm)});
+      // IC8TEM-Claude (24/12, IC8TEM: «Sì, metti adsb.fi»): airplanes.live adesso risponde 403 senza una chiave. Stesso
+      // formato della risposta («ac»); una richiesta ogni 30 s, il loro limite e' una al secondo
+      req.setUrl (QUrl {QString {"https://opendata.adsb.fi/api/v3/lat/%1/lon/%2/dist/%3"}.arg (mid.lat, 0, 'f', 4).arg (mid.lon, 0, 'f', 4).arg (nm)});
       auto * r = st->net->get (req);
       st->reply = r;
       connect (r, &QNetworkReply::finished, this, [r, finish, record, t0] {
           r->deleteLater ();
           bool const ok = r->error () == QNetworkReply::NoError;
-          if (!ok) LOG_INFO ("airplanes.live: " << r->errorString ());
+          if (!ok) LOG_INFO ("adsb.fi: " << r->errorString ());
           auto const body = r->readAll ();
-          record (r, nbm::airdata::Service::AirplanesLive, t0, body, {}, {});
-          finish (ok ? nbm::aircraft::parseAirplanesLive (body) : QList<nbm::Aircraft> {}, ok);
+          record (r, nbm::airdata::Service::AdsbFi, t0, body, {}, {});
+          finish (ok ? nbm::aircraft::parseAdsbFi (body) : QList<nbm::Aircraft> {}, ok);
         });
       return;
     }
@@ -19773,6 +19831,22 @@ void MainWindow::nbmAircraftAlert (QVariant const& v)
   v2->addWidget (new QLabel {tr ("Start %1 duration ~%2 s").arg (w.start.toUTC ().toString ("hh:mm:ss")).arg (w.durationS), dlg});
   v2->addWidget (new QLabel {tr ("Doppler %1 Hz (144) · %2 Hz (432)").arg (QString::asprintf ("%+d", int (qRound (w.doppler144))),
                                                                            QString::asprintf ("%+d", int (qRound (w.doppler432)))), dlg});
+  // voce 776: la deriva, e in Q65 il Max Drift che serve per questo passaggio
+  v2->addWidget (new QLabel {tr ("Drift up to %1 Hz/s (144) · %2 Hz/s (432)")
+                             .arg (QLocale {}.toString (std::fabs (w.drift144), 'f', 1),
+                                   QLocale {}.toString (std::fabs (w.drift144) * 432.2 / 144.2, 'f', 1)), dlg});
+  int q65Need = -1;
+  if (m_mode == QLatin1String ("Q65"))
+    {
+      int const tr0 = ui->sbTR->value ();
+      double const mine = w.drift144 * m_operatingFrequency.rx () / 144.2e6;
+      q65Need = nbm::q65preset::maxDriftFor (mine, tr0);
+      auto * need = new QLabel {tr ("Q65-%1: the signal moves by up to %2 Hz in one transmission. Suggested Max Drift: %3")
+                                .arg (QString::number (tr0) + QChar ('A' + ui->sbSubmode->value ()))
+                                .arg (qRound (std::fabs (nbm::q65preset::shiftHz (mine, tr0)))).arg (q65Need), dlg};
+      need->setObjectName (QStringLiteral ("nbmAircraftDriftNeed"));
+      v2->addWidget (need);
+    }
   v2->addWidget (new QLabel {tr ("Rotator %1° el %2°").arg (qRound (w.azimuth)).arg (qRound (w.elevation)), dlg});
   auto * row = new QHBoxLayout;
   auto * rotor = new QPushButton {tr ("Point the rotator"), dlg};
@@ -19786,6 +19860,14 @@ void MainWindow::nbmAircraftAlert (QVariant const& v)
   auto * ignore = new QPushButton {tr ("Ignore"), dlg};
   auto * mute = new QPushButton {tr ("Quiet 10 min"), dlg};
   row->addWidget (rotor);
+  if (q65Need >= 0 && q65Need != ui->sbMaxDrift->value ())
+    {
+      auto * set = new QPushButton {tr ("Set Max Drift %1").arg (q65Need), dlg};
+      set->setObjectName (QStringLiteral ("nbmAircraftDriftSet"));
+      set->setToolTip (tr ("With Max Drift other than 0, Q65 only searches around your RX frequency (F Tol)."));
+      connect (set, &QPushButton::clicked, dlg, [this, set, q65Need] {nbmSetQ65MaxDrift (q65Need); set->setEnabled (false);});
+      row->addWidget (set);
+    }
   row->addWidget (ignore);
   row->addWidget (mute);
   v2->addLayout (row);
@@ -19796,7 +19878,7 @@ void MainWindow::nbmAircraftAlert (QVariant const& v)
       dlg->close ();
     });
   LOG_INFO ("Aircraft scatter: avviso " << w.ac.flight << " tra " << now.secsTo (w.start) << " s, durata " << w.durationS
-            << " s, Doppler 144 " << w.doppler144 << " Hz, az " << w.azimuth);
+            << " s, Doppler 144 " << w.doppler144 << " Hz, deriva 144 " << w.drift144 << " Hz/s, az " << w.azimuth);
   QTimer::singleShot (qMax (30, int (now.secsTo (w.start)) + w.durationS) * 1000, dlg, &QDialog::close);
   dlg->show ();
 }
@@ -19865,6 +19947,134 @@ void MainWindow::nbmAircraftKst ()
     });
   if (qEnvironmentVariableIsSet ("NBM_AS_DEMO")) QTimer::singleShot (30000, &dlg, &QDialog::reject);
   dlg.exec ();
+}
+
+// IC8TEM-Claude (24/12, voce 776): la mette solo l'operatore col suo clic, mai da sola
+void MainWindow::nbmSetQ65MaxDrift (int maxDrift)
+{
+  if (m_mode != QLatin1String ("Q65")) return;
+  int const before = ui->sbMaxDrift->value ();
+  ui->sbMaxDrift->setValue (maxDrift);
+  LOG_INFO ("Q65, Max Drift " << before << " -> " << ui->sbMaxDrift->value () << " dalla deriva degli aerei");
+  showStatusMessage (tr ("Max Drift set to %1 (it was %2)").arg (ui->sbMaxDrift->value ()).arg (before));
+}
+
+// IC8TEM-Claude (24/12, voce 776, IC8TEM: «in q65 permetti pure la valutazione delle derive per airscatter»): per ogni
+// passaggio dei prossimi 15 minuti la deriva sulla banda in uso, lo spostamento in una trasmissione e il Max Drift che
+// serve. Fuori dal Q65 si calcola per il Q65-15B, quello dell'aircraft scatter, e non si imposta niente
+void MainWindow::nbmAircraftDrift ()
+{
+  if (auto * old = findChild<QDialog *> (QStringLiteral ("nbmAircraftDrift"))) {old->raise (); old->activateWindow (); return;}
+  auto * dlg = new QDialog {this, Qt::Tool};
+  dlg->setObjectName (QStringLiteral ("nbmAircraftDrift"));
+  dlg->setAttribute (Qt::WA_DeleteOnClose);
+  dlg->setWindowTitle (tr ("Aircraft scatter: drift of the passes"));
+  auto * v = new QVBoxLayout {dlg};
+  auto * title = new QLabel {QString {"✈ "} + tr ("Aircraft scatter: drift of the passes"), dlg};
+  title->setObjectName ("nbmCardTitle");
+  v->addWidget (title);
+  auto * head = new QLabel {dlg};
+  head->setWordWrap (true);
+  v->addWidget (head);
+  auto * table = new QTableWidget {0, 7, dlg};
+  table->setObjectName (QStringLiteral ("nbmAircraftDriftTable"));
+  table->setHorizontalHeaderLabels ({QStringLiteral ("✈"), QStringLiteral ("UTC"), QStringLiteral ("s"), tr ("Doppler (Hz)"),
+                                     tr ("Drift (Hz/s)"), tr ("Shift in one transmission (Hz)"), QStringLiteral ("Max Drift")});
+  table->verticalHeader ()->hide ();
+  table->setEditTriggers (QAbstractItemView::NoEditTriggers);
+  table->setSelectionBehavior (QAbstractItemView::SelectRows);
+  table->setSelectionMode (QAbstractItemView::SingleSelection);
+  table->horizontalHeader ()->setSectionResizeMode (QHeaderView::ResizeToContents);
+  table->horizontalHeader ()->setStretchLastSection (true);
+  v->addWidget (table, 1);
+  auto * note = new QLabel {tr ("With Max Drift other than 0, Q65 only searches around your RX frequency (F Tol)."), dlg};
+  note->setObjectName ("nbmMuted");
+  note->setWordWrap (true);
+  v->addWidget (note);
+  auto * row = new QHBoxLayout;
+  row->addStretch (1);
+  auto * set = new QPushButton {dlg};
+  set->setObjectName (QStringLiteral ("nbmAircraftDriftSet"));
+  auto * close = new QPushButton {tr ("Close"), dlg};
+  row->addWidget (set);
+  row->addWidget (close);
+  v->addLayout (row);
+  connect (close, &QPushButton::clicked, dlg, &QDialog::close);
+  auto need = [table] {
+      int const r = table->currentRow () >= 0 ? table->currentRow () : 0;
+      auto const * i = table->item (r, 6);
+      return i ? i->text ().toInt () : -1;
+    };
+  auto button = [this, set, need] {
+      int const n = need ();
+      set->setVisible (m_mode == QLatin1String ("Q65") && n >= 0);
+      set->setText (tr ("Set Max Drift %1").arg (qMax (0, n)));
+      set->setEnabled (n != ui->sbMaxDrift->value ());
+    };
+  auto fill = [this, table, head, button] {
+      auto * st = static_cast<AsState *> (m_nbmAs);
+      bool const q65 = m_mode == QLatin1String ("Q65");
+      int const period = q65 ? ui->sbTR->value () : 15;
+      int const submode = q65 ? ui->sbSubmode->value () : 1;
+      double const scale = m_operatingFrequency.rx () / 144.2e6;
+      auto const now = QDateTime::currentDateTimeUtc ();
+      auto const * at = table->currentRow () >= 0 ? table->item (table->currentRow (), 0) : nullptr;
+      auto const chosen = at ? at->data (Qt::UserRole).toString () : QString {};
+      QSignalBlocker const quiet {table};
+      table->setRowCount (0);
+      int select = -1;
+      if (st)
+        for (auto const& w : st->windows)
+          {
+            if (w.start.addSecs (w.durationS) <= now) continue;
+            int const r = table->rowCount ();
+            table->insertRow (r);
+            double const drift = w.drift144 * scale;
+            auto put = [table, r] (int c, QString const& text) {
+                auto * i = new QTableWidgetItem {text};
+                if (c > 0) i->setTextAlignment (Qt::AlignRight | Qt::AlignVCenter);
+                table->setItem (r, c, i);
+              };
+            put (0, w.ac.flight.isEmpty () ? w.ac.hex : w.ac.flight);
+            auto const key = w.ac.hex + w.ac.flight;
+            table->item (r, 0)->setData (Qt::UserRole, key);
+            if (!key.isEmpty () && key == chosen && select < 0) select = r;
+            put (1, w.start.toUTC ().toString ("hh:mm:ss"));
+            put (2, QString::number (w.durationS));
+            put (3, QString::asprintf ("%+d", int (qRound (w.doppler144 * scale))));
+            put (4, QLocale {}.toString (drift, 'f', 1));
+            put (5, QString::number (qRound (nbm::q65preset::shiftHz (drift, period))));
+            put (6, QString::number (nbm::q65preset::maxDriftFor (drift, period)));
+          }
+      if (select >= 0) table->selectRow (select);
+      head->setText (table->rowCount () ? QStringLiteral ("Q65-%1%2 · %3 MHz · %4 %5").arg (period).arg (QChar ('A' + submode))
+                                            .arg (m_operatingFrequency.rx () / 1e6, 0, 'f', 3).arg (ui->dxCallEntry->text (), ui->dxGridEntry->text ())
+                                        : tr ("No aircraft scatter window towards the DX in the next 15 minutes (DX call and locator needed, "
+                                              "Accessories › Aircraft scatter switched on)."));
+      button ();
+    };
+  connect (table, &QTableWidget::itemSelectionChanged, dlg, button);
+  connect (set, &QPushButton::clicked, dlg, [this, need, button] {nbmSetQ65MaxDrift (need ()); button ();});
+  auto * tick = new QTimer {dlg};
+  connect (tick, &QTimer::timeout, dlg, fill);
+  tick->start (5000);
+  fill ();
+  dlg->resize (620, 300);
+  dlg->show ();
+  if (!qEnvironmentVariableIsSet ("NBM_TEST_GUI")) return;
+  // banco senza foto: quello che c'e' nella finestra, e il pulsante premuto come farebbe l'operatore
+  LOG_INFO ("Deriva, prova: " << head->text () << " | " << set->text () << (set->isVisible () ? "" : " (nascosto)"));
+  for (int r = 0; r < table->rowCount (); ++r)
+    {
+      QStringList line;
+      for (int c = 0; c < table->columnCount (); ++c) line << table->item (r, c)->text ();
+      LOG_INFO ("Deriva, prova, riga: " << line.join (" | "));
+    }
+  if (qgetenv ("NBM_AS_DEMO") == "drift" && set->isVisible () && set->isEnabled ())
+    {
+      set->click ();
+      LOG_INFO ("Deriva, prova: Max Drift ora " << ui->sbMaxDrift->value () << (set->isEnabled () ? ", pulsante ancora attivo" : ", pulsante spento"));
+    }
 }
 
 // ---------------------------------------------------------------- P2: finestre per famiglia di modi

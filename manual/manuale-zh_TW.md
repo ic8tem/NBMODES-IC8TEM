@@ -579,7 +579,7 @@ CQ 和 73 行使用「CQ」文字顏色（深色主題中幾乎為白色，淺�
 
 ## 飛機散射
 
-**附件 › 飛機散射**:在 144 MHz 及以上,有 DX 網格時,NBMODES 會讀取飛機位置(airplanes.live,備用 OpenSky),並在飛機穿過共同空間時提醒您。跳出視窗會顯示飛機、高度(FL 與公尺)、時窗的開始時間與持續時間以及都卜勒。選項可排除您地平線以下的飛機與到達角過大的飛機;可以透過 KST 把時窗傳給 DX。**☰ › 工具 › Aircraft data (exchange with the services)…**(飛機資料(與各服務的資料交換))視窗會顯示與 airplanes.live、VHF e Superiori 及 OpenSky 的每一次資料交換。
+**附件 › 飛機散射**:在 144 MHz 及以上,有 DX 網格時,NBMODES 會讀取飛機位置(adsb.fi,備用 OpenSky),並在飛機穿過共同空間時提醒您。跳出視窗會顯示飛機、高度(FL 與公尺)、時窗的開始時間與持續時間以及都卜勒。選項可排除您地平線以下的飛機與到達角過大的飛機;可以透過 KST 把時窗傳給 DX。**☰ › 工具 › Aircraft data (exchange with the services)…**(飛機資料(與各服務的資料交換))視窗會顯示與 adsb.fi、VHF e Superiori 及 OpenSky 的每一次資料交換。
 
 ## KST 聊天室
 

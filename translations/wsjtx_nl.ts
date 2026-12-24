@@ -548,8 +548,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.</source>
-        <translation>Online diensten (gebruikt, niet meegeleverd): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X-cluster en andere DX-clusters, ON4KST-chat, LoTW (ARRL), eQSL, vliegtuiggegevens van airplanes.live en OpenSky.</translation>
+        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from adsb.fi and OpenSky.</source>
+        <translation>Online diensten (gebruikt, niet meegeleverd): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X-cluster en andere DX-clusters, ON4KST-chat, LoTW (ARRL), eQSL, vliegtuiggegevens van adsb.fi en OpenSky.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -16028,8 +16028,8 @@ De bron is alleen-lezen geopend.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12592"/>
-        <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
-        <translation>Vanaf 144 MHz, met de DX-locator: vliegtuigposities van airplanes.live (OpenSky als reserve) en een waarschuwing wanneer een vliegtuig het gemeenschappelijke volume kruist.</translation>
+        <source>From 144 MHz up, with the DX locator: aircraft positions from adsb.fi (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
+        <translation>Vanaf 144 MHz, met de DX-locator: vliegtuigposities van adsb.fi (OpenSky als reserve) en een waarschuwing wanneer een vliegtuig het gemeenschappelijke volume kruist.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12601"/>
@@ -16077,8 +16077,8 @@ De bron is alleen-lezen geopend.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12671"/>
-        <source>airplanes.live has not answered for 2 minutes.</source>
-        <translation>airplanes.live heeft 2 minuten niet geantwoord.</translation>
+        <source>adsb.fi has not answered for 2 minutes.</source>
+        <translation>adsb.fi heeft 2 minuten niet geantwoord.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12672"/>
@@ -22421,6 +22421,46 @@ Call, SNR in dB, afstand of land, minuten geleden. ⧉ opent de volledige lijst.
     <message>
         <source>Closer lines</source>
         <translation>Regels dichter op elkaar</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes</source>
+        <translation>Aircraft scatter: drift van de passages</translation>
+    </message>
+    <message>
+        <source>Drift up to %1 Hz/s (144) · %2 Hz/s (432)</source>
+        <translation>Drift tot %1 Hz/s (144) · %2 Hz/s (432)</translation>
+    </message>
+    <message>
+        <source>Q65-%1: the signal moves by up to %2 Hz in one transmission. Suggested Max Drift: %3</source>
+        <translation>Q65-%1: het signaal verschuift tot %2 Hz in één uitzending. Aanbevolen Max Drift: %3</translation>
+    </message>
+    <message>
+        <source>Set Max Drift %1</source>
+        <translation>Max Drift %1 instellen</translation>
+    </message>
+    <message>
+        <source>With Max Drift other than 0, Q65 only searches around your RX frequency (F Tol).</source>
+        <translation>Met een andere Max Drift dan 0 zoekt Q65 alleen rond je RX-frequentie (F Tol).</translation>
+    </message>
+    <message>
+        <source>Max Drift set to %1 (it was %2)</source>
+        <translation>Max Drift ingesteld op %1 (was %2)</translation>
+    </message>
+    <message>
+        <source>Drift (Hz/s)</source>
+        <translation>Drift (Hz/s)</translation>
+    </message>
+    <message>
+        <source>Shift in one transmission (Hz)</source>
+        <translation>Verschuiving in één uitzending (Hz)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes (Q65)…</source>
+        <translation>Aircraft scatter: drift van de passages (Q65)…</translation>
+    </message>
+    <message>
+        <source>Doppler (Hz)</source>
+        <translation>Doppler (Hz)</translation>
     </message>
 </context>
 <context>
@@ -36277,6 +36317,10 @@ Bestand › Instellingen › Frequenties (klik hier om het te openen).</translat
         <source>Less space between one decode and the next: more lines in every view.</source>
         <translation>Minder ruimte tussen de decodes: meer regels in elke weergave.</translation>
     </message>
+    <message>
+        <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
+        <translation>Hoe snel het signaal verschuift bij elke vliegtuigpassage en welke Max Drift Q65 nodig heeft.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -40583,8 +40627,8 @@ Mijn achtervoegsel = %O   Zijn achtervoegsel = %H   Scheidingscijfer + mijn acht
         <translation>Vliegtuiggegevens</translation>
     </message>
     <message>
-        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
-        <translation>Vliegtuiggegevens: uitwisseling met airplanes.live, VHF e Superiori en OpenSky</translation>
+        <source>Aircraft data: exchange with adsb.fi, VHF e Superiori and OpenSky</source>
+        <translation>Vliegtuiggegevens: uitwisseling met adsb.fi, VHF e Superiori en OpenSky</translation>
     </message>
     <message>
         <source>Service</source>
@@ -40655,8 +40699,8 @@ Mijn achtervoegsel = %O   Zijn achtervoegsel = %H   Scheidingscijfer + mijn acht
         <translation>Ontvangen tekst</translation>
     </message>
     <message>
-        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
-        <translation>airplanes.live en OpenSky gebruiken HTTPS: de gegevens reizen versleuteld, maar het programma leest ze leesbaar (gewone JSON). VHF e Superiori gebruikt HTTP: niets is versleuteld. Alleen het OpenSky-toegangstoken is niet leesbaar; tokens, wachtwoorden en geheimen zijn hier altijd verborgen.</translation>
+        <source>adsb.fi and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>adsb.fi en OpenSky gebruiken HTTPS: de gegevens reizen versleuteld, maar het programma leest ze leesbaar (gewone JSON). VHF e Superiori gebruikt HTTP: niets is versleuteld. Alleen het OpenSky-toegangstoken is niet leesbaar; tokens, wachtwoorden en geheimen zijn hier altijd verborgen.</translation>
     </message>
     <message>
         <source>Only used</source>
@@ -40763,8 +40807,8 @@ Mijn achtervoegsel = %O   Zijn achtervoegsel = %H   Scheidingscijfer + mijn acht
         <translation>ontbreekt</translation>
     </message>
     <message>
-        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
-        <translation>Alleen als reserve gebruikt: als airplanes.live 2 minuten niet heeft geantwoord, daarna OpenSky. Het wachtwoord wordt alleen in de sleutelhanger van het systeem bewaard, nooit in de instellingen of in het log.&lt;br&gt;&lt;b&gt;Waarschuwing:&lt;/b&gt; deze server gebruikt HTTP zonder versleuteling, dus het wachtwoord gaat leesbaar over het netwerk. Gebruik geen wachtwoord dat je elders gebruikt.</translation>
+        <source>Used only as a reserve: when adsb.fi has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>Alleen als reserve gebruikt: als adsb.fi 2 minuten niet heeft geantwoord, daarna OpenSky. Het wachtwoord wordt alleen in de sleutelhanger van het systeem bewaard, nooit in de instellingen of in het log.&lt;br&gt;&lt;b&gt;Waarschuwing:&lt;/b&gt; deze server gebruikt HTTP zonder versleuteling, dus het wachtwoord gaat leesbaar over het netwerk. Gebruik geen wachtwoord dat je elders gebruikt.</translation>
     </message>
     <message>
         <source>Import .feed file…</source>
@@ -40823,12 +40867,12 @@ Mijn achtervoegsel = %O   Zijn achtervoegsel = %H   Scheidingscijfer + mijn acht
         <translation>DX-locator ontbreekt: geen uitwisseling tot er een DX-locator is ingevuld.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
-        <translation>Uitwisseling elke 30 s. Volgorde: airplanes.live, dan VHF e Superiori, dan OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then VHF e Superiori, then OpenSky.</source>
+        <translation>Uitwisseling elke 30 s. Volgorde: adsb.fi, dan VHF e Superiori, dan OpenSky.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
-        <translation>Uitwisseling elke 30 s. Volgorde: airplanes.live, dan OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then OpenSky.</source>
+        <translation>Uitwisseling elke 30 s. Volgorde: adsb.fi, dan OpenSky.</translation>
     </message>
 </context>
 <context>

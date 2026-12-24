@@ -549,8 +549,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.</source>
-        <translation>Servicii online (folosite, neincluse): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, cluster-ul DM4X și alte DX cluster-e, chatul ON4KST, LoTW (ARRL), eQSL, date despre avioane de la airplanes.live și OpenSky.</translation>
+        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from adsb.fi and OpenSky.</source>
+        <translation>Servicii online (folosite, neincluse): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, cluster-ul DM4X și alte DX cluster-e, chatul ON4KST, LoTW (ARRL), eQSL, date despre avioane de la adsb.fi și OpenSky.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -16029,8 +16029,8 @@ Sursa a fost deschisă doar pentru citire.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12592"/>
-        <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
-        <translation>De la 144 MHz în sus, cu locatorul DX: pozițiile avioanelor de la airplanes.live (OpenSky ca rezervă) și o alertă când un avion traversează volumul comun.</translation>
+        <source>From 144 MHz up, with the DX locator: aircraft positions from adsb.fi (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
+        <translation>De la 144 MHz în sus, cu locatorul DX: pozițiile avioanelor de la adsb.fi (OpenSky ca rezervă) și o alertă când un avion traversează volumul comun.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12601"/>
@@ -16078,8 +16078,8 @@ Sursa a fost deschisă doar pentru citire.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12671"/>
-        <source>airplanes.live has not answered for 2 minutes.</source>
-        <translation>airplanes.live nu a răspuns de 2 minute.</translation>
+        <source>adsb.fi has not answered for 2 minutes.</source>
+        <translation>adsb.fi nu a răspuns de 2 minute.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12672"/>
@@ -22424,6 +22424,46 @@ Indicativ, SNR în dB, distanță sau țară, acum câte minute. ⧉ deschide li
     <message>
         <source>Closer lines</source>
         <translation>Rânduri mai apropiate</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes</source>
+        <translation>Aircraft scatter: deriva trecerilor</translation>
+    </message>
+    <message>
+        <source>Drift up to %1 Hz/s (144) · %2 Hz/s (432)</source>
+        <translation>Derivă de până la %1 Hz/s (144) · %2 Hz/s (432)</translation>
+    </message>
+    <message>
+        <source>Q65-%1: the signal moves by up to %2 Hz in one transmission. Suggested Max Drift: %3</source>
+        <translation>Q65-%1: semnalul se deplasează cu până la %2 Hz într-o transmisie. Max Drift recomandat: %3</translation>
+    </message>
+    <message>
+        <source>Set Max Drift %1</source>
+        <translation>Setează Max Drift %1</translation>
+    </message>
+    <message>
+        <source>With Max Drift other than 0, Q65 only searches around your RX frequency (F Tol).</source>
+        <translation>Cu Max Drift diferit de 0, Q65 caută doar în jurul frecvenței tale RX (F Tol).</translation>
+    </message>
+    <message>
+        <source>Max Drift set to %1 (it was %2)</source>
+        <translation>Max Drift setat la %1 (era %2)</translation>
+    </message>
+    <message>
+        <source>Drift (Hz/s)</source>
+        <translation>Derivă (Hz/s)</translation>
+    </message>
+    <message>
+        <source>Shift in one transmission (Hz)</source>
+        <translation>Deplasare într-o transmisie (Hz)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes (Q65)…</source>
+        <translation>Aircraft scatter: deriva trecerilor (Q65)…</translation>
+    </message>
+    <message>
+        <source>Doppler (Hz)</source>
+        <translation>Doppler (Hz)</translation>
     </message>
 </context>
 <context>
@@ -36283,6 +36323,10 @@ Fișier › Setări › Frecvențe (clic aici pentru a o deschide).</translation
         <source>Less space between one decode and the next: more lines in every view.</source>
         <translation>Mai puțin spațiu între o decodare și următoarea: mai multe rânduri în toate vizualizările.</translation>
     </message>
+    <message>
+        <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
+        <translation>Cât de repede se deplasează semnalul la fiecare trecere a unui avion și ce Max Drift îi trebuie lui Q65.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -40665,8 +40709,8 @@ Sufixul meu = %O   Sufixul lui = %H   Cifră de separare + sufixul meu = %SO   C
         <translation>Date avioane</translation>
     </message>
     <message>
-        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
-        <translation>Date avioane: schimb cu airplanes.live, VHF e Superiori și OpenSky</translation>
+        <source>Aircraft data: exchange with adsb.fi, VHF e Superiori and OpenSky</source>
+        <translation>Date avioane: schimb cu adsb.fi, VHF e Superiori și OpenSky</translation>
     </message>
     <message>
         <source>Service</source>
@@ -40737,8 +40781,8 @@ Sufixul meu = %O   Sufixul lui = %H   Cifră de separare + sufixul meu = %SO   C
         <translation>Text primit</translation>
     </message>
     <message>
-        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
-        <translation>airplanes.live și OpenSky folosesc HTTPS: datele circulă criptat, dar programul le citește în clar (JSON simplu). VHF e Superiori folosește HTTP: nimic nu e criptat. Singurul element ilizibil este token-ul de acces OpenSky; token-urile, parolele și secretele sunt mereu ascunse aici.</translation>
+        <source>adsb.fi and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>adsb.fi și OpenSky folosesc HTTPS: datele circulă criptat, dar programul le citește în clar (JSON simplu). VHF e Superiori folosește HTTP: nimic nu e criptat. Singurul element ilizibil este token-ul de acces OpenSky; token-urile, parolele și secretele sunt mereu ascunse aici.</translation>
     </message>
     <message>
         <source>Only used</source>
@@ -40845,8 +40889,8 @@ Sufixul meu = %O   Sufixul lui = %H   Cifră de separare + sufixul meu = %SO   C
         <translation>lipsă</translation>
     </message>
     <message>
-        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
-        <translation>Folosit doar ca rezervă: când airplanes.live nu a răspuns de 2 minute, apoi OpenSky. Parola se păstrează doar în portchei-ul sistemului, niciodată în setări sau în jurnal.&lt;br&gt;&lt;b&gt;Atenție:&lt;/b&gt; acest server folosește HTTP fără criptare, deci parola circulă lizibil în rețea. Nu folosi o parolă pe care o folosești în altă parte.</translation>
+        <source>Used only as a reserve: when adsb.fi has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>Folosit doar ca rezervă: când adsb.fi nu a răspuns de 2 minute, apoi OpenSky. Parola se păstrează doar în portchei-ul sistemului, niciodată în setări sau în jurnal.&lt;br&gt;&lt;b&gt;Atenție:&lt;/b&gt; acest server folosește HTTP fără criptare, deci parola circulă lizibil în rețea. Nu folosi o parolă pe care o folosești în altă parte.</translation>
     </message>
     <message>
         <source>Import .feed file…</source>
@@ -40905,12 +40949,12 @@ Sufixul meu = %O   Sufixul lui = %H   Cifră de separare + sufixul meu = %SO   C
         <translation>Lipsește locatorul DX: niciun schimb până nu introduci locatorul DX.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
-        <translation>Schimb la fiecare 30 s. Ordine: airplanes.live, apoi VHF e Superiori, apoi OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then VHF e Superiori, then OpenSky.</source>
+        <translation>Schimb la fiecare 30 s. Ordine: adsb.fi, apoi VHF e Superiori, apoi OpenSky.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
-        <translation>Schimb la fiecare 30 s. Ordine: airplanes.live, apoi OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then OpenSky.</source>
+        <translation>Schimb la fiecare 30 s. Ordine: adsb.fi, apoi OpenSky.</translation>
     </message>
 </context>
 <context>

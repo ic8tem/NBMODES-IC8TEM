@@ -549,8 +549,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.</source>
-        <translation>Online služby (používané, nie sú súčasťou): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, cluster DM4X a iné DX clustery, chat ON4KST, LoTW (ARRL), eQSL, údaje o lietadlách z airplanes.live a OpenSky.</translation>
+        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from adsb.fi and OpenSky.</source>
+        <translation>Online služby (používané, nie sú súčasťou): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, cluster DM4X a iné DX clustery, chat ON4KST, LoTW (ARRL), eQSL, údaje o lietadlách z adsb.fi a OpenSky.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -16029,8 +16029,8 @@ Zdroj bol otvorený len na čítanie.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12592"/>
-        <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
-        <translation>Od 144 MHz vyššie, s lokátorom DX: polohy lietadiel z airplanes.live (OpenSky ako záloha) a upozornenie, keď lietadlo prechádza spoločným objemom.</translation>
+        <source>From 144 MHz up, with the DX locator: aircraft positions from adsb.fi (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
+        <translation>Od 144 MHz vyššie, s lokátorom DX: polohy lietadiel z adsb.fi (OpenSky ako záloha) a upozornenie, keď lietadlo prechádza spoločným objemom.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12601"/>
@@ -16078,8 +16078,8 @@ Zdroj bol otvorený len na čítanie.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12671"/>
-        <source>airplanes.live has not answered for 2 minutes.</source>
-        <translation>airplanes.live neodpovedá 2 minúty.</translation>
+        <source>adsb.fi has not answered for 2 minutes.</source>
+        <translation>adsb.fi neodpovedá 2 minúty.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12672"/>
@@ -22424,6 +22424,46 @@ Značka, SNR v dB, vzdialenosť alebo krajina, pred koľkými minútami. ⧉ otv
     <message>
         <source>Closer lines</source>
         <translation>Hustejšie riadky</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes</source>
+        <translation>Rozptyl od lietadiel: drift preletov</translation>
+    </message>
+    <message>
+        <source>Drift up to %1 Hz/s (144) · %2 Hz/s (432)</source>
+        <translation>Drift až %1 Hz/s (144) · %2 Hz/s (432)</translation>
+    </message>
+    <message>
+        <source>Q65-%1: the signal moves by up to %2 Hz in one transmission. Suggested Max Drift: %3</source>
+        <translation>Q65-%1: signál sa počas jedného vysielania posunie až o %2 Hz. Odporúčaný Max Drift: %3</translation>
+    </message>
+    <message>
+        <source>Set Max Drift %1</source>
+        <translation>Nastaviť Max Drift %1</translation>
+    </message>
+    <message>
+        <source>With Max Drift other than 0, Q65 only searches around your RX frequency (F Tol).</source>
+        <translation>S iným Max Drift ako 0 hľadá Q65 len okolo vašej RX frekvencie (F Tol).</translation>
+    </message>
+    <message>
+        <source>Max Drift set to %1 (it was %2)</source>
+        <translation>Max Drift nastavený na %1 (bolo %2)</translation>
+    </message>
+    <message>
+        <source>Drift (Hz/s)</source>
+        <translation>Drift (Hz/s)</translation>
+    </message>
+    <message>
+        <source>Shift in one transmission (Hz)</source>
+        <translation>Posun počas jedného vysielania (Hz)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes (Q65)…</source>
+        <translation>Rozptyl od lietadiel: drift preletov (Q65)…</translation>
+    </message>
+    <message>
+        <source>Doppler (Hz)</source>
+        <translation>Doppler (Hz)</translation>
     </message>
 </context>
 <context>
@@ -36283,6 +36323,10 @@ Súbor › Nastavenia › Frekvencie (kliknutím ich otvoríte).</translation>
         <source>Less space between one decode and the next: more lines in every view.</source>
         <translation>Menej miesta medzi dekódovaniami: viac riadkov vo všetkých zobrazeniach.</translation>
     </message>
+    <message>
+        <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
+        <translation>Ako rýchlo sa signál posúva pri každom prelete lietadla a aký Max Drift potrebuje Q65.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -40590,8 +40634,8 @@ Môj sufix = %O   Jeho sufix = %H   Oddeľovacia číslica + môj sufix = %SO   
         <translation>Údaje o lietadlách</translation>
     </message>
     <message>
-        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
-        <translation>Údaje o lietadlách: výmena s airplanes.live, VHF e Superiori a OpenSky</translation>
+        <source>Aircraft data: exchange with adsb.fi, VHF e Superiori and OpenSky</source>
+        <translation>Údaje o lietadlách: výmena s adsb.fi, VHF e Superiori a OpenSky</translation>
     </message>
     <message>
         <source>Service</source>
@@ -40662,8 +40706,8 @@ Môj sufix = %O   Jeho sufix = %H   Oddeľovacia číslica + môj sufix = %SO   
         <translation>Prijatý text</translation>
     </message>
     <message>
-        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
-        <translation>airplanes.live a OpenSky používajú HTTPS: dáta cestujú šifrované, ale program ich číta v čitateľnej podobe (obyčajný JSON). VHF e Superiori používa HTTP: nič nie je šifrované. Jediná nečitateľná položka je prístupový token OpenSky; tokeny, heslá a tajomstvá sa tu vždy skrývajú.</translation>
+        <source>adsb.fi and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>adsb.fi a OpenSky používajú HTTPS: dáta cestujú šifrované, ale program ich číta v čitateľnej podobe (obyčajný JSON). VHF e Superiori používa HTTP: nič nie je šifrované. Jediná nečitateľná položka je prístupový token OpenSky; tokeny, heslá a tajomstvá sa tu vždy skrývajú.</translation>
     </message>
     <message>
         <source>Only used</source>
@@ -40770,8 +40814,8 @@ Môj sufix = %O   Jeho sufix = %H   Oddeľovacia číslica + môj sufix = %SO   
         <translation>chýba</translation>
     </message>
     <message>
-        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
-        <translation>Používa sa len ako rezerva: keď airplanes.live neodpovedá 2 minúty, potom OpenSky. Heslo sa uchováva len v systémovej kľúčenke, nikdy v nastaveniach ani v logu.&lt;br&gt;&lt;b&gt;Varovanie:&lt;/b&gt; tento server používa HTTP bez šifrovania, takže heslo ide sieťou čitateľné. Nepoužívajte heslo, ktoré používate inde.</translation>
+        <source>Used only as a reserve: when adsb.fi has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>Používa sa len ako rezerva: keď adsb.fi neodpovedá 2 minúty, potom OpenSky. Heslo sa uchováva len v systémovej kľúčenke, nikdy v nastaveniach ani v logu.&lt;br&gt;&lt;b&gt;Varovanie:&lt;/b&gt; tento server používa HTTP bez šifrovania, takže heslo ide sieťou čitateľné. Nepoužívajte heslo, ktoré používate inde.</translation>
     </message>
     <message>
         <source>Import .feed file…</source>
@@ -40830,12 +40874,12 @@ Môj sufix = %O   Jeho sufix = %H   Oddeľovacia číslica + môj sufix = %SO   
         <translation>Chýba DX lokátor: žiadna výmena, kým sa nezadá DX lokátor.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
-        <translation>Výmena každých 30 s. Poradie: airplanes.live, potom VHF e Superiori, potom OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then VHF e Superiori, then OpenSky.</source>
+        <translation>Výmena každých 30 s. Poradie: adsb.fi, potom VHF e Superiori, potom OpenSky.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
-        <translation>Výmena každých 30 s. Poradie: airplanes.live, potom OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then OpenSky.</source>
+        <translation>Výmena každých 30 s. Poradie: adsb.fi, potom OpenSky.</translation>
     </message>
 </context>
 <context>

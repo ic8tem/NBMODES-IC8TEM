@@ -481,8 +481,6 @@ private:
   bool nbmExpLocked (QString const& mode) const;
   QString nbmExpLockedTip (QString const& mode) const;
   void nbmExpRecheckCurrentMode ();
-  bool m_nbmExpQ65 {false};                              // sbloccato (copia di MultiSettings/NbmModoSperimentaleQ65)
-  bool m_nbmExpJT65 {false};                             // sbloccato (copia di MultiSettings/NbmModoSperimentaleJT65)
   bool m_nbmExpJTTY {false};                             // voce 544: sbloccato (MultiSettings/NbmModoSperimentaleJTTY)
   int m_nbmExpQuiet {0};                                 // >0: richieste di programmi/automatismi, niente popup
   int m_nbmExpBypass {0};                                // >0: cambio di modo fatto dal collaudo automatico, senza blocco
@@ -2272,7 +2270,7 @@ private:
   void nbmSetupCluster ();
   void nbmClusterWindow ();
   void nbmTelnetWindow ();     // IC8TEM-Claude (16/12, voce 409): mainwindow_nbm409.cpp
-  void nbmAirDataWindow ();    // voce 409: scambio dati con airplanes.live, VHF e Superiori, OpenSky
+  void nbmAirDataWindow ();    // voce 409: scambio dati con adsb.fi, VHF e Superiori, OpenSky
   void nbmClusterSettings ();
   // #8 chat KST (ON4KST)
   nbm::KstChat * m_nbmKst {nullptr};
@@ -2478,11 +2476,14 @@ private:
   std::vector<DecodedText> m_nbmWantedCands;
   void nbmSdrAngelFailed (QStringList const& lines, QString const& logPath);   // G4 popup 9
   QPointer<QDialog> m_nbmAngelDlg;
-  std::unique_ptr<nbm::LiveTropoData> m_nbmLt;
+  // condiviso col thread di lavoro (24/12): qui si usa solo dir (), il resto si legge solo la'
+  std::shared_ptr<nbm::LiveTropoData> m_nbmLt;
   // IC8TEM-Claude (22/12, voce 628): domanda sui dati di LIVETROPOVHF gia' fatta in questa sessione, anche se e' ancora aperta
   bool m_nbmLtAskedNow {false};
   void nbmAircraftAlert (QVariant const& window);
   void nbmAircraftKst ();
+  void nbmAircraftDrift ();                  // voce 776: deriva di ogni passaggio e Max Drift per il Q65
+  void nbmSetQ65MaxDrift (int maxDrift);
   QObject * m_nbmAs {nullptr};
   QPointer<nbm::PingDisplay> m_nbmPing;   // G3
   nbm::MshvEngine * m_nbmMshv {nullptr};   // D5: modi MS di MSHV

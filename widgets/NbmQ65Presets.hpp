@@ -12,6 +12,7 @@
 #include <QString>
 #include <QStringList>
 #include <QVector>
+#include <cmath>
 
 namespace nbm
 {
@@ -82,6 +83,34 @@ namespace nbm
         default: return 0.;
         }
       return a * double (1 << qBound (0, submode, 5));
+    }
+
+    // IC8TEM-Claude (24/12, voce 776, IC8TEM: «in q65 permetti pure la valutazione delle derive per airscatter»):
+    // la casella Max Drift non e' in Hz/s: conta di quante volte la velocita' di simbolo si sposta il segnale in una
+    // trasmissione (85 simboli). Q65-15: 1 = 6,7 Hz in 12,75 s = 0,52 Hz/s
+    inline double symbolSeconds (int period)
+    {
+      switch (period)
+        {
+        case 15: return 0.15;
+        case 30: return 0.3;
+        case 60: return 0.6;
+        case 120: return 16000. / 12000.;
+        case 300: return 41472. / 12000.;
+        default: return 0.;
+        }
+    }
+
+    // spostamento (Hz) in una trasmissione, con la deriva in Hz/s
+    inline double shiftHz (double driftHzS, int period) {return driftHzS * 85. * symbolSeconds (period);}
+
+    // Max Drift da usare per una deriva prevista: 0 oppure 50. Misurato col simulatore (Q65-15B, 40 trasmissioni a caso):
+    // sotto 2 passi (1 Hz/s in Q65-15) lo 0 legge di piu', 84 contro 63 a -20 dB fra 0 e 0,8 Hz/s; sopra serve la ricerca, e
+    // col nominativo del DX noto aiuta solo il 50, che ha una ricerca sua (5 Hz/s, -23 dB: 0 con 0-10, 10 con 50)
+    inline int maxDriftFor (double driftHzS, int period)
+    {
+      double const steps = std::fabs (shiftHz (driftHzS, period)) * symbolSeconds (period);
+      return steps < 2. ? 0 : 50;
     }
 
     struct State

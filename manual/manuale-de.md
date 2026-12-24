@@ -583,7 +583,7 @@ Die Makros Tx1–Tx7 wie bei MSHV (auch für MSK144, FT8, FT4, Q65 und JT65) ste
 
 ## Aircraft Scatter
 
-**Zubehör › Aircraft Scatter**: Ab 144 MHz liest NBMODES mit dem Locator des DX die Flugzeugpositionen (airplanes.live, OpenSky als Reserve) und warnt, wenn ein Flugzeug das gemeinsame Volumen durchquert. Das Popup zeigt Flugzeug, Höhe (FL und Meter), Beginn und Dauer des Fensters und den Doppler. Die Optionen schließen Flugzeuge unter deinem Horizont und solche mit zu hohem Ankunftswinkel aus; du kannst die Fenster per KST an den DX schicken. Das Fenster **☰ › Werkzeuge › Aircraft data (exchange with the services)…** (Flugzeugdaten, Austausch mit den Diensten) zeigt jeden Austausch mit airplanes.live, VHF e Superiori und OpenSky.
+**Zubehör › Aircraft Scatter**: Ab 144 MHz liest NBMODES mit dem Locator des DX die Flugzeugpositionen (adsb.fi, OpenSky als Reserve) und warnt, wenn ein Flugzeug das gemeinsame Volumen durchquert. Das Popup zeigt Flugzeug, Höhe (FL und Meter), Beginn und Dauer des Fensters und den Doppler. Die Optionen schließen Flugzeuge unter deinem Horizont und solche mit zu hohem Ankunftswinkel aus; du kannst die Fenster per KST an den DX schicken. Das Fenster **☰ › Werkzeuge › Aircraft data (exchange with the services)…** (Flugzeugdaten, Austausch mit den Diensten) zeigt jeden Austausch mit adsb.fi, VHF e Superiori und OpenSky.
 
 ## KST-Chat
 

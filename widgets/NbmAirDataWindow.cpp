@@ -47,7 +47,7 @@ namespace nbm
     {
       switch (s)
         {
-        case Service::AirplanesLive: return QStringLiteral ("airplanes.live");
+        case Service::AdsbFi: return QStringLiteral ("adsb.fi");
         case Service::OpenSky: return QStringLiteral ("OpenSky");
         case Service::OpenSkyToken: return QStringLiteral ("OpenSky (token)");
         case Service::Vrs: return QStringLiteral ("VHF e Superiori");
@@ -112,7 +112,7 @@ namespace nbm
     setAttribute (Qt::WA_DeleteOnClose);
     setWindowTitle (tr ("Aircraft data"));
     auto * v = new QVBoxLayout {this};
-    auto * title = new QLabel {QString {"✈ "} + tr ("Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky"), this};
+    auto * title = new QLabel {QString {"✈ "} + tr ("Aircraft data: exchange with adsb.fi, VHF e Superiori and OpenSky"), this};
     title->setObjectName ("nbmCardTitle");
     v->addWidget (title);
     status_ = new QLabel {this};
@@ -168,12 +168,18 @@ namespace nbm
     tabs_->addTab (request_, tr ("Request"));
     v->addWidget (tabs_, 1);
 
-    auto * note = new QLabel {tr ("airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear "
+    auto * note = new QLabel {tr ("adsb.fi and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear "
                                   "(plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky "
                                   "access token; tokens, passwords and secrets are always hidden here."), this};
     note->setObjectName ("nbmMuted");
     note->setWordWrap (true);
     v->addWidget (note);
+    // IC8TEM-Claude (24/12, IC8TEM: «Sì, metti adsb.fi»): le condizioni di adsb.fi chiedono di citarlo col collegamento
+    auto * credit = new QLabel {QStringLiteral ("<a href=\"https://adsb.fi/\">adsb.fi</a>"), this};
+    credit->setObjectName (QStringLiteral ("nbmAdsbFiCredit"));
+    credit->setTextFormat (Qt::RichText);
+    credit->setOpenExternalLinks (true);
+    v->addWidget (credit);
 
     auto * bottom = new QHBoxLayout;
     onlyUsed_ = new QCheckBox {tr ("Only used"), this};
@@ -437,7 +443,7 @@ namespace nbm
     state->setWordWrap (true);
     state->setTextFormat (Qt::PlainText);   // l'utente viene dal file: mai HTML
     v->addWidget (state);
-    auto * info = new QLabel {tr ("Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. "
+    auto * info = new QLabel {tr ("Used only as a reserve: when adsb.fi has not answered for 2 minutes, then OpenSky. "
                                   "The password is kept only in the system keychain, never in the settings or in the log.<br>"
                                   "<b>Warning:</b> this server uses HTTP without encryption, so the password travels readable on the "
                                   "network. Do not use a password that you use elsewhere."), &dlg};

@@ -52,7 +52,7 @@ namespace nbm
       double const nowS = nowUtc.toMSecsSinceEpoch () / 1000.0;
       switch (service)
         {
-        case Service::AirplanesLive:
+        case Service::AdsbFi:
           for (auto const& v : root.value ("ac").toArray ())
             {
               auto const o = v.toObject ();

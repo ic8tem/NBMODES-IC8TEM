@@ -581,7 +581,7 @@ Tx1–Tx7 makro kā MSHV (arī MSK144, FT8, FT4, Q65 un JT65) ir iestatījumu ci
 
 ## Aircraft scatter
 
-**Piederumi › Aircraft scatter**: no 144 MHz uz augšu, ar DX lokatoru, NBMODES nolasa lidmašīnu pozīcijas (airplanes.live, rezervē OpenSky) un brīdina, kad lidmašīna šķērso kopējo tilpumu. Uznirstošais logs rāda lidmašīnu, augstumu (FL un metri), loga sākumu un ilgumu un Doplera nobīdi. Opcijas izslēdz lidmašīnas zem tava horizonta un tās ar pārāk lielu ienākšanas leņķi; logus var nosūtīt DX caur KST. Logs **☰ › Rīki › Aircraft data (exchange with the services)…** (lidmašīnu dati: apmaiņa ar pakalpojumiem) rāda katru datu apmaiņu ar airplanes.live, VHF e Superiori un OpenSky.
+**Piederumi › Aircraft scatter**: no 144 MHz uz augšu, ar DX lokatoru, NBMODES nolasa lidmašīnu pozīcijas (adsb.fi, rezervē OpenSky) un brīdina, kad lidmašīna šķērso kopējo tilpumu. Uznirstošais logs rāda lidmašīnu, augstumu (FL un metri), loga sākumu un ilgumu un Doplera nobīdi. Opcijas izslēdz lidmašīnas zem tava horizonta un tās ar pārāk lielu ienākšanas leņķi; logus var nosūtīt DX caur KST. Logs **☰ › Rīki › Aircraft data (exchange with the services)…** (lidmašīnu dati: apmaiņa ar pakalpojumiem) rāda katru datu apmaiņu ar adsb.fi, VHF e Superiori un OpenSky.
 
 ## KST čats
 

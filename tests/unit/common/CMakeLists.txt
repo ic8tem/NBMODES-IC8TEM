@@ -1179,6 +1179,14 @@ target_link_libraries (test_nbm_call_arm Qt5::Test)
 add_test (NAME test_nbm_call_arm COMMAND test_nbm_call_arm)
 set_tests_properties (test_nbm_call_arm PROPERTIES TIMEOUT 30)
 
+# IC8TEM-Claude (24/12): quote del terreno *.q16 e fattore k a strati dai dati di LIVETROPOVHF, con file finti
+add_executable (test_nbm_livetropo test_nbm_livetropo.cpp ${CMAKE_SOURCE_DIR}/widgets/NbmLiveTropo.cpp
+  ${CMAKE_SOURCE_DIR}/widgets/NbmAircraft.cpp)
+target_include_directories (test_nbm_livetropo PRIVATE ${CMAKE_SOURCE_DIR})
+target_link_libraries (test_nbm_livetropo Qt5::Test)
+add_test (NAME test_nbm_livetropo COMMAND test_nbm_livetropo)
+set_tests_properties (test_nbm_livetropo PROPERTIES TIMEOUT 30)
+
 # IC8TEM-Claude (5/12, S4): collaudo automatico rtl_tcp dall'inizio alla fine: finto rtl_tcp in tempo reale con un
 # periodo FT8 vero in I/Q a 8 bit, client vero, IqChannel, decoder vero (nbmodes-decoder); circa 90 s.
 # jt9 si definisce dopo tests/: $<TARGET_FILE:jt9> si risolve lo stesso alla generazione, la dipendenza
@@ -2151,7 +2159,7 @@ target_link_libraries (test_nbm_hot_spot Qt5::Core Qt5::Test)
 add_test (NAME test_nbm_hot_spot COMMAND test_nbm_hot_spot)
 set_tests_properties (test_nbm_hot_spot PROPERTIES TIMEOUT 30)
 # IC8TEM-Claude (16/12, voce 409): finestre «Telnet cluster» e «Dati aerei». Parti pure (pulizia del testo telnet,
-# password nascoste, tabella di controllo dei JSON di airplanes.live/OpenSky/VHF e Superiori, risposte vuote o rotte,
+# password nascoste, tabella di controllo dei JSON di adsb.fi/OpenSky/VHF e Superiori, risposte vuote o rotte,
 # tetti, file .feed finto) e le due finestre con un cluster finto in locale (QTcpServer); niente rete vera
 add_executable (test_nbm_telnet_airdata test_nbm_telnet_airdata.cpp
   ${CMAKE_SOURCE_DIR}/widgets/NbmTelnet.cpp

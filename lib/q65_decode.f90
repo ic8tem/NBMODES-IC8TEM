@@ -582,6 +582,10 @@ contains
 
 !    ibwb=min(15,ibwa+4)
     ibwb=min(15,ibwa+6)
+! IC8TEM-Claude (24/12, voce 777): il 120F mancava qui sopra e provava solo le larghezze del sottomodo A (2-45 Hz). Si
+! aggiungono quelle di C, D ed E senza togliere le sue: misurato col simulatore, 15 file, largo 300 Hz a -21 dB da 0 a 9,
+! largo 150 Hz a -23 dB da 6 a 12, stretto come prima (partire da 8 perdeva: 1 Hz a -26 dB da 12 a 4)
+    if(mode_q65.eq.32) ibwb=14      !Q65-120F
     maxiters=40
     if(iand(effort,3).eq.2) maxiters=60
     if(iand(effort,3).eq.3) then

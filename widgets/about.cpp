@@ -137,7 +137,8 @@ CAboutDlg::CAboutDlg(QWidget *parent) :
          " state_data.bin &mdash; JTDX; grid locators &mdash; G7VRD;"
          " LoTW users &mdash; ARRL.") + br
     + QCoreApplication::translate ("CAboutDlg", "Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster"
-         " and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.") + br + br
+         " and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from adsb.fi and OpenSky.")
+    + " <a href=\"https://adsb.fi/\">https://adsb.fi</a>" + br + br   // 24/12: citazione col collegamento, chiesta da adsb.fi
 
     // cio' che e' di IC8TEM
     + "<b>" + QCoreApplication::translate ("CAboutDlg", "Work of IC8TEM") + "</b>" + br

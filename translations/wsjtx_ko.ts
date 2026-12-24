@@ -547,8 +547,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.</source>
-        <translation>온라인 서비스(사용하며 포함되지 않음): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster 및 기타 DX cluster, ON4KST 채팅, LoTW (ARRL), eQSL, airplanes.live와 OpenSky의 항공기 데이터.</translation>
+        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from adsb.fi and OpenSky.</source>
+        <translation>온라인 서비스(사용하며 포함되지 않음): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster 및 기타 DX cluster, ON4KST 채팅, LoTW (ARRL), eQSL, adsb.fi와 OpenSky의 항공기 데이터.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -16027,8 +16027,8 @@ NBMODES 로그로 가져옴: %3
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12592"/>
-        <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
-        <translation>144 MHz 이상, DX 로케이터가 있을 때: airplanes.live(백업은 OpenSky)의 항공기 위치를 표시하고 항공기가 공통 영역을 지나면 알립니다.</translation>
+        <source>From 144 MHz up, with the DX locator: aircraft positions from adsb.fi (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
+        <translation>144 MHz 이상, DX 로케이터가 있을 때: adsb.fi(백업은 OpenSky)의 항공기 위치를 표시하고 항공기가 공통 영역을 지나면 알립니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12601"/>
@@ -16076,8 +16076,8 @@ NBMODES 로그로 가져옴: %3
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12671"/>
-        <source>airplanes.live has not answered for 2 minutes.</source>
-        <translation>airplanes.live가 2분 동안 응답하지 않았습니다.</translation>
+        <source>adsb.fi has not answered for 2 minutes.</source>
+        <translation>adsb.fi가 2분 동안 응답하지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12672"/>
@@ -22418,6 +22418,46 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <source>Closer lines</source>
         <translation>줄 간격 좁게</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes</source>
+        <translation>항공기 스캐터: 통과별 드리프트</translation>
+    </message>
+    <message>
+        <source>Drift up to %1 Hz/s (144) · %2 Hz/s (432)</source>
+        <translation>드리프트 최대 %1 Hz/s (144) · %2 Hz/s (432)</translation>
+    </message>
+    <message>
+        <source>Q65-%1: the signal moves by up to %2 Hz in one transmission. Suggested Max Drift: %3</source>
+        <translation>Q65-%1: 한 번의 송신 동안 신호가 최대 %2 Hz 이동합니다. 권장 Max Drift: %3</translation>
+    </message>
+    <message>
+        <source>Set Max Drift %1</source>
+        <translation>Max Drift %1(으)로 설정</translation>
+    </message>
+    <message>
+        <source>With Max Drift other than 0, Q65 only searches around your RX frequency (F Tol).</source>
+        <translation>Max Drift가 0이 아니면 Q65는 RX 주파수 주변(F Tol)만 찾습니다.</translation>
+    </message>
+    <message>
+        <source>Max Drift set to %1 (it was %2)</source>
+        <translation>Max Drift를 %1(으)로 설정함 (이전 %2)</translation>
+    </message>
+    <message>
+        <source>Drift (Hz/s)</source>
+        <translation>드리프트 (Hz/s)</translation>
+    </message>
+    <message>
+        <source>Shift in one transmission (Hz)</source>
+        <translation>한 번의 송신 동안 이동 (Hz)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes (Q65)…</source>
+        <translation>항공기 스캐터: 통과별 드리프트 (Q65)…</translation>
+    </message>
+    <message>
+        <source>Doppler (Hz)</source>
+        <translation>도플러 (Hz)</translation>
     </message>
 </context>
 <context>
@@ -36271,6 +36311,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Less space between one decode and the next: more lines in every view.</source>
         <translation>디코드 사이의 간격을 줄여 모든 보기에서 더 많은 줄을 표시합니다.</translation>
     </message>
+    <message>
+        <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
+        <translation>항공기가 통과할 때마다 신호가 얼마나 빨리 이동하는지, Q65에 필요한 Max Drift가 얼마인지 보여 줍니다.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -40576,8 +40620,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>항공기 데이터</translation>
     </message>
     <message>
-        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
-        <translation>항공기 데이터: airplanes.live, VHF e Superiori, OpenSky와 교환</translation>
+        <source>Aircraft data: exchange with adsb.fi, VHF e Superiori and OpenSky</source>
+        <translation>항공기 데이터: adsb.fi, VHF e Superiori, OpenSky와 교환</translation>
     </message>
     <message>
         <source>Service</source>
@@ -40648,8 +40692,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>수신 텍스트</translation>
     </message>
     <message>
-        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
-        <translation>airplanes.live와 OpenSky는 HTTPS를 사용합니다: 데이터는 암호화되어 오가지만 프로그램은 평문(일반 JSON)으로 읽습니다. VHF e Superiori는 HTTP를 사용합니다: 아무것도 암호화되지 않습니다. 읽을 수 없는 유일한 항목은 OpenSky 액세스 토큰입니다; 토큰, 비밀번호, 비밀 값은 여기서 항상 숨깁니다.</translation>
+        <source>adsb.fi and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>adsb.fi와 OpenSky는 HTTPS를 사용합니다: 데이터는 암호화되어 오가지만 프로그램은 평문(일반 JSON)으로 읽습니다. VHF e Superiori는 HTTP를 사용합니다: 아무것도 암호화되지 않습니다. 읽을 수 없는 유일한 항목은 OpenSky 액세스 토큰입니다; 토큰, 비밀번호, 비밀 값은 여기서 항상 숨깁니다.</translation>
     </message>
     <message>
         <source>Only used</source>
@@ -40756,8 +40800,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>없음</translation>
     </message>
     <message>
-        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
-        <translation>예비로만 사용: airplanes.live가 2분 동안 응답하지 않을 때, 그다음 OpenSky. 비밀번호는 시스템 키체인에만 보관되며 설정이나 로그에는 저장되지 않습니다.&lt;br&gt;&lt;b&gt;경고:&lt;/b&gt; 이 서버는 암호화 없는 HTTP를 사용하므로 비밀번호가 네트워크에서 읽을 수 있게 전송됩니다. 다른 곳에서 쓰는 비밀번호를 사용하지 마십시오.</translation>
+        <source>Used only as a reserve: when adsb.fi has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>예비로만 사용: adsb.fi가 2분 동안 응답하지 않을 때, 그다음 OpenSky. 비밀번호는 시스템 키체인에만 보관되며 설정이나 로그에는 저장되지 않습니다.&lt;br&gt;&lt;b&gt;경고:&lt;/b&gt; 이 서버는 암호화 없는 HTTP를 사용하므로 비밀번호가 네트워크에서 읽을 수 있게 전송됩니다. 다른 곳에서 쓰는 비밀번호를 사용하지 마십시오.</translation>
     </message>
     <message>
         <source>Import .feed file…</source>
@@ -40816,12 +40860,12 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>DX 로케이터 없음: DX 로케이터를 입력할 때까지 교환 없음.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
-        <translation>30 s마다 교환. 순서: airplanes.live, VHF e Superiori, OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then VHF e Superiori, then OpenSky.</source>
+        <translation>30 s마다 교환. 순서: adsb.fi, VHF e Superiori, OpenSky.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
-        <translation>30 s마다 교환. 순서: airplanes.live, OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then OpenSky.</source>
+        <translation>30 s마다 교환. 순서: adsb.fi, OpenSky.</translation>
     </message>
 </context>
 <context>

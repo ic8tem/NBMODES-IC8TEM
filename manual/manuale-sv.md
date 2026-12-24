@@ -583,7 +583,7 @@ Makrona Tx1–Tx7 som i MSHV (även för MSK144, FT8, FT4, Q65 och JT65) finns p
 
 ## Aircraft scatter
 
-**Tillbehör › Aircraft scatter**: från 144 MHz, med DX-stationens lokator, läser NBMODES flygplanens positioner (airplanes.live, OpenSky som reserv) och varnar dig när ett flygplan korsar den gemensamma volymen. Fönstret visar flygplan, höjd (FL och meter), fönstrets början och längd och Dopplern. Alternativen utesluter flygplan under din horisont och de med för hög ankomstvinkel; du kan skicka fönstren till DX-stationen via KST. Fönstret **☰ › Verktyg › Aircraft data (exchange with the services)…** (flygplansdata, utbyte med tjänsterna) visar varje utbyte med airplanes.live, VHF e Superiori och OpenSky.
+**Tillbehör › Aircraft scatter**: från 144 MHz, med DX-stationens lokator, läser NBMODES flygplanens positioner (adsb.fi, OpenSky som reserv) och varnar dig när ett flygplan korsar den gemensamma volymen. Fönstret visar flygplan, höjd (FL och meter), fönstrets början och längd och Dopplern. Alternativen utesluter flygplan under din horisont och de med för hög ankomstvinkel; du kan skicka fönstren till DX-stationen via KST. Fönstret **☰ › Verktyg › Aircraft data (exchange with the services)…** (flygplansdata, utbyte med tjänsterna) visar varje utbyte med adsb.fi, VHF e Superiori och OpenSky.
 
 ## KST-chatt
 

@@ -547,8 +547,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.</source>
-        <translation>บริการออนไลน์ (ใช้งาน ไม่ได้รวมมา): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, คลัสเตอร์ DM4X และ DX cluster อื่น, แชต ON4KST, LoTW (ARRL), eQSL, ข้อมูลเครื่องบินจาก airplanes.live และ OpenSky</translation>
+        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from adsb.fi and OpenSky.</source>
+        <translation>บริการออนไลน์ (ใช้งาน ไม่ได้รวมมา): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, คลัสเตอร์ DM4X และ DX cluster อื่น, แชต ON4KST, LoTW (ARRL), eQSL, ข้อมูลเครื่องบินจาก adsb.fi และ OpenSky</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -16027,8 +16027,8 @@ QSO ที่อ่าน: %2
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12592"/>
-        <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
-        <translation>ตั้งแต่ 144 MHz ขึ้นไป เมื่อมีตัวระบุตำแหน่งของ DX: ตำแหน่งเครื่องบินจาก airplanes.live (OpenSky เป็นสำรอง) และการแจ้งเตือนเมื่อเครื่องบินผ่านปริมาตรร่วม</translation>
+        <source>From 144 MHz up, with the DX locator: aircraft positions from adsb.fi (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
+        <translation>ตั้งแต่ 144 MHz ขึ้นไป เมื่อมีตัวระบุตำแหน่งของ DX: ตำแหน่งเครื่องบินจาก adsb.fi (OpenSky เป็นสำรอง) และการแจ้งเตือนเมื่อเครื่องบินผ่านปริมาตรร่วม</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12601"/>
@@ -16076,8 +16076,8 @@ QSO ที่อ่าน: %2
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12671"/>
-        <source>airplanes.live has not answered for 2 minutes.</source>
-        <translation>airplanes.live ไม่ตอบมา 2 นาที</translation>
+        <source>adsb.fi has not answered for 2 minutes.</source>
+        <translation>adsb.fi ไม่ตอบมา 2 นาที</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12672"/>
@@ -22418,6 +22418,46 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <source>Closer lines</source>
         <translation>บรรทัดชิดกันมากขึ้น</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes</source>
+        <translation>Aircraft scatter: การเลื่อนความถี่ของแต่ละรอบผ่าน</translation>
+    </message>
+    <message>
+        <source>Drift up to %1 Hz/s (144) · %2 Hz/s (432)</source>
+        <translation>เลื่อนสูงสุด %1 Hz/s (144) · %2 Hz/s (432)</translation>
+    </message>
+    <message>
+        <source>Q65-%1: the signal moves by up to %2 Hz in one transmission. Suggested Max Drift: %3</source>
+        <translation>Q65-%1: สัญญาณเลื่อนสูงสุด %2 Hz ในการส่งหนึ่งครั้ง Max Drift ที่แนะนำ: %3</translation>
+    </message>
+    <message>
+        <source>Set Max Drift %1</source>
+        <translation>ตั้ง Max Drift %1</translation>
+    </message>
+    <message>
+        <source>With Max Drift other than 0, Q65 only searches around your RX frequency (F Tol).</source>
+        <translation>เมื่อ Max Drift ไม่ใช่ 0 Q65 จะค้นหาเฉพาะรอบความถี่ RX ของคุณ (F Tol)</translation>
+    </message>
+    <message>
+        <source>Max Drift set to %1 (it was %2)</source>
+        <translation>ตั้ง Max Drift เป็น %1 แล้ว (เดิม %2)</translation>
+    </message>
+    <message>
+        <source>Drift (Hz/s)</source>
+        <translation>การเลื่อน (Hz/s)</translation>
+    </message>
+    <message>
+        <source>Shift in one transmission (Hz)</source>
+        <translation>การเลื่อนในการส่งหนึ่งครั้ง (Hz)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes (Q65)…</source>
+        <translation>Aircraft scatter: การเลื่อนความถี่ของแต่ละรอบผ่าน (Q65)…</translation>
+    </message>
+    <message>
+        <source>Doppler (Hz)</source>
+        <translation>Doppler (Hz)</translation>
     </message>
 </context>
 <context>
@@ -36271,6 +36311,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Less space between one decode and the next: more lines in every view.</source>
         <translation>ระยะห่างระหว่างการถอดรหัสน้อยลง: มีบรรทัดมากขึ้นในทุกมุมมอง</translation>
     </message>
+    <message>
+        <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
+        <translation>สัญญาณเลื่อนเร็วเพียงใดเมื่อเครื่องบินแต่ละลำผ่าน และ Q65 ต้องใช้ Max Drift เท่าใด</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -40651,8 +40695,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>ข้อมูลเครื่องบิน</translation>
     </message>
     <message>
-        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
-        <translation>ข้อมูลเครื่องบิน: การแลกเปลี่ยนกับ airplanes.live, VHF e Superiori และ OpenSky</translation>
+        <source>Aircraft data: exchange with adsb.fi, VHF e Superiori and OpenSky</source>
+        <translation>ข้อมูลเครื่องบิน: การแลกเปลี่ยนกับ adsb.fi, VHF e Superiori และ OpenSky</translation>
     </message>
     <message>
         <source>Service</source>
@@ -40723,8 +40767,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>ข้อความที่รับ</translation>
     </message>
     <message>
-        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
-        <translation>airplanes.live และ OpenSky ใช้ HTTPS: ข้อมูลเดินทางแบบเข้ารหัส แต่โปรแกรมอ่านได้แบบธรรมดา (JSON ธรรมดา) VHF e Superiori ใช้ HTTP: ไม่มีการเข้ารหัส สิ่งเดียวที่อ่านไม่ได้คือ access token ของ OpenSky; โทเค็น รหัสผ่าน และความลับถูกซ่อนที่นี่เสมอ</translation>
+        <source>adsb.fi and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>adsb.fi และ OpenSky ใช้ HTTPS: ข้อมูลเดินทางแบบเข้ารหัส แต่โปรแกรมอ่านได้แบบธรรมดา (JSON ธรรมดา) VHF e Superiori ใช้ HTTP: ไม่มีการเข้ารหัส สิ่งเดียวที่อ่านไม่ได้คือ access token ของ OpenSky; โทเค็น รหัสผ่าน และความลับถูกซ่อนที่นี่เสมอ</translation>
     </message>
     <message>
         <source>Only used</source>
@@ -40831,8 +40875,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>ไม่มี</translation>
     </message>
     <message>
-        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
-        <translation>ใช้เป็นสำรองเท่านั้น: เมื่อ airplanes.live ไม่ตอบ 2 นาที จากนั้น OpenSky รหัสผ่านเก็บใน keychain ของระบบเท่านั้น ไม่เก็บในการตั้งค่าหรือบันทึก&lt;br&gt;&lt;b&gt;คำเตือน:&lt;/b&gt; เซิร์ฟเวอร์นี้ใช้ HTTP ไม่มีการเข้ารหัส รหัสผ่านจึงเดินทางบนเครือข่ายแบบอ่านได้ อย่าใช้รหัสผ่านที่ใช้ที่อื่น</translation>
+        <source>Used only as a reserve: when adsb.fi has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>ใช้เป็นสำรองเท่านั้น: เมื่อ adsb.fi ไม่ตอบ 2 นาที จากนั้น OpenSky รหัสผ่านเก็บใน keychain ของระบบเท่านั้น ไม่เก็บในการตั้งค่าหรือบันทึก&lt;br&gt;&lt;b&gt;คำเตือน:&lt;/b&gt; เซิร์ฟเวอร์นี้ใช้ HTTP ไม่มีการเข้ารหัส รหัสผ่านจึงเดินทางบนเครือข่ายแบบอ่านได้ อย่าใช้รหัสผ่านที่ใช้ที่อื่น</translation>
     </message>
     <message>
         <source>Import .feed file…</source>
@@ -40891,12 +40935,12 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>ไม่มีโลเคเตอร์ DX: ไม่แลกเปลี่ยนจนกว่าจะใส่</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
-        <translation>แลกเปลี่ยนทุก 30 วิ ลำดับ: airplanes.live, VHF e Superiori, OpenSky</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then VHF e Superiori, then OpenSky.</source>
+        <translation>แลกเปลี่ยนทุก 30 วิ ลำดับ: adsb.fi, VHF e Superiori, OpenSky</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
-        <translation>แลกเปลี่ยนทุก 30 วิ ลำดับ: airplanes.live แล้ว OpenSky</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then OpenSky.</source>
+        <translation>แลกเปลี่ยนทุก 30 วิ ลำดับ: adsb.fi แล้ว OpenSky</translation>
     </message>
 </context>
 <context>

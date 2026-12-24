@@ -548,8 +548,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.</source>
-        <translation>Διαδικτυακές υπηρεσίες (χρησιμοποιούνται, δεν περιλαμβάνονται): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, cluster DM4X και άλλα DX cluster, συνομιλία ON4KST, LoTW (ARRL), eQSL, δεδομένα αεροσκαφών από airplanes.live και OpenSky.</translation>
+        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from adsb.fi and OpenSky.</source>
+        <translation>Διαδικτυακές υπηρεσίες (χρησιμοποιούνται, δεν περιλαμβάνονται): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, cluster DM4X και άλλα DX cluster, συνομιλία ON4KST, LoTW (ARRL), eQSL, δεδομένα αεροσκαφών από adsb.fi και OpenSky.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -16028,8 +16028,8 @@ QSO που διαβάστηκαν: %2
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12592"/>
-        <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
-        <translation>Από 144 MHz και πάνω, με το locator του DX: θέσεις αεροσκαφών από το airplanes.live (με εφεδρικό το OpenSky) και ειδοποίηση όταν ένα αεροπλάνο διασχίζει τον κοινό όγκο.</translation>
+        <source>From 144 MHz up, with the DX locator: aircraft positions from adsb.fi (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
+        <translation>Από 144 MHz και πάνω, με το locator του DX: θέσεις αεροσκαφών από το adsb.fi (με εφεδρικό το OpenSky) και ειδοποίηση όταν ένα αεροπλάνο διασχίζει τον κοινό όγκο.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12601"/>
@@ -16077,8 +16077,8 @@ QSO που διαβάστηκαν: %2
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12671"/>
-        <source>airplanes.live has not answered for 2 minutes.</source>
-        <translation>Το airplanes.live δεν απαντά εδώ και 2 λεπτά.</translation>
+        <source>adsb.fi has not answered for 2 minutes.</source>
+        <translation>Το adsb.fi δεν απαντά εδώ και 2 λεπτά.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12672"/>
@@ -22421,6 +22421,46 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <source>Closer lines</source>
         <translation>Πυκνότερες γραμμές</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes</source>
+        <translation>Aircraft scatter: ολίσθηση των διελεύσεων</translation>
+    </message>
+    <message>
+        <source>Drift up to %1 Hz/s (144) · %2 Hz/s (432)</source>
+        <translation>Ολίσθηση έως %1 Hz/s (144) · %2 Hz/s (432)</translation>
+    </message>
+    <message>
+        <source>Q65-%1: the signal moves by up to %2 Hz in one transmission. Suggested Max Drift: %3</source>
+        <translation>Q65-%1: το σήμα μετατοπίζεται έως %2 Hz σε μία εκπομπή. Συνιστώμενο Max Drift: %3</translation>
+    </message>
+    <message>
+        <source>Set Max Drift %1</source>
+        <translation>Ορισμός Max Drift %1</translation>
+    </message>
+    <message>
+        <source>With Max Drift other than 0, Q65 only searches around your RX frequency (F Tol).</source>
+        <translation>Με Max Drift διαφορετικό από 0, το Q65 ψάχνει μόνο γύρω από τη συχνότητα RX σας (F Tol).</translation>
+    </message>
+    <message>
+        <source>Max Drift set to %1 (it was %2)</source>
+        <translation>Το Max Drift ορίστηκε σε %1 (ήταν %2)</translation>
+    </message>
+    <message>
+        <source>Drift (Hz/s)</source>
+        <translation>Ολίσθηση (Hz/s)</translation>
+    </message>
+    <message>
+        <source>Shift in one transmission (Hz)</source>
+        <translation>Μετατόπιση σε μία εκπομπή (Hz)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes (Q65)…</source>
+        <translation>Aircraft scatter: ολίσθηση των διελεύσεων (Q65)…</translation>
+    </message>
+    <message>
+        <source>Doppler (Hz)</source>
+        <translation>Doppler (Hz)</translation>
     </message>
 </context>
 <context>
@@ -36277,6 +36317,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Less space between one decode and the next: more lines in every view.</source>
         <translation>Λιγότερος χώρος ανάμεσα στις αποκωδικοποιήσεις: περισσότερες γραμμές σε κάθε προβολή.</translation>
     </message>
+    <message>
+        <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
+        <translation>Πόσο γρήγορα μετατοπίζεται το σήμα σε κάθε διέλευση αεροπλάνου και ποιο Max Drift χρειάζεται το Q65.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -40658,8 +40702,8 @@ Locator 6 χαρακτήρων = %G6   Συχνότητα ακρόασης (QRG)
         <translation>Δεδομένα αεροσκαφών</translation>
     </message>
     <message>
-        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
-        <translation>Δεδομένα αεροσκαφών: ανταλλαγή με airplanes.live, VHF e Superiori και OpenSky</translation>
+        <source>Aircraft data: exchange with adsb.fi, VHF e Superiori and OpenSky</source>
+        <translation>Δεδομένα αεροσκαφών: ανταλλαγή με adsb.fi, VHF e Superiori και OpenSky</translation>
     </message>
     <message>
         <source>Service</source>
@@ -40730,8 +40774,8 @@ Locator 6 χαρακτήρων = %G6   Συχνότητα ακρόασης (QRG)
         <translation>Ληφθέν κείμενο</translation>
     </message>
     <message>
-        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
-        <translation>Τα airplanes.live και OpenSky χρησιμοποιούν HTTPS: τα δεδομένα ταξιδεύουν κρυπτογραφημένα, αλλά το πρόγραμμα τα διαβάζει σε απλό κείμενο (απλό JSON). Το VHF e Superiori χρησιμοποιεί HTTP: τίποτα δεν κρυπτογραφείται. Το μόνο μη αναγνώσιμο είναι το token πρόσβασης του OpenSky· token, κωδικοί και μυστικά κρύβονται πάντα εδώ.</translation>
+        <source>adsb.fi and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>Τα adsb.fi και OpenSky χρησιμοποιούν HTTPS: τα δεδομένα ταξιδεύουν κρυπτογραφημένα, αλλά το πρόγραμμα τα διαβάζει σε απλό κείμενο (απλό JSON). Το VHF e Superiori χρησιμοποιεί HTTP: τίποτα δεν κρυπτογραφείται. Το μόνο μη αναγνώσιμο είναι το token πρόσβασης του OpenSky· token, κωδικοί και μυστικά κρύβονται πάντα εδώ.</translation>
     </message>
     <message>
         <source>Only used</source>
@@ -40838,8 +40882,8 @@ Locator 6 χαρακτήρων = %G6   Συχνότητα ακρόασης (QRG)
         <translation>λείπει</translation>
     </message>
     <message>
-        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
-        <translation>Χρησιμοποιείται μόνο ως εφεδρεία: όταν το airplanes.live δεν απαντά για 2 λεπτά, μετά το OpenSky. Ο κωδικός φυλάσσεται μόνο στην κλειδοθήκη του συστήματος, ποτέ στις ρυθμίσεις ή στο log.&lt;br&gt;&lt;b&gt;Προσοχή:&lt;/b&gt; αυτός ο διακομιστής χρησιμοποιεί HTTP χωρίς κρυπτογράφηση, οπότε ο κωδικός ταξιδεύει αναγνώσιμος στο δίκτυο. Μη χρησιμοποιείτε κωδικό που χρησιμοποιείτε αλλού.</translation>
+        <source>Used only as a reserve: when adsb.fi has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>Χρησιμοποιείται μόνο ως εφεδρεία: όταν το adsb.fi δεν απαντά για 2 λεπτά, μετά το OpenSky. Ο κωδικός φυλάσσεται μόνο στην κλειδοθήκη του συστήματος, ποτέ στις ρυθμίσεις ή στο log.&lt;br&gt;&lt;b&gt;Προσοχή:&lt;/b&gt; αυτός ο διακομιστής χρησιμοποιεί HTTP χωρίς κρυπτογράφηση, οπότε ο κωδικός ταξιδεύει αναγνώσιμος στο δίκτυο. Μη χρησιμοποιείτε κωδικό που χρησιμοποιείτε αλλού.</translation>
     </message>
     <message>
         <source>Import .feed file…</source>
@@ -40898,12 +40942,12 @@ Locator 6 χαρακτήρων = %G6   Συχνότητα ακρόασης (QRG)
         <translation>Λείπει ο locator του DX: καμία ανταλλαγή μέχρι να εισαχθεί.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
-        <translation>Ανταλλαγή κάθε 30 s. Σειρά: airplanes.live, μετά VHF e Superiori, μετά OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then VHF e Superiori, then OpenSky.</source>
+        <translation>Ανταλλαγή κάθε 30 s. Σειρά: adsb.fi, μετά VHF e Superiori, μετά OpenSky.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
-        <translation>Ανταλλαγή κάθε 30 s. Σειρά: airplanes.live, μετά OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then OpenSky.</source>
+        <translation>Ανταλλαγή κάθε 30 s. Σειρά: adsb.fi, μετά OpenSky.</translation>
     </message>
 </context>
 <context>

@@ -583,7 +583,7 @@ Makroi Tx1–Tx7 kao u MSHV-u (i za MSK144, FT8, FT4, Q65 i JT65) nalaze se na k
 
 ## Aircraft scatter
 
-**Dodaci › Aircraft scatter**: od 144 MHz naviše, s lokatorom DX-a, NBMODES čita položaje zrakoplova (airplanes.live, rezervno OpenSky) i upozorava vas kad zrakoplov prijeđe zajednički volumen. Skočni prozor prikazuje zrakoplov, visinu (FL i metri), početak i trajanje prozora te Doppler. Opcije isključuju zrakoplove ispod vašeg horizonta i one s prevelikim kutom dolaska; prozore možete poslati DX-u preko KST-a. Prozor **☰ › Alati › Aircraft data (exchange with the services)…** (podaci o zrakoplovima, razmjena sa servisima) prikazuje svaku razmjenu s airplanes.live, VHF e Superiori i OpenSky.
+**Dodaci › Aircraft scatter**: od 144 MHz naviše, s lokatorom DX-a, NBMODES čita položaje zrakoplova (adsb.fi, rezervno OpenSky) i upozorava vas kad zrakoplov prijeđe zajednički volumen. Skočni prozor prikazuje zrakoplov, visinu (FL i metri), početak i trajanje prozora te Doppler. Opcije isključuju zrakoplove ispod vašeg horizonta i one s prevelikim kutom dolaska; prozore možete poslati DX-u preko KST-a. Prozor **☰ › Alati › Aircraft data (exchange with the services)…** (podaci o zrakoplovima, razmjena sa servisima) prikazuje svaku razmjenu s adsb.fi, VHF e Superiori i OpenSky.
 
 ## KST chat
 

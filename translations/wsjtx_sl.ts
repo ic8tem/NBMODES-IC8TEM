@@ -550,8 +550,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.</source>
-        <translation>Spletne storitve (uporabljene, niso priložene): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster in drugi DX clusterji, klepet ON4KST, LoTW (ARRL), eQSL, podatki o letalih z airplanes.live in OpenSky.</translation>
+        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from adsb.fi and OpenSky.</source>
+        <translation>Spletne storitve (uporabljene, niso priložene): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster in drugi DX clusterji, klepet ON4KST, LoTW (ARRL), eQSL, podatki o letalih z adsb.fi in OpenSky.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -17003,8 +17003,8 @@ Postaje, ki vas kličejo, trenutni DX, vrsta lova, samodejni klic iskanih, zakle
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12592"/>
-        <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
-        <translation>Od 144 MHz navzgor, z lokatorjem DX: položaji letal z airplanes.live (OpenSky kot rezerva) in opozorilo, ko letalo prečka skupni prostor.</translation>
+        <source>From 144 MHz up, with the DX locator: aircraft positions from adsb.fi (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
+        <translation>Od 144 MHz navzgor, z lokatorjem DX: položaji letal z adsb.fi (OpenSky kot rezerva) in opozorilo, ko letalo prečka skupni prostor.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12672"/>
@@ -17125,8 +17125,8 @@ Postaje, ki vas kličejo, trenutni DX, vrsta lova, samodejni klic iskanih, zakle
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12671"/>
-        <source>airplanes.live has not answered for 2 minutes.</source>
-        <translation>airplanes.live ne odgovarja že 2 minuti.</translation>
+        <source>adsb.fi has not answered for 2 minutes.</source>
+        <translation>adsb.fi ne odgovarja že 2 minuti.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12918"/>
@@ -22023,6 +22023,46 @@ Klicni znak, SNR v dB, razdalja ali država, pred koliko minutami. ⧉ odpre cel
     <message>
         <source>Closer lines</source>
         <translation>Gostejše vrstice</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes</source>
+        <translation>Odboj od letal: drift preletov</translation>
+    </message>
+    <message>
+        <source>Drift up to %1 Hz/s (144) · %2 Hz/s (432)</source>
+        <translation>Drift do %1 Hz/s (144) · %2 Hz/s (432)</translation>
+    </message>
+    <message>
+        <source>Q65-%1: the signal moves by up to %2 Hz in one transmission. Suggested Max Drift: %3</source>
+        <translation>Q65-%1: signal se med eno oddajo premakne za največ %2 Hz. Priporočeni Max Drift: %3</translation>
+    </message>
+    <message>
+        <source>Set Max Drift %1</source>
+        <translation>Nastavi Max Drift %1</translation>
+    </message>
+    <message>
+        <source>With Max Drift other than 0, Q65 only searches around your RX frequency (F Tol).</source>
+        <translation>Če Max Drift ni 0, Q65 išče samo okoli vaše RX frekvence (F Tol).</translation>
+    </message>
+    <message>
+        <source>Max Drift set to %1 (it was %2)</source>
+        <translation>Max Drift nastavljen na %1 (prej %2)</translation>
+    </message>
+    <message>
+        <source>Drift (Hz/s)</source>
+        <translation>Drift (Hz/s)</translation>
+    </message>
+    <message>
+        <source>Shift in one transmission (Hz)</source>
+        <translation>Premik med eno oddajo (Hz)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes (Q65)…</source>
+        <translation>Odboj od letal: drift preletov (Q65)…</translation>
+    </message>
+    <message>
+        <source>Doppler (Hz)</source>
+        <translation>Doppler (Hz)</translation>
     </message>
 </context>
 <context>
@@ -37169,8 +37209,8 @@ Moja pripona = %O   Njegova pripona = %H   Ločilna števka + moja pripona = %SO
         <translation>Podatki o letalih</translation>
     </message>
     <message>
-        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
-        <translation>Podatki o letalih: izmenjava z airplanes.live, VHF e Superiori in OpenSky</translation>
+        <source>Aircraft data: exchange with adsb.fi, VHF e Superiori and OpenSky</source>
+        <translation>Podatki o letalih: izmenjava z adsb.fi, VHF e Superiori in OpenSky</translation>
     </message>
     <message>
         <source>Service</source>
@@ -37241,8 +37281,8 @@ Moja pripona = %O   Njegova pripona = %H   Ločilna števka + moja pripona = %SO
         <translation>Prejeto besedilo</translation>
     </message>
     <message>
-        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
-        <translation>airplanes.live in OpenSky uporabljata HTTPS: podatki potujejo šifrirani, program pa jih bere v čisti obliki (navaden JSON). VHF e Superiori uporablja HTTP: nič ni šifrirano. Edini neberljivi podatek je dostopni žeton OpenSky; žetoni, gesla in skrivnosti so tukaj vedno skriti.</translation>
+        <source>adsb.fi and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>adsb.fi in OpenSky uporabljata HTTPS: podatki potujejo šifrirani, program pa jih bere v čisti obliki (navaden JSON). VHF e Superiori uporablja HTTP: nič ni šifrirano. Edini neberljivi podatek je dostopni žeton OpenSky; žetoni, gesla in skrivnosti so tukaj vedno skriti.</translation>
     </message>
     <message>
         <source>Only used</source>
@@ -37349,8 +37389,8 @@ Moja pripona = %O   Njegova pripona = %H   Ločilna števka + moja pripona = %SO
         <translation>manjka</translation>
     </message>
     <message>
-        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
-        <translation>Uporablja se samo kot rezerva: ko airplanes.live ne odgovori 2 minuti, nato OpenSky. Geslo se hrani samo v sistemski shrambi ključev, nikoli v nastavitvah ali dnevniku.&lt;br&gt;&lt;b&gt;Opozorilo:&lt;/b&gt; ta strežnik uporablja HTTP brez šifriranja, zato geslo po omrežju potuje berljivo. Ne uporabljajte gesla, ki ga uporabljate drugje.</translation>
+        <source>Used only as a reserve: when adsb.fi has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>Uporablja se samo kot rezerva: ko adsb.fi ne odgovori 2 minuti, nato OpenSky. Geslo se hrani samo v sistemski shrambi ključev, nikoli v nastavitvah ali dnevniku.&lt;br&gt;&lt;b&gt;Opozorilo:&lt;/b&gt; ta strežnik uporablja HTTP brez šifriranja, zato geslo po omrežju potuje berljivo. Ne uporabljajte gesla, ki ga uporabljate drugje.</translation>
     </message>
     <message>
         <source>Import .feed file…</source>
@@ -37409,12 +37449,12 @@ Moja pripona = %O   Njegova pripona = %H   Ločilna števka + moja pripona = %SO
         <translation>Manjka lokator DX: izmenjave ni, dokler ga ne vnesete.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
-        <translation>Izmenjava vsakih 30 s. Vrstni red: airplanes.live, nato VHF e Superiori, nato OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then VHF e Superiori, then OpenSky.</source>
+        <translation>Izmenjava vsakih 30 s. Vrstni red: adsb.fi, nato VHF e Superiori, nato OpenSky.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
-        <translation>Izmenjava vsakih 30 s. Vrstni red: airplanes.live, nato OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then OpenSky.</source>
+        <translation>Izmenjava vsakih 30 s. Vrstni red: adsb.fi, nato OpenSky.</translation>
     </message>
 </context>
 <context>
@@ -39542,6 +39582,10 @@ Moja pripona = %O   Njegova pripona = %H   Ločilna števka + moja pripona = %SO
     <message>
         <source>Less space between one decode and the next: more lines in every view.</source>
         <translation>Manj prostora med dekodiranji: več vrstic v vseh pogledih.</translation>
+    </message>
+    <message>
+        <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
+        <translation>Kako hitro se signal premika pri vsakem preletu letala in kateri Max Drift potrebuje Q65.</translation>
     </message>
 </context>
 <context>

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// IC8TEM-Claude (16/12, voce 409): parti pure della finestra «Dati aerei» (scambio con airplanes.live, VHF e
+// IC8TEM-Claude (16/12, voce 409): parti pure della finestra «Dati aerei» (scambio con adsb.fi, VHF e
 // Superiori e OpenSky). Le risposte sono JSON annidato: si leggono in una tabella di controllo, un aereo per riga,
-// con le stesse regole di parseAirplanesLive/parseOpenSky/parseVrs e del primo filtro di windows() (5000 ft, 60 nodi).
+// con le stesse regole di parseAdsbFi/parseOpenSky/parseVrs e del primo filtro di windows() (5000 ft, 60 nodi).
 // Qui anche l'oscuramento dei segreti (token, client secret, password, intestazione Authorization) e la lettura
 // del file .feed di AirScout (Virtual Radar Server). Niente rete e niente finestre: test_nbm_telnet_airdata.
 #ifndef NBM_AIR_DATA_HPP
@@ -19,7 +19,7 @@ namespace nbm
 {
   namespace airdata
   {
-    enum class Service {AirplanesLive, OpenSky, OpenSkyToken, Vrs};
+    enum class Service {AdsbFi, OpenSky, OpenSkyToken, Vrs};
 
     // perche' un aereo entra o no nel calcolo delle finestre
     enum class Reason {Used, NoPosition, OnGround, NoAltitude, LowAltitude, Slow};

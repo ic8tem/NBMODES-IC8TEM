@@ -648,7 +648,7 @@ Vedi «Sorgenti SDR» nel capitolo **SDR e ascolto a banda larga** e «Icom LAN�
 
 ## Q65 e JT65
 
-Q65 e JT65 restano sperimentali e spenti di serie (voce 558, DK5EW).
+Dalla 1.15.0 Q65 e JT65 sono sempre abilitati (voci 558, DK5EW, e 774).
 
 - **I dB del Q65 erano sbagliati** (aveva ragione MSHV): errore medio nelle prove da 2,4 a 1,0 dB, con F Tol 1000 da 9,2
   a 1,0. Le righe decodificate non cambiano.
@@ -1330,7 +1330,7 @@ La 1.9.0 (11 dicembre 2026) è la **prima release ufficiale** su GitHub, con pac
 
 ## Q65 e JT65 spenti di serie
 
-Q65 e JT65 non sono ancora stati collaudati in aria con NBMODES, quindi di serie sono spenti. Nel menu Modo, nei pulsanti e nelle tendine si vedono con un lucchetto e in grigio. Al clic una finestra spiega il motivo e offre **Abilita comunque (sperimentale)** o **Annulla**. Lo sblocco resta salvato e si toglie in *Impostazioni › Generale › Modi non ancora collaudati in aria*. Per Q65 sono arrivate anche le **Preimpostazioni Q65 per uso** (in fondo al menu Decodifica), meno RAM nei periodi lunghi e il Multi Answer seriale nel Q65 Pile-up. Vedi il capitolo **EME**.
+**Dalla 1.15.0 Q65 e JT65 sono sempre abilitati**, come gli altri modi: niente lucchetto e niente finestra. Dalla 1.9.0 alla 1.14.0 andavano sbloccati. Per Q65 sono arrivate anche le **Preimpostazioni Q65 per uso** (in fondo al menu Decodifica), meno RAM nei periodi lunghi e il Multi Answer seriale nel Q65 Pile-up. Vedi il capitolo **EME**.
 
 ## Idee da Decodium
 
@@ -3014,7 +3014,7 @@ Nello stesso riquadro:
 - **Prefisso del paese accanto al nome** (spenta di serie): nelle righe decodificate scrive il prefisso prima del nome del paese (per esempio «IT9 Sicilia»).
 - **Fumetti dei menu** (accesa di serie): mostra le spiegazioni quando il puntatore si ferma su una voce di menu.
 
-**Modi non ancora collaudati in aria.** Le caselle **Abilita Q65 (sperimentale)**, **Abilita JT65 (sperimentale)** e **Abilita JTTY (sperimentale)** (dalla 1.12.0) sono spente di serie: Q65, JT65 e JTTY non sono ancora stati provati in aria con NBMODES. Spuntandole il modo si può scegliere; togliendo la spunta torna il blocco (e se stavi usando quel modo si torna a FT8 dopo OK).
+**Modi non ancora collaudati in aria.** La casella **Abilita JTTY (sperimentale)** (dalla 1.12.0) è spenta di serie: JTTY non è ancora stato provato in aria con NBMODES. Spuntandola il modo si può scegliere; togliendo la spunta torna il blocco (e se stavi usando quel modo si torna a FT8 dopo OK). Q65 e JT65 sono sempre abilitati dalla 1.15.0.
 
 ### Comportamento: quando NBMODES smette di chiamare
 
@@ -4787,11 +4787,9 @@ il registro verboso a ic8tem@gmail.com.
 
 # EME
 
-> **Q65 e JT65 sono spenti di serie** (dalla 1.9.0): non sono ancora stati collaudati in aria con NBMODES. Le voci si
-> vedono, con un lucchetto e in grigio; al clic una finestra spiega perché e offre **Abilita comunque (sperimentale)**.
-> Lo sblocco resta salvato e si toglie o rimette in **Impostazioni › Generale › Modi non ancora collaudati in aria**. Se
-> all'avvio il modo salvato è bloccato, NBMODES parte in FT8. Le prove in aria sono benvenute: scrivi a ic8tem@gmail.com
-> o sostieni il progetto su [Ko-fi](https://ko-fi.com/ic8tem).
+> **Q65 e JT65 sono sempre abilitati** (dalla 1.15.0): si scelgono come ogni altro modo. Fino alla 1.14.0 andavano prima
+> sbloccati. I riscontri dall'aria sono benvenuti: scrivi a ic8tem@gmail.com o sostieni il progetto su
+> [Ko-fi](https://ko-fi.com/ic8tem).
 
 Q65 è di K1JT, G4WJS, K9AN e Nico Palermo IV3NWV (codici QRA); JT65 è di K1JT (2003).
 
@@ -4816,9 +4814,8 @@ per esempio «In EME i periodi da 15 s sono sconsigliati: usa 60 s».
 Serve a chi fa la DXpedition EME e riceve molti chiamanti.
 
 1. **Decodifica › Q65 Pile-up (DXpedition EME)** (in WSJT-X era Ctrl+clic destro sul pulsante Q65).
-2. Se Q65 è bloccato compare prima la finestra di sblocco.
-3. La scheda **«Code e liste»** prende il titolo **«Q65 Pile-up»** e mostra i chiamanti.
-4. **Clic** su un chiamante = rispondi con Tx3 (R + locatore); **Ctrl+clic** = togli dall'elenco; **#** = ti ha ricevuto.
+2. La scheda **«Code e liste»** prende il titolo **«Q65 Pile-up»** e mostra i chiamanti.
+3. **Clic** su un chiamante = rispondi con Tx3 (R + locatore); **Ctrl+clic** = togli dall'elenco; **#** = ti ha ricevuto.
 
 Per sentire più chiamanti deboli insieme accendi anche «Q65, FTOL multiplo», qui sotto.
 
@@ -4960,7 +4957,7 @@ posizioni degli aerei e ti avvisa un po' prima che si apra la finestra.
 1. Metti il **nominativo** e il **locatore** del DX nelle caselle DX.
 2. Stai dai **2 metri (144 MHz) in su**. Sotto e su **QO-100** il calcolo è in pausa.
 3. Accendi **Accessori › Aircraft scatter ▸ Aircraft scatter (finestre ADS-B verso il DX)**.
-4. Ogni 30 secondi NBMODES legge gli aerei da **airplanes.live**; se non risponde per 2 minuti passa a **OpenSky**
+4. Ogni 30 secondi NBMODES legge gli aerei da **adsb.fi**; se non risponde per 2 minuti passa a **OpenSky**
    (anonimo, con limiti ridotti; con **«Inserisci credenziali OpenSky»** metti client ID e secret, salvati solo nel
    portachiavi di sistema).
 5. Quando un aereo sta per entrare nel volume comune si apre **«Aircraft scatter: finestra in arrivo»**.
@@ -4979,6 +4976,8 @@ dalla 1.13 no.
 - «Attraversa il volume comune IK0NHT – K1ABC (FN42)»;
 - «Inizio 21:14:30 durata ~25 s»;
 - Doppler a 144 e a 432 MHz;
+- deriva a 144 e a 432 MHz, cioè di quanti Hz al secondo si sposta il segnale (dalla 1.15.0). In Q65 anche lo spostamento
+  in una trasmissione e il **Max Drift consigliato**, con un pulsante per impostarlo;
 - azimut ed elevazione per il rotore.
 
 Pulsanti: **Punta il rotore** (azimut ed elevazione verso l'aereo), **Ignora**, **Zitto 10 min**.
@@ -5002,7 +5001,7 @@ terra liscia 4/3.
 
 ### Da dove arrivano gli aerei e la finestra «Dati aerei» (1.11.0)
 
-Le posizioni degli aerei si chiedono, nell'ordine, ad **airplanes.live**, alla fonte di riserva **VHF e Superiori** e a
+Le posizioni degli aerei si chiedono, nell'ordine, ad **adsb.fi**, alla fonte di riserva **VHF e Superiori** e a
 **OpenSky**; ogni richiesta aspetta al massimo 20 secondi. Le richieste partono solo con l'aircraft scatter acceso, da
 144 MHz in su (QO-100 escluso) e con i due locatori (il tuo e quello del DX).
 
@@ -5024,8 +5023,20 @@ NBMODES lo dice.
 
 ### Q65 per l'aircraft scatter
 
-**Accessori › Aircraft scatter ▸ Q65 per aircraft scatter (15B, Max Drift 50)** prepara Q65 in un clic (Q65 deve essere
-sbloccato).
+**Accessori › Aircraft scatter ▸ Q65 per aircraft scatter (15B, Max Drift 50)** prepara Q65 in un clic.
+
+**Accessori › Aircraft scatter ▸ Aircraft scatter: deriva dei passaggi (Q65)…** (dalla 1.15.0) elenca i passaggi dei prossimi
+15 minuti: volo, inizio, durata, Doppler, deriva in Hz/s sulla tua banda, spostamento in una trasmissione e Max Drift. Scegli
+una riga e premi **Imposta Max Drift**: NBMODES non lo cambia mai da solo.
+
+Max Drift non si legge in Hz/s, per questo il programma fa il conto. La regola viene da prove al simulatore, non in aria:
+
+| Deriva in Q65-15B | Dove capita | Max Drift |
+|---|---|---|
+| fino a circa 1 Hz/s | quasi sempre in 144 MHz, spesso in 432 | **0**: si legge meglio e si vedono anche le altre stazioni in banda |
+| oltre 1 Hz/s | 432 MHz con l'aereo vicino a una stazione, 1296 MHz e oltre | **50**: cerca la deriva, ma solo attorno alla tua frequenza RX (F Tol), e usa più CPU |
+
+In 144 MHz, dopo «Q65 per aircraft scatter», conviene quindi rimettere Max Drift a 0.
 
 > **PC vecchi**: il calcolo degli aerei per gli utenti della chat KST gira in un thread a parte, a bassa priorità, un
 > lotto alla volta. Spegni l'aircraft scatter quando non ti serve: si fermano la lettura dalla rete e quel calcolo.
@@ -6834,7 +6845,7 @@ Controlla queste cause, dalla più frequente:
 | **Dopo un errore del CAT** | radio ricollegata, TX spenta | riaccendi Abilita TX (vedi sopra) |
 | **Crossband o QO-100** | riquadro «Crossband: trasmissione rifiutata» | il testo dice cosa manca: per esempio «Operazione in Split» spenta con una coppia crossband, oppure «Split libero» con una radio via CAT invece di Rig «None» |
 | **Blocco fra istanze** | riga `TX BLOCCATA DA ISTANZA` nel registro (nella Vista JTDX anche la barra di stato) | con **Strumenti › Blocco della TX fra istanze…** acceso, un altro NBMODES dello stesso gruppo sta trasmettendo: la TX parte appena l'altro finisce |
-| **Q65, JT65 o JTTY** | pulsante grigio col lucchetto | modi non ancora collaudati in aria, spenti di serie: al clic scegli «Abilita comunque (sperimentale)», oppure Impostazioni › Generale › «Modi non ancora collaudati in aria» |
+| **JTTY** | pulsante grigio col lucchetto | modo non ancora collaudato in aria, spento di serie: al clic scegli «Abilita comunque (sperimentale)», oppure Impostazioni › Generale › «Modi non ancora collaudati in aria» |
 
 > **Errore comune.** Pensare che la TX sia «bloccata» quando è solo in attesa dell'aggancio: col tasto destro su **Abilita TX** (cornice arancione) NBMODES aspetta che il DX venga decodificato e solo allora chiama. Il **Manuale Wait and Pounce** spiega bene la differenza.
 
@@ -7412,7 +7423,7 @@ Il registro (**File › Log › Log…**) è di IC8TEM, sull'idea della finestra
 
 PSKReporter (Philip Gladstone N1DQ), Club Log, QRZ.com (XML e Logbook), HamQTH, DX Summit, cluster DM4X e altri DX
 cluster (DXSpider, AR-Cluster, CC Cluster), chat ON4KST, LoTW (ARRL), eQSL, locatori G7VRD, dati degli aerei di
-airplanes.live (con OpenSky di riserva), calendario delle DXpedition (DXCAL di KK7DS, dagli annunci di NG3K). Ognuno ha le sue condizioni d'uso;
+adsb.fi (con OpenSky di riserva), calendario delle DXpedition (DXCAL di KK7DS, dagli annunci di NG3K). Ognuno ha le sue condizioni d'uso;
 le credenziali le mette l'operatore.
 
 ## Interfaccia e modo di lavorare

@@ -591,8 +591,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.</source>
-        <translation>オンラインサービス(利用、同梱なし): PSKReporter(N1DQ)、Club Log、QRZ.com、HamQTH、DX Summit、DM4X クラスタと他の DX クラスタ、ON4KST チャット、LoTW(ARRL)、eQSL、airplanes.live と OpenSky の航空機データ。</translation>
+        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from adsb.fi and OpenSky.</source>
+        <translation>オンラインサービス(利用、同梱なし): PSKReporter(N1DQ)、Club Log、QRZ.com、HamQTH、DX Summit、DM4X クラスタと他の DX クラスタ、ON4KST チャット、LoTW(ARRL)、eQSL、adsb.fi と OpenSky の航空機データ。</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -12113,8 +12113,8 @@ NBMODESのログに取り込み: %3
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12592"/>
-        <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
-        <translation>144 MHz 以上で DX のロケーターが必要です: 航空機の位置を airplanes.live (予備は OpenSky) から取得し、航空機が共通散乱空間を通過する時に通知します。</translation>
+        <source>From 144 MHz up, with the DX locator: aircraft positions from adsb.fi (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
+        <translation>144 MHz 以上で DX のロケーターが必要です: 航空機の位置を adsb.fi (予備は OpenSky) から取得し、航空機が共通散乱空間を通過する時に通知します。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12601"/>
@@ -12162,8 +12162,8 @@ NBMODESのログに取り込み: %3
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12671"/>
-        <source>airplanes.live has not answered for 2 minutes.</source>
-        <translation>airplanes.live が 2 分間応答していません。</translation>
+        <source>adsb.fi has not answered for 2 minutes.</source>
+        <translation>adsb.fi が 2 分間応答していません。</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12672"/>
@@ -23587,6 +23587,46 @@ NBMODESを再インストールしてください: パッケージをダウン�
     <message>
         <source>Closer lines</source>
         <translation>行間を詰める</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes</source>
+        <translation>航空機スキャッター: 通過ごとのドリフト</translation>
+    </message>
+    <message>
+        <source>Drift up to %1 Hz/s (144) · %2 Hz/s (432)</source>
+        <translation>ドリフト最大 %1 Hz/s (144) · %2 Hz/s (432)</translation>
+    </message>
+    <message>
+        <source>Q65-%1: the signal moves by up to %2 Hz in one transmission. Suggested Max Drift: %3</source>
+        <translation>Q65-%1: 1 回の送信で信号が最大 %2 Hz 動きます。推奨 Max Drift: %3</translation>
+    </message>
+    <message>
+        <source>Set Max Drift %1</source>
+        <translation>Max Drift を %1 に設定</translation>
+    </message>
+    <message>
+        <source>With Max Drift other than 0, Q65 only searches around your RX frequency (F Tol).</source>
+        <translation>Max Drift が 0 以外のとき、Q65 は RX 周波数の周辺 (F Tol) だけを探します。</translation>
+    </message>
+    <message>
+        <source>Max Drift set to %1 (it was %2)</source>
+        <translation>Max Drift を %1 に設定しました (前は %2)</translation>
+    </message>
+    <message>
+        <source>Drift (Hz/s)</source>
+        <translation>ドリフト (Hz/s)</translation>
+    </message>
+    <message>
+        <source>Shift in one transmission (Hz)</source>
+        <translation>1 回の送信での移動量 (Hz)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes (Q65)…</source>
+        <translation>航空機スキャッター: 通過ごとのドリフト (Q65)…</translation>
+    </message>
+    <message>
+        <source>Doppler (Hz)</source>
+        <translation>ドップラー (Hz)</translation>
     </message>
 </context>
 <context>
@@ -38545,8 +38585,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>航空機データ</translation>
     </message>
     <message>
-        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
-        <translation>航空機データ: airplanes.live、VHF e Superiori、OpenSky との交換</translation>
+        <source>Aircraft data: exchange with adsb.fi, VHF e Superiori and OpenSky</source>
+        <translation>航空機データ: adsb.fi、VHF e Superiori、OpenSky との交換</translation>
     </message>
     <message>
         <source>Service</source>
@@ -38617,8 +38657,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>受信テキスト</translation>
     </message>
     <message>
-        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
-        <translation>airplanes.live と OpenSky は HTTPS を使います: データは暗号化されて届きますが、プログラムは平文(プレーン JSON)で読みます。VHF e Superiori は HTTP を使います: 何も暗号化されません。読めない項目は OpenSky のアクセストークンだけです。トークン、パスワード、シークレットはここでは常に隠されます。</translation>
+        <source>adsb.fi and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>adsb.fi と OpenSky は HTTPS を使います: データは暗号化されて届きますが、プログラムは平文(プレーン JSON)で読みます。VHF e Superiori は HTTP を使います: 何も暗号化されません。読めない項目は OpenSky のアクセストークンだけです。トークン、パスワード、シークレットはここでは常に隠されます。</translation>
     </message>
     <message>
         <source>Only used</source>
@@ -38725,8 +38765,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>なし</translation>
     </message>
     <message>
-        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
-        <translation>予備としてのみ使用: airplanes.live が2分間応答しないとき、その次に OpenSky。パスワードはシステムのキーチェーンだけに保存され、設定やログには残りません。&lt;br&gt;&lt;b&gt;警告:&lt;/b&gt; このサーバーは暗号化なしの HTTP を使うため、パスワードはネットワーク上を読める状態で流れます。他で使っているパスワードは使わないでください。</translation>
+        <source>Used only as a reserve: when adsb.fi has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>予備としてのみ使用: adsb.fi が2分間応答しないとき、その次に OpenSky。パスワードはシステムのキーチェーンだけに保存され、設定やログには残りません。&lt;br&gt;&lt;b&gt;警告:&lt;/b&gt; このサーバーは暗号化なしの HTTP を使うため、パスワードはネットワーク上を読める状態で流れます。他で使っているパスワードは使わないでください。</translation>
     </message>
     <message>
         <source>Import .feed file…</source>
@@ -38781,12 +38821,12 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>DX のロケーターがありません: DX のロケーターを入力するまで交換なし。</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
-        <translation>30 秒ごとに交換。順序: airplanes.live、次に VHF e Superiori、次に OpenSky。</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then VHF e Superiori, then OpenSky.</source>
+        <translation>30 秒ごとに交換。順序: adsb.fi、次に VHF e Superiori、次に OpenSky。</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
-        <translation>30 秒ごとに交換。順序: airplanes.live、次に OpenSky。</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then OpenSky.</source>
+        <translation>30 秒ごとに交換。順序: adsb.fi、次に OpenSky。</translation>
     </message>
     <message>
         <source>Aircraft scatter works from 144 MHz up: no exchange on this band.</source>
@@ -40734,6 +40774,10 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
     <message>
         <source>Less space between one decode and the next: more lines in every view.</source>
         <translation>デコード同士の間隔を狭くし、すべての表示で行数を増やします。</translation>
+    </message>
+    <message>
+        <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
+        <translation>航空機が通過するごとに信号がどれだけ速く動くか、Q65 に必要な Max Drift はいくつかを示します。</translation>
     </message>
 </context>
 <context>

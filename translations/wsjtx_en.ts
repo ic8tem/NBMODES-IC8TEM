@@ -12789,7 +12789,7 @@ The source was opened read-only.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12592"/>
-        <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
+        <source>From 144 MHz up, with the DX locator: aircraft positions from adsb.fi (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -12830,7 +12830,7 @@ The source was opened read-only.</source>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12671"/>
-        <source>airplanes.live has not answered for 2 minutes.</source>
+        <source>adsb.fi has not answered for 2 minutes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

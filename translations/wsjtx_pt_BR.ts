@@ -554,8 +554,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.</source>
-        <translation>Serviços online (usados, não incluídos): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, cluster DM4X e outros DX clusters, chat ON4KST, LoTW (ARRL), eQSL, dados de aeronaves de airplanes.live e OpenSky.</translation>
+        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from adsb.fi and OpenSky.</source>
+        <translation>Serviços online (usados, não incluídos): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, cluster DM4X e outros DX clusters, chat ON4KST, LoTW (ARRL), eQSL, dados de aeronaves de adsb.fi e OpenSky.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -15539,8 +15539,8 @@ Verifique sua antena</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12592"/>
-        <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
-        <translation>De 144 MHz para cima, com o locator do DX: posições das aeronaves do airplanes.live (OpenSky como reserva) e alerta quando um avião cruza o volume comum.</translation>
+        <source>From 144 MHz up, with the DX locator: aircraft positions from adsb.fi (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
+        <translation>De 144 MHz para cima, com o locator do DX: posições das aeronaves do adsb.fi (OpenSky como reserva) e alerta quando um avião cruza o volume comum.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12672"/>
@@ -15681,8 +15681,8 @@ Verifique sua antena</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12671"/>
-        <source>airplanes.live has not answered for 2 minutes.</source>
-        <translation>airplanes.live não responde há 2 minutos.</translation>
+        <source>adsb.fi has not answered for 2 minutes.</source>
+        <translation>adsb.fi não responde há 2 minutos.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12918"/>
@@ -22553,6 +22553,46 @@ Até o arquivo voltar, a decodificação não começa.</translation>
     <message>
         <source>Closer lines</source>
         <translation>Linhas mais próximas</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes</source>
+        <translation>Aircraft scatter: deriva das passagens</translation>
+    </message>
+    <message>
+        <source>Drift up to %1 Hz/s (144) · %2 Hz/s (432)</source>
+        <translation>Deriva de até %1 Hz/s (144) · %2 Hz/s (432)</translation>
+    </message>
+    <message>
+        <source>Q65-%1: the signal moves by up to %2 Hz in one transmission. Suggested Max Drift: %3</source>
+        <translation>Q65-%1: o sinal se desloca até %2 Hz em uma transmissão. Max Drift recomendado: %3</translation>
+    </message>
+    <message>
+        <source>Set Max Drift %1</source>
+        <translation>Definir Max Drift %1</translation>
+    </message>
+    <message>
+        <source>With Max Drift other than 0, Q65 only searches around your RX frequency (F Tol).</source>
+        <translation>Com Max Drift diferente de 0, o Q65 só procura em torno da sua frequência RX (F Tol).</translation>
+    </message>
+    <message>
+        <source>Max Drift set to %1 (it was %2)</source>
+        <translation>Max Drift definido em %1 (era %2)</translation>
+    </message>
+    <message>
+        <source>Drift (Hz/s)</source>
+        <translation>Deriva (Hz/s)</translation>
+    </message>
+    <message>
+        <source>Shift in one transmission (Hz)</source>
+        <translation>Deslocamento em uma transmissão (Hz)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes (Q65)…</source>
+        <translation>Aircraft scatter: deriva das passagens (Q65)…</translation>
+    </message>
+    <message>
+        <source>Doppler (Hz)</source>
+        <translation>Doppler (Hz)</translation>
     </message>
 </context>
 <context>
@@ -37432,8 +37472,8 @@ Meu sufixo = %O   Sufixo dele = %H   Numeral separador + meu sufixo = %SO   Nume
         <translation>Dados de aeronaves</translation>
     </message>
     <message>
-        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
-        <translation>Dados de aeronaves: troca com airplanes.live, VHF e Superiori e OpenSky</translation>
+        <source>Aircraft data: exchange with adsb.fi, VHF e Superiori and OpenSky</source>
+        <translation>Dados de aeronaves: troca com adsb.fi, VHF e Superiori e OpenSky</translation>
     </message>
     <message>
         <source>Service</source>
@@ -37504,8 +37544,8 @@ Meu sufixo = %O   Sufixo dele = %H   Numeral separador + meu sufixo = %SO   Nume
         <translation>Texto recebido</translation>
     </message>
     <message>
-        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
-        <translation>airplanes.live e OpenSky usam HTTPS: os dados viajam criptografados, mas o programa os lê em claro (JSON simples). VHF e Superiori usa HTTP: nada é criptografado. O único item ilegível é o token de acesso do OpenSky; tokens, senhas e segredos são sempre ocultados aqui.</translation>
+        <source>adsb.fi and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>adsb.fi e OpenSky usam HTTPS: os dados viajam criptografados, mas o programa os lê em claro (JSON simples). VHF e Superiori usa HTTP: nada é criptografado. O único item ilegível é o token de acesso do OpenSky; tokens, senhas e segredos são sempre ocultados aqui.</translation>
     </message>
     <message>
         <source>Only used</source>
@@ -37612,8 +37652,8 @@ Meu sufixo = %O   Sufixo dele = %H   Numeral separador + meu sufixo = %SO   Nume
         <translation>ausente</translation>
     </message>
     <message>
-        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
-        <translation>Usado só como reserva: quando o airplanes.live não responde há 2 minutos, depois o OpenSky. A senha é guardada só no chaveiro do sistema, nunca nas configurações nem no log.&lt;br&gt;&lt;b&gt;Atenção:&lt;/b&gt; este servidor usa HTTP sem criptografia, então a senha viaja legível pela rede. Não use uma senha que você usa em outro lugar.</translation>
+        <source>Used only as a reserve: when adsb.fi has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>Usado só como reserva: quando o adsb.fi não responde há 2 minutos, depois o OpenSky. A senha é guardada só no chaveiro do sistema, nunca nas configurações nem no log.&lt;br&gt;&lt;b&gt;Atenção:&lt;/b&gt; este servidor usa HTTP sem criptografia, então a senha viaja legível pela rede. Não use uma senha que você usa em outro lugar.</translation>
     </message>
     <message>
         <source>Import .feed file…</source>
@@ -37668,12 +37708,12 @@ Meu sufixo = %O   Sufixo dele = %H   Numeral separador + meu sufixo = %SO   Nume
         <translation>Falta o locator do DX: nenhuma troca até ser digitado um locator do DX.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
-        <translation>Troca a cada 30 s. Ordem: airplanes.live, depois VHF e Superiori, depois OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then VHF e Superiori, then OpenSky.</source>
+        <translation>Troca a cada 30 s. Ordem: adsb.fi, depois VHF e Superiori, depois OpenSky.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
-        <translation>Troca a cada 30 s. Ordem: airplanes.live, depois OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then OpenSky.</source>
+        <translation>Troca a cada 30 s. Ordem: adsb.fi, depois OpenSky.</translation>
     </message>
     <message>
         <source>Aircraft scatter works from 144 MHz up: no exchange on this band.</source>
@@ -39621,6 +39661,10 @@ Meu sufixo = %O   Sufixo dele = %H   Numeral separador + meu sufixo = %SO   Nume
     <message>
         <source>Less space between one decode and the next: more lines in every view.</source>
         <translation>Menos espaço entre uma decodificação e a seguinte: mais linhas em todas as visualizações.</translation>
+    </message>
+    <message>
+        <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
+        <translation>Com que velocidade o sinal se desloca em cada passagem de avião e qual Max Drift o Q65 precisa.</translation>
     </message>
 </context>
 <context>

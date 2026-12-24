@@ -84,7 +84,6 @@ void MainWindow::nbmQ65Check (QString const& file)
         m_config.set_my_station (QStringLiteral ("IC8TEM"), QStringLiteral ("JN70"));
         nbmProfApplyStation ();
         if (m_nbmMaAct && m_nbmMaAct->isChecked ()) m_nbmMaAct->setChecked (false);
-        m_nbmExpQ65 = true;   // voce 270: il suo avviso fermerebbe la prova
         ui->actionQ65->trigger ();
       }}
          << Step {now, [=] {ui->sbTR->setValue (15);}}

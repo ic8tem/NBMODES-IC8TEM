@@ -1724,6 +1724,17 @@ if (WSJT_ENABLE_TESTS AND NOT WIN32)
   endforeach ()
 endif ()
 
+# IC8TEM-Claude (24/12, voce 777): il Q65-120F deve leggere i segnali molto larghi (300 Hz)
+if (WSJT_ENABLE_TESTS AND NOT CMAKE_CROSSCOMPILING)
+  add_test (NAME test_q65_120f_wide
+    COMMAND ${CMAKE_COMMAND}
+      -DSIMULATOR=$<TARGET_FILE:q65sim>
+      -DDECODER=$<TARGET_FILE:jt9>
+      -DWORK_DIR=${CMAKE_BINARY_DIR}/Testing/Q65Wide120F
+      -P ${CMAKE_SOURCE_DIR}/tests/integration/q65/test_120f_wide.cmake)
+  set_tests_properties (test_q65_120f_wide PROPERTIES TIMEOUT 120)
+endif ()
+
 if (WSJT_ENABLE_TESTS AND CMAKE_SYSTEM_NAME STREQUAL "Linux" AND NOT CMAKE_CROSSCOMPILING)
   add_test (NAME test_q65_submode_startup
     COMMAND ${CMAKE_COMMAND}

@@ -548,8 +548,8 @@
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
-        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from airplanes.live and OpenSky.</source>
-        <translation>שירותים מקוונים (בשימוש, לא כלולים): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, cluster של DM4X ו-DX cluster אחרים, צ&apos;אט ON4KST, LoTW (ARRL), eQSL, נתוני מטוסים מ-airplanes.live ו-OpenSky.</translation>
+        <source>Online services (used, not included): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, DM4X cluster and other DX clusters, ON4KST chat, LoTW (ARRL), eQSL, aircraft data from adsb.fi and OpenSky.</source>
+        <translation>שירותים מקוונים (בשימוש, לא כלולים): PSKReporter (N1DQ), Club Log, QRZ.com, HamQTH, DX Summit, cluster של DM4X ו-DX cluster אחרים, צ&apos;אט ON4KST, LoTW (ARRL), eQSL, נתוני מטוסים מ-adsb.fi ו-OpenSky.</translation>
     </message>
     <message>
         <location filename="../widgets/about.cpp"/>
@@ -16028,8 +16028,8 @@ QSO שנקראו: %2
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12592"/>
-        <source>From 144 MHz up, with the DX locator: aircraft positions from airplanes.live (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
-        <translation>מ-‎144 MHz ומעלה, עם הלוקטור של ה-DX: מיקומי מטוסים מ-airplanes.live (OpenSky כגיבוי) והתראה כשמטוס חוצה את הנפח המשותף.</translation>
+        <source>From 144 MHz up, with the DX locator: aircraft positions from adsb.fi (OpenSky as backup) and an alert when a plane crosses the common volume.</source>
+        <translation>מ-‎144 MHz ומעלה, עם הלוקטור של ה-DX: מיקומי מטוסים מ-adsb.fi (OpenSky כגיבוי) והתראה כשמטוס חוצה את הנפח המשותף.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12601"/>
@@ -16077,8 +16077,8 @@ QSO שנקראו: %2
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12671"/>
-        <source>airplanes.live has not answered for 2 minutes.</source>
-        <translation>airplanes.live לא ענה במשך 2 דקות.</translation>
+        <source>adsb.fi has not answered for 2 minutes.</source>
+        <translation>adsb.fi לא ענה במשך 2 דקות.</translation>
     </message>
     <message>
         <location filename="../widgets/mainwindow_nbmlayout.cpp" line="12672"/>
@@ -22421,6 +22421,46 @@ Callsign, SNR in dB, distance or country, minutes ago. ⧉ opens the full list.<
     <message>
         <source>Closer lines</source>
         <translation>שורות צפופות יותר</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes</source>
+        <translation>Aircraft scatter: סחיפה בכל מעבר</translation>
+    </message>
+    <message>
+        <source>Drift up to %1 Hz/s (144) · %2 Hz/s (432)</source>
+        <translation>סחיפה עד %1 Hz/s (144) · %2 Hz/s (432)</translation>
+    </message>
+    <message>
+        <source>Q65-%1: the signal moves by up to %2 Hz in one transmission. Suggested Max Drift: %3</source>
+        <translation>Q65-%1: האות זז עד %2 Hz בשידור אחד. Max Drift מומלץ: %3</translation>
+    </message>
+    <message>
+        <source>Set Max Drift %1</source>
+        <translation>קבע Max Drift %1</translation>
+    </message>
+    <message>
+        <source>With Max Drift other than 0, Q65 only searches around your RX frequency (F Tol).</source>
+        <translation>כאשר Max Drift שונה מ-0, ‏Q65 מחפש רק סביב תדר ה-RX שלך (F Tol).</translation>
+    </message>
+    <message>
+        <source>Max Drift set to %1 (it was %2)</source>
+        <translation>Max Drift נקבע ל-%1 (היה %2)</translation>
+    </message>
+    <message>
+        <source>Drift (Hz/s)</source>
+        <translation>סחיפה (Hz/s)</translation>
+    </message>
+    <message>
+        <source>Shift in one transmission (Hz)</source>
+        <translation>תזוזה בשידור אחד (Hz)</translation>
+    </message>
+    <message>
+        <source>Aircraft scatter: drift of the passes (Q65)…</source>
+        <translation>Aircraft scatter: סחיפה בכל מעבר (Q65)…</translation>
+    </message>
+    <message>
+        <source>Doppler (Hz)</source>
+        <translation>Doppler (Hz)</translation>
     </message>
 </context>
 <context>
@@ -36277,6 +36317,10 @@ File › Settings › Frequencies (click here to open it).</source>
         <source>Less space between one decode and the next: more lines in every view.</source>
         <translation>פחות רווח בין פענוח לפענוח: יותר שורות בכל תצוגה.</translation>
     </message>
+    <message>
+        <source>How fast the signal moves in each aircraft pass, and which Max Drift the Q65 needs.</source>
+        <translation>כמה מהר האות זז בכל מעבר של מטוס, ואיזה Max Drift דרוש ל-Q65.</translation>
+    </message>
 </context>
 <context>
     <name>NbmViewCfg</name>
@@ -40583,8 +40627,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>נתוני מטוסים</translation>
     </message>
     <message>
-        <source>Aircraft data: exchange with airplanes.live, VHF e Superiori and OpenSky</source>
-        <translation>נתוני מטוסים: חילופין עם airplanes.live, ‏VHF e Superiori ו-OpenSky</translation>
+        <source>Aircraft data: exchange with adsb.fi, VHF e Superiori and OpenSky</source>
+        <translation>נתוני מטוסים: חילופין עם adsb.fi, ‏VHF e Superiori ו-OpenSky</translation>
     </message>
     <message>
         <source>Service</source>
@@ -40655,8 +40699,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>טקסט שהתקבל</translation>
     </message>
     <message>
-        <source>airplanes.live and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
-        <translation>airplanes.live ו-OpenSky משתמשים ב-HTTPS: הנתונים עוברים מוצפנים, אך התוכנה קוראת אותם בגלוי (JSON רגיל). VHF e Superiori משתמש ב-HTTP: שום דבר אינו מוצפן. הפריט היחיד שאינו קריא הוא ה-access token של OpenSky; tokens, סיסמאות וסודות תמיד מוסתרים כאן.</translation>
+        <source>adsb.fi and OpenSky use HTTPS: the data travel encrypted, but the program reads them in clear (plain JSON). VHF e Superiori uses HTTP: nothing is encrypted. The only unreadable item is the OpenSky access token; tokens, passwords and secrets are always hidden here.</source>
+        <translation>adsb.fi ו-OpenSky משתמשים ב-HTTPS: הנתונים עוברים מוצפנים, אך התוכנה קוראת אותם בגלוי (JSON רגיל). VHF e Superiori משתמש ב-HTTP: שום דבר אינו מוצפן. הפריט היחיד שאינו קריא הוא ה-access token של OpenSky; tokens, סיסמאות וסודות תמיד מוסתרים כאן.</translation>
     </message>
     <message>
         <source>Only used</source>
@@ -40763,8 +40807,8 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>חסר</translation>
     </message>
     <message>
-        <source>Used only as a reserve: when airplanes.live has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
-        <translation>בשימוש רק כגיבוי: כאשר airplanes.live לא ענה במשך 2 דקות, ואז OpenSky. הסיסמה נשמרת רק במחסן המפתחות של המערכת, לעולם לא בהגדרות או ביומן.&lt;br&gt;&lt;b&gt;אזהרה:&lt;/b&gt; שרת זה משתמש ב-HTTP ללא הצפנה, ולכן הסיסמה עוברת ברשת באופן קריא. אל תשתמש בסיסמה שאתה משתמש בה במקום אחר.</translation>
+        <source>Used only as a reserve: when adsb.fi has not answered for 2 minutes, then OpenSky. The password is kept only in the system keychain, never in the settings or in the log.&lt;br&gt;&lt;b&gt;Warning:&lt;/b&gt; this server uses HTTP without encryption, so the password travels readable on the network. Do not use a password that you use elsewhere.</source>
+        <translation>בשימוש רק כגיבוי: כאשר adsb.fi לא ענה במשך 2 דקות, ואז OpenSky. הסיסמה נשמרת רק במחסן המפתחות של המערכת, לעולם לא בהגדרות או ביומן.&lt;br&gt;&lt;b&gt;אזהרה:&lt;/b&gt; שרת זה משתמש ב-HTTP ללא הצפנה, ולכן הסיסמה עוברת ברשת באופן קריא. אל תשתמש בסיסמה שאתה משתמש בה במקום אחר.</translation>
     </message>
     <message>
         <source>Import .feed file…</source>
@@ -40823,12 +40867,12 @@ My suffix = %O   His suffix = %H   Separating numeral + my suffix = %SO   Separa
         <translation>לוקטור ה-DX חסר: אין חילופין עד שיוזן לוקטור DX.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then VHF e Superiori, then OpenSky.</source>
-        <translation>חילופין כל ‎30 s. סדר: airplanes.live, אחר כך VHF e Superiori, אחר כך OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then VHF e Superiori, then OpenSky.</source>
+        <translation>חילופין כל ‎30 s. סדר: adsb.fi, אחר כך VHF e Superiori, אחר כך OpenSky.</translation>
     </message>
     <message>
-        <source>Exchange every 30 s. Order: airplanes.live, then OpenSky.</source>
-        <translation>חילופין כל ‎30 s. סדר: airplanes.live, אחר כך OpenSky.</translation>
+        <source>Exchange every 30 s. Order: adsb.fi, then OpenSky.</source>
+        <translation>חילופין כל ‎30 s. סדר: adsb.fi, אחר כך OpenSky.</translation>
     </message>
 </context>
 <context>

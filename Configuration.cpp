@@ -1306,9 +1306,7 @@ private:
   QCheckBox * nbm_autoseq_repeats_cq_ {nullptr};   // O10: finite le ripetizioni, CQ (acceso) o stop della TX (spento, di serie)
   QSpinBox * nbm_autoseq_repeats_ {nullptr};   // IC8TEM-Claude (5/12 notte): ripetizioni senza risposta, poi CQ (NBM/AutoSeqRepeats)
   QComboBox * nbm_screen_size_ {nullptr};   // IC8TEM-Claude (5/12): Schermo automatico / piccolo / normale (NBM/ScreenSize)
-  // IC8TEM-Claude (11/12, voce 270): Q65 e JT65 sbloccati (MultiSettings/NbmModoSperimentaleQ65 e JT65), spenti di serie
-  QCheckBox * nbm_exp_q65_ {nullptr};
-  QCheckBox * nbm_exp_jt65_ {nullptr};
+  // IC8TEM-Claude (24/12, voce 774): Q65 e JT65 sempre liberi, la casella resta solo per JTTY
   QCheckBox * nbm_exp_jtty_ {nullptr};   // voce 544: JTTY sbloccato (MultiSettings/NbmModoSperimentaleJTTY)
   QCheckBox * lotw_since_on_ {nullptr};      // 1/12: utenti LoTW solo se l'ultimo caricamento e' da una data in poi
   QDateEdit * lotw_since_date_ {nullptr};
@@ -4619,15 +4617,9 @@ Configuration::impl::impl (Configuration * self, QNetworkAccessManager * network
     auto * lay = new QVBoxLayout {box};
     auto const tip = tr ("Not yet tested on the air with NBMODES: off by default. Ticked = the mode can be chosen "
                          "(experimental). Reports to ic8tem@gmail.com are welcome.");
-    nbm_exp_q65_ = new QCheckBox {tr ("Enable Q65 (experimental)")};
-    nbm_exp_q65_->setToolTip (tip);
-    nbm_exp_jt65_ = new QCheckBox {tr ("Enable JT65 (experimental)")};
-    nbm_exp_jt65_->setToolTip (tip);
     // voce 544 (20/12, IC8TEM per IZ5MMT e I2SVA: «Sì, riaccendilo»): JTTY tornato come modo sperimentale
     nbm_exp_jtty_ = new QCheckBox {tr ("Enable JTTY (experimental)")};
     nbm_exp_jtty_->setToolTip (tip);
-    lay->addWidget (nbm_exp_q65_);
-    lay->addWidget (nbm_exp_jt65_);
     lay->addWidget (nbm_exp_jtty_);
     ui_->verticalLayout_4->insertWidget (qMax (0, ui_->verticalLayout_4->count () - 1), box);   // prima dello spazio finale
   }
@@ -5459,8 +5451,6 @@ void Configuration::impl::initialize_models ()
   if (nbm_tx_on_dx_freq_) nbm_tx_on_dx_freq_->setChecked (settings_->value ("NBM/AllowTxOnDxFreq", true).toBool ());   // voce 482
   if (nbm_strict_directed_cq_) nbm_strict_directed_cq_->setChecked (settings_->value ("NBM/StrictDirectedCq", true).toBool ());
   if (nbm_screen_size_) nbm_screen_size_->setCurrentIndex (qBound (0, settings_->value ("NBM/ScreenSize", 0).toInt (), 2));
-  if (nbm_exp_q65_) nbm_exp_q65_->setChecked (settings_->value (nbm::expmodes::settingsKey ("Q65"), false).toBool ());     // voce 270
-  if (nbm_exp_jt65_) nbm_exp_jt65_->setChecked (settings_->value (nbm::expmodes::settingsKey ("JT65"), false).toBool ());
   if (nbm_exp_jtty_) nbm_exp_jtty_->setChecked (settings_->value (nbm::expmodes::settingsKey ("JTTY"), false).toBool ());   // voce 544
   if (lotw_since_on_)
     {
@@ -8223,8 +8213,6 @@ void Configuration::impl::accept ()
   if (nbm_tx_on_dx_freq_) settings_->setValue ("NBM/AllowTxOnDxFreq", nbm_tx_on_dx_freq_->isChecked ());   // voce 482
   if (nbm_strict_directed_cq_) settings_->setValue ("NBM/StrictDirectedCq", nbm_strict_directed_cq_->isChecked ());
   if (nbm_screen_size_) settings_->setValue ("NBM/ScreenSize", nbm_screen_size_->currentIndex ());
-  if (nbm_exp_q65_) settings_->setValue (nbm::expmodes::settingsKey ("Q65"), nbm_exp_q65_->isChecked ());     // voce 270
-  if (nbm_exp_jt65_) settings_->setValue (nbm::expmodes::settingsKey ("JT65"), nbm_exp_jt65_->isChecked ());
   if (nbm_exp_jtty_) settings_->setValue (nbm::expmodes::settingsKey ("JTTY"), nbm_exp_jtty_->isChecked ());   // voce 544
   if (lotw_since_on_)
     {
